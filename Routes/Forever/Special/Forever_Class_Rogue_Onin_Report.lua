@@ -59,7 +59,7 @@ APR.RouteQuestStepList["Forever-Alliance-Class-Rogue-Onin-Report"] = {
             Zone = 1455, _index = 6,
         },
         {
-            RouteCompleted = true, 
+            RouteCompleted = true,
    _index = 7,
         },
     },

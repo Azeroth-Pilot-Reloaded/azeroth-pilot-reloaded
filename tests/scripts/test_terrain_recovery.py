@@ -1,5 +1,4 @@
 import json
-import os
 from pathlib import Path
 from struct import pack
 from subprocess import CalledProcessError
@@ -8,6 +7,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+from tests.scripts import patch_environment
 from tools.generate_retail_graphs import enable_recovery, prepare_results
 from tools.terrain_ui.casc_root import RootFileIds
 from tools.terrain_ui.job import DEFAULTS, Generation
@@ -100,7 +100,7 @@ class TerrainRecoveryTests(unittest.TestCase):
 
         engine = SimpleNamespace(run=run)
         binaries = self.geometry / "bin"
-        with patch.dict(os.environ, {"APR_CASCLIB_DLL": "test.dll"}), patch(
+        with patch_environment(APR_CASCLIB_DLL="test.dll"), patch(
                 "tools.generate_retail_graphs.prepare_binaries", return_value=(binaries, None)):
             enable_recovery(args, self.geometry, engine)
         base = [binaries / "apr-terrain.exe", "generate", "--geometry", self.geometry, "--cells"]

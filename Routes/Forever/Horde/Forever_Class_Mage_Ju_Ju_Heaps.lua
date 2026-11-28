@@ -40,7 +40,7 @@ APR.RouteQuestStepList["Forever-Horde-Class-Mage-Ju-Ju-Heaps"] = {
             Zone = 1411, _index = 4,
         },
         {
-            RouteCompleted = true, 
+            RouteCompleted = true,
    _index = 5,
         },
     },

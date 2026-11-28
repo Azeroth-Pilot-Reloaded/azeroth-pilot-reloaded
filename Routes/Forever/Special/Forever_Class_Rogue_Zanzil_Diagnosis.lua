@@ -53,7 +53,7 @@ APR.RouteQuestStepList["Forever-Alliance-Class-Rogue-Zanzil-Diagnosis"] = {
             Zone = 1453, _index = 5,
         },
         {
-            RouteCompleted = true, 
+            RouteCompleted = true,
    _index = 6,
         },
     },

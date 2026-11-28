@@ -3484,11 +3484,19 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             PickUp = { 92709 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.47, 80.29),
-            RaidIcon = { { npcID = 252479, questID = 92709 } },
-            IsQuestOnQuest = 92840,
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 66.628, 79.936),
+            RaidIcon = { { npcID = 252475, questID = 92709 } },
+            IsQuestCompleted = 92699,
+            MinLevel = 7,
             Zone = 2521,
             _index = 387,
+        },
+        {
+            Qpart = { [92709] = { 1 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 66.628, 79.936),
+            RaidIcon = { { npcID = 252475, questID = 92709, objectiveIndex = 1 } },
+            IsQuestOnQuest = 92709,
+            Zone = 2521,
         },
         {
             Done = { 92840 },

@@ -93,7 +93,7 @@ APR.RouteQuestStepList["Forever-Horde-Class-Mage-Spellfire-Robes"] = {
             Zone = 1458, _index = 11,
         },
         {
-            RouteCompleted = true, 
+            RouteCompleted = true,
    _index = 12,
         },
     },

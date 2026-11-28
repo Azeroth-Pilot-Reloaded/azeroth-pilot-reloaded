@@ -2,7 +2,6 @@
 
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -10,6 +9,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
+
+from tests.scripts import patch_environment
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".github/scripts"))
 import check_translation_string as script
@@ -98,7 +99,7 @@ class LocalizationReportTests(unittest.TestCase):
             path = Path(directory) / "APR-Core" / "My UI.lua"
             path.parent.mkdir()
             path.write_text("local x = 1", encoding="utf-8")
-            with patch.dict(os.environ, {"GITHUB_REPOSITORY": "APR/addon", "GITHUB_SERVER_URL": "https://github.com"}):
+            with patch_environment(GITHUB_REPOSITORY="APR/addon", GITHUB_SERVER_URL="https://github.com"):
                 body = self.render([finding(path="APR-Core/My UI.lua", line=4)], root=directory, head_sha="abc123")
         self.assertIn("https://github.com/APR/addon/blob/abc123/APR-Core/My%20UI.lua#L4", body)
 
@@ -143,7 +144,7 @@ class LocalizationCheckOutcomeTests(unittest.TestCase):
             "deDE": 'L["READY"] = "Hallo %s"\nL["UNUSED"] = "Unbenutzt"\nL["BAD"] = "Anzahl %d"',
         }
         self.fetch = patch.object(script, "fetch_translations_from_curseforge", side_effect=self.fetch_export).start()
-        patch.dict(os.environ, {"CF_API_KEY": "token"}).start()
+        self.enterContext(patch_environment(CF_API_KEY="token"))
         self.stdout = patch("sys.stdout", new_callable=io.StringIO).start()
         self.addCleanup(patch.stopall)
 
@@ -304,7 +305,7 @@ function APR:GetThemeChoices(locale) return locale[theme.labelKey] end''', encod
         self.assertEqual(payload["status"], "incomplete")
 
     def test_missing_token_and_invalid_exports_do_not_claim_success(self):
-        with patch.dict(os.environ, {"CF_API_KEY": ""}):
+        with patch_environment(CF_API_KEY=""):
             self.assertEqual(self.run_check()[0], 1)
         self.fetch.assert_not_called()
         for export in ("", "   ", "<!DOCTYPE html><html>Unavailable</html>"):
