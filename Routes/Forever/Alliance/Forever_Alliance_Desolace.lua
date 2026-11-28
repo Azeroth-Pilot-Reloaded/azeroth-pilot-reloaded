@@ -2612,7 +2612,7 @@ APR.RouteQuestStepList["Forever-Alliance-Desolace-Second-Visit"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1443,
     conditions = { MinLevel = 35, Class = { APR.Classes.Druid, APR.Classes.Mage, APR.Classes.Paladin, APR.Classes.Priest, APR.Classes.Rogue, APR.Classes.Shaman, APR.Classes.Warlock, APR.Classes.Warrior }, Faction = "Alliance" },
-    nextRoute = { "Forever-Alliance-Badlands" },
+    nextRoute = { "Forever-Alliance-Badlands", "Forever-Shared-Shendralas" },
     prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 22 }, [APR.PREFAB_TYPES.Speedrun] = { index = 22 } },
     parallelSteps = {
         {
