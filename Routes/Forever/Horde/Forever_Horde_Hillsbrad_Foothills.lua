@@ -12,6 +12,7 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad"] = {
     nextRoute = {
         "Forever-Horde-Southern-Barrens-Stonetalon",
         { route = "Forever-Shared-Dungeons-Wailing-Caverns", conditions = { MinLevel = 17, Faction = "Horde", SkipForLvl = 26 } },
+        { route = "Forever-Shared-Dungeons-Shadowfang-Keep", conditions = { Faction = "Horde", MinLevel = 24, SkipForLvl = 30 } },
     },
     prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 6 }, [APR.PREFAB_TYPES.Speedrun] = { index = 6 } },
     parallelSteps = {
@@ -2714,7 +2715,10 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1424,
     conditions = { MinLevel = 30, Faction = "Horde" },
-    nextRoute = { "Forever-Horde-Thousand-Needles-Second-Visit" },
+    nextRoute = {
+        "Forever-Horde-Thousand-Needles-Second-Visit",
+        { route = "Forever-Shared-Dungeons-Excavation-Site-Wetlands", conditions = { Faction = "Horde", MinLevel = 32, SkipForLvl = 35 } },
+    },
     prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 10 }, [APR.PREFAB_TYPES.Speedrun] = { index = 10 } },
     parallelSteps = {
         {

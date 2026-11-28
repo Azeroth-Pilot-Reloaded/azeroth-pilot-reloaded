@@ -14,6 +14,8 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
         min = 24,
     },
     mapID = 1440,
+    nextRoute = { { route = "Forever-Horde-Thousand-Needles-First-Visit", conditions = { Faction = "Horde" } } },
+    prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 8.75, conditions = { Faction = "Horde", MinLevel = 28, SkipForLvl = 33 } } },
     steps = {
         {
             PickUp = { 971 },

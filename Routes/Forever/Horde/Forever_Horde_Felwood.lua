@@ -874,7 +874,13 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1448,
     conditions = { MinLevel = 52, Faction = "Horde" },
-    nextRoute = { "Forever-Horde-Western-Plaguelands" },
+    nextRoute = {
+        "Forever-Horde-Western-Plaguelands",
+        {
+            route = "Forever-Shared-Dungeons-Blackrock-Depths",
+            conditions = { Faction = "Horde", MinLevel = 56, SkipForLvl = 58 },
+        },
+    },
     prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 32 }, [APR.PREFAB_TYPES.Speedrun] = { index = 32 } },
     parallelSteps = {
         {

@@ -14,6 +14,8 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Maraudon"] = {
         min = 46,
     },
     mapID = 1443,
+    nextRoute = { { route = "Forever-Horde-Feralas-Second-Visit", conditions = { Faction = "Horde" } } },
+    prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 25.5, conditions = { Faction = "Horde", MinLevel = 49, SkipForLvl = 55 } } },
     steps = {
         {
             PickUp = { 7028 },

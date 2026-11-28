@@ -910,7 +910,10 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1446,
     conditions = { MinLevel = 46, Faction = "Horde" },
-    nextRoute = { "Forever-Horde-The-Hinterlands" },
+    nextRoute = {
+        "Forever-Horde-The-Hinterlands",
+        { route = "Forever-Shared-Dungeons-Zul-Farrak", conditions = { Faction = "Horde", MinLevel = 48, SkipForLvl = 53 } },
+    },
     prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 24 }, [APR.PREFAB_TYPES.Speedrun] = { index = 24 } },
     parallelSteps = {
         {

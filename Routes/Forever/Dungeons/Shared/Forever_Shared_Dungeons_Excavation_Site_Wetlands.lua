@@ -14,6 +14,11 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Excavation-Site-Wetlands"] = {
         min = 26,
     },
     mapID = 1437,
+    nextRoute = {
+        { route = "Forever-Horde-Thousand-Needles-Second-Visit", conditions = { Faction = "Horde" } },
+        { route = "Forever-Shared-Dungeons-City-of-Dalaran", conditions = { Faction = "Horde", MinLevel = 33, SkipForLvl = 36 } },
+    },
+    prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 10.25, conditions = { Faction = "Horde", MinLevel = 32, SkipForLvl = 35 } } },
     steps = {
         {
             PickUp = { 95737 },

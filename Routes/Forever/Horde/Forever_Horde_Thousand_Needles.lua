@@ -9,7 +9,11 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1441,
     conditions = { MinLevel = 25, Faction = "Horde" },
-    nextRoute = { "Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands" },
+    nextRoute = {
+        "Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands",
+        { route = "Forever-Shared-Dungeons-Razorfen-Kraul", conditions = { Faction = "Horde", MinLevel = 30, SkipForLvl = 38 } },
+        { route = "Forever-Shared-Dungeons-Gnomeregan", conditions = { Faction = "Horde", MinLevel = 31, SkipForLvl = 39 } },
+    },
     prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 9 }, [APR.PREFAB_TYPES.Speedrun] = { index = 9 } },
     parallelSteps = {
         {

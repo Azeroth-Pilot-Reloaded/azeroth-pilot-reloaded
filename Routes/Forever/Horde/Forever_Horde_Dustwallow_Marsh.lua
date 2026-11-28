@@ -9,7 +9,10 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1445,
     conditions = { MinLevel = 32, Faction = "Horde" },
-    nextRoute = { "Forever-Horde-Arathi-Highlands" },
+    nextRoute = {
+        "Forever-Horde-Arathi-Highlands",
+        { route = "Forever-Shared-Dungeons-Razorfen-Downs", conditions = { Faction = "Horde", MinLevel = 38, SkipForLvl = 46 } },
+    },
     prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 14 }, [APR.PREFAB_TYPES.Speedrun] = { index = 14 } },
     parallelSteps = {
         {

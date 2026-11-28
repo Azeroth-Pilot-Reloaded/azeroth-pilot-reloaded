@@ -9,7 +9,10 @@ APR.RouteQuestStepList["Forever-Horde-Ashenvale"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1440,
     conditions = { MinLevel = 23, Faction = "Horde" },
-    nextRoute = { "Forever-Horde-Thousand-Needles-First-Visit" },
+    nextRoute = {
+        "Forever-Horde-Thousand-Needles-First-Visit",
+        { route = "Forever-Shared-Dungeons-Blackfathom-Deeps", conditions = { Faction = "Horde", MinLevel = 28, SkipForLvl = 33 } },
+    },
     prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 8 }, [APR.PREFAB_TYPES.Speedrun] = { index = 8 } },
     parallelSteps = {
         {

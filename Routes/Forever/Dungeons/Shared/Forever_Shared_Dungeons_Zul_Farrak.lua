@@ -14,6 +14,8 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Zul-Farrak"] = {
         min = 44,
     },
     mapID = 1446,
+    nextRoute = { { route = "Forever-Horde-The-Hinterlands", conditions = { Faction = "Horde" } } },
+    prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 24.5, conditions = { Faction = "Horde", MinLevel = 48, SkipForLvl = 53 } } },
     steps = {
         {
             PickUp = { 2768 },

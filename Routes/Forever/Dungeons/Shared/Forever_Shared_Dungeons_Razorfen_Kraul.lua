@@ -14,6 +14,11 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Razorfen-Kraul"] = {
         min = 29,
     },
     mapID = 1413,
+    nextRoute = {
+        { route = "Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands", conditions = { Faction = "Horde" } },
+        { route = "Forever-Shared-Dungeons-Gnomeregan", conditions = { Faction = "Horde", MinLevel = 31, SkipForLvl = 39 } },
+    },
+    prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 9.25, conditions = { Faction = "Horde", MinLevel = 30, SkipForLvl = 38 } } },
     steps = {
         {
             PickUp = { 1100 },
