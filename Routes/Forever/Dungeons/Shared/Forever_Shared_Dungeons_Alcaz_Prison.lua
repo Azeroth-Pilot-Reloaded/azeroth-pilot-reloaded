@@ -285,13 +285,24 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
         {
             KillNPC = {
                 dungeonKey = "ALCAZ_PRISON",
+                name = "Overseer Wrex",
+                npcID = 255391,
+            },
+            NoArrow = true,
+            Dungeon = "ALCAZ_PRISON",
+            InstanceQuest = true,
+            _index = 22,
+        },
+        {
+            KillNPC = {
+                dungeonKey = "ALCAZ_PRISON",
                 name = "Tidemistress Ca'zass",
                 npcID = 255997,
             },
             NoArrow = true,
             Dungeon = "ALCAZ_PRISON",
             InstanceQuest = true,
-            _index = 22,
+            _index = 23,
         },
         {
             KillNPC = {
@@ -302,7 +313,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             NoArrow = true,
             Dungeon = "ALCAZ_PRISON",
             InstanceQuest = true,
-            _index = 23,
+            _index = 24,
         },
         {
             KillNPC = {
@@ -313,7 +324,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             NoArrow = true,
             Dungeon = "ALCAZ_PRISON",
             InstanceQuest = true,
-            _index = 24,
+            _index = 25,
         },
         {
             Done = { 95262 },
@@ -323,7 +334,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 95262,
             MinLevel = 48,
-            _index = 25,
+            _index = 26,
         },
         {
             Done = { 95454 },
@@ -333,7 +344,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             Faction = "Horde",
             IsQuestOnQuest = 95454,
             MinLevel = 48,
-            _index = 26,
+            _index = 27,
         },
         {
             PickUp = { 96369 },
@@ -343,7 +354,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             AnyOf = { { IsQuestCompleted = 95454 } },
             Faction = "Horde",
             MinLevel = 48,
-            _index = 27,
+            _index = 28,
         },
         {
             Done = { 96369 },
@@ -357,7 +368,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             Faction = "Horde",
             IsQuestOnQuest = 96369,
             MinLevel = 48,
-            _index = 28,
+            _index = 29,
         },
         {
             PickUp = { 95483 },
@@ -371,7 +382,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             AllOf = { { IsQuestCompleted = 96369 } },
             Faction = "Horde",
             MinLevel = 48,
-            _index = 29,
+            _index = 30,
         },
         {
             Qpart = { [96332] = { 1, 2, 3 } },
@@ -381,7 +392,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             Faction = "Horde",
             IsQuestOnQuest = 96332,
             MinLevel = 48,
-            _index = 30,
+            _index = 31,
         },
         {
             Qpart = { [96334] = { 1 } },
@@ -391,7 +402,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             Faction = "Horde",
             IsQuestOnQuest = 96334,
             MinLevel = 48,
-            _index = 31,
+            _index = 32,
         },
         {
             PickUp = { 96335 },
@@ -399,7 +410,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             Dungeon = "ALCAZ_PRISON",
             InstanceQuest = true,
             MinLevel = 48,
-            _index = 32,
+            _index = 33,
         },
         {
             KillNPC = {
@@ -410,7 +421,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             NoArrow = true,
             Dungeon = "ALCAZ_PRISON",
             InstanceQuest = true,
-            _index = 33,
+            _index = 34,
         },
         {
             Qpart = { [96335] = { 1 } },
@@ -419,7 +430,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             InstanceQuest = true,
             IsQuestOnQuest = 96335,
             MinLevel = 48,
-            _index = 34,
+            _index = 35,
         },
         {
             Done = { 96335 },
@@ -428,7 +439,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             InstanceQuest = true,
             IsQuestOnQuest = 96335,
             MinLevel = 48,
-            _index = 35,
+            _index = 36,
         },
         {
             PickUp = { 95263 },
@@ -440,7 +451,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             } },
             Faction = "Alliance",
             MinLevel = 48,
-            _index = 36,
+            _index = 37,
         },
         {
             PickUp = { 96337 },
@@ -448,7 +459,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             Dungeon = "ALCAZ_PRISON",
             InstanceQuest = true,
             AnyOf = { { IsQuestCompleted = 96335 } },
-            _index = 37,
+            _index = 38,
         },
         {
             Qpart = { [96381] = { 1, 2, 3 } },
@@ -458,7 +469,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 96381,
             MinLevel = 48,
-            _index = 38,
+            _index = 39,
         },
         {
             Qpart = { [96772] = { 1 } },
@@ -468,13 +479,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 96772,
             MinLevel = 46,
-            _index = 39,
+            _index = 40,
         },
         {
             LeaveInstance = { dungeonKey = "ALCAZ_PRISON" },
             NoArrow = true,
             Dungeon = "ALCAZ_PRISON",
-            _index = 40,
+            _index = 41,
         },
         {
             Done = { 95263 },
@@ -487,7 +498,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             IsQuestOnQuest = 95263,
             MinLevel = 48,
             Zone = 1445,
-            _index = 41,
+            _index = 42,
         },
         {
             PickUp = { 95264 },
@@ -500,7 +511,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             IsQuestCompleted = 95263,
             MinLevel = 48,
             Zone = 1445,
-            _index = 42,
+            _index = 43,
         },
         {
             Done = { 95264 },
@@ -513,7 +524,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             IsQuestOnQuest = 95264,
             MinLevel = 48,
             Zone = 1453,
-            _index = 43,
+            _index = 44,
         },
         {
             Done = { 95483 },
@@ -526,7 +537,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             IsQuestOnQuest = 95483,
             MinLevel = 48,
             Zone = 1454,
-            _index = 44,
+            _index = 45,
         },
         {
             Done = { 96332 },
@@ -539,7 +550,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             IsQuestOnQuest = 96332,
             MinLevel = 48,
             Zone = 1445,
-            _index = 45,
+            _index = 46,
         },
         {
             Done = { 96334 },
@@ -552,14 +563,14 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             IsQuestOnQuest = 96334,
             MinLevel = 48,
             Zone = 1454,
-            _index = 46,
+            _index = 47,
         },
         {
             Done = { 96337 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1436, 43.42, 67.89),
             IsQuestOnQuest = 96337,
             Zone = 1436,
-            _index = 47,
+            _index = 48,
         },
         {
             PickUp = { 96377 },
@@ -576,7 +587,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             },
             MinLevel = 48,
             Zone = 1453,
-            _index = 48,
+            _index = 49,
         },
         {
             Qpart = { [96377] = { 1 } },
@@ -584,7 +595,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 96377,
             MinLevel = 48,
-            _index = 49,
+            _index = 50,
         },
         {
             Done = { 96377 },
@@ -597,7 +608,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             IsQuestOnQuest = 96377,
             MinLevel = 48,
             Zone = 1453,
-            _index = 50,
+            _index = 51,
         },
         {
             PickUp = { 96376 },
@@ -614,7 +625,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             },
             MinLevel = 48,
             Zone = 1454,
-            _index = 51,
+            _index = 52,
         },
         {
             Qpart = { [96376] = { 1 } },
@@ -622,7 +633,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             Faction = "Horde",
             IsQuestOnQuest = 96376,
             MinLevel = 48,
-            _index = 52,
+            _index = 53,
         },
         {
             Done = { 96376 },
@@ -635,7 +646,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             IsQuestOnQuest = 96376,
             MinLevel = 48,
             Zone = 1454,
-            _index = 53,
+            _index = 54,
         },
         {
             Done = { 96381 },
@@ -648,7 +659,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             IsQuestOnQuest = 96381,
             MinLevel = 48,
             Zone = 1445,
-            _index = 54,
+            _index = 55,
         },
         {
             Done = { 96772 },
@@ -661,11 +672,11 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Alcaz-Prison"] = {
             IsQuestOnQuest = 96772,
             MinLevel = 46,
             Zone = 1416,
-            _index = 55,
+            _index = 56,
         },
         {
             RouteCompleted = true,
-            _index = 56,
+            _index = 57,
         },
     },
 }

@@ -2796,12 +2796,523 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             _index = 253,
         },
         {
+            PickUp = { 5096 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 83.13, 68.94),
+            RaidIcon = { {
+                npcID = 10837,
+                questID = 5096,
+            } },
+            Faction = "Horde",
+            MinLevel = 50,
+            Zone = 1420,
+            _index = 254,
+        },
+        {
+            PickUp = { 5092 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 42.7, 84.03),
+            RaidIcon = { {
+                npcID = 10838,
+                questID = 5092,
+            } },
+            Faction = "Alliance",
+            MinLevel = 50,
+            Zone = 1422,
+            _index = 255,
+        },
+        {
+            Qpart = {
+                [5096] = { 1 },
+            },
+            NoArrow = true,
+            IsQuestOnQuest = 5096,
+            _index = 256,
+        },
+        {
+            Qpart = {
+                [5092] = { 1, 2 },
+            },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 38.29, 56.44),
+            IsQuestOnQuest = 5092,
+            Zone = 1422,
+            _index = 257,
+        },
+        {
+            Done = { 5096 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 83.13, 68.94),
+            RaidIcon = { {
+                npcID = 10837,
+                questID = 5096,
+            } },
+            Faction = "Horde",
+            IsQuestOnQuest = 5096,
+            Zone = 1420,
+            _index = 258,
+        },
+        {
+            Done = { 5092 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 42.7, 84.03),
+            RaidIcon = { {
+                npcID = 10838,
+                questID = 5092,
+            } },
+            Faction = "Alliance",
+            IsQuestOnQuest = 5092,
+            Zone = 1422,
+            _index = 259,
+        },
+        {
+            PickUp = { 5098 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 83.13, 68.94),
+            RaidIcon = { {
+                npcID = 10837,
+                questID = 5098,
+            } },
+            AnyOf = { {
+                IsQuestCompleted = 5096,
+            } },
+            Faction = "Horde",
+            MinLevel = 50,
+            Zone = 1420,
+            _index = 260,
+        },
+        {
+            PickUp = { 5097 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 42.7, 84.03),
+            RaidIcon = { {
+                npcID = 10838,
+                questID = 5097,
+            } },
+            AnyOf = { {
+                IsQuestCompleted = 5092,
+            } },
+            Faction = "Alliance",
+            MinLevel = 50,
+            Zone = 1422,
+            _index = 261,
+        },
+        {
+            Qpart = {
+                [5098] = { 1, 2, 3, 4 },
+            },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 40.05, 71.6),
+            IsQuestOnQuest = 5098,
+            Zone = 1422,
+            _index = 262,
+        },
+        {
+            Qpart = {
+                [5097] = { 1, 2, 3, 4 },
+            },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 40.05, 71.6),
+            IsQuestOnQuest = 5097,
+            Zone = 1422,
+            _index = 263,
+        },
+        {
+            Done = { 5098 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 83.13, 68.94),
+            RaidIcon = { {
+                npcID = 10837,
+                questID = 5098,
+            } },
+            Faction = "Horde",
+            IsQuestOnQuest = 5098,
+            Zone = 1420,
+            _index = 264,
+        },
+        {
+            Done = { 5097 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 42.7, 84.03),
+            RaidIcon = { {
+                npcID = 10838,
+                questID = 5097,
+            } },
+            Faction = "Alliance",
+            IsQuestOnQuest = 5097,
+            Zone = 1422,
+            _index = 265,
+        },
+        {
+            PickUp = { 838 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 83.13, 68.94),
+            RaidIcon = { {
+                npcID = 10837,
+                questID = 838,
+            } },
+            AnyOf = { {
+                IsQuestCompleted = 5098,
+            } },
+            Faction = "Horde",
+            MinLevel = 55,
+            Zone = 1420,
+            _index = 266,
+        },
+        {
+            PickUp = { 5533 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 42.7, 84.03),
+            RaidIcon = { {
+                npcID = 10838,
+                questID = 5533,
+            } },
+            AnyOf = { {
+                IsQuestCompleted = 5097,
+            } },
+            Faction = "Alliance",
+            MinLevel = 55,
+            Zone = 1422,
+            _index = 267,
+        },
+        {
+            Done = { 838 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 83.28, 69.23),
+            RaidIcon = { {
+                npcID = 11057,
+                questID = 838,
+            } },
+            Faction = "Horde",
+            IsQuestOnQuest = 838,
+            Zone = 1420,
+            _index = 268,
+        },
+        {
+            Done = { 5533 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 42.66, 83.77),
+            RaidIcon = { {
+                npcID = 11056,
+                questID = 5533,
+            } },
+            Faction = "Alliance",
+            IsQuestOnQuest = 5533,
+            Zone = 1422,
+            _index = 269,
+        },
+        {
+            PickUp = { 964 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 83.28, 69.23),
+            RaidIcon = { {
+                npcID = 11057,
+                questID = 964,
+            } },
+            AnyOf = { {
+                IsQuestCompleted = 838,
+            } },
+            Faction = "Horde",
+            MinLevel = 55,
+            Zone = 1420,
+            _index = 270,
+        },
+        {
+            PickUp = { 5537 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 42.66, 83.77),
+            RaidIcon = { {
+                npcID = 11056,
+                questID = 5537,
+            } },
+            AnyOf = { {
+                IsQuestCompleted = 5533,
+            } },
+            Faction = "Alliance",
+            MinLevel = 55,
+            Zone = 1422,
+            _index = 271,
+        },
+        {
+            Qpart = {
+                [964] = { 1 },
+            },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 38.29, 56.44),
+            IsQuestOnQuest = 964,
+            Zone = 1422,
+            _index = 272,
+        },
+        {
+            Qpart = {
+                [5537] = { 1 },
+            },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 38.29, 56.44),
+            IsQuestOnQuest = 5537,
+            Zone = 1422,
+            _index = 273,
+        },
+        {
+            Done = { 964 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 83.28, 69.23),
+            RaidIcon = { {
+                npcID = 11057,
+                questID = 964,
+            } },
+            Faction = "Horde",
+            IsQuestOnQuest = 964,
+            Zone = 1420,
+            _index = 274,
+        },
+        {
+            Done = { 5537 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 42.66, 83.77),
+            RaidIcon = { {
+                npcID = 11056,
+                questID = 5537,
+            } },
+            Faction = "Alliance",
+            IsQuestOnQuest = 5537,
+            Zone = 1422,
+            _index = 275,
+        },
+        {
+            PickUp = { 5538 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 42.66, 83.77),
+            RaidIcon = { {
+                npcID = 11056,
+                questID = 5538,
+            } },
+            AnyOf = { {
+                IsQuestCompleted = 5537,
+            } },
+            Faction = "Alliance",
+            MinLevel = 55,
+            Zone = 1422,
+            _index = 276,
+        },
+        {
+            PickUp = { 5514 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 83.28, 69.23),
+            RaidIcon = { {
+                npcID = 11057,
+                questID = 5514,
+            } },
+            AnyOf = { {
+                IsQuestCompleted = 964,
+            } },
+            Faction = "Horde",
+            MinLevel = 55,
+            Zone = 1420,
+            _index = 277,
+        },
+        {
+            Done = { 5538 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 51.46, 28.81),
+            RaidIcon = { {
+                npcID = 5411,
+                questID = 5538,
+            } },
+            Faction = "Alliance",
+            IsQuestOnQuest = 5538,
+            Zone = 1446,
+            _index = 278,
+        },
+        {
+            Done = { 5514 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 51.46, 28.81),
+            RaidIcon = { {
+                npcID = 5411,
+                questID = 5514,
+            } },
+            Faction = "Horde",
+            IsQuestOnQuest = 5514,
+            Zone = 1446,
+            _index = 279,
+        },
+        {
+            PickUp = { 5801 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 51.46, 28.81),
+            RaidIcon = { {
+                npcID = 5411,
+                questID = 5801,
+            } },
+            AnyOf = { {
+                IsQuestCompleted = 5538,
+            } },
+            Faction = "Alliance",
+            MinLevel = 55,
+            Zone = 1446,
+            _index = 280,
+        },
+        {
+            PickUp = { 5802 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 51.46, 28.81),
+            RaidIcon = { {
+                npcID = 5411,
+                questID = 5802,
+            } },
+            AnyOf = { {
+                IsQuestCompleted = 5514,
+            } },
+            Faction = "Horde",
+            MinLevel = 55,
+            Zone = 1446,
+            _index = 281,
+        },
+        {
+            Qpart = {
+                [5801] = { 1 },
+            },
+            NoArrow = true,
+            IsQuestOnQuest = 5801,
+            _index = 282,
+        },
+        {
+            Qpart = {
+                [5802] = { 1 },
+            },
+            NoArrow = true,
+            IsQuestOnQuest = 5802,
+            _index = 283,
+        },
+        {
+            Done = { 5801 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 42.66, 83.77),
+            RaidIcon = { {
+                npcID = 11056,
+                questID = 5801,
+            } },
+            Faction = "Alliance",
+            IsQuestOnQuest = 5801,
+            Zone = 1422,
+            _index = 284,
+        },
+        {
+            Done = { 5802 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 83.28, 69.23),
+            RaidIcon = { {
+                npcID = 11057,
+                questID = 5802,
+            } },
+            Faction = "Horde",
+            IsQuestOnQuest = 5802,
+            Zone = 1420,
+            _index = 285,
+        },
+        {
+            PickUp = { 5803 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 42.66, 83.77),
+            RaidIcon = { {
+                npcID = 11056,
+                questID = 5803,
+            } },
+            AnyOf = { {
+                IsQuestCompleted = 5801,
+            } },
+            Faction = "Alliance",
+            MinLevel = 55,
+            Zone = 1422,
+            _index = 286,
+        },
+        {
+            PickUp = { 5804 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 83.28, 69.23),
+            RaidIcon = { {
+                npcID = 11057,
+                questID = 5804,
+            } },
+            AnyOf = { {
+                IsQuestCompleted = 5802,
+            } },
+            Faction = "Horde",
+            MinLevel = 55,
+            Zone = 1420,
+            _index = 287,
+        },
+        {
+            Qpart = {
+                [5803] = { 1 },
+            },
+            NoArrow = true,
+            IsQuestOnQuest = 5803,
+            _index = 288,
+        },
+        {
+            Qpart = {
+                [5804] = { 1 },
+            },
+            NoArrow = true,
+            IsQuestOnQuest = 5804,
+            _index = 289,
+        },
+        {
+            Done = { 5803 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 42.66, 83.77),
+            RaidIcon = { {
+                npcID = 11056,
+                questID = 5803,
+            } },
+            Faction = "Alliance",
+            IsQuestOnQuest = 5803,
+            Zone = 1422,
+            _index = 290,
+        },
+        {
+            Done = { 5804 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 83.28, 69.23),
+            RaidIcon = { {
+                npcID = 11057,
+                questID = 5804,
+            } },
+            Faction = "Horde",
+            IsQuestOnQuest = 5804,
+            Zone = 1420,
+            _index = 291,
+        },
+        {
+            PickUp = { 5505 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 42.66, 83.77),
+            RaidIcon = { {
+                npcID = 11056,
+                questID = 5505,
+            } },
+            AnyOf = { {
+                IsQuestCompleted = 5803,
+            } },
+            Faction = "Alliance",
+            MinLevel = 55,
+            Zone = 1422,
+            _index = 292,
+        },
+        {
+            PickUp = { 5511 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 83.13, 68.94),
+            RaidIcon = { {
+                npcID = 10837,
+                questID = 5511,
+            } },
+            AnyOf = { {
+                IsQuestCompleted = 5804,
+            } },
+            Faction = "Horde",
+            MinLevel = 55,
+            Zone = 1420,
+            _index = 293,
+        },
+        {
+            Done = { 5505 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 42.66, 83.77),
+            RaidIcon = { {
+                npcID = 11056,
+                questID = 5505,
+            } },
+            Faction = "Alliance",
+            IsQuestOnQuest = 5505,
+            Zone = 1422,
+            _index = 294,
+        },
+        {
+            Done = { 5511 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 83.13, 68.94),
+            RaidIcon = { {
+                npcID = 10837,
+                questID = 5511,
+            } },
+            Faction = "Horde",
+            IsQuestOnQuest = 5511,
+            Zone = 1420,
+            _index = 295,
+        },
+        {
             EnterInstance = { dungeonKey = "INSTANCE_289" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 69, 72.7),
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
             Zone = 1422,
-            _index = 254,
+            _index = 296,
         },
         {
             PickUp = { 8969 },
@@ -2819,7 +3330,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 { IsQuestCompleted = 8965 },
             },
             MinLevel = 58,
-            _index = 255,
+            _index = 297,
         },
         {
             KillNPC = {
@@ -2830,7 +3341,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
-            _index = 256,
+            _index = 298,
         },
         {
             KillNPC = {
@@ -2841,7 +3352,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
-            _index = 257,
+            _index = 299,
         },
         {
             KillNPC = {
@@ -2852,7 +3363,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
-            _index = 258,
+            _index = 300,
         },
         {
             KillNPC = {
@@ -2863,7 +3374,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
-            _index = 259,
+            _index = 301,
         },
         {
             KillNPC = {
@@ -2874,7 +3385,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
-            _index = 260,
+            _index = 302,
         },
         {
             KillNPC = {
@@ -2885,7 +3396,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
-            _index = 261,
+            _index = 303,
         },
         {
             KillNPC = {
@@ -2896,7 +3407,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
-            _index = 262,
+            _index = 304,
         },
         {
             KillNPC = {
@@ -2907,7 +3418,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
-            _index = 263,
+            _index = 305,
         },
         {
             KillNPC = {
@@ -2918,7 +3429,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
-            _index = 264,
+            _index = 306,
         },
         {
             KillNPC = {
@@ -2929,7 +3440,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
-            _index = 265,
+            _index = 307,
         },
         {
             KillNPC = {
@@ -2940,7 +3451,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
-            _index = 266,
+            _index = 308,
         },
         {
             KillNPC = {
@@ -2951,7 +3462,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
-            _index = 267,
+            _index = 309,
         },
         {
             KillNPC = {
@@ -2962,7 +3473,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
-            _index = 268,
+            _index = 310,
         },
         {
             Qpart = { [5531] = { 1 } },
@@ -2970,7 +3481,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
             IsQuestOnQuest = 5531,
-            _index = 269,
+            _index = 311,
         },
         {
             Qpart = { [5341] = { 1, 2, 3, 4 } },
@@ -2978,7 +3489,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
             IsQuestOnQuest = 5341,
-            _index = 270,
+            _index = 312,
         },
         {
             Qpart = { [5343] = { 1, 2, 3, 4 } },
@@ -2986,7 +3497,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
             IsQuestOnQuest = 5343,
-            _index = 271,
+            _index = 313,
         },
         {
             Qpart = { [5382] = { 1, 2, 3 } },
@@ -2994,7 +3505,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
             IsQuestOnQuest = 5382,
-            _index = 272,
+            _index = 314,
         },
         {
             Qpart = { [5529] = { 1 } },
@@ -3002,7 +3513,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
             IsQuestOnQuest = 5529,
-            _index = 273,
+            _index = 315,
         },
         {
             Qpart = { [8969] = { 1, 2, 3 } },
@@ -3010,7 +3521,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
             IsQuestOnQuest = 8969,
-            _index = 274,
+            _index = 316,
         },
         {
             Done = { 8969 },
@@ -3022,13 +3533,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 questID = 8969,
             } },
             IsQuestOnQuest = 8969,
-            _index = 275,
+            _index = 317,
         },
         {
             LeaveInstance = { dungeonKey = "INSTANCE_289" },
             NoArrow = true,
             Dungeon = "INSTANCE_289",
-            _index = 276,
+            _index = 318,
         },
         {
             Done = { 5531 },
@@ -3039,7 +3550,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             } },
             IsQuestOnQuest = 5531,
             Zone = 1423,
-            _index = 277,
+            _index = 319,
         },
         {
             Done = { 5341 },
@@ -3051,7 +3562,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Faction = "Horde",
             IsQuestOnQuest = 5341,
             Zone = 1420,
-            _index = 278,
+            _index = 320,
         },
         {
             Done = { 5343 },
@@ -3063,7 +3574,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 5343,
             Zone = 1422,
-            _index = 279,
+            _index = 321,
         },
         {
             Done = { 5382 },
@@ -3074,7 +3585,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             } },
             IsQuestOnQuest = 5382,
             Zone = 1422,
-            _index = 280,
+            _index = 322,
         },
         {
             Done = { 5529 },
@@ -3085,7 +3596,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             } },
             IsQuestOnQuest = 5529,
             Zone = 1423,
-            _index = 281,
+            _index = 323,
         },
         {
             PickUp = { 8970 },
@@ -3101,7 +3612,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 { IsQuestCompleted = 8969 },
             },
             MinLevel = 58,
-            _index = 282,
+            _index = 324,
         },
         {
             PickUp = { 4771 },
@@ -3113,7 +3624,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             AnyOf = { { IsQuestCompleted = 5531 } },
             MinLevel = 57,
             Zone = 1423,
-            _index = 283,
+            _index = 325,
         },
         {
             PickUp = { 5342 },
@@ -3126,7 +3637,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Faction = "Horde",
             MinLevel = 52,
             Zone = 1420,
-            _index = 284,
+            _index = 326,
         },
         {
             PickUp = { 5344 },
@@ -3139,7 +3650,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Faction = "Alliance",
             MinLevel = 52,
             Zone = 1422,
-            _index = 285,
+            _index = 327,
         },
         {
             PickUp = { 5515 },
@@ -3151,28 +3662,28 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             AnyOf = { { IsQuestCompleted = 5382 } },
             MinLevel = 55,
             Zone = 1422,
-            _index = 286,
+            _index = 328,
         },
         {
             Qpart = { [8970] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 74.79, 15.12),
             IsQuestOnQuest = 8970,
             Zone = 1445,
-            _index = 287,
+            _index = 329,
         },
         {
             Qpart = { [5342] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 43.45, 83.73),
             IsQuestOnQuest = 5342,
             Zone = 1422,
-            _index = 288,
+            _index = 330,
         },
         {
             Qpart = { [5344] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 83.06, 71.6),
             IsQuestOnQuest = 5344,
             Zone = 1420,
-            _index = 289,
+            _index = 331,
         },
         {
             Done = { 8970 },
@@ -3182,7 +3693,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 questID = 8970,
             } },
             IsQuestOnQuest = 8970,
-            _index = 290,
+            _index = 332,
         },
         {
             Done = { 5342 },
@@ -3194,7 +3705,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Faction = "Horde",
             IsQuestOnQuest = 5342,
             Zone = 1420,
-            _index = 291,
+            _index = 333,
         },
         {
             Done = { 5344 },
@@ -3206,7 +3717,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 5344,
             Zone = 1422,
-            _index = 292,
+            _index = 334,
         },
         {
             PickUp = { 8985 },
@@ -3217,7 +3728,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             } },
             AnyOf = { { IsQuestCompleted = 8970 } },
             MinLevel = 58,
-            _index = 293,
+            _index = 335,
         },
         {
             PickUp = { 8986 },
@@ -3228,7 +3739,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             } },
             AnyOf = { { IsQuestCompleted = 8970 } },
             MinLevel = 58,
-            _index = 294,
+            _index = 336,
         },
         {
             PickUp = { 8987 },
@@ -3239,7 +3750,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             } },
             AnyOf = { { IsQuestCompleted = 8970 } },
             MinLevel = 58,
-            _index = 295,
+            _index = 337,
         },
         {
             PickUp = { 8988 },
@@ -3250,35 +3761,35 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             } },
             AnyOf = { { IsQuestCompleted = 8970 } },
             MinLevel = 58,
-            _index = 296,
+            _index = 338,
         },
         {
             Qpart = { [8985] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1452, 65.66, 69.28),
             IsQuestOnQuest = 8985,
             Zone = 1452,
-            _index = 297,
+            _index = 339,
         },
         {
             Qpart = { [8986] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1451, 49.31, 80.12),
             IsQuestOnQuest = 8986,
             Zone = 1451,
-            _index = 298,
+            _index = 340,
         },
         {
             Qpart = { [8987] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 78.03, 72.34),
             IsQuestOnQuest = 8987,
             Zone = 1423,
-            _index = 299,
+            _index = 341,
         },
         {
             Qpart = { [8988] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1424, 18.33, 77.93),
             IsQuestOnQuest = 8988,
             Zone = 1424,
-            _index = 300,
+            _index = 342,
         },
         {
             Done = { 8985 },
@@ -3288,7 +3799,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 questID = 8985,
             } },
             IsQuestOnQuest = 8985,
-            _index = 301,
+            _index = 343,
         },
         {
             Done = { 8986 },
@@ -3298,7 +3809,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 questID = 8986,
             } },
             IsQuestOnQuest = 8986,
-            _index = 302,
+            _index = 344,
         },
         {
             Done = { 8987 },
@@ -3308,7 +3819,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 questID = 8987,
             } },
             IsQuestOnQuest = 8987,
-            _index = 303,
+            _index = 345,
         },
         {
             Done = { 8988 },
@@ -3318,7 +3829,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 questID = 8988,
             } },
             IsQuestOnQuest = 8988,
-            _index = 304,
+            _index = 346,
         },
         {
             PickUp = { 8989 },
@@ -3334,7 +3845,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 { IsQuestCompleted = 8988 },
             },
             MinLevel = 58,
-            _index = 305,
+            _index = 347,
         },
         {
             PickUp = { 8990 },
@@ -3350,7 +3861,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 { IsQuestCompleted = 8988 },
             },
             MinLevel = 58,
-            _index = 306,
+            _index = 348,
         },
         {
             PickUp = { 8991 },
@@ -3366,25 +3877,25 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 { IsQuestCompleted = 8988 },
             },
             MinLevel = 58,
-            _index = 307,
+            _index = 349,
         },
         {
             Qpart = { [8989] = { 1, 2 } },
             NoArrow = true,
             IsQuestOnQuest = 8989,
-            _index = 308,
+            _index = 350,
         },
         {
             Qpart = { [8990] = { 1, 2 } },
             NoArrow = true,
             IsQuestOnQuest = 8990,
-            _index = 309,
+            _index = 351,
         },
         {
             Qpart = { [8991] = { 1, 2, 3 } },
             NoArrow = true,
             IsQuestOnQuest = 8991,
-            _index = 310,
+            _index = 352,
         },
         {
             Done = { 8989 },
@@ -3394,7 +3905,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 questID = 8989,
             } },
             IsQuestOnQuest = 8989,
-            _index = 311,
+            _index = 353,
         },
         {
             Done = { 8990 },
@@ -3404,7 +3915,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 questID = 8990,
             } },
             IsQuestOnQuest = 8990,
-            _index = 312,
+            _index = 354,
         },
         {
             Done = { 8991 },
@@ -3414,7 +3925,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 questID = 8991,
             } },
             IsQuestOnQuest = 8991,
-            _index = 313,
+            _index = 355,
         },
         {
             EnterInstance = { dungeonKey = "INSTANCE_289" },
@@ -3422,7 +3933,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
             Zone = 1422,
-            _index = 314,
+            _index = 356,
         },
         {
             Qpart = { [4771] = { 1, 2 } },
@@ -3430,7 +3941,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
             IsQuestOnQuest = 4771,
-            _index = 315,
+            _index = 357,
         },
         {
             Qpart = { [5515] = { 1 } },
@@ -3438,7 +3949,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
             IsQuestOnQuest = 5515,
-            _index = 316,
+            _index = 358,
         },
         {
             PickUp = { 5582 },
@@ -3452,7 +3963,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 itemID = 13920,
             },
             MinLevel = 55,
-            _index = 317,
+            _index = 359,
         },
         {
             PickUp = { 8992 },
@@ -3470,7 +3981,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 { IsQuestCompleted = 8988 },
             },
             MinLevel = 58,
-            _index = 318,
+            _index = 360,
         },
         {
             Qpart = { [5582] = { 1 } },
@@ -3478,7 +3989,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
             IsQuestOnQuest = 5582,
-            _index = 319,
+            _index = 361,
         },
         {
             Qpart = { [8992] = { 1, 2 } },
@@ -3486,7 +3997,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
             IsQuestOnQuest = 8992,
-            _index = 320,
+            _index = 362,
         },
         {
             Done = { 8992 },
@@ -3498,13 +4009,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 questID = 8992,
             } },
             IsQuestOnQuest = 8992,
-            _index = 321,
+            _index = 363,
         },
         {
             LeaveInstance = { dungeonKey = "INSTANCE_289" },
             NoArrow = true,
             Dungeon = "INSTANCE_289",
-            _index = 322,
+            _index = 364,
         },
         {
             Done = { 4771 },
@@ -3515,7 +4026,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             } },
             IsQuestOnQuest = 4771,
             Zone = 1423,
-            _index = 323,
+            _index = 365,
         },
         {
             Done = { 5515 },
@@ -3526,7 +4037,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             } },
             IsQuestOnQuest = 5515,
             Zone = 1422,
-            _index = 324,
+            _index = 366,
         },
         {
             Done = { 5582 },
@@ -3537,7 +4048,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             } },
             IsQuestOnQuest = 5582,
             Zone = 1423,
-            _index = 325,
+            _index = 367,
         },
         {
             PickUp = { 8994 },
@@ -3553,7 +4064,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 { IsQuestCompleted = 8992 },
             },
             MinLevel = 58,
-            _index = 326,
+            _index = 368,
         },
         {
             PickUp = { 5384 },
@@ -3565,13 +4076,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             AnyOf = { { IsQuestCompleted = 5515 } },
             MinLevel = 55,
             Zone = 1422,
-            _index = 327,
+            _index = 369,
         },
         {
             Qpart = { [8994] = { 1, 2 } },
             NoArrow = true,
             IsQuestOnQuest = 8994,
-            _index = 328,
+            _index = 370,
         },
         {
             Done = { 8994 },
@@ -3581,7 +4092,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 questID = 8994,
             } },
             IsQuestOnQuest = 8994,
-            _index = 329,
+            _index = 371,
         },
         {
             EnterInstance = { dungeonKey = "INSTANCE_289" },
@@ -3589,7 +4100,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
             Zone = 1422,
-            _index = 330,
+            _index = 372,
         },
         {
             Qpart = { [5384] = { 1 } },
@@ -3597,13 +4108,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
             IsQuestOnQuest = 5384,
-            _index = 331,
+            _index = 373,
         },
         {
             LeaveInstance = { dungeonKey = "INSTANCE_289" },
             NoArrow = true,
             Dungeon = "INSTANCE_289",
-            _index = 332,
+            _index = 374,
         },
         {
             Done = { 5384 },
@@ -3614,7 +4125,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             } },
             IsQuestOnQuest = 5384,
             Zone = 1422,
-            _index = 333,
+            _index = 375,
         },
         {
             PickUp = { 5461 },
@@ -3626,13 +4137,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             AnyOf = { { IsQuestCompleted = 5384 } },
             MinLevel = 57,
             Zone = 1422,
-            _index = 334,
+            _index = 376,
         },
         {
             Qpart = { [5461] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 5461,
-            _index = 335,
+            _index = 377,
         },
         {
             Done = { 5461 },
@@ -3643,7 +4154,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             } },
             IsQuestOnQuest = 5461,
             Zone = 1422,
-            _index = 336,
+            _index = 378,
         },
         {
             PickUp = { 5462 },
@@ -3655,13 +4166,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             AnyOf = { { IsQuestCompleted = 5461 } },
             MinLevel = 57,
             Zone = 1422,
-            _index = 337,
+            _index = 379,
         },
         {
             Qpart = { [5462] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 5462,
-            _index = 338,
+            _index = 380,
         },
         {
             Done = { 5462 },
@@ -3672,7 +4183,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             } },
             IsQuestOnQuest = 5462,
             Zone = 1423,
-            _index = 339,
+            _index = 381,
         },
         {
             PickUp = { 5463 },
@@ -3684,32 +4195,32 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             AnyOf = { { IsQuestCompleted = 5462 } },
             MinLevel = 57,
             Zone = 1423,
-            _index = 340,
+            _index = 382,
         },
         {
             Qpart = { [5463] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 5463,
-            _index = 341,
+            _index = 383,
         },
         {
             Done = { 5463 },
             NoArrow = true,
             IsQuestOnQuest = 5463,
-            _index = 342,
+            _index = 384,
         },
         {
             PickUp = { 5464 },
             NoArrow = true,
             AnyOf = { { IsQuestCompleted = 5463 } },
             MinLevel = 57,
-            _index = 343,
+            _index = 385,
         },
         {
             Qpart = { [5464] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 5464,
-            _index = 344,
+            _index = 386,
         },
         {
             Done = { 5464 },
@@ -3720,7 +4231,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             } },
             IsQuestOnQuest = 5464,
             Zone = 1423,
-            _index = 345,
+            _index = 387,
         },
         {
             PickUp = { 5465 },
@@ -3732,13 +4243,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             AnyOf = { { IsQuestCompleted = 5464 } },
             MinLevel = 57,
             Zone = 1423,
-            _index = 346,
+            _index = 388,
         },
         {
             Qpart = { [5465] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 5465,
-            _index = 347,
+            _index = 389,
         },
         {
             Done = { 5465 },
@@ -3749,7 +4260,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             } },
             IsQuestOnQuest = 5465,
             Zone = 1422,
-            _index = 348,
+            _index = 390,
         },
         {
             PickUp = { 5466 },
@@ -3761,7 +4272,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             AnyOf = { { IsQuestCompleted = 5465 } },
             MinLevel = 57,
             Zone = 1422,
-            _index = 349,
+            _index = 391,
         },
         {
             EnterInstance = { dungeonKey = "INSTANCE_289" },
@@ -3769,7 +4280,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
             Zone = 1422,
-            _index = 350,
+            _index = 392,
         },
         {
             Qpart = { [5466] = { 1 } },
@@ -3778,7 +4289,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Dungeon = "INSTANCE_289",
             InstanceQuest = true,
             IsQuestOnQuest = 5466,
-            _index = 351,
+            _index = 393,
         },
         {
             Qpart = { [7629] = { 1 } },
@@ -3806,7 +4317,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                     Not = { IsQuestReadyForTurnIn = 7629 },
                 },
             },
-            _index = 352,
+            _index = 394,
         },
         {
             Qpart = { [7647] = { 2 } },
@@ -3826,7 +4337,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                     IsQuestUncompleted = 7647,
                 },
             },
-            _index = 353,
+            _index = 395,
         },
         {
             Qpart = { [7647] = { 1 } },
@@ -3858,7 +4369,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                     },
                 },
             },
-            _index = 354,
+            _index = 396,
         },
         {
             Done = { 7647 },
@@ -3884,7 +4395,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                     IsQuestUncompleted = 7647,
                 },
             },
-            _index = 355,
+            _index = 397,
         },
         {
             Qpart = { [7668] = { 1 } },
@@ -3895,13 +4406,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             Faction = "Horde",
             IsQuestOnQuest = 7668,
             MinLevel = 58,
-            _index = 356,
+            _index = 398,
         },
         {
             LeaveInstance = { dungeonKey = "INSTANCE_289" },
             NoArrow = true,
             Dungeon = "INSTANCE_289",
-            _index = 357,
+            _index = 399,
         },
         {
             Done = { 5466 },
@@ -3912,7 +4423,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             } },
             IsQuestOnQuest = 5466,
             Zone = 1422,
-            _index = 358,
+            _index = 400,
         },
         {
             Done = { 7629 },
@@ -3943,7 +4454,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
                 },
             },
             Zone = 1428,
-            _index = 359,
+            _index = 401,
         },
         {
             Done = { 7668 },
@@ -3957,11 +4468,11 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scholomance"] = {
             IsQuestOnQuest = 7668,
             MinLevel = 58,
             Zone = 1454,
-            _index = 360,
+            _index = 402,
         },
         {
             RouteCompleted = true,
-            _index = 361,
+            _index = 403,
         },
     },
 }

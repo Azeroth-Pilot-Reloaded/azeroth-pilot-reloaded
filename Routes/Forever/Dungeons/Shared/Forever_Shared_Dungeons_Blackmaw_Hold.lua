@@ -13,7 +13,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackmaw-Hold"] = {
         max = 60,
         min = 55,
     },
-    mapID = 0,
+    mapID = 1447,
     steps = {
         {
             PickUp = { 93030 },
@@ -218,9 +218,10 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackmaw-Hold"] = {
         },
         {
             EnterInstance = { dungeonKey = "BLACKMAW_HOLD" },
-            NoArrow = true,
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 38.5, 33.1),
             Dungeon = "BLACKMAW_HOLD",
             InstanceQuest = true,
+            Zone = 1447,
             _index = 17,
         },
         {

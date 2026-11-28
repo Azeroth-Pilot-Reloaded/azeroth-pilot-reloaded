@@ -337,12 +337,23 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             KillNPC = {
                 dungeonKey = "DROWNED_CITY",
                 name = "Primeval Elemental",
-                npcID = 273738,
+                npcID = 263886,
             },
             NoArrow = true,
             Dungeon = "DROWNED_CITY",
             InstanceQuest = true,
             _index = 31,
+        },
+        {
+            KillNPC = {
+                dungeonKey = "DROWNED_CITY",
+                name = "Deathless Marrow",
+                npcID = 260202,
+            },
+            NoArrow = true,
+            Dungeon = "DROWNED_CITY",
+            InstanceQuest = true,
+            _index = 32,
         },
         {
             KillNPC = {
@@ -353,7 +364,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             NoArrow = true,
             Dungeon = "DROWNED_CITY",
             InstanceQuest = true,
-            _index = 32,
+            _index = 33,
         },
         {
             Qpart = { [96774] = { 1 } },
@@ -361,7 +372,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             Dungeon = "DROWNED_CITY",
             InstanceQuest = true,
             IsQuestOnQuest = 96774,
-            _index = 33,
+            _index = 34,
         },
         {
             Qpart = { [95775] = { 4 } },
@@ -369,7 +380,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             Dungeon = "DROWNED_CITY",
             InstanceQuest = true,
             IsQuestOnQuest = 95775,
-            _index = 34,
+            _index = 35,
         },
         {
             Qpart = { [95787] = { 4 } },
@@ -377,7 +388,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             Dungeon = "DROWNED_CITY",
             InstanceQuest = true,
             IsQuestOnQuest = 95787,
-            _index = 35,
+            _index = 36,
         },
         {
             Qpart = { [95776] = { 1 } },
@@ -385,7 +396,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             Dungeon = "DROWNED_CITY",
             InstanceQuest = true,
             IsQuestOnQuest = 95776,
-            _index = 36,
+            _index = 37,
         },
         {
             Qpart = { [95788] = { 1 } },
@@ -393,7 +404,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             Dungeon = "DROWNED_CITY",
             InstanceQuest = true,
             IsQuestOnQuest = 95788,
-            _index = 37,
+            _index = 38,
         },
         {
             Qpart = { [95789] = { 1 } },
@@ -401,7 +412,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             Dungeon = "DROWNED_CITY",
             InstanceQuest = true,
             IsQuestOnQuest = 95789,
-            _index = 38,
+            _index = 39,
         },
         {
             Qpart = { [95791] = { 2 } },
@@ -409,7 +420,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             Dungeon = "DROWNED_CITY",
             InstanceQuest = true,
             IsQuestOnQuest = 95791,
-            _index = 39,
+            _index = 40,
         },
         {
             Qpart = { [97130] = { 1 } },
@@ -417,13 +428,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             Dungeon = "DROWNED_CITY",
             InstanceQuest = true,
             IsQuestOnQuest = 97130,
-            _index = 40,
+            _index = 41,
         },
         {
             LeaveInstance = { dungeonKey = "DROWNED_CITY" },
             NoArrow = true,
             Dungeon = "DROWNED_CITY",
-            _index = 41,
+            _index = 42,
         },
         {
             Done = { 95789 },
@@ -431,7 +442,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             RaidIcon = { { npcID = 773, questID = 95789 } },
             IsQuestOnQuest = 95789,
             Zone = 1434,
-            _index = 42,
+            _index = 43,
         },
         {
             Done = { 95791 },
@@ -439,7 +450,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             RaidIcon = { { npcID = 773, questID = 95791 } },
             IsQuestOnQuest = 95791,
             Zone = 1434,
-            _index = 43,
+            _index = 44,
         },
         {
             Done = { 96774 },
@@ -451,7 +462,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             Faction = "Horde",
             IsQuestOnQuest = 96774,
             Zone = 1412,
-            _index = 44,
+            _index = 45,
         },
         {
             Done = { 95775 },
@@ -464,7 +475,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             IsQuestOnQuest = 95775,
             MinLevel = 30,
             Zone = 1434,
-            _index = 45,
+            _index = 46,
         },
         {
             Done = { 95776 },
@@ -477,7 +488,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             IsQuestOnQuest = 95776,
             MinLevel = 30,
             Zone = 1434,
-            _index = 46,
+            _index = 47,
         },
         {
             Done = { 95787 },
@@ -490,7 +501,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             IsQuestOnQuest = 95787,
             MinLevel = 30,
             Zone = 1424,
-            _index = 47,
+            _index = 48,
         },
         {
             Done = { 95788 },
@@ -503,7 +514,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             IsQuestOnQuest = 95788,
             MinLevel = 30,
             Zone = 1424,
-            _index = 48,
+            _index = 49,
         },
         {
             Done = { 97130 },
@@ -516,11 +527,11 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             IsQuestOnQuest = 97130,
             MinLevel = 34,
             Zone = 1416,
-            _index = 49,
+            _index = 50,
         },
         {
             RouteCompleted = true,
-            _index = 50,
+            _index = 51,
         },
     },
 }

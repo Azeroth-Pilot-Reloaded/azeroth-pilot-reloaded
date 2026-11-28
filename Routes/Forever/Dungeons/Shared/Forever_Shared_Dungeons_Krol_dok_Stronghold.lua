@@ -169,7 +169,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Krol-dok-Stronghold"] = {
         {
             KillNPC = {
                 dungeonKey = "KROLDOK",
-                name = "Handler Ashka",
+                name = "War Handler Ashka",
                 npcID = 259281,
             },
             NoArrow = true,
@@ -202,7 +202,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Krol-dok-Stronghold"] = {
         {
             KillNPC = {
                 dungeonKey = "KROLDOK",
-                name = "Overseer Mugg",
+                name = "Overlord Mugg",
                 npcID = 258968,
             },
             NoArrow = true,
