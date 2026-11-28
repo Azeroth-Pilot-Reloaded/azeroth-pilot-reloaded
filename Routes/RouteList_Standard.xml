@@ -2,6 +2,7 @@
 
     <Script file="Routes/BattleForAzeroth/BattleForAzeroth_Horde.lua"/>
     <Script file="Routes/BattleForAzeroth/BattleForAzeroth_Alliance.lua"/>
+    <Script file="Routes/BattleForAzeroth/BattleForAzeroth-Allied-Races.lua"/>
 
     <Script file="Routes/Cataclysm/Cataclysm_Alliance.lua"/>
     <Script file="Routes/Cataclysm/Cataclysm_Horde.lua"/>
@@ -16,6 +17,7 @@
     <Script file="Routes/Legion/Legion_Alliance.lua"/>
     <Script file="Routes/Legion/Legion_Horde.lua"/>
     <Script file="Routes/Legion/Legion.lua"/>
+    <Script file="Routes/Legion/Legion-Allied-Races.lua"/>
 
     <Script file="Routes/Midnight/Midnight-Coiled-Isle.lua"/>
     <Script file="Routes/Midnight/Midnight-Eversong-Woods.lua"/>

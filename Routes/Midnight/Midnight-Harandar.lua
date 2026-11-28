@@ -1,5 +1,31 @@
 local L = LibStub("AceLocale-3.0"):GetLocale("APR")
 
+APR.RouteQuestStepList["2395-Unlock-Haranir"] = {
+    label = L["ALLIED_RACE_UNLOCK_HARANIR"],
+    expansion = APR.EXPANSIONS.Midnight,
+    category = APR.CATEGORIES.AlliedRace,
+    mapID = 2395,
+    conditions = { InterfaceVersion = 120001, IsQuestCompleted = 86898, DontHaveAchievement = 61506 },
+    steps = {
+        {
+            PickUp = { 95324 },
+            Coord = { x = -4361.5, y = 8493 },
+            Zone = 2395,
+            _index = 1,
+        },
+        {
+            Done = { 95324 },
+            Coord = { x = -4610.7, y = 8457.2 },
+            Zone = 2395,
+            _index = 2,
+        },
+        {
+            RouteCompleted = true,
+            _index = 3,
+        },
+    },
+}
+
 APR.RouteQuestStepList["2395-Harandar"] = {
     label = L["Midnight - Harandar - sojourner"],
     expansion = APR.EXPANSIONS.Midnight,
