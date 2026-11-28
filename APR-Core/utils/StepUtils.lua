@@ -816,18 +816,15 @@ function APR:IsRollbackStepComplete(step)
         return not any
     elseif step.PickUp or step.Done then
         local alternatives = step.PickUpDB or step.DoneDB
+        local complete = step.PickUp and accepted or rewarded
         if alternatives then
             for _, id in ipairs(alternatives) do
-                if accepted(id) then return true end
+                if complete(id) then return true end
             end
             return false
         end
         for _, id in ipairs(step.PickUp or step.Done) do
-            if step.PickUp then
-                if not accepted(id) then return false end
-            elseif not rewarded(id) then
-                return false
-            end
+            if not complete(id) then return false end
         end
         return true
     elseif step.DropQuest then

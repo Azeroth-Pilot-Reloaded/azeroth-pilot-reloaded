@@ -84,6 +84,7 @@ APR-Core/config/LevelProfiles.lua
 APR-Core/utils/RouteUtils.lua
 APR-Core/utils/RouteConditions.lua
 APR-Core/features/questing/RouteManager.lua
+APR-Core/features/questing/QuestRecovery.lua
 APR-Core/features/questing/RouteCatalog.lua
 APR-Core/utils/SojournerUtils.lua
 APR-Core/features/questing/RouteSuggestions.lua
