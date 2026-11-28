@@ -9,7 +9,10 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1422,
     conditions = { MinLevel = 50, Faction = "Horde" },
-    nextRoute = { "Forever-Horde-Winterspring" },
+    nextRoute = {
+        "Forever-Horde-Winterspring",
+        { route = "Forever-Shared-Mount-Hyjal", conditions = { MinLevel = 56, SkipForLvl = 60 } },
+    },
     prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 33 }, [APR.PREFAB_TYPES.Speedrun] = { index = 33 } },
     parallelSteps = {
         {

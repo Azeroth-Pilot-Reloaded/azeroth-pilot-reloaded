@@ -9,7 +9,10 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1423,
     conditions = { MinLevel = 53, Faction = "Alliance" },
-    nextRoute = { "Forever-Alliance-Winterspring-Silithus" },
+    nextRoute = {
+        "Forever-Alliance-Winterspring-Silithus",
+        { route = "Forever-Shared-Mount-Hyjal", conditions = { MinLevel = 56, SkipForLvl = 60 } },
+    },
     prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 38 }, [APR.PREFAB_TYPES.Speedrun] = { index = 38 } },
     parallelSteps = {
         {
