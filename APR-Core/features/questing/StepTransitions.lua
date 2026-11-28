@@ -97,6 +97,7 @@ function APR:ActivateRoute(route, reason)
     end
     local previous = self.ActiveRoute
     self.ActiveRoute = route
+    if self.QuestJournal then self.QuestJournal:QueueRefresh() end
     self.manualSkipUndo = nil
     InvalidateStep(self)
     RecordTransition(self, route, previous, route, reason or "route_changed")

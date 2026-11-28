@@ -87,6 +87,7 @@ APRInstrumentation.coverage = {
     ["APR-Core/features/questing/NPCInteraction.lua"] = {instrumented = 22, diagnosticHelpers = 0},
     ["APR-Core/features/questing/QuestCache.lua"] = {instrumented = 8, diagnosticHelpers = 0},
     ["APR-Core/features/questing/QuestHandler.lua"] = {instrumented = 3, diagnosticHelpers = 0},
+    ["APR-Core/features/questing/QuestJournal.lua"] = {instrumented = 31, diagnosticHelpers = 0},
     ["APR-Core/features/questing/QuestLogSuggestions.lua"] = {instrumented = 20, diagnosticHelpers = 0},
     ["APR-Core/features/questing/RewardScoring.lua"] = {instrumented = 28, diagnosticHelpers = 0},
     ["APR-Core/features/questing/RouteActions.lua"] = {instrumented = 29, diagnosticHelpers = 0},
