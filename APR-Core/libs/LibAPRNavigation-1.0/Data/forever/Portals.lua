@@ -43,16 +43,9 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "portals", {
         {
             id = "forever-skyborne-dalaran-stormwind",
             kind = "portal",
+            bidirectional = false,
             from = { space = "map", uiMapID = 1416, x = 0.1204, y = 0.5621 },
             to = { space = "map", uiMapID = 1453, x = 0.4987, y = 0.8667 },
-            requirements = { faction = "Alliance", race = "Skyborne" },
-            seconds = 10,
-        },
-        {
-            id = "forever-skyborne-stormwind-dalaran",
-            kind = "portal",
-            from = { space = "map", uiMapID = 1453, x = 0.5004, y = 0.8697 },
-            to = { space = "map", uiMapID = 1416, x = 0.1212, y = 0.5655 },
             requirements = { faction = "Alliance", race = "Skyborne" },
             seconds = 10,
         },
@@ -102,4 +95,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "portals", {
             seconds = 5,
         },
     },
-}, 35)
+}, 36)
