@@ -130,32 +130,23 @@ local function newEnvironment(saved, pawnScales)
     local function hidePrompt(prompt)
         if env.visible ~= prompt then return end
         env.visible = nil
-        StaticPopup_OnHide(prompt)
     end
     function APR.questionDialog:CreateQuestionPopup(name, text, accept, cancel)
         env.popupAttempts = (env.popupAttempts or 0) + 1
-        if env.popupBlocked then
-            cancel(nil, nil)
-            return
-        end
-        local prompt = { name = name, which = name, text = text }
+        local prompt = { name = name, text = text }
         prompt.accept = function()
-            accept(prompt, nil)
             hidePrompt(prompt)
+            accept(prompt, nil)
         end
         prompt.cancel = function()
+            hidePrompt(prompt)
             cancel(prompt, nil, "clicked")
-            hidePrompt(prompt)
-        end
-        prompt.override = function()
-            hidePrompt(prompt)
-            cancel(prompt, nil, "override")
         end
         env.prompts[#env.prompts + 1] = prompt
         env.visible = prompt
         return prompt
     end
-    function StaticPopup_Hide(name)
+    function APR.questionDialog:HideQuestionPopup(name)
         local prompt = env.visible
         if prompt and prompt.name == name then hidePrompt(prompt) end
     end
@@ -492,70 +483,37 @@ print(
     "Pawn rewards: exact public scores, per-spec choices, mutation proposals, stale callbacks and optional-addon lifecycle passed"
 )
 
--- An allocation failure is not a user refusal and does not poll for a free slot.
+-- A native popup closure neither changes nor retries a live APR offer.
 env = newEnvironment()
 module = env.module
 assert(module:SetSelectedScale("Custom"))
 local accepted = APR.settings.db.char.rewardPawnScales["spec:101"].fingerprint
 local seen = APR.settings.db.char.rewardPawnSeen.fingerprints.Custom
-env.popupBlocked = true
 PawnSetStatValue("Custom", "Intellect", 15)
 env:Advance(0.25)
-local record = APR.settings.db.char.rewardPawnScales["spec:101"]
-assert(record and record.fingerprint == accepted, "A popup that was never displayed cannot retire the accepted scale")
-assert(
-    APR.settings.db.char.rewardPawnSeen.fingerprints.Custom == seen,
-    "A failed allocation cannot persist a declined fingerprint"
-)
-local attempts = env.popupAttempts
-env:Advance(30)
-assert(
-    env.popupAttempts == attempts and not module.refreshTimer,
-    "Waiting for a popup slot stays dormant without a native closure"
-)
-env.popupBlocked = false
+local offer = assert(env.visible)
 StaticPopup_OnHide({ which = "OTHER_DIALOG" })
-env:Advance(0.25)
-assert(#env.prompts == 1, "Freeing a popup slot must offer the pending version")
-env.prompts[1].accept()
+env:Advance(30)
+local record = APR.settings.db.char.rewardPawnScales["spec:101"]
+assert(record and record.fingerprint == accepted, "An unrelated popup cannot retire the accepted scale")
+assert(
+    APR.settings.db.char.rewardPawnSeen.fingerprints.Custom == seen
+        and env.visible == offer
+        and env.popupAttempts == 1
+        and not module.refreshTimer,
+    "An unrelated popup closure cannot persist a decline or retry an active offer"
+)
+offer.accept()
 env:Advance(1)
 assert(module:GetSelectedScale() == "pawn:Custom")
-
--- Programmatic hides and replacements also leave the version pending.
-for _, close in ipairs({ "override", "hide" }) do
-    env = newEnvironment()
-    module = env.module
-    module:SetSelectedScale("Custom")
-    accepted = APR.settings.db.char.rewardPawnScales["spec:101"].fingerprint
-    PawnSetStatValue("Custom", "Intellect", 16)
-    env:Advance(0.25)
-    local offered = env.prompts[1]
-    if close == "override" then
-        offered.override()
-    else
-        StaticPopup_Hide(offered.name)
-    end
-    env:Advance(0.25)
-    assert(
-        APR.settings.db.char.rewardPawnScales["spec:101"].fingerprint == accepted,
-        "Programmatic closure preserves the accepted version: " .. close
-    )
-    assert(#env.prompts == 2, "A closed unacknowledged offer is displayed again: " .. close)
-    env.prompts[2].cancel()
-    env:Advance(1)
-    assert(
-        module:GetSelectedScale() == "apr" and #env.prompts == 2,
-        "An explicit refusal resolves the version without another offer"
-    )
-end
 
 -- Retired or disabled work cannot be revived by unrelated popup traffic.
 for _, retire in ipairs({ "disabled", "deleted", "choice" }) do
     env = newEnvironment()
     module = env.module
-    env.popupBlocked = true
     PawnImportScale("Waiting", 7)
     env:Advance(0.25)
+    local retired = assert(env.visible)
     if retire == "disabled" then
         module:OnDisable()
     elseif retire == "deleted" then
@@ -564,12 +522,14 @@ for _, retire in ipairs({ "disabled", "deleted", "choice" }) do
     else
         module:SetSelectedScale("apr")
     end
-    attempts = env.popupAttempts
-    env.popupBlocked = false
+    assert(not env.visible and not module.prompt)
+    local attempts = env.popupAttempts
     StaticPopup_OnHide({ which = "OTHER_DIALOG" })
+    retired.accept()
+    retired.cancel()
     env:Advance(1)
     assert(
-        env.popupAttempts == attempts and #env.prompts == 0,
+        env.popupAttempts == attempts and not env.visible and module:GetSelectedScale() == "apr",
         "Popup availability cannot revive retired work: " .. retire
     )
 end

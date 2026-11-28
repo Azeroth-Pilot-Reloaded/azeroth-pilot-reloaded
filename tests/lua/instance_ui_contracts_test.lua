@@ -1,7 +1,6 @@
 -- Instance policy must reach the real guide panels and preference callbacks.
 -- All routes, objectives and character records here are invented.
 local env = dofile("tests/lua/addon_journey_quest_env.lua")
-local function noop() end
 local state = { inside = false, kind = "none", prompts = {}, dispatched = 0 }
 function IsInInstance() return state.inside, state.kind end
 APR.settings.db = { char = { instanceUiPromptShown = true } }
@@ -41,16 +40,14 @@ APRCustomPath.player = { "Synthetic instance guide" }
 H.quest(9103, "Optional objective 0/3")
 assert(APR:ActivateRoute("contract"))
 
--- Exercise the production QuestionPopup adapter through its native boundary.
-StaticPopupDialogs = {}
-function StaticPopup_Hide() end
-function StaticPopup_Show(name)
-    local dialog = StaticPopupDialogs[name]
-    assert(dialog and type(dialog.OnAccept) == "function" and type(dialog.OnCancel) == "function")
-    state.prompts[#state.prompts + 1] = { name = name, dialog = dialog }
-    return env.widget(UIParent)
+-- Capture the actual APR prompt so the answers go through its buttons.
+local createQuestion = APR.questionDialog.CreateQuestionPopup
+function APR.questionDialog:CreateQuestionPopup(name, ...)
+    local frame = createQuestion(self, name, ...)
+    assert(frame:IsShown() and type(frame.onAccept) == "function" and type(frame.onCancel) == "function")
+    state.prompts[#state.prompts + 1] = { name = name, frame = frame }
+    return frame
 end
-APR.StyleStaticPopup = noop
 
 local event = { tag = "instance_contract", callback = function() state.dispatched = state.dispatched + 1 end }
 local function emit()
@@ -173,7 +170,7 @@ selectStep(1)
 emit()
 assert(character.instanceUiPromptShown and #state.prompts == 1)
 local prompt = state.prompts[1]
-assert(prompt.name == "APR_INSTANCE_UI_PREFERENCE" and type(prompt.dialog.text) == "string" and #prompt.dialog.text > 0)
+assert(prompt.name == "APR_INSTANCE_UI_PREFERENCE" and #prompt.frame.text:GetText() > 0)
 for _ = 1, 50 do
     emit()
 end
@@ -183,7 +180,7 @@ assert(#state.prompts == 1, "Repeated instance/group events share the one charac
 -- that originally opened the prompt. The instance override remains authoritative.
 selectStep(2)
 emit()
-prompt.dialog.OnCancel()
+prompt.frame.cancel.scripts.OnClick(prompt.frame.cancel)
 assert(profile.forceHideUiInPartyRaid == true)
 drain()
 panels(true, true, true)
@@ -218,7 +215,8 @@ APRData[APR.PlayerID] = { contract = 1, BonusSkips = {}, WantedQuestList = {} }
 APRCustomPath[APR.PlayerID], APRZoneCompleted[APR.PlayerID] = { "Synthetic instance guide" }, {}
 emit()
 assert(character.instanceUiPromptShown and secondCharacter.instanceUiPromptShown and #state.prompts == 2)
-state.prompts[2].dialog.OnAccept()
+local reply = state.prompts[2].frame.accept
+reply.scripts.OnClick(reply)
 assert(profile.forceHideUiInPartyRaid == false)
 drain()
 panels(true, true, true)

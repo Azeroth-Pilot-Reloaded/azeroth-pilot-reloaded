@@ -51,7 +51,13 @@ dofile("APR-Core/ui/foundations/Widgets.lua")
 dofile("APR-Core/ui/route/QuestionPopUp.lua")
 APR.settings.profile.uiTheme = "modern"
 CONFIRM_CONTINUE, OKAY = "Continue?", "OK"
-StaticPopupDialogs = {}
+UISpecialFrames = {}
+tinsert = table.insert
+local function rejectNativePopup()
+    error("APR dialogs must not touch Blizzard's shared popup state")
+end
+StaticPopup_Show, StaticPopup_Hide = rejectNativePopup, rejectNativePopup
+StaticPopupDialogs = setmetatable({}, { __index = rejectNativePopup, __newindex = rejectNativePopup })
 local popup = CreateFrame("Frame", "TestSharedPopup", UIParent)
 popup:SetSize(380, 90)
 popup:SetFrameLevel(0)
@@ -72,42 +78,39 @@ end
 popup.editBox = CreateFrame("EditBox", nil, popup)
 popup.editBox:SetFont("edit.ttf", 12, "")
 popup:Hide()
-function StaticPopup_Hide(name)
-    if popup.which == name then popup:Hide() end
-end
-function StaticPopup_Show(name)
-    local definition = StaticPopupDialogs[name]
-    popup.which = name
+local function showShared(text, acceptText, cancelText)
     popup:SetHeight(90)
-    APR:GetPopupText(popup):SetText(definition.text)
+    APR:GetPopupText(popup):SetText(text)
     local buttons = APR:GetPopupButtons(popup)
-    buttons[1]:SetText(definition.button1)
-    buttons[2]:SetText(definition.button2 or "")
-    buttons[2]:SetShown(definition.button2 ~= nil)
+    buttons[1]:SetText(acceptText)
+    buttons[2]:SetText(cancelText or "")
+    buttons[2]:SetShown(cancelText ~= nil)
     local box = popup.editBox or popup.EditBox
-    box:SetShown(definition.hasEditBox == 1)
+    box:Hide()
     popup:Show()
-    if definition.OnShow then definition.OnShow(popup) end
-    return popup
+    APR:StyleStaticPopup(popup)
 end
 local accepted, cancelled = 0, 0
 local accept = function() accepted = accepted + 1 end
 local cancel = function() cancelled = cancelled + 1 end
 local function click(index)
-    local definition = StaticPopupDialogs[popup.which]
-    local callback = index == 1 and definition.OnAccept or definition.OnCancel
+    local button = APR:GetPopupButtons(popup)[index]
+    local callback = button.scripts.OnClick
     popup:Hide()
-    if callback then callback(popup) end
+    callback()
 end
-APR.questionDialog:CreateQuestionPopup("DISABLE", "Disable APR?", accept, cancel, "Disable", "Cancel")
-assert(popup:GetFrameStrata() == "FULLSCREEN_DIALOG", "Native APR questions stay above the DIALOG workspace")
-APR:StyleStaticPopup(popup)
-assert(popup.aprPopupChrome.background:GetFrameStrata() == popup:GetFrameStrata(),
-    "The sibling popup backdrop is elevated together with its text and buttons")
+popup.button1:SetScript("OnClick", accept)
+popup.button2:SetScript("OnClick", cancel)
+showShared("Disable APR?", "Disable", "Cancel")
+assert(popup:GetFrameStrata() == "FULLSCREEN_DIALOG", "Skinned settings confirmations stay above the workspace")
+assert(
+    popup.aprPopupChrome.background:GetFrameStrata() == popup:GetFrameStrata(),
+    "The sibling popup backdrop is elevated together with its text and buttons"
+)
 assert(popup.aprPopupChrome.background:GetBackdrop().edgeSize == 8 and popup.borderArt:GetAlpha() == 0)
 assert(popup.button1:GetNormalTexture():GetAlpha() == 0 and popup.button1:GetHeight() == 30)
 assert(
-    StaticPopupDialogs.DISABLE.OnAccept == accept and StaticPopupDialogs.DISABLE.OnCancel == cancel,
+    popup.button1.scripts.OnClick == accept and popup.button2.scripts.OnClick == cancel,
     "Theme chrome never replaces native action handlers"
 )
 assert(popup.button1:GetFontString():GetText() == "Disable")
@@ -150,53 +153,31 @@ assert(not popup.aprPopupChrome.background:IsShown(), "A foreign popup hover can
 popup:Hide()
 
 popup:SetFrameStrata("HIGH")
-APR.questionDialog:CreateMessagePopup("Synthetic message")
-assert(popup:GetFrameStrata() == "FULLSCREEN_DIALOG", "Informational messages also appear above the workspace")
+showShared("Synthetic message", "OK")
+assert(popup:GetFrameStrata() == "FULLSCREEN_DIALOG")
 popup:Hide()
 assert(popup:GetFrameStrata() == "HIGH", "Shared frames restore each showing's original strata for other addons")
 popup:SetFrameStrata("DIALOG")
 
-APR.questionDialog:CreateQuestionPopup("DISABLE", "Disable APR?", accept, cancel)
+showShared("Disable APR?", "Disable", "Cancel")
 click(1)
 assert(accepted == 1 and cancelled == 1)
 local frames, fonts = env.frames(), env.fonts()
 for _ = 1, 50 do
-    APR.questionDialog:CreateQuestionPopup("DISABLE", "Disable APR?", accept, cancel)
+    showShared("Disable APR?", "Disable", "Cancel")
     popup:Hide()
 end
 assert(env.frames() == frames and env.fonts() == fonts, "Shared popup decoration reuses its controls")
-APR.questionDialog:CreateQuestionPopup("LOCKED", "Continue?", accept, cancel, nil, nil, false)
-assert(not StaticPopupDialogs.LOCKED.hideOnEscape)
-popup:Hide()
-APR.questionDialog:CreateMandatoryAction("Read this instruction", accept)
-assert(popup:GetFrameStrata() == "FULLSCREEN_DIALOG")
-assert(
-    not StaticPopupDialogs.MANDATORY_DIALOG.hideOnEscape
-        and StaticPopupDialogs.MANDATORY_DIALOG.notClosableByLogout
-        and StaticPopupDialogs.MANDATORY_DIALOG.noCancelOnReuse
-        and not popup.button2:IsShown()
-)
-click(1)
-assert(accepted == 2)
-APR.questionDialog:CreateEditBoxPopup("Copy link", "Close", "https://example.com")
-assert(popup:GetFrameStrata() == "FULLSCREEN_DIALOG")
-assert(
-    popup.editBox:GetText() == "https://example.com"
-        and popup.editBox:HasFocus()
-        and popup.editBox.selection[2] == #"https://example.com",
-    "Copy dialogs keep editable text and selection"
-)
-popup:Hide()
 env.setCombat(true)
-APR.questionDialog:CreateQuestionPopup("COMBAT", "Continue?", accept, cancel)
+showShared("Continue?", "Accept", "Cancel")
 assert(popup:GetFrameStrata() == "FULLSCREEN_DIALOG", "Combat does not leave the question behind the workspace")
 assert(
-    not popup.aprPopupChrome.background:IsShown() and StaticPopupDialogs.COMBAT.OnAccept == accept,
+    not popup.aprPopupChrome.background:IsShown() and popup.button1.scripts.OnClick == accept,
     "Combat defers chrome without disabling confirmation actions"
 )
 click(1)
 env.setCombat(false)
-assert(accepted == 3)
+assert(accepted == 2)
 
 -- Current Retail exposes capitalized text and buttons nested inside a layout container.
 popup.Text, popup.EditBox = popup.text, popup.editBox
@@ -208,7 +189,7 @@ end
 popup.text, popup.editBox, popup.button1, popup.button2 = nil, nil, nil, nil
 function popup:GetTextFontString() return self.Text end
 function popup:GetButton(index) return self.ButtonContainer.Buttons[index] end
-APR.questionDialog:CreateQuestionPopup("RETAIL", "Disable APR?", accept, cancel, "Disable", "Cancel")
+showShared("Disable APR?", "Disable", "Cancel")
 local buttons = APR:GetPopupButtons(popup)
 assert(
     APR.textStyleRegistry[popup.Text]
@@ -228,7 +209,7 @@ assert(
 click(2)
 assert(cancelled == 2 and popup:GetFrameLevel() == 0)
 APR.settings.profile.uiTheme = "wow"
-APR.questionDialog:CreateQuestionPopup("COMPACT", "Disable APR?", accept, cancel, "Disable", "Cancel")
+showShared("Disable APR?", "Disable", "Cancel")
 assert(
     buttons[1]:GetHeight() == 21 and buttons[1]:GetNormalTexture():GetAlpha() == 1,
     "WoW keeps the compact native red buttons"
@@ -239,7 +220,76 @@ assert(
 )
 assert(not popup.aprPopupChrome.buttons[buttons[1]].background:IsShown())
 click(1)
-assert(accepted == 4 and popup:GetHeight() == 90 and buttons[1]:GetFontString():GetFont() == "button.ttf")
+assert(accepted == 3 and popup:GetHeight() == 90 and buttons[1]:GetFontString():GetFont() == "button.ttf")
+
+-- Keep a foreign native popup open while exercising every APR dialog type.
+popup:Show()
+accepted, cancelled = 0, 0
+local dialog = APR.questionDialog
+local gamepadEnabled, gamepadBack = false, {}
+APR.Gamepad = {
+    IsEnabled = function() return gamepadEnabled end,
+    RegisterWindow = function(_, frame, isPopup, close)
+        assert(isPopup)
+        gamepadBack[frame] = close
+    end,
+    Refresh = function() end,
+}
+local function escape()
+    for _, name in ipairs(UISpecialFrames) do
+        local frame = _G[name]
+        if frame:IsShown() then frame:Hide() end
+    end
+end
+local normal = dialog:CreateQuestionPopup("APR_TEST_QUESTION", "Continue?", accept, cancel, "Yes", "No")
+assert(normal:GetFrameStrata() == "FULLSCREEN_DIALOG" and normal:IsShown())
+assert(normal.accept:GetText() == "Yes" and normal.cancel:GetText() == "No")
+normal.cancel.scripts.OnClick(normal.cancel)
+assert(accepted == 0 and cancelled == 1 and not normal:IsShown())
+assert(dialog:CreateQuestionPopup("APR_TEST_QUESTION", "Continue?", accept, cancel) == normal)
+escape()
+assert(cancelled == 2 and not normal:IsShown())
+
+env.setCombat(true)
+local locked = dialog:CreateQuestionPopup("APR_TEST_LOCKED", "Stay open?", accept, cancel, nil, nil, false)
+escape()
+assert(locked:IsShown() and cancelled == 2)
+locked.accept.scripts.OnClick(locked.accept)
+env.setCombat(false)
+assert(accepted == 1 and not locked:IsShown())
+local mandatory = dialog:CreateMandatoryAction("Read this instruction", accept)
+assert(mandatory == locked and mandatory.alert:IsShown() and not mandatory.cancel:IsShown())
+local message = dialog:CreateMessagePopup("An informational message")
+assert(message == normal and not message.alert:IsShown() and not message.cancel:IsShown())
+local _, anchor = mandatory:GetPoint()
+assert(anchor == message, "Concurrent prompts stay separately reachable")
+gamepadBack[mandatory]()
+assert(mandatory:IsShown(), "Controller Back cannot dismiss a required action")
+escape()
+assert(mandatory:IsShown() and not message:IsShown())
+local _, newAnchor = mandatory:GetPoint()
+assert(newAnchor == UIParent, "Closing one prompt repositions the remaining one")
+mandatory.accept.scripts.OnClick(mandatory.accept)
+assert(accepted == 2)
+
+local edit = dialog:CreateEditBoxPopup("Copy link", "Close", "https://example.com")
+assert(edit == normal and edit.editBox:IsShown() and edit.editBox:HasFocus())
+assert(edit.editBox:GetText() == "https://example.com" and edit.editBox.selection[2] == #"https://example.com")
+edit.editBox.scripts.OnEscapePressed()
+assert(not edit:IsShown() and not edit.editBox:HasFocus())
+gamepadEnabled = true
+local controllerEdit = dialog:CreateEditBoxPopup("Copy link", "Close", "https://example.com")
+assert(not controllerEdit.editBox:HasFocus(), "Opening the dialog does not launch the native virtual keyboard")
+gamepadBack[controllerEdit]()
+assert(not controllerEdit:IsShown())
+gamepadEnabled = false
+frames, fonts = env.frames(), env.fonts()
+for _ = 1, 50 do
+    dialog:CreateQuestionPopup("APR_TEST_QUESTION", "Continue?", accept, cancel)
+    dialog:HideQuestionPopup("APR_TEST_QUESTION")
+end
+assert(env.frames() == frames and env.fonts() == fonts and cancelled == 2)
+assert(popup:IsShown() and popup:GetFrameStrata() == "DIALOG" and next(StaticPopupDialogs) == nil)
 print(
-    "Confirmations: theme chrome, callbacks, custom labels, shared-frame restoration, reuse, mandatory flags and combat passed"
+    "Confirmations: shared settings chrome, private APR frames, callbacks, reuse, mandatory actions and combat passed"
 )

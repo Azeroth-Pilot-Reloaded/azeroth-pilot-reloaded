@@ -68,7 +68,7 @@ for _, client in ipairs({ "retail", "forever" }) do
         error("Refreshes must settle")
     end
     function StaticPopup_OnHide() end
-    function StaticPopup_Hide() scalePrompt = nil end
+    function APR.questionDialog:HideQuestionPopup() scalePrompt = nil end
     function hooksecurefunc(name, callback)
         local original = _G[name]
         _G[name] = function(...) original(...); callback(...) end

@@ -288,6 +288,200 @@ ShowRoutePage = --[[APR_DIAG]]
 ---------------------------------------------------------------------------------------
 --------------------------- Dialog for some actions xD --------------------------------
 ---------------------------------------------------------------------------------------
+local activeDialogs, dialogFrames = {}, {}
+
+local function PositionQuestionDialogs()
+    local previous
+    for _, frame in ipairs(dialogFrames) do
+        if frame.dialogName then
+            frame:ClearAllPoints()
+            if previous then
+                frame:SetPoint("TOP", previous, "BOTTOM", 0, -8)
+            else
+                frame:SetPoint("TOP", UIParent, "TOP", 0, -135)
+            end
+            previous = frame
+        end
+    end
+end--[[APR_DIAG]]
+PositionQuestionDialogs =
+    APRTrace("APR-Core/ui/route/QuestionPopUp.lua:288:PositionQuestionDialogs#13", PositionQuestionDialogs)--[[/APR_DIAG]]
+
+local function CloseQuestionDialog(frame, callback)
+    local dialogName = frame.dialogName
+    if not dialogName then return end
+    activeDialogs[dialogName] = nil
+    frame.dialogName, frame.onAccept, frame.onCancel = nil, nil, nil
+    frame.editBox:ClearFocus()
+    if frame:IsShown() then frame:Hide() end
+    PositionQuestionDialogs()
+    if callback then callback(frame, nil, "clicked") end
+end--[[APR_DIAG]]
+CloseQuestionDialog = APRTrace("APR-Core/ui/route/QuestionPopUp.lua:303:CloseQuestionDialog#14", CloseQuestionDialog)--[[/APR_DIAG]]
+
+local function LayoutQuestionDialog(frame)
+    local height = frame.text:GetStringHeight() + 48
+    local buttonHeight = frame.accept:GetFontString():GetStringHeight() + 12
+    if frame.cancel:IsShown() then
+        buttonHeight = math.max(buttonHeight, frame.cancel:GetFontString():GetStringHeight() + 12)
+    end
+    buttonHeight = math.max(24, buttonHeight)
+    frame.accept:SetHeight(buttonHeight)
+    frame.cancel:SetHeight(buttonHeight)
+    frame:SetHeight(height + buttonHeight + (frame.editBox:IsShown() and 34 or 0))
+end--[[APR_DIAG]]
+LayoutQuestionDialog = APRTrace("APR-Core/ui/route/QuestionPopUp.lua:314:LayoutQuestionDialog#15", LayoutQuestionDialog)--[[/APR_DIAG]]
+
+local function CreateQuestionDialog(escapeCloses)
+    local UI = APR.UI
+    local frame = UI:Panel(UIParent, "window", "library", nil, { nativeWoW = true })
+    frame:Hide()
+    local name = "APRQuestionPopup" .. (#dialogFrames + 1)
+    _G[name] = frame
+    frame.escapeCloses = escapeCloses
+    frame:SetWidth(380)
+    frame:SetFrameStrata("FULLSCREEN_DIALOG")
+    frame:SetToplevel(true)
+    frame:SetClampedToScreen(true)
+    frame:EnableMouse(true)
+
+    frame.text = UI:Label(frame, "", 12)
+    frame.text:SetJustifyH("CENTER")
+    frame.text:SetWordWrap(true)
+
+    frame.alert = frame:CreateTexture(nil, "ARTWORK")
+    frame.alert:SetSize(24, 24)
+    frame.alert:SetPoint("TOPLEFT", 16, -16)
+    frame.alert:SetTexture("Interface\\DialogFrame\\UI-Dialog-Icon-AlertNew")
+
+    local editBox = CreateFrame("EditBox", nil, frame, "BackdropTemplate")
+    editBox:SetSize(275, 26)
+    editBox:SetPoint("TOP", frame.text, "BOTTOM", 0, -8)
+    editBox:SetAutoFocus(false)
+    editBox:SetFontObject(GameFontHighlight)
+    editBox:SetTextInsets(8, 8, 0, 0)
+    editBox:SetScript(
+        "OnEscapePressed", --[[APR_DIAG]]
+        APRTrace(
+            "APR-Core/ui/route/QuestionPopUp.lua:354:callback#17", --[[/APR_DIAG]]
+            function() CloseQuestionDialog(frame, frame.onCancel) end --[[APR_DIAG]]
+        ) --[[/APR_DIAG]]
+    )
+    APR:RegisterSkinTarget(editBox, "editbox", { themeSurface = true })
+    APR:RegisterFontString(editBox, "general", { role = "base" })
+    frame.editBox = editBox
+
+    frame.accept = UI:Button(
+        frame,
+        "",
+        150, --[[APR_DIAG]]
+        APRTrace(
+            "APR-Core/ui/route/QuestionPopUp.lua:359:callback#18", --[[/APR_DIAG]]
+            function()
+                CloseQuestionDialog(frame, frame.onAccept)
+            end --[[APR_DIAG]]
+        ) --[[/APR_DIAG]],
+        nil,
+        nil,
+        { nativeWoW = true }
+    )
+    frame.cancel = UI:Button(
+        frame,
+        "",
+        150, --[[APR_DIAG]]
+        APRTrace(
+            "APR-Core/ui/route/QuestionPopUp.lua:362:callback#19", --[[/APR_DIAG]]
+            function()
+                CloseQuestionDialog(frame, frame.onCancel)
+            end --[[APR_DIAG]]
+        ) --[[/APR_DIAG]],
+        nil,
+        nil,
+        { nativeWoW = true }
+    )
+    frame.accept:GetFontString():SetWordWrap(true)
+    frame.cancel:GetFontString():SetWordWrap(true)
+    frame.cancel:SetPoint("BOTTOM", frame, "BOTTOM", 81, 14)
+    for _, region in ipairs({ frame.text, frame.accept:GetFontString(), frame.cancel:GetFontString() }) do
+        APR:RegisterFontString(region, "general", {
+            role = region == frame.accept:GetFontString() and "accent" or "base",
+            themeAccent = true,
+            --[[APR_DIAG]]
+            onApplied = APRTrace("APR-Core/ui/route/QuestionPopUp.lua:372:callback#20", --[[/APR_DIAG]] function()
+                if frame:IsShown() then LayoutQuestionDialog(frame) end
+            end--[[APR_DIAG]]) --[[/APR_DIAG]],
+        })
+    end
+    frame:SetScript(
+        "OnHide", --[[APR_DIAG]]
+        APRTrace("APR-Core/ui/route/QuestionPopUp.lua:375:callback#21", --[[/APR_DIAG]] function()
+            if not frame:IsShown() then CloseQuestionDialog(frame, frame.onCancel) end
+        end--[[APR_DIAG]]) --[[/APR_DIAG]]
+    )
+    if escapeCloses then APR:RegisterUiSpecialFrame(name) end
+    if APR.Gamepad then
+        APR.Gamepad:RegisterWindow(
+            frame,
+            true, --[[APR_DIAG]]
+            APRTrace("APR-Core/ui/route/QuestionPopUp.lua:380:callback#22", --[[/APR_DIAG]] function()
+                if escapeCloses then CloseQuestionDialog(frame, frame.onCancel) end
+            end--[[APR_DIAG]]) --[[/APR_DIAG]]
+        )
+    end
+    dialogFrames[#dialogFrames + 1] = frame
+    return frame
+end--[[APR_DIAG]]
+CreateQuestionDialog = APRTrace("APR-Core/ui/route/QuestionPopUp.lua:326:CreateQuestionDialog#16", CreateQuestionDialog)--[[/APR_DIAG]]
+
+function APR.questionDialog:HideQuestionPopup(dialogName)
+    local frame = activeDialogs[dialogName]
+    if frame then CloseQuestionDialog(frame) end
+end--[[APR_DIAG]]
+APR.questionDialog.HideQuestionPopup = APRTrace(
+    "APR-Core/ui/route/QuestionPopUp.lua:388:APR.questionDialog:HideQuestionPopup#23",
+    APR.questionDialog.HideQuestionPopup
+)--[[/APR_DIAG]]
+
+local function ShowQuestionDialog(dialogName, settings)
+    -- Guild setup scans Blizzard's shown static popups before calling protected APIs.
+    -- Keep APR dialogs out of that shared list and leave its native frames untouched.
+    APR.questionDialog:HideQuestionPopup(dialogName)
+    local frame
+    for _, candidate in ipairs(dialogFrames) do
+        if not candidate.dialogName and candidate.escapeCloses == settings.escapeCloses then
+            frame = candidate
+            break
+        end
+    end
+    frame = frame or CreateQuestionDialog(settings.escapeCloses)
+    activeDialogs[dialogName] = frame
+    frame.dialogName = dialogName
+    frame.onAccept, frame.onCancel = settings.onAccept, settings.onCancel
+
+    frame.text:ClearAllPoints()
+    frame.text:SetPoint("TOPLEFT", settings.alert and 46 or 20, -20)
+    frame.text:SetPoint("TOPRIGHT", settings.alert and -46 or -20, -20)
+    frame.text:SetText(settings.text or CONFIRM_CONTINUE)
+    frame.alert:SetShown(settings.alert == true)
+    frame.accept:SetText(settings.acceptText)
+    frame.cancel:SetText(settings.cancelText or "")
+    frame.cancel:SetShown(settings.cancelText ~= nil)
+    frame.accept:ClearAllPoints()
+    frame.accept:SetPoint("BOTTOM", frame, "BOTTOM", settings.cancelText and -81 or 0, 14)
+    frame.editBox:SetText(settings.editText or "")
+    frame.editBox:SetShown(settings.editText ~= nil)
+    LayoutQuestionDialog(frame)
+    PositionQuestionDialogs()
+    frame:Show()
+    frame:Raise()
+    if settings.editText and (not APR.Gamepad or not APR.Gamepad:IsEnabled()) then
+        frame.editBox:SetFocus()
+        frame.editBox:HighlightText()
+    end
+    return frame
+end--[[APR_DIAG]]
+ShowQuestionDialog = APRTrace("APR-Core/ui/route/QuestionPopUp.lua:393:ShowQuestionDialog#24", ShowQuestionDialog)--[[/APR_DIAG]]
+
 function APR.questionDialog:CreateQuestionPopup(
     dialogName,
     text,
@@ -297,97 +491,56 @@ function APR.questionDialog:CreateQuestionPopup(
     cancelButtonText,
     hideOnEscape
 )
-    dialogName = dialogName or "QUESTION_DIALOG"
-    StaticPopup_Hide(dialogName)
-
-    StaticPopupDialogs[dialogName] = {
-        text = text or CONFIRM_CONTINUE,
-        button1 = acceptButtonText or ACCEPT or "YES",
-        button2 = cancelButtonText or CANCEL or "YES",
-        OnAccept = onAcceptFunction,
-        OnCancel = onCancelFunction,
-        timeout = 0,
-        whileDead = true,
-        hideOnEscape = hideOnEscape ~= false,
-    }
-
-    APR:StyleStaticPopup(StaticPopup_Show(dialogName))
+    return ShowQuestionDialog(dialogName or "QUESTION_DIALOG", {
+        text = text,
+        acceptText = acceptButtonText or ACCEPT or "YES",
+        cancelText = cancelButtonText or CANCEL or "YES",
+        onAccept = onAcceptFunction,
+        onCancel = onCancelFunction,
+        escapeCloses = hideOnEscape ~= false,
+    })
 end--[[APR_DIAG]]
 APR.questionDialog.CreateQuestionPopup = APRTrace(
-    "APR-Core/ui/route/QuestionPopUp.lua:256:APR.questionDialog:CreateQuestionPopup#13",
+    "APR-Core/ui/route/QuestionPopUp.lua:432:APR.questionDialog:CreateQuestionPopup#25",
     APR.questionDialog.CreateQuestionPopup
 )--[[/APR_DIAG]]
 
 function APR.questionDialog:CreateMessagePopup(text, closeButtonText)
-    local dialogName = "MESSAGE_DIALOG"
-    StaticPopupDialogs[dialogName] = {
-        text = text or CONFIRM_CONTINUE,
-        button1 = closeButtonText or OKAY or "YES",
-        timeout = 0,
-        whileDead = true,
-        hideOnEscape = true,
-    }
-
-    APR:StyleStaticPopup(StaticPopup_Show(dialogName))
+    return ShowQuestionDialog("MESSAGE_DIALOG", {
+        text = text,
+        acceptText = closeButtonText or OKAY or "YES",
+        escapeCloses = true,
+    })
 end--[[APR_DIAG]]
 APR.questionDialog.CreateMessagePopup = APRTrace(
-    "APR-Core/ui/route/QuestionPopUp.lua:275:APR.questionDialog:CreateMessagePopup#14",
+    "APR-Core/ui/route/QuestionPopUp.lua:451:APR.questionDialog:CreateMessagePopup#26",
     APR.questionDialog.CreateMessagePopup
 )--[[/APR_DIAG]]
 
 function APR.questionDialog:CreateMandatoryAction(text, onAcceptFunction)
-    local dialogName = "MANDATORY_DIALOG"
-    StaticPopupDialogs[dialogName] = {
-        text = text or CONFIRM_CONTINUE,
-        button1 = OKAY or "YES",
-        OnAccept = onAcceptFunction,
-        timeout = 0,
-        whileDead = true,
-        hideOnEscape = false,
-        showAlert = true,
-        notClosableByLogout = true,
-        noCancelOnReuse = true,
-    }
-
-    APR:StyleStaticPopup(StaticPopup_Show(dialogName))
+    return ShowQuestionDialog("MANDATORY_DIALOG", {
+        text = text,
+        acceptText = OKAY or "YES",
+        onAccept = onAcceptFunction,
+        alert = true,
+        escapeCloses = false,
+    })
 end--[[APR_DIAG]]
 APR.questionDialog.CreateMandatoryAction = APRTrace(
-    "APR-Core/ui/route/QuestionPopUp.lua:288:APR.questionDialog:CreateMandatoryAction#15",
+    "APR-Core/ui/route/QuestionPopUp.lua:459:APR.questionDialog:CreateMandatoryAction#27",
     APR.questionDialog.CreateMandatoryAction
 )--[[/APR_DIAG]]
 
 function APR.questionDialog:CreateEditBoxPopup(text, closeButtonText, editBoxText)
-    local dialogName = "EDITBOX_DIALOG"
-    StaticPopupDialogs[dialogName] = {
+    return ShowQuestionDialog("EDITBOX_DIALOG", {
         text = text or "General Kenobi",
-        hasEditBox = 1,
-        button1 = closeButtonText or OKAY or "YES",
-        --[[APR_DIAG]]
-        OnShow = APRTrace("APR-Core/ui/route/QuestionPopUp.lua:311:callback#17", --[[/APR_DIAG]] function(self)
-            if editBoxText then
-                local box = self.editBox or self.EditBox or (self:GetName() and _G[self:GetName() .. "EditBox"])
-                if box then
-                    box:SetWidth(275)
-                    box:SetText(editBoxText)
-                    box:SetFocus()
-                    box:HighlightText()
-                end
-            end
-        end--[[APR_DIAG]]) --[[/APR_DIAG]],
-        --[[APR_DIAG]]
-        EditBoxOnEscapePressed = APRTrace(
-            "APR-Core/ui/route/QuestionPopUp.lua:322:callback#18", --[[/APR_DIAG]]
-            function(self) self:GetParent():Hide() end --[[APR_DIAG]]
-        ) --[[/APR_DIAG]],
-        timeout = 0,
-        whileDead = true,
-        hideOnEscape = true,
-    }
-
-    APR:StyleStaticPopup(StaticPopup_Show(dialogName))
+        acceptText = closeButtonText or OKAY or "YES",
+        editText = editBoxText or "",
+        escapeCloses = true,
+    })
 end--[[APR_DIAG]]
 APR.questionDialog.CreateEditBoxPopup = APRTrace(
-    "APR-Core/ui/route/QuestionPopUp.lua:305:APR.questionDialog:CreateEditBoxPopup#16",
+    "APR-Core/ui/route/QuestionPopUp.lua:469:APR.questionDialog:CreateEditBoxPopup#28",
     APR.questionDialog.CreateEditBoxPopup
 )--[[/APR_DIAG]]
 

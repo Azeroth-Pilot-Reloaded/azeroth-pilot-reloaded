@@ -519,6 +519,7 @@ function PawnGetSingleValueFromItem(item, name)
     return value + 999, value -- APR must use unenchanted values for both compared items.
 end
 APR.questionDialog = {
+    HideQuestionPopup = function() popup = nil end,
     CreateQuestionPopup = function(_, _, _, accept, cancel)
         popup = { accept = accept, cancel = cancel }
     end,

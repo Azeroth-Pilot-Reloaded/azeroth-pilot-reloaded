@@ -63,6 +63,12 @@ function env.methods:RegisterUnitEvent(event, unit)
     self.units[event] = unit
 end
 function env.methods:UnregisterAllEvents() self.events = {} end
+local hide = env.methods.Hide
+function env.methods:Hide()
+    local shown = self:IsShown()
+    hide(self)
+    if shown and self.scripts.OnHide then self.scripts.OnHide(self) end
+end
 C_Timer = {
     NewTimer = function(delay, callback)
         local timer = { due = H.time + delay, callback = callback, Cancel = function(self) self.cancelled = true end }
@@ -211,6 +217,9 @@ dofile("APR-Core/features/questing/StepRenderer.lua")
 dofile("APR-Core/features/questing/QuestCache.lua")
 dofile("APR-Core/features/questing/QuestHandler.lua")
 dofile("APR-Core/features/questing/RouteSuggestions.lua")
+dofile("APR-Core/integrations/appearance/SkinRegistry.lua")
+dofile("APR-Core/ui/foundations/Widgets.lua")
+UISpecialFrames = {}
 dofile("APR-Core/ui/route/QuestionPopUp.lua")
 dofile("APR-Core/ui/route/FillersFrame.lua")
 dofile("APR-Core/core/Event.lua")
