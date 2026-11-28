@@ -167,8 +167,10 @@ function nav:GetWalkingSpeedModel(start, threshold)
         end
         local speed = sky and math.max(walkSpeed, Constants.SKYRIDING_SPEED) or Constants.STEADY_FLIGHT_SPEED
         if airborne and not sky and GetUnitSpeed then
-            local _, _, flying = GetUnitSpeed("player")
-            if ReadableLocationValue(flying) and type(flying) == "number" and flying > 0 then speed = flying end
+            local _, _, flightSpeed = GetUnitSpeed("player")
+            if ReadableLocationValue(flightSpeed) and type(flightSpeed) == "number" and flightSpeed > 0 then
+                speed = flightSpeed
+            end
         end
         local function canFlyAt(point)
             return not (point.indoors or point.isInstance or point.floor or point.accessKey or point.noAutoconnect)

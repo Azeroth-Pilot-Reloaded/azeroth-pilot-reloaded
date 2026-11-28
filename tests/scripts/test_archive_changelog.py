@@ -5,12 +5,13 @@ from email.parser import BytesParser
 from email.policy import default as email_policy
 import io
 import json
-import os
 from pathlib import Path
 import sys
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
+
+from tests.scripts import patch_environment
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".github/scripts"))
 import archive_changelog as script
@@ -102,7 +103,7 @@ class ArchiveChangelogTests(unittest.TestCase):
                 raise error
             return replace(source, target)
 
-        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"CF_API_KEY": "test"}), patch.object(script, "CurseForge", return_value=api), patch.object(Path, "replace", autospec=True, side_effect=lock_upload_checkpoint), patch.object(script.time, "sleep"), contextlib.redirect_stdout(io.StringIO()):
+        with tempfile.TemporaryDirectory() as directory, patch_environment(CF_API_KEY="test"), patch.object(script, "CurseForge", return_value=api), patch.object(Path, "replace", autospec=True, side_effect=lock_upload_checkpoint), patch.object(script.time, "sleep"), contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(script.main(["--locales", "frFR", "--backup-dir", directory]), 1)
             backup = json.loads(next(Path(directory).glob("*.json")).read_text(encoding="utf-8"))
             pending = json.loads(next(Path(directory).glob("*.json.tmp")).read_text(encoding="utf-8"))
@@ -292,7 +293,7 @@ v6.7.1
                     upload(locale, values)
                 api.upload = assert_backed_up
                 args = ["--locales", "frFR", "--backup-dir", directory] + flags
-                with patch.dict(os.environ, {"CF_API_KEY": "test-token"}), patch.object(script, "CurseForge", return_value=api), contextlib.redirect_stdout(io.StringIO()):
+                with patch_environment(CF_API_KEY="test-token"), patch.object(script, "CurseForge", return_value=api), contextlib.redirect_stdout(io.StringIO()):
                     self.assertEqual(script.main(args), 0)
                 self.assertEqual(len(api.uploads), 2 if apply else 0)
                 self.assertEqual(api.values["frFR"]["New Changelog"], "" if apply else release("6.8.0"))
@@ -309,7 +310,7 @@ v6.7.1
 
     def test_all_locales_are_validated_before_any_upload(self):
         api = MemoryAPI({"enUS": {"New Changelog": release("6.8.0")}, "frFR": {"New Changelog": "Invalid"}})
-        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"CF_API_KEY": "test-token"}), patch.object(script, "CurseForge", return_value=api), contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        with tempfile.TemporaryDirectory() as directory, patch_environment(CF_API_KEY="test-token"), patch.object(script, "CurseForge", return_value=api), contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(script.main(["--apply", "--locales", "enUS,frFR", "--backup-dir", directory]), 1)
         self.assertEqual(api.uploads, [])
 
@@ -401,7 +402,7 @@ v6.7.1
         export = api.export
         api.export = lambda locale: export(locale) if locale == "enUS" else (_ for _ in ()).throw(script.requests.ReadTimeout("slow"))
         output = io.StringIO()
-        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"CF_API_KEY": "test"}), patch.object(script, "CurseForge", return_value=api), contextlib.redirect_stdout(output):
+        with tempfile.TemporaryDirectory() as directory, patch_environment(CF_API_KEY="test"), patch.object(script, "CurseForge", return_value=api), contextlib.redirect_stdout(output):
             self.assertEqual(script.main(["--apply", "--locales", "enUS,frFR,deDE", "--backup-dir", directory]), 1)
             backup = json.loads(next(Path(directory).glob("*.json")).read_text(encoding="utf-8"))
             self.assertEqual(backup["phase"], "download")
@@ -425,7 +426,7 @@ v6.7.1
                 raise script.requests.ReadTimeout("final response lost")
             return export(locale)
         api.export = fail_final_verification
-        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"CF_API_KEY": "test"}), patch.object(script, "CurseForge", return_value=api), contextlib.redirect_stdout(io.StringIO()):
+        with tempfile.TemporaryDirectory() as directory, patch_environment(CF_API_KEY="test"), patch.object(script, "CurseForge", return_value=api), contextlib.redirect_stdout(io.StringIO()):
             args = ["--apply", "--locales", "frFR", "--backup-dir", directory]
             self.assertEqual(script.main(args), 1)
             backup = json.loads(next(Path(directory).glob("*.json")).read_text(encoding="utf-8"))
@@ -438,7 +439,7 @@ v6.7.1
         api = Mock()
         api.export.side_effect = KeyboardInterrupt()
         output = io.StringIO()
-        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"CF_API_KEY": "test"}), patch.object(script, "CurseForge", return_value=api), contextlib.redirect_stdout(output):
+        with tempfile.TemporaryDirectory() as directory, patch_environment(CF_API_KEY="test"), patch.object(script, "CurseForge", return_value=api), contextlib.redirect_stdout(output):
             self.assertEqual(script.main(["--apply", "--locales", "frFR", "--backup-dir", directory]), 130)
             backup = json.loads(next(Path(directory).glob("*.json")).read_text(encoding="utf-8"))
             self.assertEqual(backup["result"], "interrupted")

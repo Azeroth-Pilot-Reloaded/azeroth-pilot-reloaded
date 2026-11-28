@@ -117,7 +117,7 @@ class ReleaseDeliveryTests(unittest.TestCase):
             "DISCORD_WEBHOOK_URL": "https://example.invalid/webhook",
         }
         with (
-            patch.dict(os.environ, env, clear=True),
+            patch.object(os, "environ", env),
             patch.object(notification, "load_dotenv"),
             patch.object(sys, "argv", ["post_discord.py"]),
         ):

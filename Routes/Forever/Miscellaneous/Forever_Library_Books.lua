@@ -665,7 +665,7 @@ APR.RouteQuestStepList["Forever-Library-Books"] = {
         },
         {
             Note = { "FOREVER_MISC_LIBRARY_OPTIONAL_NECKLACE_QUEST", "UPSTAIRS" },
-            
+
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 48.94, 86.54),
             Range = 5,
             RaidIcon = { { npcID = 211033, questID = 78150 } },
@@ -1119,7 +1119,7 @@ APR.RouteQuestStepList["Forever-Library-Books"] = {
         },
         {
             Note = { "FOREVER_MISC_LIBRARY_OPTIONAL_RING_QUEST", "UPSTAIRS" },
-            
+
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 48.94, 86.54),
             Range = 5,
             RaidIcon = { { npcID = 211033, questID = 79536 } },
@@ -1450,7 +1450,7 @@ APR.RouteQuestStepList["Forever-Library-Books"] = {
         },
         {
             Note = { "FOREVER_MISC_LIBRARY_OPTIONAL_FINAL_REWARD_QUEST", "UPSTAIRS" },
-            
+
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 48.94, 86.54),
             Range = 5,
             RaidIcon = { { npcID = 211033, questID = 82208 } },

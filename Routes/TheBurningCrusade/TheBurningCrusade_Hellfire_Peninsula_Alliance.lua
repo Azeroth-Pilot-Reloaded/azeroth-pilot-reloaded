@@ -28,8 +28,8 @@ APR.RouteQuestStepList["84-BC-1-Alliance"] = {
             _index = 2,
         },
         {
-            Qpart = { [60120] = { 2 } },
             TakePortal = { mapID = 100, questID = 60120 },
+            Qpart = { [60120] = { 2 } },
             Coord = { x = 922.9, y = -248.1 },
             Range = 5,
             Zone = 101,
@@ -293,8 +293,8 @@ APR.RouteQuestStepList["84-BC-1-Alliance"] = {
         {
             Qpart = { [10484] = { 1 } },
             Coord = { x = 2223.9, y = -991.4 },
-            MapMarkers = { { x = 1978.2, y = -1004.5 } },
             Range = 30,
+            MapMarkers = { { x = 1978.2, y = -1004.5 } },
             Zone = 100,
             _index = 42,
         },
@@ -979,8 +979,8 @@ APR.RouteQuestStepList["84-BC-1-Alliance"] = {
         {
             Qpart = { [10629] = { 1 } },
             Coord = { x = 2890.2, y = 427.9 },
-            MapMarkers = { { x = 3026.4, y = 425 } },
             Button = { ["10629-1"] = 30803 },
+            MapMarkers = { { x = 3026.4, y = 425 } },
             Zone = 100,
             _index = 147,
         },

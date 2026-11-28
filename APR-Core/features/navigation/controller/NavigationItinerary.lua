@@ -410,9 +410,9 @@ function nav:Publish(result, context, generation)
             return
         end
     end
-    local service = APR.Services and APR.Services:GetStep()
-    local servicePolicyValid = not service
-        or service._mapWaypoint
+    local policyService = APR.Services and APR.Services:GetStep()
+    local servicePolicyValid = not policyService
+        or policyService._mapWaypoint
         or APR.NavigationData:IsServiceItineraryAllowed(self.queue, self.cursor, result)
     if
         self.recomputeKeepingPath
