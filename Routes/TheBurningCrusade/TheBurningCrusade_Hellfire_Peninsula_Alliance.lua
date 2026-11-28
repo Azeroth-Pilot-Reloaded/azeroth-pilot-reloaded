@@ -293,6 +293,7 @@ APR.RouteQuestStepList["84-BC-1-Alliance"] = {
         {
             Qpart = { [10484] = { 1 } },
             Coord = { x = 2223.9, y = -991.4 },
+            MapMarkers = { { x = 1978.2, y = -1004.5 } },
             Range = 30,
             Zone = 100,
             _index = 42,
