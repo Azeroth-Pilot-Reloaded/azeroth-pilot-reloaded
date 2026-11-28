@@ -1402,7 +1402,7 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-Second-Visit"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1443,
     conditions = { MinLevel = 40, Faction = "Horde" },
-    nextRoute = { "Forever-Horde-Tanaris-First-Visit" },
+    nextRoute = { "Forever-Horde-Tanaris-First-Visit", "Forever-Shared-Shendralas" },
     parallelSteps = {
         {
             repeatable = true,
