@@ -14,6 +14,8 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Shadowfang-Keep"] = {
         min = 20,
     },
     mapID = 1421,
+    nextRoute = { { route = "Forever-Horde-Southern-Barrens-Stonetalon", conditions = { Faction = "Horde" } } },
+    prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 8.5, conditions = { Faction = "Horde", MinLevel = 24, SkipForLvl = 30 } } },
     steps = {
         {
             PickUp = { 1013 },

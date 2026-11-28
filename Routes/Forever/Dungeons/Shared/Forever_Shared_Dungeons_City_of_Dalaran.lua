@@ -14,6 +14,8 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-City-of-Dalaran"] = {
         min = 28,
     },
     mapID = 1421,
+    nextRoute = { { route = "Forever-Horde-Thousand-Needles-Second-Visit", conditions = { Faction = "Horde" } } },
+    prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 10.5, conditions = { Faction = "Horde", MinLevel = 33, SkipForLvl = 36 } } },
     steps = {
         {
             PickUp = { 92432 },

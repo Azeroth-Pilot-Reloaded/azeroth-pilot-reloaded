@@ -14,6 +14,8 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Depths"] = {
         min = 52,
     },
     mapID = 1427,
+    nextRoute = { { route = "Forever-Horde-Western-Plaguelands", conditions = { Faction = "Horde" } } },
+    prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 32.5, conditions = { Faction = "Horde", MinLevel = 56, SkipForLvl = 58 } } },
     steps = {
         {
             PickUp = { 3441 },

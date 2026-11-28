@@ -14,6 +14,8 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Gnomeregan"] = {
         min = 29,
     },
     mapID = 1426,
+    nextRoute = { { route = "Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands", conditions = { Faction = "Horde" } } },
+    prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 9.5, conditions = { Faction = "Horde", MinLevel = 31, SkipForLvl = 39 } } },
     steps = {
         {
             PickUp = { 2841 },

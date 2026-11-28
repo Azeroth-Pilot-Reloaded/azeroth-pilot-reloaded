@@ -14,6 +14,8 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Razorfen-Downs"] = {
         min = 37,
     },
     mapID = 1413,
+    nextRoute = { { route = "Forever-Horde-Arathi-Highlands", conditions = { Faction = "Horde" } } },
+    prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 14.5, conditions = { Faction = "Horde", MinLevel = 38, SkipForLvl = 46 } } },
     steps = {
         {
             PickUp = { 3341 },
