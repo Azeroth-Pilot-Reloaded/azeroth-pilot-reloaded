@@ -1,7 +1,6 @@
 -- Delayed instance-preference replies belong to the profile and character that
 -- opened them. Invented routes exercise the real popup and protected panels.
 local env = dofile("tests/lua/addon_journey_quest_env.lua")
-local function noop() end
 local state = { inside = true, kind = "party", prompts = {}, refreshes = 0 }
 function IsInInstance() return state.inside, state.kind end
 APR.settings.db = { char = {} }
@@ -13,14 +12,13 @@ function APR:RefreshInstanceUIVisibility()
     state.refreshes = state.refreshes + 1
     return refresh(self)
 end
-StaticPopupDialogs = {}
-function StaticPopup_Hide() end
-function StaticPopup_Show(name)
-    local dialog = assert(StaticPopupDialogs[name])
-    state.prompts[#state.prompts + 1] = dialog
-    return env.widget(UIParent)
+local createQuestion = APR.questionDialog.CreateQuestionPopup
+function APR.questionDialog:CreateQuestionPopup(...)
+    local frame = createQuestion(self, ...)
+    assert(frame:IsShown())
+    state.prompts[#state.prompts + 1] = { OnAccept = frame.onAccept, OnCancel = frame.onCancel }
+    return frame
 end
-APR.StyleStaticPopup = noop
 
 local template = APR.settings.profile
 local function profile(hide)

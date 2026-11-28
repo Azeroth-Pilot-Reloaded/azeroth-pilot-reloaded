@@ -117,10 +117,9 @@ PawnRewards.IsAutomatic =
     APRTrace("APR-Core/integrations/equipment/Pawn.lua:89:PawnRewards:IsAutomatic#7", PawnRewards.IsAutomatic)--[[/APR_DIAG]]
 
 function PawnRewards:CancelPrompt()
-    self.popupWaiting = nil
     local prompt = self.prompt
     self.prompt = nil
-    if prompt and StaticPopup_Hide then StaticPopup_Hide(PROMPT_NAME) end
+    if prompt then APR.questionDialog:HideQuestionPopup(PROMPT_NAME) end
 end--[[APR_DIAG]]
 PawnRewards.CancelPrompt =
     APRTrace("APR-Core/integrations/equipment/Pawn.lua:94:PawnRewards:CancelPrompt#8", PawnRewards.CancelPrompt)--[[/APR_DIAG]]
@@ -271,28 +270,6 @@ end--[[APR_DIAG]]
 PawnRewards.UpdateSnapshot =
     APRTrace("APR-Core/integrations/equipment/Pawn.lua:163:PawnRewards:UpdateSnapshot#16", PawnRewards.UpdateSnapshot)--[[/APR_DIAG]]
 
--- Native button clicks, programmatic hides and popup replacement all retire
--- a frame through this callback. Retry once after a closure, never by polling.
-function PawnRewards:WatchPopupAvailability()
-    if self.popupHooked or not hooksecurefunc or type(StaticPopup_OnHide) ~= "function" then return end
-    hooksecurefunc(
-        "StaticPopup_OnHide", --[[APR_DIAG]]
-        APRTrace("APR-Core/integrations/equipment/Pawn.lua:212:callback#18", --[[/APR_DIAG]] function(dialog)
-            if not self.active then return end
-            if self.prompt and dialog and dialog.which == PROMPT_NAME then
-                self.prompt = nil
-                self.popupWaiting = true
-            end
-            if self.popupWaiting then self:QueueRefresh() end
-        end--[[APR_DIAG]]) --[[/APR_DIAG]]
-    )
-    self.popupHooked = true
-end--[[APR_DIAG]]
-PawnRewards.WatchPopupAvailability = APRTrace(
-    "APR-Core/integrations/equipment/Pawn.lua:210:PawnRewards:WatchPopupAvailability#17",
-    PawnRewards.WatchPopupAvailability
-)--[[/APR_DIAG]]
-
 function PawnRewards:TryPrompt()
     if not self.active or self.prompt or not self:IsAutomatic() then return end
     local names = {}
@@ -304,8 +281,6 @@ function PawnRewards:TryPrompt()
         self:RegisterEvent("PLAYER_REGEN_ENABLED", "OnCombatEnded")
         return
     end
-    self:WatchPopupAvailability()
-    self.popupWaiting = nil
     table.sort(names)
     local scale = self.pending[names[1]]
     local prompt = {
@@ -354,19 +329,14 @@ function PawnRewards:TryPrompt()
             "APR-Core/integrations/equipment/Pawn.lua:263:callback#21", --[[/APR_DIAG]]
             function() resolve(true) end --[[APR_DIAG]]
         ) --[[/APR_DIAG]], --[[APR_DIAG]]
-        APRTrace("APR-Core/integrations/equipment/Pawn.lua:263:callback#22", --[[/APR_DIAG]] function(dialog, _, reason)
-            if self.prompt ~= prompt then return end
-            -- No allocated frame and system overrides are not user refusals.
-            if not dialog or reason ~= "clicked" then
-                self.prompt = nil
-                self.popupWaiting = true
-                return
-            end
-            resolve(false)
-        end--[[APR_DIAG]]) --[[/APR_DIAG]]
+        APRTrace(
+            "APR-Core/integrations/equipment/Pawn.lua:263:callback#22", --[[/APR_DIAG]]
+            function() resolve(false) end --[[APR_DIAG]]
+        ) --[[/APR_DIAG]]
     )
 end--[[APR_DIAG]]
-PawnRewards.TryPrompt = APRTrace("APR-Core/integrations/equipment/Pawn.lua:223:PawnRewards:TryPrompt#19", PawnRewards.TryPrompt)--[[/APR_DIAG]]
+PawnRewards.TryPrompt =
+    APRTrace("APR-Core/integrations/equipment/Pawn.lua:223:PawnRewards:TryPrompt#19", PawnRewards.TryPrompt)--[[/APR_DIAG]]
 
 -- The workspace owns its custom AceConfig host and defers rebuilding it until
 -- the current input callback has returned.
