@@ -849,7 +849,6 @@ APR.RouteQuestStepList["Forever-Alliance-Ashenvale"] = {
         },
         {
             Done = { 1046 },
-            Note = { "TURN_RAENE_CLEANSING_GAIN_3_050XP_PERMANENTLY", "WISH_KEEP_RP_PURPOSES_ABANDON_RAENE_CLEANSING" },
             Coord = { x = -411.18, y = 2767.19 },
             RaidIcon = { { npcID = 3691, questID = 1046 } },
             IsQuestOnQuest = 1046,
