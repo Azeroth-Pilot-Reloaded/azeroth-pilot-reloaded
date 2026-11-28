@@ -709,10 +709,9 @@ function APR:ActivateTemporaryRoute(routeKey, options)
     self:GetTotalSteps(routeKey)
     playerData[routeKey .. "-RawTotalSteps"] = self:GetRawStepCount(routeKey)
 
-    self._delveRoutePromptState = {
-        sessionKey = sessionKey,
-        resolved = true,
-    }
+    if state.kind ~= "quest_recovery" then
+        self._delveRoutePromptState = { sessionKey = sessionKey, resolved = true }
+    end
 
     if self.navigation then
         self.navigation:ForceRefresh()
@@ -734,8 +733,12 @@ function APR:ClearTemporaryRoute(options)
         return false
     end
 
-    local restoredRouteKey = state.previousRouteKey or self:GetPrimaryCustomPathRouteKey()
-    if restoredRouteKey and not self:GetRouteData(restoredRouteKey) then
+    local recoveringQuest = state.kind == "quest_recovery"
+    local previousRouteKey = (not recoveringQuest or self:IsQuestRecoveryParentCurrent()) and state.previousRouteKey
+    local restoredRouteKey = previousRouteKey or self:GetPrimaryCustomPathRouteKey()
+    if restoredRouteKey and (not self:GetRouteData(restoredRouteKey)
+        or (recoveringQuest and not self:CanStartRoute(restoredRouteKey)))
+    then
         restoredRouteKey = nil
     end
 
@@ -759,14 +762,10 @@ function APR:ClearTemporaryRoute(options)
     self:InvalidateEffectiveRouteStepsCache(state.routeKey)
 
     self:ActivateRoute(restoredRouteKey)
-    if options.preserveSessionKey then
-        self._delveRoutePromptState = {
-            completed = true,
-            resolved = true,
-            sessionKey = state.sessionKey,
-        }
-    else
-        self._delveRoutePromptState = nil
+    if not recoveringQuest then
+        self._delveRoutePromptState = options.preserveSessionKey
+            and { completed = true, resolved = true, sessionKey = state.sessionKey }
+            or nil
     end
 
     if self.navigation then
@@ -876,7 +875,7 @@ APR.PromptForDelveRoute =
 function APR:RefreshTemporaryDelveRoute()
     if self.routeValidationPending or self.routeValidationFailed then return end
     local activeState = GetTemporaryRouteState(false)
-    if activeState and activeState.kind == "navigation_unlock" then return end
+    if activeState and (activeState.kind == "navigation_unlock" or activeState.kind == "quest_recovery") then return end
     local context = self:GetCurrentDelveContext()
     local state = GetTemporaryRouteState(false)
 

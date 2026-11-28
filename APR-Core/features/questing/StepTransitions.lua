@@ -97,6 +97,7 @@ function APR:ActivateRoute(route, reason)
     end
     local previous = self.ActiveRoute
     self.ActiveRoute = route
+    if self.IsQuestRecoveryRoute and self:IsQuestRecoveryRoute(previous) then self:DiscardQuestRecovery() end
     if self.QuestJournal then self.QuestJournal:QueueRefresh() end
     self.manualSkipUndo = nil
     InvalidateStep(self)

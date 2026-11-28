@@ -1569,11 +1569,16 @@ APR.MeetsRoutePrerequisites = APRTrace(
 )--[[/APR_DIAG]]
 
 --- Shared by selection, saved-path loading, suggestions and direct activation.
-function APR:CanStartRoute(routeKey)
+function APR:CanStartRoute(routeKey, enforceCharacterConditions)
     local data = self:GetRouteData(routeKey)
     if not data then return false end
-    local conditions = self:GetRouteSelectionConditions(routeKey, data)
+    local conditions = self:GetRouteSelectionConditions(routeKey, data, enforceCharacterConditions)
     if self:IsForeverStartingRoute(routeKey, data) and not self:AreConditionalFiltersMet(conditions) then
+        return false
+    end
+    if enforceCharacterConditions and conditions and conditions.ClassSpec
+        and not self:AreConditionalFiltersMet({ ClassSpec = conditions.ClassSpec })
+    then
         return false
     end
     local levelPolicy = RouteLevelPolicy(routeKey, data)

@@ -8,6 +8,17 @@ local APRPCall = APRInstrumentation and APRInstrumentation.PCall or pcall
 local L = LibStub("AceLocale-3.0"):GetLocale("APR")
 local handlers = APR.stepHandlers
 
+local function ShowMissingQuest(questID, objectiveIndex)
+    local offerRecovery = APR.currentStep.AddMissingQuestRecovery
+        and not (APR.MissingQuests and APR.MissingQuests[questID])
+    APR:HandleMissingQuest(questID, objectiveIndex)
+    if offerRecovery and not APR:Contains(APR.BonusObj, questID) then
+        APR.currentStep:AddMissingQuestRecovery(questID, objectiveIndex)
+    end
+end--[[APR_DIAG]]
+ShowMissingQuest =
+    APRTrace("APR-Core/features/questing/StepQuestHandlers.lua:11:ShowMissingQuest#6", ShowMissingQuest)--[[/APR_DIAG]]
+
 function handlers.Qpart(step, showStepDetails, currentStepIndex)
     APR:Debug("Qpart step detected")
     local questIDs = step.Qpart
@@ -15,7 +26,7 @@ function handlers.Qpart(step, showStepDetails, currentStepIndex)
 
     if step.QpartDB then
         APR:Debug("QpartDB detected")
-        local wantedQuestId = 0
+        local wantedQuestId = step.QpartDB[1] or 0
         for index = 1, getn(step.QpartDB) do
             local qPartDBQuestId = step.QpartDB[index]
             APR:Debug("QpartDB index: " .. index .. ", questID: " .. tostring(qPartDBQuestId))
@@ -90,7 +101,7 @@ function handlers.Qpart(step, showStepDetails, currentStepIndex)
             elseif not questData then
                 if showStepDetails then
                     APR:Debug("Qpart missing quest: " .. tostring(questID) .. " obj: " .. tostring(objectiveIndex))
-                    APR:HandleMissingQuest(questID, objectiveIndex)
+                    ShowMissingQuest(questID, objectiveIndex)
                 end
             end
         end
@@ -181,32 +192,25 @@ function handlers.Done(step, showStepDetails, currentStepIndex)
     local questToHighlight = nil
 
     if doneDBList then
-        local hasQuestCompleted = false
-        local myQuestID = nil
+        local missingQuestID = doneDBList[1]
 
         APR:Debug("APR.UpdateStep:Done:" .. APRData[APR.PlayerID][APR.ActiveRoute])
 
         for _, questID in ipairs(doneDBList) do
+            if C_QuestLog.IsQuestFlaggedCompleted(questID) then
+                APR:NextQuestStep()
+                return true
+            end
             local questData = APR.ActiveQuests[questID]
-            local questName = APR:GetQuestTitle(questID)
-            if questName then
-                myQuestID = questID
-            elseif not questData and not C_QuestLog.IsQuestFlaggedCompleted(questID) then
-                if showStepDetails then
-                    APR:HandleMissingQuest(questID)
-                end
-            end
-            if C_QuestLog.IsQuestFlaggedCompleted(questID) or questData then
-                hasQuestCompleted = true
-                break
-            end
+            if questData then questToHighlight = questToHighlight or questID end
+            if APR:GetQuestTitle(questID) then missingQuestID = questID end
         end
-        if hasQuestCompleted then
-            APR:NextQuestStep()
-            return true
-        elseif showStepDetails then
-            APR.currentStep:AddQuestStepsWithDetails("Done", L["TURN_IN_Q"], { myQuestID })
-            questToHighlight = myQuestID
+        if showStepDetails then
+            if questToHighlight then
+                APR.currentStep:AddQuestStepsWithDetails("Done", L["TURN_IN_Q"], { questToHighlight })
+            elseif missingQuestID then
+                ShowMissingQuest(missingQuestID)
+            end
         end
     else
         local completedCount = 0
@@ -218,7 +222,7 @@ function handlers.Done(step, showStepDetails, currentStepIndex)
                 questToHighlight = questToHighlight or questID
             elseif not C_QuestLog.IsQuestFlaggedCompleted(questID) then
                 if showStepDetails then
-                    APR:HandleMissingQuest(questID)
+                    ShowMissingQuest(questID)
                 end
             end
             if C_QuestLog.IsQuestFlaggedCompleted(questID) then
@@ -262,7 +266,7 @@ function handlers.QpartPart(step, showStepDetails, currentStepIndex)
                 if questText then
                     APR.currentStep:AddQuestSteps(questID, questText, objectiveIndex)
                 else
-                    APR:HandleMissingQuest(questID, objectiveIndex)
+                    ShowMissingQuest(questID, objectiveIndex)
                 end
                 questToHighlight = questToHighlight or questID
             end

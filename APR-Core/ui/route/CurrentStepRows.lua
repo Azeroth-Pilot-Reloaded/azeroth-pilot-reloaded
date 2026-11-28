@@ -314,6 +314,7 @@ CurrentStep.RecycleCombatRows = APRTrace(
 
 function CurrentStep:RecycleRow(container, key)
     if not container or container.inRowPool then return end
+    container.recoveryContext, container.recoveryQuestID = nil, nil
     RetireItemText(container)
     if container.rowKind == "preview" and APR.currentStepImagePreview then
         APR.currentStepImagePreview:ClosePreviewWindows(container)
@@ -493,6 +494,8 @@ local function MeasureRow(container)
     local height = container.font:GetStringHeight() + 10
     if container.rowKind == "divider" then
         height = 12
+    elseif container.rowKind == "questRecovery" then
+        height = 30
     elseif container.progressBarOnly then
         height = 30
     elseif container.detailFonts then
@@ -644,6 +647,38 @@ function CurrentStep:AddQuestSteps(questID, text, objectiveIndex, isScenario, no
 end--[[APR_DIAG]]
 CurrentStep.AddQuestSteps =
     APRTrace("APR-Core/ui/route/CurrentStepRows.lua:435:CurrentStep:AddQuestSteps#31", CurrentStep.AddQuestSteps)--[[/APR_DIAG]]
+
+function CurrentStep:AddMissingQuestRecovery(questID, objectiveIndex)
+    local profile = APR:GetSettingsProfile()
+    if not (profile and profile.currentStepShow) or APR:IsTemporaryRouteActive() then return end
+    local step = APR:GetCurrentStep()
+    if not APR:GetMissingQuestRecoveryTarget(step, questID) then return end
+
+    local key = questID .. "-" .. (objectiveIndex or 0) .. "-recovery"
+    local row = AcquireRow(self, self.questsList, key, "questRecovery", "", false, nil, false)
+    if not row.recoveryButton then
+        local label = rawget(L, "QUEST_RECOVERY_FIND_PICKUP") or SEARCH or L["PICK_UP_Q"]
+        local function StartRecovery()
+            if row.stale or not row.recoveryContext then return end
+            local _, reason = APR:StartQuestRecovery(row.recoveryQuestID, row.recoveryContext)
+            if reason == "missing_pickup" then
+                APR:PrintInfo(rawget(L, "QUEST_RECOVERY_NO_PICKUP") or L["UI_ROUTE_NO_RESULTS"])
+            end
+        end--[[APR_DIAG]]
+        StartRecovery = APRTrace("APR-Core/ui/route/CurrentStepRows.lua:662:StartRecovery#51", StartRecovery)--[[/APR_DIAG]]
+        local button = APR.UI:Button(row, label, nil, StartRecovery, nil, "currentStep")
+        button:SetHeight(24)
+        button:SetPoint("TOPLEFT", row, "TOPLEFT", PADDING, -2)
+        button:SetPoint("TOPRIGHT", row, "TOPRIGHT", -PADDING, -2)
+        row.recoveryButton = button
+    end
+    row.recoveryContext, row.recoveryQuestID = APR:CaptureStepContext(), questID
+    self:ReOrderQuestSteps()
+end--[[APR_DIAG]]
+CurrentStep.AddMissingQuestRecovery = APRTrace(
+    "APR-Core/ui/route/CurrentStepRows.lua:651:CurrentStep:AddMissingQuestRecovery#50",
+    CurrentStep.AddMissingQuestRecovery
+)--[[/APR_DIAG]]
 
 function CurrentStep:UpdateQuestStep(questID, text, objectiveIndex)
     local key = questID .. "-" .. objectiveIndex

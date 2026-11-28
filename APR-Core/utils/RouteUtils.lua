@@ -805,10 +805,11 @@ local function FindRouteKeyForDisplayName(self, displayName, requireMetadata, ch
     local chosen = self:GetSavedRouteChoice(displayName, requireMetadata)
     if chosen then return chosen end
     local catalogue, revision = self.RouteQuestStepList, self._routeLookupRevision
+    local recoveryDefinition = self.questRecovery and self.questRecovery.definition
     local first, firstDefinition, matches, definitions
     for routeKey, routeData in pairs(catalogue or {}) do
         if
-            RouteMatchesDisplayName(routeData, displayName)
+            routeData ~= recoveryDefinition and RouteMatchesDisplayName(routeData, displayName)
             and (not requireMetadata or (routeData.expansion and routeData.label))
         then
             if first then
@@ -952,8 +953,12 @@ APR.GetRouteMapIDsAndName =
 ---@return string routeFileName Route File Name
 ---@return string expansion expansion name
 function APR:GetCurrentRouteMapIDsAndName()
+    local recovery = self.questRecovery
+    if self.DiscardQuestRecovery and not recovery then self:DiscardQuestRecovery() end
     if self.RestoreNavigationUnlockRoute then self:RestoreNavigationUnlockRoute() end
-    if self.ActiveRoute and self:GetRouteData(self.ActiveRoute) and self:IsTemporaryRoute(self.ActiveRoute) then
+    if self.ActiveRoute and self:GetRouteData(self.ActiveRoute) and self:IsTemporaryRoute(self.ActiveRoute)
+        and (not recovery or self:IsQuestRecoveryParentCurrent())
+    then
         return self:GetRouteMapIDsAndName(self.ActiveRoute)
     end
 
@@ -964,7 +969,7 @@ function APR:GetCurrentRouteMapIDsAndName()
     end
 
     local currentRouteKey = self:GetPrimaryCustomPathRouteKey()
-    if currentRouteName and not currentRouteKey and self.ActiveRoute and self:GetRouteData(self.ActiveRoute) then
+    if currentRouteName and not currentRouteKey and not recovery and self.ActiveRoute and self:GetRouteData(self.ActiveRoute) then
         local playerData = APRData and APRData[self.PlayerID] or nil
         local activeStepIndex = playerData and playerData[self.ActiveRoute] or nil
         local activeStep = activeStepIndex and self:GetRouteSteps(self.ActiveRoute)[activeStepIndex] or nil
