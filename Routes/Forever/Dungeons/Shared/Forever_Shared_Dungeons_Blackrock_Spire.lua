@@ -2938,12 +2938,90 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             _index = 269,
         },
         {
+            PickUp = { 6804 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 79.28, 73.7),
+            RaidIcon = { {
+                npcID = 13278,
+                questID = 6804,
+            } },
+            MinLevel = 55,
+            Zone = 1447,
+            _index = 270,
+        },
+        {
+            PickUp = { 6805 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 79.28, 73.7),
+            RaidIcon = { {
+                npcID = 13278,
+                questID = 6805,
+            } },
+            MinLevel = 55,
+            Zone = 1447,
+            _index = 271,
+        },
+        {
+            Qpart = {
+                [6804] = { 1 },
+            },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 54.9, 71.11),
+            IsQuestOnQuest = 6804,
+            Zone = 1423,
+            _index = 272,
+        },
+        {
+            Qpart = {
+                [6805] = { 1, 2 },
+            },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1451, 17, 25.8),
+            IsQuestOnQuest = 6805,
+            Zone = 1451,
+            _index = 273,
+        },
+        {
+            Done = { 6804 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 79.28, 73.7),
+            RaidIcon = { {
+                npcID = 13278,
+                questID = 6804,
+            } },
+            IsQuestOnQuest = 6804,
+            Zone = 1447,
+            _index = 274,
+        },
+        {
+            Done = { 6805 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 79.28, 73.7),
+            RaidIcon = { {
+                npcID = 13278,
+                questID = 6805,
+            } },
+            IsQuestOnQuest = 6805,
+            Zone = 1447,
+            _index = 275,
+        },
+        {
+            PickUp = { 6821 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 79.28, 73.7),
+            RaidIcon = { {
+                npcID = 13278,
+                questID = 6821,
+            } },
+            AllOf = { {
+                IsQuestCompleted = 6804,
+            }, {
+                IsQuestCompleted = 6805,
+            } },
+            MinLevel = 56,
+            Zone = 1447,
+            _index = 276,
+        },
+        {
             EnterInstance = { dungeonKey = "INSTANCE_229" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1428, 33.2, 24.9),
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             Zone = 1428,
-            _index = 270,
+            _index = 277,
         },
         {
             PickUp = { 4742 },
@@ -2955,7 +3033,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 4742,
             } },
             MinLevel = 57,
-            _index = 271,
+            _index = 278,
         },
         {
             PickUp = { 4867 },
@@ -2967,7 +3045,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 4867,
             } },
             MinLevel = 55,
-            _index = 272,
+            _index = 279,
         },
         {
             PickUp = { 4903 },
@@ -2980,7 +3058,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             Faction = "Horde",
             MinLevel = 55,
-            _index = 273,
+            _index = 280,
         },
         {
             PickUp = { 5001 },
@@ -2993,7 +3071,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             Faction = "Alliance",
             MinLevel = 55,
-            _index = 274,
+            _index = 281,
         },
         {
             PickUp = { 5047 },
@@ -3005,7 +3083,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 5047,
             } },
             MinLevel = 55,
-            _index = 275,
+            _index = 282,
         },
         {
             PickUp = { 5160 },
@@ -3017,7 +3095,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 5160,
             } },
             MinLevel = 57,
-            _index = 276,
+            _index = 283,
         },
         {
             PickUp = { 8966 },
@@ -3035,7 +3113,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 { IsQuestCompleted = 8965 },
             },
             MinLevel = 58,
-            _index = 277,
+            _index = 284,
         },
         {
             KillNPC = {
@@ -3046,7 +3124,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
-            _index = 278,
+            _index = 285,
         },
         {
             KillNPC = {
@@ -3057,7 +3135,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
-            _index = 279,
+            _index = 286,
         },
         {
             KillNPC = {
@@ -3068,7 +3146,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
-            _index = 280,
+            _index = 287,
         },
         {
             KillNPC = {
@@ -3079,7 +3157,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
-            _index = 281,
+            _index = 288,
         },
         {
             KillNPC = {
@@ -3090,7 +3168,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
-            _index = 282,
+            _index = 289,
         },
         {
             KillNPC = {
@@ -3101,7 +3179,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
-            _index = 283,
+            _index = 290,
         },
         {
             KillNPC = {
@@ -3112,7 +3190,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
-            _index = 284,
+            _index = 291,
         },
         {
             KillNPC = {
@@ -3123,7 +3201,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
-            _index = 285,
+            _index = 292,
         },
         {
             KillNPC = {
@@ -3134,7 +3212,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
-            _index = 286,
+            _index = 293,
         },
         {
             KillNPC = {
@@ -3145,7 +3223,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
-            _index = 287,
+            _index = 294,
         },
         {
             KillNPC = {
@@ -3156,7 +3234,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
-            _index = 288,
+            _index = 295,
         },
         {
             KillNPC = {
@@ -3167,7 +3245,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
-            _index = 289,
+            _index = 296,
         },
         {
             KillNPC = {
@@ -3178,7 +3256,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
-            _index = 290,
+            _index = 297,
         },
         {
             Qpart = { [4701] = { 1 } },
@@ -3186,7 +3264,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4701,
-            _index = 291,
+            _index = 298,
         },
         {
             Qpart = { [4724] = { 1 } },
@@ -3194,7 +3272,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4724,
-            _index = 292,
+            _index = 299,
         },
         {
             Qpart = { [4729] = { 1 } },
@@ -3202,7 +3280,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4729,
-            _index = 293,
+            _index = 300,
         },
         {
             Qpart = { [4734] = { 1 } },
@@ -3210,7 +3288,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4734,
-            _index = 294,
+            _index = 301,
         },
         {
             Qpart = { [4742] = { 1, 2, 3, 4 } },
@@ -3218,7 +3296,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4742,
-            _index = 295,
+            _index = 302,
         },
         {
             Qpart = { [4764] = { 1 } },
@@ -3226,7 +3304,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4764,
-            _index = 296,
+            _index = 303,
         },
         {
             Qpart = { [4768] = { 1 } },
@@ -3234,7 +3312,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4768,
-            _index = 297,
+            _index = 304,
         },
         {
             Qpart = { [4788] = { 1, 2 } },
@@ -3242,7 +3320,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4788,
-            _index = 298,
+            _index = 305,
         },
         {
             Qpart = { [4862] = { 1 } },
@@ -3250,7 +3328,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4862,
-            _index = 299,
+            _index = 306,
         },
         {
             Qpart = { [4866] = { 1 } },
@@ -3258,7 +3336,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4866,
-            _index = 300,
+            _index = 307,
         },
         {
             Qpart = { [4867] = { 1 } },
@@ -3266,7 +3344,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4867,
-            _index = 301,
+            _index = 308,
         },
         {
             Qpart = { [4903] = { 1, 2, 3, 4 } },
@@ -3274,7 +3352,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4903,
-            _index = 302,
+            _index = 309,
         },
         {
             Done = { 4981 },
@@ -3287,7 +3365,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             Faction = "Horde",
             IsQuestOnQuest = 4981,
-            _index = 303,
+            _index = 310,
         },
         {
             Qpart = { [5001] = { 1 } },
@@ -3295,7 +3373,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 5001,
-            _index = 304,
+            _index = 311,
         },
         {
             Qpart = { [5047] = { 1 } },
@@ -3303,7 +3381,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 5047,
-            _index = 305,
+            _index = 312,
         },
         {
             PickUp = { 5089 },
@@ -3317,7 +3395,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 itemID = 12780,
             },
             MinLevel = 55,
-            _index = 306,
+            _index = 313,
         },
         {
             Qpart = { [5127] = { 1, 2 } },
@@ -3325,7 +3403,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 5127,
-            _index = 307,
+            _index = 314,
         },
         {
             Qpart = { [5160] = { 1 } },
@@ -3333,7 +3411,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 5160,
-            _index = 308,
+            _index = 315,
         },
         {
             PickUp = { 7761 },
@@ -3346,7 +3424,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 itemID = 18987,
             },
             MinLevel = 55,
-            _index = 309,
+            _index = 316,
         },
         {
             Qpart = { [8966] = { 1, 2, 3 } },
@@ -3354,7 +3432,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 8966,
-            _index = 310,
+            _index = 317,
         },
         {
             Done = { 4742 },
@@ -3366,7 +3444,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 4742,
             } },
             IsQuestOnQuest = 4742,
-            _index = 311,
+            _index = 318,
         },
         {
             Done = { 4867 },
@@ -3378,7 +3456,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 4867,
             } },
             IsQuestOnQuest = 4867,
-            _index = 312,
+            _index = 319,
         },
         {
             PickUp = { 4982 },
@@ -3392,7 +3470,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             AnyOf = { { IsQuestCompleted = 4981 } },
             Faction = "Horde",
             MinLevel = 55,
-            _index = 313,
+            _index = 320,
         },
         {
             Done = { 5001 },
@@ -3405,7 +3483,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             Faction = "Alliance",
             IsQuestOnQuest = 5001,
-            _index = 314,
+            _index = 321,
         },
         {
             Qpart = { [5089] = { 1 } },
@@ -3413,7 +3491,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 5089,
-            _index = 315,
+            _index = 322,
         },
         {
             Done = { 7761 },
@@ -3421,7 +3499,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 7761,
-            _index = 316,
+            _index = 323,
         },
         {
             Done = { 8966 },
@@ -3433,7 +3511,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 8966,
             } },
             IsQuestOnQuest = 8966,
-            _index = 317,
+            _index = 324,
         },
         {
             PickUp = { 4743 },
@@ -3446,7 +3524,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             AnyOf = { { IsQuestCompleted = 4742 } },
             MinLevel = 57,
-            _index = 318,
+            _index = 325,
         },
         {
             Qpart = { [4982] = { 1 } },
@@ -3454,7 +3532,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4982,
-            _index = 319,
+            _index = 326,
         },
         {
             PickUp = { 5002 },
@@ -3468,7 +3546,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             AnyOf = { { IsQuestCompleted = 5001 } },
             Faction = "Alliance",
             MinLevel = 55,
-            _index = 320,
+            _index = 327,
         },
         {
             Qpart = { [4743] = { 1 } },
@@ -3476,7 +3554,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4743,
-            _index = 321,
+            _index = 328,
         },
         {
             Done = { 4982 },
@@ -3489,7 +3567,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             Faction = "Horde",
             IsQuestOnQuest = 4982,
-            _index = 322,
+            _index = 329,
         },
         {
             Qpart = { [5002] = { 1 } },
@@ -3497,7 +3575,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 5002,
-            _index = 323,
+            _index = 330,
         },
         {
             Done = { 4743 },
@@ -3509,7 +3587,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 4743,
             } },
             IsQuestOnQuest = 4743,
-            _index = 324,
+            _index = 331,
         },
         {
             PickUp = { 4983 },
@@ -3523,7 +3601,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             AnyOf = { { IsQuestCompleted = 4982 } },
             Faction = "Horde",
             MinLevel = 55,
-            _index = 325,
+            _index = 332,
         },
         {
             Qpart = { [4983] = { 1 } },
@@ -3531,13 +3609,34 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4983,
-            _index = 326,
+            _index = 333,
+        },
+        {
+            Qpart = {
+                [6821] = { 1 },
+            },
+            NoArrow = true,
+            Dungeon = "INSTANCE_229",
+            InstanceQuest = true,
+            IsQuestOnQuest = 6821,
+            _index = 334,
         },
         {
             LeaveInstance = { dungeonKey = "INSTANCE_229" },
             NoArrow = true,
             Dungeon = "INSTANCE_229",
-            _index = 327,
+            _index = 335,
+        },
+        {
+            Done = { 6821 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 79.28, 73.7),
+            RaidIcon = { {
+                npcID = 13278,
+                questID = 6821,
+            } },
+            IsQuestOnQuest = 6821,
+            Zone = 1447,
+            _index = 336,
         },
         {
             Done = { 4701 },
@@ -3549,7 +3648,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 4701,
             Zone = 1428,
-            _index = 328,
+            _index = 337,
         },
         {
             Done = { 4724 },
@@ -3561,7 +3660,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             IsQuestOnQuest = 4724,
             Zone = 1418,
-            _index = 329,
+            _index = 338,
         },
         {
             Done = { 4729 },
@@ -3572,7 +3671,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             IsQuestOnQuest = 4729,
             Zone = 1428,
-            _index = 330,
+            _index = 339,
         },
         {
             Done = { 4734 },
@@ -3583,7 +3682,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             IsQuestOnQuest = 4734,
             Zone = 1428,
-            _index = 331,
+            _index = 340,
         },
         {
             Done = { 4764 },
@@ -3595,7 +3694,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 4764,
             Zone = 1428,
-            _index = 332,
+            _index = 341,
         },
         {
             Done = { 4768 },
@@ -3607,7 +3706,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             IsQuestOnQuest = 4768,
             Zone = 1418,
-            _index = 333,
+            _index = 342,
         },
         {
             Done = { 4788 },
@@ -3618,7 +3717,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             IsQuestOnQuest = 4788,
             Zone = 1446,
-            _index = 334,
+            _index = 343,
         },
         {
             Done = { 4862 },
@@ -3629,7 +3728,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             IsQuestOnQuest = 4862,
             Zone = 1428,
-            _index = 335,
+            _index = 344,
         },
         {
             Done = { 4866 },
@@ -3640,7 +3739,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             IsQuestOnQuest = 4866,
             Zone = 1428,
-            _index = 336,
+            _index = 345,
         },
         {
             Done = { 4903 },
@@ -3652,7 +3751,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             IsQuestOnQuest = 4903,
             Zone = 1418,
-            _index = 337,
+            _index = 346,
         },
         {
             Done = { 4983 },
@@ -3664,7 +3763,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             IsQuestOnQuest = 4983,
             Zone = 1418,
-            _index = 338,
+            _index = 347,
         },
         {
             Done = { 5002 },
@@ -3676,7 +3775,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 5002,
             Zone = 1428,
-            _index = 339,
+            _index = 348,
         },
         {
             Done = { 5047 },
@@ -3687,7 +3786,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             IsQuestOnQuest = 5047,
             Zone = 1452,
-            _index = 340,
+            _index = 349,
         },
         {
             Done = { 5089 },
@@ -3699,7 +3798,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 5089,
             Zone = 1428,
-            _index = 341,
+            _index = 350,
         },
         {
             Done = { 5127 },
@@ -3710,7 +3809,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             IsQuestOnQuest = 5127,
             Zone = 1452,
-            _index = 342,
+            _index = 351,
         },
         {
             Done = { 5160 },
@@ -3721,7 +3820,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             IsQuestOnQuest = 5160,
             Zone = 1452,
-            _index = 343,
+            _index = 352,
         },
         {
             PickUp = { 8970 },
@@ -3737,7 +3836,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 { IsQuestCompleted = 8969 },
             },
             MinLevel = 58,
-            _index = 344,
+            _index = 353,
         },
         {
             PickUp = { 4735 },
@@ -3749,7 +3848,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             AnyOf = { { IsQuestCompleted = 4734 } },
             MinLevel = 57,
             Zone = 1428,
-            _index = 345,
+            _index = 354,
         },
         {
             PickUp = { 4765 },
@@ -3762,7 +3861,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Alliance",
             MinLevel = 57,
             Zone = 1428,
-            _index = 346,
+            _index = 355,
         },
         {
             PickUp = { 4941 },
@@ -3775,7 +3874,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             MinLevel = 55,
             Zone = 1418,
-            _index = 347,
+            _index = 356,
         },
         {
             PickUp = { 5081 },
@@ -3788,7 +3887,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Alliance",
             MinLevel = 55,
             Zone = 1428,
-            _index = 348,
+            _index = 357,
         },
         {
             PickUp = { 5102 },
@@ -3801,7 +3900,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Alliance",
             MinLevel = 55,
             Zone = 1428,
-            _index = 349,
+            _index = 358,
         },
         {
             PickUp = { 5161 },
@@ -3813,7 +3912,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             AnyOf = { { IsQuestCompleted = 5160 } },
             MinLevel = 57,
             Zone = 1452,
-            _index = 350,
+            _index = 359,
         },
         {
             PickUp = { 8181 },
@@ -3825,20 +3924,20 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             AnyOf = { { IsQuestCompleted = 4788 } },
             MinLevel = 40,
             Zone = 1446,
-            _index = 351,
+            _index = 360,
         },
         {
             Qpart = { [8970] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 74.79, 15.12),
             IsQuestOnQuest = 8970,
             Zone = 1445,
-            _index = 352,
+            _index = 361,
         },
         {
             Qpart = { [4941] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 4941,
-            _index = 353,
+            _index = 362,
         },
         {
             Done = { 5161 },
@@ -3849,7 +3948,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             IsQuestOnQuest = 5161,
             Zone = 1452,
-            _index = 354,
+            _index = 363,
         },
         {
             Done = { 8181 },
@@ -3860,7 +3959,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             IsQuestOnQuest = 8181,
             Zone = 1446,
-            _index = 355,
+            _index = 364,
         },
         {
             Done = { 8970 },
@@ -3870,7 +3969,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 8970,
             } },
             IsQuestOnQuest = 8970,
-            _index = 356,
+            _index = 365,
         },
         {
             Done = { 4941 },
@@ -3882,7 +3981,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             IsQuestOnQuest = 4941,
             Zone = 1454,
-            _index = 357,
+            _index = 366,
         },
         {
             PickUp = { 5162 },
@@ -3894,7 +3993,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             AnyOf = { { IsQuestCompleted = 5161 } },
             MinLevel = 57,
             Zone = 1452,
-            _index = 358,
+            _index = 367,
         },
         {
             PickUp = { 8182 },
@@ -3906,7 +4005,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             AnyOf = { { IsQuestCompleted = 8181 } },
             MinLevel = 40,
             Zone = 1446,
-            _index = 359,
+            _index = 368,
         },
         {
             PickUp = { 8985 },
@@ -3917,7 +4016,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             AnyOf = { { IsQuestCompleted = 8970 } },
             MinLevel = 58,
-            _index = 360,
+            _index = 369,
         },
         {
             PickUp = { 8986 },
@@ -3928,7 +4027,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             AnyOf = { { IsQuestCompleted = 8970 } },
             MinLevel = 58,
-            _index = 361,
+            _index = 370,
         },
         {
             PickUp = { 8987 },
@@ -3939,7 +4038,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             AnyOf = { { IsQuestCompleted = 8970 } },
             MinLevel = 58,
-            _index = 362,
+            _index = 371,
         },
         {
             PickUp = { 8988 },
@@ -3950,7 +4049,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             AnyOf = { { IsQuestCompleted = 8970 } },
             MinLevel = 58,
-            _index = 363,
+            _index = 372,
         },
         {
             PickUp = { 4974 },
@@ -3963,7 +4062,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             MinLevel = 55,
             Zone = 1454,
-            _index = 364,
+            _index = 373,
         },
         {
             Done = { 5162 },
@@ -3974,7 +4073,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             IsQuestOnQuest = 5162,
             Zone = 1422,
-            _index = 365,
+            _index = 374,
         },
         {
             Done = { 8182 },
@@ -3985,35 +4084,35 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             IsQuestOnQuest = 8182,
             Zone = 1434,
-            _index = 366,
+            _index = 375,
         },
         {
             Qpart = { [8985] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1452, 65.66, 69.28),
             IsQuestOnQuest = 8985,
             Zone = 1452,
-            _index = 367,
+            _index = 376,
         },
         {
             Qpart = { [8986] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1451, 49.31, 80.12),
             IsQuestOnQuest = 8986,
             Zone = 1451,
-            _index = 368,
+            _index = 377,
         },
         {
             Qpart = { [8987] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 78.03, 72.34),
             IsQuestOnQuest = 8987,
             Zone = 1423,
-            _index = 369,
+            _index = 378,
         },
         {
             Qpart = { [8988] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1424, 18.33, 77.93),
             IsQuestOnQuest = 8988,
             Zone = 1424,
-            _index = 370,
+            _index = 379,
         },
         {
             PickUp = { 5164 },
@@ -4025,7 +4124,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             AnyOf = { { IsQuestCompleted = 5162 } },
             MinLevel = 57,
             Zone = 1422,
-            _index = 371,
+            _index = 380,
         },
         {
             Done = { 8985 },
@@ -4035,7 +4134,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 8985,
             } },
             IsQuestOnQuest = 8985,
-            _index = 372,
+            _index = 381,
         },
         {
             Done = { 8986 },
@@ -4045,7 +4144,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 8986,
             } },
             IsQuestOnQuest = 8986,
-            _index = 373,
+            _index = 382,
         },
         {
             Done = { 8987 },
@@ -4055,7 +4154,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 8987,
             } },
             IsQuestOnQuest = 8987,
-            _index = 374,
+            _index = 383,
         },
         {
             Done = { 8988 },
@@ -4065,14 +4164,14 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 8988,
             } },
             IsQuestOnQuest = 8988,
-            _index = 375,
+            _index = 384,
         },
         {
             Done = { 5164 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 39.35, 66.6),
             IsQuestOnQuest = 5164,
             Zone = 1422,
-            _index = 376,
+            _index = 385,
         },
         {
             PickUp = { 8990 },
@@ -4088,7 +4187,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 { IsQuestCompleted = 8988 },
             },
             MinLevel = 58,
-            _index = 377,
+            _index = 386,
         },
         {
             PickUp = { 8991 },
@@ -4104,7 +4203,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 { IsQuestCompleted = 8988 },
             },
             MinLevel = 58,
-            _index = 378,
+            _index = 387,
         },
         {
             PickUp = { 8992 },
@@ -4120,25 +4219,25 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 { IsQuestCompleted = 8988 },
             },
             MinLevel = 58,
-            _index = 379,
+            _index = 388,
         },
         {
             Qpart = { [8990] = { 1, 2 } },
             NoArrow = true,
             IsQuestOnQuest = 8990,
-            _index = 380,
+            _index = 389,
         },
         {
             Qpart = { [8991] = { 1, 2, 3 } },
             NoArrow = true,
             IsQuestOnQuest = 8991,
-            _index = 381,
+            _index = 390,
         },
         {
             Qpart = { [8992] = { 1, 2 } },
             NoArrow = true,
             IsQuestOnQuest = 8992,
-            _index = 382,
+            _index = 391,
         },
         {
             Done = { 8990 },
@@ -4148,7 +4247,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 8990,
             } },
             IsQuestOnQuest = 8990,
-            _index = 383,
+            _index = 392,
         },
         {
             Done = { 8991 },
@@ -4158,7 +4257,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 8991,
             } },
             IsQuestOnQuest = 8991,
-            _index = 384,
+            _index = 393,
         },
         {
             Done = { 8992 },
@@ -4168,7 +4267,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 8992,
             } },
             IsQuestOnQuest = 8992,
-            _index = 385,
+            _index = 394,
         },
         {
             EnterInstance = { dungeonKey = "INSTANCE_229" },
@@ -4176,7 +4275,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             Zone = 1428,
-            _index = 386,
+            _index = 395,
         },
         {
             Qpart = { [4735] = { 1, 2 } },
@@ -4184,7 +4283,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4735,
-            _index = 387,
+            _index = 396,
         },
         {
             Qpart = { [4765] = { 1 } },
@@ -4192,7 +4291,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4765,
-            _index = 388,
+            _index = 397,
         },
         {
             Qpart = { [4974] = { 1 } },
@@ -4200,7 +4299,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4974,
-            _index = 389,
+            _index = 398,
         },
         {
             Qpart = { [5081] = { 1, 2, 3 } },
@@ -4208,7 +4307,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 5081,
-            _index = 390,
+            _index = 399,
         },
         {
             Qpart = { [5102] = { 1 } },
@@ -4216,7 +4315,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 5102,
-            _index = 391,
+            _index = 400,
         },
         {
             PickUp = { 8989 },
@@ -4234,7 +4333,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 { IsQuestCompleted = 8988 },
             },
             MinLevel = 58,
-            _index = 392,
+            _index = 401,
         },
         {
             Qpart = { [8989] = { 1, 2 } },
@@ -4242,7 +4341,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 8989,
-            _index = 393,
+            _index = 402,
         },
         {
             Done = { 8989 },
@@ -4254,13 +4353,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 8989,
             } },
             IsQuestOnQuest = 8989,
-            _index = 394,
+            _index = 403,
         },
         {
             LeaveInstance = { dungeonKey = "INSTANCE_229" },
             NoArrow = true,
             Dungeon = "INSTANCE_229",
-            _index = 395,
+            _index = 404,
         },
         {
             Done = { 4735 },
@@ -4271,7 +4370,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             IsQuestOnQuest = 4735,
             Zone = 1428,
-            _index = 396,
+            _index = 405,
         },
         {
             Done = { 4765 },
@@ -4283,7 +4382,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 4765,
             Zone = 1453,
-            _index = 397,
+            _index = 406,
         },
         {
             Done = { 4974 },
@@ -4295,7 +4394,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             IsQuestOnQuest = 4974,
             Zone = 1454,
-            _index = 398,
+            _index = 407,
         },
         {
             Done = { 5081 },
@@ -4307,7 +4406,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 5081,
             Zone = 1428,
-            _index = 399,
+            _index = 408,
         },
         {
             Done = { 5102 },
@@ -4319,7 +4418,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 5102,
             Zone = 1428,
-            _index = 400,
+            _index = 409,
         },
         {
             PickUp = { 8994 },
@@ -4335,7 +4434,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 { IsQuestCompleted = 8992 },
             },
             MinLevel = 58,
-            _index = 401,
+            _index = 410,
         },
         {
             PickUp = { 5522 },
@@ -4347,7 +4446,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             AnyOf = { { IsQuestCompleted = 4735 } },
             MinLevel = 57,
             Zone = 1428,
-            _index = 402,
+            _index = 411,
         },
         {
             PickUp = { 6566 },
@@ -4360,25 +4459,25 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             MinLevel = 55,
             Zone = 1454,
-            _index = 403,
+            _index = 412,
         },
         {
             Qpart = { [8994] = { 1, 2 } },
             NoArrow = true,
             IsQuestOnQuest = 8994,
-            _index = 404,
+            _index = 413,
         },
         {
             Qpart = { [5522] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 5522,
-            _index = 405,
+            _index = 414,
         },
         {
             Qpart = { [6566] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 6566,
-            _index = 406,
+            _index = 415,
         },
         {
             Done = { 8994 },
@@ -4388,7 +4487,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 8994,
             } },
             IsQuestOnQuest = 8994,
-            _index = 407,
+            _index = 416,
         },
         {
             Done = { 5522 },
@@ -4399,7 +4498,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             IsQuestOnQuest = 5522,
             Zone = 1423,
-            _index = 408,
+            _index = 417,
         },
         {
             Done = { 6566 },
@@ -4411,7 +4510,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             IsQuestOnQuest = 6566,
             Zone = 1454,
-            _index = 409,
+            _index = 418,
         },
         {
             PickUp = { 6567 },
@@ -4424,7 +4523,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             MinLevel = 55,
             Zone = 1454,
-            _index = 410,
+            _index = 419,
         },
         {
             Done = { 6567 },
@@ -4436,7 +4535,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             IsQuestOnQuest = 6567,
             Zone = 1443,
-            _index = 411,
+            _index = 420,
         },
         {
             PickUp = { 6568 },
@@ -4449,13 +4548,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             MinLevel = 55,
             Zone = 1443,
-            _index = 412,
+            _index = 421,
         },
         {
             Qpart = { [6568] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 6568,
-            _index = 413,
+            _index = 422,
         },
         {
             Done = { 6568 },
@@ -4467,7 +4566,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             IsQuestOnQuest = 6568,
             Zone = 1422,
-            _index = 414,
+            _index = 423,
         },
         {
             PickUp = { 6569 },
@@ -4480,7 +4579,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             MinLevel = 55,
             Zone = 1422,
-            _index = 415,
+            _index = 424,
         },
         {
             EnterInstance = { dungeonKey = "INSTANCE_229" },
@@ -4488,7 +4587,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             Zone = 1428,
-            _index = 416,
+            _index = 425,
         },
         {
             Qpart = { [6569] = { 1 } },
@@ -4496,7 +4595,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 6569,
-            _index = 417,
+            _index = 426,
         },
         {
             PickUp = { 8995 },
@@ -4509,7 +4608,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             AnyOf = { { IsQuestCompleted = 8994 } },
             MinLevel = 58,
-            _index = 418,
+            _index = 427,
         },
         {
             Qpart = { [8995] = { 1, 2 } },
@@ -4517,7 +4616,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 8995,
-            _index = 419,
+            _index = 428,
         },
         {
             Done = { 8995 },
@@ -4529,7 +4628,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 8995,
             } },
             IsQuestOnQuest = 8995,
-            _index = 420,
+            _index = 429,
         },
         {
             Qpart = { [6602] = { 1 } },
@@ -4539,13 +4638,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             IsQuestOnQuest = 6602,
             MinLevel = 55,
-            _index = 421,
+            _index = 430,
         },
         {
             LeaveInstance = { dungeonKey = "INSTANCE_229" },
             NoArrow = true,
             Dungeon = "INSTANCE_229",
-            _index = 422,
+            _index = 431,
         },
         {
             Done = { 6569 },
@@ -4557,7 +4656,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             IsQuestOnQuest = 6569,
             Zone = 1422,
-            _index = 423,
+            _index = 432,
         },
         {
             PickUp = { 8996 },
@@ -4568,7 +4667,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             } },
             AnyOf = { { IsQuestCompleted = 8995 } },
             MinLevel = 58,
-            _index = 424,
+            _index = 433,
         },
         {
             PickUp = { 6570 },
@@ -4581,13 +4680,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             MinLevel = 55,
             Zone = 1422,
-            _index = 425,
+            _index = 434,
         },
         {
             Qpart = { [8996] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 8996,
-            _index = 426,
+            _index = 435,
         },
         {
             Done = { 6570 },
@@ -4599,7 +4698,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             Faction = "Horde",
             IsQuestOnQuest = 6570,
             Zone = 1445,
-            _index = 427,
+            _index = 436,
         },
         {
             Done = { 8996 },
@@ -4609,7 +4708,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
                 questID = 8996,
             } },
             IsQuestOnQuest = 8996,
-            _index = 428,
+            _index = 437,
         },
         {
             Done = { 6602 },
@@ -4622,11 +4721,11 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackrock-Spire"] = {
             IsQuestOnQuest = 6602,
             MinLevel = 55,
             Zone = 1443,
-            _index = 429,
+            _index = 438,
         },
         {
             RouteCompleted = true,
-            _index = 430,
+            _index = 439,
         },
     },
 }

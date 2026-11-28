@@ -382,12 +382,25 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             _index = 29,
         },
         {
+            PickUp = { 95042 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 11.84, 34.47),
+            RaidIcon = { {
+                npcID = 259649,
+                questID = 95042,
+            } },
+            Class = { "PALADIN" },
+            Faction = "Horde",
+            MinLevel = 20,
+            Zone = 1440,
+            _index = 30,
+        },
+        {
             EnterInstance = { dungeonKey = "INSTANCE_48" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 16.354, 10.937),
             Dungeon = "INSTANCE_48",
             InstanceQuest = true,
             Zone = 1440,
-            _index = 30,
+            _index = 31,
         },
         {
             PickUp = { 6561 },
@@ -400,7 +413,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             } },
             Faction = "Horde",
             MinLevel = 18,
-            _index = 31,
+            _index = 32,
         },
         {
             Done = { 1198 },
@@ -413,7 +426,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             } },
             Faction = "Alliance",
             IsQuestOnQuest = 1198,
-            _index = 32,
+            _index = 33,
         },
         {
             PickUp = { 1200 },
@@ -427,7 +440,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             AnyOf = { { IsQuestCompleted = 1198 } },
             Faction = "Alliance",
             MinLevel = 18,
-            _index = 33,
+            _index = 34,
         },
         {
             KillNPC = {
@@ -438,7 +451,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_48",
             InstanceQuest = true,
-            _index = 34,
+            _index = 35,
         },
         {
             KillNPC = {
@@ -449,7 +462,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_48",
             InstanceQuest = true,
-            _index = 35,
+            _index = 36,
         },
         {
             KillNPC = {
@@ -460,7 +473,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_48",
             InstanceQuest = true,
-            _index = 36,
+            _index = 37,
         },
         {
             KillNPC = {
@@ -471,7 +484,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_48",
             InstanceQuest = true,
-            _index = 37,
+            _index = 38,
         },
         {
             Qpart = { [6565] = { 1 } },
@@ -479,7 +492,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Dungeon = "INSTANCE_48",
             InstanceQuest = true,
             IsQuestOnQuest = 6565,
-            _index = 38,
+            _index = 39,
         },
         {
             KillNPC = {
@@ -490,7 +503,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_48",
             InstanceQuest = true,
-            _index = 39,
+            _index = 40,
         },
         {
             KillNPC = {
@@ -501,7 +514,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_48",
             InstanceQuest = true,
-            _index = 40,
+            _index = 41,
         },
         {
             KillNPC = {
@@ -512,7 +525,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_48",
             InstanceQuest = true,
-            _index = 41,
+            _index = 42,
         },
         {
             KillNPC = {
@@ -523,7 +536,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_48",
             InstanceQuest = true,
-            _index = 42,
+            _index = 43,
         },
         {
             Qpart = { [971] = { 1 } },
@@ -531,7 +544,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Dungeon = "INSTANCE_48",
             InstanceQuest = true,
             IsQuestOnQuest = 971,
-            _index = 43,
+            _index = 44,
         },
         {
             Qpart = { [1199] = { 1 } },
@@ -539,7 +552,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Dungeon = "INSTANCE_48",
             InstanceQuest = true,
             IsQuestOnQuest = 1199,
-            _index = 44,
+            _index = 45,
         },
         {
             Qpart = { [1275] = { 1 } },
@@ -547,7 +560,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Dungeon = "INSTANCE_48",
             InstanceQuest = true,
             IsQuestOnQuest = 1275,
-            _index = 45,
+            _index = 46,
         },
         {
             Qpart = { [6561] = { 1 } },
@@ -555,7 +568,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Dungeon = "INSTANCE_48",
             InstanceQuest = true,
             IsQuestOnQuest = 6561,
-            _index = 46,
+            _index = 47,
         },
         {
             Qpart = { [6921] = { 1 } },
@@ -563,7 +576,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Dungeon = "INSTANCE_48",
             InstanceQuest = true,
             IsQuestOnQuest = 6921,
-            _index = 47,
+            _index = 48,
         },
         {
             PickUp = { 6922 },
@@ -577,7 +590,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
                 itemID = 16782,
             },
             MinLevel = 21,
-            _index = 48,
+            _index = 49,
         },
         {
             Qpart = { [6922] = { 1 } },
@@ -585,7 +598,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Dungeon = "INSTANCE_48",
             InstanceQuest = true,
             IsQuestOnQuest = 6922,
-            _index = 49,
+            _index = 50,
         },
         {
             Qpart = { [1200] = { 1 } },
@@ -593,7 +606,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Dungeon = "INSTANCE_48",
             InstanceQuest = true,
             IsQuestOnQuest = 1200,
-            _index = 50,
+            _index = 51,
         },
         {
             Qpart = { [1740] = { 1 } },
@@ -603,13 +616,36 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Class = { "WARLOCK" },
             IsQuestOnQuest = 1740,
             MinLevel = 20,
-            _index = 51,
+            _index = 52,
+        },
+        {
+            Qpart = {
+                [95042] = { 1 },
+            },
+            NoArrow = true,
+            Dungeon = "INSTANCE_48",
+            InstanceQuest = true,
+            IsQuestOnQuest = 95042,
+            _index = 53,
         },
         {
             LeaveInstance = { dungeonKey = "INSTANCE_48" },
             NoArrow = true,
             Dungeon = "INSTANCE_48",
-            _index = 52,
+            _index = 54,
+        },
+        {
+            Done = { 95042 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 11.84, 34.47),
+            RaidIcon = { {
+                npcID = 259649,
+                questID = 95042,
+            } },
+            Class = { "PALADIN" },
+            Faction = "Horde",
+            IsQuestOnQuest = 95042,
+            Zone = 1440,
+            _index = 55,
         },
         {
             Done = { 971 },
@@ -621,7 +657,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 971,
             Zone = 1455,
-            _index = 53,
+            _index = 56,
         },
         {
             Done = { 1199 },
@@ -633,7 +669,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 1199,
             Zone = 1457,
-            _index = 54,
+            _index = 57,
         },
         {
             Done = { 1200 },
@@ -645,7 +681,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 1200,
             Zone = 1457,
-            _index = 55,
+            _index = 58,
         },
         {
             Done = { 1275 },
@@ -657,7 +693,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 1275,
             Zone = 1439,
-            _index = 56,
+            _index = 59,
         },
         {
             Done = { 6561 },
@@ -669,7 +705,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Faction = "Horde",
             IsQuestOnQuest = 6561,
             Zone = 1456,
-            _index = 57,
+            _index = 60,
         },
         {
             Done = { 6563 },
@@ -681,7 +717,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Faction = "Horde",
             IsQuestOnQuest = 6563,
             Zone = 1440,
-            _index = 58,
+            _index = 61,
         },
         {
             Done = { 6921 },
@@ -693,7 +729,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Faction = "Horde",
             IsQuestOnQuest = 6921,
             Zone = 1440,
-            _index = 59,
+            _index = 62,
         },
         {
             Done = { 6922 },
@@ -705,7 +741,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Faction = "Horde",
             IsQuestOnQuest = 6922,
             Zone = 1440,
-            _index = 60,
+            _index = 63,
         },
         {
             Done = { 6565 },
@@ -717,7 +753,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             Faction = "Horde",
             IsQuestOnQuest = 6565,
             Zone = 1440,
-            _index = 61,
+            _index = 64,
         },
         {
             Done = { 1654 },
@@ -732,7 +768,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             IsQuestReadyForTurnIn = 1654,
             MinLevel = 20,
             Zone = 1426,
-            _index = 62,
+            _index = 65,
         },
         {
             Done = { 1740 },
@@ -746,11 +782,11 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
             IsQuestReadyForTurnIn = 1740,
             MinLevel = 20,
             Zone = 1413,
-            _index = 63,
+            _index = 66,
         },
         {
             RouteCompleted = true,
-            _index = 64,
+            _index = 67,
         },
     },
 }
