@@ -20,6 +20,15 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Deadmines"] = {
             route = "Forever-Shared-Dungeons-Wailing-Caverns",
             conditions = { MinLevel = 17, Faction = "Alliance", SkipForLvl = 26 },
         },
+        {
+            route = "Forever-Alliance-Class-Shaman-Call-of-Water",
+            conditions = {
+                Class = "SHAMAN",
+                Race = "Dwarf",
+                MinLevel = 20,
+                AnyOf = { { IsQuestOnQuest = 94494 }, { IsQuestCompleted = 94494 } },
+            },
+        },
     },
     prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 8 } },
     steps = {
@@ -1341,6 +1350,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Deadmines"] = {
             RaidIcon = { { npcID = 258098, questID = 94494 } },
             Class = "SHAMAN",
             DontHaveSpell = 2645,
+            MinLevel = 20,
             Zone = 1455,
             _index = 156,
         },
