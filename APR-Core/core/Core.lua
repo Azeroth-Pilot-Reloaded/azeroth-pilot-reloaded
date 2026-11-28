@@ -81,6 +81,7 @@ function APR:OnInitialize()
     -- APR INIT NEW SETTING
     self:Love()
     self.settings:InitializeBlizOptions()
+    if self.QuestJournal then self.QuestJournal:Initialize() end
     if self.SetDebugCapture then self:SetDebugCapture(self.settings.profile.debug) end
     self:ApplyLoveColors()
     self:ApplyAllTextStyles()

@@ -3242,6 +3242,7 @@ APR.settings.CreateMiniMapButton =
 
 function APR.settings:ToggleAddon()
     if APR.PathSharing then APR.PathSharing:RefreshRoster() end
+    if APR.QuestJournal then APR.QuestJournal:QueueRefresh() end
     if APR.announcements then APR.announcements.quests = {} end
     if APR.BagUpgrades then APR.BagUpgrades:RefreshSettings() end
     if APR.PawnRewards and APR.PawnRewards.RefreshSettings then APR.PawnRewards:RefreshSettings() end

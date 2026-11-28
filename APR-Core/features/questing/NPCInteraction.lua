@@ -502,6 +502,11 @@ function APR.npcInteraction:HandleGossip(event, step, ...)
                         local isARouteQuest = APR:IsARouteQuest(questInfo.questID)
                         if (autoAcceptRoute and isARouteQuest) or autoAccept then
                             APR:Debug("Selecting available quest for pickup: ", tostring(questInfo.questID))
+                            if APR.QuestJournal then
+                                return APR.QuestJournal:RequestAcceptance(
+                                    questInfo.questID, true, C_GossipInfo.SelectAvailableQuest, questInfo.questID
+                                )
+                            end
                             return C_GossipInfo.SelectAvailableQuest(questInfo.questID)
                         end
                     end
@@ -546,6 +551,9 @@ function APR.npcInteraction:HandleQuestGreeting(event, step, ...)
         for i = 1, numAvailableQuests do
             local _, _, _, _, questID = GetAvailableQuestInfo(i)
             if (autoAcceptRoute and APR:IsARouteQuest(questID)) or autoAccept then
+                if APR.QuestJournal then
+                    return APR.QuestJournal:RequestAcceptance(questID, true, SelectAvailableQuest, i)
+                end
                 return SelectAvailableQuest(i)
             end
         end

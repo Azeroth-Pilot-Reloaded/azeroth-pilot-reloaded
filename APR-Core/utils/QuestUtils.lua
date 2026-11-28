@@ -96,6 +96,9 @@ function APR:AcceptQuest()
     local data = APRData and APRData[self.PlayerID]
     local options = data and self.ActiveRoute and self:GetStep(data[self.ActiveRoute])
     if options and options.NoAutoAccept then return end
+    if self.QuestJournal then
+        return self.QuestJournal:RequestAcceptance(GetQuestID and GetQuestID(), false, AcceptQuest)
+    end
     AcceptQuest()
 end--[[APR_DIAG]]
 APR.AcceptQuest = APRTrace("APR-Core/utils/QuestUtils.lua:86:APR:AcceptQuest#6", APR.AcceptQuest)--[[/APR_DIAG]]
@@ -146,7 +149,11 @@ function APR:UseDroppedQuestItem(step)
                 local questInfo = C_Container.GetContainerItemQuestInfo(bag, slot)
                 if questInfo and questInfo.questID == questID and not questInfo.isActive then
                     self.lastDroppedQuestItemUse = { questID = questID, time = now }
-                    C_Container.UseContainerItem(bag, slot)
+                    if self.QuestJournal then
+                        self.QuestJournal:RequestAcceptance(questID, true, C_Container.UseContainerItem, bag, slot)
+                    else
+                        C_Container.UseContainerItem(bag, slot)
+                    end
                     return true
                 end
             end
