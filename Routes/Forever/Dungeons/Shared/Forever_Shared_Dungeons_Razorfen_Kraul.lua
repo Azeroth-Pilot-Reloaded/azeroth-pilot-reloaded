@@ -17,6 +17,19 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Razorfen-Kraul"] = {
     nextRoute = {
         { route = "Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands", conditions = { Faction = "Horde" } },
         { route = "Forever-Shared-Dungeons-Gnomeregan", conditions = { Faction = "Horde", MinLevel = 31, SkipForLvl = 39 } },
+        {
+            route = "Forever-Shared-Class-Shaman-Tempests-Weapons",
+            conditions = {
+                Class = "SHAMAN",
+                MinLevel = 30,
+                AnyOf = {
+                    { IsQuestCompleted = 96264 },
+                    { IsQuestReadyForTurnIn = 96264 },
+                    { IsQuestCompleted = 79360 },
+                    { IsQuestReadyForTurnIn = 79360 },
+                },
+            },
+        },
     },
     prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 9.25, conditions = { Faction = "Horde", MinLevel = 30, SkipForLvl = 38 } } },
     steps = {
@@ -327,9 +340,9 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Razorfen-Kraul"] = {
         },
         {
             PickUp = { 79360 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1441, 46.14, 51.71),
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1441, 53.54, 42.65),
             RaidIcon = { {
-                npcID = 4722,
+                npcID = 5905,
                 questID = 79360,
             } },
             AnyOf = { { IsQuestCompleted = 1531 }, { IsQuestCompleted = 1532 }, { IsQuestCompleted = 96136 } },
@@ -711,16 +724,16 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Razorfen-Kraul"] = {
         },
         {
             Done = { 79360 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1416, 80.5, 66.92),
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1441, 46.14, 51.71),
             RaidIcon = { {
-                npcID = 6176,
+                npcID = 4722,
                 questID = 79360,
             } },
             Class = { "SHAMAN" },
             Faction = "Horde",
             IsQuestOnQuest = 79360,
             MinLevel = 30,
-            Zone = 1416,
+            Zone = 1441,
             _index = 62,
         },
         {

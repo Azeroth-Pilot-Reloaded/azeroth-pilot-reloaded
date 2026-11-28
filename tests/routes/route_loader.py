@@ -81,6 +81,10 @@ def load_routes(paths=None, translations=None):
         setmetatable(apr, {__index = unknown})
         local env = setmetatable({APR = apr, LibStub = LibStub, GetLocale = GetLocale, ipairs = ipairs, pairs = pairs,
             type = type, tostring = tostring, tonumber = tonumber, table = {insert = table.insert},
+            BINDING_NAME_MULTICASTACTIONBUTTON3 = "BINDING_NAME_MULTICASTACTIONBUTTON3",
+            BINDING_NAME_MULTICASTACTIONBUTTON4 = "BINDING_NAME_MULTICASTACTIONBUTTON4",
+            LOCALIZED_CLASS_NAMES_MALE = {PALADIN = "PALADIN", SHAMAN = "SHAMAN"},
+            MOUNTS = "MOUNTS", WEAPONS = "WEAPONS",
             math = {min = math.min, max = math.max}, string = {format = string.format}},
             {__index = unknown, __newindex = unknown})
         local function execute(source, name)

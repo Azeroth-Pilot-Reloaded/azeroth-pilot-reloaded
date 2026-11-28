@@ -134,12 +134,16 @@
     <Script file="Routes/Forever/Special/Forever_Class_Rogue_Azure_Key_Dungeon.lua"/>
     <Script file="Routes/Forever/Special/Forever_Class_Shaman_Elemental_Preparation.lua"/>
     <Script file="Routes/Forever/Special/Forever_Class_Shaman_Da_Voodoo_Dungeon.lua"/>
+    <Script file="Routes/Forever/Alliance/Forever_Class_Shaman_Call_of_Water.lua"/>
+    <Script file="Routes/Forever/Shared/Forever_Class_Shaman_Call_of_Air.lua"/>
+    <Script file="Routes/Forever/Shared/Forever_Class_Shaman_Tempests_Weapons.lua"/>
     <Script file="Routes/Forever/Special/Forever_Class_Warlock_Infernal_Essences.lua"/>
     <Script file="Routes/Forever/Special/Forever_Class_Warlock_Infernal_Core_Group.lua"/>
     <Script file="Routes/Forever/Special/Forever_Class_Warlock_Troll_Feathers_Dungeon.lua"/>
     <Script file="Routes/Forever/Special/Forever_Class_Warlock_Orc_Voidwalker.lua"/>
     <Script file="Routes/Forever/Special/Forever_Class_Warlock_Horde_Felsteed.lua"/>
     <Script file="Routes/Forever/Alliance/Forever_Class_Paladin_Charger.lua"/>
+    <Script file="Routes/Forever/Horde/Forever_Class_Paladin_Warhorse.lua"/>
     <Script file="Routes/Forever/Special/Forever_Class_Paladin_Human_Redemption.lua"/>
     <Script file="Routes/Forever/Special/Forever_Class_Warlock_Dreadsteed_Preparation.lua"/>
     <Script file="Routes/Forever/Special/Forever_Class_Warlock_Dreadsteed_Scholomance.lua"/>
