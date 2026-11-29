@@ -585,7 +585,7 @@ APR.RouteQuestStepList["84-BC-1-Alliance"] = {
         },
         {
             Qpart = { [10916] = { 1 } },
-            ExtraLineText = "Use the Fei Fei Doggy Treat on the dog beside the vendor, then follow her. She digs up a buried cache. Loot it for the prayer beads.",
+            ExtraLineText = "TBC_FOLLOW_FEI_FEI",
             Coord = { x = 2629.9, y = -683.1 },
             Range = 5,
             Button = { ["10916-1"] = 31799 },
