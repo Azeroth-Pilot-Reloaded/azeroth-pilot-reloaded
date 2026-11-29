@@ -28,7 +28,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7563,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1452, 65.04, 18.78),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1452, 65.04, 18.78, 7),
@@ -242,7 +241,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7623,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 35.42, 58.61),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 35.42, 58.61, 7),
@@ -261,7 +259,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7623,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 35.47, 58.18),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 35.47, 58.18, 7),
@@ -280,7 +277,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7623,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 36.04, 56.42),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 36.04, 56.42, 7),
@@ -299,7 +295,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7623,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 36.69, 55.99),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 36.69, 55.99, 7),
@@ -318,7 +313,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7623,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 36.64, 54.91),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 36.64, 54.91, 7),
@@ -337,7 +331,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7623,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 38.19, 54.1),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 38.19, 54.1, 7),
@@ -356,7 +349,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7623,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 37.1, 54.04),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 37.1, 54.04, 7),
@@ -375,7 +367,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7623,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 37.61, 52.21),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 37.61, 52.21, 7),
@@ -394,7 +385,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7623,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 36.26, 52.52),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 36.26, 52.52, 7),
@@ -413,7 +403,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7623,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 37.2, 50.82),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 37.2, 50.82, 7),
@@ -432,7 +421,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7623,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 38.9, 49.72),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 38.9, 49.72, 7),
@@ -451,7 +439,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7623,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 39.85, 49.23),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 39.85, 49.23, 7),
@@ -470,7 +457,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7623,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 40.04, 47.8),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 40.04, 47.8, 7),
@@ -489,7 +475,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7623,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 38.56, 46.06),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 38.56, 46.06, 7),
@@ -508,7 +493,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7623,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 37.43, 46.24),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 37.43, 46.24, 7),
@@ -527,7 +511,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7623,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 38.03, 46.52),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 38.03, 46.52, 7),
@@ -546,7 +529,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7623,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 37.33, 47.22),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 37.33, 47.22, 7),
@@ -591,7 +573,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7624,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 36.2, 46.09),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 36.2, 46.09, 7),
@@ -601,7 +582,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7624,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 37.95, 47.27),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 37.95, 47.27, 7),
@@ -611,7 +591,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7624,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 37.94, 45.39),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 37.94, 45.39, 7),
@@ -621,7 +600,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7624,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 37.65, 46.62),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 37.65, 46.62, 7),
@@ -631,7 +609,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7624,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 39.57, 47.05),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 39.57, 47.05, 7),
@@ -641,7 +618,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7624,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 40.06, 48.94),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 40.06, 48.94, 7),
@@ -651,7 +627,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7624,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 39.89, 49.17),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 39.89, 49.17, 5),
@@ -680,7 +655,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7624,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 40.49, 48.48),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 40.49, 48.48, 7),
@@ -690,7 +664,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7624,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 40.04, 47.71),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 40.04, 47.71, 7),
@@ -700,7 +673,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7624,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 38.49, 46.17),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 38.49, 46.17, 7),
@@ -710,7 +682,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7624,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 38.22, 46.82),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 38.22, 46.82, 7),
@@ -720,7 +691,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7624,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 37.35, 45.87),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 37.35, 45.87, 7),
@@ -730,7 +700,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7624,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 38.03, 46.48),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 38.03, 46.48, 7),
@@ -740,7 +709,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         },
         {
             Waypoint = 7624,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 37.46, 47.35),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 37.46, 47.35, 7),

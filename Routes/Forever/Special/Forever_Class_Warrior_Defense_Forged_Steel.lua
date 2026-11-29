@@ -30,7 +30,6 @@ APR.RouteQuestStepList["Forever-Class-Warrior-Defense-Forged-Steel"] = {
         },
         {
             Waypoint = 1498,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1413, 62.68, 19.22),
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1413, 62.68, 19.22, 15),
             AllOf = { { Faction = "Horde", Class = "WARRIOR", Race = { "Orc", "Troll" }, MinLevel = 10 } },
@@ -39,7 +38,6 @@ APR.RouteQuestStepList["Forever-Class-Warrior-Defense-Forged-Steel"] = {
         },
         {
             Waypoint = 1498,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1411, 39.18, 32.15),
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1411, 39.18, 32.15, 15),
             AllOf = { { Faction = "Horde", Class = "WARRIOR", Race = { "Orc", "Troll" }, MinLevel = 10 } },
@@ -55,7 +53,6 @@ APR.RouteQuestStepList["Forever-Class-Warrior-Defense-Forged-Steel"] = {
         },
         {
             Waypoint = 1498,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1411, 39.16, 32.31),
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1411, 39.16, 32.31, 15),
             AllOf = { { Faction = "Horde", Class = "WARRIOR", Race = { "Orc", "Troll" }, MinLevel = 10 } },
@@ -64,7 +61,6 @@ APR.RouteQuestStepList["Forever-Class-Warrior-Defense-Forged-Steel"] = {
         },
         {
             Waypoint = 1498,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1411, 34.6, 42.28),
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1411, 34.6, 42.28, 15),
             AllOf = { { Faction = "Horde", Class = "WARRIOR", Race = { "Orc", "Troll" }, MinLevel = 10 } },
@@ -87,7 +83,6 @@ APR.RouteQuestStepList["Forever-Class-Warrior-Defense-Forged-Steel"] = {
         },
         {
             Waypoint = 1502,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1413, 55.51, 32.4),
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1413, 55.51, 32.4, 15),
             AllOf = { { Faction = "Horde", Class = "WARRIOR", Race = { "Orc", "Troll" }, MinLevel = 10 } },
@@ -96,7 +91,6 @@ APR.RouteQuestStepList["Forever-Class-Warrior-Defense-Forged-Steel"] = {
         },
         {
             Waypoint = 1503,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1413, 55.51, 32.4),
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1413, 55.51, 32.4, 15),
             AllOf = { { Faction = "Horde", Class = "WARRIOR", Race = { "Orc", "Troll" }, MinLevel = 10 } },
@@ -119,7 +113,6 @@ APR.RouteQuestStepList["Forever-Class-Warrior-Defense-Forged-Steel"] = {
         },
         {
             Waypoint = 1503,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1413, 55.51, 32.4),
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1413, 55.51, 32.4, 15),
             AllOf = { { Faction = "Horde", Class = "WARRIOR", Race = { "Orc", "Troll" }, MinLevel = 10 } },
@@ -135,7 +128,6 @@ APR.RouteQuestStepList["Forever-Class-Warrior-Defense-Forged-Steel"] = {
         },
         {
             Waypoint = 1503,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1413, 55.51, 32.4),
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1413, 55.51, 32.4, 15),
             AllOf = { { Faction = "Horde", Class = "WARRIOR", Race = { "Orc", "Troll" }, MinLevel = 10 } },

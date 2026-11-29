@@ -23,7 +23,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
     steps = {
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 59.13, 44.67),
             Range = 20,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 59.13, 44.67, 20),
@@ -44,7 +43,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
         },
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 59.52, 39.51),
             Range = 15,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 59.52, 39.51, 15),
@@ -65,7 +63,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
         },
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 61.72, 38.78),
             Range = 15,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 61.72, 38.78, 15),
@@ -86,7 +83,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
         },
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 61.15, 34.87),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 61.15, 34.87, 7),
@@ -107,7 +103,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
         },
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 62.49, 24.89),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 62.49, 24.89, 5),
@@ -128,7 +123,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
         },
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 62.82, 24.46),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 62.82, 24.46, 7),
@@ -206,7 +200,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
         },
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 59.13, 44.67),
             Range = 20,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 59.13, 44.67, 20),
@@ -228,7 +221,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
         },
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 59.52, 39.51),
             Range = 15,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 59.52, 39.51, 15),
@@ -250,7 +242,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
         },
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 61.72, 38.78),
             Range = 15,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 61.72, 38.78, 15),
@@ -272,7 +263,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
         },
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 61.15, 34.87),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 61.15, 34.87, 7),
@@ -294,7 +284,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
         },
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 64.85, 30.18),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 64.85, 30.18, 7),
@@ -316,7 +305,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
         },
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 64.85, 29.54),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 64.85, 29.54, 7),
@@ -398,7 +386,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
         },
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 59.13, 44.67),
             Range = 20,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 59.13, 44.67, 20),
@@ -420,7 +407,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
         },
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 59.52, 39.51),
             Range = 15,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 59.52, 39.51, 15),
@@ -442,7 +428,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
         },
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 61.72, 38.78),
             Range = 15,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 61.72, 38.78, 15),
@@ -464,7 +449,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
         },
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 61.15, 34.87),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 61.15, 34.87, 7),
@@ -486,7 +470,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
         },
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 62.49, 24.89),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 62.49, 24.89, 5),
@@ -508,7 +491,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Arcane-Refreshment"] = {
         },
         {
             Waypoint = 7463,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 62.82, 24.46),
             Range = 7,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1444, 62.82, 24.46, 7),

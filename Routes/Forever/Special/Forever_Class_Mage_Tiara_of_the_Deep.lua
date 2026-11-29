@@ -39,7 +39,6 @@ APR.RouteQuestStepList["Forever-Class-Mage-Tiara-of-the-Deep"] = {
         },
         {
             Waypoint = 2846,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 38.73, 19.74),
             Range = 15,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1446, 38.73, 19.74, 15),
