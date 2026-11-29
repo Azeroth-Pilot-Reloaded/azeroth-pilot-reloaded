@@ -449,10 +449,23 @@ assert(APR.settings.profile.autoAccept and APR.settings.profile.autoAcceptQuestR
 automation.autoAcceptQuestRoute.set({ "autoAcceptQuestRoute" }, true)
 assert(APR.settings.profile.autoAcceptQuestRoute and APR.settings.profile.autoAccept == false)
 local waypoints = panels.automation.subgroup_waypoints.options.args
+local waypointRefreshes = 0
+local previousEvent = APR.event
+APR.event = {
+    QueueStepRefresh = function()
+        assert(
+            APR.settings.profile.autoSkipAllWaypoints ~= APR.settings.profile.autoSkipWaypointsFly,
+            "Refresh reads the final mutually exclusive waypoint preferences"
+        )
+        waypointRefreshes = waypointRefreshes + 1
+    end,
+}
 waypoints.autoSkipAllWaypoints.set({ "autoSkipAllWaypoints" }, true)
 assert(APR.settings.profile.autoSkipAllWaypoints and APR.settings.profile.autoSkipWaypointsFly == false)
 waypoints.autoSkipWaypointsFly.set({ "autoSkipWaypointsFly" }, true)
 assert(APR.settings.profile.autoSkipWaypointsFly and APR.settings.profile.autoSkipAllWaypoints == false)
+assert(waypointRefreshes == 2, "Either waypoint option refreshes the active step when enabled")
+APR.event = previousEvent
 assert(
     APR.settings.optionsTable.args.group_Debug.args.subgroup_Enable.args.showChangeLog,
     "Building the views cannot mutate the native schema"

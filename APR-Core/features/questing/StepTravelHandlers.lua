@@ -198,39 +198,45 @@ handlers.TakePortal =
     APRTrace("APR-Core/features/questing/StepTravelHandlers.lua:137:handlers.TakePortal#6", handlers.TakePortal)--[[/APR_DIAG]]
 
 function handlers.Waypoint(step, showStepDetails, currentStepIndex)
-    -- Explicit arrival waypoints survive completed quest anchors and hidden arrows.
-    if step.ZoneStepTrigger then return handlers.Transport(step, showStepDetails) end
-    local canAutoSkipWaypoint = not step.NonSkippableWaypoint
-
-    if canAutoSkipWaypoint and APR.settings.profile.autoSkipAllWaypoints then
-        APR:NextQuestStep()
-    elseif
-        canAutoSkipWaypoint
-        and APR.settings.profile.autoSkipWaypointsFly
-        and IsFlyableArea()
-        and not IsIndoors()
-        and APR:CheckFlySkill()
+    -- Generated navigation legs use the navigation cursor and never reach this handler.
+    local profile = APR.settings.profile
+    if
+        not step.NonSkippableWaypoint
+        and (
+            profile.autoSkipAllWaypoints
+            or (
+                profile.autoSkipWaypointsFly
+                and IsFlyableArea
+                and IsFlyableArea() == true
+                and IsIndoors
+                and IsIndoors() == false
+                and APR:CheckFlySkill()
+            )
+        )
     then
         APR:NextQuestStep()
-    else
-        if step.WaypointDB then
-            local questIDs = step.WaypointDB
-            for _, questID in ipairs(questIDs) do
-                if C_QuestLog.IsQuestFlaggedCompleted(questID) then
-                    APR:NextQuestStep()
-                    return true
-                end
+        return true
+    end
+
+    -- Explicit arrival waypoints survive completed quest anchors and hidden arrows.
+    if step.ZoneStepTrigger then return handlers.Transport(step, showStepDetails) end
+    if step.WaypointDB then
+        local questIDs = step.WaypointDB
+        for _, questID in ipairs(questIDs) do
+            if C_QuestLog.IsQuestFlaggedCompleted(questID) then
+                APR:NextQuestStep()
+                return true
             end
         end
-        local questID = step.Waypoint
-        if C_QuestLog.IsQuestFlaggedCompleted(questID) then
-            APR:Debug("APR.UpdateStep:Waypoint:Plus:" .. APRData[APR.PlayerID][APR.ActiveRoute])
+    end
+    local questID = step.Waypoint
+    if C_QuestLog.IsQuestFlaggedCompleted(questID) then
+        APR:Debug("APR.UpdateStep:Waypoint:Plus:" .. APRData[APR.PlayerID][APR.ActiveRoute])
 
-            APR:NextQuestStep()
-            return true
-        elseif showStepDetails then
-            APR.currentStep:AddExtraLineText("Waypoint" .. questID, APR:CheckWaypointText())
-        end
+        APR:NextQuestStep()
+        return true
+    elseif showStepDetails then
+        APR.currentStep:AddExtraLineText("Waypoint" .. questID, APR:CheckWaypointText())
     end
 end--[[APR_DIAG]]
 handlers.Waypoint =
