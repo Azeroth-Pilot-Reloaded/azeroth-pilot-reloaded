@@ -51,7 +51,10 @@ function handlers.RenderPrimary(step, showStepDetails, currentStepIndex)
         return handlers.PickUp(step, showStepDetails, currentStepIndex)
     elseif step.TakePortal then
         return handlers.TakePortal(step, showStepDetails, currentStepIndex)
-    elseif APR:IsTransportStep(step) then
+    elseif
+        APR:IsTransportStep(step)
+        and (not step.Waypoint or step.UseFlightPath or step.Boat or step.Tram or step.Zeppelin)
+    then
         return handlers.Transport(step, showStepDetails, currentStepIndex)
     elseif step.Waypoint then
         return handlers.Waypoint(step, showStepDetails, currentStepIndex)

@@ -5,12 +5,13 @@ local nextClick = CurrentStepFrame_StepHolder.skipButton.scripts.OnClick
 local previousClick = CurrentStepFrame_StepHolder.rollbackButton.scripts.OnClick
 local function noop() end
 local timers, position = {}, { x = 0, y = 0, instanceID = 2601, uiMapID = 2215 }
+local flyable, indoors, knowsFlight = true, false, true
 function UnitPosition() return position.x, position.y, 0, position.instanceID end
 function UnitIsDeadOrGhost() return false end
 function UnitOnTaxi() return false end
 function GetTime() return 10 end
-function IsFlyableArea() return true end
-function IsIndoors() return false end
+function IsFlyableArea() return flyable end
+function IsIndoors() return indoors end
 function LibStub()
     return {
         GetLocale = function()
@@ -60,18 +61,20 @@ function APR:NewModule() return {} end
 function APR:GetRouteSteps() return route end
 function APR:GetPlayerParentMapID() return position.uiMapID end
 function APR:GetMapInfoCached() return { name = "Destination" } end
+function APR:GetTaxiNodeName() return "Flight destination" end
 function APR:StepFilterQuestHandler(step) return step.hidden == true end
 function APR:TrimString(text) return text:match("^%s*(.-)%s*$") end
 function APR:RemoveContiguousSpaces(text) return text:gsub("%s+", " ") end
-function APR:CheckFlySkill() return true end
+function APR:CheckFlySkill() return knowsFlight end
 dofile("APR-Core/features/questing/StepTransitions.lua")
 dofile("APR-Core/utils/StepUtils.lua")
 dofile("APR-Core/features/questing/StepTravelHandlers.lua")
+dofile("APR-Core/features/questing/StepRenderer.lua")
 dofile("APR-Core/features/navigation/Navigation.lua")
 dofile("APR-Core/core/Commands.lua")
 function APR:UpdateStep()
     local step, index = self:GetCurrentStep()
-    if step and step.Waypoint then self.stepHandlers.Waypoint(step, true, index) end
+    if step then self.stepHandlers.RenderPrimary(step, true, index) end
 end
 local function progress() return APRData.player.route end
 local function reset(index)
@@ -161,14 +164,44 @@ assert(progress() == 2, "NonSkippableWaypoint allows an explicit manual skip")
 APR.settings.profile.autoSkipAllWaypoints, APR.settings.profile.autoSkipWaypointsFly = false, false
 route[1].NonSkippableWaypoint = nil
 for _, option in ipairs({ "autoSkipAllWaypoints", "autoSkipWaypointsFly" }) do
+    flyable = option == "autoSkipWaypointsFly"
+    route[1].ZoneStepTrigger = nil
     reset()
     APR.settings.profile[option] = true
     APR:UpdateStep()
     assert(progress() == 2, "Ordinary waypoint automatic skip remains available: " .. option)
     APR.settings.profile[option] = false
+
+    route[1].ZoneStepTrigger = trigger
+    reset()
+    local arrival = APR.transportArrivalTimer
+    APR.settings.profile[option] = true
+    APR:UpdateStep()
+    assert(progress() == 2 and arrival.cancelled, "Skippable route waypoint with an arrival trigger: " .. option)
+    assert(APR.transportArrivalTimer and not APR.transportArrivalTimer.cancelled, "The next waypoint still waits")
+    APR.settings.profile[option] = false
 end
+
+for _, ground in ipairs({ "zone", "indoors", "skill" }) do
+    flyable, indoors, knowsFlight = ground ~= "zone", ground == "indoors", ground ~= "skill"
+    reset()
+    APR.settings.profile.autoSkipWaypointsFly = true
+    APR:UpdateStep()
+    assert(progress() == 1, "The flight option requires usable flight: " .. ground)
+    APR.settings.profile.autoSkipWaypointsFly = false
+end
+flyable, indoors, knowsFlight = true, false, true
+
+-- A mixed travel step still uses its explicit transport behavior.
+route[1].UseFlightPath = 1
+APR.runtimeRouteStep = nil
+APR.settings.profile.autoSkipAllWaypoints = true
+APR:UpdateStep()
+assert(progress() == 1, "An explicit flight path cannot be skipped as a route waypoint")
+APR.settings.profile.autoSkipAllWaypoints = false
+route[1].UseFlightPath = nil
 route[1].NonSkippableWaypoint = true
-route[1].ZoneStepTrigger = trigger
+APR.runtimeRouteStep = nil
 
 -- A real controller itinerary owns its own cursor. Completing a mandatory
 -- passage does not change the authored route, and skipping/back cancels it.
@@ -184,6 +217,16 @@ local segments = {
 }
 nav:Publish({ segments = segments }, context, generation)
 assert(nav:IsNavigating() and nav.cursor == 1 and progress() == 1)
+for _, option in ipairs({ "autoSkipAllWaypoints", "autoSkipWaypointsFly" }) do
+    APR.settings.profile[option] = true
+    APR:UpdateStep()
+    nav:PollArrival()
+    assert(
+        nav:IsNavigating() and nav.cursor == 1 and progress() == 1,
+        "Generated waypoint still requires arrival: " .. option
+    )
+    APR.settings.profile[option] = false
+end
 position.x = 100
 nav:PollArrival()
 assert(nav.cursor == 2 and nav:GetActiveStep().mandatory and progress() == 1)

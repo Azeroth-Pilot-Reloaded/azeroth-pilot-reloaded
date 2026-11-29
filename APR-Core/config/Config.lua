@@ -1705,7 +1705,10 @@ function APR.settings:createBlizzOptions()
                                     "APR-Core/config/Config.lua:1217:callback#102", --[[/APR_DIAG]]
                                     function(info, value)
                                         SetProfileOption(info, value)
-                                        if value then self.profile.autoSkipWaypointsFly = false end
+                                        if value then
+                                            self.profile.autoSkipWaypointsFly = false
+                                            if APR.event then APR.event:QueueStepRefresh() end
+                                        end
                                     end --[[APR_DIAG]]
                                 ) --[[/APR_DIAG]],
                             },
@@ -1721,7 +1724,10 @@ function APR.settings:createBlizzOptions()
                                     "APR-Core/config/Config.lua:1229:callback#103", --[[/APR_DIAG]]
                                     function(info, value)
                                         SetProfileOption(info, value)
-                                        if value then self.profile.autoSkipAllWaypoints = false end
+                                        if value then
+                                            self.profile.autoSkipAllWaypoints = false
+                                            if APR.event then APR.event:QueueStepRefresh() end
+                                        end
                                     end --[[APR_DIAG]]
                                 ) --[[/APR_DIAG]],
                             },
