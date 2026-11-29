@@ -33,7 +33,7 @@ APR.RouteQuestStepList["Forever-Alliance-Priest-Arcane-Feedback"] = {
         AnyOf = { { Not = { AnyOf = { { IsQuestCompleted = 5676 }, { IsQuestCompleted = 5677 }, { IsQuestCompleted = 5678 }, { IsQuestOnQuest = 5677 }, { IsQuestOnQuest = 5678 } } } } } },
     autoStartOnMap = false,
     steps = {
-        { Waypoint = 5676, NonSkippableWaypoint = true, Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 52.98, 51.14),
+        { Waypoint = 5676, Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 52.98, 51.14),
             Range = 7, AllOf = { { Faction = "Alliance", Class = "PRIEST", Race = "Human", MinLevel = 20,
         AnyOf = { { Not = { AnyOf = { { IsQuestCompleted = 5676 }, { IsQuestCompleted = 5677 }, { IsQuestCompleted = 5678 }, { IsQuestOnQuest = 5677 }, { IsQuestOnQuest = 5678 } } } } } } }, IsQuestNotOnQuest = 5676, MinLevel = 20, Zone = 1453, _index = 1 },
         { PickUp = { 5676 }, ExtraLineText = { "INSIDE_BUILDING" }, Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 49.53, 44.57), Range = 5,

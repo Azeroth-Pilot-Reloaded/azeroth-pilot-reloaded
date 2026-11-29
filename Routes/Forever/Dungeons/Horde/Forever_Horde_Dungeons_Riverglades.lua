@@ -13,7 +13,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
     steps = {
         {
             Waypoint = 95143,
-            NonSkippableWaypoint = true,
             Coord = { x = -3413.1, y = -7221.3 },
             Range = 50.0,
             AnyOf = {
@@ -78,7 +77,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95143,
-            NonSkippableWaypoint = true,
             Coord = { x = -3436.3, y = -7363.8 },
             Range = 50.0,
             AnyOf = {
@@ -143,7 +141,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95143,
-            NonSkippableWaypoint = true,
             Coord = { x = -3447.1, y = -7469.5 },
             Range = 5,
             AnyOf = {
@@ -208,7 +205,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95143,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_ROGMAR_HILL_PATH" },
             Coord = { x = -3748.8, y = -7838.7 },
             Range = 50.0,
@@ -217,7 +213,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95143,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_ROGMAR_HILL_PATH" },
             Coord = { x = -4069.0, y = -7798.3 },
             Range = 50.0,
@@ -226,7 +221,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95143,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_ROGMAR_HILL_PATH" },
             Coord = { x = -4321.8, y = -7752.6 },
             Range = 50.0,
@@ -235,7 +229,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95143,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_ROGMAR_HILL_PATH" },
             Coord = { x = -4535.0, y = -7697.3 },
             Range = 50.0,
@@ -895,7 +888,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95417,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Coord = { x = -4311.6, y = -7954.3 },
             Range = 10.0,
@@ -939,7 +931,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95602,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Coord = { x = -4268.9, y = -8094.8 },
             Range = 18.0,
@@ -949,7 +940,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95602,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Coord = { x = -4260.8, y = -8044.8 },
             Range = 18.0,
@@ -959,7 +949,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95602,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Coord = { x = -4176.4, y = -8070.7 },
             Range = 18.0,
@@ -969,7 +958,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95602,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Coord = { x = -4198.2, y = -8096.4 },
             Range = 18.0,
@@ -979,7 +967,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95602,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Coord = { x = -4240.8, y = -8089.5 },
             Range = 18.0,
@@ -989,7 +976,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95602,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Coord = { x = -4258.1, y = -7980.7 },
             Range = 18.0,
@@ -999,7 +985,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95602,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Coord = { x = -4310.4, y = -8002.3 },
             Range = 15.0,
@@ -1035,7 +1020,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95427,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Coord = { x = -4268.9, y = -8094.8 },
             Range = 18.0,
@@ -1045,7 +1029,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95427,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Coord = { x = -4260.8, y = -8044.8 },
             Range = 18.0,
@@ -1055,7 +1038,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95427,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Coord = { x = -4176.4, y = -8070.7 },
             Range = 18.0,
@@ -1065,7 +1047,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95427,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Coord = { x = -4198.2, y = -8096.4 },
             Range = 18.0,
@@ -1075,7 +1056,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95427,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Coord = { x = -4240.8, y = -8089.5 },
             Range = 18.0,
@@ -1085,7 +1065,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95427,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Coord = { x = -4258.1, y = -7980.7 },
             Range = 18.0,
@@ -1095,7 +1074,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95427,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Coord = { x = -4310.4, y = -8002.3 },
             Range = 15.0,
@@ -1127,7 +1105,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95792,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Note = { "FOLLOW_THE_PATH_UP_THE_MOUNTAIN" },
             Coord = { x = -4311.6, y = -7954.3 },
@@ -1137,7 +1114,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95792,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Note = { "FOLLOW_THE_PATH_UP_THE_MOUNTAIN" },
             Coord = { x = -3862.4, y = -8360.101 },
@@ -1147,7 +1123,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95792,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Note = { "FOLLOW_THE_PATH_UP_THE_MOUNTAIN" },
             Coord = { x = -3696.6, y = -8844.9 },
@@ -1157,7 +1132,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95792,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Note = { "FOLLOW_THE_PATH_UP_THE_MOUNTAIN" },
             Coord = { x = -3430.5, y = -8598.3 },
@@ -1265,7 +1239,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94532,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Note = { "DEATHSKIP" },
             Coord = { x = -3318.8, y = -8378.4 },
@@ -2191,7 +2164,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 94734,
-            NonSkippableWaypoint = true,
             Coord = { x = -5092.9, y = -7539.9 },
             Range = 35.0,
             RaidIcon = 257058,
@@ -2346,7 +2318,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 95293,
-            NonSkippableWaypoint = true,
             Coord = { x = -6263.6, y = -7752.6 },
             Range = 8.0,
             RaidIcon = 260390,
@@ -2355,7 +2326,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 95293,
-            NonSkippableWaypoint = true,
             Coord = { x = -6277.2, y = -7738.5 },
             Range = 8.0,
             RaidIcon = 260390,
@@ -2386,7 +2356,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 95124,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_LAMORA_KEY_LOOT" },
             Coord = { x = -6275.6, y = -7400.5 },
             Range = 5.0,
@@ -2508,7 +2477,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 2278,
-            NonSkippableWaypoint = true,
             Coord = { x = -3180.43, y = -6090.06 },
             Range = 5,
             Zone = 1415,

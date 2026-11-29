@@ -35,7 +35,6 @@ APR.RouteQuestStepList["Forever-Alliance-Cozy-Sleeping-Bag"] = {
         },
         {
             Waypoint = 79192,
-            NonSkippableWaypoint = true,
             ExtraLineText = { "FOLLOW_THE_PATH_UP_THE_MOUNTAIN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1442, 51.02, 52.41),
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1442, 51.02, 52.41, 30),
@@ -45,7 +44,6 @@ APR.RouteQuestStepList["Forever-Alliance-Cozy-Sleeping-Bag"] = {
         },
         {
             Waypoint = 79192,
-            NonSkippableWaypoint = true,
             ExtraLineText = { "FOLLOW_MOUNTAIN_PATH" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1442, 46.1, 53.58),
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1442, 46.1, 53.58, 30),
@@ -83,7 +81,6 @@ APR.RouteQuestStepList["Forever-Alliance-Cozy-Sleeping-Bag"] = {
         },
         {
             Waypoint = 79974,
-            NonSkippableWaypoint = true,
             ExtraLineText = { "RUN_DAM" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1432, 40.61, 13.54),
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1432, 40.61, 13.54, 30),
@@ -93,7 +90,6 @@ APR.RouteQuestStepList["Forever-Alliance-Cozy-Sleeping-Bag"] = {
         },
         {
             Waypoint = 79974,
-            NonSkippableWaypoint = true,
             ExtraLineText = { "JUMP_LEDGE_CAREFULLY", "BEWARE_FALL_DAMAGE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1432, 49.5, 13.38),
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1432, 49.5, 13.38, 10),
@@ -117,7 +113,6 @@ APR.RouteQuestStepList["Forever-Alliance-Cozy-Sleeping-Bag"] = {
         },
         {
             Waypoint = 79975,
-            NonSkippableWaypoint = true,
             ExtraLineText = { "CLIMB_CART_WALL" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1424, 87.58, 47.88),
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1424, 87.58, 47.88, 10),

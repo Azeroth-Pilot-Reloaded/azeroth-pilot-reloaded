@@ -13,7 +13,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
     steps = {
         {
             Waypoint = 95603,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_FARHOLDE_KEEP_ENTER" },
             Coord = { x = -4644.8, y = -9021.7 },
             Range = 30.0,
@@ -22,7 +21,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95603,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_FARHOLDE_KEEP_ENTER" },
             Coord = { x = -4761.4, y = -8976.4 },
             Range = 30.0,
@@ -31,7 +29,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95603,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_FARHOLDE_KEEP_ENTER" },
             Coord = { x = -4866.6, y = -9077.3 },
             Range = 30.0,
@@ -40,7 +37,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95603,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_FARHOLDE_KEEP_ENTER" },
             Coord = { x = -4933.2, y = -9189.5 },
             Range = 5,
@@ -49,7 +45,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95603,
-            NonSkippableWaypoint = true,
             Coord = { x = -4933.2, y = -9189.5 },
             Range = 30.0,
             RaidIcon = 262031,
@@ -58,7 +53,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95603,
-            NonSkippableWaypoint = true,
             Coord = { x = -4877.9, y = -9168.7 },
             Range = 20.0,
             RaidIcon = 262031,
@@ -74,7 +68,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95603,
-            NonSkippableWaypoint = true,
             Fillers = { [95603] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_KEEP_ENTER" },
             Coord = { x = -4832.4, y = -9214.5 },
@@ -108,7 +101,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95603,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_CHAPEL_ENTER" },
             Coord = { x = -4890.0, y = -9152.9 },
             Range = 15.0,
@@ -145,7 +137,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95613,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_CHAPEL_ENTER" },
             Coord = { x = -4890.0, y = -9152.9 },
             Range = 15.0,
@@ -178,7 +169,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95315,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_FARHOLDE_HEARTH_SET" },
             Coord = { x = -5025.6, y = -9169.0 },
             Range = 10.0,
@@ -202,7 +192,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95315,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_KEEP_SIDE_ENTRANCE" },
             Coord = { x = -5023.3, y = -9166.601 },
             Range = 8.0,
@@ -211,7 +200,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95315,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_KEEP_SIDE_ENTRANCE" },
             Coord = { x = -5120.7, y = -9152.3 },
             Range = 30.0,
@@ -220,7 +208,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95315,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_KEEP_SIDE_ENTRANCE" },
             Coord = { x = -5113.4, y = -9180.8 },
             Range = 20.0,
@@ -229,7 +216,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95315,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_KEEP_SIDE_ENTRANCE" },
             Coord = { x = -5136.0, y = -9137.3 },
             Range = 20.0,
@@ -238,7 +224,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95315,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_KEEP_SIDE_ENTRANCE" },
             Coord = { x = -5136.0, y = -9110.3 },
             Range = 10.0,
@@ -269,7 +254,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94613,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_THRONE_ROOM_EXIT", "FOREVER_RIVERGLADES_KEEP_AVOID_MAIN_ENTRANCE" },
             Coord = { x = -5101.1, y = -9071.3 },
             Range = 10.0,
@@ -279,7 +263,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94613,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_THRONE_ROOM_EXIT", "FOREVER_RIVERGLADES_KEEP_AVOID_MAIN_ENTRANCE" },
             Coord = { x = -5136.7, y = -9070.5 },
             Range = 10.0,
@@ -289,7 +272,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94613,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_THRONE_ROOM_EXIT", "FOREVER_RIVERGLADES_KEEP_AVOID_MAIN_ENTRANCE" },
             Coord = { x = -5134.1, y = -9051.0 },
             Range = 10.0,
@@ -327,7 +309,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94613,
-            NonSkippableWaypoint = true,
             Coord = { x = -4948.4, y = -9035.5 },
             Range = 30.0,
             RaidIcon = 258317,
@@ -336,7 +317,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94613,
-            NonSkippableWaypoint = true,
             Coord = { x = -4857.9, y = -9044.8 },
             Range = 30.0,
             RaidIcon = 258317,
@@ -403,7 +383,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94961,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_WATER_CROSS" },
             Coord = { x = -4226.0, y = -8106.8 },
             Range = 30.0,
@@ -485,7 +464,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95643,
-            NonSkippableWaypoint = true,
             Fillers = { [94961] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_CRYPTS_NAVIGATE" },
             Coord = { x = -4310.9, y = -7958.7 },
@@ -498,7 +476,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95643,
-            NonSkippableWaypoint = true,
             Note = { "DROP_DOWN_HOLE", "FOREVER_RIVERGLADES_CLUBTOE_PVP_WARNING" },
             Coord = { x = -4299.7, y = -8003.5 },
             Range = 15.0,
@@ -508,7 +485,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95643,
-            NonSkippableWaypoint = true,
             Note = { "DROP_DOWN_HOLE", "FOREVER_RIVERGLADES_CLUBTOE_PVP_WARNING" },
             Coord = { x = -4252.8, y = -7988.2 },
             Range = 20.0,
@@ -518,7 +494,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95643,
-            NonSkippableWaypoint = true,
             Note = { "DROP_DOWN_HOLE", "FOREVER_RIVERGLADES_CLUBTOE_PVP_WARNING" },
             Coord = { x = -4199.0, y = -8071.4 },
             Range = 20.0,
@@ -549,7 +524,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95643,
-            NonSkippableWaypoint = true,
             Note = { "DROP_DOWN_HOLE" },
             Coord = { x = -4196.7, y = -8075.0 },
             Range = 20.0,
@@ -584,7 +558,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95562,
-            NonSkippableWaypoint = true,
             Note = { "DROP_DOWN_HOLE" },
             Coord = { x = -4243.3, y = -8107.6 },
             Range = 30.0,
@@ -594,7 +567,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95562,
-            NonSkippableWaypoint = true,
             Note = { "DROP_DOWN_HOLE" },
             Coord = { x = -4266.3, y = -8059.8 },
             Range = 30.0,
@@ -604,7 +576,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95562,
-            NonSkippableWaypoint = true,
             Note = { "DROP_DOWN_HOLE" },
             Coord = { x = -4229.7, y = -8051.0 },
             Range = 30.0,
@@ -614,7 +585,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95562,
-            NonSkippableWaypoint = true,
             Note = { "DROP_DOWN_HOLE" },
             Coord = { x = -4198.0, y = -8075.1 },
             Range = 30.0,
@@ -640,7 +610,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94961,
-            NonSkippableWaypoint = true,
             Note = { "LEAVE_CRYPT" },
             Coord = { x = -4183.4, y = -8128.2 },
             Range = 30.0,
@@ -651,7 +620,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94961,
-            NonSkippableWaypoint = true,
             Note = { "LEAVE_CRYPT" },
             Coord = { x = -4256.2, y = -8100.2 },
             Range = 30.0,
@@ -662,7 +630,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94961,
-            NonSkippableWaypoint = true,
             Note = { "LEAVE_CRYPT" },
             Coord = { x = -4264.0, y = -8053.6 },
             Range = 30.0,
@@ -673,7 +640,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94961,
-            NonSkippableWaypoint = true,
             Note = { "LEAVE_CRYPT" },
             Coord = { x = -4183.0, y = -8076.1 },
             Range = 30.0,
@@ -684,7 +650,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94961,
-            NonSkippableWaypoint = true,
             Note = { "LEAVE_CRYPT" },
             Coord = { x = -4243.5, y = -8089.1 },
             Range = 30.0,
@@ -695,7 +660,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94961,
-            NonSkippableWaypoint = true,
             Note = { "LEAVE_CRYPT" },
             Coord = { x = -4252.3, y = -7975.0 },
             Range = 30.0,
@@ -706,7 +670,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94961,
-            NonSkippableWaypoint = true,
             Note = { "LEAVE_CRYPT" },
             Coord = { x = -4311.7, y = -8007.1 },
             Range = 15.0,
@@ -717,7 +680,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94961,
-            NonSkippableWaypoint = true,
             Note = { "LEAVE_CRYPT" },
             Coord = { x = -4311.8, y = -7954.8 },
             Range = 20.0,
@@ -755,7 +717,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94961,
-            NonSkippableWaypoint = true,
             Fillers = { [94879] = { 1 }, [94961] = { 1 } },
             Coord = { x = -4231.8, y = -8122.3 },
             Range = 25.0,
@@ -768,7 +729,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94961,
-            NonSkippableWaypoint = true,
             Fillers = { [94879] = { 1 }, [94961] = { 1 } },
             Coord = { x = -4188.0, y = -8108.7 },
             Range = 10.0,
@@ -863,7 +823,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94961,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_FUZZLE_WAIT_RETURN" },
             Coord = { x = -4231.8, y = -8122.3 },
             Range = 25.0,
@@ -876,7 +835,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94961,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_FUZZLE_WAIT_RETURN" },
             Coord = { x = -4188.0, y = -8108.7 },
             Range = 10.0,
@@ -1010,7 +968,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94881,
-            NonSkippableWaypoint = true,
             Note = { "BUY_FOOD_WATER_IF_NEEDED" },
             Coord = { x = -5028.2, y = -9147.7 },
             Range = 5,
@@ -1020,7 +977,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94881,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_KEEP_UPPER_ENTRANCE" },
             Coord = { x = -5023.3, y = -9166.601 },
             Range = 8.0,
@@ -1029,7 +985,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94881,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_KEEP_UPPER_ENTRANCE" },
             Coord = { x = -5120.7, y = -9152.3 },
             Range = 30.0,
@@ -1038,7 +993,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94881,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_KEEP_UPPER_ENTRANCE" },
             Coord = { x = -5113.4, y = -9180.8 },
             Range = 20.0,
@@ -1047,7 +1001,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94881,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_KEEP_UPPER_ENTRANCE" },
             Coord = { x = -5136.0, y = -9137.3 },
             Range = 20.0,
@@ -1056,7 +1009,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94881,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_KEEP_UPPER_ENTRANCE" },
             Coord = { x = -5136.0, y = -9110.3 },
             Range = 10.0,
@@ -1115,7 +1067,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95156,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_THRONE_ROOM_EXIT", "FOREVER_RIVERGLADES_KEEP_AVOID_MAIN_ENTRANCE" },
             Coord = { x = -5101.1, y = -9071.3 },
             Range = 10.0,
@@ -1124,7 +1075,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95156,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_THRONE_ROOM_EXIT", "FOREVER_RIVERGLADES_KEEP_AVOID_MAIN_ENTRANCE" },
             Coord = { x = -5136.7, y = -9070.5 },
             Range = 10.0,
@@ -1133,7 +1083,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95156,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_THRONE_ROOM_EXIT", "FOREVER_RIVERGLADES_KEEP_AVOID_MAIN_ENTRANCE" },
             Coord = { x = -5134.1, y = -9051.0 },
             Range = 10.0,
@@ -1227,7 +1176,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95561,
-            NonSkippableWaypoint = true,
             Coord = { x = -5075.7, y = -9038.4 },
             Range = 5.0,
             RaidIcon = 263089,
@@ -1236,7 +1184,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95561,
-            NonSkippableWaypoint = true,
             Coord = { x = -5022.5, y = -9138.5 },
             Range = 25.0,
             RaidIcon = 263089,
@@ -1268,7 +1215,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 96083,
-            NonSkippableWaypoint = true,
             Fillers = { [95561] = { 1 } },
             Coord = { x = -4934.5, y = -9171.0 },
             Range = 30.0,
@@ -1297,7 +1243,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 96083,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_CHAPEL_ENTER" },
             Coord = { x = -4890.0, y = -9152.9 },
             Range = 15.0,
@@ -1343,7 +1288,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95943,
-            NonSkippableWaypoint = true,
             Coord = { x = -4984.7, y = -9101.601 },
             Range = 10.0,
             RaidIcon = 260070,
@@ -1368,7 +1312,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95943,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_WALL_CLIMB" },
             Coord = { x = -4966.2, y = -9073.4 },
             Range = 30.0,
@@ -1385,7 +1328,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94923,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_FARHOLDE_FLIGHT_PATH_DISCOVER" },
             Coord = { x = -4917.0, y = -9102.5 },
             Range = 25.0,
@@ -1395,7 +1337,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94923,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_FARHOLDE_FLIGHT_PATH_DISCOVER" },
             Coord = { x = -4864.4, y = -9076.2 },
             Range = 25.0,
@@ -1405,7 +1346,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94923,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_FARHOLDE_FLIGHT_PATH_DISCOVER" },
             Coord = { x = -4833.9, y = -9101.601 },
             Range = 5,
@@ -1775,7 +1715,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95792,
-            NonSkippableWaypoint = true,
             Fillers = { [94678] = { 1, 2 } },
             Coord = { x = -3437.4, y = -8591.101 },
             Range = 25.0,
@@ -1802,7 +1741,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 95792,
-            NonSkippableWaypoint = true,
             Fillers = { [95792] = { 2, 1 } },
             Note = {
                 "FOREVER_RIVERGLADES_SCALDARON_HEAD_START_QUEST",
@@ -1889,7 +1827,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 94678,
-            NonSkippableWaypoint = true,
             Coord = { x = -3281.4, y = -8412.8 },
             Range = 40.0,
             RaidIcon = 259353,
@@ -2053,7 +1990,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 1448,
-            NonSkippableWaypoint = true,
             Coord = { x = 786.67, y = -8906.57 },
             Range = 40.0,
             Class = "PRIEST",
@@ -2070,7 +2006,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 1448,
-            NonSkippableWaypoint = true,
             Coord = { x = 809.52, y = -8579.22 },
             Range = 20.0,
             Class = { "PALADIN", "PRIEST" },
@@ -2079,7 +2014,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 1448,
-            NonSkippableWaypoint = true,
             Coord = { x = 859.13, y = -8559.14 },
             Range = 10.0,
             Class = "PALADIN",
@@ -2104,7 +2038,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 1448,
-            NonSkippableWaypoint = true,
             Coord = { x = 358.25, y = -8728.28 },
             Range = 15.0,
             Class = "WARRIOR",
@@ -2113,7 +2046,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 1448,
-            NonSkippableWaypoint = true,
             Coord = { x = 302.6, y = -8685.53 },
             Range = 15.0,
             Class = "WARRIOR",
@@ -2200,7 +2132,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 1457,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_IRONFORGE_TELEPORT" },
             Coord = { x = 524.27, y = -8354.41 },
             Range = 30.0,
@@ -2210,7 +2141,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 1457,
-            NonSkippableWaypoint = true,
             Coord = { x = -1250.5, y = -4661.57 },
             Range = 25.0,
             IsQuestOnQuest = 1457,
@@ -2239,7 +2169,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 79974,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_PET_GRIMOIRES_BUY" },
             Coord = { x = -1134.2, y = -4610.39 },
             Range = 15.0,
@@ -2249,7 +2178,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 79974,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_PET_GRIMOIRES_BUY" },
             Coord = { x = -1130.26, y = -4601.27 },
             Range = 5,
@@ -2296,7 +2224,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 79974,
-            NonSkippableWaypoint = true,
             Note = { "LEVEL_UP_FIRST_AID_225_POSSIBLE_HEAD", "BUY_MAGEWEAVE_CLOTH_AUCTION_HOUSE_REQUIRED" },
             Coord = { x = -917.5727, y = -4967.5826 },
             Range = 5,
@@ -2306,7 +2233,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 79974,
-            NonSkippableWaypoint = true,
             Note = { "LEVEL_UP_FIRST_AID_225_POSSIBLE_HEAD", "BUY_MAGEWEAVE_CLOTH_AUCTION_HOUSE_REQUIRED" },
             Coord = { x = -904.9227, y = -4962.8342 },
             Range = 5,
@@ -2316,7 +2242,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 79974,
-            NonSkippableWaypoint = true,
             Note = { "LEVEL_UP_FIRST_AID_225_POSSIBLE_HEAD", "BUY_MAGEWEAVE_CLOTH_AUCTION_HOUSE_REQUIRED" },
             Coord = { x = -901.7602, y = -4948.0612 },
             Range = 5,
@@ -2362,7 +2287,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 79974,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_LOCH_MODAN_DAM_LEDGE" },
             Coord = { x = -3124.9424, y = -4719.2875 },
             Range = 50.0,
@@ -2372,7 +2296,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 79974,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_LOCH_MODAN_DAM_LEDGE" },
             Coord = { x = -3175.9715, y = -4678.0808 },
             Range = 60.0,
@@ -2382,7 +2305,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             Waypoint = 79974,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_LOCH_MODAN_DAM_LEDGE" },
             Coord = { x = -3356.3665, y = -4724.8062 },
             Range = 8.0,
@@ -2527,7 +2449,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 94841,
-            NonSkippableWaypoint = true,
             Coord = { x = -5631.1, y = -8177.2 },
             Range = 5,
             RaidIcon = 255897,
@@ -2574,7 +2495,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 95260,
-            NonSkippableWaypoint = true,
             Coord = { x = -5657.7, y = -8121.7 },
             Range = 15.0,
             RaidIcon = 260565,
@@ -2660,7 +2580,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 95122,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_MOUNTAIN_CROSS" },
             Coord = { x = -5849.7, y = -7788.0 },
@@ -2670,7 +2589,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 95122,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_MOUNTAIN_CROSS" },
             Coord = { x = -5835.6, y = -7781.1 },
@@ -2680,7 +2598,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 95122,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_MOUNTAIN_CROSS" },
             Coord = { x = -5810.6, y = -7788.2 },
@@ -2690,7 +2607,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 95122,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_MOUNTAIN_CROSS" },
             Coord = { x = -5794.3, y = -7797.0 },
@@ -2700,7 +2616,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 95122,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_MOUNTAIN_CROSS" },
             Coord = { x = -5791.5, y = -7761.5 },
@@ -2729,7 +2644,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 95122,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_MOUNTAIN_CROSS" },
             Coord = { x = -5743.1, y = -7799.1 },
             Range = 20.0,
@@ -2738,7 +2652,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 95122,
-            NonSkippableWaypoint = true,
             Note = { "FOREVER_RIVERGLADES_MOUNTAIN_CROSS" },
             Coord = { x = -5787.4, y = -7793.2 },
             Range = 20.0,
@@ -2908,7 +2821,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 95261,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1, 2 } },
             Note = { "GO_INSIDE_CAVE" },
             Coord = { x = -5567.3, y = -7326.0 },
@@ -2936,7 +2848,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 96125,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_TWILIGHT_HOLLOW_LEAVE" },
             Coord = { x = -5604.6, y = -7330.0 },
@@ -2947,7 +2858,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 96125,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_TWILIGHT_HOLLOW_LEAVE" },
             Coord = { x = -5556.0, y = -7448.3 },
@@ -2977,7 +2887,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 96125,
-            NonSkippableWaypoint = true,
             DroppableQuest = { MobId = 259056, Qid = 94926, Text = "Komuk" },
             Fillers = { [95261] = { 1 } },
             Note = {
@@ -2995,7 +2904,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 96125,
-            NonSkippableWaypoint = true,
             Fillers = { [95261] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_DUNSTON_WAIT_CLEAR_OGRES" },
             Coord = { x = -5132.0, y = -7036.0 },
@@ -3325,7 +3233,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 96015,
-            NonSkippableWaypoint = true,
             Fillers = { [95991] = { 1 }, [96015] = { 1, 2 } },
             Note = { "GO_INSIDE_CAVE" },
             Coord = { x = -3201.0, y = -7616.4 },
@@ -3516,7 +3423,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 94891,
-            NonSkippableWaypoint = true,
             Fillers = { [95991] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_KEEP_UPPER_ENTRANCE" },
             Coord = { x = -5023.3, y = -9166.601 },
@@ -3526,7 +3432,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 94891,
-            NonSkippableWaypoint = true,
             Fillers = { [95991] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_KEEP_UPPER_ENTRANCE" },
             Coord = { x = -5120.7, y = -9152.3 },
@@ -3536,7 +3441,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 94891,
-            NonSkippableWaypoint = true,
             Fillers = { [95991] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_KEEP_UPPER_ENTRANCE" },
             Coord = { x = -5113.4, y = -9180.8 },
@@ -3546,7 +3450,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 94891,
-            NonSkippableWaypoint = true,
             Fillers = { [95991] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_KEEP_UPPER_ENTRANCE" },
             Coord = { x = -5136.0, y = -9137.3 },
@@ -3556,7 +3459,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 94891,
-            NonSkippableWaypoint = true,
             Fillers = { [95991] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_KEEP_UPPER_ENTRANCE" },
             Coord = { x = -5136.0, y = -9110.3 },
@@ -3607,7 +3509,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 95912,
-            NonSkippableWaypoint = true,
             Fillers = { [95991] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_KEEP_ALTERNATE_EXIT" },
             Coord = { x = -5101.1, y = -9071.3 },
@@ -3617,7 +3518,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 95912,
-            NonSkippableWaypoint = true,
             Fillers = { [95991] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_KEEP_ALTERNATE_EXIT" },
             Coord = { x = -5136.7, y = -9070.5 },
@@ -3627,7 +3527,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 95912,
-            NonSkippableWaypoint = true,
             Fillers = { [95991] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_KEEP_ALTERNATE_EXIT" },
             Coord = { x = -5134.1, y = -9051.0 },
@@ -3798,7 +3697,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 94997,
-            NonSkippableWaypoint = true,
             Fillers = { [95991] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_KEEP_SIDE_ENTRANCE" },
             Coord = { x = -5023.3, y = -9166.601 },
@@ -3808,7 +3706,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 94997,
-            NonSkippableWaypoint = true,
             Fillers = { [95991] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_KEEP_SIDE_ENTRANCE" },
             Coord = { x = -5120.7, y = -9152.3 },
@@ -3818,7 +3715,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 94997,
-            NonSkippableWaypoint = true,
             Fillers = { [95991] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_KEEP_SIDE_ENTRANCE" },
             Coord = { x = -5113.4, y = -9180.8 },
@@ -3828,7 +3724,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 94997,
-            NonSkippableWaypoint = true,
             Fillers = { [95991] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_KEEP_SIDE_ENTRANCE" },
             Coord = { x = -5136.0, y = -9137.3 },
@@ -3838,7 +3733,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 94997,
-            NonSkippableWaypoint = true,
             Fillers = { [95991] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_KEEP_SIDE_ENTRANCE" },
             Coord = { x = -5136.0, y = -9110.3 },
@@ -3872,7 +3766,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 94998,
-            NonSkippableWaypoint = true,
             Fillers = { [95991] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_SAME_EXIT_RETURN" },
             Coord = { x = -5136.5, y = -9117.9 },
@@ -3901,7 +3794,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades-II"] = {
         },
         {
             Waypoint = 17,
-            NonSkippableWaypoint = true,
             Fillers = { [95991] = { 1 } },
             Coord = { x = -3000.54, y = -5376.94 },
             Range = 15.0,

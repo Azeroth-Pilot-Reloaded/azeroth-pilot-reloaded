@@ -12,7 +12,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
     steps = {
         {
             Waypoint = 1501,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 51.55, 58.13),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1454, 51.55, 58.13, 5),
@@ -24,7 +23,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1501,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 55.96, 41.03),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1454, 55.96, 41.03, 5),
@@ -54,7 +52,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1501,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.93, 56.8),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1454, 43.93, 56.8, 5),
@@ -65,7 +62,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1501,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.49, 54.16),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1454, 38.49, 54.16, 5),
@@ -76,7 +72,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1501,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 52.5, 85.13),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1454, 52.5, 85.13, 5),
@@ -87,7 +82,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1501,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 49.1, 94.75),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1454, 49.1, 94.75, 5),
@@ -98,7 +92,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1501,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1411, 55.02, 9.79),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1411, 55.02, 9.79, 5),
@@ -109,7 +102,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1501,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1411, 53.8, 8.83),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1411, 53.8, 8.83, 5),
@@ -120,7 +112,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1501,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1411, 52.75, 7.87),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1411, 52.75, 7.87, 5),
@@ -131,7 +122,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1501,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1411, 51.68, 8.23),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1411, 51.68, 8.23, 5),
@@ -151,7 +141,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1501,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1411, 51.73, 8.1),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1411, 51.73, 8.1, 5),
@@ -162,7 +151,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1501,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1411, 52.49, 8.31),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1411, 52.49, 8.31, 5),
@@ -173,7 +161,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1501,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1411, 54.2, 8.92),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1411, 54.2, 8.92, 5),
@@ -184,7 +171,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1501,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1411, 55.03, 9.87),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1411, 55.03, 9.87, 5),
@@ -195,7 +181,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1501,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1411, 45.54, 12.06),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1411, 45.54, 12.06, 5),
@@ -206,7 +191,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1501,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 51.55, 58.13),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1454, 51.55, 58.13, 5),
@@ -217,7 +201,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1501,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 55.96, 41.03),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1454, 55.96, 41.03, 5),
@@ -246,7 +229,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1504,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 51.55, 58.13),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1454, 51.55, 58.13, 5),
@@ -257,7 +239,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1504,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 55.96, 41.03),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1454, 55.96, 41.03, 5),
@@ -268,7 +249,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Orc-Voidwalker"] = {
         },
         {
             Waypoint = 1504,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 49.44, 50.02),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1454, 49.44, 50.02, 5),

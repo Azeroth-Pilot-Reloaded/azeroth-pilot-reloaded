@@ -17,7 +17,6 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Horde-Felsteed"] = {
     steps = {
         {
             Waypoint = 4490,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1413, 61.93, 36.72),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1413, 61.93, 36.72, 5),

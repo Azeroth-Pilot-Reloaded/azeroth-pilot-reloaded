@@ -52,7 +52,6 @@ APR.RouteQuestStepList["Forever-Class-Hunter-Wavethrashing"] = {
         },
         {
             Waypoint = 8231,
-            NonSkippableWaypoint = true,
             ExtraLineText = { "DESCEND_CAREFULLY" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 33.68, 48.68),
             Range = 7,
@@ -69,7 +68,6 @@ APR.RouteQuestStepList["Forever-Class-Hunter-Wavethrashing"] = {
         },
         {
             Waypoint = 8231,
-            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 40.54, 47.84),
             Range = 7,
             AnyOf = {
