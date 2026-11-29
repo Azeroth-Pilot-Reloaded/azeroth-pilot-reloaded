@@ -1173,6 +1173,7 @@ APR.RouteQuestStepList["84-BC-1-Alliance"] = {
         },
         {
             Qpart = { [10367] = { 1 } },
+            Fillers = { [9430] = { 1 }, [9399] = { 1 } },
             Coord = { x = 4796.6, y = -702.2 },
             Range = 5,
             Zone = 100,
@@ -1192,6 +1193,7 @@ APR.RouteQuestStepList["84-BC-1-Alliance"] = {
         },
         {
             Qpart = { [10368] = { 2 } },
+            Fillers = { [9430] = { 1 }, [9399] = { 1 } },
             Coord = { x = 4735.4, y = -542.4 },
             Range = 5,
             GossipOptionIDs = { 34329 },
@@ -1200,6 +1202,7 @@ APR.RouteQuestStepList["84-BC-1-Alliance"] = {
         },
         {
             Qpart = { [10368] = { 1 } },
+            Fillers = { [9430] = { 1 }, [9399] = { 1 } },
             Coord = { x = 4863.1, y = -622.8 },
             GossipOptionIDs = { 34540 },
             Zone = 100,
@@ -1207,6 +1210,7 @@ APR.RouteQuestStepList["84-BC-1-Alliance"] = {
         },
         {
             Qpart = { [10368] = { 3 } },
+            Fillers = { [9430] = { 1 }, [9399] = { 1 } },
             Coord = { x = 4867.6, y = -534 },
             GossipOptionIDs = { 34539 },
             Zone = 100,
@@ -1226,6 +1230,7 @@ APR.RouteQuestStepList["84-BC-1-Alliance"] = {
         },
         {
             Qpart = { [10369] = { 1 } },
+            Fillers = { [9430] = { 1 }, [9399] = { 1 } },
             Coord = { x = 4799.5, y = -655.2 },
             Range = 5,
             Button = { ["10369-1"] = 29513 },
@@ -1240,7 +1245,7 @@ APR.RouteQuestStepList["84-BC-1-Alliance"] = {
         },
         {
             Qpart = { [9430] = { 1 } },
-            Fillers = { [9399] = { 1 }, [9372] = { 1 } },
+            Fillers = { [9399] = { 1 } },
             Coord = { x = 4759.7, y = -516.1 },
             Range = 30,
             Zone = 100,
@@ -1248,7 +1253,6 @@ APR.RouteQuestStepList["84-BC-1-Alliance"] = {
         },
         {
             Qpart = { [9399] = { 1 } },
-            Fillers = { [9372] = { 1 } },
             Coord = { x = 4759.7, y = -516.1 },
             Range = 30,
             Zone = 100,
