@@ -44,6 +44,17 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "boats", {
             seconds = 303,
         },
         {
+            -- Path 11167 stays on the same vessel. The stop at Menethil
+            -- contributes its 60-second dwell and the onward sailing time.
+            id = "boat-forever-bravery-auberdine-southshore",
+            kind = "boat",
+            from = auberdine,
+            to = southshore,
+            requirements = { faction = "Alliance" },
+            seconds = 293 + 60 + 180,
+            durationSource = "estimated-through-service",
+        },
+        {
             id = "boat-forever-transport-4008",
             kind = "boat",
             bidirectional = true,
@@ -87,4 +98,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "boats", {
             seconds = 60,
         },
     },
-}, 33)
+}, 34)

@@ -284,9 +284,13 @@ function APR.Arrow:UpdatePosition()
     end
     local playerY, playerX, _, instanceID = UnitPosition("player")
     if (issecretvalue and (issecretvalue(playerX) or issecretvalue(playerY))) or not playerY or not playerX then
-        self.positionCache = nil
-        APR.ArrowFrame:Hide()
-        return
+        local position = APR.GetNavigationPlayerPosition and APR:GetNavigationPlayerPosition()
+        if not position or not position.isInstance then
+            self.positionCache = nil
+            APR.ArrowFrame:Hide()
+            return
+        end
+        playerY, playerX, instanceID = position.x, position.y, position.instanceID
     end
     instanceID = WorldInstanceID(instanceID)
     if self.rangeTarget and KeepRangeArrowHidden(self, self.rangeTarget, playerX, playerY, instanceID) then return end

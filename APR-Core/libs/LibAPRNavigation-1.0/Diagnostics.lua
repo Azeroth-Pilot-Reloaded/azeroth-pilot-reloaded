@@ -1,7 +1,20 @@
 -- Format structured access failures without depending on a host UI or locale library.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("diagnostics", 6) then return end
+if not Lib:BeginModule("diagnostics", 7) then return end
 local Instance = Lib.Instance
+
+local function PhaseInstruction(data, phase)
+    if type(phase) ~= "table" or not data.GetUnlockStepText then return end
+    for _, recipe in ipairs(data.unlockRoutes or {}) do
+        local goal, steps = recipe.goal, recipe.steps
+        if goal.key == "phase" and not goal.negated and type(goal.value) == "table" and not recipe.requirements
+            and goal.value.group == phase.group and goal.value.phase == phase.phase
+            and #steps == 1 and steps[1].kind == "action" and steps[1].npcID
+            and (steps[1].actionType == "phase_past" or steps[1].actionType == "phase_present") then
+            return data:GetUnlockStepText(steps[1])
+        end
+    end
+end
 
 -- Append each line once, rather than copying every descendant's lines through
 -- each ancestor. The destination belongs to this call, including reentrant hosts.
@@ -24,8 +37,9 @@ local function Describe(self, node, lines, depth, parentKey)
         return
     end
     local key, value = node.key, node.value
-    local raidText = key == "inRaid" and self.env.getGlobalText
+    local customText = key == "inRaid" and self.env.getGlobalText
         and self.env.getGlobalText(value and "ERR_RAID_GROUP_ONLY" or "ERR_NOT_IN_RAID")
+        or key == "phase" and not node.negated and PhaseInstruction(self, value)
     local name, display
     if key == "quest" or key == "questAccount" or key == "questActive" then
         name = self.env.getQuestName and self.env.getQuestName(value)
@@ -72,7 +86,7 @@ local function Describe(self, node, lines, depth, parentKey)
             or "?"
     end
     local label = self:GetText(key == "inRaid" and "NAVIGATION_ACTION_requires_group" or "NAVIGATION_REQUIRES_" .. key)
-    local text = raidText
+    local text = customText
         or string.format(label, display or (name and (name .. " [" .. tostring(value) .. "]") or tostring(value)))
     if node.negated then text = self:GetText("NAVIGATION_NEGATED") .. text end
     if node.unknown then text = self:GetText("NAVIGATION_UNKNOWN_REQUIREMENT") .. text end

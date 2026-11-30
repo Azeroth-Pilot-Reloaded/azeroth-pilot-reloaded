@@ -84,7 +84,7 @@ def load_routes(paths=None, translations=None):
             BINDING_NAME_MULTICASTACTIONBUTTON3 = "BINDING_NAME_MULTICASTACTIONBUTTON3",
             BINDING_NAME_MULTICASTACTIONBUTTON4 = "BINDING_NAME_MULTICASTACTIONBUTTON4",
             LOCALIZED_CLASS_NAMES_MALE = {PALADIN = "PALADIN", SHAMAN = "SHAMAN"},
-            MOUNTS = "MOUNTS", WEAPONS = "WEAPONS",
+            MOUNTS = "MOUNTS", HEIRLOOMS_CATEGORY_WEAPON = "HEIRLOOMS_CATEGORY_WEAPON",
             math = {min = math.min, max = math.max}, string = {format = string.format}},
             {__index = unknown, __newindex = unknown})
         local function execute(source, name)

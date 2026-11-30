@@ -82,6 +82,46 @@ render(nav)
 assert(not warningUI.questsList[warningKey] and #warnings == 1)
 nav.queue[1].pathCursor = 2
 path.lastHostileIndex = nil
+
+local approach = nav:GetActiveStep()
+local guidanceKey = nav.NavigationStepKey
+local departure = { x = final.x, y = final.y, z = final.z, instanceID = final.instanceID, uiMapID = final.uiMapID }
+local landing = { x = 50, y = 60, instanceID = 8, uiMapID = 2 }
+local portal = nav:PrepareGuidanceStep({
+    kind = "portal", from = departure, to = landing, instruction = "Use the portal to Test Harbor",
+}, 2, 1, path[1])
+nav.queue[2] = portal
+render(nav)
+assert(warningUI.questsList[guidanceKey].text == portal.label, "The approach names the portal at its endpoint")
+assert(nav:GetActiveStep() == approach and nav:GetGuidanceTarget() == path[2],
+    "Showing the transport instruction preserves the guiding leg and its first bend")
+approach.pathArrowUnavailable = true
+render(nav)
+assert(warningUI.questsList[guidanceKey].text == portal.label and nav:GetGuidanceTarget() == nil,
+    "The transport instruction is still visible when the approach cannot provide a bearing")
+approach.pathArrowUnavailable = nil
+
+for _, kind in ipairs({ "boat", "zeppelin", "tram", "elevator", "taxi", "verify_taxi", "passage" }) do
+    local instruction = "Synthetic " .. kind .. " instruction"
+    nav.queue[2] = nav:PrepareGuidanceStep({
+        kind = kind, from = departure, to = landing, instruction = instruction,
+    }, 2, 1, path[1])
+    render(nav)
+    assert(warningUI.questsList[guidanceKey].text == instruction)
+end
+
+nav.queue[2] = portal
+departure.z = final.z + 20
+render(nav)
+assert(warningUI.questsList[guidanceKey].text == approach.label, "A portal on a different floor is not this waypoint")
+departure.z = final.z
+portal.sourceFree = true
+render(nav)
+assert(warningUI.questsList[guidanceKey].text == approach.label, "A personal teleport has no required departure")
+nav.queue[2] = nil
+render(nav)
+assert(warningUI.questsList[guidanceKey].text == approach.label, "An ordinary endpoint keeps its own instruction")
+
 function nav:Render() end
 APR.Arrow:SetCoord()
 assert(APR.Arrow.x == 40 and APR.Arrow.y == 0, "The real arrow targets the first bend, not the final objective")

@@ -1,6 +1,54 @@
 -- Declarative travel data. Names are resolved through the game client.
 LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
     connections = {
+        {
+            -- The lower arena corridor reaches open air without using the roof above it.
+            -- Both directions are measured against the 12.1.5 WMO collision window.
+            id = "walk-coiled-isle-arena-exit",
+            kind = "walk",
+            bidirectional = true,
+            costMode = "ground",
+            from = { space = "world", uiMapID = 2512, instanceID = 0,
+                x = 5508.5, y = -13137.5, z = 42.066232681274414, indoors = true },
+            to = { space = "world", uiMapID = 2512, instanceID = 0,
+                x = 5522, y = -13123.5, z = 41.7968950952, indoors = false },
+        },
+        {
+            -- The portal is under a canopy. This exposed landing connects to
+            -- its ground level in both directions in the 12.1.5 collision data.
+            id = "walk-coiled-isle-astalor-approach",
+            kind = "walk",
+            bidirectional = true,
+            costMode = "ground",
+            from = { space = "world", uiMapID = 2512, instanceID = 0,
+                x = 5974.1000976562, y = -12047.200195312, z = 137.50839638937038, indoors = false },
+            to = { space = "world", uiMapID = 2512, instanceID = 0,
+                x = 5949.6, y = -12070, z = 139.53, indoors = false },
+        },
+        {
+            -- Both directions follow the upper portal-room corridor to open air
+            -- on 12.1.5. The lower portal room has a separate floor.
+            id = "walk-orgrimmar-portal-room-exit",
+            kind = "walk",
+            bidirectional = true,
+            costMode = "ground",
+            from = { space = "world", uiMapID = 85, instanceID = 1,
+                x = 1463.6999511719, y = -4479.8999023438, z = 20.00370025635, indoors = true },
+            to = { space = "world", uiMapID = 85, instanceID = 1,
+                x = 1551, y = -4365, z = 17.507551880031823, indoors = false },
+        },
+        {
+            -- The arrival and return portal are on the same upper floor.
+            -- The checked paths between these terminals are bidirectional.
+            id = "walk-orgrimmar-portal-room-upper",
+            kind = "walk",
+            bidirectional = true,
+            costMode = "ground",
+            from = { space = "world", uiMapID = 85, instanceID = 1,
+                x = 1445.2099609375, y = -4499.5600585938, z = 18.30669975281, indoors = true },
+            to = { space = "world", uiMapID = 85, instanceID = 1,
+                x = 1463.6999511719, y = -4479.8999023438, z = 20.00370025635, indoors = true },
+        },
         -- Surface courtyard, corridor and elevator are distinct mandatory legs.
         {
             id = "passage-undercity-courtyard",
@@ -56,9 +104,10 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
             id = "passage-dornogal-ringing-deeps",
             kind = "passage",
             bidirectional = true,
-            -- Both map projections overlap other floors of the Coreway.
+            -- The Dornogal approach joins the upper Coreway surface.
+            -- The same XY also intersects two floors deep inside the shaft.
             from = { space = "world", uiMapID = 2339, instanceID = 2552,
-                x = 2462.7, y = -2349.6, z = 134, indoors = false },
+                x = 2462.7, y = -2349.6, z = 162.9619142520368, indoors = false },
             to = { space = "world", uiMapID = 2214, instanceID = 2601,
                 x = 2466.9799804688, y = -2395, z = 408.57299804688, indoors = false },
             -- These maps project into distinct worlds (2552 and 2601).
@@ -1392,6 +1441,8 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
         {
             id = "passage-eastern-kingdoms-to-world-2916",
             kind = "passage",
+            -- The Retail 12.1.5 arrival tile has no collision support at this pin.
+            reviewStatus = "candidate",
             bidirectional = false,
             from = { space = "world", instanceID = 0, x = 5120.2001953125, y = -10630.299804688, z = 125.26999664307 },
             to = { space = "world", instanceID = 2916, x = 4487.0297851562, y = -10995 },
@@ -1401,6 +1452,7 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
         {
             id = "passage-world-2916-to-eastern-kingdoms",
             kind = "passage",
+            reviewStatus = "candidate",
             bidirectional = false,
             from = { space = "world", instanceID = 2916, x = 4487.0297851562, y = -10995 },
             to = { space = "world", instanceID = 0, x = 5120.2001953125, y = -10630.299804688, z = 125.26999664307 },
@@ -1421,6 +1473,8 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
         {
             id = "passage-eastern-kingdoms-to-world-2916-at-4980-minus-10300-arrive-4637-minus-9665",
             kind = "passage",
+            -- The western arrival is outside the supporting surfaces of its native tile.
+            reviewStatus = "candidate",
             bidirectional = false,
             from = { space = "world", uiMapID = 2512, instanceID = 0,
                 x = 4979.5, y = -10299.900390625, z = 218.12100219727 },
@@ -1443,6 +1497,7 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
         {
             id = "passage-world-2916-to-eastern-kingdoms-at-4637-minus-9665-arrive-4980-minus-10300",
             kind = "passage",
+            reviewStatus = "candidate",
             bidirectional = false,
             from = { space = "world", uiMapID = 2509, instanceID = 2916,
                 x = 4636.9399414062, y = -9664.580078125, z = -11.73429965973 },
@@ -2602,6 +2657,9 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
             id = "passage-the-coiled-isle-to-vaults-of-atal-utek",
             kind = "passage",
             bidirectional = true,
+            -- Both map pins overlap separate floors. The actual departure
+            -- and arrival of this crossing still need to be identified.
+            reviewStatus = "candidate",
             from = { space = "map", uiMapID = 2512, x = 0.4537, y = 0.6493 },
             to = { space = "map", uiMapID = 2509, x = 0.5129, y = 0.821 },
             costMode = "ground",

@@ -182,6 +182,3 @@ D.packed.height[17]={}
 D.packed.graph[1]={"eNpzdAQAAMUAgw=="}
 D.packed.grid[1]={"eNpz1B8Fo2AUjFSgDQB8Vbw+"}
 D.packed.height[1]={}
-L:RegisterTerrainData("retail",2771,D,20261123,true)
-L._TerrainPackStages[2771]=nil
-if not next(L._TerrainPackStages) then L._TerrainPackStages=nil end

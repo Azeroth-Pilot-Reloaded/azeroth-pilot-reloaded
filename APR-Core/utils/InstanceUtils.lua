@@ -114,9 +114,8 @@ function APR:IsInstanceWithUI()
             return true
         end
 
-        if not HasActiveRoute() then
-            return false
-        end
+        local service = APR.Services and APR.Services:GetStep()
+        if not HasActiveRoute() and not (service and service._mapWaypoint) then return false end
 
         local profile = self:GetSettingsProfile()
         return not (profile and profile.forceHideUiInPartyRaid)

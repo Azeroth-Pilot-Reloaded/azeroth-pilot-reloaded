@@ -168,6 +168,29 @@ local function fixture()
 end
 
 local t = fixture()
+t.edges = {}
+local observedPhase
+local phaseRule = { phase = { group = "synthetic-timeline", phase = "past" } }
+function APR.NavigationData:GetMapAccessRequirements(mapID)
+    if mapID == 3 then return phaseRule end
+end
+function APR.NavigationData:GetWorldPhase(group)
+    assert(group == "synthetic-timeline")
+    return observedPhase
+end
+t:Update()
+assert(t.nav:GetState() == "waiting_data" and t.nav.blockers[1].pendingData,
+    "An unreadable destination phase is a missing observation")
+observedPhase = "present"
+t:Update()
+assert(t.nav:GetState() == "no_path" and not t.nav.blockers[1].pendingData,
+    "An observed incompatible phase is an explicit gate")
+observedPhase = "past"
+t:Update()
+assert(t.nav:GetState() == "no_path" and #(t.nav.blockers or {}) == 0,
+    "An observed matching phase does not explain a disconnected journey")
+
+t = fixture()
 t.edges[1].instruction = nil
 C_Map.GetMapInfo = function() return { name = "Nom du client" } end
 t:Update()

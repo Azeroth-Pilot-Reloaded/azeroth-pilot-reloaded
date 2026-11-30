@@ -48,23 +48,74 @@ local undercityApproach = {
     World(0, 1420, 1706.97, 240.68, 63, true),
     World(0, 1420, 1660.12, 241.06, 63, true),
     World(0, 1420, 1623.38, 257.08, 63, true),
-    World(0, 1420, 1598.73, 244.51, 60),
+    World(0, 1420, 1598.73, 244.51, 60.925),
 }
+local undercitySouthUpper = World(0, 1420, 1552.8, 241.1, 55.49)
+local undercitySouthLower = World(0, 1458, 1544.24, 240.773, -41.309)
 local undercityLifts = {
     { "west", World(0, 1420, 1596.1, 280.8, 62), World(0, 1458, 1596.15, 291.8, -40.784) },
     { "east", World(0, 1420, 1595.3, 198.3, 63), World(0, 1458, 1595.26, 188.644, -40.783) },
-    { "south", World(0, 1420, 1551.2, 241.1, 62), World(0, 1458, 1544.24, 240.773, -40.783) },
+    { "south", undercitySouthUpper, undercitySouthLower },
 }
--- The sewer is an alternate entrance for travellers already at its mouth.
--- Keep its bends private so an approach cannot join from the terrain above.
+-- The entrance follows the slope into the sewer and reaches a dry bank.
+-- The ledge on the hill and the slime channel below are separate surfaces.
+local undercitySewerBank = World(0, 1458, 1609.009, 419.603, -47.597)
 local undercitySewer = {
-    World(0, 1420, 1684.44, 610.42, 40.1),
-    World(0, 1420, 1665.17, 539.52, nil, true),
-    World(0, 1420, 1659.8, 481.48, nil, true),
-    World(0, 1420, 1632.15, 476.49, nil, true),
-    World(0, 1420, 1627.02, 439.08, nil, true),
-    World(0, 1420, 1598.86, 435.05, nil, true),
-    World(0, 1458, 1595, 415, -62),
+    World(0, 1420, 1661.6, 637.333, 19.692),
+    World(0, 1420, 1672.8, 630.933, 12.759, true),
+    World(0, 1420, 1679.733, 621.867, 6.892, true),
+    World(0, 1420, 1682.933, 606.133, 0.225, true),
+    World(0, 1420, 1667.733, 539.467, -11.508, true),
+    World(0, 1420, 1664, 512, -12.841, true),
+    World(0, 1420, 1662.667, 485.867, -11.775, true),
+    World(0, 1420, 1659.2, 480.8, -11.775, true),
+    World(0, 1420, 1632.267, 477.333, -22.708, true),
+    World(0, 1420, 1631.2, 473.867, -22.708, true),
+    World(0, 1420, 1627.467, 444.8, -34.175, true),
+    World(0, 1420, 1626.667, 439.733, -34.175, true),
+    World(0, 1420, 1599.2, 435.467, -46.109, true),
+    World(0, 1420, 1598.4, 432.533, -46.109, true),
+    World(0, 1420, 1599.2, 425.067, -46.109, true),
+    undercitySewerBank,
+}
+-- The southern lift connects to the occupied city through the lower ramps.
+local undercitySouthRamp = {
+    undercitySewerBank,
+    World(0, 1458, 1574.4, 424.267, -55.443, true),
+    World(0, 1458, 1573.333, 424, -56.509, true),
+    World(0, 1458, 1553.6, 417.6, -61.576, true),
+    World(0, 1458, 1514.667, 405.333, -62.109, true),
+    World(0, 1458, 1498.667, 392, -62.109, true),
+    World(0, 1458, 1498.133, 390.667, -59.976, true),
+    World(0, 1458, 1499.733, 390.667, -58.909, true),
+    World(0, 1458, 1508.267, 390.667, -57.043, true),
+    World(0, 1458, 1509.867, 388.8, -55.976, true),
+    World(0, 1458, 1523.2, 364.267, -55.976, true),
+    World(0, 1458, 1524, 362.667, -56.776, true),
+    World(0, 1458, 1520.267, 353.867, -58.909, true),
+    World(0, 1458, 1522.4, 354.133, -61.309, true),
+    World(0, 1458, 1559.467, 369.067, -61.576, true),
+    World(0, 1458, 1564.8, 370.4, -61.576, true),
+    World(0, 1458, 1585.6, 369.867, -62.109, true),
+    World(0, 1458, 1590.933, 359.467, -62.109, true),
+    World(0, 1458, 1590.4, 317.067, -62.109, true),
+    World(0, 1458, 1585.333, 316.8, -62.109, true),
+    World(0, 1458, 1560.533, 289.067, -62.109, true),
+    World(0, 1458, 1559.467, 287.2, -60.509, true),
+    World(0, 1458, 1557.333, 277.333, -60.776, true),
+    World(0, 1458, 1584.533, 260, -61.843, true),
+    World(0, 1458, 1592.533, 258.133, -56.243, true),
+    World(0, 1458, 1593.867, 257.6, -56.509, true),
+    World(0, 1458, 1594.133, 252.533, -52.776, true),
+    World(0, 1458, 1593.067, 250.133, -51.709, true),
+    World(0, 1458, 1582.667, 244, -51.176, true),
+    World(0, 1458, 1564.533, 234.667, -42.643, true),
+    World(0, 1458, 1537.333, 217.333, -42.909, true),
+    World(0, 1458, 1531.733, 218.933, -42.909, true),
+    World(0, 1458, 1530.933, 220.267, -42.909, true),
+    World(0, 1458, 1528.8, 234.667, -41.309, true),
+    World(0, 1458, 1530.933, 239.733, -41.309, true),
+    undercitySouthLower,
 }
 
 local function AddPassageChain(connections, id, points, radius, first, transitGroup)
@@ -89,6 +140,7 @@ local stormwindArrival = World(369, 499, 45.0956, 2490.52, -4.2965)
 local stormwindEntrance = World(0, 1453, -8346.46, 514.031, 92, true)
 local stormwindLanding = World(0, 1453, -8354.23, 524.068, 91.797, true)
 local stormwindStreet = World(0, 1453, -8384, 580, 91.38)
+local stormwindGate = { space = "map", uiMapID = 1453, x = 0.7333, y = 0.9069, z = 93 }
 local function TramPassage(id, from, to)
     local edge = Passage(id, from, to, 5, alliance)
     edge.transitGroup = tramGroup
@@ -140,22 +192,6 @@ local catalogue = {
             from = { instanceID = 450, space = "world", x = 215.194, y = 71.157, z = 30.1276 },
             to = { instanceID = 1, space = "world", uiMapID = 1454, x = 1637.32, y = -4242.7, z = 56.1827 },
             seconds = 5,
-        },
-        {
-            id = "passage-eastern-kingdoms-to-eastern-kingdoms",
-            kind = "passage",
-            bidirectional = true,
-            from = { instanceID = 0, space = "world", x = -9016.9404296875, y = 877.29400634766, z = 148.6190032959 },
-            to = {
-                instanceID = 0,
-                space = "world",
-                x = -9004.4443359375,
-                y = 870.625,
-                z = 64.86025238037,
-                accessKey = "wizards-sanctum",
-            },
-            requirements = { faction = "Alliance" },
-            seconds = 0,
         },
         Lift(
             "elevator-great-lift",
@@ -365,7 +401,7 @@ local catalogue = {
             kind = "walk",
             bidirectional = true,
             from = { space = "map", uiMapID = 1429, x = 0.3249, y = 0.5006, z = 92 },
-            to = { space = "map", uiMapID = 1453, x = 0.7333, y = 0.9069, z = 93 },
+            to = stormwindGate,
             seconds = 0,
             costMode = "ground",
         },
@@ -436,8 +472,8 @@ local catalogue = {
             id = "forever-border-29",
             kind = "walk",
             bidirectional = true,
-            from = { space = "map", uiMapID = 1433, x = 0.4404, y = 0.1101 },
-            to = { space = "map", uiMapID = 2548, x = 0.1709, y = 0.6813 },
+            from = World(0, 1433, -8789.6, -2585.5, 131.012),
+            to = World(0, 2548, -8722.012, -2651.632, 151.598),
             seconds = 0,
             costMode = "ground",
         },
@@ -481,8 +517,8 @@ local catalogue = {
             id = "forever-border-34",
             kind = "walk",
             bidirectional = true,
-            from = { space = "map", uiMapID = 1428, x = 0.2943, y = 0.387 },
-            to = { space = "mapProjection", uiMapID = 1427, x = 0.3599, y = 1.1196 },
+            from = World(0, 1428, -8015.9, -1199, 146.425),
+            to = World(0, 1427, -7345.6, -1099.6, 277.589),
             seconds = 0,
             costMode = "ground",
         },
@@ -509,7 +545,7 @@ local catalogue = {
             kind = "walk",
             bidirectional = true,
             from = { space = "map", uiMapID = 1426, x = 0.8438, y = 0.3104 },
-            to = { space = "map", uiMapID = 1432, x = 0.1914, y = 0.1729 },
+            to = { space = "map", uiMapID = 1432, x = 0.1914, y = 0.1729, z = 355 },
             seconds = 0,
             costMode = "ground",
         },
@@ -517,8 +553,8 @@ local catalogue = {
             id = "forever-border-38",
             kind = "walk",
             bidirectional = true,
-            from = { space = "map", uiMapID = 1432, x = 0.2557, y = 0.1029 },
-            to = { space = "map", uiMapID = 1437, x = 0.5388, y = 0.7033 },
+            from = { space = "map", uiMapID = 1432, x = 0.2557, y = 0.1029, z = 321 },
+            to = { space = "map", uiMapID = 1437, x = 0.5388, y = 0.7033, z = 44 },
             seconds = 0,
             costMode = "ground",
         },
@@ -526,8 +562,9 @@ local catalogue = {
             id = "forever-border-39",
             kind = "walk",
             bidirectional = true,
-            from = { space = "map", uiMapID = 1437, x = 0.5108, y = 0.117 },
-            to = { space = "map", uiMapID = 1417, x = 0.4546, y = 0.8918 },
+            -- The Thandol Span has stacked surfaces at both approaches.
+            from = { space = "map", uiMapID = 1437, x = 0.5108, y = 0.117, z = 78 },
+            to = { space = "map", uiMapID = 1417, x = 0.4546, y = 0.8918, z = 78 },
             seconds = 0,
             costMode = "ground",
         },
@@ -591,15 +628,6 @@ local catalogue = {
             bidirectional = true,
             from = { space = "map", uiMapID = 1420, x = 0.845, y = 0.7039 },
             to = { space = "map", uiMapID = 1422, x = 0.2899, y = 0.5748 },
-            seconds = 0,
-            costMode = "ground",
-        },
-        {
-            id = "forever-border-47",
-            kind = "walk",
-            bidirectional = true,
-            from = { space = "map", uiMapID = 1426, x = 0.534, y = 0.35, z = 496 },
-            to = { space = "map", uiMapID = 1455, x = 0.1616, y = 0.8458, z = 497 },
             seconds = 0,
             costMode = "ground",
         },
@@ -682,6 +710,112 @@ AddPassageChain(catalogue.connections, "passage-deadmines-exit-approach", {
     World(36, nil, -14.5732, -385.475, 62.4561),
     World(36, nil, -14.3628, -393.38, 64.5605),
 }, 3)
+-- The upper ring, the low bridge and the climb to the spire share XY in
+-- places. Keep the surveyed bends private so automatic walks cannot
+-- enter the passage from the wrong level.
+local blackrockRing = World(0, 1428, -7494.94, -1123.49, 265.987)
+local blackrockBridge = World(0, 1428, -7538.51, -1063.45, 181.067)
+local blackrockSpire = World(0, 1428, -7524.7, -1228.41, 285.867)
+local blackrockDepths = World(0, 1427, -7178.41, -922.152, 166.411)
+AddPassageChain(catalogue.connections, "passage-blackrock-ring-bridge", {
+    blackrockRing,
+    World(0, 1428, -7495.2, -1140.8, 265.6, true),
+    World(0, 1428, -7502.934, -1152, 269.333, true),
+    World(0, 1428, -7504, -1152.533, 269.333, true),
+    World(0, 1428, -7505.333, -1152, 268.8, true),
+    World(0, 1428, -7557.6, -1129.867, 258.4, true),
+    World(0, 1428, -7583.2, -1116.533, 263.733, true),
+    World(0, 1428, -7588.533, -1104, 259.2, true),
+    World(0, 1428, -7590.133, -1103.2, 259.2, true),
+    World(0, 1428, -7591.467, -1103.733, 259.2, true),
+    World(0, 1428, -7594.667, -1109.333, 258.933, true),
+    World(0, 1428, -7622.4, -1118.4, 254.667, true),
+    World(0, 1428, -7622.667, -1121.067, 254.667, true),
+    World(0, 1428, -7621.6, -1121.867, 254.667, true),
+    World(0, 1428, -7611.733, -1120.533, 250.4, true),
+    World(0, 1428, -7581.6, -1109.867, 250.4, true),
+    World(0, 1428, -7579.467, -1110.134, 250.4, true),
+    World(0, 1428, -7572.8, -1126.4, 245.867, true),
+    World(0, 1428, -7567.733, -1128.267, 245.867, true),
+    World(0, 1428, -7568, -1130.667, 245.333, true),
+    World(0, 1428, -7570.667, -1133.6, 244, true),
+    World(0, 1428, -7579.2, -1137.867, 240, true),
+    World(0, 1428, -7589.333, -1136.8, 235.733, true),
+    World(0, 1428, -7600.8, -1131.733, 230.4, true),
+    World(0, 1428, -7606.4, -1119.467, 225.6, true),
+    World(0, 1428, -7607.467, -1116.8, 225.333, true),
+    World(0, 1428, -7607.733, -1109.333, 224, true),
+    World(0, 1428, -7607.467, -1106.4, 223.467, true),
+    World(0, 1428, -7604.533, -1101.6, 222.4, true),
+    World(0, 1428, -7594.667, -1092.8, 218.933, true),
+    World(0, 1428, -7577.6, -1100.8, 213.067, true),
+    World(0, 1428, -7576.533, -1100.8, 212.8, true),
+    World(0, 1428, -7536.534, -1069.867, 181.867, true),
+    World(0, 1428, -7535.733, -1068, 181.067, true),
+    blackrockBridge,
+}, 3)
+AddPassageChain(catalogue.connections, "passage-blackrock-ring-spire", {
+    blackrockRing,
+    World(0, 1428, -7494.667, -1148, 267.2, true),
+    World(0, 1428, -7495.467, -1153.067, 263.733, true),
+    World(0, 1428, -7509.333, -1173.333, 260.533, true),
+    World(0, 1428, -7530.667, -1194.667, 254.667, true),
+    World(0, 1428, -7606.667, -1233.333, 234.4, true),
+    World(0, 1428, -7610.133, -1246.667, 236.533, true),
+    World(0, 1428, -7611.467, -1252.267, 235.2, true),
+    World(0, 1428, -7611.733, -1256.533, 236.267, true),
+    World(0, 1428, -7609.867, -1264.267, 240, true),
+    World(0, 1428, -7606.934, -1269.067, 241.333, true),
+    World(0, 1428, -7605.333, -1270.4, 241.867, true),
+    World(0, 1428, -7598.934, -1274.4, 244.533, true),
+    World(0, 1428, -7594.667, -1275.467, 245.867, true),
+    World(0, 1428, -7584.8, -1277.6, 246.933, true),
+    World(0, 1428, -7571.733, -1278.933, 247.2, true),
+    World(0, 1428, -7545.867, -1280, 250.667, true),
+    World(0, 1428, -7543.2, -1282.933, 250.667, true),
+    World(0, 1428, -7534.934, -1298.133, 261.867, true),
+    World(0, 1428, -7530.667, -1297.867, 261.867, true),
+    World(0, 1428, -7527.467, -1291.2, 265.867, true),
+    World(0, 1428, -7527.733, -1288.533, 267.733, true),
+    World(0, 1428, -7530.667, -1280, 273.333, true),
+    World(0, 1428, -7570.4, -1278.133, 278.4, true),
+    World(0, 1428, -7574.934, -1274.4, 278.4, true),
+    World(0, 1428, -7578.133, -1253.867, 284.8, true),
+    World(0, 1428, -7578.667, -1249.867, 284.8, true),
+    World(0, 1428, -7578.4, -1248.267, 284.8, true),
+    World(0, 1428, -7574.667, -1244, 284.8, true),
+    World(0, 1428, -7531.733, -1229.067, 285.867, true),
+    blackrockSpire,
+}, 3)
+AddPassageChain(catalogue.connections, "passage-blackrock-bridge-depths", {
+    blackrockBridge,
+    World(0, 1428, -7515.733, -1048.267, 182.4, true),
+    World(0, 1428, -7514.4, -1048.267, 182.4, true),
+    World(0, 1428, -7509.333, -1050.667, 182.667, true),
+    World(0, 1428, -7507.467, -1050.667, 182.667, true),
+    World(0, 1428, -7500.267, -1047.467, 182.133, true),
+    World(0, 1428, -7466.667, -1024, 173.867, true),
+    World(0, 1428, -7442.667, -1009.067, 171.076, true),
+    World(0, 1428, -7421.6, -996, 172.409, true),
+    World(0, 1428, -7402.667, -981.333, 170.809, true),
+    World(0, 1428, -7386.933, -944.267, 169.476, true),
+    World(0, 1428, -7381.333, -940.8, 169.209, true),
+    World(0, 1428, -7371.733, -939.467, 167.876, true),
+    World(0, 1428, -7360, -938.667, 168.409, true),
+    World(0, 1428, -7331.733, -925.333, 167.076, true),
+    World(0, 1428, -7317.333, -920.533, 166.276, true),
+    World(0, 1428, -7303.733, -917.333, 165.476, true),
+    World(0, 1427, -7226.133, -914.4, 167.876, true),
+    World(0, 1427, -7225.333, -914.4, 165.476, true),
+    World(0, 1427, -7217.066, -914.667, 168.142, true),
+    World(0, 1427, -7193.066, -918.667, 166.276, true),
+    blackrockDepths,
+}, 3)
+AddPassageChain(catalogue.connections, "passage-blackrock-depths-entrance", {
+    blackrockDepths,
+    World(0, 1427, -7176.63, -937.667, 165.591),
+}, 3)
+
 -- The Timbermaw tunnel sits below other walkable surfaces. Follow the native
 -- walking mesh through its bends and keep those nodes private to the passage.
 AddPassageChain(catalogue.connections, "passage-timbermaw", {
@@ -790,6 +924,18 @@ AddPassageChain(catalogue.connections, "passage-stormwind-cathedral", {
     World(0, 1453, -8853.333, 512, 109.648, true),
     World(0, 1453, -8832.77, 478.62, 109.62),
 }, 5)
+-- The gate ramp connects the lower city passage to the mountain road.
+-- Keep the bends private, since the same XY also covers the roof.
+AddPassageChain(catalogue.connections, "passage-ironforge-city-gate", {
+    World(0, 1455, -4980, -881, 501.66),
+    World(0, 1455, -4987, -874, 496.98, true),
+    World(0, 1455, -4988, -870, 496.98, true),
+    World(0, 1455, -5003, -854, 497.04, true),
+    World(0, 1455, -5004, -852, 497.05, true),
+    World(0, 1455, -5017, -838, 496.98, true),
+    World(0, 1455, -5022, -833, 496.71, true),
+    World(0, 1426, -5026, -828, 495.3),
+}, 3, nil, "ironforge-city-gate")
 -- The tram's arrival and departure triggers sit at different points on
 -- the Forge approach. Give both directions a verified link to the city.
 AddPassageChain(catalogue.connections, "passage-ironforge-tram-approach", {
@@ -807,6 +953,44 @@ AddPassageChain(catalogue.connections, "passage-ironforge-tram-arrival-approach"
     World(0, 1455, -4839.51, -1317.74, 501.868),
     World(0, 1455, -4829.867, -1288.267, 501.985),
 }, 5, nil, tramGroup)
+-- The ramp from the canal to the bridge is missing from the walking grid.
+-- Keep its turns on the measured surface and connect only at each end.
+-- Follow the streets and bridge from the gate into the city.
+local stormwindCityStreet = World(0, 1453, -8824.274734375, 665.6488334274236, 97.5)
+stormwindCityStreet.indoors = false
+AddPassageChain(catalogue.connections, "passage-stormwind-gate-city-streets", {
+    stormwindGate,
+    World(0, 1453, -9039.732, 465.867, 94.715, true),
+    World(0, 1453, -9023.466, 478.933, 96.582, true),
+    World(0, 1453, -9002.666, 493.067, 97.115, true),
+    World(0, 1453, -8988.532, 506.667, 97.115, true),
+    World(0, 1453, -8987.199, 506.933, 96.848, true),
+    World(0, 1453, -8980.266, 512, 100.848, true),
+    World(0, 1453, -8971.199, 523.2, 97.115, true),
+    World(0, 1453, -8961.866, 556.267, 93.915, true),
+    World(0, 1453, -8949.333, 555.733, 95.515, true),
+    World(0, 1453, -8938.666, 554.667, 94.715, true),
+    World(0, 1453, -8928.8, 550.933, 95.782, true),
+    World(0, 1453, -8917.333, 554.667, 94.182, true),
+    World(0, 1453, -8898.399, 572, 92.848, true),
+    World(0, 1453, -8859.466, 608.8, 93.115, true),
+    World(0, 1453, -8858.933, 612.267, 94.448, true),
+    World(0, 1453, -8853.333, 618.667, 96.048, true),
+    World(0, 1453, -8831.999, 640, 94.715, true),
+    World(0, 1453, -8809.066, 653.6, 96.315, true),
+    World(0, 1453, -8807.466, 659.2, 96.315, true),
+    stormwindCityStreet,
+}, 3)
+
+AddPassageChain(catalogue.connections, "passage-stormwind-canal-bridge-ramp", {
+    World(0, 1453, -8722.917, 568.750, 95.731),
+    World(0, 1453, -8725.333, 554.667, 95.515, true),
+    World(0, 1453, -8727.466, 572.267, 97.648, true),
+    World(0, 1453, -8737.066, 579.733, 97.915, true),
+    World(0, 1453, -8765.600, 608.800, 97.382, true),
+    World(0, 1453, -8764.266, 618.667, 98.982, true),
+    World(0, 1453, -8762.399, 635.733, 103.515),
+}, 4, nil, tramGroup)
 -- The bridge and ramp from Spirit Rise cross terrain below the same XY.
 -- The path rejoins the regular terrain graph at the foot of the tower.
 AddPassageChain(catalogue.connections, "passage-thunder-bluff-spirit-rise", {
@@ -864,23 +1048,70 @@ AddPassageChain(
 )
 
 AddPassageChain(catalogue.connections, "passage-undercity-gate", undercityApproach, 8)
-local sewerEntry = Passage("passage-undercity-sewer-entry", undercitySewer[1], undercitySewer[2])
-sewerEntry.originRadius, sewerEntry.arrivalRadius = 75, 8
-catalogue.connections[#catalogue.connections + 1] = sewerEntry
-local sewerExit = Passage("passage-undercity-sewer-exit", undercitySewer[2], undercitySewer[1])
-sewerExit.arrivalRadius = 8
-catalogue.connections[#catalogue.connections + 1] = sewerExit
-AddPassageChain(catalogue.connections, "passage-undercity-sewer", undercitySewer, 8, 2)
+AddPassageChain(catalogue.connections, "passage-undercity-sewer", undercitySewer, 3)
+-- Outside the sewer, reach the courtyard by the road through the ruins.
+AddPassageChain(catalogue.connections, "passage-undercity-sewer-to-ruins", {
+    undercitySewer[1],
+    World(0, 1420, 1642.667, 640, 26.892, true),
+    World(0, 1420, 1619.2, 654.667, 37.025, true),
+    World(0, 1420, 1609.333, 661.333, 42.625, true),
+    World(0, 1420, 1602.4, 670.133, 47.159, true),
+    World(0, 1420, 1600, 676.267, 49.025, true),
+    World(0, 1420, 1600, 691.733, 54.625, true),
+    World(0, 1420, 1605.333, 716.8, 65.825, true),
+    World(0, 1420, 1613.333, 720.8, 69.292, true),
+    World(0, 1420, 1625.6, 724.533, 74.892, true),
+    World(0, 1420, 1636.533, 726.933, 77.825, true),
+    World(0, 1420, 1652, 725.333, 81.559, true),
+    World(0, 1420, 1687.733, 717.067, 74.359, true),
+    World(0, 1420, 1706.667, 704, 62.359, true),
+    World(0, 1420, 1728, 682.667, 49.025, true),
+    World(0, 1420, 1749.333, 618.667, 37.025, true),
+    World(0, 1420, 1793.867, 573.6, 42.625, true),
+    World(0, 1420, 1813.333, 533.333, 34.892, true),
+    World(0, 1420, 1834.667, 490.667, 35.959, true),
+    World(0, 1420, 1850.133, 488, 34.625, true),
+    World(0, 1420, 1862.933, 475.2, 35.159, true),
+    World(0, 1420, 1862.933, 469.333, 38.092, true),
+    World(0, 1420, 1864.8, 456.8, 39.159, true),
+    World(0, 1420, 1866.933, 456, 37.292, true),
+    World(0, 1420, 1868.267, 453.067, 37.025, true),
+    World(0, 1420, 1867.2, 384, 53.025, true),
+    World(0, 1420, 1862.133, 362.667, 61.559, true),
+    World(0, 1420, 1861.6, 362.133, 63.959, true),
+    World(0, 1420, 1861.067, 342.667, 61.825, true),
+    World(0, 1420, 1861.067, 340.8, 63.692, true),
+    World(0, 1420, 1861.333, 338.667, 63.692, true),
+    World(0, 1420, 1870.933, 332, 61.292, true),
+    World(0, 1420, 1874.667, 308.267, 61.559, true),
+    World(0, 1420, 1867.2, 291.467, 61.825, true),
+    World(0, 1420, 1867.2, 282.667, 63.425, true),
+    World(0, 1420, 1868, 254.133, 63.692, true),
+    World(0, 1420, 1874.667, 250.667, 61.559, true),
+    World(0, 1420, 1876.267, 243.2, 62.359, true),
+    World(0, 1420, 1860, 230.4, 63.425, true),
+    World(0, 1420, 1856.8, 230.133, 62.892, true),
+    World(0, 1420, 1851.2, 234.4, 62.359, true),
+    World(0, 1420, 1817.333, 234.133, 60.759, true),
+    World(0, 1420, 1809.067, 232.533, 62.625, true),
+    World(0, 1420, 1801.6, 232.533, 62.625, true),
+    World(0, 1420, 1792, 234.667, 60.759, true),
+    undercityApproach[3],
+}, 3)
+
+AddPassageChain(catalogue.connections, "passage-undercity-south-approach", undercitySouthRamp, 3)
 for _, lift in ipairs(undercityLifts) do
     local side, upper, lower = lift[1], lift[2], lift[3]
+    local approach = { undercityApproach[#undercityApproach], upper }
+    if side == "south" then table.insert(approach, 2, World(0, 1420, 1586.4, 241.6, 60.29, true)) end
     AddPassageChain(
         catalogue.connections,
         "passage-undercity-" .. side .. "-lift",
-        { undercityApproach[#undercityApproach], upper },
+        approach,
         8
     )
     catalogue.connections[#catalogue.connections + 1] =
         Lift("elevator-undercity-" .. side .. "-surface-to-city", upper, lower, 13)
 end
 
-LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "passages", catalogue, 43)
+LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "passages", catalogue, 44)

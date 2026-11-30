@@ -1,5 +1,5 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("waypointClicks", 1) then return end
+if not Lib:BeginModule("waypointClicks", 2) then return end
 local Instance = Lib.Instance
 
 local function Number(value)
@@ -18,7 +18,20 @@ end
 function Instance:ResolveMapWaypoint(mapID, x, y)
     if not MapID(mapID) or not OnMap(x, y) then return end
     local point = self:NormalizeLocation({space = "map", uiMapID = mapID, x = x, y = y})
-    if not point then return end
+    if not point then
+        if self.profile ~= "retail" or not self.GetEntranceDefinitionForMap then return end
+        local definition = self:GetEntranceDefinitionForMap(mapID)
+        if definition and definition.reviewStatus == "confirmed"
+            and (definition.kind == "delve" or definition.kind == "dungeon" or definition.kind == "raid") then
+            local entrance = self:GetEntranceForMap(mapID)
+            local exterior = entrance and entrance.position or Lib.Copy(self:ResolvePosition(definition.exterior, {}))
+            if exterior and exterior.uiMapID then
+                exterior.interiorMapID = mapID
+                return exterior
+            end
+        end
+        return
+    end
     local info = self:GetMapAncestryInfo(mapID)
     if not info or not Number(info.mapType) or info.mapType > 2 or not self.env.worldToMap then return point end
     -- Use the local map's access rules when a continent click resolves to a zone.

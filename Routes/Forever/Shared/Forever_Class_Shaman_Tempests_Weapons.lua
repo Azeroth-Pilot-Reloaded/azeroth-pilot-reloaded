@@ -10,9 +10,11 @@ local earth = map:ConvertMapCoordinate(1435, 50.16, 34.18)
 local fire = map:ConvertMapCoordinate(1418, 49.66, 66.49)
 local air = map:ConvertMapCoordinate(1443, 34.5, 56.74)
 local hordeAir = { IsOneOfQuestsCompleted = { 1531, 1532, 96136 } }
+local shaman = LOCALIZED_CLASS_NAMES_MALE.SHAMAN
+local weapons = HEIRLOOMS_CATEGORY_WEAPON
 
 APR.RouteQuestStepList["Forever-Shared-Class-Shaman-Tempests-Weapons"] = {
-    label = LOCALIZED_CLASS_NAMES_MALE.SHAMAN .. " - " .. WEAPONS,
+    label = weapons and (shaman .. " - " .. weapons) or shaman,
     expansion = APR.EXPANSIONS.Forever,
     gameVersion = APR.GAME_VERSIONS.Forever,
     category = APR.CATEGORIES.Class,

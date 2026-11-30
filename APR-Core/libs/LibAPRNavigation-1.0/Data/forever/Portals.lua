@@ -1,6 +1,25 @@
 -- Declarative travel data. Names are resolved through the game client.
 LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "portals", {
     connections = {
+        -- The two native triggers have different approach and landing points.
+        {
+            id = "portal-wizards-sanctum-down",
+            kind = "portal",
+            from = { instanceID = 0, uiMapID = 1453, x = -9017.831, y = 878.762, z = 149.085 },
+            to = { instanceID = 0, uiMapID = 1453, x = -9017.46, y = 885.901, z = 29.6207 },
+            seconds = 5,
+            arrivalRadius = 4,
+            arrivalZTolerance = 5,
+        },
+        {
+            id = "portal-wizards-sanctum-up",
+            kind = "portal",
+            from = { instanceID = 0, uiMapID = 1453, x = -9023.26, y = 892.398, z = 30.499 },
+            to = { instanceID = 0, uiMapID = 1453, x = -9014.94, y = 873.326, z = 148.616 },
+            seconds = 5,
+            arrivalRadius = 4,
+            arrivalZTolerance = 5,
+        },
         {
             id = "portal-eastern-kingdoms-to-eastern-kingdoms",
             kind = "portal",
@@ -95,4 +114,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "portals", {
             seconds = 5,
         },
     },
-}, 36)
+}, 37)

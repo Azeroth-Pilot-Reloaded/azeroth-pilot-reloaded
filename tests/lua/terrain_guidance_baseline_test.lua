@@ -252,6 +252,35 @@ do
     pin.nav:Cancel("cleared")
 end
 
+do
+    local pin = fixture("retail")
+    APR.NavigationData.profile = "retail"
+    function pin.provider:HasWalkingCoverage() return true end
+    pin.step._service, pin.step._mapWaypoint = true, true
+    pin.step.target = { x = 2200, y = 0, z = 0, instanceID = 1, uiMapID = 101 }
+    local context = { service = true }
+    APR.Services = {
+        GetStep = function() return pin.step end,
+        IsContextCurrent = function() return true end,
+        CaptureContext = function() return context end,
+        GetLabel = function() return "Pin" end,
+    }
+    pin.pathState, pin.pathYards = "ready", 2500
+    pin.nav:Update(context)
+    local proof = pin.pathJobs[1]
+    assert(proof and not proof.context.quick and not proof.context.previewDeparture,
+        "A same-map Retail pin can prove an exact route beyond the ground speed distance")
+    assert(pin.nav:GetActiveStep().to == pin.step.target and pin.nav.search == pin.worldJobs[1],
+        "The proved route guides while the same journey still compares transport alternatives")
+    pin.nav:Cancel("cleared")
+
+    pin.step.target.uiMapID = 102
+    pin.nav:Update(context)
+    assert(#pin.pathJobs == 1 and #pin.worldJobs == 2,
+        "A distant cross-map pin retains the travel search priority")
+    pin.nav:Cancel("cleared")
+end
+
 for _, profile in ipairs({"forever", "retail"}) do
     local area = fixture(profile)
     APR.NavigationData.profile = profile
@@ -455,12 +484,15 @@ end
 do
     local manual = fixture("forever")
     APR.NavigationData.profile = "forever"
-    function manual.provider:CanFollowWalkingSegment() return true end
+    local clearChord, completed = true, false
+    function manual.provider:CanFollowWalkingSegment() return clearChord end
     manual.step._service, manual.step._mapWaypoint = true, true
     manual.step.target = {x=30,y=0,instanceID=1,uiMapID=101}
     local context = {service=true}
     APR.Services = {GetStep=function() return manual.step end, IsContextCurrent=function() return true end,
-        CaptureContext=function() return context end, GetLabel=function() return "Pin" end}
+        CaptureContext=function() return context end, GetLabel=function() return "Pin" end,
+        Cancel=function() completed=true; manual.nav:Cancel("service_cancelled") end}
+    function APR.NavigationData:IsServiceArrival() return true end
     manual.pathState = "ready"
     manual.onPathStep = function()
         local job = manual.worldJobs[1]
@@ -472,7 +504,15 @@ do
     manual.nav:Update(context)
     assert(manual.nav:IsNavigating() and manual.nav:GetGuidanceTarget().sharedFloorChord)
     assert(not manual.nav.search and manual.worldJobs[1].cancelled)
-    manual.nav:Cancel("cleared")
+    manual.position = {x=9,y=0,z=0,instanceID=1,uiMapID=101}
+    manual.nav:PollArrival()
+    assert(not completed and manual.nav:IsNavigating(), "The local pin still requires arrival within twenty yards")
+    manual.position.x, clearChord = 18, false
+    manual.nav:PollArrival()
+    assert(not completed and manual.nav:IsNavigating(), "A blocked local chord cannot complete the pin")
+    clearChord = true
+    manual.nav:PollArrival()
+    assert(completed and not manual.nav:IsNavigating(), "A clear local chord completes the pin twelve yards away")
 end
 
 s=fixture("forever")

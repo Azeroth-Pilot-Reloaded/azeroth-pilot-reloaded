@@ -283,6 +283,39 @@ for _, profile in ipairs({ "retail", "forever" }) do
         Run(profile, nativeMapType, 1)
     end
 end
+
+do
+    local first, neighbor, other, child, closed = 82001, 82002, 82003, 82004, 82005
+    fixture.maps[child] = { mapID = child, mapType = 5, parentMapID = neighbor }
+    local data = fixture:Load({
+        config = {
+            JourneyWalkingZones = { [first] = true, [closed] = true },
+            JourneyOpenBorders = { [first] = { [neighbor] = true }, [neighbor] = { [first] = true } },
+        },
+    })
+    local start = { uiMapID = first, instanceID = 0, x = 0, y = 0 }
+    local destination = { uiMapID = child, instanceID = 0, x = 70, y = 0 }
+    local unlisted = { uiMapID = other, instanceID = 0, x = 100, y = 0 }
+    local behindGate = { uiMapID = closed, instanceID = 0, x = 140, y = 0 }
+    assert(data:CanWalkJourney(start, destination) and data:CanWalkJourney(destination, start))
+    assert(data:CanWalkJourney(destination, unlisted) and not data:CanWalkJourney(start, unlisted))
+    assert(data:RequiresJourneyCrossing(start, behindGate) and not data:CanWalkJourney(destination, behindGate))
+    assert(data:GetJourneyWalkingBucket(behindGate) == closed)
+    assert(data:GetJourneyWalkingBucket(start) == data:GetJourneyWalkingBucket(destination))
+
+    local search = data:CreateSearch({
+        start = start, goal = destination, edges = {}, walkSpeed = 7,
+        canWalk = function(a, b) return data:CanWalkJourney(a, b) end,
+        walkingRegionFor = function(value)
+            local region, bucket = data:GetPositionRegion(value), data:GetJourneyWalkingBucket(value)
+            return bucket and region .. ":" .. bucket or region
+        end,
+    })
+    local status, result
+    repeat status, result = search:Step(32) until status ~= "planning"
+    assert(status == "ready" and result.totalSeconds == 10 and result.segments[1].to == destination,
+        "A declared open border remains a walking link in the indexed journey search")
+end
 print(
     "Standalone geography: parentless/World/Cosmic Zone/Micro/Orphan access, boundaries and stable host guidance passed"
 )

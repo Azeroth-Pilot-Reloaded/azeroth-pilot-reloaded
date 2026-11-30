@@ -159,6 +159,23 @@ function Lib:RegisterData(profile, category, data, revision)
         end
         if entrance.exterior then ValidatePosition(entrance.exterior) end
         assert(entrance.reviewStatus ~= "confirmed" or entrance.exterior, "confirmed exterior required")
+        local exit = entrance.interiorExit
+        if exit then
+            ValidatePosition(exit)
+            assert(
+                entrance.kind == "delve" and entrance.reviewStatus == "confirmed"
+                    and exit.space == "world" and not exit.dynamic
+                    and NonnegativeNumber(entrance.instanceID) and entrance.instanceID > 0
+                    and exit.instanceID == entrance.instanceID
+                    and type(exit.z) == "number" and math.abs(exit.z) < math.huge,
+                "confirmed delve exit with a finite world height required"
+            )
+            local included
+            for _, mapID in ipairs(entrance.interiorMapIDs) do
+                if mapID == exit.uiMapID then included = true end
+            end
+            assert(included, "delve exit must use a declared interior UI map")
+        end
     end
     local recipeIDs = {}
     for _, recipe in ipairs(copy.unlockRoutes or {}) do

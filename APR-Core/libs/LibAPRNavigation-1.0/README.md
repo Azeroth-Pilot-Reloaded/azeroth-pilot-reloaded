@@ -625,6 +625,7 @@ if entrance then
     -- Plan to this point, then wait for actual interior map/instance evidence.
 end
 local worldEntry = navigator:GetEntranceForInstance(actualWorldInstanceID, character)
+local nearbyExitTarget = navigator:GetDelveExit(playerPosition)
 ```
 
 `GetEntranceDefinitionsForMap` returns the indexed read-only alternatives;
@@ -645,6 +646,12 @@ The resolver checks requirements live. Failure reasons are `unknown_entrance`,
 `candidate`, `requirements_unmet`, `pending_data`, or an invalid requirement
 reason. Metadata lookup does not authorize a candidate. `GetEntrances()` returns
 a defensive inventory copy, including candidates and their reasons.
+
+A confirmed delve can declare `interiorExit` when the exit and its floor are
+verified. `GetDelveExit` returns a copy of the normalized position for that
+world. Use it for nearby, terrain-verified walking to a manual exit. When the
+position is missing or several declarations disagree, the exit instruction
+can still wait for an observed change of world.
 
 An observed cave approach contains its ordered exterior points in `approach`.
 The first point stays public; subsequent points and the final exterior goal use

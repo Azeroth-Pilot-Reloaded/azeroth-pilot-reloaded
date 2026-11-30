@@ -45,6 +45,38 @@ assert(#direct.path == 2 and direct.path.flight.climb == 4)
 F.near(direct.seconds, 5 * F.cellSize / 60 + 4 / 18)
 assert(direct.path[1].z == nil and start.z == nil, "An estimated altitude cannot become player position")
 
+start.z = 400
+local high = path()
+assert(high.path.flight.referenceHeight == 400 and high.path.flight.climb == 0)
+F.near(high.seconds, 400 / 60)
+F.near(high.yards, math.sqrt((5 * F.cellSize)^2 + 400^2))
+local vertical = path(start, F.point(1, 3, 0))
+assert(vertical.path.flight and vertical.path.flight.climb == 0)
+F.near(vertical.seconds, 400 / 60)
+F.near(vertical.yards, 400)
+start.z = nil
+
+do
+    local obstacle = F.map()
+    local origin, destination = F.point(1, 3, 25), F.point(6, 3, 0)
+    origin.instanceID, destination.instanceID = 901, 901
+    obstacle.flightClearance = {
+        x = origin.x + 2 * F.cellSize + 3, y = origin.y - 2, step = 10,
+        columns = { [0] = { [0] = 60 } },
+    }
+    lib:RegisterTerrainData("retail", origin.instanceID, obstacle, 1)
+    model.origin = origin
+    local avoided = path(origin, destination)
+    assert(#avoided.path == 3 and avoided.path.flight.clearanceHeight < 72,
+        "A narrow collision obstacle between walking samples makes the safe lateral corridor faster")
+    origin.z, destination.z = 0, 25
+    model.origin = destination
+    local reverse = path(destination, origin)
+    assert(#reverse.path == 3 and reverse.path.flight.clearanceHeight < 72,
+        "The same obstacle is checked for the return corridor")
+    model.origin = start
+end
+
 local far = F.point(9, 3)
 assert(path(start, far).path.flight.estimated, "Missing tiles preserve an authorized flight estimate")
 local status, costs = F.finish(provider:CreateCostJob(start, {goal}, options), 1)
@@ -71,10 +103,30 @@ end
 assert(itinerary(false).id == "mountain-boat", "Ground departure makes the boat competitive")
 assert(itinerary(true).path.flight.climb == 4, "Airborne departure makes overflight competitive")
 
+local unknownStart = { x = 0, y = 0, instanceID = 999, region = "synthetic-outdoors" }
+local unknownGoal = { x = 600, y = 0, instanceID = 999, region = "synthetic-outdoors" }
+model.origin, model.airborne = unknownStart, false
+local function withoutTerrain(recallSeconds, walkingProvider)
+    local state, result = F.finish(lib.Engine:CreateSearch({
+        start = unknownStart, goal = unknownGoal, walkingProvider = walkingProvider, flight = model,
+        walkSpeed = 60, walkingSpeedCeiling = 60,
+        edges = {{ id = "recall", kind = "spell", from = unknownStart,
+            to = unknownGoal, seconds = recallSeconds, sourceFree = true }},
+    }), 12)
+    assert(state == "ready")
+    return result.segments[1]
+end
+assert(withoutTerrain(11, provider).id == "recall", "Even an estimated flight pays for takeoff")
+local estimate = withoutTerrain(13, provider)
+assert(estimate.path and estimate.path.flight.estimated and estimate.seconds == 12,
+    "The winning uncovered flight keeps landing guidance")
+assert(withoutTerrain(13).path.flight.estimated, "A client build without any terrain can still estimate a flight")
+model.origin = start
+
 -- Reaching this interior takes longer than flying to the goal, even if
 -- the onward transport is instantaneous. Avoid computing its ground path.
 local interiorEntrance = F.point(4, 3, 0)
-interiorEntrance.indoors = true
+interiorEntrance.indoors, interiorEntrance.isInstance = true, true
 local createPath = provider.CreatePathJob
 function provider:CreatePathJob(from, to, context)
     assert(to ~= interiorEntrance, "A ground-only detour that cannot win needs no terrain query")
@@ -116,11 +168,22 @@ local nav = APR.navigation
 local _, _, _, _, flight = nav:GetWalkingSpeedModel(start)
 assert(flight and not flight.airborne and flight.speed == 60)
 assert(not flight.canFly(start, { uiMapID = 901 }), "A known ground-only destination disables flight")
+function IsMounted() return true end
+C_PlayerInfo.GetGlidingInfo = function() return false, false end
+local _, _, _, _, steady = nav:GetWalkingSpeedModel(start)
+assert(steady and not steady.airborne and steady.speed == 28, "A mounted steady flyer can plan before takeoff")
+C_PlayerInfo.GetGlidingInfo = function() return airborne, true end
+function IsIndoors() return true end
+start.indoors = true
+local _, _, _, _, afterExit = nav:GetWalkingSpeedModel(start)
+assert(afterExit and not afterExit.canFly(start, goal) and afterExit.canFly(goal, goal),
+    "An indoor start may fly after a ground exit when the area allows it")
+start.indoors = nil
+function IsIndoors() return false end
 flyable = false
 local _, _, _, _, prohibited = nav:GetWalkingSpeedModel(start)
 assert(not prohibited, "Native no-fly areas disable flight even with a usable mount")
 airborne = true
-function IsMounted() return true end
 function GetUnitSpeed() return 55, 7, 28 end
 local restrictedSpeed = nav:GetWalkingSpeedModel(start)
 assert(restrictedSpeed <= 14, "Airborne movement cannot price a ground-only segment")
@@ -169,6 +232,29 @@ end
 local unchanged, ordinary = passageRoute(trigger, {})
 assert(unchanged == "ready" and #ordinary.segments == 1 and not ordinary.segments[1].path.flight,
     "An arbitrary lower floor is not a flight landing")
+local unknownFloor = F.point(6, 3)
+local _, ambiguous = passageRoute(unknownFloor, {})
+assert(not ambiguous or not ambiguous.segments[1].path.flight, "An XY objective alone cannot select the roof")
+trigger.indoors = true
+local roomState, room = passageRoute(trigger, {})
+assert(roomState == "ready" and #room.segments == 2 and room.segments[1].path.flight
+    and not room.segments[2].path.flight and room.segments[2].to == trigger,
+    "An indoor objective gets a ground corridor from the outdoor landing")
+
+dofile("APR-Core/features/navigation/NavigationPlanner.lua")
+local fixed = APR.NavigationPlanner:Create({
+    waypointLeg = { from = start, to = trigger, destination = true },
+    engine = lib.Engine, walkingProvider = provider, flight = model, walkSpeed = 60,
+    canWalk = function(a, b) return a.instanceID == b.instanceID end,
+})
+for _ = 1, 1000 do
+    fixed:AdvanceWaypointLeg(64, 10)
+    if fixed.result then break end
+end
+assert(fixed.result and #fixed.result.segments == 2, "Replanning a fixed waypoint leg preserves both parts")
+local airLeg, groundLeg = unpack(fixed.result.segments)
+assert(airLeg.path.flight and airLeg.to == groundLeg.from and groundLeg.to == trigger and not groundLeg.path.flight)
+trigger.indoors = nil
 
 local crossing = { id = "covered-transition", kind = "passage", from = trigger, to = inside, seconds = 3 }
 local state, journey = passageRoute(endPoint, { crossing })
@@ -201,6 +287,25 @@ position = approach.to
 nav:PollArrival()
 assert(nav.cursor == 2 and nav:GetGuidanceTarget() == tunnelWalk.path[2],
     "Landing at the mouth starts ground guidance")
+
+-- An exposed deck just above the tunnel approach does not join its floor.
+local splitLanding = F.map()
+roof = {}
+for x = 4, 7 do
+    for y = 0, 7 do
+        local height = x == 4 and 7 or 52
+        roof[#roof + 1] = F.number(x * splitLanding.cells + y, 3) .. "BB"
+            .. F.number(2048 + height, 2) .. "AA"
+    end
+end
+splitLanding.floor[1] = F.number(#roof, 3) .. table.concat(roof) .. "AAA"
+lib:RegisterTerrainData("retail", 900, splitLanding, 3)
+local aligned, alignedJourney = passageRoute(endPoint, { crossing })
+assert(aligned == "ready" and #alignedJourney.segments == 4)
+local alignedAir, alignedWalk = unpack(alignedJourney.segments)
+assert(alignedAir.path.flight and alignedAir.to == alignedWalk.from
+    and alignedAir.path.flight.landingHeight == alignedWalk.from.z and alignedWalk.from.x < 4 * F.cellSize,
+    "The combined route must land on the same level as the walking corridor")
 
 -- An indoor portal landing must walk under the roof before taking off.
 local interior = F.map()

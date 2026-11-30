@@ -36,6 +36,29 @@ unknown = false
 local function point(world, map) return { space = "world", instanceID = world, uiMapID = map, x = 0, y = 0 } end
 local start, middle, goal = point(0, 84), point(1, 85), point(2, 86)
 local lib = LibStub("LibAPRNavigation-1.0")
+lib:RegisterData("phase-diagnostic-test", "phase-action", {
+    unlockRoutes = {
+        {
+            id = "phase-observer", goal = { key = "phase", value = { group = "invented", phase = "past" } },
+            steps = { {
+                kind = "action", actionType = "phase_past", npcID = 70001, position = start,
+                completeWhen = { phase = { group = "invented", phase = "past" } },
+            } },
+        },
+    },
+})
+local phaseData = lib:New({ profile = "phase-diagnostic-test", environment = {
+    getNPCName = function(id) if id == 70001 then return "Invented Observer" end end,
+} })
+local phaseMessage = phaseData:GetBlockedRouteText({ {
+    blockedRequirements = { phase = { group = "invented", phase = "past" } },
+} })
+assert(phaseMessage:find("Invented Observer", 1, true), "A sourced phase gate identifies the manual action")
+local unrelatedPhaseMessage = phaseData:GetBlockedRouteText({ {
+    blockedRequirements = { phase = { group = "invented", phase = "present" } },
+} })
+assert(not unrelatedPhaseMessage:find("Invented Observer", 1, true), "Other phases cannot claim the same action")
+
 lib:RegisterData("access-test", "transport", {
     connections = {
         {
@@ -173,6 +196,34 @@ unknown, completed[123] = false, true
 negated = data:GetRequirementFailures({ notCondition = { quest = 123 } }, {})
 assert(negated.children[1].children[1].negated, "Negated requirements retain their meaning")
 
+unknown = true
+data.connections = {
+    {
+        id = "unrelated-unknown",
+        kind = "portal",
+        from = point(4, 87),
+        to = point(5, 88),
+        requirements = { quest = 999 },
+    },
+}
+local _, unknownCatalogue = data:BuildEdges({ playerPosition = start })
+assert(unknownCatalogue.waitingData and unknownCatalogue.blockedEdges[1].pendingData)
+job = plan()
+assert(job.status == "no_path" and not job.waitingData and #job.blockers == 0,
+    "An unknown quest on a disconnected transport does not make the journey wait")
+data.connections[2] = {
+    id = "known-gate",
+    kind = "portal",
+    from = start,
+    to = goal,
+    requirements = { achievement = 123 },
+}
+job = plan()
+assert(job.status == "no_path" and not job.waitingData and #job.blockers == 1
+    and job.blockers[1].blockedRequirements.achievement == 123,
+    "A proved gate retains its failure state even when an unrelated transport is unknown")
+unknown = false
+
 data.connections = {
     { id = "item", kind = "item", from = start, to = goal, actions = { { type = "item", id = 42 } }, seconds = 1 },
     {
@@ -192,6 +243,10 @@ assert(
     text:find("cooldown", 1, true) and text:find("[42]", 1, true),
     "Unavailable personal transports explain their action restriction without entering the live graph"
 )
+data.env.getActionUsability = function() return false, "pending_data" end
+job = plan()
+assert(job.status == "no_path" and job.waitingData and #job.blockers == 1 and job.blockers[1].pendingData,
+    "A personal action affects waiting only when it connects a diagnostic route")
 print(
     "Access diagnostics: intermediate gates, alternatives, unknowns, directional isolation, localized client names and live exclusion passed"
 )

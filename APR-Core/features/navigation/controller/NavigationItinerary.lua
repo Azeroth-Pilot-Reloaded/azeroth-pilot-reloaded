@@ -116,8 +116,11 @@ function nav:GetRemainingSeconds(walkSpeedFor, flight)
                 if index == self.cursor then
                     -- Keep the priced climb and takeoff in candidate comparisons.
                     local yards = self:GetRemainingWalkYards()
-                    local full = 0
-                    for i = 2, #step.path do full = full + Distance(step.path[i - 1], step.path[i]) end
+                    local full = step.path.flight.yards
+                    if not full then
+                        full = 0
+                        for i = 2, #step.path do full = full + Distance(step.path[i - 1], step.path[i]) end
+                    end
                     duration = full > 0 and step.seconds * (yards / full) or 0
                 end
             elseif HasWalkingPath(step) then
@@ -133,7 +136,7 @@ function nav:GetRemainingSeconds(walkSpeedFor, flight)
                     from = point
                 end
             else
-                duration = walkSeconds(from, step.to)
+                duration = walkSeconds(from, step.to, flight and flight.groundSpeedFor)
             end
         elseif index == self.cursor and not step.sourceFree then
             duration = duration + walkSeconds(position, step.from)
@@ -201,6 +204,9 @@ function nav:PublishLocalPath(result, context, generation, job, inputs, unavaila
     if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
     if type(result) ~= "table" then return end
     if not unavailable and (type(result.path) ~= "table" or #result.path < 2) then return end
+    local flight = result.path and result.path.flight
+    -- The full itinerary splits these into separate landing and ground legs.
+    if flight and (flight.groundBefore or flight.groundPath) then return end
     if
         type(result.seconds) ~= "number"
         or result.seconds < 0
@@ -267,7 +273,9 @@ function nav:PublishLocalPath(result, context, generation, job, inputs, unavaila
             .. " — "
             .. NavigationText("PATH_NOT_FOUND")
     elseif service or (training and APR.Services:IsTrainingCurrent(training)) then
-        row.arrivalRange, row.arrivalZTolerance = Constants.WALK_ARRIVAL_RADIUS, self.destination.z and 5 or nil
+        row.arrivalRange = service and service._mapWaypoint and Constants.MAP_WAYPOINT_ARRIVAL_RADIUS
+            or Constants.WALK_ARRIVAL_RADIUS
+        row.arrivalZTolerance = self.destination.z and 5 or nil
         if service then row.label = APR.Services:GetLabel() end
     end
     if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
@@ -522,8 +530,9 @@ function nav:Publish(result, context, generation)
                     Position()
                 )
             end
-            queue[#queue].arrivalRange, queue[#queue].arrivalZTolerance =
-                Constants.WALK_ARRIVAL_RADIUS, service.target.z and 5 or nil
+            queue[#queue].arrivalRange = service._mapWaypoint and Constants.MAP_WAYPOINT_ARRIVAL_RADIUS
+                or Constants.WALK_ARRIVAL_RADIUS
+            queue[#queue].arrivalZTolerance = service.target.z and 5 or nil
             queue[#queue].label = APR.Services:GetLabel()
         end
     end

@@ -137,6 +137,8 @@ function nav:Cancel(reason, keepArrow)
     self._directBaselinePending = nil
     self._localWalk = nil
     self.instanceContext = nil
+    if self.instanceExitApproach and self.instanceExitApproach.job then self.instanceExitApproach.job:Cancel() end
+    self.instanceExitApproach, self.instanceExitTarget = nil, nil
     self._transitionArrival, self._resumeAfterTransition, self._transitionProbe = nil, nil, nil
     if not keepArrow and (wasNavigating or reason ~= "local") and APR.Arrow and APR.Arrow.SetArrowActive then
         APR.Arrow:SetArrowActive(false, 0, 0)

@@ -34,7 +34,7 @@ function nav:RunPlanningSearch(options)
     local seedDirect = options.seedDirect
     local waypointLeg = options.waypointLeg
 
-    local previousSliceAt
+    local previousSliceAt, diagnosticSlices
     local coldTerrainSearch = walkingProvider ~= nil and not reuseItinerary
     local trackTerrainFrame = data.profile == "forever"
         and data.BeginTerrainFrame
@@ -164,7 +164,7 @@ function nav:RunPlanningSearch(options)
                     local sharedFloorChord = published and localResult.path[#localResult.path].sharedFloorChord
                     if
                         published
-                        and (preferLocal or sharedFloorChord)
+                        and (sharedFloorChord or preferLocal and data.profile ~= "retail")
                         and type(localResult.yards) == "number"
                         and localResult.yards <= Constants.LOCAL_WALK_YARDS
                         and PlanningRequestCurrent(self, context, generation, job, inputs)
@@ -248,6 +248,16 @@ function nav:RunPlanningSearch(options)
         end
         local state, result = job:Step(operationLimit, milliseconds)
         if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
+        -- Once the usable graph has failed, a waypoint only needs a brief
+        -- attempt to explain any unavailable connection.
+        local explaining = step._mapWaypoint and state == "planning" and job.searchFailed
+            and (job.phase == "explain" or job.phase == "explain_collect")
+        local stopExplaining
+        if explaining and data.profile == "retail" then
+            diagnosticSlices = (diagnosticSlices or 0) + 1
+            stopExplaining = diagnosticSlices >= Constants.WAYPOINT_DIAGNOSTIC_SLICES
+            if stopExplaining then state = job.waitingData and "waiting_data" or "no_path" end
+        end
         if
             self.waypointPendingLeg
             and self.waypointPendingLeg.transport
@@ -290,6 +300,7 @@ function nav:RunPlanningSearch(options)
                 elapsedMilliseconds = job.elapsedMilliseconds,
                 totalSliceMilliseconds = (job.totalSliceMilliseconds or 0) + (job.localMilliseconds or 0),
                 maxSliceMilliseconds = math.max(job.maxSliceMilliseconds or 0, job.localMaxMilliseconds or 0),
+                explanationStopped = stopExplaining or nil,
             }
         end
         self.waitingData = job.waitingData == true
@@ -303,14 +314,7 @@ function nav:RunPlanningSearch(options)
             )
         end
         if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
-        -- The accessible graph has already failed. Explanations may still
-        -- inspect locked transports, but cannot produce guidance to a free pin.
-        if
-            step._mapWaypoint
-            and self.state == "planning"
-            and job.searchFailed
-            and (job.phase == "explain" or job.phase == "explain_collect")
-        then
+        if explaining and not stopExplaining and self.state == "planning" then
             self.state = self.waitingData and "waiting_data" or "no_path"
             self:Notify()
             if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
@@ -352,7 +356,9 @@ function nav:RunPlanningSearch(options)
                 self:Publish(result, context, generation)
             end
         else
-            self:SearchFailed(job.blockers)
+            local blockers = job.blockers
+            if stopExplaining then job:Cancel() end
+            self:SearchFailed(blockers)
         end
     end--[[APR_DIAG]]; advance = APRTrace("APR-Core/features/navigation/controller/NavigationSearchLoop.lua:46:advance#2", advance)--[[/APR_DIAG]]
     -- MarkRouteReady would cancel this newly created search. Notify through

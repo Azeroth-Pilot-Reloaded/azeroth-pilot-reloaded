@@ -81,18 +81,20 @@ function Job:AdvanceWaypointLeg(maxOperations, remainingMilliseconds)
     end
     self.active = nil
     if status == "ready" and result and (not provider or result.path and #result.path >= 2) then
-        self.result = {
-            waypointLeg = leg,
-            segments = {
-                {
-                    kind = "walk",
-                    from = leg.from,
-                    to = leg.to,
-                    path = result.path,
-                    seconds = result.seconds,
-                },
-            },
+        local segment = {
+            kind = "walk",
+            from = leg.from,
+            to = leg.to,
+            path = result.path,
+            seconds = result.seconds,
         }
+        local segments = {}
+        if request.engine and request.engine.AppendWalkingGuidance then
+            request.engine:AppendWalkingGuidance(segments, segment)
+        else
+            segments[1] = segment
+        end
+        self.result = { waypointLeg = leg, segments = segments }
         self:BeginQueue()
     elseif leg.transport then
         -- No proved walk from this landing. The ordinary graph can still
@@ -179,9 +181,16 @@ function Job:BeginCatalogue()
     self.active = ProviderJob(self.request.data, self.request)
 end--[[APR_DIAG]]; Job.BeginCatalogue = APRTrace("APR-Core/features/navigation/NavigationPlanner.lua:172:Job:BeginCatalogue#7", Job.BeginCatalogue)--[[/APR_DIAG]]
 
-function Job:BeginSearch(approachRadius, accessEdges, accessGoal)
+function Job:BeginSearch(approachRadius, accessEdges, accessGoal, previewRoute, canWalk)
     local request = self.request
     self.phase = accessGoal and "access_proof" or "search"
+    local exact = not accessGoal or accessGoal == request.goal
+    if previewRoute then
+        -- The reduced and complete graphs share their walking context.
+        -- A retry with a different arrival radius cannot use its proofs.
+        self.transitWalkingEvidence = { approachRadius = approachRadius, rows = {}, count = 0, points = 0 }
+    end
+    local evidence = self.transitWalkingEvidence
     local searchOptions = {
         start = request.start,
         goal = accessGoal or request.goal,
@@ -190,14 +199,19 @@ function Job:BeginSearch(approachRadius, accessEdges, accessGoal)
         walkSpeedFor = request.walkSpeedFor,
         walkSpeedAt = request.walkSpeedAt,
         walkingProvider = request.walkingProvider,
+        provenTimeUpperBound = not accessEdges and self.completePreview and self.completePreview.scoredSeconds or nil,
+        allowIncumbent = not accessEdges and request.allowIncumbent and not self.waypointLeg,
         flight = request.flight,
         walkingGoal = accessGoal or request.walkingGoal,
-        walkingGoalRange = not accessGoal and request.walkingGoalRange or nil,
-        walkingGoalPreferRange = not accessGoal and request.walkingGoalPreferRange or nil,
+        walkingGoalRange = exact and request.walkingGoalRange or nil,
+        walkingGoalPreferRange = exact and request.walkingGoalPreferRange or nil,
         walkingGoalApproach = approachRadius,
-        walkingGoalXY = not accessGoal and request.walkingGoalXY or nil,
+        walkingGoalXY = exact and request.walkingGoalXY or nil,
         previewWalking = request.previewWalking,
         previewEntryWalk = request.previewEntryWalk and not self.entryWalkPreview,
+        previewRoute = previewRoute,
+        requireCompleteProof = canWalk ~= nil and accessGoal == request.goal or self.completePreview ~= nil,
+        walkingEvidence = exact and evidence and evidence.approachRadius == approachRadius and evidence or nil,
         protectWalkingCoverage = request.protectWalkingCoverage,
         walkingOrigin = request.walkingOrigin,
         walkingOriginCorridor = request.walkingOriginCorridor,
@@ -206,7 +220,7 @@ function Job:BeginSearch(approachRadius, accessEdges, accessGoal)
         budget = request.budget,
         resources = self.catalogueMetadata.resources,
         edgeGroups = accessEdges and { accessEdges } or { self.catalogueEdges, self.taxiEdges },
-        canWalk = request.canWalk,
+        canWalk = canWalk or request.canWalk,
         walkingRegionFor = request.walkingRegionFor,
         walkingIsTransitive = request.walkingIsTransitive,
         waitingData = self.waitingData,
@@ -312,7 +326,7 @@ end--[[APR_DIAG]]; Job.Step = APRTrace("APR-Core/features/navigation/NavigationP
 function Job:Cancel()
     if self.status == "planning" then self.status = "cancelled" end
     if self.active and self.active.Cancel then self.active:Cancel() end
-    self.entryWalkPreview = nil
+    self.entryWalkPreview, self.accessPreview, self.accessFallback, self.completePreview = nil, nil, nil, nil
     self.transitGroups, self.bestTransitGroup = nil, nil
     self.active, self.catalogueEdges, self.taxiEdges, self.diagnosticSegments, self.blockers = nil, nil, nil, nil, nil
 end--[[APR_DIAG]]; Job.Cancel = APRTrace("APR-Core/features/navigation/NavigationPlanner.lua:309:Job:Cancel#13", Job.Cancel)--[[/APR_DIAG]]

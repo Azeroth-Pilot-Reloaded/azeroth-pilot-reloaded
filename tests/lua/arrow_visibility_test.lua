@@ -670,6 +670,20 @@ refresh()
 tick()
 assert(frame:IsShown(), "A real position restores ordinary guidance after the instance restriction ends")
 
+local nativePosition = UnitPosition
+local fallbackX, fallbackY = playerX, playerY
+function UnitPosition() end
+function APR:GetNavigationPlayerPosition()
+    return { x = fallbackY, y = fallbackX, instanceID = 0, isInstance = true }
+end
+refresh()
+tick()
+assert(frame:IsShown() and frame.distance.text == "38 yards", "A public delve position drives the existing arrow axes")
+APR.GetNavigationPlayerPosition = nil
+arrow:RefreshVisibility()
+assert(not frame:IsShown(), "Losing the last usable instance position hides the arrow")
+UnitPosition = nativePosition
+
 navigating = false
 step.Range, step.ZoneStepTrigger = 30, nil
 playerX, playerY = step.Coord.x, step.Coord.y

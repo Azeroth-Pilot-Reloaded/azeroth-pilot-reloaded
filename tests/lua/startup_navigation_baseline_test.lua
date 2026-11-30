@@ -243,7 +243,10 @@ for _, shortcut in ipairs({ true, false }) do
         local action = t.nav:GetActiveStep()
         assert(action and action.kind == "spell" and t.nav.totalSeconds < 120)
     else
-        assert(t.nav.state == "ready" and APR.Arrow.Active, "Direct guidance is available when it wins")
+        local direct = t.nav:GetActiveStep()
+        assert(direct and direct.path and direct.path.flight and direct.path.flight.estimated and APR.Arrow.Active,
+            "A winning direct flight publishes estimated flight guidance")
+        assert(math.abs(t.nav.totalSeconds - (2 + 7700 / 60)) < 0.000001, "The estimated flight includes takeoff")
     end
 end
 C_PlayerInfo = nil

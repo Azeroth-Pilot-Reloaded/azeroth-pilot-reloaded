@@ -19,15 +19,22 @@ for _, profile in ipairs({ "retail", "forever" }) do
         if id == 0 then return worldToMap(id, point, hint) end
     end
     f.maps[83002] = { mapID = 83002, mapType = 4, parentMapID = 0, name = "Invented dungeon map" }
-    local cityMap, cityArea = 83003, 83004
+    local cityMap, cityArea, delveMap = 83003, 83004, 83005
+    f.maps[delveMap] = { mapID = delveMap, mapType = 4, parentMapID = 0, name = "Invented delve" }
     f.translations = setmetatable(
-        { LEAVE_INSTANCE = "Leave the instance: %s" },
+        { LEAVE_INSTANCE = "Leave the instance: %s", ENTER_IN = "Enter the %s: %s", DUNGEON = "dungeon" },
         { __index = function(_, key) return key end }
     )
     local data = f:Load({
         config = {
             UnmappedInstances = { [73] = true, [75] = true },
             IndoorMapAreas = profile == "forever" and { [cityMap] = cityArea } or nil,
+            ObservedAreaFloors = profile == "forever" and {
+                [cityMap] = { {
+                    areaID = cityArea, instanceID = 0, z = -22, indoors = true,
+                    minX = 510, maxX = 518, minY = 600, maxY = 606,
+                } },
+            } or nil,
         },
         entrances = {
             {
@@ -37,6 +44,16 @@ for _, profile in ipairs({ "retail", "forever" }) do
                 instanceID = 74,
                 interiorMapIDs = { 83002 },
                 exterior = { instanceID = 0, uiMapID = 2395, x = 500, y = 600 },
+            },
+            {
+                id = "invented-delve", kind = "delve", reviewStatus = "confirmed", instanceID = 76,
+                interiorMapIDs = { delveMap },
+                exterior = { instanceID = 0, uiMapID = 2395, x = 515, y = 605, z = -12 },
+                approach = {
+                    { instanceID = 0, uiMapID = 2395, x = 492, y = 610, z = 0 },
+                    { instanceID = 0, uiMapID = 2395, x = 515, y = 605, z = -12 },
+                },
+                interiorExit = { space = "world", instanceID = 76, uiMapID = delveMap, x = 80, y = 40, z = 4 },
             },
         },
         connections = {
@@ -153,10 +170,11 @@ for _, profile in ipairs({ "retail", "forever" }) do
     report = APR:GetZoneDetectionReport()
     assert(report.worldInstanceID == 74 and report.instanceType == "party" and report.coordinatesAvailable == false)
     assert(APR:GetNavigationPlayerPosition() == nil and APR:GetPlayerMapID() == nil)
-    assert(nav:GetState() == "instance" and nav.reason == "coordinates_unavailable" and not APR.IsInRouteZone)
+    assert(nav:GetState() == "instance" and nav.reason == "instance_exit" and not APR.IsInRouteZone)
     assert(
-        nav.queue[1] == nil and nav.search == nil and nav.start == nil,
-        "A known but unpositioned instance cannot start a fabricated route"
+        nav.queue[1].mandatory and nav.queue[1].kind == "instance_exit" and not nav.queue[1].Coord
+            and nav.search == nil and nav.start == nil,
+        "A known but unpositioned instance prompts a mandatory exit without a fabricated coordinate"
     )
     assert(
         rows["01_NAVIGATION_PATH-0"].text == "Leave the instance: Invented interior",
@@ -195,7 +213,8 @@ for _, profile in ipairs({ "retail", "forever" }) do
             "Every non-outdoor instance type retains its public identity on " .. profile .. ": " .. kind
         )
         assert(
-            nav:GetState() == "instance" and not APR.IsInRouteZone and not nav.search and #nav.queue == 0,
+            nav:GetState() == "instance" and not APR.IsInRouteZone and not nav.search and #nav.queue == 1
+                and nav.queue[1].mandatory and not nav.queue[1].Coord,
             "A restricted exterior objective cannot plan an invented position: " .. kind
         )
         assert(
@@ -245,6 +264,12 @@ for _, profile in ipairs({ "retail", "forever" }) do
     navFrame.OnUpdate(navFrame, 0.5)
     drain()
     assert(nav:GetState() == "ready" and APR.IsInRouteZone)
+    if profile == "retail" then
+        step.Zone, step.Coord = 2395, { x = 600, y = 500 }
+        update()
+        assert(nav:GetState() == "instance" and nav.queue[1].kind == "instance_exit" and not nav.queue[1].Coord
+            and not nav.search, "Available local coordinates do not trigger an exterior path through an unverified dungeon")
+    end
     f.player, nativeMap = {}, nil
     step.Zone, step.Coord = 2395, { x = 600, y = 500 }
     update()
@@ -304,6 +329,160 @@ for _, profile in ipairs({ "retail", "forever" }) do
         APR.CanAccessValue = nil
     else
         assert(player.z == 0 and player.indoors == nil, "Retail retains its native position")
+        nativeMap, observedID, observedKind = 2395, 0, "none"
+        step.Zone = 2395
+        APR.currentStep.RemoveStepContentPreservingNavigationUi = noop
+        dofile("APR-Core/features/navigation/Services.lua")
+        local project = data.env.mapToWorld
+        data.env.mapToWorld = function(map, x, y)
+            if map ~= 83002 then return project(map, x, y) end
+        end
+        local pin = assert(data:ResolveMapWaypoint(83002, 0.4, 0.4))
+        assert(pin.uiMapID == 2395 and pin.interiorMapID == 83002 and pin.x == 500 and pin.y == 600)
+        f.player.x = 450
+        assert(APR.Services:StartWaypoint(pin))
+        drain()
+        assert(nav.destination.x == 500 and nav.destination.instanceID == 0 and nav:IsNavigating())
+        f.player.x = 500
+        nav:PollArrival()
+        drain()
+        assert(nav:GetState() == "instance" and nav:GetActiveStep().kind == "instance_entry"
+            and nav:GetActiveStep().mandatory and APR.Services:GetStep(),
+            "A map click without projection stops at the confirmed entrance until the player crosses")
+        assert(rows["01_NAVIGATION_PATH-0"].text == "Enter the dungeon: Invented dungeon map")
+        assert(APR.Services:StartWaypoint(pin) and not nav.search and nav:GetActiveStep().kind == "instance_entry",
+            "Selecting a pin at the confirmed doorway gives the entry instruction immediately")
+        nativeMap, observedID, observedKind, f.player = nil, 74, "party", {}
+        navFrame.OnUpdate(navFrame, 0.5)
+        drain()
+        assert(not APR.Services:GetStep() and nav:GetActiveStep().kind == "instance_exit",
+            "World identity confirms entry and the next exterior objective prompts exit")
+        data.env.mapToWorld = project
+
+        data.env.mapToWorld = function(map, x, y)
+            if map ~= delveMap then return project(map, x, y) end
+        end
+        local delvePin = assert(data:ResolveMapWaypoint(delveMap, 0.4, 0.4))
+        local terminal = assert(data:GetEntranceForMap(delveMap)).position
+        assert(terminal.noAutoconnect and not data:CanWalk(
+            { uiMapID = 2395, instanceID = 0, x = 515, y = 605, z = -12 }, terminal
+        ), "Arrival at a passage terminal must keep the planner's mandatory approach")
+        nativeMap, observedID, observedKind = 2395, 0, "none"
+        for _, observed in ipairs({
+            { x = 515, z = 5 },
+            { x = 515 },
+            { x = 512, z = -12 },
+            { x = 515, z = -12, entry = true },
+        }) do
+            f.player = { x = observed.x, y = 605, z = observed.z, instanceID = 0 }
+            assert(APR.Services:StartWaypoint(delvePin))
+            drain()
+            local arrival = nav:GetActiveStep()
+            if observed.entry then
+                assert(arrival and arrival.kind == "instance_entry" and arrival.mandatory and not nav.search,
+                    "A confirmed approach terminal at the observed height publishes entry")
+            else
+                assert(not arrival or arrival.kind ~= "instance_entry",
+                    "An overlapping, unresolved or unproven location cannot confirm an approach terminal")
+            end
+            assert(APR.Services:GetStep(), "The instance's own world identity still confirms passage")
+        end
+        APR.Services:Cancel()
+        data.env.mapToWorld = project
+
+        local provider, getProvider = {}, data.GetWalkingProvider
+        function provider:HasWalkingCoverage() return true end
+        function provider:CreatePathJob(from, to)
+            assert(to.x == 80 and to.instanceID == 76)
+            return { Step = function() return "ready", { path = { from, to } } end }
+        end
+        data.GetWalkingProvider = function() return provider end
+        nativeMap, observedID, observedKind = delveMap, 76, "scenario"
+        f.player = { x = 700, y = 40, z = 4, instanceID = 76 }
+        update()
+        assert(nav:GetActiveStep().kind == "instance_exit" and nav:GetActiveStep().mandatory)
+        navFrame.OnUpdate(navFrame, 0.5)
+        assert(nav:GetState() == "instance" and not nav.search and not nav:GetGuidanceTarget(), "A distant exit shows text immediately")
+        f.player.x = 70
+        navFrame.OnUpdate(navFrame, 0.5)
+        assert(nav:IsNavigating() and nav:GetGuidanceTarget().x == 80 and nav.queue[2].kind == "instance_exit",
+            "A nearby, proved delve doorway gets walking guidance before the mandatory exit")
+        f.player.x = 80
+        nav:PollArrival()
+        assert(nav:GetState() == "instance" and nav:GetActiveStep().kind == "instance_exit"
+            and APRData.player[APR.ActiveRoute] == 1, "Reaching the doorway does not complete the mandatory exit")
+        data.GetWalkingProvider = getProvider
+        nativeMap, observedID, observedKind, f.player = 2395, 0, "none", { x = 500, y = 600, instanceID = 0 }
+        navFrame.OnUpdate(navFrame, 0.5)
+        drain()
+        assert(nav:GetState() == "ready" and not nav.instanceContext)
+
+        local create = APR.NavigationPlanner.Create
+        local budget = APR.NavigationConstants.Navigation.WAYPOINT_DIAGNOSTIC_SLICES
+        local accessible, diagnostic, cancelled = 0, 0, false
+        APR.NavigationPlanner.Create = function(_, request)
+            return {
+                request = request, phase = "search",
+                Step = function(job)
+                    if accessible <= budget then
+                        accessible = accessible + 1
+                    else
+                        job.phase, job.searchFailed = "explain", true
+                        diagnostic = diagnostic + 1
+                    end
+                    return "planning"
+                end,
+                Cancel = function() cancelled = true end,
+            }
+        end
+        assert(APR.Services:StartWaypoint({ x = 7000, y = 600, instanceID = 0, uiMapID = 2395 }))
+        drain()
+        assert(accessible > budget and diagnostic == budget and cancelled and not nav.search
+            and nav.lastPlanning.explanationStopped and nav:GetState() == "no_path" and APR.Services:GetStep(),
+            "Free pins bound diagnostic work after the accessible search has genuinely failed")
+        APR.NavigationPlanner.Create = create
+        APR.Services:Cancel()
+        drain()
+
+        local mapReads, projectedWorld = 0, 76
+        C_Map.GetPlayerMapPosition = function(map, unit)
+            assert(map == delveMap and unit == "player")
+            mapReads = mapReads + 1
+            return { x = 0.2, y = 0.4 }
+        end
+        data.env.mapToWorld = function(map, u, v)
+            assert(map == delveMap and u == 0.2 and v == 0.4)
+            return projectedWorld, 70, 40
+        end
+        nativeMap, observedID, observedKind, f.player = delveMap, 76, "scenario", {}
+        local mapPosition = assert(APR:GetNavigationPlayerPosition())
+        assert(mapPosition.x == 70 and mapPosition.y == 40 and not mapPosition.z and mapReads == 1,
+            "A matching unmasked delve projection recovers XY, with no inferred floor height")
+        projectedWorld = 74
+        assert(not APR:GetNavigationPlayerPosition() and mapReads == 2, "Wrong-world projections cannot supply player XY")
+        nativeMap, observedID, observedKind = 83002, 74, "party"
+        assert(not APR:GetNavigationPlayerPosition() and mapReads == 2, "Dungeon coordinates remain private")
+        C_Map.GetPlayerMapPosition, data.env.mapToWorld = nil, project
+    end
+    if profile == "forever" then
+        local getSubZone = GetSubZoneText
+        local subzone = C_Map.GetAreaInfo(cityArea)
+        function GetSubZoneText() return subzone end
+        f.player = { x = 514, y = 603, z = 0, instanceID = 0 }
+        player = APR:GetNavigationPlayerPosition()
+        assert(player.z == -22 and player.indoors == true, "Subzone and footprint identify the surveyed floor")
+        f.player.x = 519
+        assert(APR:GetNavigationPlayerPosition().z == nil, "The same subzone outside the footprint has no inferred Z")
+        f.player.x = 514
+        subzone = "Overlapping different area"
+        assert(APR:GetNavigationPlayerPosition().z == nil, "The same XY in a different area has no inferred Z")
+        subzone = C_Map.GetAreaInfo(cityArea)
+        APR.CanAccessValue = function(_, value) return value ~= subzone end
+        assert(APR:GetNavigationPlayerPosition().z == nil, "Restricted area names cannot identify a floor")
+        APR.CanAccessValue = nil
+        f.player.z = 78
+        assert(APR:GetNavigationPlayerPosition().z == 78, "Native altitude takes precedence at the same XY")
+        GetSubZoneText = getSubZone
     end
     GetRealZoneText = nil
     GetInstanceInfo = nil

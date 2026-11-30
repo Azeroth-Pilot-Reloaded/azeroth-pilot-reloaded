@@ -6,6 +6,7 @@ local APRPCall = APRInstrumentation and APRInstrumentation.PCall or pcall
 -- Observes arrival without advancing the authored route unless its objective is ready.
 
 local nav = APR.navigation
+local Constants = APR.NavigationConstants.Navigation
 local Shared = APR.navigation._helpers
 local CancelTimer = Shared.CancelTimer
 local ContextCurrent = Shared.ContextCurrent
@@ -35,6 +36,16 @@ function nav:PollArrival()
         return
     end
     local step, position = self:GetActiveStep(), Position()
+    if self.instanceContext then
+        local observed = position or (APR.GetNavigationPlayerContext and APR:GetNavigationPlayerContext())
+        if observed and observed.instanceID ~= self.instanceContext.instanceID then
+            self:Cancel("instance_exit_complete")
+            self:ForceRefresh("instance_exit_complete")
+            self:RequestUpdate()
+            return
+        end
+        if step.kind == "instance_exit" then return end
+    end
     if not position then return end
     if step.exitHousing then
         local data = APR.NavigationData
@@ -140,6 +151,7 @@ function nav:PollArrival()
     local endpoint = HasWalkingPath(step) and not flight and step.path[#step.path]
     local sharedFloorArrival = endpoint and endpoint.sharedFloorChord
     local arrivalZ, arrivalZTolerance = step.to.z, step.arrivalZTolerance
+    if flight then arrivalZTolerance = arrivalZTolerance or 8 end
     if endpoint then
         arrivalZ = arrivalZ or endpoint.z
         arrivalZTolerance = arrivalZTolerance or 5
@@ -163,7 +175,12 @@ function nav:PollArrival()
         end
     end
     if arrived and step.arrivalRange and data then
-        arrived = data:IsServiceArrival(position, sharedFloorArrival and endpoint or step.to, step.arrivalRange)
+        arrived = data:IsServiceArrival(
+            position,
+            sharedFloorArrival and endpoint or step.to,
+            step.arrivalRange,
+            math.min(step.arrivalRange, Constants.WALK_ARRIVAL_RADIUS)
+        )
     end
     if arrived and data and data.IsSameAccessRegion then
         -- Explicit passage endpoints may forbid automatic graph connections.
@@ -213,6 +230,11 @@ function nav:PollArrival()
         end
         self.cursor = self.cursor + 1
         local nextStep = self:GetActiveStep()
+        if nextStep and nextStep.kind == "instance_exit" then
+            self.state = "instance"
+            self:Notify()
+            return
+        end
         if not nextStep then
             if completingFixedLeg then
                 if step.kind ~= "walk" and step.to.z ~= nil then self.transportLanding = step.to end

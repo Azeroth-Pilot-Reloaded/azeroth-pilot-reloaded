@@ -1063,14 +1063,14 @@ local function fineHeight(f,x,y)
     return p[3]-(f.nx*(x-p[1])+f.ny*(y-p[2]))/f.nz
 end
 
-local function fineHeights(page, point)
+local function fineHeights(page, point, modelsOnly)
     local bin=page.bins[G.columnKey(floor(point.x/4),floor(point.y/4))]
     local heights={}
     for i=1,bin and #bin or 0 do
         work()
         local f=bin[i]
         G.prepareFace(page,f)
-        if not f.liquid and (not f.steep or not f.model) and fineSpan(f,point,point) then
+        if (not modelsOnly or f.model) and not f.liquid and (not f.steep or not f.model) and fineSpan(f,point,point) then
             heights[#heights+1]=fineHeight(f,point.x,point.y)
         end
     end
@@ -1094,6 +1094,34 @@ local function clipped(poly,axis,bound,sign)
         end
     end
     return out
+end
+
+function runtime.FlightColumnClear(st, point, height)
+    local page = G.surfacePage(st, point.x, point.y, true)
+    if not page then return end
+    local left, right, bottom, top = point.x-2, point.x+2, point.y-2, point.y+2
+    local seen = {}
+    for x = floor(left/4), floor(right/4) do
+        for y = floor(bottom/4), floor(top/4) do
+            local bin = page.bins[G.columnKey(x,y)]
+            for i = 1, bin and #bin or 0 do
+                work()
+                local face = bin[i]
+                if not seen[face] then
+                    seen[face] = true
+                    G.prepareFace(page, face)
+                    if not face.liquid and face.high > height+3 then
+                        local polygon = clipped(clipped(face, 1, left, 1), 1, right, -1)
+                        polygon = clipped(clipped(polygon, 2, bottom, 1), 2, top, -1)
+                        for _, vertex in ipairs(polygon) do
+                            if vertex[3] > height+3 then return false end
+                        end
+                    end
+                end
+            end
+        end
+    end
+    return true
 end
 
 local function bodyClear(faces,a,b)
@@ -1363,9 +1391,9 @@ end
 
 local function precisePoint(p,z) return {x=p.x,y=p.y,z=z} end
 
-local function standingHeights(page, point)
+local function standingHeights(page, point, modelsOnly)
     local heights = {}
-    for _, height in ipairs(fineHeights(page, point)) do
+    for _, height in ipairs(fineHeights(page, point, modelsOnly)) do
         -- A floor above terrain can obstruct the body's centre on that
         -- terrain. Lateral clearance is checked by the actual join.
         if footprint(page, precisePoint(point, height), nil, 0) then
@@ -1404,6 +1432,16 @@ function runtime.MatchSurfaceHeights(st, point, coarse, load)
         if height and not seen[height] then
             seen[height] = true
             heights[#heights + 1] = height
+        end
+    end
+    if point.indoors == true and #fine > 1 then
+        -- A detailed model floor underneath another model surface can be
+        -- an indoor storey even when the coarse cell failed to sample it.
+        -- The top surface can still be an exterior roof.
+        local models = standingHeights(page, point, true)
+        for i = 1, #models - 1 do
+            local height = models[i]
+            if not seen[height] then heights[#heights + 1] = height end
         end
     end
     return heights

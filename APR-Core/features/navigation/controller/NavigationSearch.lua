@@ -114,11 +114,15 @@ function nav:Update(context)
         self:Notify()
         return
     end
-    local goal, map, entranceReason, entranceBlockers, coordinateFree
     if not step._service and (step.Coord or step.Coords) and APR.Services and APR.Services.training then
         APR.Services:CancelTraining()
     end
-    goal, map, entranceReason, entranceBlockers, coordinateFree = self:GetDestination(step)
+    local goal, map, entranceReason, entranceBlockers, coordinateFree, entered = self:GetDestination(step, start)
+    if entered then
+        APR.Services:Cancel()
+        return
+    end
+    if self:GuideRestrictedInstance(context, step, start, goal, map) then return end
     if entranceReason then
         self:Cancel("entrance")
         self.state = entranceReason == "pending_data" and "waiting_data" or "no_path"
@@ -158,7 +162,6 @@ function nav:Update(context)
             return
         end
     end
-    if self:GuideRestrictedInstance(context, step, start, goal, map) then return end
     if not start or (not start.uiMapID and not start.region) or not goal then
         -- Preserve a confirmed transport during loading, but invalidate any
         -- unconfirmed search so it cannot publish after its position vanished.
@@ -188,7 +191,12 @@ function nav:Update(context)
         serviceItinerary = nil
     end
     local walkingProvider = WalkingProvider()
-    start = self:ObserveWalkingPosition(start, walkingProvider)
+    local airborne = APR.NavigationData.profile == "retail" and self:IsAirborne()
+    if airborne then
+        self.walkingObservation = nil
+    else
+        start = self:ObserveWalkingPosition(start, walkingProvider)
+    end
     if step._service and start.z == nil then
         local provider, origin = walkingProvider, step.serviceOrigin
         if provider and origin and SameAccess(start, origin) and start.x == origin.x and start.y == origin.y then
@@ -198,6 +206,7 @@ function nav:Update(context)
         end
     end
     if step._service then step.serviceOrigin = nil end
+    if goal.instanceEntrance and self:GuideInstanceEntry(context, start, goal) then return end
     if self:GuideHousingExit(context, step, start, goal) then return end
     local threshold = self:GetThreshold()
     local training = not step.Coord
@@ -243,10 +252,13 @@ function nav:Update(context)
     -- Keep zone readiness (including its distance/access rules) authoritative;
     -- unlock instructions still need their normal action/entrance planning.
     local data = APR.NavigationData
+    local travelConfig = data.GetConfig and data:GetConfig()
     -- Long Retail routes must compare transports before publishing a direct leg,
     -- even when skyriding or a shared zone makes the objective zone-ready.
-    local deferDirect = data.profile == "retail"
-        and Distance(start, goal) > APR.NavigationConstants.NavigationMovement.GROUND_THRESHOLD_YARDS
+    local deferDirect = data.profile == "retail" and (
+        airborne
+        or Distance(start, goal) > APR.NavigationConstants.NavigationMovement.GROUND_THRESHOLD_YARDS
+    )
     local waypointLeg = step.waypointLeg
     step.waypointLeg = nil
     local waypointResume, savedLanding = self:GetWaypointResume(step.waypointResume, start, goal)
@@ -308,7 +320,9 @@ function nav:Update(context)
     local flightStateChanged = keepPath and self._routeInputs and self._routeInputs.flightAirborne ~= nil
         and flight and self._routeInputs.flightAirborne ~= flight.airborne
     local sameWalkingArea = terrainNavigation and walkingProvider and data:CanWalk(start, goal) == true
+    local borderedJourney = data.RequiresJourneyCrossing and data:RequiresJourneyCrossing(start, goal)
     local preferLocal = sameWalkingArea
+        and not borderedJourney
         and not fliesToGoal
         and (not step._service or step.serviceWaypoint)
         and not training
@@ -353,8 +367,9 @@ function nav:Update(context)
     self._routeInputs = self:CapturePlanningInputs(step, start, context)
     self._routeInputs.hadGuidance = hadGuidance or nil
     self._directBaselinePending = coldDirect and not deferDirect and not seedDirect or nil
-    if start.indoors == nil and terrainNavigation and IsIndoors then
-        start.indoors = self._routeInputs.indoors
+    if start.indoors == nil and (terrainNavigation or data.profile == "retail") and IsIndoors then
+        local indoors = IsIndoors()
+        if ReadableLocationValue(indoors) and type(indoors) == "boolean" then start.indoors = indoors end
     end
     self._routeInputs.flightAirborne = flight and flight.airborne
     self.showOutOfZoneStepContent = self.zoneReady == true
@@ -380,6 +395,13 @@ function nav:Update(context)
         )
     local withinWalkingThreshold = Distance(start, goal) < threshold
     local distantMapWaypoint = step._mapWaypoint and not withinWalkingThreshold and start.uiMapID ~= goal.uiMapID
+    -- Prove the whole same-map approach independently of a long transport
+    -- comparison. The walking job and world search still share a frame budget.
+    local proveLocalWaypoint = data.profile == "retail"
+        and step._mapWaypoint == true and sameWalkingArea and not borderedJourney and not airborne
+        and start.uiMapID ~= nil and start.uiMapID == goal.uiMapID
+        and Distance(start, goal) <= Constants.LOCAL_WAYPOINT_PROOF_YARDS
+    local previewTransit = (distantMapWaypoint or borderedJourney) and sameWalkingArea and not keepPath and not keepDirect
     local separatedTravel = terrainNavigation
         and not sameWalkingArea
         and (not step._service or step._mapWaypoint)
@@ -430,17 +452,21 @@ function nav:Update(context)
         allowEarlyWalkingApproach = distantMapWaypoint
             and start.instanceID == goal.instanceID
             and start.region == goal.region,
-        previewWalking = terrainNavigation and not deferDirect,
+        previewWalking = terrainNavigation and not deferDirect and not borderedJourney,
         previewEntryWalk = separatedTravel
+            or data.profile == "retail" and step._mapWaypoint and deferDirect and start.uiMapID ~= goal.uiMapID
             or data.profile == "forever" and step.serviceWaypoint == true and not sameWalkingArea,
         previewAccess = separatedTravel and not keepPath and not keepDirect and walkingProvider ~= nil,
-        previewSameWorldTransit = distantMapWaypoint and sameWalkingArea and not keepPath and not keepDirect,
+        previewSameWorldTransit = previewTransit,
+        walkingBorders = borderedJourney,
         waypointLeg = waypointLeg,
         waypointResume = waypointResume,
         sameWaypointConnection = SameWaypointConnection,
         planWaypointLanding = step._mapWaypoint == true and start.instanceID ~= goal.instanceID,
+        allowIncumbent = data.profile == "retail" and step._mapWaypoint == true and terrainNavigation
+            and not waypointLeg and not waypointResume,
         progressiveTravel = data.profile == "forever"
-            and (start.instanceID ~= goal.instanceID or distantMapWaypoint)
+            and (start.instanceID ~= goal.instanceID or distantMapWaypoint or borderedJourney)
             and (not step._service or step._mapWaypoint)
             and not step._navigationUnlock,
         protectWalkingCoverage = terrainNavigation,
@@ -461,11 +487,18 @@ function nav:Update(context)
         walkSpeedFor = walkSpeedFor,
         walkSpeedAt = walkSpeedAt,
         contextKey = contextKey,
-        walkingIsTransitive = true,
+        walkingIsTransitive = not (travelConfig and travelConfig.JourneyOpenBorders),
         budget = GetMoney and GetMoney() or 0,
 
-        canWalk = --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/controller/NavigationSearch.lua:419:callback#2", --[[/APR_DIAG]]function(from, to) return data:CanWalk(from, to) end--[[APR_DIAG]])--[[/APR_DIAG]],
-        walkingRegionFor = data.GetPositionRegion and --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/controller/NavigationSearch.lua:420:callback#3", --[[/APR_DIAG]]function(point) return data:GetPositionRegion(point) end--[[APR_DIAG]])--[[/APR_DIAG]],
+        canWalk = --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/controller/NavigationSearch.lua:419:callback#2", --[[/APR_DIAG]]function(from, to)
+            if data.CanWalkJourney then return data:CanWalkJourney(from, to) end
+            return data:CanWalk(from, to)
+        end--[[APR_DIAG]])--[[/APR_DIAG]],
+        walkingRegionFor = data.GetPositionRegion and --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/controller/NavigationSearch.lua:420:callback#3", --[[/APR_DIAG]]function(point)
+            local region = data:GetPositionRegion(point)
+            local zone = data.GetJourneyWalkingBucket and data:GetJourneyWalkingBucket(point)
+            return region and zone and region .. ":" .. zone or region
+        end--[[APR_DIAG]])--[[/APR_DIAG]],
 
         prepareSegment = --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/controller/NavigationSearch.lua:422:callback#4", --[[/APR_DIAG]]function(segment, index)
             return self:PrepareGuidanceStep(segment, index, generation, start)
@@ -503,7 +536,7 @@ function nav:Update(context)
     elseif
         not waypointLeg
         and not waypointResume
-        and not deferDirect
+        and (not deferDirect or proveLocalWaypoint)
         and (not keepPath or wasLocalWalk)
         and not step._navigationUnlock
         and walkingProvider
@@ -519,10 +552,10 @@ function nav:Update(context)
             flight = flight,
             clock = debugprofilestop,
             serviceWalking = (step._service and not step._mapWaypoint) or training ~= nil and training ~= false,
-            quick = not distantMapWaypoint and (preferLocal or step._mapWaypoint) or nil,
+            quick = not proveLocalWaypoint and not distantMapWaypoint and (preferLocal or step._mapWaypoint) or nil,
             walkingPartialGoal = step._mapWaypoint == true,
             walkingGoalApproach = distantMapWaypoint and Constants.MAP_WAYPOINT_APPROACH_RADIUS or nil,
-            previewDeparture = step._mapWaypoint == true and terrainNavigation and not fliesToGoal,
+            previewDeparture = step._mapWaypoint == true and terrainNavigation and not fliesToGoal and not proveLocalWaypoint,
             walkingOrigin = start,
             walkingOriginCorridor = corridor,
             walkingGoal = goal,

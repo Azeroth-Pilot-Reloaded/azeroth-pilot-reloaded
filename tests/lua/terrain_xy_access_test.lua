@@ -335,6 +335,32 @@ F.provider(lib, fineMap, 14)
 assert(route(source, target, {}) == "unavailable")
 
 local revision = 14
+do
+    -- The coarse cell omits both levels above its base. In the detailed
+    -- geometry the intermediate model floor is still a possible departure.
+    local roof = double(0) .. double(0) .. double(8)
+        .. double(12) .. double(0) .. double(8)
+        .. double(0) .. double(12) .. double(8)
+    local details = "SFC1" .. little(0, 2) .. little(0, 2) .. little(9, 2) .. little(2, 2)
+        .. little(#nodes, 4) .. little(9, 4) .. little(3, 4)
+        .. table.concat(nodes) .. table.concat(vertices) .. roof .. table.concat(faces)
+        .. string.char(1) .. little(6, 4) .. little(7, 4) .. little(8, 4)
+    local stacked = F.map({ class = "E" })
+    stacked.surface = { "SFA1" .. little(1, 4) .. little(#details, 4) .. details }
+    revision = revision + 1
+    F.provider(lib, stacked, revision)
+    local unknown = { instanceID = 900, x = source.x, y = source.y, indoors = true }
+    local floorGoal = { instanceID = 900, x = target.x, y = target.y, z = 0 }
+    local refused, detail = route(unknown, floorGoal, {})
+    assert(refused == "unavailable" and detail.ambiguousFrom and provider:GetGuidanceHeight(unknown) == nil,
+        "The coarse cell cannot select one of two sheltered storeys")
+    local overlappingGoal = { instanceID = 900, x = unknown.x, y = unknown.y, indoors = true }
+    assert(route(unknown, overlappingGoal, { walkingGoalXY = true, walkingPartialGoal = true }) == "unavailable",
+        "A zero-length chord cannot establish arrival on an unidentified storey")
+    unknown.z = 0
+    assert(route(unknown, floorGoal, {}) == "ready", "A native height still identifies the correct storey")
+end
+
 local halfNodes = {}
 for ix = 2, 16 do
     local edge = ix < 16 and string.char(0, 0) or ""
