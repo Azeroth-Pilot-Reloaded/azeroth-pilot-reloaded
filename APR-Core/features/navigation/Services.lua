@@ -270,15 +270,7 @@ function Services:StartWaypoint(target)
     end
     self:CancelSearch()
     self:CancelTraining()
-    self:Start(
-        { waypoint = true },
-        target,
-        Position(),
-        nil,
-        nil,
-        nil,
-        nav.GetWaypointTail and nav:GetWaypointTail(target)
-    )
+    self:Start({ waypoint = true }, target, Position())
     return true
 end--[[APR_DIAG]]; Services.StartWaypoint = APRTrace("APR-Core/features/navigation/Services.lua:254:Services:StartWaypoint#28", Services.StartWaypoint)--[[/APR_DIAG]]
 
@@ -305,17 +297,21 @@ function Services:RestoreWaypoint()
     if saved.profile == "forever" and APR.NavigationData and adapter and adapter.SavedPosition then
         target = adapter:SavedPosition(target) or target
     end
-    self:Start({ waypoint = true }, target, nil, nil, nil, nil, nil, saved.itinerary)
+    self:Start({ waypoint = true }, target, nil, nil, nil, nil, saved.itinerary)
     return true
 end--[[APR_DIAG]]; Services.RestoreWaypoint = APRTrace("APR-Core/features/navigation/Services.lua:285:Services:RestoreWaypoint#29", Services.RestoreWaypoint)--[[/APR_DIAG]]
 
-function Services:Start(record, target, origin, itinerary, departure, byCoordinates, waypointLeg, waypointResume)
+function Services:Start(record, target, origin, itinerary, departure, byCoordinates, waypointResume)
     local nav = APR.navigation
+    local data = APR.NavigationData
+    if record.waypoint and data and data.NormalizePhaseWaypoint then
+        target = data:NormalizePhaseWaypoint(target) or target
+    end
+    local waypointLeg = record.waypoint and not waypointResume and nav.GetWaypointTail and nav:GetWaypointTail(target)
     -- The player can move during ranking. Recheck the old arrow while it
     -- still owns the corridor, before cancelling it for the selected service.
     local current = origin and Position()
     if current and current.z == nil and (current.x ~= origin.x or current.y ~= origin.y) then
-        local data = APR.NavigationData
         local provider = data and data.GetWalkingProvider and data:GetWalkingProvider()
         if provider and provider.GetServiceOriginHeight and nav.state == "guiding" and not nav.worldLoading then
             current.z = provider:GetServiceOriginHeight(current, nav:GetActiveStep())

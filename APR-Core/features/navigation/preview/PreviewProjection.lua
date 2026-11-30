@@ -78,6 +78,15 @@ function Preview:ComputeProjection(point, mapID)
     local coord, sourceMap = point.Coord, point.uiMapID or point.Coord.mapID
     if not finite(coord.x) or not finite(coord.y) then return nil end
     local instance = point.instanceID or coord.instanceID or self:GetMapInstance(sourceMap)
+    local data = APR.NavigationData
+    local sharedMap = data and data.GetSharedPhaseMapID and data:GetSharedPhaseMapID(sourceMap)
+    if sharedMap and instance ~= nil and instance == self:GetMapInstance(sharedMap)
+        and not point.accessKey and not point.floor then
+        -- Both artworks have the same outdoor bounds, even if the native
+        -- projection for one artwork belongs to a different world.
+        sourceMap = sharedMap
+        if data:GetSharedPhaseMapID(mapID) == sharedMap then mapID = sharedMap end
+    end
     local x, y
     if sourceMap then
         if hbd and hbd.GetZoneCoordinatesFromWorldInstance and instance ~= nil then
@@ -136,7 +145,6 @@ function Preview:ComputeProjection(point, mapID)
             then
                 return nil, nil, sourceInfo ~= nil and targetInfo ~= nil and current == 0
             end
-            local data = APR.NavigationData
             if
                 data
                 and data.IsSameAccessRegion

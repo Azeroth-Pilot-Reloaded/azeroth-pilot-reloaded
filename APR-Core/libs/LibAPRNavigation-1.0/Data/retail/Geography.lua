@@ -41,6 +41,17 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "geography", {
             [2480] = 2413, -- Harandar
         },
         ContinentMapOverrides = { [2509] = 13, [2537] = 13 },
+        LocalRegions = {
+            [85] = {
+                -- The lower portal room extends under the entrance hall.
+                -- Its stairs are represented by explicit passage endpoints.
+                {
+                    key = "orgrimmar-lower-portal-room",
+                    bounds = { instanceID = 1, minX = 1404, maxX = 1485, minY = -4530, maxY = -4453,
+                        minZ = -10, maxZ = 17 },
+                },
+            },
+        },
         GroundOnlyAreas = {
             [90] = true,
             [407] = true,
@@ -260,4 +271,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "geography", {
         skyridingThreshold = 10000,
         threshold = 2000,
     },
-}, 39)
+}, 40)

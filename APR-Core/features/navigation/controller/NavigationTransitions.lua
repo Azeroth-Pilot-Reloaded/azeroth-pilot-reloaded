@@ -19,6 +19,7 @@ local FollowingManualCrossing = Shared.FollowingManualCrossing
 local MapIncludes = Shared.MapIncludes
 local Now = Shared.Now
 local TargetMapReached = Shared.TargetMapReached
+local WalkingProvider = Shared.WalkingProvider
 
 function nav:BeginTransitionProbe(step)
     if not step or step.kind == "walk" or step.kind == "unlock" or step.kind == "verify_taxi" then return end
@@ -189,6 +190,11 @@ function nav:TryResumeAfterTransition(position)
     self.recomputeKeepingPath, self.recomputeKeepingDirect = nil, nil
     arrival.accepted = true
     local _, coarseMap = TargetMapReached(position, arrival.target)
+    local observation = self.walkingObservation
+    if not coarseMap and arrival.target.indoors == true
+        and (arrival.mapPending or not observation or observation.geometry ~= APR.navigationGeometryRevision) then
+        self:ObserveWalkingPosition(position, WalkingProvider(), arrival.target)
+    end
     arrival.mapPending = coarseMap == true
     self.continuationReuses = (self.continuationReuses or 0) + 1
     if APR.CountPerformanceEvent then APR:CountPerformanceEvent("NavigationContinuationReused") end

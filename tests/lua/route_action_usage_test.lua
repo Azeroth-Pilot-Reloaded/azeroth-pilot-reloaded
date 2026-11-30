@@ -395,7 +395,10 @@ assert(APR:GetHearthstoneItemID() == 3, "Keep the selected available variant sta
 bagCount = 0
 function C_Item.IsUsableItem() return false end
 
-assert(APR:GetHearthstoneItemID() == 1, "Respect item usability as well as toy ownership")
+assert(APR:GetHearthstoneItemID() == 3, "The toy remains selectable when bag usability is false")
+unusable[3] = true
+assert(APR:GetHearthstoneItemID() == 1, "A collected toy refused by its collection API falls back to the bag item")
+unusable[3] = nil
 function C_Item.IsUsableItem() return true end
 
 owned = { [5] = true, [6] = true }

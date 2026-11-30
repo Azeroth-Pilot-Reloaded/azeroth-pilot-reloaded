@@ -120,6 +120,85 @@ assert(
     "Incomplete heights do not obey the triangle inequality of the 3D distance model"
 )
 
+-- A quicker walking arrival must not suppress the transport arrival that
+-- permits an onward walk. If no transport works, retry with walking bridges.
+do
+    local source = { x = 0, y = 0, instanceID = 0, region = "coast" }
+    local landing = { x = 1, y = 0, instanceID = 0, region = "coast" }
+    local destination = { x = 2, y = 0, instanceID = 0, region = "coast" }
+    local isolated = { x = 0, y = 0, instanceID = 1, region = "island" }
+    local bridge = { id = "bridge", from = isolated, to = landing, kind = "portal", seconds = 1 }
+    local transport = { id = "ferry", from = source, to = landing, kind = "boat", seconds = 2 }
+    local onward = { id = "onward", from = landing, to = isolated, kind = "portal", seconds = 100 }
+    local function plan(edges)
+        return engine:CreateSearch({
+            start = source, goal = destination, edges = edges,
+            walkSpeed = 1, directWalkingLegs = true,
+            canWalk = function(from, to)
+                return from == source and to == landing or from == landing and to == destination
+            end,
+        })
+    end
+    local directLegs = finish(plan({ bridge, transport, onward }))
+    assert(directLegs.totalSeconds == 3 and directLegs.segments[1].id == "ferry")
+    local fallback = finish(plan({ bridge }))
+    assert(fallback.totalSeconds == 2 and #fallback.segments == 2 and fallback.segments[1].to == landing)
+end
+
+-- A small optimistic distance can hide a slow terrain proof, such as a ramp
+-- between adjacent floors. A second verified itinerary can guide during that work.
+do
+    local start = { instanceID = 1, region = "departure", x = 0, y = 0 }
+    local landing = { instanceID = 2, region = "arrival", x = 0, y = 0 }
+    local goal = { instanceID = 2, region = "arrival", x = 1, y = 0 }
+    local provider = { proveCandidatePaths = true, RequiresWalkingProof = function() return true end }
+    local attempts, cancelled = 0, 0
+    function provider:CreatePathJob(from, to)
+        attempts = attempts + 1
+        local remaining = 90000
+        return {
+            Step = function(job, operations)
+                job.workLastStep = math.min(operations, remaining)
+                remaining = remaining - job.workLastStep
+                if remaining > 0 then return "planning" end
+                return "ready", { seconds = 2, path = { from, to } }
+            end,
+            Cancel = function() cancelled = cancelled + 1 end,
+        }
+    end
+    local function plan(fallback)
+        local edges = { { id = "shortcut", kind = "portal", from = start, to = landing, seconds = 1 } }
+        if fallback then edges[2] = { id = "fallback", kind = "portal", from = start, to = goal, seconds = 10 } end
+        return engine:CreateSearch({ start = start, goal = goal, edges = edges, walkingProvider = provider,
+            walkingGoal = goal, walkingSpeedCeiling = 7, batchTerrainWork = true, allowIncumbent = true })
+    end
+    local function complete(job)
+        for _ = 1, 200 do
+            local status, result = job:Step(4096, 1)
+            assert(job.workLastStep <= 4096)
+            if status == "ready" then return result end
+            assert(status == "planning")
+        end
+        error("Deferred walking proof did not complete")
+    end
+
+    local job = plan(true)
+    for _ = 1, 200 do
+        assert(job:Step(4096, 1) == "planning")
+        if job.incumbent then break end
+        assert(attempts == 1, "A verified fallback must publish before retrying the slow proof")
+    end
+    assert(job.incumbent and job.incumbent.segments[1].id == "fallback" and cancelled == 1)
+    local result = complete(job)
+    assert(result.totalSeconds == 3 and result.segments[1].id == "shortcut" and attempts == 2)
+
+    attempts, cancelled = 0, 0
+    job = plan(false)
+    result = complete(job)
+    assert(result.totalSeconds == 3 and result.segments[1].id == "shortcut" and attempts == 2 and cancelled == 1,
+        "Deferring the only connected walk must retry it without reporting missing data")
+end
+
 -- Compare with exhaustive feasible simple paths, including walking, portals,
 -- money and consumables. Exercise both metric and non-metric speed models.
 local seed = 22117

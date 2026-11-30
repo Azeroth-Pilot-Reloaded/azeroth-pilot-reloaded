@@ -10,15 +10,24 @@ local Job = Shared.Job
 local ProviderJob = Shared.ProviderJob
 local ResolveInstruction = Shared.ResolveInstruction
 local MAX_TRAVEL_PREVIEW_SEGMENTS = 17
+local MAX_INTERCONTINENTAL_ESTIMATE_SLICES = 120
+local MAX_INTERCONTINENTAL_PROOF_SLICES = 512
 local MAX_EXACT_ACCESS_SLICES = 12000
 local MAX_INDOOR_ACCESS_SLICES = 512
 local MAX_INDOOR_TRANSFER_SLICES = 1024
 local INDOOR_ACCESS_RADIUS = 100
 
+local function SamePreviewPoint(a, b)
+    return a == b or a.x == b.x and a.y == b.y and a.z == b.z and a.instanceID == b.instanceID
+        and a.uiMapID == b.uiMapID and a.region == b.region and a.floor == b.floor and a.accessKey == b.accessKey
+        and a.indoors == b.indoors and a.noAutoconnect == b.noAutoconnect
+        and a.isInstance == b.isInstance and a.phaseAgnostic == b.phaseAgnostic and a.terrainPhase == b.terrainPhase
+end--[[APR_DIAG]]; SamePreviewPoint = APRTrace("APR-Core/features/navigation/planner/NavigationPlannerPhases.lua:20:SamePreviewPoint#1", SamePreviewPoint)--[[/APR_DIAG]]
+
 local function NearIndoorAccess(point, terminal)
     return point.instanceID == terminal.instanceID and point.uiMapID == terminal.uiMapID
         and (point.x - terminal.x) ^ 2 + (point.y - terminal.y) ^ 2 <= INDOOR_ACCESS_RADIUS ^ 2
-end--[[APR_DIAG]]; NearIndoorAccess = APRTrace("APR-Core/features/navigation/planner/NavigationPlannerPhases.lua:17:NearIndoorAccess#1", NearIndoorAccess)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; NearIndoorAccess = APRTrace("APR-Core/features/navigation/planner/NavigationPlannerPhases.lua:27:NearIndoorAccess#2", NearIndoorAccess)--[[/APR_DIAG]]
 
 local function BeginIndoorAccess(job)
     local request = job.request
@@ -31,7 +40,7 @@ local function BeginIndoorAccess(job)
     job.accessPreview = { index = 1, exactEdges = {}, maps = maps, requireIndoorAccess = true }
     job.phase, job.active = "access_links", nil
     return true
-end--[[APR_DIAG]]; BeginIndoorAccess = APRTrace("APR-Core/features/navigation/planner/NavigationPlannerPhases.lua:22:BeginIndoorAccess#2", BeginIndoorAccess)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; BeginIndoorAccess = APRTrace("APR-Core/features/navigation/planner/NavigationPlannerPhases.lua:32:BeginIndoorAccess#3", BeginIndoorAccess)--[[/APR_DIAG]]
 
 local function FindIndoorAccess(access, request, edge)
     local from, to = edge.from, edge.to
@@ -50,7 +59,7 @@ local function FindIndoorAccess(access, request, edge)
         access.arrivals[to] = true
         return true
     end
-end--[[APR_DIAG]]; FindIndoorAccess = APRTrace("APR-Core/features/navigation/planner/NavigationPlannerPhases.lua:33:FindIndoorAccess#3", FindIndoorAccess)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; FindIndoorAccess = APRTrace("APR-Core/features/navigation/planner/NavigationPlannerPhases.lua:45:FindIndoorAccess#4", FindIndoorAccess)--[[/APR_DIAG]]
 
 local function ScanTransitGroups(job, maxOperations, remainingMilliseconds)
     local request = job.request
@@ -120,10 +129,53 @@ local function ScanTransitGroups(job, maxOperations, remainingMilliseconds)
             end
         end
     end
-end--[[APR_DIAG]]; ScanTransitGroups = APRTrace("APR-Core/features/navigation/planner/NavigationPlannerPhases.lua:48:ScanTransitGroups#4", ScanTransitGroups)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; ScanTransitGroups = APRTrace("APR-Core/features/navigation/planner/NavigationPlannerPhases.lua:64:ScanTransitGroups#5", ScanTransitGroups)--[[/APR_DIAG]]
 
 function Job:AdvancePhase(maxOperations, remainingMilliseconds)
     local request = self.request
+    if self.accessEstimateDeadline and self.slices >= self.accessEstimateDeadline
+        and self.phase == "access" then
+        if self.active then self.active:Cancel() end
+        self.phase, self.active = "taxi", ProviderJob(request.taxiData, request)
+        return
+    end
+    if self.phase == "building_exit" then
+        local status, result = self.active:Step(maxOperations, remainingMilliseconds)
+        if status == "planning" then return end
+        local preview = result and result.exitPreview and {
+            kind = "walk", path = result.exitPreview, pathCursor = 1,
+            exitPrefix = true, estimated = true, breakBefore = true,
+        }
+        if status == "cancelled" then
+            self:Cancel()
+        elseif status == "ready" then
+            local path = result.path
+            local exit = { exitPrefix = true, segments = { {
+                kind = "walk", from = path[1], to = path[#path], path = path,
+                seconds = result.seconds, exitPrefix = true, indoorExit = result.exterior, arrivalRadius = 2,
+                exitPreview = preview,
+            } } }
+            if result.exterior and (request.start.instanceID ~= request.goal.instanceID or request.compareTravelPreview) then
+                -- A portal in this building may already reach the destination.
+                -- Keep the proved exit for journeys with no usable connection.
+                self.buildingExitFallback = exit
+                self.phase, self.active = "prepare", nil
+            else
+                self.status, self.active, self.result = "ready", nil, exit
+            end
+        elseif status == "waiting_data"
+            and request.start.instanceID == request.goal.instanceID
+            and request.data:GetExteriorWalkingMap(request.start) == request.data:GetExteriorWalkingMap(request.goal) then
+            -- A local objective should wait for another floor observation
+            -- before offering a consumable as its only route out.
+            self.status, self.active, self.waitingData = status, nil, true
+            self.unresolvedStartSurface, self.unresolvedSurface = true, true
+            self.exitPreview = preview
+        else
+            self.phase, self.active = "prepare", nil
+        end
+        return
+    end
     if self.phase == "waypoint_leg" then
         self:AdvanceWaypointLeg(maxOperations, remainingMilliseconds)
         return
@@ -150,7 +202,7 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
                     if hasIndoorAccess then
                         -- Narrow only the candidate graph. The complete search
                         -- can still depart by any permitted approach or action.
-                        canWalk = --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/planner/NavigationPlannerPhases.lua:145:callback#6", --[[/APR_DIAG]]function(from, to)
+                        canWalk = --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/planner/NavigationPlannerPhases.lua:205:callback#7", --[[/APR_DIAG]]function(from, to)
                             if access.indoorStart and from == request.start
                                     and (to.indoors ~= true or not NearIndoorAccess(from, to))
                                 or access.indoorGoal and to == request.goal
@@ -164,8 +216,11 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
                     local maxSlices = request.planWaypointLanding and MAX_EXACT_ACCESS_SLICES
                         or request.start.uiMapID ~= request.goal.uiMapID and MAX_INDOOR_TRANSFER_SLICES
                         or MAX_INDOOR_ACCESS_SLICES
-                    self.accessFallback = { edges = access.edges, goal = access.goal,
-                        deadline = self.slices + maxSlices }
+                    self.accessFallback = {
+                        edges = access.edges,
+                        goal = access.goal,
+                        deadline = self.slices + maxSlices,
+                    }
                     self:BeginSearch(nil, access.exactEdges, request.goal, true, canWalk)
                     return
                 end
@@ -215,12 +270,19 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
         if self.active then
             local status, result = self.active:Step(maxOperations, remainingMilliseconds)
             self.walkingPreview = self.active.walkingPreview
-            if status == "planning" then return end
+            local edge = self.transport
+            if status == "planning" then
+                if self.walkingPreview then
+                    ResolveInstruction(request, edge)
+                    if self.status ~= "planning" then return end
+                    self.walkingPreview.instruction = edge.instruction
+                end
+                return
+            end
             if status == "cancelled" then
                 self:Cancel()
                 return
             end
-            local edge = self.transport
             if status == "ready" and result and result.path and #result.path >= 2 then
                 ResolveInstruction(request, edge)
                 self.travelPreview = result.yards == 0 and { edge }
@@ -399,9 +461,16 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
     else
         status, result, metadata = self.active:Step(maxOperations, remainingMilliseconds)
     end
-    if (self.phase == "search" or self.phase == "access_proof" or self.phase == "transit_proof")
-        and self.active and self.active.entryWalkPreview then
-        self.entryWalkPreview = self.active.entryWalkPreview
+    local entryWalk = self.active and self.active.entryWalkPreview
+    if entryWalk and entryWalk ~= self.entryWalkPreview
+        and (self.phase == "search" or self.phase == "access_proof" or self.phase == "transit_proof") then
+        local connection = entryWalk.connection
+        if connection and connection.kind ~= "walk" then
+            ResolveInstruction(request, connection)
+            if self.status ~= "planning" then return end
+            entryWalk.instruction = connection.instruction
+        end
+        self.entryWalkPreview = entryWalk
     end
     if status == "planning" then
         local incumbent = self.phase == "search" and self.active and self.active.incumbent
@@ -438,18 +507,59 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
         self.phase, self.active = "explain_collect", nil
     elseif self.phase == "access" then
         local segments = result and result.segments
+        if request.compareTravelPreview and not request.walkingProvider and status == "ready"
+            and segments and result.scoredSeconds and #segments > 0 and #segments <= MAX_TRAVEL_PREVIEW_SEGMENTS then
+            for _, segment in ipairs(segments) do
+                ResolveInstruction(request, segment)
+                if self.status ~= "planning" then return end
+            end
+            self.completePreview, self.travelPreview = result, segments
+            self.phase, self.active = "taxi", ProviderJob(request.taxiData, request)
+            return
+        end
         local connections = {}
-        -- A zone itinerary alternates approaches and declared crossings.
-        -- Only the crossings enter the terrain search. Its last landing
-        -- becomes the end of the provisional guidance.
+        local walks = request.compareTravelPreview and {} or nil
+        -- Reuse the declared crossings. The terrain search must price and
+        -- prove each generated walk between their endpoints for itself.
         if status == "ready" and segments and #segments <= MAX_TRAVEL_PREVIEW_SEGMENTS then
             for _, segment in ipairs(segments) do
-                if segment.id then connections[#connections + 1] = segment end
+                if segment.id and segment.mandatory ~= false then
+                    connections[#connections + 1] = segment
+                elseif walks and segment.kind == "walk" then
+                    walks[#walks + 1] = segment
+                end
             end
         end
         if #connections > 0 then
             local goal = connections[#connections].to
-            if request.data.profile == "retail" then
+            if walks then
+                -- Prove the selected departure first, then verify the rest of
+                -- the same candidate without replacing its declared exits.
+                local canWalk =
+                    --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/planner/NavigationPlannerPhases.lua:530:callback#8", --[[/APR_DIAG]]function(from, to)
+                        for _, walk in ipairs(walks) do
+                            if SamePreviewPoint(from, walk.from) and SamePreviewPoint(to, walk.to) then
+                                return request.canWalk(from, to)
+                            end
+                        end
+                        return false
+                    end--[[APR_DIAG]])--[[/APR_DIAG]]
+                local prefix, firstCrossing = {}, nil
+                for _, edge in ipairs(connections) do
+                    prefix[#prefix + 1] = edge
+                    if edge.kind ~= "walk" and (edge.kind ~= "passage" or edge.from.instanceID ~= edge.to.instanceID) then
+                        firstCrossing = edge
+                        break
+                    end
+                end
+                self.accessFallback = { deadline = self.slices + MAX_INTERCONTINENTAL_PROOF_SLICES }
+                if firstCrossing and not SamePreviewPoint(firstCrossing.to, request.goal) then
+                    self.intercontinentalProof = { connections = connections, canWalk = canWalk, crossing = firstCrossing }
+                    self:BeginSearch(nil, prefix, firstCrossing.to, true, canWalk)
+                else
+                    self:BeginSearch(nil, connections, request.goal, true, canWalk)
+                end
+            elseif request.data.profile == "retail" then
                 local regions, included, maps = {}, {}, {}
                 local indoorAccess = request.allowIncumbent and (request.start.indoors == true or request.goal.indoors == true)
                 local goalRegion = (request.planWaypointLanding or indoorAccess) and request.data.GetPositionRegion
@@ -479,7 +589,7 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
             else
                 self:BeginSearch(nil, connections, goal)
             end
-        elseif not BeginIndoorAccess(self) then
+        elseif request.compareTravelPreview or not BeginIndoorAccess(self) then
             self.phase, self.active = "taxi", ProviderJob(request.taxiData, request)
         end
     elseif self.phase == "transit_proof" then
@@ -511,6 +621,8 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
     elseif self.phase == "access_proof" then
         local segments = result and result.segments
         local usable = status == "ready" and segments and #segments > 0
+        local departure = self.intercontinentalProof
+        self.intercontinentalProof = nil
         if self.accessFallback then
             local fallback = self.accessFallback
             self.accessFallback = nil
@@ -532,14 +644,20 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
                 self:BeginSearch(nil, fallback.edges, fallback.goal)
                 return
             end
-            if usable and result.scoredSeconds then self.completePreview = result end
+            if usable and not departure and result.scoredSeconds then self.completePreview = result end
         end
-        if usable then
+        if departure then usable = usable and segments[#segments].id == departure.crossing.id end
+        if usable and (departure or not request.compareTravelPreview or self.completePreview == result) then
             for _, segment in ipairs(segments) do
                 ResolveInstruction(request, segment)
                 if self.status ~= "planning" then return end
             end
             self.travelPreview = segments
+        end
+        if departure and usable then
+            self.accessFallback = { deadline = self.slices + MAX_INTERCONTINENTAL_PROOF_SLICES }
+            self:BeginSearch(nil, departure.connections, request.goal, true, departure.canWalk)
+            return
         end
         self.phase, self.active = "taxi", ProviderJob(request.taxiData, request)
     elseif self.phase == "catalogue" then
@@ -548,12 +666,26 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
         -- transports. Only a selected diagnostic route promotes such an edge
         -- to a request-level wait. Older host providers may still return
         -- a single, unscoped flag.
-        local metadata = self.catalogueMetadata
-        if not metadata.scopedWaitingData or metadata.reason then
-            self.waitingData = metadata.waitingData
+        local catalogueMetadata = self.catalogueMetadata
+        if not catalogueMetadata.scopedWaitingData or catalogueMetadata.reason then
+            self.waitingData = catalogueMetadata.waitingData
         end
         if request.waypointResume and not request.waypointResume.hasTaxi then
             self.phase, self.active = "restore_waypoint", nil
+        elseif not request.waypointResume and request.previewAccess and request.compareTravelPreview then
+            -- Choose the first candidate by total travel time on the available
+            -- graph. The coarse access graph omits personal actions and may
+            -- prefer a boat over a much shorter chain through a capital.
+            self.accessEstimateDeadline = self.slices + MAX_INTERCONTINENTAL_ESTIMATE_SLICES
+            self.phase = "access"
+            self.active = request.engine:CreateSearch({
+                start = request.start, goal = request.goal, clock = request.clock,
+                walkSpeed = request.walkSpeed, walkSpeedFor = request.walkSpeedFor,
+                walkSpeedAt = request.walkSpeedAt, flight = request.flight,
+                budget = request.budget, resources = catalogueMetadata.resources, edges = self.catalogueEdges,
+                canWalk = request.canWalk, walkingRegionFor = request.walkingRegionFor,
+                walkingIsTransitive = request.walkingIsTransitive, directWalkingLegs = true,
+            })
         elseif not request.waypointResume and request.previewAccess and request.data.CreateZoneRoute then
             -- The access graph is a proposed itinerary. The selected links
             -- still need terrain proof and compete in the full timed search.
@@ -606,6 +738,12 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
             self:BeginSearch(self.approachSearch)
             return
         end
+        if status ~= "ready" and self.buildingExitFallback then
+            self.status, self.active, self.result = "ready", nil, self.buildingExitFallback
+            self.buildingExitFallback = nil
+            return
+        end
+        self.buildingExitFallback = nil
         if status == "waiting_data" or (status == "no_path" and self.active.unresolvedSurface) then
             self.otherDataPending = self.waitingData == true
             self.unresolvedSurface = self.active.unresolvedSurface
@@ -647,6 +785,6 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
         end
         self:BeginQueue()
     end
-end--[[APR_DIAG]]; Job.AdvancePhase = APRTrace("APR-Core/features/navigation/planner/NavigationPlannerPhases.lua:118:Job:AdvancePhase#5", Job.AdvancePhase)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Job.AdvancePhase = APRTrace("APR-Core/features/navigation/planner/NavigationPlannerPhases.lua:134:Job:AdvancePhase#6", Job.AdvancePhase)--[[/APR_DIAG]]
 
 APR.NavigationPlanner._job = nil

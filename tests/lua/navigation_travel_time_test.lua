@@ -4,8 +4,8 @@ local fixture = dofile("tests/lua/navigation_fixture.lua")
 local function point(world, map, x)
     return { instanceID = world, uiMapID = map, x = x, y = 0 }
 end
-for _, map in ipairs({ 101, 102, 201 }) do
-    fixture.maps[map] = { mapID = map, mapType = 3, parentMapID = map == 201 and 13 or 12 }
+for _, map in ipairs({ 101, 102, 201, 301, 401, 501, 502, 601 }) do
+    fixture.maps[map] = { mapID = map, mapType = 3, parentMapID = (map == 101 or map == 102) and 12 or 13 }
 end
 fixture.currentMap, fixture.spells[10] = 101, true
 local landing, departure, arrival, goal = point(1, 102, 5800), point(1, 102, 6000), point(2, 201, 0), point(2, 201, 600)
@@ -32,6 +32,23 @@ local data = fixture:Load({
             from = { dynamic = "player" }, to = { dynamic = "bind" },
             actions = { { type = "item", id = 21 } },
         },
+        { id = "island-ferry", kind = "boat", from = point(4, 401, 6000), to = arrival, seconds = 100 },
+        { id = "island-capital", kind = "portal", from = point(4, 401, 40), to = point(3, 301, 0), seconds = 5 },
+        { id = "capital-destination", kind = "portal", from = point(3, 301, 70), to = arrival, seconds = 5 },
+        {
+            id = "outpost-recall", kind = "item",
+            from = { dynamic = "player" }, to = point(2, 201, 590),
+            actions = { { type = "item", id = 23 } },
+        },
+        { id = "local-portal", kind = "portal", from = point(5, 501, 600), to = point(5, 502, 2880),
+            seconds = 10, requirements = { quest = 71 } },
+        {
+            id = "personal-retreat", kind = "item", from = { dynamic = "player" }, to = point(6, 601, 100),
+            actions = { { type = "item", id = 24 } },
+        },
+        { id = "retreat-exit", kind = "portal", from = point(6, 601, 110), to = point(5, 502, 2900), seconds = 5 },
+        { id = "unrelated-arrival", kind = "portal", from = point(6, 601, 500), to = point(5, 502, 2800),
+            seconds = 5 },
     },
 })
 local nativeAdapter = APR.NavigationAdapter
@@ -76,12 +93,13 @@ dofile("APR-Core/features/navigation/Navigation.lua")
 local nav = APR.navigation
 function nav:GetMovementSpeed() return speed end
 
-local function plan()
+local function plan(inspect)
     nav:Cancel("cleared")
     nav:ForceRefresh()
     nav:Update()
     local slices = 0
     while nav.search do
+        if inspect then inspect(nav:GetActiveStep(), nav.search) end
         local timer = table.remove(timers, 1)
         assert(timer, "Planning must remain scheduled")
         if not timer.cancelled then timer.callback() end
@@ -157,6 +175,191 @@ assert(active.hearthstone and seconds == 11,
 start.indoors = nil
 
 step, fixture.items[21], fixture.spells[10], character.bindLocation = travelStep, nil, true, nil
+
+-- A direct ferry uses fewer transfers but has a much longer approach. Its
+-- first leg must not guide an intercontinental trip while shortcuts are priced.
+do
+    local originalProvider = data.GetWalkingProvider
+    local route = APR.ActiveRoute
+    local waypoint = { _service = true, _mapWaypoint = true, target = data:NormalizeLocation(goal) }
+    APR.ActiveRoute = nil
+    APR.Services = {
+        GetStep = function() return waypoint end,
+        GetLabel = function() return "Selected destination" end,
+        CaptureContext = function() return { service = waypoint } end,
+        IsContextCurrent = function(_, context) return context.service == waypoint end,
+    }
+    local terrain = { proveCandidatePaths = true }
+    function terrain:HasWalkingCoverage() return true end
+    function terrain:RequiresWalkingProof() return true end
+    function terrain:CreatePathJob(from, to)
+        return { Step = function()
+            if self.refuseCapital and from.instanceID == 4 and to.x == 40 then return "no_path" end
+            return "ready", { path = { from, to }, seconds = math.abs(from.x - to.x) / 10 }
+        end }
+    end
+    function data:GetWalkingProvider() return terrain end
+    start, fixture.currentMap = point(4, 401, 0), 401
+    fixture.spells[10] = nil
+    for _, outcome in ipairs({ "personal", "capital", "ferry" }) do
+        fixture.items[23] = outcome == "personal" and 1 or nil
+        terrain.refuseCapital = outcome == "ferry"
+        local sawEarly
+        local row, total = plan(function(early, job)
+            if not early then return end
+            sawEarly = true
+            assert(job.completePreview or nav.travelPrefix or nav.walkingPrefix,
+                "Only a verified departure may guide an intercontinental trip early")
+            if outcome == "personal" then
+                assert(early.kind == "item" and early.action.data == 23)
+            else
+                assert(outcome == "capital" and early.kind == "walk" and early.to.x == 40,
+                    "The early approach goes to the nearer capital portal")
+            end
+        end)
+        if outcome == "personal" then
+            assert(sawEarly and row.kind == "item" and row.action.data == 23 and total == 7)
+        elseif outcome == "capital" then
+            assert(sawEarly and row.kind == "walk" and row.to.x == 40 and total == 81)
+        else
+            assert(not sawEarly and row.kind == "walk" and row.to.x == 6000 and total == 760,
+                "If the shorter approach cannot be proved, the full search can still choose the ferry")
+        end
+    end
+    data.GetWalkingProvider = originalProvider
+    fixture.spells[10] = true
+    APR.ActiveRoute, APR.Services = route, nil
+end
+
+-- The first timed candidate has a declared exit beside its indoor landing.
+-- Terrain proof should follow that exit before testing an optimistic direct leg.
+do
+    local origin = point(7, 701, 0)
+    local departure = point(7, 701, 2)
+    departure.noAutoconnect = true
+    local indoors = point(8, 801, 0)
+    indoors.indoors = true
+    local outdoors, destination = point(8, 802, 20), point(8, 802, 500)
+    outdoors.indoors = false
+    local passage = { id = "departure-corridor", kind = "passage", mandatory = true,
+        from = origin, to = departure, seconds = 2 }
+    local portal = { id = "interior-arrival", kind = "portal", mandatory = true,
+        from = departure, to = indoors, seconds = 5 }
+    local exit = { id = "interior-exit", kind = "walk", mandatory = true, measureWalkingCost = true,
+        from = indoors, to = outdoors, seconds = 3 }
+    local terrain = { proveCandidatePaths = true }
+    function terrain:RequiresWalkingProof() return true end
+    local directProofs = 0
+    function terrain:CreatePathJob(from, to)
+        if from == indoors and to == destination then
+            directProofs = directProofs + 1
+            return { Step = function() return "no_path" end }
+        end
+        local seconds = from == indoors and 3 or 5
+        return { Step = function() return "ready", { path = { from, to }, seconds = seconds } end }
+    end
+    terrain.CreatePassageJob = terrain.CreatePathJob
+    local job = APR.NavigationPlanner:Create({
+        start = origin, goal = destination, engine = APR.NavigationEngine, walkingProvider = terrain,
+        data = { profile = "retail", BuildEdges = function() return { passage, portal, exit } end },
+        taxiData = APR.taxiData, previewAccess = true, compareTravelPreview = true,
+        batchTerrainWork = true, walkingSpeedCeiling = 100, walkSpeed = 100,
+        walkSpeedAt = function(location) return location.indoors and 5 or 100 end,
+        canWalk = function(from, to) return from.instanceID == to.instanceID end,
+    })
+    local departureWasReady
+    while not job.completePreview do
+        assert(job:Step(32, 1) == "planning" and job.slices < 40)
+        if job.travelPreview and not job.completePreview then
+            assert(#job.travelPreview == 2 and job.travelPreview[2].id == portal.id)
+            departureWasReady = true
+        end
+    end
+    local preview = job.completePreview
+    assert(departureWasReady, "Publish the reachable portal while proving its onward journey")
+    assert(directProofs == 0 and preview.totalSeconds == 15 and #preview.segments == 4)
+    assert(preview.segments[2].id == portal.id and preview.segments[3].id == exit.id)
+    assert(preview.segments[3].path[2] == outdoors and preview.segments[4].path[2] == destination)
+    job:Cancel()
+
+    -- A client with no matching terrain pack can publish the catalogue route
+    -- while the optional provider prepares a faster trip.
+    local ferry = { id = "alternate-ferry", kind = "boat", from = origin, to = destination, seconds = 9 }
+    local taxiBuilds = 0
+    job = APR.NavigationPlanner:Create({
+        start = origin, goal = destination, engine = APR.NavigationEngine,
+        data = { BuildEdges = function() return { passage, portal, exit } end },
+        taxiData = { BuildEdges = function()
+            taxiBuilds = taxiBuilds + 1
+            return { ferry }
+        end },
+        previewAccess = true, compareTravelPreview = true, walkSpeed = 100,
+        walkSpeedAt = function(location) return location.indoors and 5 or 100 end,
+        canWalk = function(from, to) return from.instanceID == to.instanceID end,
+        prepareSegment = function(segment) return segment end,
+    })
+    while not job.completePreview do
+        assert(job:Step(32, 1) == "planning" and job.slices < 40)
+    end
+    assert(taxiBuilds == 0 and job.completePreview.segments[2].id == portal.id)
+    local status, result
+    repeat
+        status, result = job:Step(32, 1)
+        assert(job.slices < 40)
+    until status ~= "planning"
+    assert(status == "ready" and taxiBuilds == 1 and result.totalSeconds == 9)
+    assert(#result.queue == 1 and result.queue[1].id == ferry.id)
+end
+
+-- Compare a direct flight, a physical portal and an item followed by another
+-- portal. An expensive direct proof must not run ahead of the cheaper item.
+do
+    local originalProvider, originalSpeed = data.GetWalkingProvider, nav.GetWalkingSpeedModel
+    local originalQuest = C_QuestLog.IsQuestFlaggedCompleted
+    local route = APR.ActiveRoute
+    local waypoint = { _service = true, _mapWaypoint = true, target = data:NormalizeLocation(point(5, 502, 3000)) }
+    APR.ActiveRoute = nil
+    APR.Services = {
+        GetStep = function() return waypoint end,
+        GetLabel = function() return "Selected destination" end,
+        CaptureContext = function() return { service = waypoint } end,
+        IsContextCurrent = function(_, context) return context.service == waypoint end,
+    }
+    local terrain = { proveCandidatePaths = true }
+    local directProofs, portalAvailable = 0, true
+    function terrain:HasWalkingCoverage() return true end
+    function terrain:RequiresWalkingProof() return true end
+    function terrain:CreatePathJob(from, to)
+        local seconds = math.abs(from.x - to.x) / 10
+        if from.x == 0 and to.x == 3000 then
+            directProofs = directProofs + 1
+            seconds = seconds + 25
+        end
+        return { Step = function()
+            return "ready", { path = { from, to }, seconds = seconds }
+        end }
+    end
+    function data:GetWalkingProvider() return terrain end
+    function nav:GetWalkingSpeedModel()
+        return 10, 10, nil, nil, { canFly = function() return true end }
+    end
+    C_QuestLog.IsQuestFlaggedCompleted = function(id) return id == 71 and portalAvailable end
+    local previousStart, previousMap = start, fixture.currentMap
+    start, fixture.currentMap, fixture.items[24] = point(5, 501, 0), 501, 1
+    local row, total = plan()
+    assert(row.kind == "item" and row.action.data == 24 and total == 22 and directProofs == 0)
+    fixture.items[24] = nil
+    row, total = plan()
+    assert(row.kind == "walk" and row.to.x == 600 and total == 82 and directProofs == 0)
+    portalAvailable = false
+    row, total = plan()
+    assert(row.kind == "walk" and row.to.x == 3000 and total == 325 and directProofs == 1)
+
+    start, fixture.currentMap = previousStart, previousMap
+    C_QuestLog.IsQuestFlaggedCompleted = originalQuest
+    data.GetWalkingProvider, nav.GetWalkingSpeedModel = originalProvider, originalSpeed
+    APR.ActiveRoute, APR.Services = route, nil
+end
 
 -- Use the real adapter event handler and real access-region checks too. Generic
 -- inventory/log updates after a native world event cannot erase its signal.

@@ -47,6 +47,13 @@ function nav:PollArrival()
         if step.kind == "instance_exit" then return end
     end
     if not position then return end
+    if step.indoorExit and step == self.travelPrefix and position.instanceID == step.from.instanceID
+        and (position.indoors == false or IsIndoors and IsIndoors() == false) then
+        self:Cancel("building_exit_complete")
+        self:ForceRefresh("building_exit_complete")
+        self:RequestUpdate()
+        return
+    end
     if step.exitHousing then
         local data = APR.NavigationData
         -- The current map can temporarily become a continent while still in
@@ -91,6 +98,10 @@ function nav:PollArrival()
         return
     end
     local flight = HasWalkingPath(step) and step.path.flight
+    if step.kind == "walk" and not flight and inputs
+        and (inputs.flightAirborne == false or inputs.keepTakeoffGuidance) and self:IsAirborne() then
+        return
+    end
     local walkingProvider = HasWalkingPath(step) and not flight and WalkingProvider() or nil
     if walkingProvider then
         self.lastWalkCorridor, self.lastWalkGeometry = step, APR.navigationGeometryRevision
@@ -120,8 +131,13 @@ function nav:PollArrival()
                 end
             end
         end
-        position = self:ObserveWalkingPosition(position, walkingProvider)
-        position = WalkingPosition(position, walkingProvider, step)
+        local observed = self:ObserveWalkingPosition(position, walkingProvider)
+        position = WalkingPosition(observed, walkingProvider, step)
+        if observed.z == nil and position.z ~= nil then
+            -- A corridor attached to a confirmed landing can resolve this
+            -- floor even when the previous free-standing sample was lost.
+            self:ObserveWalkingPosition(position, walkingProvider)
+        end
     end
     local pathReached = self:AdvanceWalkingPath(step, position, walkingProvider)
         or (not flight and WalkingDestinationReached(step, position, walkingProvider))
@@ -191,7 +207,13 @@ function nav:PollArrival()
     if step.kind ~= "walk" then arrived = arrived and step.departureSeen and not onTaxi end
     if arrived then
         if flight and self._routeInputs then self._routeInputs.flightAirborne = false end
-        if step.kind ~= "walk" then self.walkingObservation = nil end
+        if step.kind ~= "walk" then
+            self.walkingObservation = nil
+            if not coarseMap and step.to.indoors == true and step.to.z ~= nil
+                and (step.from.instanceID ~= step.to.instanceID or Distance(step.from, step.to) > 20) then
+                self:ObserveWalkingPosition(position, WalkingProvider(), step.to)
+            end
+        end
         if step == self.walkingPrefix then
             self.queue, self.cursor, self.state = {}, 1, "planning"
             self:Notify()
@@ -254,7 +276,7 @@ function nav:PollArrival()
                         and data
                         and data.IsSameAccessRegion
                         and data:IsSameAccessRegion(position, step.from) == false
-                    or self.waypointJourney and step.from.instanceID ~= step.to.instanceID
+                    or step.kind ~= "walk" and step.from.instanceID ~= step.to.instanceID and not coarseMap
                 )
                 and step.to.z ~= nil
                 and HasWalkingPath(nextStep)

@@ -15,6 +15,9 @@ local valeObserver = {
 
 LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "availability", {
     config = {
+        -- These artworks share the same bounds and outdoor coordinates. A map
+        -- pin here does not request access to the phased underground city.
+        SharedPhaseMaps = { [18] = 18, [2070] = 18 },
         PhaseGroups = {
             tirisfal = {
                 sides = {
@@ -329,4 +332,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "availability", {
             requirements = { faction = "Horde" },
         },
     },
-}, 2)
+}, 3)

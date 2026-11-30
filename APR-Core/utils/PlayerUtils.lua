@@ -746,12 +746,12 @@ function APR:GetRouteActionUsability(actionType, actionID, ignoreCooldown, ignor
                 or 0
             if self.CanAccessValue and not self:CanAccessValue(itemCount) then return false, "restricted" end
             if itemCount <= 0 then return false, "missing" end
-        end
 
-        if C_Item and C_Item.IsUsableItem then
-            local isUsable = C_Item.IsUsableItem(actionID)
-            if isUsable == false then
-                return false, "unusable"
+            if C_Item and C_Item.IsUsableItem then
+                local isUsable = C_Item.IsUsableItem(actionID)
+                if isUsable == false then
+                    return false, "unusable"
+                end
             end
         end
 

@@ -159,6 +159,19 @@ assert(
 x, y = preview:ProjectPoint(point, 2274)
 near(x, expected[2274][1])
 near(y, expected[2274][2])
+maps[701] = { 10000, 8000, 5498.6, 6137.4, instance = 9999, parent = 2274, mapType = 3 }
+function APR.NavigationData:GetSharedPhaseMapID(mapID)
+    if mapID == 2215 or mapID == 701 then return 2215 end
+end
+local shared = { Coord = point.Coord, uiMapID = 701, instanceID = 2601 }
+x, y = preview:ProjectPoint(shared, 701)
+near(x, expected[2215][1])
+near(y, expected[2215][2])
+x, y = preview:ProjectPoint(shared, 2274)
+near(x, expected[2274][1])
+near(y, expected[2274][2])
+assert(preview:ProjectPoint({ Coord = point.Coord, uiMapID = 701, instanceID = 9999 }, 2215) == nil,
+    "The actual alternate instance cannot borrow the outdoor world's artwork")
 APR.NavigationData = nil
 
 WorldMapFrame, Minimap = env.widget(), env.widget()

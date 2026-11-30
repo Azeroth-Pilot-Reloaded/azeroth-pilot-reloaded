@@ -188,12 +188,19 @@ do
     pin.provider.CanFollowWalkingSegment = function() return true end
     job.phase = "search"
     local entrance = {x=70,y=0,z=0,instanceID=1,uiMapID=101}
-    job.entryWalkPreview = {{path={pin.position, entrance}, departure=true}}
+    local instruction = "Use the portal to the test harbor"
+    local shown
+    function APR.currentStep:AddQuestSteps(key, text)
+        if key == pin.nav.NavigationStepKey then shown = text end
+    end
+    job.entryWalkPreview = {{path={pin.position, entrance}, departure=true}, instruction=instruction}
     pin.milliseconds = 51
     pin:tick()
     local departure = pin.nav:GetActiveStep()
     assert(departure and departure.kind == "walk" and departure.path[2].x == 70 and departure.arrivalRadius == 2)
-    assert(pin.nav.search == job and job.firstGuidanceMilliseconds > 0 and #pin.nav.queue == 1)
+    assert(shown == instruction and #pin.nav.queue == 1 and pin.nav:GetGuidanceTarget() == entrance,
+        "The walking preview names the portal before it can publish a transport step")
+    assert(pin.nav.search == job and job.firstGuidanceMilliseconds > 0)
     pin.milliseconds = 57
     pin:tick()
     assert(job.milliseconds == 4 and pin.nav:GetActiveStep() == departure,
@@ -202,13 +209,14 @@ do
     local shore = {x=1000,y=0,z=0,instanceID=1,uiMapID=103}
     job.travelPreview = {
         {kind="walk", from=pin.position, to=entrance, path={pin.position, entrance}, seconds=10},
-        {kind="portal", from=entrance, to=landing, seconds=3},
+        {kind="portal", from=entrance, to=landing, seconds=3, instruction=instruction},
         {kind="boat", from=landing, to=shore, seconds=15},
     }
     pin.milliseconds = 63
     pin:tick()
     assert(pin.nav.search == job and #pin.nav.queue == 3 and pin.nav.queue[2].kind == "portal",
         "A proved approach and chain appear together before the global itinerary finishes")
+    assert(shown == instruction, "The proved approach keeps the same transport instruction")
     local stale = pin.nav._searchTimer.callback
     pin.position = entrance
     pin.nav:PollArrival()

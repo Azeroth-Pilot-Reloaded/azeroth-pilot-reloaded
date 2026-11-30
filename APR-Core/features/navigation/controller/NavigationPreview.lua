@@ -30,7 +30,7 @@ function nav:UpdateWalkingPreview(fragments, job)
     if first and not first.breakBefore then
         local path = first.path
         local row = self:PrepareGuidanceStep(
-            { kind = "walk", from = path[1], to = path[#path], path = path },
+            { kind = "walk", from = path[1], to = path[#path], path = path, instruction = fragments.instruction },
             "preview",
             generation,
             self.start
@@ -73,9 +73,13 @@ function nav:PublishTravelPrefix(segments, job)
     local generation, context, inputs = self.generation, self.context, self._routeInputs
     local position, queue = Position(), {}
     if not position then return end
+    local provider = WalkingProvider()
+    if segments[1] and segments[1].exitPrefix then
+        position = self:ObserveWalkingPosition(position, provider)
+    end
     for index, segment in ipairs(segments) do
         local row = self:PrepareGuidanceStep(segment, index, generation, position)
-        if not row or MissingWalkProof(row, WalkingProvider()) or DepartureAllowed(row, row.from) ~= true
+        if not row or MissingWalkProof(row, provider) or DepartureAllowed(row, row.from) ~= true
             or (row.action and ActionUsable(row.action) ~= true) then return end
         queue[index] = row
     end
@@ -96,6 +100,13 @@ function nav:PublishTravelPrefix(segments, job)
         self.waypointJourney = true
     end
     self:Notify()
+    if job.startedAt and not job.firstGuidanceMilliseconds and debugprofilestop
+        and PlanningRequestCurrent(self, context, generation, job, inputs) then
+        job.firstGuidanceMilliseconds = debugprofilestop() - job.startedAt
+        if APR.RecordPerformanceDuration then
+            APR:RecordPerformanceDuration("NavigationFirstValidatedGuidance", job.firstGuidanceMilliseconds)
+        end
+    end
 end--[[APR_DIAG]]; nav.PublishTravelPrefix = APRTrace("APR-Core/features/navigation/controller/NavigationPreview.lua:63:nav:PublishTravelPrefix#2", nav.PublishTravelPrefix)--[[/APR_DIAG]]
 
 function nav:GetPreview()
@@ -115,6 +126,10 @@ function nav:GetPreview()
         guidance = { fragments[1], fragments.estimate, fragments[2] }
     end
     local cursor = guiding and self.cursor or 1
+    local active = guiding and guidance[cursor]
+    if active and active.exitPreview then
+        guidance, cursor = { active, active.exitPreview }, 1
+    end
     if
         self.waypointPreview or (not guiding and self.waypointPendingLeg and guidance == self.waypointPendingLeg.after)
     then

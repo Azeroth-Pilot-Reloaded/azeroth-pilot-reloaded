@@ -92,6 +92,17 @@ local function DrawSegment(pool, index, ax, ay, bx, by, worldThickness, guideCon
     if not segment.line:IsShown() then segment.line:Show() end
 end--[[APR_DIAG]]; DrawSegment = APRTrace("APR-Core/features/navigation/map/MapLines.lua:51:DrawSegment#6", DrawSegment)--[[/APR_DIAG]]
 
+local function DrawDashedSegment(pool, used, ax, ay, bx, by, thickness, scale)
+    local dx, dy = bx - ax, by - ay
+    local count = math.min(12, math.max(1, math.ceil(math.sqrt(dx * dx + dy * dy) * scale / 12)))
+    for dash = 0, count - 1 do
+        local first, last = dash / count, (dash + 0.6) / count
+        used = used + 1
+        DrawSegment(pool, used, ax + dx * first, ay + dy * first, ax + dx * last, ay + dy * last, thickness, true, true)
+    end
+    return used
+end--[[APR_DIAG]]; DrawDashedSegment = APRTrace("APR-Core/features/navigation/map/MapLines.lua:95:DrawDashedSegment#7", DrawDashedSegment)--[[/APR_DIAG]]
+
 local function UpdateMinimapData()
     minimapShape = GetMinimapShape and Constants.minimap_shapes[GetMinimapShape() or "ROUND"]
     minimapWidth, minimapHeight = Minimap:GetWidth() / 2, Minimap:GetHeight() / 2
@@ -104,13 +115,13 @@ local function UpdateMinimapData()
         mapRadius = (Constants.minimap_size[indoors][zoom] or Constants.minimap_size[indoors][0]) / 2
     end
     if not APR.settings.profile.showMiniMapLine then APR.map:RemoveMinimapLine() end
-end--[[APR_DIAG]]; UpdateMinimapData = APRTrace("APR-Core/features/navigation/map/MapLines.lua:95:UpdateMinimapData#7", UpdateMinimapData)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; UpdateMinimapData = APRTrace("APR-Core/features/navigation/map/MapLines.lua:106:UpdateMinimapData#8", UpdateMinimapData)--[[/APR_DIAG]]
 
 function APR.map:OnInit()
     if APR.Services then APR.Services:RegisterMapMenu() end
     local navigator = APR.NavigationData
     if navigator and navigator.SetWaypointClickHandler then
-        navigator:SetWaypointClickHandler(--[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:113:callback#9", --[[/APR_DIAG]]function(target)
+        navigator:SetWaypointClickHandler(--[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:124:callback#10", --[[/APR_DIAG]]function(target)
             if APR.navigation and APR.navigation.BeginGuidanceMeasurement then
                 APR.navigation:BeginGuidanceMeasurement("waypoint")
             end
@@ -134,7 +145,7 @@ function APR.map:OnInit()
     self.stepLines.anim = self.stepLines:CreateAnimation()
     self.stepLines.anim:SetDuration(0.1)
     self.stepLines:SetLooping("REPEAT")
-    self.stepLines:SetScript("OnLoop", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:137:callback#10", --[[/APR_DIAG]]function()
+    self.stepLines:SetScript("OnLoop", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:148:callback#11", --[[/APR_DIAG]]function()
         self:RefreshGuidanceLines()
     end--[[APR_DIAG]])--[[/APR_DIAG]])
     self:RefreshActivity()
@@ -150,16 +161,16 @@ function APR.map:OnInit()
         self:QueueMapPins()
     end
     if hooksecurefunc and WorldMapFrame.SetMapID then
-        hooksecurefunc(WorldMapFrame, "SetMapID", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:153:callback#11", --[[/APR_DIAG]]function() self:QueueMapPins() end--[[APR_DIAG]])--[[/APR_DIAG]])
+        hooksecurefunc(WorldMapFrame, "SetMapID", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:164:callback#12", --[[/APR_DIAG]]function() self:QueueMapPins() end--[[APR_DIAG]])--[[/APR_DIAG]])
     end
     for _, surface in ipairs({ WorldMapFrame, Minimap, WorldMapButton }) do
         if surface.HookScript then
-            surface:HookScript("OnShow", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:157:callback#12", --[[/APR_DIAG]]function() self:QueueMapPins() end--[[APR_DIAG]])--[[/APR_DIAG]])
-            surface:HookScript("OnHide", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:158:callback#13", --[[/APR_DIAG]]function() self:RefreshActivity() end--[[APR_DIAG]])--[[/APR_DIAG]])
-            surface:HookScript("OnSizeChanged", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:159:callback#14", --[[/APR_DIAG]]function() self:QueueMapPins() end--[[APR_DIAG]])--[[/APR_DIAG]])
+            surface:HookScript("OnShow", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:168:callback#13", --[[/APR_DIAG]]function() self:QueueMapPins() end--[[APR_DIAG]])--[[/APR_DIAG]])
+            surface:HookScript("OnHide", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:169:callback#14", --[[/APR_DIAG]]function() self:RefreshActivity() end--[[APR_DIAG]])--[[/APR_DIAG]])
+            surface:HookScript("OnSizeChanged", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:170:callback#15", --[[/APR_DIAG]]function() self:QueueMapPins() end--[[APR_DIAG]])--[[/APR_DIAG]])
         end
     end
-end--[[APR_DIAG]]; APR.map.OnInit = APRTrace("APR-Core/features/navigation/map/MapLines.lua:109:APR.map:OnInit#8", APR.map.OnInit)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.map.OnInit = APRTrace("APR-Core/features/navigation/map/MapLines.lua:120:APR.map:OnInit#9", APR.map.OnInit)--[[/APR_DIAG]]
 local playerPoint = { Coord = {}, player = true }
 
 local function PlayerPoint()
@@ -178,7 +189,7 @@ local function PlayerPoint()
         playerPoint.uiMapID = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
         return playerPoint
     end
-end--[[APR_DIAG]]; PlayerPoint = APRTrace("APR-Core/features/navigation/map/MapLines.lua:165:PlayerPoint#15", PlayerPoint)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; PlayerPoint = APRTrace("APR-Core/features/navigation/map/MapLines.lua:176:PlayerPoint#16", PlayerPoint)--[[/APR_DIAG]]
 
 local function DisplayPoints(mapID)
     if APR.navigationPreview then return APR.navigationPreview:GetPoints() end
@@ -188,13 +199,13 @@ local function DisplayPoints(mapID)
     if not coord then return {} end
     if APR.Arrow.Active then coord = { x = APR.Arrow.x, y = APR.Arrow.y } end
     return { { Coord = coord } }
-end--[[APR_DIAG]]; DisplayPoints = APRTrace("APR-Core/features/navigation/map/MapLines.lua:177:DisplayPoints#16", DisplayPoints)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; DisplayPoints = APRTrace("APR-Core/features/navigation/map/MapLines.lua:194:DisplayPoints#17", DisplayPoints)--[[/APR_DIAG]]
 
 function APR.map:RefreshGuidanceLines()
     local mini, world = self:RefreshActivity()
     if mini then self:UpdateMinimapLine() end
     if world then self:UpdateLine() end
-end--[[APR_DIAG]]; APR.map.RefreshGuidanceLines = APRTrace("APR-Core/features/navigation/map/MapLines.lua:187:APR.map:RefreshGuidanceLines#17", APR.map.RefreshGuidanceLines)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.map.RefreshGuidanceLines = APRTrace("APR-Core/features/navigation/map/MapLines.lua:204:APR.map:RefreshGuidanceLines#18", APR.map.RefreshGuidanceLines)--[[/APR_DIAG]]
 
 function APR.map:RefreshActivity()
     if not self.stepLines then return end
@@ -225,7 +236,7 @@ function APR.map:RefreshActivity()
         if self.worldRenderCache then self:RemoveMapLine() end
     end
     return active and mini, active and world
-end--[[APR_DIAG]]; APR.map.RefreshActivity = APRTrace("APR-Core/features/navigation/map/MapLines.lua:193:APR.map:RefreshActivity#18", APR.map.RefreshActivity)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.map.RefreshActivity = APRTrace("APR-Core/features/navigation/map/MapLines.lua:210:APR.map:RefreshActivity#19", APR.map.RefreshActivity)--[[/APR_DIAG]]
 
 local function Connects(a, b)
     if APR.navigationPreview then return APR.navigationPreview:CanConnect(a, b) end
@@ -234,7 +245,7 @@ local function Connects(a, b)
         and not a.breakAfter
         and not b.breakBefore
         and (a.instanceID == nil or b.instanceID == nil or a.instanceID == b.instanceID)
-end--[[APR_DIAG]]; Connects = APRTrace("APR-Core/features/navigation/map/MapLines.lua:224:Connects#19", Connects)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Connects = APRTrace("APR-Core/features/navigation/map/MapLines.lua:241:Connects#20", Connects)--[[/APR_DIAG]]
 local connectionMasks = setmetatable({}, { __mode = "k" })
 
 local function ConnectionMask(points)
@@ -246,7 +257,7 @@ local function ConnectionMask(points)
     end
     connectionMasks[points] = cached
     return cached
-end--[[APR_DIAG]]; ConnectionMask = APRTrace("APR-Core/features/navigation/map/MapLines.lua:234:ConnectionMask#20", ConnectionMask)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; ConnectionMask = APRTrace("APR-Core/features/navigation/map/MapLines.lua:251:ConnectionMask#21", ConnectionMask)--[[/APR_DIAG]]
 
 local function Project(point, mapID, renderCache)
     if not point or not point.Coord then return nil end
@@ -258,7 +269,7 @@ local function Project(point, mapID, renderCache)
         return x, y
     end
     return APR:GetPlayerMapPos(mapID, point.Coord.y, point.Coord.x)
-end--[[APR_DIAG]]; Project = APRTrace("APR-Core/features/navigation/map/MapLines.lua:245:Project#21", Project)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Project = APRTrace("APR-Core/features/navigation/map/MapLines.lua:262:Project#22", Project)--[[/APR_DIAG]]
 
 local function ProjectMinimap(point, player, sin, cos, radius, renderCache)
     if
@@ -271,21 +282,21 @@ local function ProjectMinimap(point, player, sin, cos, radius, renderCache)
     if APR.navigationPreview and player.uiMapID and not Project(point, player.uiMapID, renderCache) then return nil end
     local dx, dy = point.Coord.x - player.Coord.x, point.Coord.y - player.Coord.y
     return -(dx * cos - dy * sin) / radius, (dx * sin + dy * cos) / radius
-end--[[APR_DIAG]]; ProjectMinimap = APRTrace("APR-Core/features/navigation/map/MapLines.lua:257:ProjectMinimap#22", ProjectMinimap)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; ProjectMinimap = APRTrace("APR-Core/features/navigation/map/MapLines.lua:274:ProjectMinimap#23", ProjectMinimap)--[[/APR_DIAG]]
 
 function APR.map:RemoveMinimapLine()
     if self.minimapRenderCache then
         HideUnused(self.minimapSegments, 0)
         self.minimapRenderCache = nil
     end
-end--[[APR_DIAG]]; APR.map.RemoveMinimapLine = APRTrace("APR-Core/features/navigation/map/MapLines.lua:270:APR.map:RemoveMinimapLine#23", APR.map.RemoveMinimapLine)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.map.RemoveMinimapLine = APRTrace("APR-Core/features/navigation/map/MapLines.lua:287:APR.map:RemoveMinimapLine#24", APR.map.RemoveMinimapLine)--[[/APR_DIAG]]
 
 function APR.map:RemoveMapLine()
     if self.worldRenderCache then
         HideUnused(self.worldSegments, 0)
         self.worldRenderCache = nil
     end
-end--[[APR_DIAG]]; APR.map.RemoveMapLine = APRTrace("APR-Core/features/navigation/map/MapLines.lua:277:APR.map:RemoveMapLine#24", APR.map.RemoveMapLine)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.map.RemoveMapLine = APRTrace("APR-Core/features/navigation/map/MapLines.lua:294:APR.map:RemoveMapLine#25", APR.map.RemoveMapLine)--[[/APR_DIAG]]
 
 function APR.map:UpdateMinimapLine()
     if not self.minimapSegments then return end
@@ -350,7 +361,8 @@ function APR.map:UpdateMinimapLine()
     local connections = ConnectionMask(points)
     for index, point in ipairs(points) do
         if
-            not point.estimated and ((index == 1 and Connects(previous, point)) or (index > 1 and connections[index]))
+            (not point.estimated or point.exitPreview)
+            and ((index == 1 and Connects(previous, point)) or (index > 1 and connections[index]))
         then
             if not projected then
                 previousX, previousY = ProjectMinimap(previous, player, sin, cos, mapRadius, cache)
@@ -368,18 +380,16 @@ function APR.map:UpdateMinimapLine()
                     end
                 end
                 if ax then
-                    used = used + 1
-                    DrawSegment(
-                        self.minimapSegments,
-                        used,
-                        ax * minimapWidth,
-                        ay * minimapHeight,
-                        bx * minimapWidth,
-                        by * minimapHeight,
-                        nil,
-                        point.guideContinuation
-                    )
-                    if active and point.walkStep == active and (ax ~= bx or ay ~= by) then renderedWalk = active end
+                    ax, ay, bx, by = ax * minimapWidth, ay * minimapHeight, bx * minimapWidth, by * minimapHeight
+                    if point.exitPreview then
+                        if ax ~= bx or ay ~= by then
+                            used = DrawDashedSegment(self.minimapSegments, used, ax, ay, bx, by, nil, 1)
+                        end
+                    else
+                        used = used + 1
+                        DrawSegment(self.minimapSegments, used, ax, ay, bx, by, nil, point.guideContinuation)
+                        if active and point.walkStep == active and (ax ~= bx or ay ~= by) then renderedWalk = active end
+                    end
                 end
             end
         else
@@ -392,7 +402,7 @@ function APR.map:UpdateMinimapLine()
         APR.navigation:MarkGuidanceSurface("Minimap", renderedWalk)
     end
     cache.projectionRevision = APR.navigationPreview and APR.navigationPreview.projectionRevision
-end--[[APR_DIAG]]; APR.map.UpdateMinimapLine = APRTrace("APR-Core/features/navigation/map/MapLines.lua:284:APR.map:UpdateMinimapLine#25", APR.map.UpdateMinimapLine)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.map.UpdateMinimapLine = APRTrace("APR-Core/features/navigation/map/MapLines.lua:301:APR.map:UpdateMinimapLine#26", APR.map.UpdateMinimapLine)--[[/APR_DIAG]]
 
 function APR.map:UpdateLine()
     if not self.worldSegments then return end
@@ -483,23 +493,7 @@ function APR.map:UpdateLine()
                 if ax and (ax ~= bx or ay ~= by) then
                     ax, ay, bx, by = ax * width, -ay * height, bx * width, -by * height
                     if point.estimated then
-                        local dx, dy = bx - ax, by - ay
-                        local count = math.min(12, math.max(1, math.ceil(math.sqrt(dx * dx + dy * dy) * scale / 12)))
-                        for dash = 0, count - 1 do
-                            local first, last = dash / count, (dash + 0.6) / count
-                            used = used + 1
-                            DrawSegment(
-                                self.worldSegments,
-                                used,
-                                ax + dx * first,
-                                ay + dy * first,
-                                ax + dx * last,
-                                ay + dy * last,
-                                thickness,
-                                true,
-                                true
-                            )
-                        end
+                        used = DrawDashedSegment(self.worldSegments, used, ax, ay, bx, by, thickness, scale)
                     else
                         used = used + 1
                         DrawSegment(self.worldSegments, used, ax, ay, bx, by, thickness, point.guideContinuation)
@@ -517,7 +511,7 @@ function APR.map:UpdateLine()
         APR.navigation:MarkGuidanceSurface("WorldMap", renderedWalk)
     end
     cache.projectionRevision = APR.navigationPreview and APR.navigationPreview.projectionRevision
-end--[[APR_DIAG]]; APR.map.UpdateLine = APRTrace("APR-Core/features/navigation/map/MapLines.lua:391:APR.map:UpdateLine#26", APR.map.UpdateLine)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.map.UpdateLine = APRTrace("APR-Core/features/navigation/map/MapLines.lua:407:APR.map:UpdateLine#27", APR.map.UpdateLine)--[[/APR_DIAG]]
 
 function APR.map:UpdateMapLineStyle()
     local color = APR.settings.profile.showMapLineColor
@@ -525,7 +519,7 @@ function APR.map:UpdateMapLineStyle()
         SetSegmentColor(segment, color, segment.guideContinuation)
     end
     self:UpdateLine()
-end--[[APR_DIAG]]; APR.map.UpdateMapLineStyle = APRTrace("APR-Core/features/navigation/map/MapLines.lua:512:APR.map:UpdateMapLineStyle#27", APR.map.UpdateMapLineStyle)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.map.UpdateMapLineStyle = APRTrace("APR-Core/features/navigation/map/MapLines.lua:516:APR.map:UpdateMapLineStyle#28", APR.map.UpdateMapLineStyle)--[[/APR_DIAG]]
 
 function APR.map:UpdateMinimapLineStyle()
     for _, segment in ipairs(self.minimapSegments or {}) do
@@ -538,11 +532,11 @@ function APR.map:UpdateMinimapLineStyle()
         )
         segment.line:SetThickness(APR.settings.profile.showMiniMapLineThickness)
     end
-end--[[APR_DIAG]]; APR.map.UpdateMinimapLineStyle = APRTrace("APR-Core/features/navigation/map/MapLines.lua:520:APR.map:UpdateMinimapLineStyle#28", APR.map.UpdateMinimapLineStyle)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.map.UpdateMinimapLineStyle = APRTrace("APR-Core/features/navigation/map/MapLines.lua:524:APR.map:UpdateMinimapLineStyle#29", APR.map.UpdateMinimapLineStyle)--[[/APR_DIAG]]
 
 local function SetMinimapRotation(value)
     rotateMinimap = value == "1"
-end--[[APR_DIAG]]; SetMinimapRotation = APRTrace("APR-Core/features/navigation/map/MapLines.lua:533:SetMinimapRotation#29", SetMinimapRotation)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; SetMinimapRotation = APRTrace("APR-Core/features/navigation/map/MapLines.lua:537:SetMinimapRotation#30", SetMinimapRotation)--[[/APR_DIAG]]
 
 APR.map._helpers.WorldMapButton = WorldMapButton
 APR.map._helpers.UpdateMinimapData = UpdateMinimapData

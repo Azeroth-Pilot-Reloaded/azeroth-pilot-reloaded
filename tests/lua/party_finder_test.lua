@@ -258,8 +258,10 @@ end
 env = Fixture.New({ settings = { autoScan = true } })
 finder = env.finder
 assert(APR.Workspace == nil and finder.autoTimer)
-env:Advance(106)
-assert(#env:Messages("Q") >= 1 and finder.autoTimer, "Automatic search continues while no companion window exists")
+env:Advance(finder.autoTimer.at - env.now)
+assert(#env:Messages("Q") == 1 and finder.query, "Automatic search starts without a companion window")
+env:Advance(finder.queryTimer.at - env.now)
+assert(not finder.query and finder.autoTimer, "Finishing the search schedules the next automatic scan")
 finder:SetOption("autoScan", false)
 assert(finder.autoTimer == nil)
 local scans = #env:Messages("Q")
