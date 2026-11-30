@@ -63,19 +63,52 @@ local function Hover(row)
     return table.concat(lines, "|")
 end
 
-local row = { Text = {}, textures = {} }
-function row:CreateTexture()
+local function CreateTexture(self)
     local texture = {
-        SetPoint = function() end,
+        ClearAllPoints = function(self) self.point = nil end,
+        SetPoint = function(self, ...) self.point = { ... } end,
         SetSize = function(self, width, height) self.width, self.height = width, height end,
-        SetColorTexture = function() end,
+        SetColorTexture = function(self, ...) self.color = { ... } end,
+        SetTexture = function(self, value) self.file = value end,
         Show = function(self) self.shown = true end,
         Hide = function(self) self.shown = false end,
     }
     self.textures[#self.textures + 1] = texture
     return texture
 end
-local nativeCalls, visible = 0, true
+local title = {
+    value = "Native quest title",
+    GetText = function(self) return self.value end,
+    GetWidth = function() return 230 end,
+    GetWrappedWidth = function(self) return self.wrappedWidth or 110 end,
+    GetLineHeight = function() return 14 end,
+    GetRect = function() return 20, 80, 230, 28 end,
+    CalculateScreenAreaFromCharacterSpan = function(self, first, last)
+        assert(first == 1 and last == #self.value)
+        return self.lines
+    end,
+}
+local row = { Text = title, Checkbox = {}, textures = {}, CreateTexture = CreateTexture }
+local nativeCalls, visible, detailsVisible = 0, true, false
+local header = { textures = {}, CreateTexture = CreateTexture }
+local details = {
+    Bg = {},
+    BackFrame = header,
+    IsVisible = function() return detailsVisible end,
+    HookScript = function(self, event, fn) self[event] = fn end,
+}
+local adjacentBadge = {
+    IsShown = function(self) return self.shown end,
+    GetPoint = function() return "RIGHT", details.Bg, "TOPRIGHT", -6, -22 end,
+}
+UIParent = {}
+local map = {
+    DetailsFrame = details,
+    GetParent = function() return UIParent end,
+    GetChildren = function() return adjacentBadge end,
+}
+details.GetParent = function() return map end
+
 local function ShowJournal()
     QuestScrollFrame = {
         IsVisible = function() return visible end,
@@ -90,6 +123,11 @@ local function ShowJournal()
     function QuestLogQuests_Update(questID)
         nativeCalls = nativeCalls + 1
         row.questID = questID
+    end
+    QuestMapFrame = map
+    function QuestMapFrame_ShowQuestDetails(questID)
+        details.questID = questID
+        visible, detailsVisible = false, true
     end
 end
 
@@ -151,18 +189,61 @@ Send("ADDON_LOADED", "NativeInterfaces")
 assert(not frame.registered.ADDON_LOADED, "Demand-loaded hooks register once")
 
 QuestLogQuests_Update(501)
+Drain()
 assert(Hover(row) == "Native quest title|Route membership|Source Unknown")
-assert(row.textures[1].shown and row.textures[2].width == 4 and not character.questJournalOrigins)
+assert(row.textures[1].shown and #row.textures == 1 and not character.questJournalOrigins)
 assert(select(1, journal:GetStatus(503)), "The active declaration includes parallel steps and item starters")
 
 current, immediate = 502, true
 APR:AcceptQuest()
 QuestLogQuests_Update(502)
+title.value = "Titre long avec une marque |A:quest-marker:14:14|a"
+title.lines = { { right = 212, top = 108, bottom = 94 }, { right = 85, top = 94, bottom = 80 } }
+Drain()
 assert(Hover(row) == "Native quest title|Route membership|APR provenance")
-assert(row.textures[1].shown and row.textures[2].width == 6 and #row.textures == 2)
+local logo = row.textures[2]
+assert(row.textures[1].shown and logo.shown and logo.file:match("APR_logo%.blp$") and #row.textures == 2)
+assert(logo.point[1] == "LEFT" and logo.point[2] == title and logo.point[4] == 69 and logo.point[5] == 7)
+assert(title.value == "Titre long avec une marque |A:quest-marker:14:14|a")
+title.lines, title.wrappedWidth = nil, 226
+QuestLogQuests_Update(502)
+Drain()
+assert(logo.shown and logo.point[2] == row.Checkbox, "A full title leaves the logo by the tracking control")
+title.wrappedWidth = nil
+
+QuestMapFrame_ShowQuestDetails(502)
+Drain()
+local detailsLogo = header.textures[1]
+assert(detailsLogo.shown and detailsLogo.file == logo.file and detailsLogo.point[2] == header)
+QuestMapFrame_ShowQuestDetails(502)
+adjacentBadge.shown = true
+Drain()
+assert(detailsLogo.shown and detailsLogo.point[2] == adjacentBadge and detailsLogo.point[3] == "LEFT")
+assert(adjacentBadge.shown and #header.textures == 1)
+adjacentBadge.shown = false
+details:OnShow()
+Drain()
+assert(detailsLogo.point[2] == header)
+QuestMapFrame_ShowQuestDetails(501)
+Drain()
+assert(not detailsLogo.shown, "Reusing the details panel for an unknown quest clears the logo")
+QuestMapFrame_ShowQuestDetails(502)
+Drain()
+profile.enableAddon = false
+journal:QueueRefresh()
+Drain()
+assert(not detailsLogo.shown, "A settings change refreshes details while the list is hidden")
+profile.enableAddon = true
+journal:QueueRefresh()
+Drain()
+assert(detailsLogo.shown)
+visible, detailsVisible = true, false
+details:OnHide()
+assert(not detailsLogo.shown)
 
 Receive(515)
 QuestLogQuests_Update(515)
+Drain()
 assert(Hover(row) == "Native quest title" and not row.textures[1].shown and not row.textures[2].shown)
 assert(APR:ActivateRoute("second"))
 Drain()
@@ -173,12 +254,13 @@ QuestLogQuests_Update(521)
 Receive(521)
 Drain()
 assert(Hover(row) == "Native quest title|Outside provenance")
-assert(not row.textures[1].shown and row.textures[2].width == 10)
+local outsideMarker = row.textures[3]
+assert(not row.textures[1].shown and not logo.shown and outsideMarker.shown and outsideMarker.width == 10)
 APR.RouteQuestStepList.new = { steps = { { Done = { 521 } } } }
 APR._routeLookupRevision = 1
 messages.APR_Route_Catalog_Update()
 Drain()
-assert(Hover(row) == "Native quest title" and not row.textures[2].shown)
+assert(Hover(row) == "Native quest title" and not outsideMarker.shown)
 
 current, immediate = 510, false
 APR:AcceptQuest()
