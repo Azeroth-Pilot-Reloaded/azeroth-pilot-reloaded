@@ -2101,6 +2101,64 @@ local function dryOutdoor(tile, node)
     return tile.bits[node] < 32 and (tile.class[node] or 0) % 8 < 4
 end
 
+-- Look for daylight on the directed walking graph, starting on the given
+-- storey. A surface directly above the player is not necessarily reachable.
+function runtime.FindOutdoorSurface(map, from, accept)
+    local st = G.State(map)
+    local key, cell = G.locate(st, from.x, from.y)
+    local tile = key and G.grid(st, key)
+    local source = tile and G.endpoint(st, tile, cell, from.z, from.x, from.y)
+    if not source then return end
+
+    local queue, best, nodes, tiles = {}, {}, {}, { [key] = tile }
+    local function add(k, t, node, cost)
+        local id = k * 4294967296 + node
+        if cost <= 400 and (not best[id] or cost < best[id]) then
+            best[id], nodes[id] = cost, { key = k, tile = t, node = node }
+            push(queue, id, cost)
+        end
+    end
+    add(key, tile, source, 0)
+    local checked = 0
+    while #queue > 0 and checked < 16000 do
+        work()
+        local id, cost = pop(queue)
+        if cost == best[id] then
+            local current = nodes[id]
+            local k, t, u = current.key, current.tile, current.node
+            local x, y = G.position(st, k, t.cell[u] or u)
+            checked = checked + 1
+            if cost > 0 and dryOutdoor(t, u) then
+                local result, done = accept({ x = x, y = y, z = G.centerHeight(t, u) })
+                if result or done then return result end
+            end
+            for d = 1, 8 do
+                work()
+                local j, c = G.locate(st, x + dx[d] * st.unit, y + dy[d] * st.unit)
+                if j and (j == k or d <= 4) then
+                    local dest = tiles[j]
+                    if dest == nil then
+                        dest = G.grid(st, j) or false
+                        tiles[j] = dest
+                    end
+                    if dest then
+                        local layers = dest.layers[c]
+                        local yards = d <= 4 and st.unit or st.unit * sqrt(2)
+                        for i = 0, layers and #layers or 0 do
+                            work()
+                            local v = i == 0 and c or layers[i]
+                            if dest.z[v] and (j == k and canStep(t, u, v, d, st.c)
+                                or j ~= k and crossesPage(st, k, t, u, j, dest, v, tiles)) then
+                                add(j, dest, v, cost + yards)
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
 local function heightTolerance(tile, node)
     return dryOutdoor(tile, node) and not tile.cell[node] and not tile.layers[node] and outdoorHeightTolerance or 1
 end

@@ -148,7 +148,7 @@ APR.NavigationConstants = {
             PLAYER_MOUNT_DISPLAY_CHANGED = true,
             world_transition = true,
         },
-        CONTROLLER_REVISION = 29,
+        CONTROLLER_REVISION = 30,
         ARRIVAL_POLL_SECONDS = 0.5,
         SERVICE_ORIGIN_POLL_SECONDS = 0.05,
         RETRY_DATA_SECONDS = 2,

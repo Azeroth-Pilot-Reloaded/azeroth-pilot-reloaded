@@ -168,7 +168,8 @@ function nav:HasPlanningInputsChanged(position, verifiedWalkingCandidate)
     if not position then return true end
     local active = self:IsNavigating() and self:GetActiveStep()
     local flight = active and active.path and active.path.flight
-    if inputs.flightAirborne ~= nil and (active and active.kind == "walk" or not active and self.search) then
+    if inputs.flightAirborne ~= nil
+        and (active and active.kind == "walk" or not active and (self.search or self.state == "ready")) then
         local flyable = self:CanFlyHere()
         if flight and not flyable then return true end
         local landing = flight and active.to or self.destination
@@ -268,10 +269,10 @@ function nav:HasPlanningInputsChanged(position, verifiedWalkingCandidate)
     if
         HasWalkingPath(step)
         and not self.walkingPrefix
-        and not self.travelPrefix
+        and (not self.travelPrefix or step.indoorExit)
         and data
         and data.CanWalk
-        and data:CanWalk(position, step.to) == true
+        and data:CanWalk(position, step.indoorExit and step.from or step.to) == true
     then
         local follow = step.walkingFollow
         if
@@ -316,26 +317,33 @@ function nav:RefreshStalePlanningInputs()
     if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
     local hadGuidance = inputs and self:IsObjectiveCurrent(inputs) and (inputs.hadGuidance or self:IsNavigating())
     local active = self:GetActiveStep()
-    if hadGuidance and HasWalkingPath(active) and inputs.geometryRevision == APR.navigationGeometryRevision then
+    -- An airborne position cannot prove a ground join. The published route
+    -- can still guide while a new candidate uses the airborne origin.
+    local keepGuidance = position and inputs and inputs.position
+        and position.instanceID == inputs.position.instanceID
+        and inputs.geometryRevision == APR.navigationGeometryRevision
+        and (inputs.flightAirborne == false or inputs.keepTakeoffGuidance)
+        and self:IsAirborne()
+        and (self:IsDirectRouteValid(position) or hadGuidance and active and active.kind == "walk" and self:IsItineraryValid())
+    if not keepGuidance and hadGuidance and HasWalkingPath(active)
+        and inputs.geometryRevision == APR.navigationGeometryRevision then
         local provider = WalkingProvider()
         local nextPoint = self:GetGuidanceTarget()
         local observed = WalkingPosition(position, provider, active)
         local join = active.walkingFollow and active.walkingFollow.aim and "outdoor" or true
-        if
-            provider
+        keepGuidance = provider
             and provider.CanFollowWalkingSegment
             and WalkingAccessReached(observed, nextPoint, nil, provider)
             and provider:CanFollowWalkingSegment(observed, nextPoint, join) == true
             and self:IsItineraryValid()
-        then
-            if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
-            self:DiscardCandidate("planning_inputs_changed")
-            self:ForceRefresh("planning_inputs_changed")
-            self:RequestUpdate()
-            return
-        end
     end
     if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
+    if keepGuidance then
+        self:DiscardCandidate("planning_inputs_changed")
+        self:ForceRefresh("planning_inputs_changed")
+        self:RequestUpdate()
+        return
+    end
     self:Cancel("replan", retained ~= nil)
     if inputs then inputs.hadGuidance = hadGuidance or nil end
     self._routeInputs, self.context, self._routedStepContext = inputs, context, context

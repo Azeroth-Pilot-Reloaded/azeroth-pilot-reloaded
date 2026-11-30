@@ -1,7 +1,7 @@
 -- Project endpoints into world coordinates and identify their access regions.
 -- A shared position alone does not permit walking through a required entrance.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("geography", 25) then return end
+if not Lib:BeginModule("geography", 26) then return end
 local Instance = Lib.Instance
 -- These defaults are read-only, including CheckRequirements' character input.
 -- Reuse them across walking checks and retries of unavailable map ancestry.
@@ -352,6 +352,20 @@ function Instance:IsSameAccessRegion(from, to)
     if self:GetLocationAccessKey(from) ~= self:GetLocationAccessKey(to) or from.floor ~= to.floor then return false end
     local source, target = self:GetPositionRegion(from), self:GetPositionRegion(to)
     return source ~= nil and source == target
+end
+
+function Instance:GetExteriorWalkingMap(position)
+    local mapID = position.uiMapID
+    for _ = 1, 50 do
+        local info = self:GetMapAncestryInfo(mapID)
+        if not info or (info.mapType ~= 4 and info.mapType ~= 5) then break end
+        local parent = info.parentMapID
+        if not parent or parent == 0 then break end
+        local world = self:GetMapWorldInstanceID(parent)
+        if world and world ~= position.instanceID then break end
+        mapID = parent
+    end
+    return mapID
 end
 
 function Instance:CanWalk(from, to)

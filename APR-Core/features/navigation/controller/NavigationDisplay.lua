@@ -503,6 +503,7 @@ end--[[APR_DIAG]]; nav.UpdateInstanceExitApproach = APRTrace("APR-Core/features/
 
 function nav:SearchFailed(blockers, missingCoverage)
     local unresolvedSurface = self.search and self.search.unresolvedSurface
+    local exitPreview = self.search and self.search.exitPreview
     local surfaceOnly = unresolvedSurface and not self.search.otherDataPending
     local unresolvedStart = unresolvedSurface and self.search.unresolvedStartSurface
     self:CancelLocalPath()
@@ -569,6 +570,7 @@ function nav:SearchFailed(blockers, missingCoverage)
         self.reason = "terrain_coverage"
     elseif surfaceOnly and state == "waiting_data" then
         self.reason = unresolvedStart and "terrain_origin" or "terrain_destination"
+        if exitPreview then self.walkingPreview = { exitPreview } end
     end
     self._routeInputs, self.retainedArrow = inputs, retainedArrow
     self._directBaselinePending = baselinePending

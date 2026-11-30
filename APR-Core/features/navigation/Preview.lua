@@ -197,9 +197,12 @@ function Preview:Build(guidance, step, index, steps, cursor)
                     bend.kind = "walk"
                     bend.breakBefore = entry.breakBefore and pathIndex == 1 or nil
                     bend.estimated = entry.estimated
+                    bend.exitPreview = entry.exitPrefix and entry.estimated or nil
                     bend.walkStep = entry
                     bend.arrival = nil
-                    bend.uiMapID = bend.uiMapID or entry.uiMapID
+                    -- A continuous exit ends on the parent map. Project the whole
+                    -- line from the indoor map so its edge can be clipped there too.
+                    bend.uiMapID = entry.exitPrefix and entry.path[1].uiMapID or bend.uiMapID or entry.uiMapID
                     bend.terrainBend = entry.estimated or pathIndex < #entry.path
                     append(points, bend)
                 end
@@ -236,6 +239,7 @@ function Preview:Build(guidance, step, index, steps, cursor)
             -- Render the pin during planning too. A line to it requires a
             -- published itinerary whose final point reaches the destination.
             nextPoint.breakBefore = not last
+                or last.estimated
                 or last.instanceID ~= nextPoint.instanceID
                 or last.Coord.x ~= nextPoint.Coord.x
                 or last.Coord.y ~= nextPoint.Coord.y
@@ -260,7 +264,7 @@ function Preview:GetPoints()
     if
         not APR.ActiveRoute
         and not (APR.Services and APR.Services.active)
-        and not (navigation and navigation.queue and #navigation.queue > 0)
+        and not (navigation and (navigation.walkingPreview or navigation.queue and #navigation.queue > 0))
         and not (navigation and navigation.GetPreview and not navigation.queue)
     then
         return Constants.emptyPublishedPoints

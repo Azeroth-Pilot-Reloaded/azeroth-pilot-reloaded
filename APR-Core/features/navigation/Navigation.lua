@@ -235,11 +235,16 @@ end--[[APR_DIAG]]; MapIncludes = APRTrace("APR-Core/features/navigation/Navigati
 
 local function TargetMapReached(position, target)
     if not target.uiMapID or MapIncludes(position.uiMapID, target.uiMapID) then return true, false end
+    local data = APR.NavigationData
+    if target.phaseAgnostic and data and data.GetSharedPhaseMapID then
+        local surface = data:GetSharedPhaseMapID(target.uiMapID)
+        if surface and surface == data:GetSharedPhaseMapID(position.uiMapID)
+            and data:IsSameAccessRegion(position, target) then return true, false end
+    end
     -- After loading, native map data can expose a continent before its city.
     -- A parent relationship alone is insufficient: the real provider must
     -- also prove unobstructed access in this world/floor/phase. Callers still
     -- require proximity to the destination before accepting an arrival.
-    local data = APR.NavigationData
     if
         MapIncludes(target.uiMapID, position.uiMapID)
         and data

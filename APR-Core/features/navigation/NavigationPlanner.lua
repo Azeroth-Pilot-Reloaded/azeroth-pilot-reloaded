@@ -29,9 +29,14 @@ local function ProviderJob(provider, context)
 end--[[APR_DIAG]]; ProviderJob = APRTrace("APR-Core/features/navigation/NavigationPlanner.lua:20:ProviderJob#2", ProviderJob)--[[/APR_DIAG]]
 
 function Planner:Create(request)
+    local provider = request.walkingProvider
+    local exit = request.previewBuildingExit and provider and provider.CreateExitJob
+        and provider:CreateExitJob(request.start, request.goal, request)
     return setmetatable({
         request = request,
-        phase = request.waypointLeg and "waypoint_leg"
+        active = exit or nil,
+        phase = exit and "building_exit"
+            or request.waypointLeg and "waypoint_leg"
             or request.waypointResume and not next(request.waypointResume.connections) and "restore_waypoint"
             or not request.walkingProvider and request.preferZoneAccess and request.data.CreateZoneRoute and "zone"
             or "prepare",
@@ -185,7 +190,9 @@ function Job:BeginSearch(approachRadius, accessEdges, accessGoal, previewRoute, 
     local request = self.request
     self.phase = accessGoal and "access_proof" or "search"
     local exact = not accessGoal or accessGoal == request.goal
-    if previewRoute then
+    local departure = self.intercontinentalProof ~= nil
+    if previewRoute and (not self.transitWalkingEvidence
+        or self.transitWalkingEvidence.approachRadius ~= approachRadius) then
         -- The reduced and complete graphs share their walking context.
         -- A retry with a different arrival radius cannot use its proofs.
         self.transitWalkingEvidence = { approachRadius = approachRadius, rows = {}, count = 0, points = 0 }
@@ -201,6 +208,7 @@ function Job:BeginSearch(approachRadius, accessEdges, accessGoal, previewRoute, 
         walkingProvider = request.walkingProvider,
         provenTimeUpperBound = not accessEdges and self.completePreview and self.completePreview.scoredSeconds or nil,
         allowIncumbent = not accessEdges and request.allowIncumbent and not self.waypointLeg,
+        directWalkingLegs = not accessEdges and request.directWalkingLegs,
         flight = request.flight,
         walkingGoal = accessGoal or request.walkingGoal,
         walkingGoalRange = exact and request.walkingGoalRange or nil,
@@ -209,9 +217,13 @@ function Job:BeginSearch(approachRadius, accessEdges, accessGoal, previewRoute, 
         walkingGoalXY = exact and request.walkingGoalXY or nil,
         previewWalking = request.previewWalking,
         previewEntryWalk = request.previewEntryWalk and not self.entryWalkPreview,
+        previewDeparture = departure and not self.entryWalkPreview,
         previewRoute = previewRoute,
-        requireCompleteProof = canWalk ~= nil and accessGoal == request.goal or self.completePreview ~= nil,
-        walkingEvidence = exact and evidence and evidence.approachRadius == approachRadius and evidence or nil,
+        requireCompleteProof = (exact or departure)
+            and (canWalk ~= nil or previewRoute and request.compareTravelPreview)
+            or self.completePreview ~= nil,
+        walkingEvidence = (exact or departure)
+            and evidence and evidence.approachRadius == approachRadius and evidence or nil,
         protectWalkingCoverage = request.protectWalkingCoverage,
         walkingOrigin = request.walkingOrigin,
         walkingOriginCorridor = request.walkingOriginCorridor,
@@ -222,7 +234,7 @@ function Job:BeginSearch(approachRadius, accessEdges, accessGoal, previewRoute, 
         edgeGroups = accessEdges and { accessEdges } or { self.catalogueEdges, self.taxiEdges },
         canWalk = canWalk or request.canWalk,
         walkingRegionFor = request.walkingRegionFor,
-        walkingIsTransitive = request.walkingIsTransitive,
+        walkingIsTransitive = canWalk == nil and request.walkingIsTransitive,
         waitingData = self.waitingData,
     }
     if request.serviceTravel and not accessGoal then
@@ -327,6 +339,9 @@ function Job:Cancel()
     if self.status == "planning" then self.status = "cancelled" end
     if self.active and self.active.Cancel then self.active:Cancel() end
     self.entryWalkPreview, self.accessPreview, self.accessFallback, self.completePreview = nil, nil, nil, nil
+    self.accessEstimateDeadline = nil
+    self.intercontinentalProof = nil
+    self.buildingExitFallback = nil
     self.transitGroups, self.bestTransitGroup = nil, nil
     self.active, self.catalogueEdges, self.taxiEdges, self.diagnosticSegments, self.blockers = nil, nil, nil, nil, nil
 end--[[APR_DIAG]]; Job.Cancel = APRTrace("APR-Core/features/navigation/NavigationPlanner.lua:309:Job:Cancel#13", Job.Cancel)--[[/APR_DIAG]]

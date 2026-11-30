@@ -206,7 +206,7 @@ assert(
 do
     local function point(x, map) return { x = x, y = 0, instanceID = 1, uiMapID = map } end
     local start, boarding, goal = point(0, 1), point(10, 1), point(1000, 2)
-    local ferry = { kind = "boat", from = boarding, to = point(900, 2), seconds = 10 }
+    local ferry = { kind = "boat", from = boarding, to = point(900, 2), seconds = 10, instruction = "Board the test ferry" }
     local edges = {
         { kind = "boat", from = boarding, to = point(999, 3), seconds = 1 },
         { kind = "boat", from = boarding, to = point(999, 2), seconds = 200 },
@@ -219,7 +219,9 @@ do
         data = { CreateEdgeBuild = function() return Work("catalogue", edges) end },
         walkingProvider = { CreatePathJob = function(_, from, to)
             assert(from == start and to == boarding)
-            return Work("access", { path = { from, to }, seconds = 1, yards = 10 })
+            local job = Work("access", { path = { from, to }, seconds = 1, yards = 10 })
+            job.walkingPreview = {{path = { from, point(5, 1) }}}
+            return job
         end },
         taxiData = { CreateEdgeBuild = function() return Work("taxi", {}) end },
         engine = { CreateSearch = function(_, options)
@@ -228,11 +230,63 @@ do
         end },
         prepareSegment = function(segment) return segment end,
     })
+    local sawApproach
     for _ = 1, 100 do
         if plan:Step(64, 1) == "ready" then break end
+        if plan.phase == "transport" and plan.walkingPreview then
+            sawApproach = true
+            assert(plan.walkingPreview.instruction == ferry.instruction, "The first boarding path names the selected ferry")
+        end
     end
-    assert(plan.status == "ready" and plan.travelPreview[1].path[2] == boarding and plan.travelPreview[2] == ferry,
+    assert(sawApproach and plan.status == "ready" and plan.travelPreview[1].path[2] == boarding and plan.travelPreview[2] == ferry,
         "Early guidance uses a proven boarding path and a competitive transport to the requested map")
+end
+
+do
+    local engine = dofile("tests/lua/navigation_engine_fixture.lua").Engine
+    local function point(x, map) return { x = x, y = 0, z = 0, instanceID = 1, region = "outside", uiMapID = map } end
+    local start, bend, entrance = point(0, 1), point(6, 1), point(14, 1)
+    local landing, goal = point(30, 2), point(44, 2)
+    local portal = { id = "portal", kind = "portal", from = entrance, to = landing, seconds = 3,
+        instructionDeferred = true, instructionKey = "TEST_PORTAL" }
+    local instruction, resolutions = "Use the portal to the test harbor", 0
+    local terrain = { proveCandidatePaths = true, RequiresWalkingProof = function() return true end }
+    function terrain:CreatePathJob(from, to, context)
+        return { Step = function(pathJob)
+            if from == start and to == entrance and context.previewDeparture and not pathJob.walkingPreview then
+                pathJob.walkingPreview = {{path = { from, bend }}}
+                return "planning"
+            end
+            return "ready", { path = { from, to }, seconds = 2 }
+        end }
+    end
+    local plan = APR.NavigationPlanner:Create({
+        start = start, goal = goal, walkSpeed = 7, walkingSpeedCeiling = 7, budget = 0,
+        previewEntryWalk = true, batchTerrainWork = true, walkingProvider = terrain, engine = engine,
+        canWalk = function(from, to) return from.uiMapID == to.uiMapID end,
+        data = {
+            CreateEdgeBuild = function() return Work("catalogue", { portal }) end,
+            GetEdgeInstruction = function(_, edge)
+                assert(edge.id == portal.id and edge.instructionKey == "TEST_PORTAL")
+                resolutions = resolutions + 1
+                return instruction
+            end,
+        },
+        taxiData = { CreateEdgeBuild = function() return Work("taxi", {}) end },
+        prepareSegment = function(segment) return segment end,
+    })
+    local sawBend, sawEntrance
+    for _ = 1, 500 do
+        if plan:Step(1, 1) ~= "planning" then break end
+        local preview = plan.entryWalkPreview
+        if preview then
+            assert(preview.instruction == instruction, "The preview carries the localized action while the route is pending")
+            sawBend = sawBend or preview[1].path[2] == bend
+            sawEntrance = sawEntrance or preview[1].path[2] == entrance
+        end
+    end
+    assert(sawBend and sawEntrance and plan.status == "ready", "The action survives both stages of the portal approach")
+    assert(resolutions == 1 and portal.instructionDeferred, "Resolve the selected action once without changing the catalogue")
 end
 
 do

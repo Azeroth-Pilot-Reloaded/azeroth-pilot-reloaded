@@ -82,7 +82,7 @@ local function WalkingPosition(position, provider, step)
     return position
 end--[[APR_DIAG]]; WalkingPosition = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:52:WalkingPosition#3", WalkingPosition)--[[/APR_DIAG]]
 
-function nav:ObserveWalkingPosition(position, provider)
+function nav:ObserveWalkingPosition(position, provider, landing)
     local observation = self.walkingObservation
     if self.worldLoading or not (position and provider and provider.GetWalkingObservationHeight) then
         self.walkingObservation = nil
@@ -114,6 +114,12 @@ function nav:ObserveWalkingPosition(position, provider)
         then
             previous, moved = observation.position, distance > 0
         end
+    end
+    if indoors and landing and landing.indoors == true and landing.z ~= nil and SameAccess(position, landing)
+        and Distance(position, landing) <= Constants.LANDING_HEIGHT_REUSE_YARDS then
+        -- A confirmed transport landing supplies the prior floor. The
+        -- provider must still prove continuity to the observed coordinates.
+        previous, moved = landing, true
     end
     local height = position.z
     if height == nil then

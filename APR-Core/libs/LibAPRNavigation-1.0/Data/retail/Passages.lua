@@ -1,4 +1,9 @@
 -- Declarative travel data. Names are resolved through the game client.
+local function PortalRoomFloor(x, y, z, junction)
+    return { space = "world", uiMapID = 85, instanceID = 1, x = x, y = y, z = z,
+        indoors = true, noAutoconnect = not junction or nil }
+end
+
 LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
     connections = {
         {
@@ -26,8 +31,8 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
                 x = 5949.6, y = -12070, z = 139.53, indoors = false },
         },
         {
-            -- Both directions follow the upper portal-room corridor to open air
-            -- on 12.1.5. The lower portal room has a separate floor.
+            -- The upper corridor reaches open air beside the city wall. The
+            -- path and takeoff use the exposed street below the wall walkway.
             id = "walk-orgrimmar-portal-room-exit",
             kind = "walk",
             bidirectional = true,
@@ -35,7 +40,7 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
             from = { space = "world", uiMapID = 85, instanceID = 1,
                 x = 1463.6999511719, y = -4479.8999023438, z = 20.00370025635, indoors = true },
             to = { space = "world", uiMapID = 85, instanceID = 1,
-                x = 1551, y = -4365, z = 17.507551880031823, indoors = false },
+                x = 1539, y = -4377, z = 18, indoors = false },
         },
         {
             -- The arrival and return portal are on the same upper floor.
@@ -48,6 +53,80 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
                 x = 1445.2099609375, y = -4499.5600585938, z = 18.30669975281, indoors = true },
             to = { space = "world", uiMapID = 85, instanceID = 1,
                 x = 1463.6999511719, y = -4479.8999023438, z = 20.00370025635, indoors = true },
+        },
+        -- The stairs to the lower portal room wrap around the upper hall.
+        -- Split the overlapping floors at the turns observed in the WMO.
+        {
+            id = "passage-orgrimmar-portal-room-stair-entry",
+            kind = "passage",
+            bidirectional = true,
+            from = PortalRoomFloor(1436.458, -4476.042, 18.7502, true),
+            to = PortalRoomFloor(1440.625, -4476.042, 21.294),
+            seconds = 2, arrivalRadius = 3, arrivalZTolerance = 2,
+        },
+        {
+            id = "passage-orgrimmar-portal-room-side-corridor",
+            kind = "passage",
+            bidirectional = true,
+            from = PortalRoomFloor(1440.625, -4476.042, 21.294),
+            to = PortalRoomFloor(1440.625, -4465.625, 20.275),
+            seconds = 2, arrivalRadius = 3, arrivalZTolerance = 2,
+        },
+        {
+            id = "passage-orgrimmar-portal-room-stair-landing",
+            kind = "passage",
+            bidirectional = true,
+            from = PortalRoomFloor(1440.625, -4465.625, 20.275),
+            to = PortalRoomFloor(1448.958, -4457.292, 18.7677),
+            seconds = 2, arrivalRadius = 3, arrivalZTolerance = 2,
+        },
+        {
+            id = "passage-orgrimmar-portal-room-upper-landing",
+            kind = "passage",
+            bidirectional = true,
+            from = PortalRoomFloor(1448.958, -4457.292, 18.7677),
+            to = PortalRoomFloor(1456, -4454, 18.9165),
+            seconds = 1.5, arrivalRadius = 3, arrivalZTolerance = 2,
+        },
+        {
+            id = "passage-orgrimmar-portal-room-stair-turn",
+            kind = "passage",
+            bidirectional = true,
+            from = PortalRoomFloor(1456, -4454, 18.9165),
+            to = PortalRoomFloor(1457.292, -4457.292, 16.7175),
+            seconds = 1, arrivalRadius = 3, arrivalZTolerance = 2,
+        },
+        {
+            id = "passage-orgrimmar-portal-room-stair-descent",
+            kind = "passage",
+            bidirectional = true,
+            from = PortalRoomFloor(1457.292, -4457.292, 16.7175),
+            to = PortalRoomFloor(1465.625, -4461.458, 11.2774, true),
+            seconds = 2, arrivalRadius = 3, arrivalZTolerance = 2,
+        },
+        {
+            -- The Orgrimmar portal is below the covered walk. The open end
+            -- of the ramp lets a rider land before following the ground leg.
+            id = "walk-silvermoon-orgrimmar-portal-approach",
+            kind = "walk",
+            bidirectional = true,
+            costMode = "ground",
+            from = { space = "world", uiMapID = 2393, instanceID = 0,
+                x = 8531.25, y = -4831.25, z = 46, indoors = false },
+            to = { space = "world", uiMapID = 2393, instanceID = 0,
+                x = 8552.400390625, y = -4800, z = 45.8643989563, indoors = true },
+        },
+        {
+            -- The portal lands under the rock. Use the exposed floor beyond
+            -- the mouth for takeoff, where there is no higher surface above it.
+            id = "walk-caverns-of-time-portal-exit",
+            kind = "walk",
+            bidirectional = true,
+            costMode = "ground",
+            from = { space = "world", uiMapID = 74, instanceID = 1,
+                x = -8164.7998046875, y = -4768.5, z = 34.29999923706, indoors = true },
+            to = { space = "world", uiMapID = 71, instanceID = 1,
+                x = -8168.12, y = -4744.38, z = 33.62, indoors = false },
         },
         -- Surface courtyard, corridor and elevator are distinct mandatory legs.
         {
@@ -2665,4 +2744,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
             costMode = "ground",
         },
     },
-}, 36)
+}, 39)

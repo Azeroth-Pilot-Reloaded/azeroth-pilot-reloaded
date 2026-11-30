@@ -2,7 +2,7 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
 local Runtime = Lib._TerrainNamespace
 Lib._TerrainNamespace = nil
-if not Runtime or not Lib:BeginModule("Terrain", 29) then return end
+if not Runtime or not Lib:BeginModule("Terrain", 31) then return end
 local Grid = Runtime.PathGrid
 local Work = Runtime.Work
 local maps, providers = {}, setmetatable({}, { __mode = "kv" })
@@ -237,7 +237,19 @@ function Provider:GetWalkingObservationHeight(point, previous)
     if height ~= nil then return height end
     if Position(previous) and Finite(previous.z) and previous.instanceID == point.instanceID
         and TerrainMap(previous, phase) == map then
-        return Runtime.ContinueWalkingHeight(point, previous, map)
+        height = Runtime.ContinueWalkingHeight(point, previous, map)
+        if height ~= nil or point.indoors ~= true then return height end
+        local st = Grid.State(map)
+        if not st then return end
+        local _, fromFine = Grid.surfacePage(st, previous.x, previous.y, false)
+        local _, toFine = Grid.surfacePage(st, point.x, point.y, false)
+        if fromFine or toFine then return end
+        for _, z in ipairs(ObservedFloors(st, point, false)) do
+            local clear = Runtime.Sight(map, previous.x, previous.y, previous.z, point.x, point.y, z, nil, nil, true)
+            if clear == nil or clear and height ~= nil then return end
+            if clear then height = z end
+        end
+        return height
     end
 end
 
@@ -1643,7 +1655,9 @@ local function Run(job)
     end
     if not job.targets then
         local flight = job.context.flight
-        if job.context.previewDeparture and not (flight and flight.canFly(from, job.to))
+        local groundedDeparture = job.context.previewGroundedDeparture
+            and not (flight and job.from == flight.origin and flight.airborne)
+        if job.context.previewDeparture and (groundedDeparture or not (flight and flight.canFly(from, job.to)))
             and (not job.phase or Position(job.to) and TerrainMap(job.to, job.phase) == map) then
             job.walkMap = map
             PreviewDeparture(job, from, entry)
@@ -1709,6 +1723,7 @@ local function NewJob(owner, from, to, targets, context)
         walkingPartialGoal = context.walkingPartialGoal,
         walkingOrigin = context.walkingOrigin, previewWalking = context.previewWalking,
         previewDeparture = context.previewDeparture == true,
+        previewGroundedDeparture = context.previewGroundedDeparture == true,
         faction = context.faction, style = context.style, waterWalking = context.waterWalking, walkSpeed = context.walkSpeed,
         walkSpeedFor = context.walkSpeedFor, walkSpeedAt = context.walkSpeedAt, quick = context.quick,
         flight = owner.profile == "retail" and context.flight or nil, flightEntrances = context.flightEntrances }
@@ -1740,6 +1755,124 @@ end
 
 function Provider:CreatePathJob(from, to, context)
     return NewJob(self.owner, from, to, nil, context)
+end
+
+local function SharedExitApproach(job, st, map, from, route)
+    local best, target, distance, sampled = 5, nil, 0, {}
+    local path = route.path
+    for i = 2, #path do
+        local a, b = path[i - 1], path[i]
+        local dx, dy = b.x - a.x, b.y - a.y
+        local length = math.sqrt(dx * dx + dy * dy)
+        local samples = math.max(1, math.ceil(length / math.min(st.unit, 2)))
+        for sample = 1, samples do
+            Work()
+            local fraction = sample / samples
+            local progress = distance + length * fraction
+            if progress > 35 then break end
+            local x, y = a.x + dx * fraction, a.y + dy * fraction
+            for ix = -1, 1 do
+                for iy = -1, 1 do
+                    Work()
+                    local key, cell = Grid.locate(st, x + ix * st.unit, y + iy * st.unit)
+                    local id = key and key * st.c ^ 2 + cell
+                    local score = progress - st.unit * math.sqrt(ix * ix + iy * iy)
+                    if id and score > best and sampled[id] == nil then
+                        local px, py = Grid.position(st, key, cell)
+                        local point = Copy(from)
+                        point.x, point.y = px, py
+                        local yards = SharedFloorChord(map, from, point, job.context.faction, true)
+                        sampled[id] = yards or false
+                    end
+                    if id and score > best and sampled[id] and sampled[id] > 5 then
+                        best, target = score, { key = key, cell = cell, yards = sampled[id] }
+                    end
+                end
+            end
+        end
+        distance = distance + length
+        if distance >= 35 then break end
+    end
+    if not target then return end
+    local finish = Copy(from)
+    finish.x, finish.y = Grid.position(st, target.key, target.cell)
+    finish.sharedFloorChord = true
+    return { path = { from, finish }, yards = target.yards,
+        seconds = target.yards / Speed(job.context, from, finish) }
+end
+
+local function RunExit(job)
+    local from, goal = job.from, job.to
+    local owner = job.owner
+    job.context.faction = job.context.faction or WalkingFaction(owner)
+    job.phase = SelectPhase(owner, from, job.context.faction)
+    local map = TerrainMap(from, job.phase)
+    local entry = maps[map]
+    if not entry or not (entry.validated or Whole(entry.data)) then return "unavailable" end
+    entry.validated, job.walkMap = true, map
+    local st = Grid.State(map)
+    if not st then return "unavailable" end
+    local outdoorMap = owner:GetExteriorWalkingMap(from)
+    if goal.indoors ~= false and goal.instanceID == from.instanceID
+        and (owner:IsSameAccessRegion(from, goal)
+            or owner:GetExteriorWalkingMap(goal) == outdoorMap and (goal.x - from.x)^2 + (goal.y - from.y)^2 <= 400^2)
+    then
+        local indoorGoal = Copy(goal)
+        indoorGoal.indoors = true
+        if goal.indoors == true then return "no_path" end
+        for _, z in ipairs(ObservedFloors(st, indoorGoal, true)) do
+            if goal.z == nil or math.abs(goal.z - z) <= st.data.zstep then return "no_path" end
+        end
+    end
+
+    local floors = from.z and { from.z } or ObservedFloors(st, from, true)
+    if #floors == 0 then return "unavailable" end
+    local route
+    for _, height in ipairs(floors) do
+        local source = Copy(from)
+        source.z = height
+        local attempts = 0
+        local candidate = Runtime.FindOutdoorSurface(map, source, function(point)
+            if attempts >= 8 then return nil, true end
+            attempts = attempts + 1
+            local finish = owner:NormalizeLocation({
+                instanceID = from.instanceID, uiMapID = outdoorMap, terrainPhase = from.terrainPhase,
+                x = point.x, y = point.y, z = point.z, indoors = false,
+            })
+            if not finish or not finish.region or finish.accessKey or not owner:CanWalk(finish, finish) then return end
+            if owner:RequiresJourneyCrossing(from, finish) then return end
+            local status, result = ExactRoute(job, source, finish)
+            if status == "ready" then return result end
+        end)
+        if candidate and (not route or candidate.seconds < route.seconds) then route = candidate end
+    end
+    if not route then return "no_path" end
+    -- Intermediate vertices belong to the observed side of the crossing.
+    -- The landing retains the exterior map for arrival and onward planning.
+    for i = 2, #route.path - 1 do
+        Work()
+        local point = route.path[i]
+        point.uiMapID, point.region, point.indoors = from.uiMapID, from.region, true
+    end
+    if #floors > 1 then
+        local approach = SharedExitApproach(job, st, map, from, route)
+        if approach then
+            approach.exitPreview = route.path
+            return "ready", approach
+        end
+        return "waiting_data", { exitPreview = route.path }
+    end
+    route.exterior = true
+    return "ready", route
+end
+
+function Provider:CreateExitJob(from, goal, context)
+    if not self.owner.GetExteriorWalkingMap or not Position(from) or not Position(goal) or from.indoors ~= true
+        or from.isInstance or from.accessKey or from.floor or from.noAutoconnect or not self:HasWalkingCoverage(from)
+    then return end
+    local job = NewJob(self.owner, from, goal, nil, context)
+    job.co = coroutine.create(RunExit)
+    return job
 end
 
 -- A declared same-world boundary is allowed at its own endpoints. Verify its

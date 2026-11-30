@@ -26,6 +26,7 @@ function nav:RunPlanningSearch(options)
     local walkingProvider = options.walkingProvider
     local keepPath = options.keepPath
     local keepDirect = options.keepDirect
+    local keepTakeoffGuidance = self._routeInputs and self._routeInputs.keepTakeoffGuidance
     local reuseItinerary = options.reuseItinerary
     local preferLocal = options.preferLocal
     local walkSpeed = options.walkSpeed
@@ -116,7 +117,7 @@ function nav:RunPlanningSearch(options)
             end
             previousSliceAt = now
         end
-        if self.localPathJob then
+        if self.localPathJob and job.phase ~= "building_exit" then
             local localJob = self.localPathJob
             local started = debugprofilestop and debugprofilestop()
             local localState, localResult = localJob:Step(operationLimit, milliseconds)
@@ -271,26 +272,29 @@ function nav:RunPlanningSearch(options)
             end
             self.waypointPendingLeg = nil
         end
-        if state ~= "cancelled" and (state ~= "ready" or job.waypointLeg and job.waypointLeg.transport) then
-            self:PublishTravelPrefix(job.travelPreview, job)
-            if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
-        end
-        if self.waypointPreview ~= job.waypointPreview then
-            self.waypointPreview = job.waypointPreview
-            if state == "planning" then self:Notify() end
-            if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
-        end
-        if state == "planning" and job.entryWalkPreview then
-            self:UpdateWalkingPreview(job.entryWalkPreview, job)
-            if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
-        elseif state == "planning" and job.phase == "transport" then
-            self:UpdateWalkingPreview(job.walkingPreview, job)
-            if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
-        elseif state == "planning" and job.phase == "search" and job.active and job.active.terrainJob then
-            self:UpdateWalkingPreview(job.active.terrainJob.walkingPreview, job)
-            if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
-        elseif state ~= "planning" then
-            self.walkingPreview = nil
+        -- During takeoff, the published route stays visible until a replacement is ready.
+        if not keepTakeoffGuidance then
+            if state ~= "cancelled" and (state ~= "ready" or job.waypointLeg and job.waypointLeg.transport) then
+                self:PublishTravelPrefix(job.travelPreview, job)
+                if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
+            end
+            if self.waypointPreview ~= job.waypointPreview then
+                self.waypointPreview = job.waypointPreview
+                if state == "planning" then self:Notify() end
+                if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
+            end
+            if state == "planning" and job.entryWalkPreview then
+                self:UpdateWalkingPreview(job.entryWalkPreview, job)
+                if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
+            elseif state == "planning" and job.phase == "transport" then
+                self:UpdateWalkingPreview(job.walkingPreview, job)
+                if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
+            elseif state == "planning" and job.phase == "search" and job.active and job.active.terrainJob then
+                self:UpdateWalkingPreview(job.active.terrainJob.walkingPreview, job)
+                if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
+            elseif state ~= "planning" then
+                self.walkingPreview = nil
+            end
         end
         if state ~= "planning" then
             self.lastPlanning = {
@@ -342,7 +346,18 @@ function nav:RunPlanningSearch(options)
         elseif state == "ready" then
             result = result or self.search:GetResult()
             local first = result and result.segments and result.segments[1]
-            if result and result.localWalk and not result.taxiDiscovery then
+            if result and result.exitPrefix then
+                self:PublishTravelPrefix(result.segments, job)
+                if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
+                if self.travelPrefix then
+                    self:CancelLocalPath()
+                    self.search, self._searchTimer, self.recomputeKeepingPath = nil, nil, nil
+                else
+                    -- The player may have moved off the proposed corridor.
+                    job.status, job.phase, job.result = "planning", "prepare", nil
+                    self._searchTimer = C_Timer.NewTimer(0, advance)
+                end
+            elseif result and result.localWalk and not result.taxiDiscovery then
                 self.search, self._searchTimer, self.recomputeKeepingPath = nil, nil, nil
                 self._localWalk = true
             elseif inputs.waitingForWalkingFloor and first and first.sourceFree then
@@ -380,5 +395,10 @@ function nav:RunPlanningSearch(options)
             APR.Arrow:SetCoord()
         end
     end
-    advance()
+    if generation ~= self.generation or not self.search then return end
+    if keepTakeoffGuidance then
+        self._searchTimer = C_Timer.NewTimer(Constants.PLANNING_SLICE_DELAY, advance)
+    else
+        advance()
+    end
 end--[[APR_DIAG]]; nav.RunPlanningSearch = APRTrace("APR-Core/features/navigation/controller/NavigationSearchLoop.lua:19:nav:RunPlanningSearch#1", nav.RunPlanningSearch)--[[/APR_DIAG]]

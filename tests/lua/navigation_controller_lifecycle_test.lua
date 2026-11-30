@@ -19,7 +19,8 @@ local function fixture()
     function InCombatLockdown() return t.combat end
     function UnitOnTaxi() return t.onTaxi end
     function GetMoney() return t.money end
-    function IsFlyableArea() return false end
+    function IsFlyableArea() return t.flyable == true end
+    function IsFlying() return t.airborne == true end
     function CreateVector2D(x, y) return { x = x, y = y } end
     function LibStub()
         return {
@@ -911,8 +912,13 @@ assert(
     "An access boundary invalidates the route proof while retaining its display during the replacement search"
 )
 
-local function directFixture()
+local function directFixture(profile)
     local case = fixture()
+    if profile == "retail" then
+        APR.NavigationData.profile, case.flyable = profile, true
+        function APR:GetGameVersion() return profile end
+        function IsIndoors() return false end
+    end
     local current = APR:GetCurrentStep()
     current.Zone, current.Coord.mapID, current.Coord.y = 2, 2, 3000
     current.Coord.x = 50
@@ -1053,6 +1059,90 @@ local function holdReplacement(case)
     case.nav:ForceRefresh()
     case.nav:Update()
 end
+
+t = fixture()
+APR.NavigationData.profile, t.flyable = "retail", true
+function APR:GetGameVersion() return "retail" end
+function IsIndoors() return false end
+local groundBend = { x = 200, y = 0, z = 0, instanceID = 0, uiMapID = 2 }
+local takeoffPosition = { x = 200, y = 0, z = 60, instanceID = 0, uiMapID = 2 }
+t.position.z = 0
+local provider = {
+    HasWalkingCoverage = function() return true end,
+    CanFollowWalkingSegment = function(_, from, to) return from.z == to.z end,
+}
+function APR.NavigationData:GetWalkingProvider() return provider end
+function APR.NavigationPlanner:Create(request)
+    local job = { request = request, slices = 0 }
+    if not t.airborne then
+        job.entryWalkPreview = { { path = { request.start, groundBend } } }
+    else
+        job.waypointPreview = { { path = { request.start, groundBend } } }
+    end
+    function job:Step()
+        self.slices = self.slices + 1
+        return "planning"
+    end
+    function job:Cancel() self.cancelled = true end
+    return job
+end
+t.nav:Update()
+local groundJob, groundTimer = t.nav.search, t.nav._searchTimer
+local groundQueue, groundStep, takeoffHides = t.nav.queue, t.nav:GetActiveStep(), t.arrowHides
+assert(t.nav:IsNavigating() and groundStep.path[2] == groundBend and t.nav:GetPreview()[1] == groundStep)
+t.airborne, t.position = true, takeoffPosition
+groundTimer.callback()
+assert(groundJob.cancelled and t.nav._stepCheckTimer and t.nav.queue == groundQueue and t.arrowHides == takeoffHides,
+    "Takeoff cancels only the ground search when its published corridor is still valid")
+t.nav:PollArrival()
+assert(t.nav:GetActiveStep() == groundStep, "Flying over the end of the ground corridor does not consume it")
+t.nav._stepCheckTimer.callback()
+local flightJob = t.nav.search
+assert(flightJob.request.flight.airborne and flightJob.slices == 0 and t.nav._searchTimer.delay > 0,
+    "The replacement starts from the airborne position and runs on a timer")
+groundTimer.callback()
+t.nav._searchTimer.callback()
+assert(t.nav.search == flightJob and flightJob.slices == 1 and t.nav:GetPreview()[1] == groundStep
+    and #t.nav:GetPreview() == 1 and t.arrowActive and t.arrowHides == takeoffHides,
+    "The old callback and the unfinished replacement cannot change the arrow or trace")
+function flightJob:Step() return "no_path" end
+t.nav._searchTimer.callback()
+assert(not t.nav.search and t.nav:GetActiveStep() == groundStep and t.arrowHides == takeoffHides,
+    "An unsuccessful airborne search leaves valid guidance displayed")
+
+t.nav:ForceRefresh()
+t.nav:Update()
+flightJob = t.nav.search
+local flightLanding = { x = 400, y = 80, z = 0, instanceID = 0, uiMapID = 2 }
+local flightPath = { t.position, flightLanding, flight = { yards = 225 } }
+function flightJob:Step()
+    return "ready", {
+        totalSeconds = 20,
+        segments = {
+            { kind = "walk", from = t.position, to = flightLanding, path = flightPath, seconds = 9 },
+            { kind = "portal", from = flightLanding, to = t.nav.destination, seconds = 11 },
+        },
+    }
+end
+t.nav._searchTimer.callback()
+assert(t.nav:IsNavigating() and t.nav:GetActiveStep().path == flightPath and t.nav:GetPreview()[1] ~= groundStep
+    and t.arrowActive and t.arrowHides == takeoffHides,
+    "The completed flight route replaces the ground guidance without hiding the arrow")
+
+t = directFixture("retail")
+takeoffHides = t.arrowHides
+assert(t.nav.state == "ready" and t.arrowActive and not t.nav.search)
+function APR.NavigationPlanner:Create(request)
+    return { request = request, Step = function() return "no_path" end }
+end
+t.airborne = true
+t.frame.scripts.OnUpdate(t.frame, 0.5)
+assert(t.nav._stepCheckTimer, "Takeoff is observed even after a direct ground plan has finished")
+t.nav._stepCheckTimer.callback()
+assert(t.nav.search.request.flight.airborne and t.nav.state == "ready" and t.arrowHides == takeoffHides)
+t.nav._searchTimer.callback()
+assert(not t.nav.search and t.nav.state == "ready" and t.arrowActive and t.arrowHides == takeoffHides,
+    "Direct guidance survives the background search and its failure")
 
 t = fixture()
 t.edges = {

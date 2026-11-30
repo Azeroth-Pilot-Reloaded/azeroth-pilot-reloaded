@@ -94,6 +94,8 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "items", {
             from = { dynamic = "player" },
             to = { space = "map", uiMapID = 2437, x = 0.3168, y = 0.2626 },
             actions = { { id = 252607, consumable = true, type = "item" } },
+            -- Save the single-use event item when the character owns the reusable key.
+            requirements = { notCondition = { toyID = 253629 } },
         },
         {
             id = "item-184500-bastion",
@@ -960,4 +962,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "items", {
             requirements = { faction = "Horde" },
         },
     },
-}, 33)
+}, 34)

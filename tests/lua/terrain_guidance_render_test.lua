@@ -410,4 +410,34 @@ do
     local first = nav:GetPreview()[1]
     assert(first.Coord.y == 65 and first.Coord.x == 0, "Map lines start with the same forward aim as the arrow")
 end
+do
+    px, py = 0, 0
+    local exit = {
+        path[1],
+        { x = 25, y = 40, instanceID = 0, uiMapID = 1 },
+        { x = 25, y = 80, instanceID = 0, uiMapID = 2 },
+    }
+    local fragment = {
+        kind = "walk", path = exit, pathCursor = 1, exitPrefix = true, estimated = true, breakBefore = true,
+    }
+    local leg = nav:PrepareGuidanceStep({
+        kind = "walk", from = path[1], to = path[2], path = { path[1], path[2] },
+        exitPrefix = true, exitPreview = fragment,
+    }, 1, 1, path[1])
+    nav.queue, nav.cursor, nav.travelPrefix = { leg }, 1, leg
+    nav:Notify()
+    local points = APR.navigationPreview:GetPoints()
+    assert(points[2].breakBefore and points[4].uiMapID == 1 and points[4].estimated)
+    assert(APR.Arrow.x == path[2].y and APR.Arrow.y == path[2].x)
+    for _, pool in ipairs({ APR.map.worldSegments, APR.map.minimapSegments }) do
+        assert(pool[1].line:IsShown() and not pool[1].guideContinuation)
+        assert(pool[2].line:IsShown() and pool[2].guideContinuation)
+        assert(pool[3].line:IsShown() and pool[3].guideContinuation)
+    end
+    assert(not APR.map.worldSegments[2].cap:IsShown(), "The optional exit is dashed")
+    nav:Cancel("step_changed")
+    nav:Notify()
+    assert(not APR.map.worldSegments[2].line:IsShown() and not APR.map.minimapSegments[2].line:IsShown(),
+        "Cancelling the objective clears its exit preview on both maps")
+end
 print("Terrain guidance render: shared polylines, pin retention, partial arrival, cancellation and exact transit passed")

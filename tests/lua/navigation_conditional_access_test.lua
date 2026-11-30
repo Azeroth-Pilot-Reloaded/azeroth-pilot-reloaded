@@ -13,6 +13,7 @@ local past = { phase = { group = "fixture", phase = "past" } }
 local data = fixture:Load({
     config = {
         AccessMapAliases = { [110] = 101 },
+        SharedPhaseMaps = { [101] = 101, [104] = 101 },
         IsolatedAreas = { [102] = "city", [103] = "remote" },
         PhaseGroups = {
             fixture = {
@@ -238,6 +239,46 @@ assert(data:CheckRequirements({ housingInitiative = { id = 7 } }, {}) == nil)
 for _, invalid in ipairs({ { phase = {} }, { holiday = false }, { housingInitiative = { id = -1 } } }) do
     assert(data:CheckRequirements(invalid, {}) == false)
 end
+
+-- Different artworks can project into different worlds while showing the same
+-- outdoor coordinates. A map pin can route to the surface before either phase
+-- is observed, while a phase-specific objective retains its requirements.
+data.config.MapRequirements[101] = past
+data:InvalidatePositionCache()
+data.env.mapToWorld = function(mapID, x, y) return mapID == 104 and 7 or 0, x * 1000, y * 1000 end
+fixture.currentMap = 105
+local outside = data:NormalizeLocation(point(105, 0, 0))
+local pastPin = data:ResolveMapWaypoint(101, 0.6, 0)
+local presentPin = data:ResolveMapWaypoint(104, 0.6, 0)
+assert(not data:CanWalk(outside, pastPin) and not data:CanWalk(outside, presentPin))
+
+function APR:NewModule() return {} end
+dofile("APR-Core/features/navigation/Constants.lua")
+assert(loadfile("APR-Core/features/navigation/Navigation.lua"))()
+local nav = APR.navigation
+nav.Cancel, nav.ForceRefresh, nav.Update = function() end, function() end, function() end
+APR.settings = { profile = { enableAddon = true } }
+dofile("APR-Core/features/navigation/Services.lua")
+assert(APR.Services:StartWaypoint(presentPin))
+local surface = APR.Services:GetStep().target
+assert(surface.instanceID == 0 and surface.uiMapID == 104 and surface.x == pastPin.x and surface.y == pastPin.y)
+assert(presentPin.instanceID == 7 and presentPin.phaseAgnostic == nil, "Normalizing a pin preserves the original projection")
+assert(data:CanWalk(outside, data:NormalizePhaseWaypoint(pastPin)) and data:CanWalk(outside, surface))
+assert(search(outside, surface, {}) == "ready", "An unobserved shared phase still permits direct travel")
+assert(data:NormalizePhaseWaypoint(city) == nil and not data:CanWalk(outside, city), "City access remains phased")
+APRNavigationCharacterSettings.waypoint.target = presentPin
+APR.Services.active, APR.Services.waypointRestored = nil, false
+assert(APR.Services:RestoreWaypoint())
+assert(APR.Services:GetStep().target.instanceID == 0, "Restored pins also use the shared outdoor world")
+presentPin.indoors = true
+assert(data:NormalizePhaseWaypoint(presentPin) == nil, "Outdoor map equivalence cannot grant access to an indoor target")
+
+local reached = nav._helpers.TargetMapReached
+local outdoorArrival = data:NormalizeLocation(point(101, surface.x, 0))
+assert(reached(outdoorArrival, surface), "Arrival accepts either observed artwork of the shared outdoor surface")
+assert(not reached(outdoorArrival, presentPin), "A phase-specific target requires its own observed map")
+outdoorArrival.instanceID = 7
+assert(not reached(outdoorArrival, surface), "An alternate artwork does not prove arrival from another world")
 print(
     "Conditional access: timelines, observer detours, mandatory lift, event boundaries and initiative rotation passed"
 )

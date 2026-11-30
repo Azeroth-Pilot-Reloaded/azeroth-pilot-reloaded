@@ -45,7 +45,7 @@ function nav:IsItineraryValid()
             if index == self.cursor and step.path and step.path.flight and not self:CanFlyHere() then return false end
             -- Explicit crossings can join two access regions. An observed
             -- player can follow their proved corridor from either side.
-            if step.connectionID and HasWalkingPath(step) and data.IsSameAccessRegion then
+            if (step.connectionID or step.indoorExit) and HasWalkingPath(step) and data.IsSameAccessRegion then
                 if index == self.cursor
                     and not data:IsSameAccessRegion(departure, step.from)
                     and not data:IsSameAccessRegion(departure, step.to) then return false end
@@ -185,6 +185,9 @@ function nav:PrepareGuidanceStep(segment, index, generation, position)
         copper = segment.copper or 0,
         arrivalZTolerance = segment.arrivalZTolerance,
         arrivalRadius = segment.arrivalRadius,
+        exitPrefix = segment.exitPrefix,
+        exitPreview = segment.exitPreview,
+        indoorExit = segment.indoorExit,
         approachOnly = segment.approachOnly,
         fromNodeID = segment.fromNodeID,
         toNodeID = segment.toNodeID,
@@ -424,6 +427,7 @@ function nav:Publish(result, context, generation)
         or APR.NavigationData:IsServiceItineraryAllowed(self.queue, self.cursor, result)
     if
         self.recomputeKeepingPath
+        and not (inputs and inputs.keepTakeoffGuidance)
         and not result.taxiDiscovery
         and not self.waypointApproach
         and not self.walkingPrefix
@@ -549,13 +553,15 @@ function nav:Publish(result, context, generation)
         and self.zoneReady
         and not HasWalkingPath(queue[1])
     then
+        if inputs then inputs.keepTakeoffGuidance = nil end
         self:MarkRouteReady()
         return
     end
     self.recomputeKeepingDirect = nil
     self.retainedArrow = nil
+    if inputs then inputs.keepTakeoffGuidance = nil end
     self.queue, self.cursor = queue, cursor
-    self.walkingPrefix, self.travelPrefix = nil, nil
+    self.walkingPrefix, self.walkingPreview, self.travelPrefix = nil, nil, nil
     self.waypointPendingLeg, self.waypointPreview = nil, nil
     if service and service._mapWaypoint then
         self.waypointJourney = result.waypointLeg ~= nil or self.start.instanceID ~= self.destination.instanceID

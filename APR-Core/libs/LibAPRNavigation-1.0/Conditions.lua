@@ -1,5 +1,5 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("conditions", 14) then return end
+if not Lib:BeginModule("conditions", 15) then return end
 local Instance = Lib.Instance
 
 local function Contains(values, wanted)
@@ -73,6 +73,24 @@ function Instance:GetWorldPhase(group)
         end
     end
     return phase
+end
+
+function Instance:GetSharedPhaseMapID(mapID)
+    return self.config.SharedPhaseMaps and self.config.SharedPhaseMaps[mapID]
+end
+
+-- A coordinate-only pin can target a shared outdoor surface. The selected
+-- artwork remains available for display while routing uses the outdoor world.
+function Instance:NormalizePhaseWaypoint(point)
+    local surface = self:GetSharedPhaseMapID(point.uiMapID)
+    if not surface or point.interiorMapID or point.indoors or point.isInstance
+        or point.accessKey or point.floor or point.noAutoconnect then return end
+    local world = self:GetMapWorldInstanceID(surface)
+    if world == nil then return end
+    local waypoint = Lib.Copy(point)
+    if waypoint.instanceID ~= world then waypoint.region = nil end
+    waypoint.instanceID, waypoint.phaseAgnostic = world, true
+    return self:NormalizeLocation(waypoint)
 end
 
 -- Map-wide access rules apply to every transport type, including personal
