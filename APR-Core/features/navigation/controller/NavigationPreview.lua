@@ -9,6 +9,8 @@ local Constants = APR.NavigationConstants.Navigation
 
 local nav = APR.navigation
 local Shared = APR.navigation._helpers
+local ActionPending = Shared.ActionPending
+local ActionUsable = Shared.ActionUsable
 local DepartureAllowed = Shared.DepartureAllowed
 local Distance = Shared.Distance
 local HasWalkingPath = Shared.HasWalkingPath
@@ -61,22 +63,33 @@ function nav:UpdateWalkingPreview(fragments, job)
 end--[[APR_DIAG]]; nav.UpdateWalkingPreview = APRTrace("APR-Core/features/navigation/controller/NavigationPreview.lua:21:nav:UpdateWalkingPreview#1", nav.UpdateWalkingPreview)--[[/APR_DIAG]]
 
 function nav:PublishTravelPrefix(segments, job)
-    if not segments or self.travelPrefix or (self:IsNavigating() and not self.walkingPrefix) then return end
+    if not segments then return end
+    local complete = job.completePreview and job.completePreview.segments == segments
+    local current = self:GetActiveStep()
+    local upgrade = complete and self.travelPrefix and self.cursor == 1 and not self.waypointPendingLeg
+        and current and not ActionPending(current) and not current.departureSeen and not current.boarded
+    if self.travelPrefix and not upgrade
+        or (self:IsNavigating() and not self.walkingPrefix and not upgrade) then return end
     local generation, context, inputs = self.generation, self.context, self._routeInputs
     local position, queue = Position(), {}
     if not position then return end
     for index, segment in ipairs(segments) do
         local row = self:PrepareGuidanceStep(segment, index, generation, position)
-        if not row or MissingWalkProof(row, WalkingProvider()) or DepartureAllowed(row, row.from) ~= true then return end
+        if not row or MissingWalkProof(row, WalkingProvider()) or DepartureAllowed(row, row.from) ~= true
+            or (row.action and ActionUsable(row.action) ~= true) then return end
         queue[index] = row
     end
     local transport = queue[#queue]
     if not transport or (not HasWalkingPath(queue[1]) and Distance(position, queue[1].from) > 20) then return end
-    ReuseWalkingCursor(queue[1], self.walkingPrefix)
+    ReuseWalkingCursor(queue[1], self.walkingPrefix or (upgrade and current))
     local _, reachable = self:AdvanceWalkingPath(queue[1], position, nil, true)
     if not reachable or not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
     self.walkingPrefix, self.walkingPreview, self.retainedArrow = nil, nil, nil
     self.travelPrefix, self.queue, self.cursor, self.state = transport, queue, 1, "guiding"
+    if complete then
+        self.travelPrefix, self.recomputeKeepingPath = nil, true
+        self.totalSeconds, self.totalCopper = job.completePreview.totalSeconds, job.completePreview.totalCopper
+    end
     if job.waypointLeg and job.waypointLeg.transport then
         job.waypointLeg.before = queue
         self.waypointPendingLeg = job.waypointLeg

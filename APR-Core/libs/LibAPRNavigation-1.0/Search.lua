@@ -2,7 +2,7 @@
 -- arrival can still be useful if it leaves enough resources to finish.
 -- Graph loading, candidate checks and result assembly all run through Step.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("search", 34) then return end
+if not Lib:BeginModule("search", 40) then return end
 Lib.Engine = {}
 local Engine = Lib.Engine
 local Search = {}
@@ -34,7 +34,9 @@ local function PositionKey(position, walkingProvider)
         tostring(position.noAutoconnect or false),
         tostring(position.z or (walkingProvider and "" or 0)),
         tostring(position.floor or ""),
-        tostring(position.indoors)
+        -- The indoor observation can distinguish surfaces only when Z is
+        -- missing. A recorded endpoint with the same XYZ is already here.
+        tostring((not walkingProvider or position.z == nil) and position.indoors)
     )
 end
 
@@ -113,8 +115,11 @@ local function DefaultCanWalk(from, to)
 end
 
 function Search:GetWalkSeconds(from, to, fromNode, toNode)
+    local flight = self.walkingContext.flight
     local speed
-    if self.walkSpeedAt then
+    if flight and flight.groundSpeedFor then
+        speed = flight.groundSpeedFor(from, to)
+    elseif self.walkSpeedAt then
         speed = math.min(self.walkingSpeeds[fromNode], self.walkingSpeeds[toNode])
     else
         speed = self.walkSpeedFor and self.walkSpeedFor(from, to) or self.walkSpeed
@@ -122,7 +127,10 @@ function Search:GetWalkSeconds(from, to, fromNode, toNode)
     if not IsFinite(speed) or speed <= 0 then speed = self.walkSpeed end
     local dx, dy = to.x - from.x, to.y - from.y
     local dz = IsFinite(from.z) and IsFinite(to.z) and to.z - from.z or 0
-    return math.sqrt(dx * dx + dy * dy + dz * dz) / speed
+    local ground = math.sqrt(dx * dx + dy * dy + dz * dz) / speed
+    local air = flight and Lib.GetEstimatedFlight and Lib.GetEstimatedFlight(from, to, flight)
+    if air and (from == flight.origin and flight.airborne or air < ground) then return air end
+    return ground
 end
 
 function Search:CanEstimateWalks(instanceID)
@@ -184,6 +192,7 @@ function Search:PrepareNodeSpeed(index)
     if not IsFinite(speed) or speed <= 0 then speed = self.walkSpeed end
     self.walkingSpeeds[index] = speed
     local bucket = self:GetWalkingBucket(position, true)
+    if self.walkingComponents then self.walkingComponents[index] = bucket ~= EMPTY and bucket or index end
     if bucket ~= EMPTY then
         if bucket.speed and bucket.speed ~= speed then bucket.mixedSpeed = true end
         bucket.speed = speed
@@ -205,6 +214,7 @@ function Search:AddNode(position, isGoal)
     if index then return index end
     index = #self.nodes + 1
     self.nodes[index], self.nodeKeys[key] = position, index
+    if self.evidenceKeys then self.evidenceKeys[index] = key end
     if not separate then self.nodeKeys[position] = index end
     local bucket = self:GetWalkingBucket(position, true)
     if bucket ~= EMPTY then
@@ -272,6 +282,18 @@ function Search:IngestEdge(edge)
             self.outgoing[from] = outgoing
         end
         outgoing[#outgoing + 1] = link
+    end
+    if self.componentIncoming and (not edge.sourceFree or link.allowedAtStart) then
+        local source = self.walkingComponents[edge.sourceFree and self.startNode or from]
+        local destination = self.walkingComponents[target]
+        if source ~= destination then
+            local incoming = self.componentIncoming[destination]
+            if not incoming then
+                incoming = {}
+                self.componentIncoming[destination] = incoming
+            end
+            incoming[#incoming + 1] = source
+        end
     end
     if
         (not edge.sourceFree or not link.allowedAtStart)
@@ -477,6 +499,26 @@ function Search:LoadOne()
         return
     end
 
+    if self.phase == "goal_reachability" then
+        local component = self.goalComponents[self.componentIndex]
+        if not component then
+            self.componentIncoming, self.goalComponents = nil, nil
+            self:BeginSearch()
+            return
+        end
+        local source = (self.componentIncoming[component] or EMPTY)[self.componentEdge]
+        if source then
+            if not self.canReachGoal[source] then
+                self.canReachGoal[source] = true
+                self.goalComponents[#self.goalComponents + 1] = source
+            end
+            self.componentEdge = self.componentEdge + 1
+        else
+            self.componentIndex, self.componentEdge = self.componentIndex + 1, 1
+        end
+        return
+    end
+
     if self.phase == "action_origins" then
         local edge = self.omittedEdges[self.omittedIndex]
         if edge then
@@ -521,6 +563,18 @@ function Search:BeginSearch()
         self.status = "no_path"
         return
     end
+    if self.componentIncoming and not self.canReachGoal then
+        if #self.actions == 0 then
+            -- The graph overstates walking by connecting the entire bucket.
+            -- A bucket it cannot connect to the goal cannot supply a route.
+            local goal = self.walkingComponents[self.goalNode]
+            self.canReachGoal, self.goalComponents = { [goal] = true }, { goal }
+            self.phase, self.componentIndex, self.componentEdge = "goal_reachability", 1, 1
+            return
+        end
+        -- A personal action available only after walking may leave any bucket.
+        self.componentIncoming, self.walkingComponents = nil, nil
+    end
     if #self.startActions > 0 then
         -- Cooldowns consumed only by start actions cannot constrain any future
         -- leg. Retain their actual usage in the result, but exclude those dead
@@ -535,14 +589,34 @@ function Search:BeginSearch()
 end
 
 function Search:QueueCandidate(node, previous, edge, walkSeconds)
-    if edge and self.passageProofs[edge] == false then return end
-    local seconds = (previous and previous.seconds or 0) + (walkSeconds or (edge and edge.seconds) or 0)
+    if self.canReachGoal and not self.canReachGoal[self.walkingComponents[node]] then return end
+    local proof = edge and self.passageProofs[edge]
+    if proof == false then return end
+    local passageSeconds = proof and proof.score or edge and edge.seconds
+    local provisionalPassageSeconds
+    local provider = self.walkingProvider
+    if self.provenTimeUpperBound and edge and not proof and edge.kind == "walk" and edge.measureWalkingCost
+        and edge.from.instanceID == edge.to.instanceID and provider and provider.CreatePassageJob
+        and provider:RequiresWalkingProof(edge.from, edge.to) then
+        -- A measured passage can beat its catalogue estimate. Until its
+        -- geometry is priced, keep its optimistic cost in the comparison.
+        provisionalPassageSeconds = 0
+        passageSeconds = provisionalPassageSeconds
+    end
+    local seconds = (previous and previous.seconds or 0) + (walkSeconds or passageSeconds or 0)
+    if self.provenTimeUpperBound and seconds > self.provenTimeUpperBound then return end
     if self.directSeconds and seconds > self.directSeconds then return end
     if self.terrainDirectSeconds and seconds > self.terrainDirectSeconds then return end
     if self.bestGoalSeconds and seconds > self.bestGoalSeconds then return end
     local copper = (previous and previous.copper or 0) + (edge and edge.copper or 0)
     if copper > self.budget then return end
     local used = previous and previous.used or self.emptyUsage
+    -- A common walking-clique arrival already has a faster label with
+    -- identical usage. Resources introduced by this leg can only add costs.
+    local labels = self.labels[node]
+    local best = labels and labels[1]
+    if best and not best.stale and best.seconds <= seconds and best.copper <= copper
+        and (best.used == used or self.futureResources == EMPTY) then return end
     local requirements = edge and edge.resources or EMPTY
     local consumes = next(requirements) ~= nil or (edge and edge.resourceKey ~= nil)
     self.candidate = {
@@ -550,6 +624,7 @@ function Search:QueueCandidate(node, previous, edge, walkSeconds)
         previous = previous,
         edge = edge,
         walkSeconds = walkSeconds,
+        provisionalPassageSeconds = provisionalPassageSeconds,
         copper = copper,
         seconds = seconds,
         used = consumes and {} or used,
@@ -587,6 +662,7 @@ function Search:AcceptCandidate(candidate)
         seconds = candidate.seconds,
         serial = self.serial,
         walkSeconds = candidate.walkSeconds,
+        provisionalPassageSeconds = candidate.provisionalPassageSeconds,
     }
     local labels = self.labels[candidate.node]
     if not labels then
@@ -698,6 +774,20 @@ function Search:GetWalkingCache(node)
     return cache
 end
 
+function Search:GetOptimisticWalkingCache(node, row)
+    if row.optimistic then return row.optimistic end
+    row.optimistic = {}
+    -- Repricing starts the search again from its origin. Keep that row and a
+    -- bounded number of recently visited origins, separate from measured costs.
+    if node ~= self.startNode then
+        local slot = self.optimisticCursor
+        local old = self.optimisticRows[slot]
+        if old then old.optimistic = nil end
+        self.optimisticRows[slot], self.optimisticCursor = row, slot % WALK_CACHE_ROWS + 1
+    end
+    return row.optimistic
+end
+
 function Search:StepTerrainJob()
     local remaining = self.deadline and math.max(0, self.deadline - self.clock()) or self.sliceMilliseconds
     if remaining <= 0 then return "planning" end
@@ -714,7 +804,8 @@ end
 
 function Search:TerrainTargetCanImprove(label, target)
     if not self.boundedWalking then return true end
-    local bound = math.min(self.terrainDirectSeconds or math.huge, self.bestGoalSeconds or math.huge)
+    local bound = math.min(self.terrainDirectSeconds or math.huge, self.bestGoalSeconds or math.huge,
+        self.provenTimeUpperBound or math.huge)
     if bound == math.huge then return true end
     local from, to = self.nodes[label.node], self.nodes[target]
     -- This is only a lower bound on time, never an ETA or walking permission.
@@ -822,14 +913,25 @@ function Search:CheckWalk(pending, target)
     local seconds = cache[target]
     if seconds == nil then
         if not pending.estimateWalks and not self.lazyTerrain then return end
+        local optimistic = pending.optimistic and pending.optimistic[target]
+        if optimistic then
+            self:QueueCandidate(target, label, nil, optimistic)
+            return
+        end
         local from, to = self.nodes[label.node], self.nodes[target]
         self.walkChecks = self.walkChecks + 1
         if target ~= self.blockedTerrainGoal and self.canWalk(from, to) then
-            if not pending.estimateWalks then
-                self:QueueCandidate(target, label, nil, self:WalkingLowerBound(from, to))
+            local known = self.walkingEvidence and self:GetWalkingEvidence(label.node, target)
+            if known then
+                seconds = known.score
+            elseif not pending.estimateWalks then
+                local bound = self:WalkingLowerBound(from, to)
+                if pending.optimistic then pending.optimistic[target] = bound end
+                self:QueueCandidate(target, label, nil, bound)
                 return
+            else
+                seconds = self:GetWalkSeconds(from, to, label.node, target)
             end
-            seconds = self:GetWalkSeconds(from, to, label.node, target)
         else
             seconds = false
         end
@@ -898,6 +1000,9 @@ function Search:ExpandOne()
         end
         if #pending.walking > 0 then
             pending.walkCache = self:GetWalkingCache(label.node)
+            if self.allowIncumbent and self.lazyTerrain and not pending.estimateWalks then
+                pending.optimistic = self:GetOptimisticWalkingCache(label.node, pending.walkCache)
+            end
             if not pending.estimateWalks and not self.lazyTerrain and not pending.walkCache.terrainComplete then
                 pending.stage, pending.targets, pending.targetNodes = "terrain_targets", {}, {}
             end
@@ -927,13 +1032,19 @@ function Search:AssembleOne()
                 copper = 0,
                 mandatory = false,
             }
-            if self.walkingProvider and not self:CanEstimateWalks(edge.from.instanceID) then
+            local provider, flight = self.walkingProvider, self.walkingContext.flight
+            if provider and not self:CanEstimateWalks(edge.from.instanceID) then
                 assembly.walks[edge] = {from = previous.node, to = label.node}
+            elseif flight and Lib.GetEstimatedFlight then
+                local estimate = Lib.GetEstimatedFlight(edge.from, edge.to, flight, true)
+                if estimate and estimate.seconds == edge.seconds then edge.path = estimate.path end
             end
         elseif edge.sourceFree then
             edge = CopyEdge(edge, self.nodes[previous.node], self.nodes[label.node])
         else
             edge = CopyEdge(edge, edge.from, edge.to)
+            local proof = self.passageProofs[label.edge]
+            edge.seconds = proof and proof.score or label.provisionalPassageSeconds or edge.seconds
             local provider = self.walkingProvider
             if provider and provider.CreatePassageJob and edge.kind == "walk" and edge.from.instanceID == edge.to.instanceID
                 and provider:RequiresWalkingProof(edge.from,edge.to) then
@@ -955,23 +1066,31 @@ function Search:AssembleOne()
     local result = {
         segments = segments,
         totalSeconds = self.winner.seconds,
+        scoredSeconds = self.winner.seconds,
         totalCopper = self.winner.copper,
         resourcesUsed = self.winner.used,
         goalIndex = self.goalNodes and self.goalNodes[self.winner.node],
     }
     if next(assembly.walks) or assembly.passages then
         local first, last = segments[1], segments[#segments]
+        local departure = first and assembly.walks[first]
+        local uncertainDeparture = departure and departure.from == self.startNode
+            and (self.unresolvedStartSurface or first.from.indoors == true and first.from.z == nil)
         -- An invalid final walk can reject the whole candidate. Price it first
-        -- when the trip crosses maps or walking areas.
-        local backwards = self.lazyTerrain and first and (first.from.instanceID ~= last.to.instanceID
+        -- across maps or walking areas once the origin floor is known.
+        local backwards = self.lazyTerrain and first and not uncertainDeparture
+            and (first.from.instanceID ~= last.to.instanceID
             or first.from.region ~= last.to.region or first.from.uiMapID ~= last.to.uiMapID
             or first.from.accessKey ~= last.to.accessKey or first.from.floor ~= last.to.floor)
         local entrance = segments[2]
-        local primeEntryWalk = backwards and self.previewEntryWalk and self.proveCandidatePaths
-            and not self.entryWalkAttempted and assembly.walks[first]
-            and assembly.walks[first].from == self.startNode and entrance and not entrance.sourceFree
+        local primeEntryWalk = not self.requireCompleteProof and (backwards or uncertainDeparture)
+            and (self.previewEntryWalk or self.previewRoute)
+            and self.proveCandidatePaths and not self.entryWalkAttempted and departure
+            and departure.from == self.startNode and entrance and not entrance.sourceFree
             and entrance.mandatory and (entrance.from.region ~= entrance.to.region
-                or entrance.from.accessKey ~= entrance.to.accessKey or entrance.from.floor ~= entrance.to.floor)
+                or entrance.from.accessKey ~= entrance.to.accessKey or entrance.from.floor ~= entrance.to.floor
+                or entrance.kind == "portal" and entrance.from.uiMapID ~= entrance.to.uiMapID
+                or self.previewRoute and not self.canWalk(entrance.from, entrance.to))
         if primeEntryWalk then self.entryWalkAttempted = true end
         self.materialization = {result = result, walks = assembly.walks, passages = assembly.passages, index = backwards and #segments or 1,
             pricing = self.lazyTerrain, increment = backwards and -1 or 1, primeEntryWalk = primeEntryWalk,
@@ -1000,7 +1119,30 @@ function Search:RememberWalkingProof(nodes, result)
     self.walkingProofs = proofs
     if #proofs == 8 then table.remove(proofs, 1) end
     proofs[#proofs + 1] = {from = nodes.from, to = nodes.to, path = result.path, approach = result.approach,
-        seconds = result.seconds, weightedSeconds = result.weightedSeconds}
+        seconds = result.seconds, weightedSeconds = result.weightedSeconds,
+        partial = result.partial or result.unresolvedSurface or result.unverifiedGeometry}
+end
+
+function Search:GetWalkingEvidence(from, to)
+    local evidence, keys = self.walkingEvidence, self.evidenceKeys
+    local row = evidence.rows[keys[from]]
+    return row and row[keys[to]]
+end
+
+function Search:RecordWalkingEvidence(nodes, status, seconds, result)
+    local evidence, keys = self.walkingEvidence, self.evidenceKeys
+    if evidence.count >= 32 or (result and (result.unresolvedSurface or result.unverifiedGeometry)) then return end
+    local path = result and type(result.path) == "table" and result.path
+    local points = path and #path or 0
+    if status ~= "no_path" and (status ~= "ready" or not seconds or points < 2 or result.partial) then return end
+    if evidence.points + points > 4096 then return end
+    local from, to = keys[nodes.from], keys[nodes.to]
+    local row = evidence.rows[from]
+    if not row then row = {}; evidence.rows[from] = row end
+    if row[to] then return end
+    row[to] = { score = seconds, path = path, approach = result and result.approach,
+        weightedSeconds = result and result.weightedSeconds, seconds = result and result.seconds }
+    evidence.count, evidence.points = evidence.count + 1, evidence.points + points
 end
 
 local function ApplyWalkingDuration(pending, segment, proven)
@@ -1011,35 +1153,50 @@ local function ApplyWalkingDuration(pending, segment, proven)
     end
 end
 
-local function AdvanceMaterializedSegment(pending, segment)
-    local guidance = pending.guidance
-    if guidance and not pending.pricing then
-        local path = segment.path
-        local flight = path and path.flight
-        if flight and (flight.groundBefore or flight.groundPath) then
-            local flightPath = { path[1], path[2], path[3], flight = {
-                speed = flight.speed, climb = flight.climb, referenceHeight = flight.referenceHeight,
-                estimated = flight.estimated,
-            } }
-            if flight.groundBefore then
-                local ground = flight.groundBefore
-                local takeoff, seconds = ground[#ground], flight.groundBeforeSeconds
-                guidance[#guidance + 1] = {
-                    kind = "walk", from = segment.from, to = takeoff, path = ground, seconds = seconds,
-                    arrivalRadius = 2, arrivalZTolerance = 3,
-                }
-                segment.from, segment.path, segment.seconds = takeoff, flightPath, segment.seconds - seconds
-            else
-                local landing = flight.groundPath[1]
-                guidance[#guidance + 1] = {
-                    kind = "walk", from = segment.from, to = landing, path = flightPath,
-                    seconds = segment.seconds - flight.groundSeconds, arrivalRadius = 8, arrivalZTolerance = 8,
-                }
-                segment.from, segment.path, segment.seconds = landing, flight.groundPath, flight.groundSeconds
-            end
+local function IsCompleteWalkingProof(path, result)
+    return type(path) == "table" and #path >= 2 and not path.unverifiedGeometry and not path.unresolvedSurface
+        and not (path.flight and path.flight.estimated) and not (result and (result.partial or result.approach))
+end
+
+function Engine:AppendWalkingGuidance(guidance, segment)
+    local path = segment.path
+    local flight = path and path.flight
+    if flight and (flight.groundBefore or flight.groundPath) then
+        local flightPath = { path[1], path[2], path[3], flight = {
+            speed = flight.speed, climb = flight.climb, referenceHeight = flight.referenceHeight,
+            estimated = flight.estimated, yards = flight.yards, horizontalYards = flight.horizontalYards,
+            clearanceHeight = flight.clearanceHeight, landingHeight = flight.landingHeight,
+        } }
+        if flight.groundBefore then
+            local ground = flight.groundBefore
+            local takeoff, seconds = ground[#ground], flight.groundBeforeSeconds
+            guidance[#guidance + 1] = {
+                kind = "walk", from = segment.from, to = takeoff, path = ground, seconds = seconds,
+                arrivalRadius = 2, arrivalZTolerance = 3,
+            }
+            segment.from, segment.path, segment.seconds = takeoff, flightPath, segment.seconds - seconds
+        else
+            local landing = flight.groundPath[1]
+            guidance[#guidance + 1] = {
+                kind = "walk", from = segment.from, to = landing, path = flightPath,
+                seconds = segment.seconds - flight.groundSeconds, arrivalRadius = 8, arrivalZTolerance = 8,
+            }
+            segment.from, segment.path, segment.seconds = landing, flight.groundPath, flight.groundSeconds
         end
-        guidance[#guidance + 1] = segment
     end
+    guidance[#guidance + 1] = segment
+end
+
+function Search:AdvanceMaterializedSegment(pending, segment, proof)
+    if pending.captureIncumbent and segment.kind == "walk" then
+        local path = segment.path
+        if not path or #path < 2 or segment.approachOnly or (proof and proof.partial)
+            or path.unverifiedGeometry or path.unresolvedSurface or (path.flight and path.flight.estimated) then
+            self:RestartLabels()
+            return
+        end
+    end
+    if pending.guidance and not pending.pricing then Engine:AppendWalkingGuidance(pending.guidance, segment) end
     pending.index = pending.index + pending.increment
 end
 
@@ -1048,18 +1205,35 @@ function Search:MaterializeOne()
     local segment = pending.result.segments[pending.primeEntryWalk and 1 or pending.index]
     if not segment then
         if pending.pricing then
+            local score = pending.result.totalSeconds
+            local firstComplete = self.previewRoute and self.requireCompleteProof
+            if pending.repriced and (not self.allowIncumbent and not firstComplete
+                or (self.provenTimeUpperBound and score >= self.provenTimeUpperBound)) then
+                self:RestartLabels()
+                return
+            end
+            pending.result.scoredSeconds = score
+            pending.captureIncumbent = pending.repriced and self.allowIncumbent
             pending.pricing, pending.index, pending.increment = nil, 1, 1
             return
         end
         pending.result.segments = pending.guidance or pending.result.segments
+        if pending.captureIncumbent then
+            -- The priced geometry already proves a complete itinerary. Keep
+            -- it available while optimistic alternatives are priced in turn.
+            self.incumbent = pending.result
+            self.provenTimeUpperBound = self.incumbent.scoredSeconds + 0.00001
+            self:RestartLabels()
+            return
+        end
         self.result, self.materialization, self.status = pending.result, nil, "ready"
         return
     end
     local nodes = pending.walks[segment]
     local passage = pending.passages and pending.passages[segment]
     if passage then
-        local path = self.passageProofs[passage]
-        if not path then
+        local proof = self.passageProofs[passage]
+        if not proof then
             if not self.terrainJob then
                 local from, to = segment.from, segment.to
                 local provider = self.walkingProvider
@@ -1074,18 +1248,29 @@ function Search:MaterializeOne()
             if status == "planning" then return end
             self.terrainJob = nil
             if status == "cancelled" then self:Cancel(); return end
-            path = status == "ready" and result and result.path
-            if not path or #path < 2 then
+            local path = status == "ready" and result and result.path
+            if not path or #path < 2 or self.requireCompleteProof and not IsCompleteWalkingProof(path, result) then
                 if status ~= "no_path" then self.terrainDataPending = true end
                 self.passageProofs[passage] = false
                 self:RestartLabels()
                 return
             end
-            self.passageProofs[passage] = path
+            local score = passage.measureWalkingCost and WalkingScore(result)
+            proof = { path = path, score = score, seconds = result.seconds, weightedSeconds = result.weightedSeconds }
+            self.passageProofs[passage] = proof
+            if score and math.abs(score - segment.seconds) > 0.000001 then
+                if not pending.pricing then self:RestartLabels(); return end
+                pending.repriced = true
+                if self.allowIncumbent or (self.previewRoute and self.requireCompleteProof) then
+                    pending.result.totalSeconds = pending.result.totalSeconds - segment.seconds + score
+                    segment.seconds = score
+                end
+            end
         end
-        segment.path = path
+        segment.path = proof.path
+        if proof.score and not pending.pricing then ApplyWalkingDuration(pending, segment, proof) end
     end
-    if not nodes then AdvanceMaterializedSegment(pending, segment); return end
+    if not nodes then self:AdvanceMaterializedSegment(pending, segment); return end
     if pending.pricing then
         local row = self:GetWalkingCache(nodes.from)
         if row[nodes.to] == nil then
@@ -1093,7 +1278,8 @@ function Search:MaterializeOne()
             -- duration through its cost job and return only geometry hereafter.
             local status, result
             local entryProof = self.entryWalkProof
-            if entryProof and entryProof.from == nodes.from and entryProof.to == nodes.to then
+            local reuseEntryProof = entryProof and entryProof.from == nodes.from and entryProof.to == nodes.to
+            if reuseEntryProof then
                 status, result = entryProof.status, entryProof.result
                 self.entryWalkProof = nil
             else
@@ -1144,10 +1330,28 @@ function Search:MaterializeOne()
                 cost.state = status
             end
             local seconds = self:TerrainSeconds(status, cost, nodes.from, nodes.to)
-            if not seconds or math.abs(seconds - segment.seconds) > 0.000001 then
-                self:ReconsiderWalkingEdge(nodes, seconds)
+            if self.requireCompleteProof and self.proveCandidatePaths and seconds
+                and not IsCompleteWalkingProof(result and result.path, result) then
+                self:ReconsiderWalkingEdge(nodes, false)
+                return
+            end
+            if self.previewRoute and self.walkingEvidence and self.proveCandidatePaths and not reuseEntryProof then
+                self:RecordWalkingEvidence(nodes, status, seconds, result)
+            end
+            if seconds and (self.previewRoute or self.allowIncumbent) then
+                if not self.previewRoute and math.abs(seconds - segment.seconds) > 0.000001 then
+                    pending.repriced = true
+                end
+                pending.result.totalSeconds = pending.result.totalSeconds - segment.seconds + seconds
+                segment.seconds, row[nodes.to] = seconds, seconds
+            elseif not seconds then
+                self:ReconsiderWalkingEdge(nodes, false)
             else
                 row[nodes.to] = seconds
+                -- A traversable leg changes the price without invalidating
+                -- the remaining geometry. Reprice this candidate in one pass
+                -- before rebuilding the label frontier.
+                if math.abs(seconds - segment.seconds) > 0.000001 then pending.repriced = true end
             end
             if self.proveCandidatePaths and status == "ready" then self:RememberWalkingProof(nodes, result) end
             return
@@ -1158,14 +1362,26 @@ function Search:MaterializeOne()
         pending.index = pending.index + pending.increment
         return
     end
+    local evidence = self.walkingEvidence and self:GetWalkingEvidence(nodes.from, nodes.to)
+    if evidence and evidence.score == segment.seconds and evidence.path then
+        segment.path = evidence.path
+        ApplyWalkingDuration(pending, segment, evidence)
+        if evidence.approach then segment.to, segment.approachOnly = evidence.approach, true end
+        self:AdvanceMaterializedSegment(pending, segment, evidence)
+        return
+    end
     for _, proof in ipairs(self.walkingProofs or EMPTY) do
         if proof.from == nodes.from and proof.to == nodes.to then
             segment.path = proof.path
             ApplyWalkingDuration(pending, segment, proof)
             if proof.approach then segment.to, segment.approachOnly = proof.approach, true end
-            AdvanceMaterializedSegment(pending, segment)
+            self:AdvanceMaterializedSegment(pending, segment, proof)
             return
         end
+    end
+    if pending.captureIncumbent then
+        self:RestartLabels()
+        return
     end
     if not self.terrainJob then
         self.terrainJob = self.walkingProvider:CreatePathJob(segment.from, segment.to, self.walkingContext)
@@ -1184,6 +1400,10 @@ function Search:MaterializeOne()
         self:ReconsiderWalkingEdge(nodes, false)
         return
     end
+    if self.requireCompleteProof and not IsCompleteWalkingProof(result and result.path, result) then
+        self:ReconsiderWalkingEdge(nodes, false)
+        return
+    end
     if status == "ready" and result and type(result.path) == "table" and #result.path >= 2 then
         local score = WalkingScore(result)
         if score and math.abs(score - segment.seconds) > 0.000001 then
@@ -1199,7 +1419,7 @@ function Search:MaterializeOne()
         self:ReconsiderWalkingEdge(nodes, false)
         return
     end
-    AdvanceMaterializedSegment(pending, segment)
+    self:AdvanceMaterializedSegment(pending, segment)
 end
 
 function Search:AdvanceOne()
@@ -1224,7 +1444,8 @@ function Search:AdvanceOne()
     end
     local label = Pop(self.heap)
     if not label then
-        self.status = self.terrainDataPending and "waiting_data" or "no_path"
+        self.result = self.incumbent
+        self.status = self.result and "ready" or self.terrainDataPending and "waiting_data" or "no_path"
         return
     end
     if label.stale then return end
@@ -1262,6 +1483,8 @@ function Search:Cancel()
     if self.terrainJob then self.terrainJob:Cancel() end
     self.terrainJob, self.materialization = nil, nil
     self.entryWalkProof, self.entryWalkPreview = nil, nil
+    self.incumbent = nil
+    self.optimisticRows = nil
     self.priorityGoals, self.directGoalNode = nil, nil
     self.heap, self.labels, self.pending, self.candidate, self.assembly = {}, {}, nil, nil, nil
     self.winner = nil
@@ -1269,6 +1492,7 @@ function Search:Cancel()
     self.omittedEdges = nil
     self.nodes, self.nodeKeys, self.outgoing, self.actions, self.startActions = {}, {}, {}, {}, {}
     self.resourceEdges, self.futureResources = nil, nil
+    self.componentIncoming, self.walkingComponents, self.canReachGoal, self.goalComponents = nil, nil, nil, nil
     self.walkingByInstance, self.walkingCache, self.walkingCacheOrder, self.walkingSpeeds = {}, {}, {}, {}
 end
 
@@ -1321,12 +1545,24 @@ function Engine:CreateSearch(request)
         walkingRegionFor = request.walkingRegionFor,
         walkingProvider = request.walkingProvider,
         previewEntryWalk = request.previewEntryWalk == true,
-        strictWalking = request.requireVerifiedWalks == true and request.walkingProvider ~= nil,
+        previewRoute = request.previewRoute == true,
+        requireCompleteProof = request.requireCompleteProof == true,
+        walkingEvidence = request.walkingEvidence,
+        evidenceKeys = request.walkingEvidence and {} or nil,
+        strictWalking = (request.requireVerifiedWalks == true or request.requireCompleteProof == true)
+            and request.walkingProvider ~= nil,
         protectWalkingCoverage = request.protectWalkingCoverage == true,
         walkingSpeedCeiling = IsFinite(request.walkingSpeedCeiling) and request.walkingSpeedCeiling > 0
             and request.walkingSpeedCeiling or nil,
+        provenTimeUpperBound = IsFinite(request.provenTimeUpperBound) and request.provenTimeUpperBound + 0.00001 or nil,
+        allowIncumbent = request.allowIncumbent == true,
+        optimisticRows = request.allowIncumbent and {} or nil,
+        optimisticCursor = 1,
     }, Search)
     search.boundedWalking = not not search.walkingProvider and search.walkingSpeedCeiling ~= nil
+    if search.boundedWalking and request.goals == nil and (search.walkingRegionFor or search.defaultWalking) then
+        search.walkingComponents, search.componentIncoming = {}, {}
+    end
     search.proveCandidatePaths = search.boundedWalking and search.batchTerrainWork
         and search.walkingProvider.RequiresWalkingProof and search.walkingProvider.proveCandidatePaths == true
     search.deferServiceWalks = request.serviceWalking and search.boundedWalking and search.batchTerrainWork

@@ -198,6 +198,31 @@ player.z = 0
 nav:PollArrival(); drain()
 assert(not services.active and APR.ActiveRoute == nil and APRData.p.guide == 1)
 
+-- Only the final destination of a personal map pin uses the twenty-yard radius.
+function APR:GetGameVersion() return APR.NavigationData.profile end
+for _, profile in ipairs({"forever", "retail"}) do
+    APR.NavigationData.profile = profile
+    player.x = 0
+    assert(services:StartWaypoint(point(100, 1)))
+    drain()
+    assert(nav:IsNavigating())
+    player.x = 79
+    nav:PollArrival()
+    assert(services.active, "Twenty-one yards is outside the map pin's arrival radius")
+    player.x, player.z = 80, 6
+    nav:PollArrival()
+    assert(services.active, "The larger horizontal radius must not extend the height tolerance")
+    player.z, player.uiMapID = 0, 2
+    nav:PollArrival()
+    assert(services.active, "A nearby map pin requires matching map access")
+    player.uiMapID = 1
+    nav:PollArrival()
+    drain()
+    assert(not services.active and not APRNavigationCharacterSettings.waypoint and APRData.p.guide == 1,
+        "Arrival at twenty yards clears the map pin and preserves guide progress")
+end
+function APR:GetGameVersion() return "forever" end
+
 -- Faction, own class, profession and expansion are independent filters.
 assert(not APR.NavigationData:ServiceMatches({service = "class", class = "PRIEST"}, {service = "class"}, character))
 assert(APR.NavigationData:ServiceMatches({service = "class", class = "MAGE"}, {service = "class"}, character))

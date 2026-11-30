@@ -64,6 +64,20 @@ s:poll(point(60,30))
 assert(s.nav.state=="ready" and APRData.synthetic==4,"Resolved final arrival returns to the unchanged authored objective")
 
 do
+    local unknown = fixture("retail")
+    function IsIndoors() return nil end
+    unknown.provider.HasWalkingCoverage = function() return true end
+    APR.NavigationData.profile = "retail"
+    unknown.height = function(p) return p.indoors == false and 12 or nil end
+    unknown:poll(point(20,0))
+    assert(unknown.leg.pathCursor==2, "A missing indoor observation cannot select an outdoor floor")
+    function IsIndoors() return false end
+    unknown:poll(point(20,0))
+    assert(unknown.leg.pathCursor==3, "An explicit outdoor observation can resolve the same waypoint")
+    IsIndoors = nil
+end
+
+do
     local indoor = fixture()
     local now = 1
     function GetTime() return now end

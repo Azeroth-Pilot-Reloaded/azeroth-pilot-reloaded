@@ -1,7 +1,7 @@
 -- Turn declarative connections into usable edges for one character snapshot.
 -- Each build owns its API cache and yields between connection directions.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("catalog", 25) then return end
+if not Lib:BeginModule("catalog", 27) then return end
 local Instance = Lib.Instance
 local EdgeBuild = {}
 EdgeBuild.__index = EdgeBuild
@@ -56,30 +56,34 @@ end
 local function MarkPending(metadata, reason)
     if reason == "pending_data" or reason == "restricted" then
         metadata.waitingData = true
+        return true
     end
 end
 
 function Instance:SelectAction(definition, character, metadata, checkpoint)
     if not definition.actions then return nil, true end
     local alternatives = definition.selection == "random" and {} or nil
+    local pending
     for _, option in ipairs(definition.actions) do
         if checkpoint then checkpoint() end
         local allowed = self:CheckRequirements(option.requirements, character)
-        if allowed == nil then metadata.waitingData = true end
+        if allowed == nil then
+            metadata.waitingData, pending = true, true
+        end
         if allowed == true then
             local actionID, reagentID = option.id, option.reagentID
             local usable, reason
             if option.groupSpellID and character.inGroup then
                 usable, reason =
                     self:GetActionUsability("spell", option.groupSpellID, character, metadata.ignoreCooldown)
-                MarkPending(metadata, reason)
+                pending = MarkPending(metadata, reason) or pending
                 if usable then
                     actionID, reagentID = option.groupSpellID, option.groupReagentID
                 end
             end
             if not usable then
                 usable, reason = self:GetActionUsability(option.type, actionID, character, metadata.ignoreCooldown)
-                MarkPending(metadata, reason)
+                pending = MarkPending(metadata, reason) or pending
             end
             if usable then
                 local selected = {
@@ -98,7 +102,7 @@ function Instance:SelectAction(definition, character, metadata, checkpoint)
         local random = self.env.random or math.random
         return alternatives[random(#alternatives)], true
     end
-    return nil, false
+    return nil, false, pending
 end
 
 function Instance:GetHearthstoneAction(ignoreCooldown)
@@ -271,11 +275,13 @@ function EdgeBuild:PrepareDefinition(definition, checkpoint)
     if definition.disabled or (definition.reviewStatus and definition.reviewStatus ~= "confirmed") then return nil end
     local allowed = self.snapshot:CheckPlanningRequirements(definition.requirements, self.character)
     if allowed == nil then self.metadata.waitingData = true end
-    if not allowed then return { blockedRequirements = definition.requirements } end
+    if not allowed then
+        return { blockedRequirements = definition.requirements, pendingRequirements = allowed == nil }
+    end
 
-    local action, usable = self.snapshot:SelectAction(definition, self.character, self.metadata, checkpoint)
-    if not usable then return { blockedActions = definition.actions } end
-    local prepared = { action = action }
+    local action, usable, pending = self.snapshot:SelectAction(definition, self.character, self.metadata, checkpoint)
+    local prepared = { action = action, blockedActions = not usable and definition.actions or nil,
+        pendingAction = pending }
     if definition.requirements then
         prepared.canStart = CreateDepartureCheck(self.owner, self.snapshot, definition.requirements, self.character)
     end
@@ -300,16 +306,18 @@ function EdgeBuild:AddResources(edge, definition, action)
         local count = self.snapshot:GetItemCount(itemID)
         if count == nil then
             self.metadata.waitingData = true
-            count = 0
+            return false
         end
         local resource = "item:" .. itemID
         self.metadata.resources[resource] = count
         edge.resources[resource] = action.reagentCount or 1
     end
+    return true
 end
 
 function EdgeBuild:AddDirection(definition, prepared, source, destination, suffix)
     local blockedRequirements = prepared.blockedRequirements
+    local pendingRequirements = prepared.pendingRequirements
     local from = self.snapshot:ResolvePosition(source, self.context)
     local to = self.snapshot:ResolvePosition(destination, self.context)
     if not from or not to then
@@ -341,7 +349,9 @@ function EdgeBuild:AddDirection(definition, prepared, source, destination, suffi
         canStart = CreateDepartureCheck(self.owner, self.snapshot, requirements, self.character)
         local allowed = self.snapshot:CheckPlanningRequirements(requirements, self.character)
         if allowed == nil then self.metadata.waitingData = true end
-        if allowed ~= true then blockedRequirements = requirements end
+        if allowed ~= true then
+            blockedRequirements, pendingRequirements = requirements, allowed == nil
+        end
     end
 
     -- Fixed transports depart from their recorded entrance, not from the
@@ -349,7 +359,9 @@ function EdgeBuild:AddDirection(definition, prepared, source, destination, suffi
     if source.dynamic ~= "player" and canStart then
         local allowed = canStart(from)
         if allowed == nil then self.metadata.waitingData = true end
-        if allowed ~= true then blockedRequirements = requirements end
+        if allowed ~= true then
+            blockedRequirements, pendingRequirements = requirements, allowed == nil
+        end
     end
     if innRecall and source.dynamic == "player" then
         local checkRequirements = canStart
@@ -364,7 +376,9 @@ function EdgeBuild:AddDirection(definition, prepared, source, destination, suffi
     local seconds, durationSource
     if definition.costMode == "ground" then
         local dx, dy = to.x - from.x, to.y - from.y
-        local speed = self.context.walkSpeedFor and self.context.walkSpeedFor(from, to) or self.context.walkSpeed or 7
+        local flight = self.context.flight
+        local speedFor = flight and flight.groundSpeedFor or self.context.walkSpeedFor
+        local speed = speedFor and speedFor(from, to) or self.context.walkSpeed or 7
         local dz = type(from.z) == "number" and type(to.z) == "number" and to.z - from.z or 0
         if from.instanceID ~= to.instanceID then
             -- Coordinates in different world instances cannot be subtracted.
@@ -387,6 +401,7 @@ function EdgeBuild:AddDirection(definition, prepared, source, destination, suffi
         from = from,
         to = to,
         kind = definition.kind,
+        measureWalkingCost = definition.kind == "walk" and definition.costMode == "ground" or nil,
         seconds = seconds,
         copper = definition.copper or 0,
         mandatory = true,
@@ -410,15 +425,20 @@ function EdgeBuild:AddDirection(definition, prepared, source, destination, suffi
         edge.instruction = self.snapshot:GetEdgeInstruction(edge)
         edge.instructionKey = nil
     end
-    if blockedRequirements or prepared.blockedActions then
-        edge.blockedRequirements, edge.blockedActions = blockedRequirements, prepared.blockedActions
-        edge.canStart = nil
-        local personal = prepared.blockedActions or definition.actions or source.dynamic == "player"
+    local blockedActions, pendingAction = prepared.blockedActions, prepared.pendingAction
+    if not blockedRequirements and edge.action and not self:AddResources(edge, definition, edge.action) then
+        blockedActions, pendingAction = definition.actions, true
+        edge.resources = nil
+    end
+    if blockedRequirements or blockedActions then
+        edge.blockedRequirements, edge.blockedActions = blockedRequirements, blockedActions
+        edge.pendingData = pendingRequirements or (not blockedRequirements and pendingAction) or nil
+        if blockedRequirements then edge.canStart = nil end
+        local personal = blockedActions or definition.actions or source.dynamic == "player"
         local key = personal and "blockedActionEdges" or "blockedEdges"
         self.metadata[key] = self.metadata[key] or {}
         self.metadata[key][#self.metadata[key] + 1] = edge
     else
-        if edge.action then self:AddResources(edge, definition, edge.action) end
         self.edges[#self.edges + 1] = edge
     end
 end
@@ -514,6 +534,7 @@ function Instance:CreateEdgeBuild(context)
     context = context or {}
     local metadata = {
         waitingData = false,
+        scopedWaitingData = true,
         resources = Lib.Copy(context.resources or {}),
         skipped = 0,
         profile = self.profile,

@@ -1,7 +1,7 @@
 -- Project endpoints into world coordinates and identify their access regions.
 -- A shared position alone does not permit walking through a required entrance.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("geography", 23) then return end
+if not Lib:BeginModule("geography", 25) then return end
 local Instance = Lib.Instance
 -- These defaults are read-only, including CheckRequirements' character input.
 -- Reuse them across walking checks and retries of unavailable map ancestry.
@@ -376,6 +376,41 @@ function Instance:CanWalk(from, to)
     return true
 end
 
+function Instance:GetJourneyWalkingZone(position)
+    local zones, open = self.config.JourneyWalkingZones, self.config.JourneyOpenBorders or EMPTY
+    if not zones or not position then return end
+    local map = position.uiMapID
+    for _ = 1, 10 do
+        if not map or map == 0 then return end
+        if zones[map] or open[map] then return map end
+        local info = self:GetMapAncestryInfo(map)
+        if not info or info.mapType ~= 5 then return end
+        map = info.parentMapID
+    end
+end
+
+function Instance:RequiresJourneyCrossing(from, to)
+    local zones = self.config.JourneyWalkingZones
+    if not zones then return false end
+    local a, b = self:GetJourneyWalkingZone(from), self:GetJourneyWalkingZone(to)
+    if a == b or (not zones[a] and not zones[b]) then return false end
+    local open = self.config.JourneyOpenBorders
+    return not (open and open[a] and open[a][b])
+end
+
+function Instance:GetJourneyWalkingBucket(position)
+    local zone = self:GetJourneyWalkingZone(position)
+    if not zone or not self.config.JourneyWalkingZones[zone] then return end
+    -- Open neighbors share the physical region's candidate bucket.
+    -- RequiresJourneyCrossing still filters each individual walking link.
+    local open = self.config.JourneyOpenBorders
+    if not open or not open[zone] then return zone end
+end
+
+function Instance:CanWalkJourney(from, to)
+    return not self:RequiresJourneyCrossing(from, to) and self:CanWalk(from, to)
+end
+
 function Instance:IsHearthstoneTooClose(from, to)
     if not from or not to or not Finite(from.x) or not Finite(from.y)
         or not Finite(to.x) or not Finite(to.y) or not Finite(from.instanceID) or not Finite(to.instanceID) then
@@ -383,7 +418,15 @@ function Instance:IsHearthstoneTooClose(from, to)
     end
     local dx, dy = from.x - to.x, from.y - to.y
     local dz = Finite(from.z) and Finite(to.z) and from.z - to.z or 0
-    return dx * dx + dy * dy + dz * dz <= HEARTHSTONE_MINIMUM_YARDS ^ 2 and self:CanWalk(from, to) == true
+    if dx * dx + dy * dy + dz * dz > HEARTHSTONE_MINIMUM_YARDS ^ 2 or not self:CanWalk(from, to) then return false end
+    if self.profile == "retail" then
+        -- Coordinates alone cannot prove a short approach on a stacked or
+        -- obstructed map. Let the measured itinerary compete with the recall.
+        if from.indoors or to.indoors or from.floor or to.floor then return false end
+        local provider = self.GetWalkingProvider and self:GetWalkingProvider()
+        if provider and provider:RequiresWalkingProof(from, to) then return false end
+    end
+    return true
 end
 
 function Instance:GetWalkingSpeed(position, travelSpeed, groundSpeed)

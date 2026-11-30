@@ -203,9 +203,10 @@ class RouteSchema:
             self.step_fields[name] = enum((1, 2))
         point_fields = {"x": NUMBER, "y": NUMBER, "mapID": ID, "instanceID": COUNT}
         xy = obj(point_fields, required=("x", "y"))
-        navigation_point = obj({**point_fields, "z": NUMBER}, required=("x", "y"))
+        navigation_point = obj({**point_fields, "z": NUMBER, "indoors": BOOL}, required=("x", "y"))
         zone_aliases = {key: ID for key in ("Zone", "zone", "mapID", "MapID", "uiMapID", "UiMapID")}
-        coord_entry = union(obj({"x": NUMBER, "y": NUMBER, "z": NUMBER, **zone_aliases}, required=("x", "y")),
+        coord_entry = union(obj({"x": NUMBER, "y": NUMBER, "z": NUMBER, "indoors": BOOL, **zone_aliases},
+                                required=("x", "y")),
                             obj({"Coord": navigation_point, **zone_aliases}, required=("Coord",)))
         multi_coord = union(array(coord_entry, 1), mapping(ID, coord_entry))
         objective = scalar("quest ID or quest-objective key", lambda v:

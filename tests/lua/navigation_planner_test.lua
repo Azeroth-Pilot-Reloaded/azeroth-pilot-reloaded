@@ -286,6 +286,213 @@ do
 end
 
 do
+    local function point(x, world, region)
+        return { x = x, y = 0, instanceID = world, region = region }
+    end
+    local start, gate = point(0, 1, "outdoor"), point(100, 1, "outdoor")
+    local near, destination = point(2, 1, "outdoor"), point(102, 1, "outdoor")
+    local landing, goal = point(0, 2, "far"), point(5, 2, "far")
+    local crossing = { id = "crossing", kind = "portal", from = gate, to = landing, seconds = 5 }
+    local shortcut = { id = "local", kind = "portal", from = near, to = destination, seconds = 5 }
+    local remote = { id = "remote", kind = "portal", from = landing, to = goal, seconds = 1 }
+    local action = { id = "action", kind = "portal", from = near, to = destination, sourceFree = true, seconds = 1 }
+    local edges = { crossing, shortcut, remote, action }
+    local preview = { segments = { shortcut, crossing } }
+    local proved, full
+    local plan = APR.NavigationPlanner:Create({
+        start = start, goal = goal, walkSpeed = 7, budget = 0, previewAccess = true,
+        walkingProvider = {},
+        data = {
+            profile = "retail",
+            CreateEdgeBuild = function() return Work("catalogue", edges) end,
+            CreateZoneRoute = function() return Work("access", { segments = { crossing } }) end,
+        },
+        taxiData = { CreateEdgeBuild = function() return Work("taxi", {}) end },
+        engine = { CreateSearch = function(_, options)
+            if options.goal == landing then
+                local reduced = options.edgeGroups[1]
+                assert(#reduced == 2 and reduced[1] == crossing and reduced[2] == shortcut,
+                    "Proof can use the available local portal without expanding later regions or personal actions")
+                proved = true
+                return Work("proof", preview)
+            end
+            assert(options.goal == goal and options.edgeGroups[1] == edges)
+            full = true
+            return Work("search", { segments = {}, totalSeconds = 20 })
+        end },
+        prepareSegment = function(segment) return segment end,
+    })
+    for _ = 1, 150 do
+        if plan:Step(1, 1) == "ready" then break end
+    end
+    assert(plan.status == "ready" and proved and full and plan.travelPreview == preview.segments,
+        "Reaching the crossing with the shortcut still leaves the full journey to the main planner")
+end
+
+do
+    local start = { x = 0, y = 0, instanceID = 1, uiMapID = 10, region = "start" }
+    local landing = { x = 0, y = 0, instanceID = 2, uiMapID = 20, region = "goal" }
+    local hop = { x = 90, y = 0, instanceID = 2, uiMapID = 20, region = "goal" }
+    local goal = { x = 100, y = 0, instanceID = 2, uiMapID = 21, region = "goal" }
+    local crossing = { id = "crossing", kind = "portal", from = start, to = landing, seconds = 5 }
+    local transfer = { id = "hop", kind = "portal", from = landing, to = hop, seconds = 5 }
+    local walk = { kind = "walk", from = hop, to = goal, path = {hop, goal}, seconds = 2 }
+    local complete = { segments = {crossing, transfer, walk}, totalSeconds = 12, scoredSeconds = 14 }
+    local prefix = { segments = {crossing}, totalSeconds = 5 }
+    for _, outcome in ipairs({"faster", "unproved", "exhausted"}) do
+        local allowExact = outcome ~= "unproved"
+        local proofCalls, exhaustiveSearch = 0, false
+        local plan = APR.NavigationPlanner:Create({
+            start = start, goal = goal, walkSpeed = 7, budget = 0, previewAccess = true,
+            planWaypointLanding = true, walkingProvider = {}, walkingGoalXY = true,
+            data = {
+                profile = "retail",
+                GetPositionRegion = function(_, point) return point.region end,
+                CreateEdgeBuild = function() return Work("catalogue", {crossing, transfer}) end,
+                CreateZoneRoute = function() return Work("access", prefix) end,
+            },
+            taxiData = { CreateEdgeBuild = function() return Work("taxi", {}) end },
+            engine = { CreateSearch = function(_, options)
+                if #options.edgeGroups == 2 then
+                    exhaustiveSearch = true
+                    assert(options.provenTimeUpperBound == (allowExact and 14 or nil))
+                    if outcome == "exhausted" then return { Step = function() return "no_path" end } end
+                    return Work("full", { segments = {}, totalSeconds = 1 })
+                end
+                proofCalls = proofCalls + 1
+                if options.previewRoute then
+                    assert(options.goal == goal and options.walkingGoalXY == true)
+                    assert(options.edgeGroups[1][2] == transfer, "The landing's local routes reach the exact goal")
+                    return Work("proof", allowExact and complete or {segments = {crossing, {
+                        kind = "walk", from = landing, to = goal, seconds = 2,
+                    }}})
+                end
+                assert(options.goal == landing and options.walkingGoalXY == nil)
+                return Work("fallback", prefix)
+            end },
+            prepareSegment = function(segment) return segment end,
+        })
+        for _ = 1, 150 do
+            if plan:Step(1, 1) == "ready" then break end
+        end
+        if allowExact then
+            assert(plan.travelPreview == complete.segments and proofCalls == 1)
+        else
+            assert(plan.travelPreview == prefix.segments and proofCalls == 2,
+                "An unproved last walk falls back to a proven crossing")
+        end
+        assert(plan.status == "ready" and exhaustiveSearch
+            and plan.result.totalSeconds == (outcome == "exhausted" and 12 or 1),
+            "The fully timed comparison may still replace a provisional route")
+    end
+end
+
+do
+    local function point(x, map, indoors)
+        return { x = x, y = 0, z = 12, indoors = indoors, instanceID = 1, uiMapID = map, region = "shared" }
+    end
+    local start, interior, exterior = point(0, 10, true), point(5, 10, true), point(20, 10, false)
+    local gate, goal = point(300, 10, false), point(800, 11, false)
+    local exit = { id = "exit", kind = "walk", from = interior, to = exterior, seconds = 2 }
+    local transfer = { id = "gate", kind = "portal", from = gate, to = goal, seconds = 6 }
+    local other = { id = "unrelated", kind = "portal", from = gate, to = point(10, 30, false), seconds = 4 }
+    local edges = { exit, transfer, other }
+    local checked
+    local job = APR.NavigationPlanner:Create({
+        start = start, goal = goal, allowIncumbent = true, walkingProvider = {},
+        canWalk = function() return true end,
+        data = { CreateEdgeBuild = function() return Work("catalogue", edges) end },
+        taxiData = { CreateEdgeBuild = function() return Work("taxi", {}) end },
+        engine = { CreateSearch = function(_, options)
+            if options.previewRoute then
+                local reduced = options.edgeGroups[1]
+                assert(#reduced == 2 and reduced[1] == exit and reduced[2] == transfer,
+                    "A portal between the requested map layers can join a declared exit in the same region")
+                assert(not options.canWalk(start, gate) and not options.canWalk(interior, gate))
+                checked = true
+            else
+                assert(options.edgeGroups[1] == edges and options.canWalk(interior, gate),
+                    "An unsuccessful first candidate leaves every approach and portal available")
+            end
+            return { Step = function() return "no_path" end, GetResult = function() end }
+        end },
+    })
+    for _ = 1, 150 do
+        if job:Step(1, 1) ~= "planning" then break end
+    end
+    assert(checked and job.status == "no_path")
+end
+
+do
+    local engine = dofile("tests/lua/navigation_engine_fixture.lua").Engine
+    local function point(x, indoors)
+        return { x = x, y = 0, z = 12, indoors = indoors, instanceID = 1, uiMapID = 10, region = "area" }
+    end
+    local start, goal = point(0, true), point(400, false)
+    local nearDoor, nearOutside = point(10, true), point(300, false)
+    local nextDoor, nextOutside = point(30, true), point(200, false)
+    local function crossing(id, from, to)
+        return { id = id, kind = "walk", from = from, to = to, seconds = 1, measureWalkingCost = true }
+    end
+    local edges = { crossing("first-door", nearDoor, nearOutside), crossing("second-door", nextDoor, nextOutside),
+        { id = "available-shortcut", kind = "portal", from = start, to = goal, seconds = 5 } }
+    local provider = { proveCandidatePaths = true, RequiresWalkingProof = function() return true end }
+    local seen, requests = {}, {}
+    function provider:CreatePassageJob() error("Same-floor connections use a walking path") end
+    function provider:CreatePathJob(from, to)
+        local state, points = "ready", { from, to }
+        if from == nearOutside and to == goal then
+            -- This inexpensive estimate is not an end-to-end proof. The
+            -- reduced graph still contains a second directed entrance.
+            points.flight = { estimated = true }
+        elseif from == nextOutside and to == goal then
+            state = self.refuseSecond and "no_path" or state
+        end
+        seen[from] = (seen[from] or 0) + 1
+        return { Step = function(job, maxOperations, milliseconds)
+            assert(maxOperations == 1 and milliseconds <= 1)
+            job.workLastStep = 1
+            return state, { seconds = 3, path = points }
+        end }
+    end
+    local function canWalk(from, to)
+        return from == start and (to == nearDoor or to == nextDoor)
+            or to == goal and (from == nearOutside or from == nextOutside)
+    end
+    local request = {
+        start = start, goal = goal, walkingProvider = provider, walkingSpeedCeiling = 10,
+        batchTerrainWork = true, allowIncumbent = true, canWalk = canWalk,
+        data = { CreateEdgeBuild = function() return Work("catalogue", edges) end },
+        taxiData = { CreateEdgeBuild = function() return Work("taxi", {}) end },
+        engine = { CreateSearch = function(_, options)
+            requests[#requests + 1] = options
+            return engine:CreateSearch(options)
+        end },
+        prepareSegment = function(segment) return segment end,
+    }
+    for _, refuseSecond in ipairs({ false, true }) do
+        provider.refuseSecond, seen, requests = refuseSecond, {}, {}
+        local plan = APR.NavigationPlanner:Create(request)
+        for _ = 1, 500 do
+            if plan:Step(1, 1) ~= "planning" then break end
+        end
+        assert(#requests == 2 and #requests[1].edgeGroups[1] == 2 and requests[2].edgeGroups[1] == edges,
+            "Only declared exits enter the first proof search, while all transports enter the comparison")
+        assert(seen[nearOutside] and seen[nextOutside], "An unproved cheap approach leaves the next exit eligible")
+        assert(plan.status == "ready" and plan.result.segments[1].id == "available-shortcut"
+            and plan.result.totalSeconds == 5, "The full comparison can find a shorter route after either outcome")
+        if refuseSecond then
+            assert(not plan.completePreview and not requests[2].provenTimeUpperBound,
+                "Estimated flight and a refused exit cannot set a time bound")
+        else
+            assert(plan.completePreview and plan.completePreview.segments[2].id == "second-door"
+                and #plan.completePreview.segments[3].path == 2 and requests[2].provenTimeUpperBound == 9,
+                "A proved alternate exit publishes the complete geometry and bounds only the comparison")
+        end
+    end
+end
+
+do
     local engine = dofile("tests/lua/navigation_engine_fixture.lua").Engine
     local function point(x, world, region)
         return { x = x, y = 0, instanceID = world, region = region }
@@ -303,11 +510,16 @@ do
     local shortcut = { id = "shortcut", kind = "portal", from = start, to = goal, seconds = 5 }
     local ferry = { id = "ferry", kind = "boat", from = entrance, to = goal, seconds = 40 }
 
-    for _, case in ipairs({ "faster", "slower", "closed", "missing_exit", "other_transport" }) do
+    for _, case in ipairs({ "faster", "slower", "closed", "missing_exit", "other_transport", "bordered" }) do
+        local bordered = case == "bordered"
+        goal.uiMapID = bordered and 3 or 2
+        local crossing = { id = "border", kind = "walk", from = landing, to = goal, seconds = 12, mandatory = true }
+        enter.mandatory = bordered or nil
         ride.seconds = (case == "slower" or case == "other_transport") and 150 or 20
         local edges = { enter, ride, shortcut }
         if case ~= "missing_exit" then edges[#edges + 1] = exit end
         if case == "other_transport" then edges[#edges + 1] = ferry end
+        if bordered then edges[#edges + 1] = crossing end
         local terrain = { proveCandidatePaths = true }
         function terrain:RequiresWalkingProof(from, to)
             return from.instanceID == 1 and to.instanceID == 1
@@ -323,17 +535,26 @@ do
             end }
         end
         local taxiStarted, preview, status, result
+        local function canWalk(from, to)
+            return from.instanceID == to.instanceID and from.region == to.region
+        end
         local plan = APR.NavigationPlanner:Create({
             start = start, goal = goal, walkSpeed = 10, walkingSpeedCeiling = 10, budget = 0,
             walkingProvider = terrain, batchTerrainWork = true,
             progressiveTravel = true, previewSameWorldTransit = true,
-            data = { CreateEdgeBuild = function() return Work("catalogue", edges) end },
+            walkingBorders = bordered,
+            data = {
+                CreateEdgeBuild = function() return Work("catalogue", edges) end,
+                CanWalk = function(_, from, to) return canWalk(from, to) end,
+            },
             taxiData = { CreateEdgeBuild = function()
                 taxiStarted = true
                 return Work("taxi", {})
             end },
             engine = engine,
-            canWalk = function(from, to) return from.instanceID == to.instanceID and from.region == to.region end,
+            canWalk = function(from, to)
+                return canWalk(from, to) and (not bordered or from.uiMapID == to.uiMapID)
+            end,
             prepareSegment = function(segment) return segment end,
         })
         for _ = 1, 2000 do
@@ -346,10 +567,13 @@ do
         end
         assert(status == "ready" and result.totalSeconds == 5 and result.segments[1].id == shortcut.id,
             "The complete search can still select a faster alternative")
-        if case == "faster" then
+        if case == "faster" or bordered then
             assert(preview and #preview == 4 and preview[1].path[2] == entrance)
             assert(preview[2].id == enter.id and preview[3].id == ride.id and preview[4].id == exit.id)
             assert(preview[4].to == landing, "The preview ends after leaving the station world")
+            if bordered then
+                assert(plan.entryWalkPreview[1].path[2] == entrance, "Guide to the verified entrance during border proof")
+            end
         elseif case == "other_transport" then
             assert(preview and #preview == 2 and preview[2] == ferry, "Keep the early boat fallback")
         else

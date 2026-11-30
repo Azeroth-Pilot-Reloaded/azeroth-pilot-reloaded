@@ -798,7 +798,7 @@ APR.RouteQuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
         {
             PickUp = { 34823 },
             ExtraLineText = "FROM_ROKHAN",
-            Coord = { x = 4525.2, y = 5574.7 },
+            Coord = { x = 4525.2, y = 5574.7, z = 130 },
             _index = 22,
         },
         {

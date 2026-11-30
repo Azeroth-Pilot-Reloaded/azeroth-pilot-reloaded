@@ -34,6 +34,18 @@ function nav:GetRemainingWalkYards()
         step.pathTailYards = tail
     end
     local cursor = step.pathAimIndex or step.pathCursor or 2
+    local flight = step.path.flight
+    if flight then
+        local yards = Distance(position, step.path[cursor]) + step.pathTailYards[cursor]
+        if position and position.z ~= nil and flight.landingHeight ~= nil then
+            local altitude = math.max(position.z, flight.clearanceHeight or flight.landingHeight)
+            return altitude - position.z + math.sqrt(yards ^ 2 + (altitude - flight.landingHeight) ^ 2)
+        end
+        if flight.horizontalYards and flight.horizontalYards > 0 then
+            return yards * (flight.yards / flight.horizontalYards)
+        end
+        return yards
+    end
     if step.pathAimPoint then
         return SpatialDistance(position, step.pathAimPoint)
             + SpatialDistance(step.pathAimPoint, step.path[cursor])
@@ -52,8 +64,11 @@ end--[[APR_DIAG]]; WalkingTerrainHeight = APRTrace("APR-Core/features/navigation
 local function WalkingPosition(position, provider, step)
     if position and position.z == nil then
         if position.indoors == nil and IsIndoors then
-            position = CopyLocation(position)
-            position.indoors = IsIndoors() == true
+            local indoors = IsIndoors()
+            if ReadableLocationValue(indoors) and type(indoors) == "boolean" then
+                position = CopyLocation(position)
+                position.indoors = indoors
+            end
         end
         local height = WalkingTerrainHeight(position, provider)
         if height == nil and provider and provider.GetWalkingCorridorHeight then
@@ -74,8 +89,8 @@ function nav:ObserveWalkingPosition(position, provider)
         return position
     end
     local now, indoors = Now(), position.indoors
-    if indoors == nil and IsIndoors then indoors = IsIndoors() == true end
-    if indoors == nil then
+    if indoors == nil and IsIndoors then indoors = IsIndoors() end
+    if not ReadableLocationValue(indoors) or type(indoors) ~= "boolean" then
         self.walkingObservation = nil
         return position
     end
@@ -444,7 +459,8 @@ function nav:AdvanceWalkingPath(step, position, provider, beforePublication)
         if beforePublication then
             return false, provider:CanFollowWalkingSegment(position, endpoint, true) == true
         end
-        return WalkingPointReached(position, endpoint, provider)
+        local radius = math.max(step.arrivalRange or 0, Constants.WALK_ARRIVAL_RADIUS)
+        return WalkingPointReached(position, endpoint, provider, radius)
     end
     local atStart
     if beforePublication then

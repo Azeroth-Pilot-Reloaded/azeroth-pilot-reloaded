@@ -121,8 +121,9 @@ function Services:Find(query, training, resuming)
     local speed, ceiling, speedAt, speedFor, flight
     local terrain = profile == "retail" and data.GetWalkingProvider and data:GetWalkingProvider()
     local coveredRetail = terrain and terrain.HasWalkingCoverage and terrain:HasWalkingCoverage(start)
-    if (profile == "forever" or coveredRetail) and nav.GetWalkingSpeedModel then
+    if (profile == "forever" or profile == "retail") and nav.GetWalkingSpeedModel then
         speed, ceiling, speedAt, speedFor, flight = nav:GetWalkingSpeedModel(start, nav:GetThreshold())
+        if profile == "retail" and not coveredRetail then ceiling = nil end
     else
         speed = nav:GetMovementSpeed(nav:GetThreshold())
         local ground = math.min(nav:GetMovementSpeed(2000), 14)

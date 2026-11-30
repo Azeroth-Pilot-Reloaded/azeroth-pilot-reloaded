@@ -1,7 +1,7 @@
 -- Instance entrances are destinations outside an instance, never fabricated
 -- teleport edges to an interior map's centre or a guessed return landing.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("entrances", 4) then return end
+if not Lib:BeginModule("entrances", 5) then return end
 local Instance = Lib.Instance
 
 function Instance:GetEntrances()
@@ -53,6 +53,32 @@ function Instance:GetEntranceDefinitionForInstance(instanceID, entranceID)
         end
     end
     return fallback
+end
+
+-- A verified location can give a nearby player a walking target. Exiting
+-- remains a manual world transition, including when no such location exists.
+function Instance:GetDelveExit(position)
+    if type(position) ~= "table" then return nil end
+    local instanceID = position.instanceID
+    local entries = instanceID and self.entranceInstances and self.entranceInstances[instanceID]
+    local result
+    for _, definition in ipairs(entries or {}) do
+        if definition.kind == "delve" and definition.reviewStatus == "confirmed" and definition.interiorExit then
+            local exit = self:ResolvePosition(definition.interiorExit, {})
+            if not exit or not exit.region or exit.instanceID ~= instanceID then return nil end
+            if
+                result
+                and (result.uiMapID ~= exit.uiMapID or result.x ~= exit.x or result.y ~= exit.y
+                    or result.z ~= exit.z or result.region ~= exit.region)
+            then
+                -- Several exterior entrances can describe the same exit. A
+                -- disputed interior target must not point to the wrong floor.
+                return nil
+            end
+            result = exit
+        end
+    end
+    return result and Lib.Copy(result)
 end
 
 local function CopyEntrance(definition, position)

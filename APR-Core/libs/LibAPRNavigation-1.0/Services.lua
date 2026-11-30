@@ -342,8 +342,9 @@ function Instance:ServiceMatches(record, query, character)
     return true
 end
 
-function Instance:IsServiceArrival(position, target, radius)
+function Instance:IsServiceArrival(position, target, radius, heightTolerance)
     radius = radius or 5
+    heightTolerance = heightTolerance or radius
     if not position or not target or position.instanceID ~= target.instanceID then return false end
     if not Number(position.x) or not Number(position.y) or not Number(target.x) or not Number(target.y) then return false end
     if (position.x - target.x)^2 + (position.y - target.y)^2 > radius^2 then return false end
@@ -363,16 +364,16 @@ function Instance:IsServiceArrival(position, target, radius)
         if not Number(position.z) then return false end
         -- Interaction height can differ slightly from its walkable floor.
         -- Keep the interaction tolerance and check the final physical link.
-        if target.z ~= nil and (not Number(target.z) or math.abs(position.z - target.z) > radius) then return false end
+        if target.z ~= nil and (not Number(target.z) or math.abs(position.z - target.z) > heightTolerance) then return false end
         local ground = provider.GetGuidanceHeight and provider:GetGuidanceHeight(target)
-        if Number(ground) and (target.z == nil or math.abs(ground - target.z) <= radius) then
+        if Number(ground) and (target.z == nil or math.abs(ground - target.z) <= heightTolerance) then
             target = Lib.Copy(target)
             target.z = ground
         end
-        if not Number(target.z) or math.abs(position.z - target.z) > radius then return false end
+        if not Number(target.z) or math.abs(position.z - target.z) > heightTolerance then return false end
         return provider.CanFollowWalkingSegment and provider:CanFollowWalkingSegment(position, target) == true or false
     end
-    return target.z == nil or (Number(target.z) and Number(position.z) and math.abs(position.z - target.z) <= radius)
+    return target.z == nil or (Number(target.z) and Number(position.z) and math.abs(position.z - target.z) <= heightTolerance)
 end
 
 function Instance:CreateServiceSearch(options)

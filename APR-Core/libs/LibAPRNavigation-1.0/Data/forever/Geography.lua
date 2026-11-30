@@ -31,6 +31,17 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "geography", {
         },
         IsolatedContinents = {},
         MapTypeOverrides = {},
+        -- Route through the city gates and mountain passes declared in Passages.
+        JourneyWalkingZones = {
+            [1418] = true, [1426] = true, [1427] = true, [1428] = true, [1429] = true,
+            [1432] = true, [1437] = true, [1453] = true, [1455] = true,
+        },
+        -- Elwynn Forest shares continuous walkable terrain with Duskwood and Westfall.
+        JourneyOpenBorders = {
+            [1429] = { [1431] = true, [1436] = true },
+            [1431] = { [1429] = true },
+            [1436] = { [1429] = true },
+        },
         -- The live client can expose the overlapping map artwork while
         -- UnitPosition supplies only XY. Use the native area names then.
         ObservedAreaMaps = {
@@ -38,6 +49,23 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "geography", {
             [1420] = { [1497] = 1458 },
             [1456] = { [215] = 1412 },
             [1458] = { [153] = 1420 },
+        },
+        -- The tunnel junction and the terrain above it share world XY.
+        ObservedAreaFloors = {
+            [1448] = {
+                {
+                    areaID = 1769, instanceID = 1, indoors = true, z = 586.4,
+                    minX = 6964, maxX = 6970, minY = -2261, maxY = -2255,
+                },
+            },
+            -- Use the occupied city's name and the bank footprint to exclude
+            -- the surface ruins and the slime channel beside the bank.
+            [1458] = {
+                {
+                    areaID = 1497, instanceID = 0, useZone = true, indoors = false, z = -48.113,
+                    minX = 1608.6, maxX = 1610, minY = 419.5, maxY = 420,
+                },
+            },
         },
         -- The city lies inside the mountain. Its real area distinguishes the
         -- interior from the outdoor terrain covered by the same map artwork.
@@ -85,6 +113,20 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "geography", {
                         maxY = -2252,
                         minZ = 582,
                         maxZ = 591,
+                    },
+                },
+            },
+            [1453] = {
+                {
+                    key = "wizards-sanctum",
+                    bounds = {
+                        instanceID = 0, minX = -9025, maxX = -8990, minY = 845, maxY = 894, minZ = 27, maxZ = 36,
+                    },
+                },
+                {
+                    key = "wizards-sanctum",
+                    bounds = {
+                        instanceID = 0, minX = -9022, maxX = -9011, minY = 867, maxY = 882, minZ = 146, maxZ = 154,
                     },
                 },
             },
@@ -273,4 +315,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "geography", {
             },
         },
     },
-}, 39)
+}, 41)

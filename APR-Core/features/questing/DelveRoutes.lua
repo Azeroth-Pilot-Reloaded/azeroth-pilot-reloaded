@@ -293,7 +293,11 @@ function APR:GetScenarioMapIDForStep(step, routeKey)
     -- Steps immediately after EnterScenario often only declare their interior Zone.
     -- Resolve that zone (or one of its parents) back to the registered entrance so
     -- navigation can still guide a player who is unexpectedly outside.
-    local scenarioMapID = FindRegisteredScenarioMapID(self, step.Zone)
+    local coord = step.Coord
+    local coordMap = (not issecretvalue or not issecretvalue(coord)) and type(coord) == "table"
+        and (not self.CanAccessTable or self:CanAccessTable(coord)) and coord.mapID
+    local scenarioMapID = FindRegisteredScenarioMapID(self, coordMap or step.Zone)
+    if not scenarioMapID and coordMap then scenarioMapID = FindRegisteredScenarioMapID(self, step.Zone) end
     if scenarioMapID then
         return scenarioMapID
     end

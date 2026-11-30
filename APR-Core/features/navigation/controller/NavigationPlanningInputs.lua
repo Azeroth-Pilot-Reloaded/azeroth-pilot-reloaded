@@ -144,6 +144,11 @@ function nav:IsObjectiveCurrent(inputs)
     then
         return false
     end
+    if resolved then
+        local indoors = resolved.indoors
+        if (type(indoors) ~= "nil" or type(inputs.resolvedValues.indoors) ~= "nil")
+            and (not ReadableLocationValue(indoors) or indoors ~= inputs.resolvedValues.indoors) then return false end
+    end
     local sharedCoordinate = rawequal(coord, resolved) and rawequal(inputs.coordValues, inputs.resolvedValues)
     return rawequal(coord, inputs.coord)
         and (not coord or sharedCoordinate or SameLocationFields(coord, inputs.coordValues, Constants.LOCATION_FIELDS))

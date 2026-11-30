@@ -150,6 +150,12 @@ step.Coord.y = 501
 active = plan()
 assert(active.hearthstone, "An objective outside the proximity limit still compares total travel time")
 
+start.indoors, step.Coord.y = true, 500
+active, seconds = plan()
+assert(active.hearthstone and seconds == 11,
+    "An indoor start compares the complete recall even inside the proximity limit")
+start.indoors = nil
+
 step, fixture.items[21], fixture.spells[10], character.bindLocation = travelStep, nil, true, nil
 
 -- Use the real adapter event handler and real access-region checks too. Generic

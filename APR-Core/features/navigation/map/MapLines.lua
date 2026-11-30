@@ -164,7 +164,13 @@ local playerPoint = { Coord = {}, player = true }
 
 local function PlayerPoint()
     local py, px, _, instanceID = UnitPosition("player")
-    if issecretvalue and (issecretvalue(px) or issecretvalue(py) or issecretvalue(instanceID)) then return nil end
+    if (issecretvalue and (issecretvalue(px) or issecretvalue(py) or issecretvalue(instanceID))) or not px or not py then
+        local position = APR.GetNavigationPlayerPosition and APR:GetNavigationPlayerPosition()
+        if not position or not position.isInstance then return end
+        playerPoint.Coord.x, playerPoint.Coord.y, playerPoint.instanceID = position.y, position.x, position.instanceID
+        playerPoint.uiMapID = position.uiMapID
+        return playerPoint
+    end
     local data = APR.NavigationData
     if data and data.GetWorldInstanceID then instanceID = data:GetWorldInstanceID(instanceID) end
     if px and py then
@@ -413,10 +419,14 @@ function APR.map:UpdateLine()
     if scale <= 0 then scale = 1 end
     local thickness = profile.showMapLineThickness / scale
     local playerPos = C_Map and C_Map.GetPlayerMapPosition and C_Map.GetPlayerMapPosition(mapID, "player")
+    if (issecretvalue and issecretvalue(playerPos)) or (APR.CanAccessValue and not APR:CanAccessValue(playerPos)) then
+        playerPos = nil
+    end
     local cache = self.worldRenderCache
     local playerX, playerY = previous and previous.Coord.x, previous and previous.Coord.y
     local instanceID, playerMapID = previous and previous.instanceID, previous and previous.uiMapID
     local mapX, mapY = playerPos and playerPos.x, playerPos and playerPos.y
+    if issecretvalue and (issecretvalue(mapX) or issecretvalue(mapY)) then mapX, mapY = nil, nil end
     if
         cache
         and cache.points == points

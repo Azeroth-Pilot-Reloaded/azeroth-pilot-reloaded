@@ -10,6 +10,7 @@ local Constants = APR.NavigationConstants.Navigation
 local nav = APR.navigation
 local Shared = APR.navigation._helpers
 local ContextCurrent = Shared.ContextCurrent
+local Distance = Shared.Distance
 local Enabled = Shared.Enabled
 local Now = Shared.Now
 local Position = Shared.Position
@@ -50,6 +51,9 @@ local navigationPoll = --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/cont
         else
             nav:PollArrival()
         end
+    elseif nav.search and nav.destination and nav.destination.instanceEntrance
+        and nav:GuideInstanceEntry(nav.context, Position(), nav.destination) then
+        return
     elseif
         nav.state == "waiting_data"
         and nav.reason ~= "unsupported"
@@ -66,15 +70,18 @@ local navigationPoll = --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/cont
     elseif nav.state == "instance" and Enabled() and APR.GetNavigationPlayerContext then
         local observed = APR:GetNavigationPlayerContext()
         local previous = nav.instanceContext
-        if
-            not observed
-            or not previous
-            or observed.coordinatesAvailable
-            or not observed.isInstance
-            or observed.instanceID ~= previous.instanceID
-            or observed.uiMapID ~= previous.uiMapID
-        then
+        if previous and observed and (observed.instanceID ~= previous.instanceID
+            or observed.uiMapID ~= previous.uiMapID or observed.coordinatesAvailable and not previous.coordinatesAvailable) then
             nav:RequestUpdate()
+        elseif not previous and observed then
+            local position = observed.coordinatesAvailable and Position()
+            if observed.isInstance or (nav.destination and observed.instanceID ~= nav.destination.instanceID)
+                or (position and Distance(position, nav.destination)
+                > Constants.MAP_WAYPOINT_ARRIVAL_RADIUS + Constants.WALK_ARRIVAL_RADIUS) then
+                nav:RequestUpdate()
+            end
+        elseif nav.instanceExitTarget and observed and observed.coordinatesAvailable then
+            nav:UpdateInstanceExitApproach()
         end
     end
     if Enabled() and nav._routeInputs and not nav.search and ContextCurrent(nav._routedStepContext) then

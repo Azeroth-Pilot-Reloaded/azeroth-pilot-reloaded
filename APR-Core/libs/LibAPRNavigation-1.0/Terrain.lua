@@ -2,7 +2,7 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
 local Runtime = Lib._TerrainNamespace
 Lib._TerrainNamespace = nil
-if not Runtime or not Lib:BeginModule("Terrain", 28) then return end
+if not Runtime or not Lib:BeginModule("Terrain", 29) then return end
 local Grid = Runtime.PathGrid
 local Work = Runtime.Work
 local maps, providers = {}, setmetatable({}, { __mode = "kv" })
@@ -274,6 +274,10 @@ local function SharedFloorChord(map, from, to, faction, load)
     if from.z == nil and from.indoors ~= true then return end
     local starts = from.z and {from.z} or ObservedFloors(st, from, load)
     if #starts == 0 or load and #starts == 1 then return end
+    -- An overlapping XY still needs a unique floor to establish arrival.
+    -- An XY-only goal at the departure cannot choose between floors. An
+    -- already published shared chord may still confirm its reached endpoint.
+    if load and distance == 0 and #starts > 1 then return end
     local costs = Runtime.FactionCostContext(st, faction, load)
     if Runtime.HostileFraction(costs, from, to) ~= 0 then return end
     local goals = to.z and {to.z} or ObservedFloors(st, to, load)
@@ -572,8 +576,7 @@ local function ExactRoute(job, from, target, refusedApproachAnchors)
     end
     local st = Grid.State(map)
     if not st then return "unavailable" end
-    if job.context.walkingGoalXY and job.context.walkingGoal == target and to.z == nil
-        and type(to.indoors) == "boolean" then
+    if to.z == nil and type(to.indoors) == "boolean" then
         local floors = ObservedFloors(st, to, true)
         if #floors ~= 1 then return "unavailable", { unresolvedSurface = true, unresolvedTo = true } end
         to.z = floors[1]
@@ -1279,6 +1282,7 @@ local FLIGHT_CLEARANCE = 12
 local FLIGHT_TAKEOFF_SECONDS = 2
 local AIRBORNE_CLEARANCE = 30
 local FLIGHT_SURFACE_TOLERANCE = 8
+local FLIGHT_GROUND_JOIN_TOLERANCE = 2
 local FLIGHT_SAMPLE_SPACING = 20
 local MAX_FLIGHT_SAMPLES = 768
 local FLIGHT_DETOURS = { 0, 0.15, -0.15, 0.30, -0.30 }
@@ -1292,34 +1296,71 @@ local function FlightHeight(st, x, y, outdoorOnly, phase)
     local tile = key and Grid.grid(st, key)
     if not tile then return end
     local height, highest = Grid.surfaceHeight(st, tile, cell, x, y), cell
+    local lowest = height
     for _, node in ipairs(tile.layers[cell] or {}) do
         Work()
         local z = Grid.surfaceHeight(st, tile, node, x, y)
+        if z and (not lowest or z < lowest) then lowest = z end
         if z and (not height or z > height) then height, highest = z, node end
     end
-    if outdoorOnly then
-        local class = (tile.class[highest] or 0) % 8
-        if class == 4 or class == 5 then return end
+    local class = (tile.class[highest] or 0) % 8
+    local exposed = class ~= 4 and class ~= 5
+    if outdoorOnly and not exposed then return end
+    return height, lowest, exposed
+end
+
+local function FlightObstacleHeight(st, x, y, radius)
+    local grid = st.data.flightClearance
+    if not grid then return -math.huge end
+    local firstX = math.floor((x - radius - grid.x) / grid.step)
+    local lastX = math.floor((x + radius - grid.x) / grid.step)
+    local firstY = math.floor((y - radius - grid.y) / grid.step)
+    local lastY = math.floor((y + radius - grid.y) / grid.step)
+    local peak = -math.huge
+    for column = firstX, lastX do
+        local strip = grid.columns[column]
+        if strip then
+            for row = firstY, lastY do
+                local height = strip[row]
+                if height and height > peak then peak = height end
+            end
+        end
     end
-    return height
+    return peak
 end
 
 local function FlightPeak(st, from, to, length, phase)
-    local count = math.ceil(length / FLIGHT_SAMPLE_SPACING)
+    local count = math.max(1, math.ceil(length / FLIGHT_SAMPLE_SPACING))
     if count > MAX_FLIGHT_SAMPLES then return end
     local peak = -math.huge
+    local grid = st.data.flightClearance
+    -- Cover the whole swept strip between samples, including collision faces
+    -- that cannot appear in the walking graph. The endpoint radius is in yards.
+    local radius = length / (2 * count) + 2
+    if grid then peak = FlightObstacleHeight(st, from.x, from.y, radius) end
     for i = 1, count do
         Work()
         local t = i / count
-        local height = FlightHeight(st, from.x + (to.x - from.x) * t, from.y + (to.y - from.y) * t, nil, phase)
+        local x, y = from.x + (to.x - from.x) * t, from.y + (to.y - from.y) * t
+        local height = FlightHeight(st, x, y, nil, phase)
         if not height then return end
+        if grid then height = math.max(height, FlightObstacleHeight(st, x, y, radius)) end
         peak = math.max(peak, height)
     end
     return peak
 end
 
+local function BlockedFlightColumn(st, point, height)
+    return FlightObstacleHeight(st, point.x, point.y, 0) ~= -math.huge
+        and Runtime.FlightColumnClear(st, point, height) == false
+end
+
 local function FlightEndpoint(point)
     return not (point.indoors or point.isInstance or point.floor or point.accessKey or point.noAutoconnect)
+end
+
+local function IndoorFlightApproach(point)
+    return point.indoors == true and not (point.isInstance or point.floor or point.accessKey or point.noAutoconnect)
 end
 
 function Provider:GetFlightWalkingLowerBound(from, to, flight, distance)
@@ -1335,21 +1376,49 @@ function Provider:GetFlightWalkingLowerBound(from, to, flight, distance)
     end
     local ground = distance / flight.groundSpeedCeiling
     -- Flight and the mixed ground/air routes all require an eligible destination.
-    if not FlightEndpoint(to) then return ground end
+    if not FlightEndpoint(to) and not IndoorFlightApproach(to) then return ground end
     local takeoff = from == flight.origin and flight.airborne and 0 or FLIGHT_TAKEOFF_SECONDS
     return math.min(ground, distance / math.max(flight.speed, flight.groundSpeedCeiling) + takeoff)
+end
+
+local function EstimatedFlight(from, to, flight, distance, airborne, path)
+    local takeoff = airborne and 0 or FLIGHT_TAKEOFF_SECONDS
+    local descent = airborne and Finite(from.z) and Finite(to.z) and math.max(0, from.z - to.z) or 0
+    local climb = Finite(from.z) and Finite(to.z) and math.max(0, to.z - from.z) or 0
+    local seconds = takeoff + climb / flight.climbSpeed
+        + math.max(distance / flight.speed, descent / (flight.descentSpeed or flight.speed))
+    if not path then return seconds end
+    local yards = climb + math.sqrt(distance ^ 2 + descent ^ 2)
+    path.flight = { speed = flight.speed, estimated = true, yards = yards, horizontalYards = distance,
+        landingHeight = to.z }
+    return { path = path, yards = yards, seconds = seconds }
+end
+
+-- No terrain map is installed for this world. Use the same estimate for
+-- ranking candidates and materializing the selected flight.
+function Lib.GetEstimatedFlight(from, to, flight, materialize)
+    if not FlightEndpoint(from) or not FlightEndpoint(to) or not flight.canFly(from, to)
+        or from.instanceID ~= to.instanceID or (from.region and to.region and from.region ~= to.region) then return end
+    local distance = math.sqrt((from.x - to.x) ^ 2 + (from.y - to.y) ^ 2)
+    local airborne = from == flight.origin and flight.airborne
+    if distance == 0 and not (airborne and Finite(from.z) and Finite(to.z) and from.z > to.z) then return end
+    local path = materialize and { Copy(from), Copy(to) } or nil
+    if path then path[1].z, path[2].z = nil, nil end
+    return EstimatedFlight(from, to, flight, distance, airborne, path)
 end
 
 local function FlightRoute(job, from, to)
     local flight = job.context.flight
     if not flight or not Position(from) or not Position(to) or from.instanceID ~= to.instanceID
         or (from.region and to.region and from.region ~= to.region)
-        or not FlightEndpoint(from) or not FlightEndpoint(to) or not flight.canFly(from, to) then return end
+        or not FlightEndpoint(from) or not flight.canFly(from, from) then return end
+    local approachesInterior = IndoorFlightApproach(to)
+    if not approachesInterior and (not FlightEndpoint(to) or not flight.canFly(from, to)) then return end
     local dx, dy = to.x - from.x, to.y - from.y
     local distance = math.sqrt(dx * dx + dy * dy)
-    if distance == 0 then return end
     local liveDeparture = job.from == flight.origin
     local airborne = liveDeparture and flight.airborne
+    if distance == 0 and not (approachesInterior or airborne and Finite(from.z)) then return end
     local takeoff = airborne and 0 or FLIGHT_TAKEOFF_SECONDS
     local start, goal = Copy(from), Copy(to)
     start.z, goal.z = nil, nil
@@ -1359,23 +1428,33 @@ local function FlightRoute(job, from, to)
         entry.validated = true
         st = Grid.State(from.instanceID)
     end
-    local ground = st and FlightHeight(st, from.x, from.y, nil, job.phase)
-    local landing = st and FlightHeight(st, to.x, to.y, nil, job.phase)
-    if not liveDeparture and from.z and (not ground or math.abs(from.z - ground) > FLIGHT_SURFACE_TOLERANCE) then
-        return
+    local ground, bottom, takeoffExposed, landing, lowest, landingExposed
+    if st then
+        ground, bottom, takeoffExposed = FlightHeight(st, from.x, from.y, nil, job.phase)
+        landing, lowest, landingExposed = FlightHeight(st, to.x, to.y, nil, job.phase)
     end
-    if to.z and (not landing or math.abs(to.z - landing) > FLIGHT_SURFACE_TOLERANCE) then
+    if not airborne and ground then
+        if not takeoffExposed or (from.z and math.abs(from.z - ground) > FLIGHT_SURFACE_TOLERANCE)
+            or (from.z == nil and ground ~= bottom and from.indoors ~= false) then return end
+        if BlockedFlightColumn(st, from, from.z or ground) then return end
+    end
+    if approachesInterior then return nil, landing and st end
+    if landing and not landingExposed then return nil, st end
+    if landing and BlockedFlightColumn(st, to, to.z or landing) then return nil, st end
+    if to.z == nil and landing and landing ~= lowest and to.indoors ~= false then return end
+    if to.z and landing and math.abs(to.z - landing) > FLIGHT_SURFACE_TOLERANCE then
         -- A covered passage needs a landing at its mouth and a proved ground
         -- corridor to the actual world transition below the roof.
         local entrances = job.context.flightEntrances
         if entrances and entrances[to] and landing and to.z < landing then return nil, st end
         return
     end
+    if distance == 0 and (not (landing or to.z) or from.z <= (landing or to.z)) then return end
 
     local best, reference
-    if ground and landing then
-        reference = ground
-        if airborne then
+    if landing and (ground or airborne and Finite(from.z)) then
+        reference = Finite(from.z) and from.z or ground
+        if airborne and not Finite(from.z) then
             local total, count = ground, 1
             for i = 1, 4 do
                 local angle = i * math.pi / 2
@@ -1400,11 +1479,16 @@ local function FlightRoute(job, from, to)
                 local b = a
                 if a and #path == 3 then b = FlightPeak(st, path[2], path[3], yards / 2, job.phase) end
                 if a and b then
-                    local climb = math.max(0, math.max(a, b) + FLIGHT_CLEARANCE - reference)
-                    local seconds = travel + climb / flight.climbSpeed
+                    local cruise = math.max(a, b) + FLIGHT_CLEARANCE
+                    local climb = math.max(0, cruise - reference)
+                    local descent = math.max(reference, cruise) - landing
+                    local descentTime = descent / (flight.descentSpeed or flight.speed)
+                    local seconds = takeoff + climb / flight.climbSpeed + math.max(yards / flight.speed, descentTime)
                     if not best or seconds < best.seconds then
-                        path.flight = { speed = flight.speed, climb = climb, referenceHeight = reference }
-                        best = { path = path, yards = yards, seconds = seconds }
+                        local flown = climb + math.sqrt(yards ^ 2 + descent ^ 2)
+                        path.flight = { speed = flight.speed, climb = climb, referenceHeight = reference,
+                            clearanceHeight = cruise, landingHeight = landing, yards = flown, horizontalYards = yards }
+                        best = { path = path, yards = flown, seconds = seconds }
                     end
                 end
             end
@@ -1412,8 +1496,7 @@ local function FlightRoute(job, from, to)
     end
     if best then return best end
     -- Incomplete coverage still permits the authorized direct flight estimate.
-    local path = { start, goal, flight = { speed = flight.speed, estimated = true } }
-    return { path = path, yards = distance, seconds = takeoff + distance / flight.speed }
+    return EstimatedFlight(from, to, flight, distance, airborne, { start, goal })
 end
 
 local function FlyToCoveredEntrance(job, from, target, st)
@@ -1444,10 +1527,10 @@ local function FlyToCoveredEntrance(job, from, target, st)
                 Work()
                 local t = sample / count
                 local x, y, z = b.x + dx * t, b.y + dy * t, b.z + (a.z - b.z) * t
-                local height = FlightHeight(st, x, y, nil, job.phase)
-                if height and math.abs(height - z) <= FLIGHT_SURFACE_TOLERANCE then
+                local height = FlightHeight(st, x, y, true, job.phase)
+                if height and math.abs(height - z) <= FLIGHT_GROUND_JOIN_TOLERANCE then
                     landing, nextIndex = Copy(a), index
-                    landing.x, landing.y, landing.z = x, y, z
+                    landing.x, landing.y, landing.z, landing.indoors = x, y, z, false
                     break
                 end
             end
@@ -1490,20 +1573,21 @@ local function FlyFromInterior(job, target, ground)
                 local t = sample / count
                 local x, y, z = from.x + dx * t, from.y + dy * t, from.z + (to.z - from.z) * t
                 local height = FlightHeight(st, x, y, true, job.phase)
-                if height and math.abs(height - z) <= 2 then
+                if height and math.abs(height - z) <= FLIGHT_GROUND_JOIN_TOLERANCE then
                     local takeoff = Copy(from)
                     takeoff.x, takeoff.y, takeoff.z, takeoff.indoors = x, y, z, false
                     local air = FlightRoute(job, takeoff, target)
-                    if not air then return end
-                    prefix[#prefix + 1] = takeoff
-                    local yards, seconds = Measure(prefix, job.context)
-                    if seconds + air.seconds < ground.seconds then
-                        air.path.flight.groundBefore = prefix
-                        air.path.flight.groundBeforeSeconds = seconds
-                        air.seconds, air.yards = air.seconds + seconds, air.yards + yards
-                        return air
+                    if air then
+                        prefix[#prefix + 1] = takeoff
+                        local yards, seconds = Measure(prefix, job.context)
+                        if seconds + air.seconds < ground.seconds then
+                            air.path.flight.groundBefore = prefix
+                            air.path.flight.groundBeforeSeconds = seconds
+                            air.seconds, air.yards = air.seconds + seconds, air.yards + yards
+                            return air
+                        end
+                        return
                     end
-                    return
                 end
             end
         end
@@ -1518,7 +1602,7 @@ local function Route(job, from, target)
         local status, ground = GroundRoute(job, from, target)
         local travel = job.context.flight
         if status == "ready" and not ground.partial and from.indoors == true and FlightEndpoint(target)
-            and travel and job.context.flightEntrances and travel.canFly(target, target) then
+            and travel and travel.canFly(target, target) then
             return status, FlyFromInterior(job, target, ground) or ground
         end
         return status, ground
