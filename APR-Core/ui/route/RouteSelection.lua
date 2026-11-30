@@ -25,7 +25,6 @@ function Selection:Create()
     local frame = UI:Panel(CurrentStepFrame_StepHolder, "borderedPanel", "inset", "currentStep", { nativeWoW = true })
     self.frame = frame
     APR.currentStep.emptyRoutePrompt = frame
-    frame:SetPoint("TOPLEFT", CurrentStepFrame_StepHolder, "TOPLEFT", 8, -8)
     frame.title = UI:Label(frame, L["UI_ROUTE_SELECT"], 12, "accent", "currentStep")
     frame.title:SetPoint("TOPLEFT", 10, -10)
     frame.title:SetWordWrap(true)

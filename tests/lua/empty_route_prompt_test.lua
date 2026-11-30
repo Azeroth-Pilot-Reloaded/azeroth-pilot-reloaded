@@ -303,6 +303,30 @@ assert(
     card:IsShown() and not step.questsExtraTextList.NO_ROUTE,
     "An empty path renders the card instead of the old no-route text"
 )
+
+-- Corpse guidance and the route picker can be visible at the same time.
+dofile("APR-Core/utils/NavigationUtils.lua")
+local corpsePosition = { x = 0.3, y = 0.7 }
+function APR:GetPlayerParentMapID() return 1 end
+C_DeathInfo = { GetCorpseMapPosition = function() return corpsePosition end }
+C_Map = { GetWorldPosFromMapPos = function() return 0, { x = 300, y = 700 } end }
+function APR.Arrow:SetArrowActive(active) self.Active = active end
+APR.HEXColor = { red = "|cffff0000" }
+
+local cardTopBeforeDeath = card:GetTop()
+step:BeginContentUpdate()
+APR:GuideToCorpse()
+step:EndContentUpdate(true)
+local corpseRow = step.questsExtraTextList.DEAD_GUIDE
+assert(card:IsShown() and corpseRow and corpseRow:IsShown() and APR.Arrow.Active)
+assert(card:GetTop() < corpseRow:GetBottom(), "Corpse instructions sit above the route picker")
+assert(step.contentBackdrop:GetBottom() <= card:GetBottom(), "The backdrop covers the route picker below the instructions")
+
+APR.routeconfig:CheckIsCustomPathEmpty()
+assert(card:IsShown() and not step.questsExtraTextList.DEAD_GUIDE and not APR.Arrow.Active)
+assert(card:GetTop() == cardTopBeforeDeath, "The route picker returns to its original position")
+assert(step.FrameHeight == card:GetHeight() + 16, "Returning to the empty guide removes the corpse row's space")
+
 function APR:TrimString(text) return text end
 function APR:RemoveContiguousSpaces(text) return text end
 local reloaded = false
