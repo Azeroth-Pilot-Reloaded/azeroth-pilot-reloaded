@@ -921,12 +921,9 @@ function CurrentStep:ReOrderQuestSteps()
     if self.contentUpdateActive or not APR.settings.profile.currentStepShow then return end
     self.questLayoutPending = nil
     self.layoutDirty = false
-    if self.emptyRoutePromptActive and self.emptyRoutePrompt and self.emptyRoutePrompt:IsShown() then
-        self.FrameHeight = self.emptyRoutePrompt:GetHeight() + 16
-        self:UpdatePanelHeight()
-        APR:RefreshSnappedFrames()
-        return
-    end
+    local prompt = self.emptyRoutePromptActive and self.emptyRoutePrompt
+    local showPrompt = prompt and prompt:IsShown()
+    local offset = showPrompt and 0 or TOP_OFFSET
     local firstKey = APR.navigation and APR.navigation.ErrorDestinationLineKey or "00_ERROR_DESTINATION"
     local groups = { OrderedRows(self.questsExtraTextList, firstKey), OrderedRows(self.questsList) }
     local autoCount = 0
@@ -937,7 +934,6 @@ function CurrentStep:ReOrderQuestSteps()
             if row._isManagedExtraLine and row._manualLeadingDash == nil then autoCount = autoCount + 1 end
         end
     end
-    local offset = TOP_OFFSET
     for _, rows in ipairs(groups) do
         for _, entry in ipairs(rows) do
             local row = entry.container
@@ -960,6 +956,15 @@ function CurrentStep:ReOrderQuestSteps()
             end
             offset = offset + row:GetHeight()
         end
+    end
+    if showPrompt then
+        local padding = 8
+        if prompt.layoutOffset ~= offset and self:CanSafelyHide(prompt) then
+            prompt:ClearAllPoints()
+            prompt:SetPoint("TOPLEFT", CurrentStepFrame_StepHolder, "TOPLEFT", padding, -offset - padding)
+            prompt.layoutOffset = offset
+        end
+        offset = offset + prompt:GetHeight() + 2 * padding
     end
     self.FrameHeight = offset
     self:UpdatePanelHeight()
