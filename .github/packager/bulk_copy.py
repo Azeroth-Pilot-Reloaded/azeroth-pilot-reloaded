@@ -1,14 +1,21 @@
 """Stage ordinary release files and return the paths requiring WoW Packager filters."""
 
+import os
 from pathlib import Path
 import shutil
 import sys
 
 
-def stage(source, destination, entries, line_ending):
+LIBRARY = Path("APR-Core/libs/LibAPRNavigation-1.0")
+RETAIL_TERRAIN_PREFIX = (LIBRARY / "Data/retail/Terrain").as_posix() + "/"
+
+
+def stage(source, destination, entries, line_ending, *, include_retail_terrain=False):
     copied = 0
     for entry in entries:
         plain, name = entry.rstrip("\n").split("\t", 1)
+        if not include_retail_terrain and name.startswith(RETAIL_TERRAIN_PREFIX):
+            continue
         path = source / name
         # TOCs select clients. Plain-copy can still declare an embedded library.
         if path.suffix == ".toc" or plain:
@@ -36,10 +43,9 @@ def stage(source, destination, entries, line_ending):
         copied += 1
     # Keep the game's static XML include valid in terrain-free distributions.
     # A nonempty pack still needs the index produced by its generator.
-    library = Path("APR-Core/libs/LibAPRNavigation-1.0")
     for game, profile in (("Standard", "retail"), ("Camelot", "forever")):
-        loader = destination / library / f"Terrain_{game}.xml"
-        terrain = destination / library / "Data" / profile / "Terrain"
+        loader = destination / LIBRARY / f"Terrain_{game}.xml"
+        terrain = destination / LIBRARY / "Data" / profile / "Terrain"
         if loader.is_file() and not (terrain / "Terrain.xml").is_file() and not any(p.is_file() for p in terrain.rglob("*")):
             terrain.mkdir(parents=True, exist_ok=True)
             (terrain / "Terrain.xml").write_bytes(b'<Ui xmlns="http://www.blizzard.com/wow/ui/"/>')
@@ -47,5 +53,6 @@ def stage(source, destination, entries, line_ending):
 
 
 if __name__ == "__main__":
-    for name in stage(Path.cwd(), Path(sys.argv[1]), sys.stdin, sys.argv[2]):
+    include = os.getenv("APR_INCLUDE_RETAIL_TERRAIN") == "true"
+    for name in stage(Path.cwd(), Path(sys.argv[1]), sys.stdin, sys.argv[2], include_retail_terrain=include):
         print(name)

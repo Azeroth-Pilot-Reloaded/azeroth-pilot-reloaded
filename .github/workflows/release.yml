@@ -19,8 +19,13 @@ on:
         description: "Tag to release (leave empty to force an alpha on the selected branch)"
         required: false
         type: string
+      include_retail_terrain:
+        description: "Include Retail terrain data"
+        type: boolean
+        default: false
 
 env:
+  APR_INCLUDE_RETAIL_TERRAIN: ${{ github.event_name == 'workflow_dispatch' && inputs.include_retail_terrain && 'true' || 'false' }}
   CF_API_KEY: ${{ secrets.CF_API_KEY }}
   WOWI_API_TOKEN: ${{ secrets.WOWI_API_TOKEN }}
   WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
@@ -37,7 +42,10 @@ jobs:
         with:
           ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
           fetch-depth: 0
-          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            ${{ env.APR_INCLUDE_RETAIL_TERRAIN == 'false' && '!/APR-Core/libs/LibAPRNavigation-1.0/Data/retail/Terrain/' || '' }}
 
       # Manual dispatch can select a tag older than the packaging action.
       - name: Load packaging tools from the workflow revision
@@ -102,7 +110,10 @@ jobs:
           # Match the SHA recorded in workflow history, including scheduled runs.
           ref: ${{ github.sha }}
           fetch-depth: 0
-          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            ${{ env.APR_INCLUDE_RETAIL_TERRAIN == 'false' && '!/APR-Core/libs/LibAPRNavigation-1.0/Data/retail/Terrain/' || '' }}
 
       - name: Check alpha cooldown
         id: alpha

@@ -378,6 +378,13 @@ revision, test a tag and an untagged commit on Linux with
 The five-minute build budget ends when every release ZIP passes the 250 MiB
 download limit. Archive size and build time appear in the Actions summary.
 
+Automatic releases and manual runs with the default settings ship all routes and
+the Forever terrain. The Retail terrain index is empty so the client can load
+the navigation library without the detailed Retail maps. To include those maps,
+select **Include Retail terrain data** in **Run workflow**, or set
+`APR_INCLUDE_RETAIL_TERRAIN=true` when running the packager locally. The same
+250 MiB limit applies to this option.
+
 Automatic external waypoints:
 
 `APR-Core/features/navigation/NavigationAdapter.lua` supplies the effective authored

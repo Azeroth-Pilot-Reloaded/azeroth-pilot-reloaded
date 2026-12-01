@@ -52,9 +52,45 @@ class ReleasePackageTests(unittest.TestCase):
             for path, content in files.items():
                 (source / path).parent.mkdir(parents=True, exist_ok=True)
                 (source / path).write_text(content, encoding="utf-8")
-            self.assertEqual(list(bulk.stage(source, dest, (f"\t{p.as_posix()}\n" for p in files), "unix")), [])
+            entries = (f"\t{p.as_posix()}\n" for p in files)
+            self.assertEqual(list(bulk.stage(source, dest, entries, "unix", include_retail_terrain=True)), [])
             self.assertEqual(list(ElementTree.parse(dest / library / "Data" / empty / "Terrain/Terrain.xml").getroot()), [])
             self.assertEqual((dest / other_index).read_text(encoding="utf-8"), files[other_index])
+
+    def test_retail_terrain_requires_opt_in_even_from_a_full_checkout(self):
+        library = "APR-Core/libs/LibAPRNavigation-1.0"
+        terrain = f"{library}/Data/retail/Terrain/"
+        index = terrain + "Terrain.xml"
+        tile = terrain + "maps/tile.lua"
+        marked = terrain + "marked.lua"
+        plain = terrain + "plain.lua"
+        files = {
+            f"{library}/Terrain_Standard.xml": '<Ui><Include file="Data/retail/Terrain/Terrain.xml"/></Ui>',
+            index: '<Ui><Script file="maps/tile.lua"/></Ui>',
+            tile: "-- map", marked: "-- @project-version@", plain: "-- raw",
+            f"{library}/Data/retail/TerrainRules.lua": "-- retail geography",
+            f"{library}/Data/forever/Terrain/map.lua": "-- forever map",
+            "Routes/Retail/guide.lua": "-- guide",
+        }
+        source = self.root / "source"
+        for name, body in files.items():
+            path = source / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(body, encoding="utf-8")
+        entries = [("plain" if name == plain else "") + "\t" + name + "\n" for name in files]
+
+        default = self.root / "default"
+        self.assertEqual(list(bulk.stage(source, default, entries, "unix")), [])
+        self.assertEqual([p for p in (default / terrain).rglob("*") if p.is_file()], [default / index])
+        self.assertEqual(list(ElementTree.parse(default / index).getroot()), [])
+        for name, body in files.items():
+            if not name.startswith(terrain):
+                self.assertEqual((default / name).read_text(encoding="utf-8"), body)
+
+        full = self.root / "full"
+        self.assertEqual(list(bulk.stage(source, full, entries, "unix", include_retail_terrain=True)), [marked, plain])
+        self.assertEqual((full / index).read_text(encoding="utf-8"), files[index])
+        self.assertEqual((full / tile).read_text(encoding="utf-8"), files[tile])
 
     def test_delegates_tocs_substitutions_binary_text_and_plain_copy(self):
         files = {"Addon.toc": b"## Interface: 12345", "embed.lua": b"-- @CurseForge-Project-Slug: lib@",
