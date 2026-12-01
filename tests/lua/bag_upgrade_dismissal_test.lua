@@ -7,6 +7,7 @@ for _, client in ipairs({ "retail", "forever" }) do
     local profile, messages = { enableAddon = true }, {}
     local combat, pendingProvider, invalidContainer, dataRequests, equips = false, false, false, 0, 0
     local pendingBagLink = false
+    local level, heirloomCaps, events = 20, {}, {}
     UNAVAILABLE, NONE, SEARCHING, DISABLED, ERR_NOT_IN_COMBAT = "Unavailable", "None", "Searching", "Disabled", "In combat"
     local character = { bagUpgradeSuggestions = true, rewardBuilds = {["forever:1"]="1"} }
     APR = {
@@ -20,13 +21,17 @@ for _, client in ipairs({ "retail", "forever" }) do
     function APR:TrimString(text) return text:match("^%s*(.-)%s*$") end
     function APR:RemoveContiguousSpaces(text) return text end
     function APR:NewModule()
-        return { RegisterEvent = function() end, UnregisterEvent = function() end, UnregisterAllEvents = function() end }
+        return {
+            RegisterEvent = function(_, event, handler) events[event] = handler end,
+            UnregisterEvent = function(_, event) events[event] = nil end,
+            UnregisterAllEvents = function() events = {} end,
+        }
     end
     LibStub = function() return { GetLocale = function() return { GEAR_UPGRADE_TITLE = "Gear", GEAR_UPGRADE_PROMPT = "Better gear?", CHOOSE_USABLE_GEAR_UPGRADE = "Compare" } end } end
     NUM_BAG_SLOTS = 0
     EQUIPMENT, CURRENTLY_EQUIPPED, EMPTY = "Equipment", "Equipped", "Empty"
     function InCombatLockdown() return combat end
-    function UnitLevel() return 20 end
+    function UnitLevel() return level end
     function GetBuildInfo() return nil, nil, nil, client == "forever" and 16001 or 120105 end
     function UnitClass() return "Warrior", "WARRIOR", 1 end
     C_SpecializationInfo = {
@@ -38,11 +43,15 @@ for _, client in ipairs({ "retail", "forever" }) do
     function CanDualWield() return dual end
     C_SpellBook = { IsSpellKnown = function() return titan end }
     C_PlayerInfo = { CanUseItem = function() return true end }
+    C_Heirloom = { GetHeirloomInfo = function(id)
+        assert(client == "retail" and heirloomCaps[id] ~= nil, "Only query the collection for equipped Retail heirlooms")
+        return "Fixture", "", false, 1, 0, 0, false, 1, 1, heirloomCaps[id] or nil
+    end }
     C_Item = {
         GetItemInfo = function(link)
             local data = items[link]
             if data.pending then return end
-            return "Fixture", link, 2, 20, 0, "", "", 1, data.loc, 0, 1, 2, data.subclass or 0
+            return "Fixture", link, data.quality or 2, 20, 0, "", "", 1, data.loc, 0, 1, 2, data.subclass or 0
         end,
         IsEquippableItem = function() return true end,
         GetItemUniqueness = function(link) return items[link].category, items[link].maximum end,
@@ -322,6 +331,72 @@ for _, client in ipairs({ "retail", "forever" }) do
     end)
     ignore()
     unchanged("Recreated default APR scale closures have a stable refusal identity", function() end)
+    -- Different account upgrades on two equipped heirlooms must leave the eligible ring selectable.
+    local first, second = item("INVTYPE_FINGER", 2), item("INVTYPE_FINGER", 8)
+    local firstID, secondID = items[first].id, items[second].id
+    items[first].quality, items[second].quality = 7, 7
+    heirloomCaps[firstID], heirloomCaps[secondID] = 30, 20
+    inventory, bag = { [11] = first, [12] = second }, item("INVTYPE_FINGER", 40)
+    if client == "retail" then
+        local function event(name, ...)
+            module[events[name]](module, name, ...)
+            flush()
+        end
+        for _, native in ipairs({ true, false }) do
+            useDefault, level = native, 19
+            APR.command:SlashCmd("gear"); flush()
+            assert(not module.prompt, "Manual review must respect both heirlooms below their caps")
+            level = 20
+            event("PLAYER_LEVEL_UP", level)
+            assert(module.prompt and module.prompt.plan.slot == 12, "Only the ring at its own cap can be replaced")
+            level = 21
+            event("PLAYER_LEVEL_UP", level)
+            assert(module.prompt and module.prompt.plan.slot == 12, "An heirloom above its cap remains eligible")
+        end
+        level = 30
+        event("PLAYER_LEVEL_UP", level)
+        assert(module.prompt and module.prompt.plan.slot == 11)
+        local beforeEquip = equips
+        heirloomCaps[firstID] = 45
+        dialog:Accept(); flush()
+        assert(equips == beforeEquip and module.prompt and module.prompt.plan.slot == 12,
+            "A cap raised before the click requires fresh consent for the other ring")
+        local staleOffer = dialog
+        heirloomCaps[secondID] = 35
+        event("HEIRLOOMS_UPDATED", secondID, "UPGRADED")
+        staleOffer:Accept()
+        assert(not module.prompt and equips == beforeEquip, "Collection changes withdraw obsolete offers")
+        heirloomCaps[firstID] = false -- Collection data has not arrived yet.
+        inventory[12] = nil
+        scan()
+        assert(module.prompt and module.prompt.plan.slot == 12, "An unknown cap still allows using the empty slot")
+        inventory[12] = second
+        scan()
+        assert(not module.prompt, "Keep the heirloom while its cap is unknown")
+        heirloomCaps[firstID] = 30
+        event("HEIRLOOMS_UPDATED", firstID)
+        assert(module.prompt and module.prompt.plan.slot == 11, "Collection data becoming available renews suggestions")
+        local offhand = item("INVTYPE_SHIELD", 2)
+        items[offhand].quality, heirloomCaps[items[offhand].id] = 7, 45
+        inventory, bag, titan = { [16] = item("INVTYPE_WEAPONMAINHAND", 5), [17] = offhand }, item("INVTYPE_2HWEAPON", 80), false
+        scan()
+        assert(not module.prompt, "A two-handed weapon cannot displace a growing offhand heirloom")
+        bag = item("INVTYPE_WEAPONMAINHAND", 40)
+        scan()
+        assert(module.prompt and module.prompt.plan.slot == 16, "An upgrade that retains the shield can be offered")
+        local retained = item("INVTYPE_WEAPON", 100)
+        items[retained].quality, heirloomCaps[items[retained].id] = 7, 45
+        inventory[16], inventory[17], bag = item("INVTYPE_WEAPON", 0), retained, item("INVTYPE_WEAPONOFFHAND", 40)
+        useDefault, dual = true, true
+        scan()
+        local plan = module.prompt and module.prompt.plan
+        assert(plan and plan.move and plan.move.link == retained and plan.move.to == 16)
+        assert(plan.steps[1].link == retained, "The retained heirloom stays equipped throughout the swap")
+    else
+        assert(not events.HEIRLOOMS_UPDATED)
+        scan()
+        assert(module.prompt and module.prompt.plan.slot == 11, "Forever uses the usual comparison")
+    end
     module:OnDisable()
 end
 print("Bag refusals: character reload, exact variants, relevant slots, uniqueness, scoring and stale callbacks passed")

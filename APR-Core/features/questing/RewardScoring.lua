@@ -248,7 +248,7 @@ local slots = {
 local function readItem(link, checkUsable)
     local getInfo = itemAPI("GetItemInfo")
     if not accessible(link) or type(link) ~= "string" or link == "" or not getInfo then return nil, false end
-    local ok, name, _, _, _, requiredLevel, _, _, _, equipLoc, _, _, classID, subclassID = --[[APR_DIAG]]APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](getInfo, link)
+    local ok, name, _, quality, _, requiredLevel, _, _, _, equipLoc, _, _, classID, subclassID = --[[APR_DIAG]]APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](getInfo, link)
     if
         not ok
         or not accessible(name)
@@ -286,8 +286,19 @@ local function readItem(link, checkUsable)
             if not usable then return nil, true end
         end
     end
-    return { link = link, id = id, equipLoc = equipLoc, classID = classID, subclassID = subclassID }, true
+    return { link = link, id = id, quality = quality, equipLoc = equipLoc, classID = classID, subclassID = subclassID }, true
 end--[[APR_DIAG]]; readItem = APRTrace("APR-Core/features/questing/RewardScoring.lua:247:readItem#11", readItem)--[[/APR_DIAG]]
+
+local heirloomQuality = Enum and Enum.ItemQuality and Enum.ItemQuality.Heirloom or 7
+local function keepEquippedHeirloom(item)
+    if not number(item.quality) then return true end
+    if item.quality ~= heirloomQuality then return false end
+    if not item.id or not C_Heirloom or not C_Heirloom.GetHeirloomInfo then return true end
+    -- The collection journal displays the tenth return as this item's unlocked character-level cap.
+    local maxLevel = select(10, C_Heirloom.GetHeirloomInfo(item.id))
+    local level = UnitLevel("player")
+    return not number(maxLevel) or maxLevel <= 0 or not number(level) or level < maxLevel
+end--[[APR_DIAG]]; keepEquippedHeirloom = APRTrace("APR-Core/features/questing/RewardScoring.lua:293:keepEquippedHeirloom#14", keepEquippedHeirloom)--[[/APR_DIAG]]
 
 -- Scorers may return a third boolean for recommendation eligibility. It never
 -- removes the raw contribution of an equipped item from the baseline.
@@ -467,7 +478,7 @@ local function armorDominates(link, current)
     return true, true, armorStatsKey(proposed) .. "\031" .. armorStatsKey(before), delta
 end--[[APR_DIAG]]; armorDominates = APRTrace("APR-Core/features/questing/RewardScoring.lua:480:armorDominates#326", armorDominates)--[[/APR_DIAG]]
 
-function Scoring:GetUpgrade(link, scale)
+function Scoring:GetUpgrade(link, scale, heirloomProtection)
     scale = scale or self:GetDefaultScale()
     if type(scale) ~= "table" or type(scale.score) ~= "function" then return nil, false end
     local candidate, ready = readItem(link, true)
@@ -611,6 +622,27 @@ function Scoring:GetUpgrade(link, scale)
             if canMoveToMain(offhand) and canPair(offhand, candidate, titan, dual) then
                 possibilities[#possibilities + 1] = { 16 }
                 plans[#possibilities] = { slot = 17, move = { from = 17, to = 16, link = offhand.link, swapLegal = swapLegal } }
+            end
+        end
+    end
+    -- Retail bag scans share cap checks across candidates. A weapon moved to the
+    -- other hand stays equipped and is absent from the plan's discarded slots.
+    if heirloomProtection then
+        for index = #possibilities, 1, -1 do
+            for _, slot in ipairs(possibilities[index]) do
+                local item = equipped(slot)
+                if not item then return nil, false end
+                if not item.empty then
+                    if heirloomProtection[item.link] == nil then
+                        heirloomProtection[item.link] = keepEquippedHeirloom(item)
+                    end
+                    if heirloomProtection[item.link] then
+                        comparison[#comparison + 1] = "keep:" .. slot
+                        table.remove(possibilities, index)
+                        table.remove(plans, index)
+                        break
+                    end
+                end
             end
         end
     end

@@ -7,6 +7,7 @@ local APRPCall = APRInstrumentation and APRInstrumentation.PCall or pcall
 local L = LibStub("AceLocale-3.0"):GetLocale("APR")
 APR.BagUpgrades = APR:NewModule("BagUpgrades", "AceEvent-3.0")
 local Upgrades = APR.BagUpgrades
+local isRetail = APR.GetGameVersion and APR.GAME_VERSIONS and APR:GetGameVersion() == APR.GAME_VERSIONS.Retail
 
 local EVENTS = {
     "BAG_UPDATE_DELAYED",
@@ -18,6 +19,7 @@ local EVENTS = {
     "PLAYER_REGEN_ENABLED",
     "PLAYER_ALIVE",
 }
+if isRetail then EVENTS[#EVENTS + 1] = "HEIRLOOMS_UPDATED" end
 local SLOT_LABELS = {
     "HEADSLOT",
     "NECKSLOT",
@@ -111,7 +113,7 @@ function Upgrades:QueueScan(event, unit)
     if event then
         -- Inventory refreshes are part of the requested scan until its first
         -- result. StartScan still rechecks the character and scoring identity.
-        if event ~= "BAG_UPDATE_DELAYED" and event ~= "PLAYER_EQUIPMENT_CHANGED" then
+        if event ~= "BAG_UPDATE_DELAYED" and event ~= "PLAYER_EQUIPMENT_CHANGED" and event ~= "HEIRLOOMS_UPDATED" then
             self:FinishCommand(UNAVAILABLE)
         end
         self.requests = {}
@@ -196,6 +198,7 @@ function Upgrades:StartScan()
     self.dismissed = character.bagUpgradeDismissals
     self.job = {
         bag = 0, slot = 0, signature = signature, scale = scale,
+        heirloomProtection = isRetail and {},
         scoringIdentity = scoringIdentity, candidates = {}, pending = {}, commandRequest = request,
     }
     self:ScanBatch()
@@ -230,7 +233,7 @@ function Upgrades:ScanBatch()
         end
         local link = Container("GetContainerItemLink", job.bag, job.slot)
         if Public(link) and type(link) == "string" then
-            local gain, ready, plan, comparison = APR.RewardScoring:GetUpgrade(link, job.scale)
+            local gain, ready, plan, comparison = APR.RewardScoring:GetUpgrade(link, job.scale, job.heirloomProtection)
             local refusal = self:RefusalIdentity(job.scoringIdentity, comparison)
             if not ready then
                 local id = tonumber(link:match("item:(%d+)"))
@@ -422,9 +425,14 @@ function Upgrades:Equip(candidate)
         self:QueueScan()
         return
     end
-    local gain, ready, plan = APR.RewardScoring:GetUpgrade(link, scale)
+    local gain, ready, plan, comparison = APR.RewardScoring:GetUpgrade(link, scale, isRetail and {})
     local equip = C_Item and C_Item.EquipItemByName or EquipItemByName
     if not ready or not Number(gain) or gain <= 0 or not plan or plan.executable == false or not equip then
+        self:QueueScan()
+        return
+    end
+    -- A collection upgrade can change the proposed destination without changing any equipped link.
+    if isRetail and candidate.refusalIdentity and self:RefusalIdentity(identity, comparison) ~= candidate.refusalIdentity then
         self:QueueScan()
         return
     end
@@ -594,7 +602,7 @@ function Upgrades:Offer(candidate)
             local scale, identity = self:GetScale()
             local comparison
             if scale then
-                local _, ready, _, current = APR.RewardScoring:GetUpgrade(candidate.link, scale)
+                local _, ready, _, current = APR.RewardScoring:GetUpgrade(candidate.link, scale, isRetail and {})
                 if ready then comparison = current end
             end
             local refusal = self:RefusalIdentity(identity, comparison)
