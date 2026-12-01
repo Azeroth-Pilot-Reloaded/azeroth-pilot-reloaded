@@ -1,0 +1,80 @@
+--- a/release.sh
++++ b/release.sh
+@@ -1836,6 +1836,27 @@
+ 	# Print the filename, but suppress the current directory ".".
+ 	_cdt_find_cmd+=" -o \! -name \".\" -print"
+ 
++	# Use the upstream matcher for ignore/plain-copy and untracked files.
++	if [[ -z $_cdt_external ]]; then
++		local pending="$releasedir/.apr-filter-files"
++		(
++			set -o pipefail
++			cd "$_cdt_srcdir" || exit 1
++			eval "$_cdt_find_cmd" | while IFS= read -r file; do
++				file=${file#./}
++				[[ -f $file ]] || continue
++				if match_pattern "$file" "$_cdt_unchanged_patterns"; then
++					printf 'plain\t%s\n' "$file"
++				elif ! match_pattern "$file" "$_cdt_ignored_patterns"; then
++					printf '\t%s\n' "$file"
++				fi
++			done | python3 "$APR_PACKAGER_TOOLS/bulk_copy.py" "$_cdt_destdir" "$line_ending" > "$pending"
++		) || exit 1
++		_cdt_find_cmd='cat "$pending"'
++	fi
++
++	local -a apr_locale_jobs=()
++	local apr_locale_pid apr_locale_failed=0
+ 	local file
+ 	while read -r file; do # <( cd "$_cdt_srcdir" && eval "$_cdt_find_cmd" )
+ 		file=${file#./}
+@@ -1973,6 +1994,16 @@
+ 					fi
+ 
+ 					set -o pipefail
++					# Locale exports write independent Lua files. Keep at most four requests in flight.
++					if [[ $file == *.lua && $_cdt_filters == *"|localization_filter"* ]]; then
++						eval < "$_cdt_source_file" "$_cdt_filters" 3>&1 > "$_cdt_destdir/$file" &
++						apr_locale_jobs+=("$!")
++						if (( ${#apr_locale_jobs[@]} == 4 )); then
++							wait "${apr_locale_jobs[0]}" || apr_locale_failed=1
++							apr_locale_jobs=("${apr_locale_jobs[@]:1}")
++						fi
++						continue
++					fi
+ 					eval < "$_cdt_source_file" "$_cdt_filters" 3>&1 > "$_cdt_destdir/$file" || exit 1
+ 
+ 					# Create game type specific TOCs
+@@ -2025,6 +2056,10 @@
+ 			fi
+ 		fi
+ 	done < <( cd "$_cdt_srcdir" && eval "$_cdt_find_cmd" )
++	for apr_locale_pid in "${apr_locale_jobs[@]}"; do
++		wait "$apr_locale_pid" || apr_locale_failed=1
++	done
++	(( apr_locale_failed == 0 )) || exit 1
+ 	if [ -z "$_external_dir" ]; then
+ 		end_group "copy"
+ 	fi
+@@ -2773,7 +2808,7 @@
+ 	if [ -f "$archive" ]; then
+ 		rm -f "$archive"
+ 	fi
+-	( cd "$releasedir" && zip -X -r "$archive" "${zip_root_dirs[@]}" )
++	( cd "$releasedir" && zip -X -r "$archive" "${zip_root_dirs[@]}" ) || exit 1
+ 
+ 	if [ ! -f "$archive" ]; then
+ 		exit 1
+@@ -2807,6 +2842,12 @@
+ 		fi
+ 		end_group "archive.nolib"
+ 	fi
++fi
++
++if [[ -n $archive ]]; then
++	apr_archives=("$archive")
++	[[ ! -f $nolib_archive ]] || apr_archives+=("$nolib_archive")
++	python3 "$APR_PACKAGER_TOOLS/check_archive.py" "$SECONDS" "${apr_archives[@]}" || exit 1
+ fi
+ 
+ ###

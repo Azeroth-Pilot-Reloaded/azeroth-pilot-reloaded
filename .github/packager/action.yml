@@ -1,0 +1,20 @@
+name: Package and publish APR
+description: Build the release ZIP within five minutes and publish it with WoW Packager.
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v7.0.1
+      with:
+        repository: BigWigsMods/packager
+        ref: e50a250f8705041e40f2fa1ddcb280a686d65aa0 # v2.6.1
+        path: .wow-packager
+        persist-credentials: false
+    - shell: bash
+      env:
+        INPUT_ARGS: -p 618667 -w 26457 -a XKq9xXKy
+        INPUT_PANDOC: 'true'
+        ZIPOPT: -1 -q
+      run: |
+        git -C .wow-packager apply "$GITHUB_ACTION_PATH/release.patch"
+        .wow-packager/setup-packager.sh
+        python3 "$GITHUB_ACTION_PATH/run.py" .wow-packager/release.sh $INPUT_ARGS

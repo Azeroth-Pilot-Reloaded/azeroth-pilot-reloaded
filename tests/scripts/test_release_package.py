@@ -1,0 +1,85 @@
+"""Verify bulk copying and the release download limit on temporary fixtures."""
+
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+from unittest import mock
+
+
+def load(name):
+    path = Path(__file__).resolve().parents[2] / ".github/packager" / f"{name}.py"
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+bulk = load("bulk_copy")
+archive = load("check_archive")
+runner = load("run")
+
+
+class ReleasePackageTests(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.root = Path(work.name)
+
+    def test_bulk_copy_preserves_binary_data_and_the_packager_text_contract(self):
+        (self.root / "sample.lua").write_bytes(b"first\r\nsecond\nlast\r")
+        (self.root / "icon.tga").write_bytes(b"\0@\n\xff")
+        (self.root / "empty.xml").write_bytes(b"")
+        entries = ["\tsample.lua\n", "\ticon.tga\n", "\tempty.xml\n"]
+        for ending, expected in (("dos", b"first\r\nsecond\r\nlast"), ("unix", b"first\nsecond\nlast")):
+            dest = self.root / ending
+            self.assertEqual(list(bulk.stage(self.root, dest, entries, ending)), [])
+            self.assertEqual((dest / "sample.lua").read_bytes(), expected)
+            self.assertEqual((dest / "icon.tga").read_bytes(), b"\0@\n\xff")
+            self.assertEqual((dest / "empty.xml").read_bytes(), b"")
+
+    def test_delegates_tocs_substitutions_binary_text_and_plain_copy(self):
+        files = {"Addon.toc": b"## Interface: 12345", "embed.lua": b"-- @CurseForge-Project-Slug: lib@",
+                 "notes.md": b"@project-version@", "strings.lua": b"--@localization()@",
+                 "marked.xml": b"<!--@debug@-->", "mixed.txt": b"a\0b", "raw.lua": b"ordinary"}
+        dest = self.root / "staging"
+        for name, data in files.items():
+            (self.root / name).write_bytes(data)
+        entries = [("plain" if name == "raw.lua" else "") + "\t" + name + "\n" for name in files]
+        self.assertEqual(list(bulk.stage(self.root, dest, entries, "dos")), list(files))
+        self.assertFalse(dest.exists())
+
+    def test_all_archives_must_fit_including_the_exact_limit(self):
+        first, second = self.root / "main.zip", self.root / "optional.zip"
+        with mock.patch.object(archive, "MAX_BYTES", 4):
+            first.write_bytes(b"1234")
+            second.write_bytes(b"1")
+            archive.check_archives([first, second], 6)
+            second.write_bytes(b"12345")
+            with self.assertRaisesRegex(ValueError, "optional.zip"):
+                archive.check_archives([first, second], 6)
+            first.write_bytes(b"")
+            with self.assertRaisesRegex(ValueError, "empty"):
+                archive.check_archives([first], 6)
+
+    def test_timeout_stops_unfinished_build_but_waits_for_upload(self):
+        def simulate(ready):
+            def popen(args, *, env, start_new_session):
+                if ready:
+                    Path(env["APR_ARCHIVE_READY"]).touch()
+                process = mock.MagicMock()
+                process.__enter__.return_value = process
+                process.pid = 42
+                process.wait.side_effect = [runner.subprocess.TimeoutExpired(args, 300), 7]
+                return process
+            return popen
+
+        with mock.patch.object(runner.os, "killpg", create=True) as kill:
+            with mock.patch.object(runner.subprocess, "Popen", side_effect=simulate(True)):
+                self.assertEqual(runner.main(["release.sh"]), 7)
+                kill.assert_not_called()
+            with mock.patch.object(runner.subprocess, "Popen", side_effect=simulate(False)), \
+                    mock.patch.object(runner.signal, "SIGKILL", 9, create=True):
+                with self.assertRaisesRegex(SystemExit, "exceeded five minutes"):
+                    runner.main(["release.sh"])
+                kill.assert_called_once_with(42, 9)

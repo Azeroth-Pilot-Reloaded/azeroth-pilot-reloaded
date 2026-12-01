@@ -37,6 +37,12 @@ jobs:
         with:
           ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
           fetch-depth: 0
+          filter: blob:none
+
+      # Manual dispatch can select a tag older than the packaging action.
+      - name: Load packaging tools from the workflow revision
+        if: github.event_name == 'workflow_dispatch'
+        run: git restore --source="$GITHUB_WORKFLOW_SHA" --worktree -- .github/packager
 
       - name: Use GitHub release notes as changelog
         env:
@@ -60,10 +66,7 @@ jobs:
           PY
 
       - name: WoW Packager
-        # v2.6+ recognizes WoW Forever (Interface 16001) on CurseForge and Wago.
-        uses: BigWigsMods/packager@v2.6.1
-        with:
-          args: -p 618667 -w 26457 -a XKq9xXKy
+        uses: ./.github/packager
 
   notify-discord:
     needs: release
@@ -99,6 +102,7 @@ jobs:
           # Match the SHA recorded in workflow history, including scheduled runs.
           ref: ${{ github.sha }}
           fetch-depth: 0
+          filter: blob:none
 
       - name: Check alpha cooldown
         id: alpha
@@ -109,6 +113,4 @@ jobs:
       - name: WoW Packager (alpha)
         if: steps.alpha.outputs.publish == 'true'
         # Keep this name stable: the cooldown uses successful packager steps.
-        uses: BigWigsMods/packager@v2.6.1
-        with:
-          args: -p 618667 -w 26457 -a XKq9xXKy
+        uses: ./.github/packager

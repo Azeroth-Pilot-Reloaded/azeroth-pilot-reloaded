@@ -370,6 +370,14 @@ the release; `.pkgmeta` excludes the tooling, source artwork and documentation.
 The Lua check covers hidden incompatible routes, saved imports, prefab popups and
 missing Retail APIs/events. These mocks do not replace an in-game Forever smoke test.
 
+The tag and alpha workflows use `.github/packager/action.yml`. It applies a small
+patch to the pinned WoW Packager revision so ordinary files are staged in bulk
+and up to four CurseForge locale exports can run concurrently. When updating that
+revision, test a tag and an untagged commit on Linux with
+`python3 .github/packager/run.py /path/to/patched/release.sh -d`.
+The five-minute build budget ends when every release ZIP passes the 250 MiB
+download limit. Archive size and build time appear in the Actions summary.
+
 Automatic external waypoints:
 
 `APR-Core/features/navigation/NavigationAdapter.lua` supplies the effective authored
