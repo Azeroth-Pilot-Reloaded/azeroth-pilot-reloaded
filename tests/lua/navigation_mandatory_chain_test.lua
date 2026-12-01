@@ -44,6 +44,60 @@ for _, size in ipairs({ 2, 4, 7 }) do
     assert(math.abs(result.totalSeconds - size * math.sqrt(2)) < 0.000001)
 end
 
+-- An indoor origin and a nearby destination can share world coordinates and
+-- a continent while their zones are connected only by a specific gate.
+for _, profile in ipairs({ "retail", "forever" }) do
+    fixture.profile = profile
+    local room = { uiMapID = 101, instanceID = 0, x = 0, y = 0, indoors = true }
+    local door = { uiMapID = 101, instanceID = 0, x = 30, y = 40, indoors = true }
+    local road = { uiMapID = 102, instanceID = 0, x = 30, y = 42, indoors = false }
+    local goal = { uiMapID = 102, instanceID = 0, x = 0, y = 2 }
+    local data = fixture:Load({
+        config = { JourneyWalkingZones = { [101] = true, [102] = true } },
+        connections = { { id = "gate", kind = "passage", from = door, to = road, seconds = 2 } },
+    })
+    local function finish(job)
+        local status, result
+        repeat status, result = job:Step(32) until status ~= "planning"
+        return status, result
+    end
+    assert(not data:GetWalkingProvider())
+    local distant = data:NormalizeLocation({ uiMapID = 101, instanceID = 0, x = 800, y = 0, indoors = true })
+    assert(data:CanWalkJourney(distant, door), "A separately identified zone can reach its gate from any distance")
+    local request = { start = data:NormalizeLocation(room), goal = data:NormalizeLocation(goal), walkSpeed = 10 }
+    assert(finish(data:CreateSearch(request)) == "no_path", "Proximity cannot open a closed border")
+    request.edges = data:BuildEdges(request)
+    for _, job in ipairs({ data:CreateSearch(request), data:CreateZoneRoute(request) }) do
+        local status, result = finish(job)
+        assert(status == "ready" and #result.segments == 3 and result.totalSeconds == 12)
+        local approach, crossing, arrival = unpack(result.segments)
+        assert(approach.kind == "walk" and approach.from.indoors and approach.to.x == 30 and approach.to.y == 40)
+        assert(crossing.kind == "passage" and crossing.id == profile .. ":gate:forward")
+        assert(arrival.kind == "walk" and arrival.from.y == 42 and arrival.to == request.goal)
+    end
+
+    -- A building can share the outdoor map and region on both sides.
+    road.uiMapID, goal.uiMapID = room.uiMapID, room.uiMapID
+    goal.indoors = false
+    data = fixture:Load({ connections = {
+        { id = "door", kind = "walk", from = door, to = road, bidirectional = true, seconds = 2 },
+    } })
+    request.start, request.goal = data:NormalizeLocation(room), data:NormalizeLocation(goal)
+    request.edges = data:BuildEdges(request)
+    for _, direction in ipairs({ "forward", "reverse" }) do
+        for _, job in ipairs({ data:CreateSearch(request), data:CreateZoneRoute(request) }) do
+            local status, result = finish(job)
+            assert(status == "ready" and #result.segments == 3 and result.totalSeconds == 12)
+            assert(result.segments[2].id == profile .. ":door:" .. direction and result.segments[2].mandatory)
+        end
+        request.start, request.goal = request.goal, request.start
+    end
+    local elsewhere = data:NormalizeLocation({ uiMapID = 101, instanceID = 0, x = 900, y = 0, indoors = true })
+    assert(data:CanWalkJourney(elsewhere, request.goal), "An interior without a recorded door keeps direct guidance")
+    data.GetWalkingProvider = function() return {} end
+    assert(data:CanWalkJourney(request.start, request.goal), "With a terrain pack the provider resolves the corridor")
+end
+
 -- Walking in a station with no terrain pack must use its explicit platform
 -- passages when the exterior legs of the journey require terrain proof.
 local data = fixture:Load({})

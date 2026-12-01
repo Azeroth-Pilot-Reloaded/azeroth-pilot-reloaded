@@ -179,8 +179,6 @@ if buildStatus ~= "ready" then return end
 local search = navigator:CreateSearch({
     start = start, goal = goal, edges = edges,
     budget = moneyInCopper, resources = coverage.resources, walkSpeed = 7,
-    canWalk = function(a, b) return navigator:CanWalk(a, b) end,
-    walkingIsTransitive = true,
     clock = millisecondsClock,
 })
 local status, route = search:Step(64, 1)
@@ -196,6 +194,14 @@ Inputs remain immutable until the search finishes or is cancelled. Search holds
 transport references while comparing alternatives and materializes independent
 segment tables only for the winning itinerary, including automatic walks and
 the actual departure of a personal action.
+
+With no terrain graph registered for the client, walking legs run straight to
+the next reachable point. The navigator's default walking rule respects zone
+borders, access regions and declared passages. An observed indoor position
+within 100 yards of a matching indoor doorway uses its recorded crossing.
+Packages built from an empty client terrain directory receive an empty XML
+index. For an unpackaged installation, an empty `Data/<profile>/Terrain/Terrain.xml`
+manifest (`<Ui xmlns="http://www.blizzard.com/wow/ui/"/>`) loads zero graphs.
 
 `CreateEdgeBuild({ deferInstructions = true, ... })` opts out of resolving names
 for every candidate. These edges carry `instructionDeferred = true` and an
@@ -649,7 +655,9 @@ a defensive inventory copy, including candidates and their reasons.
 
 A confirmed delve can declare `interiorExit` when the exit and its floor are
 verified. `GetDelveExit` returns a copy of the normalized position for that
-world. Use it for nearby, terrain-verified walking to a manual exit. When the
+world. With terrain, use it for nearby, terrain-verified walking to a manual
+exit. Without terrain, guide directly to the confirmed exit on the current
+interior map and access layer. When the
 position is missing or several declarations disagree, the exit instruction
 can still wait for an observed change of world.
 

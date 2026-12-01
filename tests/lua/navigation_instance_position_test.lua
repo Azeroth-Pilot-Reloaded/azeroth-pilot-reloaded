@@ -412,6 +412,18 @@ for _, profile in ipairs({ "retail", "forever" }) do
         assert(nav:GetState() == "instance" and nav:GetActiveStep().kind == "instance_exit"
             and APRData.player[APR.ActiveRoute] == 1, "Reaching the doorway does not complete the mandatory exit")
         data.GetWalkingProvider = getProvider
+        f.player.x = 700
+        update()
+        navFrame.OnUpdate(navFrame, 0.5)
+        local direct = nav:GetActiveStep()
+        assert(direct.kind == "walk" and not direct.path and direct.to.x == 80 and direct.to.y == 40
+            and nav:GetGuidanceTarget() == direct.to and direct.Coord.x == 40 and direct.Coord.y == 80,
+            "Without a terrain graph the arrow points straight to the known interior doorway")
+        assert(nav.queue[2].kind == "instance_exit" and nav.queue[2].mandatory)
+        f.player.x = 80
+        nav:PollArrival()
+        assert(nav:GetState() == "instance" and nav:GetActiveStep().kind == "instance_exit"
+            and APRData.player[APR.ActiveRoute] == 1, "The straight approach still requires the actual exit")
         nativeMap, observedID, observedKind, f.player = 2395, 0, "none", { x = 500, y = 600, instanceID = 0 }
         navFrame.OnUpdate(navFrame, 0.5)
         drain()

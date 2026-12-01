@@ -1,6 +1,6 @@
 -- Planning uses the consumer's environment and never shares character state.
 -- Optional waypoint output is isolated in WaypointUI.lua.
-local Lib = LibStub:NewLibrary("LibAPRNavigation-1.0", 44)
+local Lib = LibStub:NewLibrary("LibAPRNavigation-1.0", 45)
 if not Lib then return end
 
 Lib.datasets = Lib.datasets or {}
@@ -338,6 +338,18 @@ function Lib:New(options)
             ids[connection.id] = true
             instance.connections[#instance.connections + 1] = connection
             instance.connectionLookup[connection.id] = connection
+            local from, to = connection.from, connection.to
+            if (connection.kind == "walk" or connection.kind == "passage") and not connection.disabled
+                and (not connection.reviewStatus or connection.reviewStatus == "confirmed")
+                and type(from.indoors) == "boolean" and type(to.indoors) == "boolean" and from.indoors ~= to.indoors then
+                local inside = from.indoors and from or to
+                if inside.uiMapID and not inside.dynamic then
+                    instance.indoorPassages = instance.indoorPassages or {}
+                    local passages = instance.indoorPassages[inside.uiMapID] or {}
+                    passages[#passages + 1] = connection
+                    instance.indoorPassages[inside.uiMapID] = passages
+                end
+            end
             for _, action in ipairs(connection.actions or {}) do
                 instance.actionDefinitions[action.type .. ":" .. tostring(action.id)] = action
                 if action.groupSpellID then
@@ -467,5 +479,12 @@ function Instance:GetHelpfulItems()
 end
 
 function Instance:CreateSearch(options)
+    if type(options) == "table" and not options.canWalk and self.CanWalkJourney then
+        options = setmetatable({
+            canWalk = function(a, b) return self:CanWalkJourney(a, b) end,
+            walkingRegionFor = options.walkingRegionFor or function(p) return self:GetPositionRegion(p) end,
+            walkingIsTransitive = options.walkingIsTransitive ~= false and not self.config.JourneyOpenBorders,
+        }, { __index = options })
+    end
     return Lib.Engine:CreateSearch(options)
 end

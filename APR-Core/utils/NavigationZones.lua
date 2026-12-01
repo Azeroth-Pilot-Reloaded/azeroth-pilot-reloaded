@@ -756,6 +756,13 @@ function APR:GetNavigationPlayerPosition()
                     position.indoors = true
                 end
             end
+            if position and position.indoors == nil and self.NavigationData.UsesIndoorPassageFallback
+                and self.NavigationData:UsesIndoorPassageFallback(position.uiMapID) and IsIndoors then
+                local indoors = IsIndoors()
+                if (not self.CanAccessValue or self:CanAccessValue(indoors)) and indoors == true then
+                    position.indoors = true
+                end
+            end
             return position
         end
         if position.uiMapID then
@@ -777,7 +784,8 @@ function APR:CheckNavigationZoneReady(target, options)
     if not data then return false, "waiting_data" end
     local sourceRegion, targetRegion = data:GetPositionRegion(player), data:GetPositionRegion(target)
     if not sourceRegion or not targetRegion then return false, "waiting_data" end
-    if not data:CanWalk(player, target) then return false, "required_crossing" end
+    local canWalk = data.CanWalkJourney or data.CanWalk
+    if not canWalk(data, player, target) then return false, "required_crossing" end
     local context = self:ResolvePlayerZoneContext()
     -- Explicit target maps take priority over the broad route map fallback.
     local zones = { target.uiMapID }

@@ -1,7 +1,7 @@
 -- Project endpoints into world coordinates and identify their access regions.
 -- A shared position alone does not permit walking through a required entrance.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("geography", 26) then return end
+if not Lib:BeginModule("geography", 27) then return end
 local Instance = Lib.Instance
 -- These defaults are read-only, including CheckRequirements' character input.
 -- Reuse them across walking checks and retries of unavailable map ancestry.
@@ -403,13 +403,50 @@ function Instance:GetJourneyWalkingZone(position)
     end
 end
 
-function Instance:RequiresJourneyCrossing(from, to)
+local function RequiresZoneCrossing(self, from, to)
     local zones = self.config.JourneyWalkingZones
     if not zones then return false end
     local a, b = self:GetJourneyWalkingZone(from), self:GetJourneyWalkingZone(to)
     if a == b or (not zones[a] and not zones[b]) then return false end
     local open = self.config.JourneyOpenBorders
     return not (open and open[a] and open[a][b])
+end
+
+-- Without collision geometry, an observed interior near a recorded doorway
+-- can reach its inside terminal directly. The declared edge leads outside.
+function Instance:UsesIndoorPassageFallback(mapID)
+    return self.indoorPassages and self.indoorPassages[mapID]
+        and not (self.GetWalkingProvider and self:GetWalkingProvider()) or false
+end
+
+function Instance:GetFallbackIndoorPassageID(point)
+    if not point or point.indoors ~= true or not self:UsesIndoorPassageFallback(point.uiMapID)
+        or not Finite(point.x) or not Finite(point.y) then return end
+    local passages = self.indoorPassages[point.uiMapID]
+    local closest, best
+    for _, passage in ipairs(passages) do
+        local terminal = self:ResolvePosition(passage.from.indoors and passage.from or passage.to, EMPTY)
+        if terminal and self:IsSameAccessRegion(point, terminal) then
+            local outside = self:ResolvePosition(passage.from.indoors and passage.to or passage.from, EMPTY)
+            local dz = Finite(point.z) and Finite(terminal.z) and point.z - terminal.z or 0
+            local distance = (point.x - terminal.x)^2 + (point.y - terminal.y)^2 + dz^2
+            -- A separately identified region already routes through its exits
+            -- from anywhere inside. Only shared geography needs a local door.
+            if distance <= 100^2 and (not best or distance < best) and outside
+                and self:IsSameAccessRegion(terminal, outside) and not RequiresZoneCrossing(self, terminal, outside) then
+                closest, best = passage.id, distance
+            end
+        end
+    end
+    return closest
+end
+
+function Instance:RequiresJourneyCrossing(from, to)
+    if self.indoorPassages and (from and from.indoors or to and to.indoors)
+        and self:GetFallbackIndoorPassageID(from) ~= self:GetFallbackIndoorPassageID(to) then
+        return true
+    end
+    return RequiresZoneCrossing(self, from, to)
 end
 
 function Instance:GetJourneyWalkingBucket(position)

@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest import mock
+from xml.etree import ElementTree
 
 
 def load(name):
@@ -37,6 +38,23 @@ class ReleasePackageTests(unittest.TestCase):
             self.assertEqual((dest / "sample.lua").read_bytes(), expected)
             self.assertEqual((dest / "icon.tga").read_bytes(), b"\0@\n\xff")
             self.assertEqual((dest / "empty.xml").read_bytes(), b"")
+
+    def test_empty_terrain_pack_loads_with_the_other_clients_catalogue_present(self):
+        library = Path("APR-Core/libs/LibAPRNavigation-1.0")
+        for empty, other in (("retail", "forever"), ("forever", "retail")):
+            source, dest = self.root / empty, self.root / (empty + "-release")
+            files = {}
+            for game, profile in (("Standard", "retail"), ("Camelot", "forever")):
+                files[library / f"Terrain_{game}.xml"] = f'<Ui><Include file="Data/{profile}/Terrain/Terrain.xml"/></Ui>'
+            other_index = library / "Data" / other / "Terrain/Terrain.xml"
+            files[other_index] = '<Ui><Script file="Map.lua"/></Ui>'
+            files[other_index.with_name("Map.lua")] = "-- terrain declaration"
+            for path, content in files.items():
+                (source / path).parent.mkdir(parents=True, exist_ok=True)
+                (source / path).write_text(content, encoding="utf-8")
+            self.assertEqual(list(bulk.stage(source, dest, (f"\t{p.as_posix()}\n" for p in files), "unix")), [])
+            self.assertEqual(list(ElementTree.parse(dest / library / "Data" / empty / "Terrain/Terrain.xml").getroot()), [])
+            self.assertEqual((dest / other_index).read_text(encoding="utf-8"), files[other_index])
 
     def test_delegates_tocs_substitutions_binary_text_and_plain_copy(self):
         files = {"Addon.toc": b"## Interface: 12345", "embed.lua": b"-- @CurseForge-Project-Slug: lib@",

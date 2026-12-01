@@ -97,7 +97,7 @@ function nav:CaptureRetainedArrow(position)
             waypoint
             and position
             and position.instanceID == waypoint.instanceID
-            and data:CanWalk(position, waypoint.inputs.step.target) == true
+            and (data.CanWalkJourney or data.CanWalk)(data, position, waypoint.inputs.step.target) == true
         then
             return waypoint
         end
@@ -149,7 +149,8 @@ end--[[APR_DIAG]]; nav.GetRetainedArrow = APRTrace("APR-Core/features/navigation
 function nav:ShowServiceWaypoint(step, context, position)
     local target = step.target
     local data = APR.NavigationData
-    if position and position.instanceID == target.instanceID and data:CanWalk(position, target) == true then
+    local canWalk = data.CanWalkJourney or data.CanWalk
+    if position and position.instanceID == target.instanceID and canWalk(data, position, target) == true then
         -- Publish the destination bearing without creating an arrival check or a walking segment.
         self.retainedArrow = {
             Coord = step.Coord,
@@ -458,45 +459,53 @@ function nav:UpdateInstanceExitApproach()
     local start = Position()
     local range = Distance(start, target)
     local pending = self.instanceExitApproach
-    if range > Constants.DELVE_EXIT_GUIDANCE_YARDS or range <= Constants.WALK_ARRIVAL_RADIUS then
+    local provider = WalkingProvider()
+    if not start or start.instanceID ~= target.instanceID or range <= Constants.WALK_ARRIVAL_RADIUS
+        or (provider and range > Constants.DELVE_EXIT_GUIDANCE_YARDS) then
         if pending and pending.job then pending.job:Cancel() end
         self.instanceExitApproach = nil
         return
     end
-    if pending and (Distance(start, pending.start) > Constants.WALK_ARRIVAL_RADIUS
-        or start.z ~= pending.start.z or start.uiMapID ~= pending.start.uiMapID) then
-        if pending.job then pending.job:Cancel() end
-        pending = nil
+    local path
+    if provider then
+        if pending and (Distance(start, pending.start) > Constants.WALK_ARRIVAL_RADIUS
+            or start.z ~= pending.start.z or start.uiMapID ~= pending.start.uiMapID) then
+            if pending.job then pending.job:Cancel() end
+            self.instanceExitApproach, pending = nil, nil
+        end
+        if not pending then
+            if not provider.CreatePathJob or not provider:HasWalkingCoverage(start) then return end
+            local speed = APR.NavigationConstants.NavigationMovement.BASE_RUN_SPEED
+            pending = { start = start, job = provider:CreatePathJob(start, target, {
+                clock = debugprofilestop, quick = true, walkSpeed = speed,
+            }) }
+            self.instanceExitApproach = pending
+        end
+        if not pending.job then return end
+        local status, result = pending.job:Step(128, 1)
+        pending.slices = (pending.slices or 0) + 1
+        if status == "planning" then
+            if pending.slices < 8 then return end
+            pending.job:Cancel()
+        end
+        self.instanceExitApproach, self.instanceExitTarget = nil, nil
+        path = result and result.path
+        if status ~= "ready" or not path or #path < 2 or result.approachOnly
+            or Distance(path[#path], target) > Constants.WALK_ARRIVAL_RADIUS then return end
+        local yards = 0
+        for i = 2, #path do
+            yards = yards + Distance(path[i - 1], path[i])
+            if yards > Constants.DELVE_EXIT_GUIDANCE_YARDS then return end
+        end
+        start, target = path[1], path[#path]
+    elseif start.uiMapID ~= target.uiMapID or not APR.NavigationData:CanWalkJourney(start, target) then
+        return
     end
-    if not pending then
-        local provider = WalkingProvider()
-        if not provider or not provider.CreatePathJob or not provider:HasWalkingCoverage(start) then return end
-        local speed = APR.NavigationConstants.NavigationMovement.BASE_RUN_SPEED
-        pending = { start = start, job = provider:CreatePathJob(start, target, {
-            clock = debugprofilestop, quick = true, walkSpeed = speed,
-        }) }
-        self.instanceExitApproach = pending
-    end
-    if not pending.job then return end
-    local status, result = pending.job:Step(128, 1)
-    pending.slices = (pending.slices or 0) + 1
-    if status == "planning" then
-        if pending.slices < 8 then return end
-        pending.job:Cancel()
-    end
-    self.instanceExitApproach, self.instanceExitTarget = nil, nil
-    local path = result and result.path
-    if status ~= "ready" or not path or #path < 2 or result.approachOnly
-        or Distance(path[#path], target) > Constants.WALK_ARRIVAL_RADIUS then return end
-    local yards = 0
-    for i = 2, #path do
-        yards = yards + Distance(path[i - 1], path[i])
-        if yards > Constants.DELVE_EXIT_GUIDANCE_YARDS then return end
-    end
+    self.instanceExitTarget = nil
     local exit = self:GetActiveStep()
-    local approach = { kind = "walk", id = self.generation .. ":delve-exit", generated = true, mandatory = true,
-        label = exit.label, from = path[1], to = path[#path], path = path, pathCursor = 2,
-        uiMapID = target.uiMapID, instanceID = target.instanceID, arrivalRange = Constants.WALK_ARRIVAL_RADIUS }
+    local approach = self:PrepareGuidanceStep({ kind = "walk", from = start, to = target, path = path,
+        instruction = exit.label }, 1, self.generation, start)
+    approach.arrivalRange = Constants.WALK_ARRIVAL_RADIUS
     self.queue, self.cursor, self.state = { approach, exit }, 1, "guiding"
     self:Notify()
 end--[[APR_DIAG]]; nav.UpdateInstanceExitApproach = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:435:nav:UpdateInstanceExitApproach#14", nav.UpdateInstanceExitApproach)--[[/APR_DIAG]]

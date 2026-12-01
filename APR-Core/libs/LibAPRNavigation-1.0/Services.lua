@@ -1,6 +1,6 @@
 -- Reusable service discovery. All client observations and taxi data are injected.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("services", 13) then return end
+if not Lib:BeginModule("services", 14) then return end
 local Instance = Lib.Instance
 Lib.serviceLocations = Lib.serviceLocations or {}
 local PROFESSIONS = {
@@ -58,7 +58,8 @@ function Instance:GetServiceStepCursor(queue, cursor, direction, position)
     -- access region alone cannot prove that the player can reach it.
     local target = step.from
     if step.kind == "walk" then target = (step.path and step.path[step.pathCursor or 2]) or step.to end
-    if not target or self:CanWalk(position, target) ~= true then return end
+    local canWalk = self.CanWalkJourney or self.CanWalk
+    if not target or canWalk(self, position, target) ~= true then return end
     local provider = self.profile == "forever" and self.GetWalkingProvider and self:GetWalkingProvider()
     if provider and provider.RequiresWalkingProof and provider:RequiresWalkingProof(position, target) then
         if position.z == nil then
@@ -348,7 +349,8 @@ function Instance:IsServiceArrival(position, target, radius, heightTolerance)
     if not position or not target or position.instanceID ~= target.instanceID then return false end
     if not Number(position.x) or not Number(position.y) or not Number(target.x) or not Number(target.y) then return false end
     if (position.x - target.x)^2 + (position.y - target.y)^2 > radius^2 then return false end
-    if self:CanWalk(position, target) ~= true then return false end
+    local canWalk = self.CanWalkJourney or self.CanWalk
+    if canWalk(self, position, target) ~= true then return false end
     if self.IsSameAccessRegion and self:IsSameAccessRegion(position, target) ~= true then return false end
     local provider = (target.sharedFloorChord or self.profile == "forever")
         and self.GetWalkingProvider and self:GetWalkingProvider()
@@ -609,6 +611,7 @@ function Job:Advance(operations, milliseconds)
         return
     end
     -- Only confirmed taxi edges participate. No unknown-flight probe can win a service ranking.
+    local canWalk = nav.CanWalkJourney or nav.CanWalk
     self.routeRequest = {start = self.start, goals = self.goals,
         batchTerrainWork = options.batchTerrainWork,
         waitingData = self.waitingData,
@@ -618,9 +621,9 @@ function Job:Advance(operations, milliseconds)
         clock = options.clock, walkSpeed = options.walkSpeed or 7, walkSpeedAt = options.walkSpeedAt,
         walkSpeedFor = options.walkSpeedFor, flight = options.flight, budget = options.budget or 0,
         resources = self.metadata.resources, edgeGroups = {self.edges, self.taxiEdges},
-        canWalk = function(a, b) return nav:CanWalk(a, b) end,
+        canWalk = function(a, b) return canWalk(nav, a, b) end,
         walkingRegionFor = nav.GetPositionRegion and function(p) return nav:GetPositionRegion(p) end,
-        walkingIsTransitive = true}
+        walkingIsTransitive = not (nav.config and nav.config.JourneyOpenBorders)}
     if self.navigator.profile == "forever" and #self.goals >= 32 and self.nearestSeconds then
         local recallThreshold = options.hearthstoneThresholdSeconds or HEARTHSTONE_THRESHOLD_SECONDS
         self.trialLimit = math.min(recallThreshold, math.max(15, self.nearestSeconds * 1.5))

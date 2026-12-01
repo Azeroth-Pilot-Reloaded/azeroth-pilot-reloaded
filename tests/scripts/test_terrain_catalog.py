@@ -82,8 +82,11 @@ class TerrainCatalogTests(unittest.TestCase):
             and "/Terrain/" in relative
         }
         self.assertTrue(declared, "At least one client manifest must load a terrain catalogue")
-        self.assertEqual(catalogue_xml, declared)
-        for xml in declared:
+        self.assertEqual(catalogue_xml, {path for path in declared if path.is_file()})
+        for missing in declared - catalogue_xml:
+            self.assertFalse(any(path.is_file() for path in missing.parent.rglob("*")),
+                             f"Terrain files without a catalogue: {missing.parent}")
+        for xml in catalogue_xml:
             if not (xml.parent / "PACK.json").is_file():
                 self.assertTrue(all(node.tag.rsplit("}", 1)[-1] == "Include" for node in ElementTree.parse(xml).getroot()))
                 continue

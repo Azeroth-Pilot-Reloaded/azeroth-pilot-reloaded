@@ -34,6 +34,15 @@ def stage(source, destination, entries, line_ending):
         else:
             target.write_bytes(data)
         copied += 1
+    # Keep the game's static XML include valid in terrain-free distributions.
+    # A nonempty pack still needs the index produced by its generator.
+    library = Path("APR-Core/libs/LibAPRNavigation-1.0")
+    for game, profile in (("Standard", "retail"), ("Camelot", "forever")):
+        loader = destination / library / f"Terrain_{game}.xml"
+        terrain = destination / library / "Data" / profile / "Terrain"
+        if loader.is_file() and not (terrain / "Terrain.xml").is_file() and not any(p.is_file() for p in terrain.rglob("*")):
+            terrain.mkdir(parents=True, exist_ok=True)
+            (terrain / "Terrain.xml").write_bytes(b'<Ui xmlns="http://www.blizzard.com/wow/ui/"/>')
     print(f"Bulk copied {copied} release files", file=sys.stderr)
 
 

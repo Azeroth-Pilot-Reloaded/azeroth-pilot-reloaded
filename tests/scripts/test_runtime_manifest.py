@@ -5,6 +5,7 @@ import unittest
 from tools.validation.check_package import manifest_references
 
 ROOT = Path(__file__).resolve().parents[2]
+TERRAIN_DATA = ROOT / "APR-Core/libs/LibAPRNavigation-1.0/Data"
 
 
 def visit_manifest(path, reached, game):
@@ -17,6 +18,10 @@ def visit_manifest(path, reached, game):
     for reference in manifest_references(path, game):
         relative = Path(reference)
         nested = path.parent / relative
+        # A terrain-free checkout gets an empty index during package staging.
+        if (nested.match("*/Terrain/Terrain.xml") and nested.parent.parent.parent == TERRAIN_DATA
+                and not nested.exists() and not any(p.is_file() for p in nested.parent.rglob("*"))):
+            continue
         visit_manifest(nested if nested.is_file() else ROOT / relative, reached, game)
 
 

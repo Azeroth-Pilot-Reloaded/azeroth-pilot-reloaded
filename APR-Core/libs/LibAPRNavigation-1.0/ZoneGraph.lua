@@ -2,7 +2,7 @@
 -- region, not every coordinate in that region. Character flags are never cached
 -- in this shared geometry index; each request owns a fresh condition snapshot.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("zone_graph", 5) then return end
+if not Lib:BeginModule("zone_graph", 6) then return end
 local Instance = Lib.Instance
 
 local function Encode(value)
@@ -15,6 +15,10 @@ local function RegionKey(data, point)
     local region = data:GetPositionRegion(point)
     if not region and not point.noAutoconnect then return end
     local key = Encode(point.instanceID) .. Encode(region) .. Encode(point.accessKey) .. Encode(point.floor)
+    local zone = data:GetJourneyWalkingBucket(point)
+    if zone then key = key .. ":zone:" .. Encode(zone) end
+    local door = data:GetFallbackIndoorPassageID(point)
+    if door then key = key .. ":door:" .. Encode(door) end
     if point.noAutoconnect then
         -- Mandatory passage endpoints connect only at their exact graph point.
         key = key
@@ -83,7 +87,7 @@ function Instance:CreateZoneGraphRoute(context, makeWalk)
     local graph = self.zoneGraph
     if
         not graph
-        or graph.version ~= 2
+        or graph.version ~= 3
         or graph.source ~= self.connections
         or graph.count ~= #self.connections
         or graph.positions ~= self.positions
@@ -97,7 +101,7 @@ function Instance:CreateZoneGraphRoute(context, makeWalk)
             direct = {},
             pending = {},
             status = "planning",
-            version = 2,
+            version = 3,
         }
         self.zoneGraph = graph
     end
@@ -283,7 +287,7 @@ function Instance:CreateZoneGraphRoute(context, makeWalk)
                 return "no_path", nil, { blockers = blocked, waitingData = metadata and metadata.waitingData }
             end
             if
-                not self:CanWalk(position, chosen.from)
+                not self:CanWalkJourney(position, chosen.from)
                 and (
                     position.instanceID ~= chosen.from.instanceID
                     or position.x ~= chosen.from.x
@@ -303,7 +307,7 @@ function Instance:CreateZoneGraphRoute(context, makeWalk)
             checkpoint()
         end
         if
-            not self:CanWalk(position, context.goal)
+            not self:CanWalkJourney(position, context.goal)
             and (
                 position.instanceID ~= context.goal.instanceID
                 or position.x ~= context.goal.x

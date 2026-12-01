@@ -1,7 +1,7 @@
 -- Preferred authored zone entrances bypass whole-world transport searches.
 -- The host opts in; the generic shortest-time engine keeps its existing API.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("zone_routing", 5) then return end
+if not Lib:BeginModule("zone_routing", 6) then return end
 local Instance = Lib.Instance
 local Job = {}
 Job.__index = Job
@@ -42,7 +42,7 @@ function Job:AdvanceLookup()
         end
         local routes = data.config.ZoneRoutes
         local id = routes and routes[self.mapID]
-        if data:CanWalk(start, goal) then
+        if data:CanWalkJourney(start, goal) then
             -- Sharing a continent permits direct travel; it does not prove
             -- that travel beats a teleport or a chain of physical portals.
             -- Only nearby objectives can bypass the complete time comparison.
@@ -135,7 +135,7 @@ function Job:Step(maxOperations, milliseconds)
         local edge = edges and edges[1]
         if not edge or (edge.copper or 0) > (context.budget or 0) then
             self.status = "fallback"
-        elseif not data:CanWalk(start, edge.from) or not data:CanWalk(edge.to, goal) then
+        elseif not data:CanWalkJourney(start, edge.from) or not data:CanWalkJourney(edge.to, goal) then
             self.active, self.phase = data:CreateZoneGraphRoute(context, Walk), "graph"
         else
             local approach, arrival = Walk(context, start, edge.from), Walk(context, edge.to, goal)
