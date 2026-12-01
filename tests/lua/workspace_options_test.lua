@@ -716,3 +716,114 @@ assert(
         and APR.ThemeCustomization:GetDraft().radius == 12,
     "Closing Options discards unapplied drafts and stops preview refreshes"
 )
+
+-- Drive the search box and result rows with synthetic settings alongside the normal categories.
+dofile("APR-Core/utils/Utils.lua")
+function APR:GetRewardBuildContext() return { client = "retail" } end
+local handler, hidden, actionCalls = {}, true, 0
+local marker = {
+    type = "toggle",
+    name = function(info)
+        assert(info.handler == handler and info[1] == "markers" and info[2] == "tint")
+        return "Éclat du repère"
+    end,
+    desc = "Affiche un halo [50%] pendant la traversée.",
+    get = function() error("Searching read a setting") end,
+    set = function() error("Searching changed a setting") end,
+}
+local action = { type = "execute", name = "Essayer le prisme", func = function() actionCalls = actionCalls + 1 end }
+local view = {
+    id = "general",
+    label = "Balises",
+    app = "fixture/markers",
+    options = {
+        type = "group",
+        handler = handler,
+        args = {
+            markers = { type = "group", name = "Couleurs", args = { tint = marker } },
+            halo = { type = "toggle", name = "Halo nocturne" },
+            private = {
+                type = "group",
+                name = "Interne",
+                hidden = function() return hidden end,
+                args = { hint = { type = "input", name = "Quartz dormant" } },
+            },
+            spacer = { type = "description", name = "Quartz décoratif" },
+        },
+    },
+}
+local section = {
+    id = "fixture",
+    label = "Cartographie",
+    views = {
+        { id = "preview", label = "Aperçu", app = "fixture/preview", options = { type = "group", args = {} } },
+        view,
+    },
+    actions = { { key = "prism", option = action } },
+}
+panel.sections[#panel.sections + 1] = section
+panel.navigation:SetItems(panel.sections)
+panel.frame.scripts.OnShow()
+panel:Select("automation", "subgroup_waypoints")
+-- The native EditBox fires OnTextChanged for both typed and programmatically cleared text.
+local edit, setText = panel.searchBox, panel.searchBox.SetText
+function edit:SetText(text)
+    setText(self, text)
+    self.scripts.OnTextChanged(self)
+end
+edit:SetText("  TRAVERSEE   eclat ")
+assert(panel.searchResults:IsShown() and not panel.content:IsShown() and not panel.noResults:IsShown())
+assert(panel.resultList:GetCount() == 1 and panel.resultList:GetItem(1).option == marker)
+assert(panel.resultList.active[1].location:GetText() == "Cartographie › Balises › Couleurs")
+edit:SetText("halo")
+assert(panel.resultList:GetCount() == 2 and panel.resultList:GetItem(1).name == "Halo nocturne")
+edit:SetText("quartz")
+assert(panel.resultList:GetCount() == 0 and panel.noResults:IsShown())
+edit:SetText("  ")
+assert(panel.content:IsShown() and not panel.searchResults:IsShown() and panel.view.id == "subgroup_waypoints")
+hidden = false
+edit:SetText("quartz")
+assert(panel.resultList:GetCount() == 1 and panel.resultList:GetItem(1).name == "Quartz dormant")
+edit.scripts.OnEscapePressed(edit)
+assert(edit:GetText() == "" and not edit:HasFocus() and not panel.searchResults:IsShown())
+
+local target = CreateFrame("Frame", nil, panel.host.frame)
+function target:GetTop() return 394 end
+local scrollValue
+panel.host.children = {
+    {
+        GetUserData = function() end,
+        content = { GetTop = function() return 900 end, GetHeight = function() return 1200 end },
+        scrollframe = { GetHeight = function() return 200 end },
+        SetScroll = function(_, value) scrollValue = value end,
+        children = {
+            {
+                GetUserData = function() end,
+                children = {
+                    {
+                        GetUserData = function(_, key)
+                            if key == "option" then return marker end
+                        end,
+                        frame = target,
+                    },
+                },
+            },
+        },
+    },
+}
+edit:SetText("[50%] cartographie")
+local row = panel.resultList.active[1]
+row.scripts.OnClick(row)
+assert(opened == "fixture/markers" and scrollValue == 500 and panel.resultHighlight:GetParent() == target)
+assert(panel.content:IsShown() and not panel.searchResults:IsShown() and edit:GetText() == "")
+edit:SetText("prisme")
+assert(panel.resultList:GetCount() == 1, "A shared action appears once across its section's views")
+row = panel.resultList.active[1]
+row.scripts.OnClick(row)
+assert(actionCalls == 0 and panel.resultHighlight:GetParent() == panel.actionButtons[1])
+edit:SetText("halo")
+panel:Select("group_Arrow")
+assert(panel.selected == "group_Arrow" and edit:GetText() == "" and not panel.searchResults:IsShown())
+edit:SetText("halo")
+panel.frame.scripts.OnHide()
+assert(edit:GetText() == "" and not panel.resultHighlight:IsShown())

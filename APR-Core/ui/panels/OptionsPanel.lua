@@ -72,7 +72,10 @@ function Options:Create(parent)
         "OnOptionsRefreshed", --[[APR_DIAG]]
         APRTrace(
             "APR-Core/ui/panels/OptionsPanel.lua:39:callback#6", --[[/APR_DIAG]]
-            function() self:RefreshActions() end --[[APR_DIAG]]
+            function()
+                self.resultHighlight:Hide()
+                self:RefreshActions()
+            end --[[APR_DIAG]]
         ) --[[/APR_DIAG]]
     )
     self.viewTabs, self.selectedViews, self.actionButtons, self.footerButtons = {}, {}, {}, {}
@@ -88,8 +91,9 @@ function Options:Create(parent)
             LibStub("AceConfig-3.0"):RegisterOptionsTable(view.app, view.options)
         end
     end
+    self:CreateSearch()
     local scroll = UI:Scroll(self.navigationPanel)
-    scroll:SetPoint("TOPLEFT", 10, -40)
+    scroll:SetPoint("TOPLEFT", self.navigationPanel.title, "BOTTOMLEFT", -2, -4)
     scroll:SetPoint("BOTTOMRIGHT", -26, 12)
     self.navigation = APR.VirtualList:New(
         scroll, --[[APR_DIAG]]
@@ -124,7 +128,7 @@ function Options:Create(parent)
         APRTrace("APR-Core/ui/panels/OptionsPanel.lua:63:callback#11", --[[/APR_DIAG]] function(row, section)
             row:SetText(section.label)
             UI:StyleListRow(row, categoryIcons[section.id] or "appearance")
-            UI:SetButtonActive(row, section.id == self.selected)
+            UI:SetButtonActive(row, not self.searchIndex and section.id == self.selected)
         end--[[APR_DIAG]]) --[[/APR_DIAG]],
         42
     )
@@ -161,6 +165,8 @@ function Options:Create(parent)
     self.frame:SetScript(
         "OnHide", --[[APR_DIAG]]
         APRTrace("APR-Core/ui/panels/OptionsPanel.lua:86:callback#15", --[[/APR_DIAG]] function()
+            self.resultHighlight:Hide()
+            self:ClearSearch()
             self:CancelRefresh()
             self.host:ReleaseChildren()
             self.host:SetUserData("appName", nil)
@@ -315,6 +321,16 @@ Options.SetFooterActions =
 function Options:LayoutViews()
     if not self.section then return end
     local width, x, y = self.body:GetWidth() - 24, 0, 42
+    local resetWidth = math.min(width / 2 - 18, math.max(160, self.resetButton:GetFontString():GetStringWidth() + 28))
+    self.resetButton:SetWidth(resetWidth)
+    self.body.title:ClearAllPoints()
+    self.body.title:SetPoint("TOPLEFT", 12, -10)
+    local titleWidth = width - resetWidth - 44
+    if self.searchIndex then
+        self.body.title:SetWidth(math.max(1, titleWidth))
+        for _, tab in ipairs(self.viewTabs) do tab:Hide() end
+        return
+    end
     local visible = #self.section.views > 1
     local headingActions = self.selected == "appearance"
     local actionsWidth = 0
@@ -324,11 +340,7 @@ function Options:LayoutViews()
         button:SetWidth(buttonWidth)
         actionsWidth = actionsWidth + buttonWidth + (index > 1 and 8 or 0)
     end
-    self.body.title:ClearAllPoints()
-    self.body.title:SetPoint("TOPLEFT", 12, -10)
-    local resetWidth = math.min(width / 2 - 18, math.max(160, self.resetButton:GetFontString():GetStringWidth() + 28))
-    self.resetButton:SetWidth(resetWidth)
-    self.body.title:SetWidth(math.max(1, width - resetWidth - 44 - (headingActions and actionsWidth + 8 or 0)))
+    self.body.title:SetWidth(math.max(1, titleWidth - (headingActions and actionsWidth + 8 or 0)))
     if actionsWidth > 0 then
         local right = headingActions and -44 - resetWidth - 8 or -44
         for index = #(self.actions or {}), 1, -1 do
@@ -393,6 +405,7 @@ Options.LayoutViews = APRTrace("APR-Core/ui/panels/OptionsPanel.lua:185:Options:
 function Options:SelectView(id)
     for _, view in ipairs(self.section.views) do
         if view.id == id then
+            self.resultHighlight:Hide()
             self.view = view
             self.selectedViews[self.selected] = id
             self.themePreviewActive = APR.ThemeCustomization and self.selected == "appearance" and id == "theme"
@@ -422,9 +435,9 @@ function Options:SelectView(id)
 end--[[APR_DIAG]]
 Options.SelectView = APRTrace("APR-Core/ui/panels/OptionsPanel.lua:253:Options:SelectView#29", Options.SelectView)--[[/APR_DIAG]]
 
-function Options:Select(id)
+function Options:Select(id, targetView)
     if id == "general" then id = "automation" end
-    for _, section in ipairs(self.sections) do
+    for sectionIndex, section in ipairs(self.sections) do
         -- Old category entry points still open the corresponding panel inside its new category.
         local requestedView
         for _, view in ipairs(section.views) do
@@ -434,6 +447,7 @@ function Options:Select(id)
             end
         end
         if section.id == id or requestedView then
+            self:ClearSearch()
             self.pendingWorkspaceSection = nil
             self.selected, self.section = section.id, section
             self.body.title:SetText(section.label)
@@ -471,11 +485,187 @@ function Options:Select(id)
                 self.viewTabs[index].viewID = view.id
                 self.viewTabs[index]:SetText(view.label)
             end
-            self:SelectView(requestedView or self.selectedViews[section.id] or section.views[1].id)
+            self:SelectView(targetView or requestedView or self.selectedViews[section.id] or section.views[1].id)
             if APR.Gamepad then APR.Gamepad:LinkHorizontal(self.viewTabs) end
+            if targetView then self.navigation:ScrollToIndex(sectionIndex) end
             self.navigation:RefreshVisible(true)
             return
         end
     end
 end--[[APR_DIAG]]
 Options.Select = APRTrace("APR-Core/ui/panels/OptionsPanel.lua:283:Options:Select#30", Options.Select)--[[/APR_DIAG]]
+
+function Options:CreateSearch()
+    local search = UI:SearchBox(
+        self.navigationPanel,
+        190,
+        SEARCH, --[[APR_DIAG]]
+        APRTrace(
+            "APR-Core/ui/panels/OptionsPanel.lua:450:callback#35", --[[/APR_DIAG]]
+            function(text) self:UpdateSearch(text) end --[[APR_DIAG]]
+        ) --[[/APR_DIAG]]
+    )
+    self.searchBox = search
+    search:SetPoint("TOPLEFT", 10, -10)
+    search:SetPoint("TOPRIGHT", -10, -10)
+    search:SetTextInsets(30, 30, 0, 0)
+    UI:Tooltip(search, SEARCH, SETTINGS_SEARCH_TUTORIAL)
+    local heading = self.navigationPanel.title
+    heading:ClearAllPoints()
+    heading:SetPoint("TOPLEFT", search, "BOTTOMLEFT", 2, -6)
+    heading:SetPoint("TOPRIGHT", search, "BOTTOMRIGHT", -2, -6)
+    search:HookScript(
+        "OnEscapePressed", --[[APR_DIAG]]
+        APRTrace(
+            "APR-Core/ui/panels/OptionsPanel.lua:455:callback#36", --[[/APR_DIAG]]
+            function() self:ClearSearch() end --[[APR_DIAG]]
+        ) --[[/APR_DIAG]]
+    )
+    self.clearSearchButton = UI:IconButton(
+        search,
+        "close",
+        22, --[[APR_DIAG]]
+        APRTrace(
+            "APR-Core/ui/panels/OptionsPanel.lua:456:callback#37", --[[/APR_DIAG]]
+            function() self:ClearSearch() end --[[APR_DIAG]]
+        ) --[[/APR_DIAG]]
+    )
+    self.clearSearchButton:SetPoint("RIGHT", -4, 0)
+    self.clearSearchButton:Hide()
+    UI:Tooltip(self.clearSearchButton, CLEAR)
+
+    self.resultHighlight = self.body:CreateTexture(nil, "OVERLAY")
+    APR:RegisterThemeRegion(self.resultHighlight, "accent", 0.18)
+    self.resultHighlight:Hide()
+    self.searchResults = CreateFrame("Frame", nil, self.body)
+    self.searchResults:SetPoint("TOPLEFT", 12, -42)
+    self.searchResults:SetPoint("BOTTOMRIGHT", -12, 12)
+    self.searchResults:Hide()
+    local scroll = UI:Scroll(self.searchResults)
+    scroll:SetPoint("TOPLEFT")
+    scroll:SetPoint("BOTTOMRIGHT", -22, 0)
+    self.resultList = APR.VirtualList:New(
+        scroll, --[[APR_DIAG]]
+        APRTrace("APR-Core/ui/panels/OptionsPanel.lua:471:callback#38", --[[/APR_DIAG]] function(parent)
+            local row = UI:ListButton(
+                parent,
+                "",
+                1, --[[APR_DIAG]]
+                APRTrace(
+                    "APR-Core/ui/panels/OptionsPanel.lua:472:callback#39", --[[/APR_DIAG]]
+                    function(button) self:OpenSearchResult(button.item) end --[[APR_DIAG]]
+                ) --[[/APR_DIAG]]
+            )
+            local title = row:GetFontString()
+            title:ClearAllPoints()
+            title:SetPoint("TOPLEFT", 12, -4)
+            title:SetPoint("TOPRIGHT", -12, -4)
+            title:SetHeight(22)
+            title:SetWordWrap(false)
+            row.location = UI:Label(row, "", 11, "muted")
+            row.location:SetPoint("TOPLEFT", title, "BOTTOMLEFT")
+            row.location:SetPoint("TOPRIGHT", title, "BOTTOMRIGHT")
+            row.location:SetWordWrap(false)
+            UI:Tooltip(
+                row, --[[APR_DIAG]]
+                APRTrace(
+                    "APR-Core/ui/panels/OptionsPanel.lua:483:callback#40", --[[/APR_DIAG]]
+                    function(button) return button.item.name end --[[APR_DIAG]]
+                ) --[[/APR_DIAG]], --[[APR_DIAG]]
+                APRTrace(
+                    "APR-Core/ui/panels/OptionsPanel.lua:483:callback#41", --[[/APR_DIAG]]
+                    function(button) return button.item.desc end --[[APR_DIAG]]
+                ) --[[/APR_DIAG]]
+            )
+            return row
+        end--[[APR_DIAG]]) --[[/APR_DIAG]], --[[APR_DIAG]]
+        APRTrace("APR-Core/ui/panels/OptionsPanel.lua:485:callback#42", --[[/APR_DIAG]] function(row, result)
+            row:SetText(result.name)
+            row.location:SetText(result.location)
+        end--[[APR_DIAG]]) --[[/APR_DIAG]],
+        48
+    )
+    self.noResults =
+        UI:Label(self.searchResults, SETTINGS_SEARCH_NOTHING_FOUND or QUEST_LOG_NO_RESULTS or NONE, 12, "muted")
+    self.noResults:SetPoint("TOPLEFT", 12, -8)
+    self.noResults:SetPoint("TOPRIGHT", -24, -8)
+end--[[APR_DIAG]]
+Options.CreateSearch = APRTrace("APR-Core/ui/panels/OptionsPanel.lua:449:Options:CreateSearch#34", Options.CreateSearch)--[[/APR_DIAG]]
+
+function Options:ClearSearch()
+    if (self.searchBox:GetText() or "") ~= "" then self.searchBox:SetText("") end
+    self.searchBox:ClearFocus()
+end--[[APR_DIAG]]
+Options.ClearSearch = APRTrace("APR-Core/ui/panels/OptionsPanel.lua:494:Options:ClearSearch#43", Options.ClearSearch)--[[/APR_DIAG]]
+
+function Options:UpdateSearch(text)
+    if not self.section then return end
+    local searching = text:find("%S") ~= nil
+    self.clearSearchButton:SetShown(text ~= "")
+    if searching ~= (self.searchIndex ~= nil) then
+        if searching then
+            self.searchIndex = APR.WorkspaceOptions:BuildSearchIndex(self.sections)
+        else
+            self.searchIndex = nil
+        end
+        self.content:SetShown(not searching)
+        self.footer:SetShown(not searching and #self.footerActions > 0)
+        for i, button in ipairs(self.actionButtons) do
+            button:SetShown(not searching and i <= #self.actions)
+        end
+        self.body.title:SetText(searching and (SETTINGS_SEARCH_RESULTS or SEARCH) or self.section.label)
+        self:LayoutViews()
+        self.searchResults:SetShown(searching)
+        self.navigation:RefreshVisible(true)
+    end
+    if searching then
+        local matches = APR.WorkspaceOptions:Search(self.searchIndex, text)
+        self.resultList:SetItems(matches)
+        self.noResults:SetShown(#matches == 0)
+    elseif self.resultList:GetCount() > 0 then
+        self.resultList:SetItems({})
+    end
+end--[[APR_DIAG]]
+Options.UpdateSearch = APRTrace("APR-Core/ui/panels/OptionsPanel.lua:499:Options:UpdateSearch#44", Options.UpdateSearch)--[[/APR_DIAG]]
+
+-- AceConfig associates each rendered control with its source option, even in nested inline groups.
+local function ScrollToOption(container, option, scroll)
+    if container.scrollframe and container.SetScroll then scroll = container end
+    if container.GetUserData and container:GetUserData("option") == option then
+        if scroll then
+            local top, target = scroll.content:GetTop(), container.frame:GetTop()
+            local range = scroll.content:GetHeight() - scroll.scrollframe:GetHeight()
+            if top and target and range > 0 then
+                scroll:SetScroll(math.max(0, math.min(1000, (top - target - 6) / range * 1000)))
+            end
+        end
+        return container.frame
+    end
+    for _, child in ipairs(container.children or {}) do
+        local target = ScrollToOption(child, option, scroll)
+        if target then return target end
+    end
+end--[[APR_DIAG]]
+ScrollToOption = APRTrace("APR-Core/ui/panels/OptionsPanel.lua:527:ScrollToOption#45", ScrollToOption)--[[/APR_DIAG]]
+
+function Options:OpenSearchResult(result)
+    self:Select(result.section, result.view)
+    local host = self.host
+    if self.selected == "changelog" then
+        host = self.releaseNotes.host
+        self.releaseNotes.link:ClearFocus()
+    end
+    local target = ScrollToOption(host, result.option)
+    for _, buttons in ipairs({ self.actionButtons, self.footerButtons }) do
+        for _, button in ipairs(buttons) do
+            if button:IsShown() and button.option == result.option then target = button end
+        end
+    end
+    if target then
+        self.resultHighlight:SetParent(target)
+        self.resultHighlight:SetAllPoints(target)
+        self.resultHighlight:Show()
+    end
+end--[[APR_DIAG]]
+Options.OpenSearchResult =
+    APRTrace("APR-Core/ui/panels/OptionsPanel.lua:543:Options:OpenSearchResult#46", Options.OpenSearchResult)--[[/APR_DIAG]]

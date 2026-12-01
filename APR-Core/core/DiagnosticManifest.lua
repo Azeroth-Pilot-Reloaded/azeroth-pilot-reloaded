@@ -6,7 +6,7 @@ APRInstrumentation.coverage = {
     ["APR-Core/config/Config_Route.lua"] = {instrumented = 16, diagnosticHelpers = 0},
     ["APR-Core/config/Config_Route_Prefabs.lua"] = {instrumented = 52, diagnosticHelpers = 0},
     ["APR-Core/config/LevelProfiles.lua"] = {instrumented = 1, diagnosticHelpers = 0},
-    ["APR-Core/config/WorkspaceOptions.lua"] = {instrumented = 12, diagnosticHelpers = 0},
+    ["APR-Core/config/WorkspaceOptions.lua"] = {instrumented = 17, diagnosticHelpers = 0},
     ["APR-Core/core/Commands.lua"] = {instrumented = 6, diagnosticHelpers = 0},
     ["APR-Core/core/CommunicationChannel.lua"] = {instrumented = 48, diagnosticHelpers = 0},
     ["APR-Core/core/Core.lua"] = {instrumented = 3, diagnosticHelpers = 0},
@@ -128,7 +128,7 @@ APRInstrumentation.coverage = {
     ["APR-Core/ui/panels/ChangeLog.lua"] = {instrumented = 16, diagnosticHelpers = 0},
     ["APR-Core/ui/panels/Coordinates.lua"] = {instrumented = 8, diagnosticHelpers = 0},
     ["APR-Core/ui/panels/LayoutEditor.lua"] = {instrumented = 47, diagnosticHelpers = 0},
-    ["APR-Core/ui/panels/OptionsPanel.lua"] = {instrumented = 33, diagnosticHelpers = 0},
+    ["APR-Core/ui/panels/OptionsPanel.lua"] = {instrumented = 46, diagnosticHelpers = 0},
     ["APR-Core/ui/panels/PartyFinderPanel.lua"] = {instrumented = 41, diagnosticHelpers = 0},
     ["APR-Core/ui/panels/PerformanceDashboard.lua"] = {instrumented = 41, diagnosticHelpers = 0},
     ["APR-Core/ui/panels/PerformanceResources.lua"] = {instrumented = 14, diagnosticHelpers = 0},
@@ -169,6 +169,7 @@ APRInstrumentation.coverage = {
     ["APR-Core/utils/TextStyleUtils.lua"] = {instrumented = 25, diagnosticHelpers = 0},
     ["APR-Core/utils/UIUtils.lua"] = {instrumented = 62, diagnosticHelpers = 0},
     ["APR-Core/utils/Utils.lua"] = {instrumented = 22, diagnosticHelpers = 10},
+    ["Routes/Forever/Professions/Forever_Profession_workshop.lua"] = {instrumented = 9, diagnosticHelpers = 0},
     ["Routes/delves.lua"] = {instrumented = 3, diagnosticHelpers = 0},
 }
 APRInstrumentation.excluded = {

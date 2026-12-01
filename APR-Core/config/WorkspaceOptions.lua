@@ -279,3 +279,112 @@ function Model:Views(section)
     return views
 end--[[APR_DIAG]]
 Model.Views = APRTrace("APR-Core/config/WorkspaceOptions.lua:190:Model:Views#10", Model.Views)--[[/APR_DIAG]]
+
+-- Resolve display metadata with the same option path and handler as the live form.
+-- Searching must never call a getter, setter, confirmation or action.
+function Model:BuildSearchIndex(sections)
+    local records = {}
+    for _, section in ipairs(sections) do
+        for index, view in ipairs(section.views) do
+            local info = {
+                [0] = view.app,
+                appName = view.app,
+                options = view.options,
+                uiType = "dialog",
+                uiName = "AceConfigDialog-3.0",
+            }
+            local function resolve(value)
+                if type(value) == "function" then return value(info) end
+                return value
+            end--[[APR_DIAG]]
+            resolve = APRTrace("APR-Core/config/WorkspaceOptions.lua:280:resolve#14", resolve)--[[/APR_DIAG]]
+            local function visit(key, option, parentLabel, handler)
+                if option.type == "description" or option.type == "header" then return end
+                handler = option.handler or handler
+                info[#info + 1] = key
+                info.option, info.arg, info.type, info.handler = option, option.arg, option.type, handler
+                local hidden = option.dialogHidden
+                if hidden == nil then hidden = option.guiHidden end
+                if hidden == nil then
+                    hidden = option.hidden
+                    if type(hidden) == "string" then
+                        local method = handler and handler[hidden]
+                        hidden = not method or method(handler, info)
+                    else
+                        hidden = resolve(hidden)
+                    end
+                end
+                if not hidden then
+                    local name = key and resolve(option.name)
+                    if option.args then
+                        local groupLabel = parentLabel
+                        if type(name) == "string" and name:find("%S") and name ~= view.label then
+                            groupLabel = parentLabel .. " › " .. name
+                        end
+                        for childKey, child in pairs(option.args) do
+                            visit(childKey, child, groupLabel, handler)
+                        end
+                    elseif type(name) == "string" and name:find("%S") then
+                        local desc = resolve(option.desc)
+                        if type(desc) ~= "string" then desc = nil end
+                        local title = APR:NormalizeSearchText(name)
+                        records[#records + 1] = {
+                            section = section.id,
+                            view = view.id,
+                            option = option,
+                            name = name,
+                            location = parentLabel,
+                            desc = desc,
+                            title = title,
+                            text = title .. " " .. APR:NormalizeSearchText((desc or "") .. " " .. parentLabel),
+                        }
+                    end
+                end
+                if key then info[#info] = nil end
+            end--[[APR_DIAG]]
+            visit = APRTrace("APR-Core/config/WorkspaceOptions.lua:284:visit#15", visit)--[[/APR_DIAG]]
+            local location = section.label
+            if #section.views > 1 then location = location .. " › " .. view.label end
+            visit(nil, view.options, location)
+            for _, action in ipairs(view.footerActions or {}) do
+                visit(action.key, action.option, location)
+            end
+            for _, action in ipairs(view.actions or (index == 1 and section.actions) or {}) do
+                visit(action.key, action.option, location)
+            end
+        end
+    end
+    table.sort(
+        records, --[[APR_DIAG]]
+        APRTrace("APR-Core/config/WorkspaceOptions.lua:330:callback#16", --[[/APR_DIAG]] function(a, b)
+            if a.location ~= b.location then return a.location < b.location end
+            return a.name < b.name
+        end--[[APR_DIAG]]) --[[/APR_DIAG]]
+    )
+    return records
+end--[[APR_DIAG]]
+Model.BuildSearchIndex =
+    APRTrace("APR-Core/config/WorkspaceOptions.lua:274:Model:BuildSearchIndex#13", Model.BuildSearchIndex)--[[/APR_DIAG]]
+
+function Model:Search(index, query)
+    local words, matches, contextual = {}, {}, {}
+    for word in APR:NormalizeSearchText(query):gmatch("%S+") do
+        words[#words + 1] = word
+    end
+    for _, record in ipairs(index) do
+        local destination = matches
+        for _, word in ipairs(words) do
+            if not record.text:find(word, 1, true) then
+                destination = nil
+                break
+            end
+            if not record.title:find(word, 1, true) then destination = contextual end
+        end
+        if destination then destination[#destination + 1] = record end
+    end
+    for _, record in ipairs(contextual) do
+        matches[#matches + 1] = record
+    end
+    return matches
+end--[[APR_DIAG]]
+Model.Search = APRTrace("APR-Core/config/WorkspaceOptions.lua:337:Model:Search#17", Model.Search)--[[/APR_DIAG]]

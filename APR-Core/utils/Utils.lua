@@ -486,7 +486,7 @@ NormalizeSearchCharacter =
     APRTrace("APR-Core/utils/Utils.lua:443:NormalizeSearchCharacter#28", NormalizeSearchCharacter)--[[/APR_DIAG]]
 
 function APR:NormalizeSearchText(value)
-    return ((value or ""):gsub("[%z\1-\127\194-\244][\128-\191]*", NormalizeSearchCharacter):lower())
+    return ((value or ""):gsub("[\194-\244][\128-\191]*", NormalizeSearchCharacter):lower())
 end--[[APR_DIAG]]
 APR.NormalizeSearchText = APRTrace("APR-Core/utils/Utils.lua:451:APR:NormalizeSearchText#29", APR.NormalizeSearchText)--[[/APR_DIAG]]
 
