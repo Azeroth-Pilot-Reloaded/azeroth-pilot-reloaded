@@ -281,6 +281,14 @@ function nav:InvalidatePathCache(reason)
     then
         APR.Services:CancelTraining()
     end
+    -- Reputation can change access, but an accessible local walk keeps its
+    -- terrain work. The transport catalogue has not sampled any gates yet.
+    local job = self.search
+    if reason == "UPDATE_FACTION" and self.localPathJob and job and job.phase == "prepare"
+        and job.slices == 0 and job.request and job.request.nearbyGuideWalk
+        and APR.NavigationData:CanWalk(self.start, self.destination) == true then
+        return
+    end
     self.dirty, self._mountCapability = true, nil
     self.lastInvalidation = reason or "refresh"
     -- Quest/bag/cooldown events interleave with loading. They cannot erase an

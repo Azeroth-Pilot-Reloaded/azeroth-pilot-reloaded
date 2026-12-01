@@ -282,7 +282,8 @@ function APR.Arrow:UpdatePosition()
         if self.rangeTarget then self:RefreshActivity() end
         return
     end
-    local playerY, playerX, _, instanceID = UnitPosition("player")
+    local playerY, playerX, playerZ, instanceID = UnitPosition("player")
+    if issecretvalue and issecretvalue(playerZ) then playerZ = nil end
     if (issecretvalue and (issecretvalue(playerX) or issecretvalue(playerY))) or not playerY or not playerX then
         local position = APR.GetNavigationPlayerPosition and APR:GetNavigationPlayerPosition()
         if not position or not position.isInstance then
@@ -290,7 +291,7 @@ function APR.Arrow:UpdatePosition()
             APR.ArrowFrame:Hide()
             return
         end
-        playerY, playerX, instanceID = position.x, position.y, position.instanceID
+        playerY, playerX, playerZ, instanceID = position.x, position.y, position.z, position.instanceID
     end
     instanceID = WorldInstanceID(instanceID)
     if self.rangeTarget and KeepRangeArrowHidden(self, self.rangeTarget, playerX, playerY, instanceID) then return end
@@ -321,6 +322,8 @@ function APR.Arrow:UpdatePosition()
         and cache.inZone == APR.IsInRouteZone
         and cache.pathStep == pathStep
         and cache.retained == retained
+        and (not (retained and retained.walkPoint) or
+            (cache.playerZ == playerZ and cache.geometry == APR.navigationGeometryRevision))
         and cache.currentStep == self.currentStep
     then
         return
@@ -336,6 +339,7 @@ function APR.Arrow:UpdatePosition()
     self.positionCache = cache
     cache.playerX, cache.playerY, cache.facing = playerX, playerY, facing
     cache.instanceID, cache.retained = instanceID, retained
+    cache.playerZ, cache.geometry = playerZ, APR.navigationGeometryRevision
     cache.x, cache.y, cache.route, cache.index = self.x, self.y, APR.ActiveRoute, index
     cache.revision, cache.definition = APR.stepRevision, definition
     cache.inZone, cache.pathStep, cache.currentStep = APR.IsInRouteZone, pathStep, self.currentStep

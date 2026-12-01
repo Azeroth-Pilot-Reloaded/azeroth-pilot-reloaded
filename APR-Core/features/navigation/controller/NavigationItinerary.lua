@@ -26,6 +26,7 @@ local SameAccess = Shared.SameAccess
 local SameLocationFields = Shared.SameLocationFields
 local SpatialDistance = Shared.SpatialDistance
 local TerrainRequired = Shared.TerrainRequired
+local WalkingPosition = Shared.WalkingPosition
 local WalkingProvider = Shared.WalkingProvider
 
 function nav:IsItineraryValid()
@@ -435,7 +436,8 @@ function nav:Publish(result, context, generation)
         and self:IsItineraryValid()
         and servicePolicyValid
     then
-        if not Position() then
+        local position = Position()
+        if not position then
             self.recomputeKeepingPath = nil
             return
         end
@@ -448,12 +450,24 @@ function nav:Publish(result, context, generation)
         -- Keep exact ties stable, but accept every meaningful improvement.
         -- A fixed percentage/floor can retain a slower itinerary indefinitely.
         local requiredGain = 0.001
-        local committed = ActionPending(self:GetActiveStep())
+        local step = self:GetActiveStep()
+        local committed = ActionPending(step)
+        local retained = committed or remaining - candidate <= requiredGain
+        if retained and not committed and HasWalkingPath(step) and not step.path.flight
+            and provider and provider.CanFollowWalkingSegment then
+            -- The ETA includes a straight approach to the next bend. A blocked
+            -- approach cannot compete with a complete route from the live position.
+            local target = self:GetGuidanceTarget()
+            local observed = WalkingPosition(position, provider, step)
+            local join = step.walkingFollow and step.walkingFollow.aim and "outdoor" or true
+            retained = target ~= nil and provider:CanFollowWalkingSegment(observed, target, join) ~= false
+        end
+        if not PlanningRequestCurrent(self, context, generation, nil, inputs) then return end
         self.lastComparison = {
             remainingSeconds = remaining,
             candidateSeconds = candidate,
             requiredGain = requiredGain,
-            retained = committed or remaining - candidate <= requiredGain,
+            retained = retained,
         }
         if self.lastComparison.retained then
             self.recomputeKeepingPath = nil

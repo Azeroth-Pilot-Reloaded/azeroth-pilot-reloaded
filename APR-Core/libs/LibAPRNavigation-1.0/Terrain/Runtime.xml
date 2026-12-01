@@ -2,6 +2,7 @@
     <Script file="Namespace.lua"/>
     <Script file="Costs.lua"/>
     <Script file="PathGrid.lua"/>
+    <Script file="Buildings.lua"/>
     <Script file="Path.lua"/>
     <Script file="Partitions.lua"/>
 </Ui>

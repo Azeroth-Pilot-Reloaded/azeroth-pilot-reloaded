@@ -32,10 +32,13 @@ function Planner:Create(request)
     local provider = request.walkingProvider
     local exit = request.previewBuildingExit and provider and provider.CreateExitJob
         and provider:CreateExitJob(request.start, request.goal, request)
+    local departure = request.previewLocalDeparture and provider and provider.CreateDepartureJob
+        and provider:CreateDepartureJob(request.start, request.goal, request)
     return setmetatable({
         request = request,
-        active = exit or nil,
+        active = exit or departure or nil,
         phase = exit and "building_exit"
+            or departure and "local_departure"
             or request.waypointLeg and "waypoint_leg"
             or request.waypointResume and not next(request.waypointResume.connections) and "restore_waypoint"
             or not request.walkingProvider and request.preferZoneAccess and request.data.CreateZoneRoute and "zone"
@@ -339,6 +342,7 @@ function Job:Cancel()
     if self.status == "planning" then self.status = "cancelled" end
     if self.active and self.active.Cancel then self.active:Cancel() end
     self.entryWalkPreview, self.accessPreview, self.accessFallback, self.completePreview = nil, nil, nil, nil
+    self.localDeparturePreview = nil
     self.accessEstimateDeadline = nil
     self.intercontinentalProof = nil
     self.buildingExitFallback = nil

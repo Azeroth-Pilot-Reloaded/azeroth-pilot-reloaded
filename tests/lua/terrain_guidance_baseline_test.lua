@@ -61,12 +61,13 @@ local function fixture(profile)
     APR.NavigationData = {GetWalkingProvider=function() return s.provider end,
         CanWalk=function() return s.allowed end, IsSameAccessRegion=function() return true end}
     APR.NavigationPlanner = {Create=function(_, request)
-        local job = {request=request,steps=0,startedAt=s.milliseconds}
+        local job = {request=request,steps=0,slices=0,phase="prepare",startedAt=s.milliseconds}
         function job:Cancel() self.cancelled=true end
         function job:Step(operations,milliseconds)
             assert(milliseconds>0 and milliseconds<=(s.worldLimit or 1))
             self.operations,self.milliseconds=operations,milliseconds
             self.steps=self.steps+1
+            self.slices=self.slices+1
             self.waitingData=s.worldState=="waiting_data"
             self.unresolvedSurface=s.unresolvedSurface
             self.unresolvedStartSurface=s.unresolvedStartSurface
@@ -125,6 +126,7 @@ end
 do
     local timed = fixture("forever")
     APR.NavigationData.profile = "forever"
+    timed.step.Coord.y = 900
     timed.provider.RequiresWalkingProof = function() return true end
     timed.localLimit, timed.pathState, timed.expectedDelay = 4, "no_path", 0
     timed.nav:Update()
@@ -136,6 +138,37 @@ do
     timed:tick()
     assert(timed.worldJobs[1].milliseconds == 3, "A short frame reduces the budget for the next transport search slice")
     timed.nav:Cancel("cleared")
+end
+
+do
+    local s = fixture("forever")
+    APR.NavigationData.profile = "forever"
+    s.provider.RequiresWalkingProof = function() return true end
+    s.step.Coord.y, s.step.Range = 30, nil
+    s.nav:Update()
+    local path, world = s.pathJobs[1], s.worldJobs[1]
+    for i = 1, 4 do
+        s.milliseconds = i * 30
+        s.nav:InvalidatePathCache("UPDATE_FACTION")
+        s.nav:Update()
+        s:tick()
+    end
+    assert(#s.pathJobs == 1 and path.steps == 5 and not path.cancelled and world.steps == 0,
+        "Reputation updates preserve local terrain work while the approach remains accessible")
+    s.pathState = "ready"
+    s:tick()
+    assert(s.nav:GetActiveStep().kind == "walk" and not s.nav.search and world.steps == 0)
+    s.nav:Cancel("cleared")
+
+    s = fixture("forever")
+    APR.NavigationData.profile = "forever"
+    s.nav:Update()
+    s.allowed = false
+    s.nav:InvalidatePathCache("UPDATE_FACTION")
+    s.nav:Update()
+    assert(s.pathJobs[1].cancelled and #s.pathJobs == 1 and #s.worldJobs == 2 and not s.nav:GetActiveStep(),
+        "Reputation closing walking access still cancels the local search")
+    s.nav:Cancel("cleared")
 end
 
 do
@@ -361,9 +394,12 @@ s.nav:Cancel("cleared")
 
 do
     local background = fixture("forever")
+    APR.NavigationData.profile = "forever"
+    background.pathYards = 650
+    CALCULATING = "client calculation status"
     local calculations = 0
     function APR.currentStep:AddQuestSteps(_, text)
-        if text == "NAVIGATION_CALCULATING" then calculations = calculations + 1 end
+        if text == CALCULATING then calculations = calculations + 1 end
     end
     background.provider.CanFollowWalkingSegment = function() return true end
     background.pathState = "ready"
@@ -377,16 +413,23 @@ do
     assert(background.nav.search and background.nav:GetActiveStep() == active and calculations == 1,
         "Refreshing a background calculation keeps the verified path and its guidance")
 
+    APR.Arrow.Active, APR.Arrow.x, APR.Arrow.y = true, 999, 999
+    local retained = assert(background.nav:CaptureRetainedArrow(background.position))
+    assert(retained.Coord.x == 80 and retained.Coord.y == 0, "Keep the next proven bend")
+    background.nav.retainedArrow = retained
+    background.provider.CanFollowWalkingSegment = function() return false end
+    assert(not background.nav:GetRetainedArrow() and not background.nav.retainedArrow)
     APR.navigationGeometryRevision = 1
     background.pathState = "planning"
     background.nav:Update()
-    assert(background.nav.state == "planning" and not background.nav:GetActiveStep() and calculations == 1,
-        "Replacing a path invalidated by geometry does not repeat the calculation message")
+    assert(background.nav.state == "planning" and not background.nav:GetActiveStep() and calculations == 2,
+        "A blocked corridor restores visible planning feedback")
     background.step.Coord.y = 200
     background.nav:Update()
-    assert(background.nav.state == "planning" and calculations == 2,
+    assert(background.nav.state == "planning" and calculations == 3,
         "A different objective gets its own calculation message")
     background.nav:Cancel("cleared")
+    CALCULATING = nil
 
     local prefix = fixture("forever")
     calculations = 0
@@ -548,6 +591,29 @@ s.worldResult={segments={{kind="walk",from=s.position,to=baseline.to}},totalSeco
 s:tick()
 assert(s.nav:GetActiveStep()==baseline and s.nav.lastComparison.retained,"A slower complete result retains the validated baseline")
 s.nav:Cancel("cleared")
+
+do
+    local detour = fixture("forever")
+    detour.pathState = "ready"
+    detour.nav:Update()
+    local old = assert(detour.nav:GetActiveStep())
+    local blockedBend = detour.nav:GetGuidanceTarget()
+    local start = {x=0,y=20,z=0,instanceID=1,uiMapID=101}
+    detour.position = start
+    function detour.provider:CanFollowWalkingSegment(from, to)
+        return from.x ~= start.x or from.y ~= start.y or to ~= blockedBend
+    end
+    local path = {start, {x=0,y=-80,z=0,instanceID=1,uiMapID=101},
+        {x=100,y=-80,z=0,instanceID=1,uiMapID=101}, old.to}
+    detour.worldState = "ready"
+    detour.worldResult = {totalSeconds=40, segments={{kind="walk",from=start,to=old.to,path=path,seconds=40}}}
+    detour:tick()
+    local comparison = assert(detour.nav.lastComparison)
+    assert(math.abs(comparison.remainingSeconds - 240/7) < 0.001 and comparison.candidateSeconds == 40)
+    assert(not comparison.retained and detour.nav:GetActiveStep().path == path,
+        "A reachable detour must replace a shorter itinerary whose next turn cannot be reached directly")
+    detour.nav:Cancel("cleared")
+end
 
 s=fixture("forever")
 s.pathState="ready"

@@ -133,6 +133,18 @@ end--[[APR_DIAG]]; ScanTransitGroups = APRTrace("APR-Core/features/navigation/pl
 
 function Job:AdvancePhase(maxOperations, remainingMilliseconds)
     local request = self.request
+    if self.phase == "local_departure" then
+        local status, path = self.active:Step(maxOperations, remainingMilliseconds)
+        if status == "ready" then
+            self.localDeparturePreview = { { path = path, departure = true } }
+        elseif status == "planning" then
+            -- Bound speculative work when the local surface cannot be resolved.
+            if self.slices < 48 and (self.totalSliceMilliseconds or 0) < 90 then return end
+            self.active:Cancel()
+        end
+        self.active, self.phase = nil, "prepare"
+        return
+    end
     if self.accessEstimateDeadline and self.slices >= self.accessEstimateDeadline
         and self.phase == "access" then
         if self.active then self.active:Cancel() end

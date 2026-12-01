@@ -286,7 +286,7 @@ Forever uses the same routing, cache, cancellation and rendering code with its
 own data and unlock coverage. Without a native map-rectangle API, the APR preview
 derives a cacheable parent transform from HBD's same-instance affine conversion.
 Different-instance artwork and unavailable map data keep the retryable path.
-Run `py -3 tools/validation/benchmark_navigation.py --scenario forever` for the
+From the Route-generator checkout, run `py -3 tools/validation/benchmark_navigation.py --scenario forever` for the
 Alliance/Horde cold/warm zone routes and legacy projection benchmarks.
 
 If the physical graph has no supported route, access-only planning falls back to the general
@@ -893,7 +893,7 @@ validator from the APR repository. The library suite loads this code with a fake
 environment and no APR/WoW globals. Live transport arrivals, secure buttons,
 phase restrictions and plot coordinates still require Retail/Forever checks.
 The reproducible benchmark and measured limits are documented in
-[`NAVIGATION_PERFORMANCE.md`](../../../tools/validation/NAVIGATION_PERFORMANCE.md).
+[Route-generator’s navigation benchmark](https://github.com/Azeroth-Pilot-Reloaded/Route-generator/blob/HEAD/tools/validation/NAVIGATION_PERFORMANCE.md).
 Without a walking provider, free segments remain direct lines within an
 authorized region, connected through mandatory passages.
 
@@ -904,7 +904,7 @@ Standard loads locally generated Retail and PTR maps. Camelot loads the shipped
 Forever catalogue and eligible locally generated maps. A generated map registers
 only on its exact client build. The package validator checks both include graphs.
 
-The sibling Route-generator checkout contains the offline CLI in `tools/apr-terrain`.
+The sibling Route-generator checkout contains the offline CLI in `tools/apr-terrain` and the [terrain generation interface](https://github.com/Azeroth-Pilot-Reloaded/Route-generator/blob/HEAD/tools/terrain_ui/README.md).
 Its README covers building the tools, generating a pack from a Forever or Retail client
 and checking it before installation. Raw geometry and build caches stay in the generator workspace.
 Generated maps use the router's format 2/3; private-map-derived distributions

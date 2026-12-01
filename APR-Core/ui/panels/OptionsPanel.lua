@@ -14,6 +14,7 @@ local categoryIcons = {
     group_Current_Step = "current-step",
     group_FillersFrame = "objectives",
     group_quest_order_list_step = "steps",
+    navigation = "pin",
     group_Arrow = "arrow",
     group_map_minimap = "map",
     group_AFK = "afk",

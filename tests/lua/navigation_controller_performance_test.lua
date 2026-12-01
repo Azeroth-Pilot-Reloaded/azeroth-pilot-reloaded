@@ -281,6 +281,106 @@ do
     s.nav:Cancel("test_end")
     debugprofilestop = nil
 end
+-- A remote pin crosses a mandatory bridge. Repricing its three walks must
+-- give the controller a complete corridor while the search is still running.
+do
+    local s = fixture("forever", true)
+    s.nav:Cancel("test_end")
+    local data = APR.NavigationData
+    s.step._service = true
+    s.step.target = { x = 3000, y = 0, instanceID = 1, uiMapID = 102 }
+    local context = { service = 1 }
+    APR.Services = {
+        GetStep = function() return s.step end,
+        GetLabel = function() return "Destination" end,
+        CaptureContext = function() return context end,
+        IsContextCurrent = function(_, value) return value == context end,
+    }
+    local entrance = { x = 900, y = 0, instanceID = 1, uiMapID = 101 }
+    local exit = { x = 1100, y = 0, instanceID = 1, uiMapID = 102 }
+    function data:CanWalkJourney(a, b) return a.uiMapID == b.uiMapID end
+    function data:RequiresJourneyCrossing(a, b) return not self:CanWalkJourney(a, b) end
+    function data:BuildEdges()
+        return { { id = "bridge", kind = "walk", from = entrance, to = exit, mandatory = true, seconds = 30 } }, {}
+    end
+    local provider = { proveCandidatePaths = true, RequiresWalkingProof = function() return true end }
+    local bend = { x = 25, y = 10, instanceID = 1, uiMapID = 101 }
+    local approachJobs = 0
+    local firstTurn = { x = 10, y = 8, instanceID = 1, uiMapID = 101 }
+    function provider:CreateDepartureJob(from)
+        local frames = 0
+        return { Step = function()
+            frames = frames + 1
+            if frames < 5 then return "planning" end
+            return "ready", { from, firstTurn }
+        end }
+    end
+    function provider:CreatePathJob(from, to, options)
+        if from.x == 0 and to.x == entrance.x then approachJobs = approachJobs + 1 end
+        return { Step = function(job)
+            if options.previewDeparture and not job.walkingPreview then
+                job.walkingPreview = { { path = { from, bend }, departure = true } }
+                return "planning"
+            end
+            return "ready", { path = { from, to }, seconds = math.abs(to.x - from.x) / 5 }
+        end }
+    end
+    provider.CreatePassageJob = provider.CreatePathJob
+    function data:GetWalkingProvider() return provider end
+    APR.taxiData = { BuildEdges = function() return {}, {} end }
+    APR.NavigationEngine = dofile("tests/lua/navigation_engine_fixture.lua").Engine
+    dofile("APR-Core/features/navigation/NavigationPlanner.lua")
+    -- One graph operation per frame makes the publication boundary observable.
+    APR.NavigationConstants.Navigation.TIMED_OPERATION_LIMIT = 1
+    s.nav:ForceRefresh()
+    local requestedAt = s.now
+    s.nav:Update()
+    for _ = 1, 15 do
+        if s.nav:IsNavigating() then break end
+        s:frame(1 / 60)
+    end
+    assert(s.now - requestedAt <= 0.250 and s.nav:GetGuidanceTarget() == firstTurn and approachJobs == 0,
+        "A traversable local bend guides within 250 ms while the mandatory crossing is still unpriced")
+    for _ = 1, 2000 do
+        if s.nav:GetGuidanceTarget() == bend or not s.nav.search then break end
+        s:frame(1 / 60)
+    end
+    assert(s.nav.walkingPrefix and s.nav:GetGuidanceTarget() == bend and not s.nav.search.completePreview,
+        "A verified departure can guide before the full bridge approach is priced")
+    for _ = 1, 2000 do
+        if not s.nav.search or s.nav.search.completePreview then break end
+        s:frame(1 / 60)
+    end
+    assert(s.nav.search and s.nav.search.status == "planning" and s.nav.search.completePreview
+        and s.nav:IsNavigating(), "A verified Forever crossing guides before optimization finishes")
+    assert(approachJobs == 1, "The complete crossing reuses its measured departure")
+    local queue = s.nav.queue
+    assert(#queue == 3 and queue[1].to.x == entrance.x and queue[2].connectionID == "bridge"
+        and queue[2].to.x == exit.x and queue[3].to.x == 3000)
+    for _, step in ipairs(queue) do assert(step.path and #step.path >= 2) end
+    for _ = 1, 2000 do
+        if not s.nav.search then break end
+        s:frame(1 / 60)
+    end
+    assert(not s.nav.search and s.nav:IsNavigating() and s.nav.queue[2].connectionID == "bridge",
+        "Finishing the comparison keeps the mandatory crossing available")
+    s.nav:Cancel("test_end")
+
+    local cancelled
+    function provider:CreateDepartureJob()
+        return {
+            Step = function() return "planning" end,
+            Cancel = function() cancelled = true end,
+        }
+    end
+    local slow = APR.NavigationPlanner:Create({ previewLocalDeparture = true, walkingProvider = provider })
+    for _ = 1, 60 do
+        if slow.phase == "prepare" then break end
+        slow:Step(1, 1)
+    end
+    assert(cancelled and slow.phase == "prepare" and not slow.localDeparturePreview,
+        "An unresolved local floor yields to ordinary routing without publishing a direction")
+end
 print(
     "Controller overhead: bounded observations, high-FPS scheduling, live mutations, reentrancy and publication passed"
 )

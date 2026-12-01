@@ -1,16 +1,493 @@
 {
   "cells": 128,
   "clientBuild": "1.60.1.71139",
-  "generator": "Route-generator/tools/apr-terrain",
-  "gridIndexSha256": "a028f09125e32dc485e8c8b0976068f066138fed69130a841604890ebd688a7a",
+  "generator": "apr-terrain, Retail compact pages and indexed wowf collision",
   "mapFormat": 3,
   "maps": [
     0,
     1,
-    2991
+    30,
+    33,
+    34,
+    36,
+    37,
+    43,
+    47,
+    48,
+    70,
+    90,
+    109,
+    129,
+    169,
+    189,
+    209,
+    229,
+    230,
+    249,
+    269,
+    289,
+    309,
+    329,
+    349,
+    369,
+    389,
+    409,
+    429,
+    449,
+    450,
+    469,
+    489,
+    509,
+    529,
+    531,
+    533,
+    2720,
+    2784,
+    2789,
+    2791,
+    2804,
+    2806,
+    2807,
+    2817,
+    2832,
+    2853,
+    2856,
+    2868,
+    2875,
+    2902,
+    2921,
+    2959,
+    2980,
+    2991,
+    2995,
+    2996,
+    2997,
+    2998,
+    2999,
+    3005,
+    3021,
+    3065,
+    3104
   ],
-  "maximumPortalCostIncreasePercent": 2,
-  "minimumRegionSize": 1000,
-  "packManifestSha256": "483f8eb721928f6380b0003dd56daf7a8eb6839720fd77291ac62972910af9cd",
-  "product": "wowf"
+  "packManifestSha256": "7ceda0172717fb1d963547d460e0efcac89bdabb539a3de5145516c882c27aa9",
+  "product": "wowf",
+  "buildKey": "7a16decda3672d84db0d34d0784fda98",
+  "sourcesByWorld": {
+    "0": {
+      "packManifestSha256": "483f8eb721928f6380b0003dd56daf7a8eb6839720fd77291ac62972910af9cd",
+      "revision": 2026112701,
+      "minimumRegionSize": 1000,
+      "maximumPortalCostIncreasePercent": 2
+    },
+    "1": {
+      "packManifestSha256": "eedb5411bd129380d091d845702d4a3455cb2f2af5ac1b927e6b6e5e2403f804",
+      "revision": 2026120101,
+      "minimumRegionSize": 1000,
+      "maximumPortalCostIncreasePercent": 2,
+      "gridIndexSha256": "f0e938baa931f8df64acff02ec07564fe78ed6af2d5a0582b693d2fdb2add2dc",
+      "gridMetadata": {
+        "AreaTable": {
+          "complete": null,
+          "file": "AreaTable.json",
+          "rows": 1375,
+          "scope": "providedRows",
+          "sha256": "45c7484229d0ce9f92f5546b9ad69d13c7bb73c1b4127712aa3e85bf8ef6960d",
+          "source": "export"
+        },
+        "Map": {
+          "complete": null,
+          "file": "Map.json",
+          "rows": 73,
+          "scope": "providedRows",
+          "sha256": "488b050873c8bd2a8126765d2ca04ba1fd49ffec0649ab881cb97c864fa83c79",
+          "source": "export"
+        },
+        "WMOAreaTable": {
+          "complete": null,
+          "file": "WMOAreaTable.json",
+          "rows": 52737,
+          "scope": "providedRows",
+          "sha256": "8b7be33970923c00e92583084fb920592fc7a37daf8617dfcb1a15819fe269e8",
+          "source": "export"
+        }
+      }
+    },
+    "30": {
+      "packManifestSha256": "6203b4b6431019f27d339b3e1655ac9bdb6a27b8812979a5017133ba04837628",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "33": {
+      "packManifestSha256": "0b8de1a3be2abd4853762890c2a4794463dc7585eabaee11bed8c9121ca2fb11",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "34": {
+      "packManifestSha256": "00c2ce1470fc72f902ee0af6450c3e42e57c206dd7d6dee0e24c0a2798ef5432",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "36": {
+      "packManifestSha256": "518028257029d1e119cfceec7c735d93cb27d5fb2ba7af0b04d759bc9ced89be",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "37": {
+      "packManifestSha256": "e195045ac9ba58275b26d7da63e915869ab3e87ab7109c3e534462c72fabfdf9",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "43": {
+      "packManifestSha256": "6250ca0378dddb94cb4292445718cade6347d4b81ac43cb1874e17a03176750d",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "47": {
+      "packManifestSha256": "0b3b2f22e6a236fdc6fc0306f2eb66362e54f260559686c1bbf6b93c87615dcb",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "48": {
+      "packManifestSha256": "c4090ee0f3c2c6f211056e998704e60275c2fd6c2c1842a03c76e06a8b13e105",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "70": {
+      "packManifestSha256": "1b648846858d94e41aadffa4d81a4a465239dffff3c7c10026af5d6282b1e5c0",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "90": {
+      "packManifestSha256": "9b100d3ac8385b00847e8940d324b36864bbf87924452343e9c68fd4ba9144a7",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "109": {
+      "packManifestSha256": "1f77ec110d9f2171709910ffa99973a08d6bb438c47fe16fcc5d2023b3c924da",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "129": {
+      "packManifestSha256": "b4e25787a91e7d784d969b6e8e0bbb1e45e513f201a506b9fe44ec7abb476e37",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "169": {
+      "packManifestSha256": "516afc8d51e02ab2a991b801eca24d0cf07e60d156413976f9da95bcb805d627",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "189": {
+      "packManifestSha256": "f6d8c26c3a0b746963d59d75118f998fba4fe142be980b0905705522c33929d6",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "209": {
+      "packManifestSha256": "87ac408028548d8c0843825348d857ce1491c020fd25dfae94a16f9ad622a9ef",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "229": {
+      "packManifestSha256": "37c20ead12b26db48bdcff8348368aa03c36f1e86607ed4de246659129be80b2",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "230": {
+      "packManifestSha256": "833dae10f1c3e522e68f53e32bfa79a8c661242a554a7787c774ef14ee6afbd5",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "249": {
+      "packManifestSha256": "15c3b20eb38deb75173fa3f1c1189fc8c3a3e61eaf6a7d528275c4b5bde997aa",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "269": {
+      "packManifestSha256": "301313f549314460cb744f1c3029aca5991c1febfce6f3f6c2dbea333f7bbc06",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "289": {
+      "packManifestSha256": "19a7b0d93062240ce85631d884db6c3b2be73ee625b5320142cb2f623290949e",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "309": {
+      "packManifestSha256": "f6dd71535a1d31eb3583c72bc1ce872d6cd55efd24b505a38aa4af520d4cc4fa",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "329": {
+      "packManifestSha256": "ae87c859da78eeccffd5f7de79dd6d37417c72cf02c7941938fd59542f49cc8a",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "349": {
+      "packManifestSha256": "8a3e5d4b12ee786e9ddccee7cd4719e3af7fe2edb33d15929d1bb9917baa1b9f",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "369": {
+      "packManifestSha256": "9f60f76359057dd57bcb5c9cff157f0ff48a9ed9ec518986def95bb623eb305b",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "389": {
+      "packManifestSha256": "3b1883ed10b2c2328266ed93ecc3d5f01cf0ac8d11dd36d2ede4419a25c8ed33",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "409": {
+      "packManifestSha256": "9d8a4a2126a7eb7390030ee17ef63fc30050ca32424040ffbf0655498786c89e",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "429": {
+      "packManifestSha256": "a50fbb135cb5dc1d739c55a7c2cb13ef666ccdba2bac86819d9e5605c2b4ac2f",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "449": {
+      "packManifestSha256": "fbf4893d45a17e92dac70af4f04ce14a1a6ac9731fdef93c4de3b1cfe8db1506",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "450": {
+      "packManifestSha256": "62265e21bf60b39684026f4e808dfbd693a049cb03a0ded608e2ddf50696135e",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "469": {
+      "packManifestSha256": "59f28a456670582d879733ea06c0b3e62ffad8534fe16e48f50dd1fd7701bb72",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "489": {
+      "packManifestSha256": "52170d104ed340cf552e9fa3f4f3b5317258a2d43d204ccfcc0c13a1b334b969",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "509": {
+      "packManifestSha256": "cf587dcf490202a476057bd80d9a35c5ec4d0a21e20f6690f0a33ce459bf02f0",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "529": {
+      "packManifestSha256": "eecb2aa43c0cbad44ffd45a1cb1296eac76b7951ddcded42ff655ad1a5820d1e",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "531": {
+      "packManifestSha256": "bb3f03ee081531ce9365e64e74398e8d56983ecaeaf8dadc11891c48dc547bb2",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "533": {
+      "packManifestSha256": "1f2eecd6c7089b198e6d6080c3f41372e1c333fcbaa94d0e0a2f36f0e911a6f0",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2720": {
+      "packManifestSha256": "a0f8c1df47a7e371fac9b8611d2e8d76af706543df8185e867f3fb1bedc09a5b",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2784": {
+      "packManifestSha256": "bf8d11c5f902857b6d423d665d5a1387023c21abd0e86531c9bb527c073ffadc",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2789": {
+      "packManifestSha256": "e0f8e401e1b36773ac7dea6cbbd6673ae7543235468682d429b16c6b76d90910",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2791": {
+      "packManifestSha256": "d4577ff39b80b9b7491a9b7e2bce558ba47a733ad2c9611b4fe54dc23bdd91e7",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2804": {
+      "packManifestSha256": "2cfaa0d97bf16b432f4ce67c9da88bab3ee24b46803a02739be647077f27a24b",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2806": {
+      "packManifestSha256": "3038629ee0c514c69f4bdb3e987ae66c66fe0098fcace33c04a598e4d16953c4",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2807": {
+      "packManifestSha256": "0e87aef05bb2eeda7ee53b49935686e574b1a7fa838faf732d4dc7f26b62fac6",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2817": {
+      "packManifestSha256": "58bd54443dbc90c10570e4689a115a4f86bbd2cc11d1b5e985cb3344192d7e27",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2832": {
+      "packManifestSha256": "ec1b5e7a98776e806f4d672a4175e27645c977446d7a208b7d4b164790627963",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2853": {
+      "packManifestSha256": "4cf078cf8a7f6ccf134a8720498e78c0b49d043af66c802bde555be1e191e7b1",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2856": {
+      "packManifestSha256": "20d91e5c8698d235e96e03b78f5380c438b4be42203120ad022fd0f83212f7e8",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2868": {
+      "packManifestSha256": "7f5493b47509aee8b96f8ecb5d965b7561edfde3d6c7af03d36c977f11827d0a",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2875": {
+      "packManifestSha256": "af123f045fffba31ee5c6288108610be8e31fc9b1a4fabaf6c5cec284604b7d9",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2902": {
+      "packManifestSha256": "b687184f88f39dadd93e90ce2859792f51fbffbc3f6b11acf1a7701485c790a3",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2921": {
+      "packManifestSha256": "b04d45c2d1998668e59b6d3ddd12baece8c5c5dfd115d79d9667435d5a45c8a3",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2959": {
+      "packManifestSha256": "778f4775e875f801a834da4020ff70934e489e4c349b4ccb7fce5223d86f6a51",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2980": {
+      "packManifestSha256": "34442de1999dac84a70f9baccb47de5076bacf43c12c7818cc4bce414d5b6732",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2991": {
+      "packManifestSha256": "483f8eb721928f6380b0003dd56daf7a8eb6839720fd77291ac62972910af9cd",
+      "revision": 2026112701,
+      "minimumRegionSize": 1000,
+      "maximumPortalCostIncreasePercent": 2
+    },
+    "2995": {
+      "packManifestSha256": "d86efaef8438c0a5858ae0d4d1c8e41f7a66f8de6ab5fcf4a83f7bd77642eabe",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2996": {
+      "packManifestSha256": "25adefeedd2752452b5f9fc00e446ebfa4a6b1f6587cadc2d874fe0122632ade",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2997": {
+      "packManifestSha256": "0e8c6ab5f5e961e02344caed463bbdd7f428e8456d4ae7334a0888c93027bbb7",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2998": {
+      "packManifestSha256": "1722ed0171166f2f8c2fcc62b659f852ee40b8d81906e7322ef8b8654268be07",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "2999": {
+      "packManifestSha256": "f7e5cd21cb8bf583ca827f6fd39f26f2f316cb463d4e1033fc4e3eb537f7843e",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "3005": {
+      "packManifestSha256": "e1aa7e06ad1ac49285e10261fc54248e25b9c60729f5c812a169408cc0d66555",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "3021": {
+      "packManifestSha256": "e1b79c61d869cf525e748a20c97d03c033af2eabda6e2b99c977fbc9940a8f4c",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "3065": {
+      "packManifestSha256": "0ca688d50459f11a4eb743257a7977907824207efb9dede200104999c029d655",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    },
+    "3104": {
+      "packManifestSha256": "c3ae1eaf38f144251b2d3dceffa53f6865818a25e35f8cd3084f7d2069f2a6ee",
+      "revision": 1,
+      "minimumRegionSize": 1,
+      "maximumPortalCostIncreasePercent": 0
+    }
+  },
+  "modelGraphs": {
+    "groups": 10005,
+    "faces": 6923074,
+    "edgePairs": 9920379
+  }
 }

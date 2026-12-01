@@ -1,5 +1,6 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
-local runtime = LibStub("LibAPRNavigation-1.0")._TerrainNamespace
+local Lib = LibStub("LibAPRNavigation-1.0")
+local runtime = Lib._TerrainNamespace
 local G, work = runtime.PathGrid, runtime.Work
 local floor, abs, sqrt = math.floor, math.abs, math.sqrt
 local min, max = math.min, math.max
@@ -106,8 +107,15 @@ local function pop(q)
     return head.id, head.score
 end
 
+runtime.PushTerrainNode, runtime.PopTerrainNode = push, pop
+
 -- With a destination this is A*. Without one, retain the shortest tree
 -- from the endpoint to all reachable entrances in its tile.
+local function clearsBuildingStep(ctx,tile,node,x,y,other,v)
+    local tx,ty=G.position(ctx.st,other.key,other.cell[v] or v)
+    return runtime.BuildingClear(ctx.st.id,x,y,G.centerHeight(tile,node),tx,ty,G.centerHeight(other,v),true)
+end
+
 local function walk(ctx, startTile, source, target, reverse, crossing, entrances, aimX, aimY)
     local remaining = entrances and entrances.count
     local c, unit = ctx.st.c, ctx.st.unit
@@ -176,6 +184,13 @@ local function walk(ctx, startTile, source, target, reverse, crossing, entrances
             local tile, node = east and endTile or startTile, u - offset
             local cell = tile.cell[node] or node
             local x, y = floor(cell / c), cell % c
+            local checkX,checkY
+            if ctx.obstruction then
+                local wx,wy=G.position(ctx.st,tile.key,cell)
+                if max(abs(wx-ctx.obstruction.x),abs(wy-ctx.obstruction.y))<=6*unit then
+                    checkX,checkY=wx,wy
+                end
+            end
             local reverseRate
             if reverse then
                 local rates = tile.bits[node] >= 32 and ctx.water or ctx.land
@@ -204,7 +219,8 @@ local function walk(ctx, startTile, source, target, reverse, crossing, entrances
                             -- Equal-cost labels retain the same predecessor.
                             if (not previous or nextCost < previous)
                                 and (reverse and canStep(tile, v, node, opposite[d], c)
-                                    or not reverse and canStep(tile, node, v, d, c)) then
+                                    or not reverse and canStep(tile, node, v, d, c))
+                                and (not checkX or clearsBuildingStep(ctx,tile,node,checkX,checkY,tile,v)) then
                                 relax(u, id, nextCost, xx + shiftX, yy + shiftY)
                             end
                         end
@@ -221,7 +237,9 @@ local function walk(ctx, startTile, source, target, reverse, crossing, entrances
                     local cell = otherTile.cell[surface] or surface
                     local rates = otherTile.bits[surface] >= 32 and ctx.water or ctx.land
                     local nextCost = score + unit * rates[otherTile.class[surface] or 0]
-                    relax(u, v, nextCost, floor(cell / c) + otherX, cell % c + otherY)
+                    if not checkX or clearsBuildingStep(ctx,tile,node,checkX,checkY,otherTile,surface) then
+                        relax(u, v, nextCost, floor(cell / c) + otherX, cell % c + otherY)
+                    end
                 end
             end
             if tree then
@@ -436,6 +454,7 @@ local function portalWalk(ctx, key, tile, from, to)
         end
     end
     local costs, prev = walk(ctx, tile, from, to)
+    if not costs[to] and ctx.obstruction and runtime.foreverNativeFloors then return end
     assert(costs[to], "invalid intra-tile connection")
     local nodes = unravel(prev, to)
     if cache and #nodes <= 512 then
@@ -446,7 +465,7 @@ local function portalWalk(ctx, key, tile, from, to)
 end
 
 local publishEnds
-local function across(ctx, startKey, startTile, start, endKey, endTile, goal, sketch)
+local function acrossAttempt(ctx, startKey, startTile, start, endKey, endTile, goal, sketch)
     local st = ctx.st
     local first = assert(G.graphPage(st, startKey))
     local lastPage = assert(G.graphPage(st, endKey))
@@ -480,7 +499,9 @@ local function across(ctx, startKey, startTile, start, endKey, endTile, goal, sk
     local portalReachable = st.data.partitionSchema and runtime.PartitionPortalReachable
     local confined
     if not next(finishCosts) then confined = {}
-    elseif not sketch and not portalReachable then confined = isolatedApproach(st, startKey, endKey, finishCosts) end
+    elseif not sketch and not portalReachable and not st.data.partialTerrain then
+        confined = isolatedApproach(st, startKey, endKey, finishCosts)
+    end
     if confined then
         if not sketch then
             local allowed = {[endKey] = true}
@@ -521,8 +542,9 @@ local function across(ctx, startKey, startTile, start, endKey, endTile, goal, sk
         end
         if not possible then return end
     end
-    local tree = not sketch and ctx.originTree
+    local tree = not sketch and not ctx.blockedEdges and ctx.originTree
     local saved = tree and tree.graph
+    if saved and saved.missingPage then ctx.missingPage = true end
     -- Published packs certify a geometric lower bound on every encoded edge,
     -- including rounded costs and directed crossings. Old/custom packs and
     -- trees shared by several targets can still use the same Dijkstra frontier.
@@ -536,6 +558,7 @@ local function across(ctx, startKey, startTile, start, endKey, endTile, goal, sk
     if saved then distance, parent, queue = saved.distance, saved.parent, saved.queue end
     local function relax(k, i, value, from)
         local id = k * 4096 + i
+        if ctx.blockedEdges and ctx.blockedEdges[from] and ctx.blockedEdges[from][id] then return end
         if not distance[id] or value < distance[id] then
             distance[id], parent[id] = value, from
             local rank = value
@@ -589,7 +612,13 @@ local function across(ctx, startKey, startTile, start, endKey, endTile, goal, sk
             for n = 0, entry.degree - 1 do
                 work()
                 local key, index, price = G.edge(st, k, graph.bytes, entry.first + n * 14, ctx.profile)
-                relax(key, index, score + price, id)
+                if st.data.partialTerrain and not st.data.packed.grid[key + 1] then
+                    -- This reachable edge continues outside the installed guide terrain.
+                    ctx.missingPage = true
+                    if saved then saved.missingPage = true end
+                else
+                    relax(key, index, score + price, id)
+                end
             end
         end
     end
@@ -608,7 +637,19 @@ local function across(ctx, startKey, startTile, start, endKey, endTile, goal, sk
         if not previousNode then
             appendWalk(ctx, k, tile, initialPrev, node)
         elseif previousKey == k then
-            appendNodes(ctx, k, tile, portalWalk(ctx, k, tile, previousNode, node))
+            local nodes = portalWalk(ctx, k, tile, previousNode, node)
+            if not nodes then
+                -- The original edge is valid in the base graph. Reprice the
+                -- journey without this directed edge for this obstruction only.
+                local previousID = chain[n + 1]
+                ctx.blockedEdges = ctx.blockedEdges or {}
+                local blocked = ctx.blockedEdges[previousID] or {}
+                blocked[id] = true
+                ctx.blockedEdges[previousID] = blocked
+                ctx.points, ctx.cells = {}, {}
+                return false, true
+            end
+            appendNodes(ctx, k, tile, nodes)
         else
             appendNodes(ctx, k, tile, {node})
         end
@@ -623,6 +664,14 @@ local function across(ctx, startKey, startTile, start, endKey, endTile, goal, sk
     end
     appendWalk(ctx, endKey, endTile, prev, goal)
     return true
+end
+
+local function across(ctx, ...)
+    while true do
+        local found, retry = acrossAttempt(ctx, ...)
+        if not retry then return found end
+        work()
+    end
 end
 
 local function staysNear(raw, first, last, a, b, width)
@@ -783,6 +832,9 @@ local function verifyPath(request, ctx, raw, preview, progress)
                 if not bend and candidate <= coarseLimit then
                     bend = localDetour(ctx, request.map, anchor, point)
                 end
+                if not bend and ctx.hitBuilding and candidate == nextIndex then
+                    bend = runtime.BuildingDetour(ctx, request.map, anchor, point)
+                end
                 if bend and factionCosts then
                     local distance, previous = 0, anchor
                     for n = #bend, 1, -1 do
@@ -800,6 +852,7 @@ local function verifyPath(request, ctx, raw, preview, progress)
             end
         end
         if not verified then
+            if ctx.hitBuilding then ctx.blockedAt=anchor end
             return nil, "unverified", i == 0 and "start" or (nextIndex == #raw and "goal" or "interior")
         end
         i = nextIndex
@@ -872,7 +925,7 @@ publishEnds=function(ctx, chain, startKey, startTile, initialPrev, endKey, endTi
     end
 end
 
-local function findPath(request)
+local function findPath(request, obstruction)
     local st = G.State(request.map)
     local from, to = request.from, request.to
     local k, a = G.locate(st, from.x, from.y)
@@ -891,7 +944,8 @@ local function findPath(request)
             "\0"),
         points = {},
         cells = {},
-        originTree = not request.quick and request.originTree,
+        obstruction = obstruction,
+        originTree = not obstruction and not request.quick and request.originTree,
         rejected = request.rejected,
         quick = request.quick,
         preview = request.preview,
@@ -900,6 +954,7 @@ local function findPath(request)
         diagonal = st.unit * sqrt(2),
         minimum = st.unit * math.min(land[1], water[1]),
     }
+    if obstruction then ctx.costKey=ctx.costKey..("/%.17g/%.17g"):format(obstruction.x,obstruction.y) end
     -- A straight, uniformly cheapest chord needs no expansion. On the
     -- foreground corridor permit ordinary land, preserving costly hazards.
     local rate = request.quick and math.min(1, land[0]) or ctx.minimum / st.unit
@@ -920,14 +975,19 @@ local function findPath(request)
     if k == j then
         local costs, prev = walk(ctx, t, start, goal)
         if costs[goal] then appendWalk(ctx, k, t, prev, goal) end
-    elseif request.quick then
+    elseif request.quick or obstruction then
         nearby(ctx, k, t, start, j, u, goal)
     end
+    -- The precomputed inter-tile graph certifies the original terrain. A
+    -- building retry searches the local cells and their actual crossings.
+    -- Its newly blocked edges cannot be reconstructed from old portal costs.
+    if obstruction and #ctx.points==0 then return nil,"unverified" end
     local preview
     if request.quick and k ~= j and #ctx.points == 0 then
         preview = across(ctx, k, t, start, j, u, goal, true)
     end
     if #ctx.points == 0 and not across(ctx, k, t, start, j, u, goal) then
+        if ctx.missingPage then return nil, "unavailable" end
         if refused and ctx.goalPredecessors then
             -- If the directed graph cannot reach this anchor, no reachable
             -- anchor can walk to it in the same tile. Still test direct
@@ -952,7 +1012,10 @@ local function findPath(request)
     end
     local path, reason, location = verifyPath(request, ctx, ctx.points, preview, progress)
     if not path and compressed then
-        return verifyPath(request, ctx, ctx.cells, preview)
+        path,reason,location=verifyPath(request,ctx,ctx.cells,preview)
+    end
+    if not path and ctx.blockedAt and not obstruction then
+        return findPath(request,ctx.blockedAt)
     end
     return path, reason, location
 end
@@ -1134,7 +1197,12 @@ local function bodyClear(faces,a,b)
     local z0,z1=min(a.z,b.z)+.35,max(a.z,b.z)+1.6
     for _,f in ipairs(faces) do
         work()
-        if f.high>=z0 and f.low<=z1 and f.xmax>=x0 and f.xmin<=x1 and f.ymax>=y0 and f.ymin<=y1 then
+        -- Rotating a vertex rounded in model space can move it on every
+        -- world axis. Include this error in the swept box on slopes as well.
+        local pad=f.rounding or 0
+        local vertical=pad*(1+abs(b.z-a.z)/span)
+        if f.high>=z0-pad and f.low<=z1+pad and f.xmax>=x0-pad and f.xmin<=x1+pad
+            and f.ymax>=y0-pad and f.ymin<=y1+pad then
             local poly={}
             for i=1,3 do
                 local v=f[i]
@@ -1142,15 +1210,131 @@ local function bodyClear(faces,a,b)
                 local along=dx*ux+dy*uy
                 poly[i]={along,dy*ux-dx*uy,v[3]-a.z-along*(b.z-a.z)/span}
             end
-            poly=clipped(poly,1,0,1)
-            poly=clipped(poly,1,span,-1)
-            poly=clipped(poly,2,-.45,1)
-            poly=clipped(poly,2,.45,-1)
-            poly=clipped(poly,3,.35,1)
-            if #clipped(poly,3,1.6,-1)>0 then return false end
+            poly=clipped(poly,1,-pad,1)
+            poly=clipped(poly,1,span+pad,-1)
+            poly=clipped(poly,2,-.45-pad,1)
+            poly=clipped(poly,2,.45+pad,-1)
+            poly=clipped(poly,3,.35-vertical,1)
+            if #clipped(poly,3,1.6+vertical,-1)>0 then return false end
         end
     end
     return true
+end
+
+runtime.ModelBodyClear = bodyClear
+
+-- A coarse cell can contain both sides of a wall. Only reject a chord when
+-- a client collision face intersects the character at its actual elevation.
+function runtime.BuildingClear(map,x,y,z,tx,ty,tz,load,override)
+    if not z or not tz or not runtime.VisitBuildings then return true end
+    local world=override or Lib.buildingCollision and Lib.buildingCollision.worlds[map]
+    if not world then return true end
+    local key=("%.17g/%.17g/%.17g/%.17g/%.17g/%.17g"):format(x,y,z,tx,ty,tz)
+    local proofs=world.proofs
+    if proofs and proofs[key]~=nil then return proofs[key] end
+    local a,b={x=x,y=y,z=z},{x=tx,y=ty,z=tz}
+    local result=runtime.VisitBuildings(map,x,y,z,tx,ty,tz,load,function(f)
+        G.prepareFace(nil,f)
+        -- Coarse endpoint heights are quantized. Floors nearly parallel to
+        -- the chord cannot be treated as walls when its feet round down.
+        if f.steep and not bodyClear({f},a,b) then return false end
+        if not f.steep and f.nz<0 and min(fineHeight(f,x,y)-z,fineHeight(f,tx,ty)-tz)>1.05
+            and not bodyClear({f},a,b) then return false end
+        if f.nz~=0 and abs(tz-z)>.35 then
+            local h1=fineHeight(f,x,y)-z
+            local h2=fineHeight(f,tx,ty)-tz
+            if h1*h2<0 and min(abs(h1),abs(h2))>1.05 then
+                local t=h1/(h1-h2)
+                local point={x=x+(tx-x)*t,y=y+(ty-y)*t}
+                if f.nz<0 then f[2],f[3],f.nz=f[3],f[2],-f.nz end
+                if fineSpan(f,point,point) then return false end
+            end
+        end
+        return true
+    end,override)
+    if result~=nil and load then
+        if not proofs then proofs={cursor=1,order={}}; world.proofs=proofs end
+        local slot=proofs.cursor
+        local previous=proofs.order[slot]
+        if previous then proofs[previous]=nil end
+        proofs.order[slot],proofs[key],proofs.cursor=key,result,slot%512+1
+    end
+    return result
+end
+
+local function buildingFloor(st,point,height,load)
+    if not height or not Lib.buildingCollision or not Lib.buildingCollision.worlds[st.id] then return height end
+    local best,distance
+    local done=runtime.VisitBuildings(st.id,point.x,point.y,height,point.x,point.y,height,load,function(f)
+        G.prepareFace(nil,f)
+        if not f.steep and fineSpan(f,point,point) then
+            local exact=fineHeight(f,point.x,point.y)
+            local diff=abs(exact-height)
+            if diff<=1.05 and (not distance or diff<distance) then best,distance=exact,diff end
+        end
+    end)
+    return done and best or height
+end
+
+-- Try the ends of the collision faces that cut a short walking segment. Two
+-- points on opposite sides of a door jamb can lie inside the same grid cell.
+function runtime.BuildingDetour(ctx,map,a,b)
+    if not a.z or not b.z then return end
+    local dx,dy=b.x-a.x,b.y-a.y
+    local length=sqrt(dx*dx+dy*dy)
+    if length<.1 or length>12*ctx.st.unit then return end
+    local ux,uy=dx/length,dy/length
+    local function clear(s,t)
+        return runtime.Sight(map,s.x,s.y,s.z,t.x,t.y,t.z,ctx)
+    end
+    local function standing(x,y,expected)
+        local k,c=G.locate(ctx.st,x,y)
+        local tile=k and G.grid(ctx.st,k)
+        local node=tile and G.closest(tile,c,expected)
+        if node then
+            local point={x=x,y=y}
+            point.z=buildingFloor(ctx.st,point,G.surfaceHeight(ctx.st,tile,node,x,y),true)
+            return point
+        end
+    end
+    -- A grazing corner can require only a small lateral shift. A single
+    -- midpoint on the same storey also avoids detouring to a distant jamb.
+    for _,side in ipairs({.25,-.25,.65,-.65,1.25,-1.25}) do
+        local mid=standing((a.x+b.x)/2-uy*side,(a.y+b.y)/2+ux*side,(a.z+b.z)/2)
+        if mid and clear(a,mid) and clear(mid,b) then return {mid} end
+    end
+    local candidates,seen={},{}
+    runtime.VisitBuildings(map,a.x,a.y,a.z,b.x,b.y,b.z,true,function(f)
+        G.prepareFace(nil,f)
+        if not f.steep or bodyClear({f},a,b) then return end
+        for i=1,3 do
+            local v=f[i]
+            local along=(v[1]-a.x)*ux+(v[2]-a.y)*uy
+            local side=(v[2]-a.y)*ux-(v[1]-a.x)*uy
+            if along>=-1 and along<=length+1 and abs(side)<=12 then
+                local key=("%d/%d"):format(floor(v[1]*16+.5),floor(v[2]*16+.5))
+                if not seen[key] then
+                    seen[key]=true
+                    candidates[#candidates+1]={v[1],v[2],side,along}
+                end
+            end
+        end
+    end)
+    table.sort(candidates,function(p,q) return abs(p[3])<abs(q[3]) end)
+    for i=1,min(12,#candidates) do
+        local p=candidates[i]
+        for _,clearance in ipairs({.65,1.25}) do
+            work()
+            local offset=p[3]>=0 and clearance or -clearance
+            local x,y=p[1]-uy*offset,p[2]+ux*offset
+            local function point(sign)
+                local expected=a.z+(b.z-a.z)*max(0,min(1,p[4]/length))
+                return standing(x+sign*ux*clearance,y+sign*uy*clearance,expected)
+            end
+            local u,v=point(-1),point(1)
+            if u and v and clear(a,u) and clear(u,v) and clear(v,b) then return {v,u} end
+        end
+    end
 end
 
 -- Trace both the supporting surface and the rendered chord. Geometry is
@@ -1416,7 +1600,7 @@ end
 function runtime.PreviewHeight(st, point, coarseHeight)
     local page, covered = G.surfacePage(st, point.x, point.y, true)
     if page then return departureHeight(page, point), page end
-    if not covered then return coarseHeight(st, point, 1.05) end
+    if not covered then return buildingFloor(st,point,coarseHeight(st, point, 1.05),true) end
 end
 
 function runtime.MatchSurfaceHeights(st, point, coarse, load)
@@ -1424,7 +1608,15 @@ function runtime.MatchSurfaceHeights(st, point, coarse, load)
     local key = G.locate(st, point.x, point.y)
     local raw = st.data.surface or st.data.packed and st.data.packed.surface
     if not page and (covered or key and raw and raw[key + 1] and not st.surface[key]) then return {} end
-    if not page then return coarse end
+    if not page then
+        if not Lib.buildingCollision or not Lib.buildingCollision.worlds[st.id] then return coarse end
+        local corrected,seen={},{}
+        for _,z in ipairs(coarse) do
+            local exact=buildingFloor(st,point,z,load)
+            if not seen[exact] then corrected[#corrected+1],seen[exact]=exact,true end
+        end
+        return corrected
+    end
     local heights, seen = {}, {}
     local fine = standingHeights(page, point)
     for _, z in ipairs(coarse) do
@@ -1512,6 +1704,51 @@ local function certifiedStep(st,a,b,d,load,tiles)
     return d<=4 and crossesPage(st,k,t,n,j,u,m,load and {} or nil)
 end
 
+local function surfaceHandoffs(st,n,tiles,windows,join,incoming)
+    if not n.canonical and tiles then
+        -- At supported lattice spacings only the containing or adjacent
+        -- coarse centres can be within the endpoint geometry halo.
+        for ix=math.ceil((n.x-1-st.x0)/st.unit-.5),floor((n.x+1-st.x0)/st.unit-.5) do
+            for iy=math.ceil((n.y-1-st.y0)/st.unit-.5),floor((n.y+1-st.y0)/st.unit-.5) do
+                local x,y=st.x0+(ix+.5)*st.unit,st.y0+(iy+.5)*st.unit
+                local k,c=G.locate(st,x,y)
+                if k then
+                    local page=G.canonicalPage(st,k,true)
+                    local lastLayer = -1
+                    if page and incoming then
+                        lastLayer = page.upper[c] or 0
+                    elseif page then
+                        local tile=G.canonicalTopology(st,k,tiles)
+                        if tile then
+                            local layers=tile.layers[c]
+                            lastLayer=layers and #layers or 0
+                        end
+                    end
+                    for layer=0,lastLayer do
+                        local other=G.canonicalNode(st,page,c,layer)
+                        if other then join(other,n.page) end
+                    end
+                end
+            end
+        end
+    end
+    local minX,maxX,minY,maxY=n.x-1,n.x+1,n.y-1,n.y+1
+    intersectingWindows(st,minX,maxX,minY,maxY,function(key,entry)
+        if G.sameWindow(n.page,entry)
+            or windows and not (G.sameWindow(windows[1],entry) or G.sameWindow(windows[2],entry)) then return end
+        local window=G.surfaceWindow(st,key,entry,true)
+        local unit=window.step
+        for ix=math.ceil(minX/unit),floor(maxX/unit) do
+            for iy=math.ceil(minY/unit),floor(maxY/unit) do
+                local column=window.columns[G.columnKey(ix*unit,iy*unit)]
+                for i=1,column and #column or 0 do
+                    join(column[i],window,n.page)
+                end
+            end
+        end
+    end)
+end
+
 local function mixedNeighbors(st,n,score,cost,visit,tiles,deferChecks,windows)
     local function join(other,page,second)
         local total=score+fineDistance(n,other)
@@ -1543,40 +1780,8 @@ local function mixedNeighbors(st,n,score,cost,visit,tiles,deferChecks,windows)
                 visit(other,score+fineDistance(n,other),n.id)
             end
         end
-    elseif tiles then
-        -- At supported lattice spacings only the containing or adjacent
-        -- coarse centres can be within the endpoint geometry halo.
-        for ix=math.ceil((n.x-1-st.x0)/st.unit-.5),floor((n.x+1-st.x0)/st.unit-.5) do
-            for iy=math.ceil((n.y-1-st.y0)/st.unit-.5),floor((n.y+1-st.y0)/st.unit-.5) do
-                local x,y=st.x0+(ix+.5)*st.unit,st.y0+(iy+.5)*st.unit
-                local k,c=G.locate(st,x,y)
-                if k then
-                    local page=G.canonicalPage(st,k,true)
-                    local tile=page and G.canonicalTopology(st,k,tiles)
-                    local layers=tile and tile.layers[c]
-                    for layer=0,tile and (layers and #layers or 0) or -1 do
-                        local other=G.canonicalNode(st,page,c,layer)
-                        if other then join(other,n.page) end
-                    end
-                end
-            end
-        end
     end
-    local minX,maxX,minY,maxY=n.x-1,n.x+1,n.y-1,n.y+1
-    intersectingWindows(st,minX,maxX,minY,maxY,function(key,entry)
-        if G.sameWindow(n.page,entry)
-            or windows and not (G.sameWindow(windows[1],entry) or G.sameWindow(windows[2],entry)) then return end
-        local window=G.surfaceWindow(st,key,entry,true)
-        local unit=window.step
-        for ix=math.ceil(minX/unit),floor(maxX/unit) do
-            for iy=math.ceil(minY/unit),floor(maxY/unit) do
-                local column=window.columns[G.columnKey(ix*unit,iy*unit)]
-                for i=1,column and #column or 0 do
-                    join(column[i],window,n.page)
-                end
-            end
-        end
-    end)
+    surfaceHandoffs(st,n,tiles,windows,join)
 end
 
 -- For an optional map-pin approach, choose a dry stopping point within the
@@ -1617,10 +1822,22 @@ end
 
 -- Roofs and isolated landings often form small directed components. Exhaust
 -- their predecessors before making a forward search visit the whole window.
-local function isolatedFloor(st,links,startIds)
+local function isolatedFloor(st,links,startIds,multipleWindows,tiles,windows)
     local queue,seen={},{}
-    for _,node in ipairs(links) do
-        queue[#queue+1],seen[node.id]=node,true
+    local function enqueue(node)
+        if not seen[node.id] then
+            queue[#queue+1],seen[node.id]=node,true
+        end
+    end
+    for _,node in ipairs(links) do enqueue(node) end
+    local function predecessor(prev,d,ordinal)
+        if prev and not seen[prev.id] then
+            for p=prev.first,prev.first+2*prev.count-1,2 do
+                work()
+                local dir,landing=prev.bytes:byte(p,p+1)
+                if dir==d-1 and landing==ordinal then enqueue(prev); break end
+            end
+        end
     end
     local head=1
     while head<=#queue do
@@ -1629,21 +1846,24 @@ local function isolatedFloor(st,links,startIds)
         local node=queue[head]
         if startIds[node.id] then return false end
         head=head+1
+        if multipleWindows then
+            surfaceHandoffs(st,node,tiles,windows,function(prev,page,second)
+                if not seen[prev.id] and windowJoin(page,second,prev,node) then enqueue(prev) end
+            end,true)
+        end
         for d=1,8 do
-            local step=node.page.step
-            local col=fineColumn(st,node.page,node.x-dx[d]*step,node.y-dy[d]*step)
-            for i=1,col and #col or 0 do
-                local prev=col[i]
-                if not seen[prev.id] then
-                    for p=prev.first,prev.first+2*prev.count-1,2 do
-                        work()
-                        local dir,ordinal=prev.bytes:byte(p,p+1)
-                        if dir==d-1 and ordinal==node.ordinal then
-                            queue[#queue+1],seen[prev.id]=prev,true
-                            break
-                        end
-                    end
+            if node.canonical then
+                -- Include even uncertified coarse arcs. Extra predecessors
+                -- can only defer the decision to the full forward search.
+                local key,cell=G.locate(st,node.x-dx[d]*st.unit,node.y-dy[d]*st.unit)
+                local page=G.canonicalPage(st,key,true)
+                for layer=0,page and (page.upper[cell] or 0) or -1 do
+                    predecessor(G.canonicalNode(st,page,cell,layer),d,node.layer)
                 end
+            else
+                local step=node.page.step
+                local col=fineColumn(st,node.page,node.x-dx[d]*step,node.y-dy[d]*step)
+                for i=1,col and #col or 0 do predecessor(col[i],d,node.ordinal) end
             end
         end
     end
@@ -1760,6 +1980,19 @@ local function coarseConnector(st, request, point, departing)
     end
 end
 
+-- A stored coarse graph centre can lie above the actual floor. Resolve
+-- only exact grid anchors, keeping the normal tolerance for player locations.
+local function centreFloor(st,page,p)
+    if not runtime.foreverNativeFloors or not p.z then return end
+    local k,c=G.locate(st,p.x,p.y)
+    local tile=k and G.grid(st,k)
+    local node=tile and G.closest(tile,c,p.z)
+    if not node then return end
+    local x,y=G.position(st,k,c)
+    if abs(x-p.x)>0.00001 or abs(y-p.y)>0.00001 or abs(G.centerHeight(tile,node)-p.z)>0.00001 then return end
+    return chooseHeight(standingHeights(page,p),p.z,st.data.zstep+0.5)
+end
+
 function runtime.SurfaceRoute(request,eager,allWindows,stepDown)
     local st=G.State(request.map)
     local from,to=request.from,request.to
@@ -1770,7 +2003,7 @@ function runtime.SurfaceRoute(request,eager,allWindows,stepDown)
     local multipleWindows=mixed or allWindows
     local departure,sourceZ,arrival,arrivalHeight
     if startPage then
-        sourceZ=departureHeight(startPage,from)
+        sourceZ=departureHeight(startPage,from) or centreFloor(st,startPage,from)
     else
         departure,sourceZ=coarseConnector(st,request,from,true)
         if not departure then return false end
@@ -1794,7 +2027,7 @@ function runtime.SurfaceRoute(request,eager,allWindows,stepDown)
         end
     end
     if goalPage and to.z~=nil then
-        local gz=chooseHeight(heights,to.z,request.serviceTarget and 5 or 1.05)
+        local gz=chooseHeight(heights,to.z,request.serviceTarget and 5 or 1.05) or centreFloor(st,goalPage,to)
         heights=gz and dryFooting(goalPage,precisePoint(to,gz)) and {gz} or {}
     elseif #heights>1 and not request.resolveGoalXY then
         return true,nil,"surface",{unresolvedSurface=true,unresolvedFrom=not sourceZ,unresolvedTo=true}
@@ -1875,12 +2108,12 @@ function runtime.SurfaceRoute(request,eager,allWindows,stepDown)
                 local value=score+weighted(n,goal,joinDistance(n,goal,endBends[i][id]))
                 if not best or value<best then winner,storey,best=id,i,value end
             end
-            if not multipleWindows and best and connectedFloors>1 and not checkedFloors then
+            if not stepDown and best and connectedFloors>1 and not checkedFloors then
                 checkedFloors=true
                 local startIds={}
                 for _,node in ipairs(starts) do startIds[node.id]=true end
                 for i,links in ipairs(floorLinks) do
-                    if i~=storey and #links>0 and isolatedFloor(st,links,startIds) then
+                    if i~=storey and #links>0 and isolatedFloor(st,links,startIds,multipleWindows,tiles,windows) then
                         connectedFloors=connectedFloors-1
                     end
                 end
@@ -2224,6 +2457,13 @@ end
 function runtime.Sight(id, x, y, z, tx, ty, tz, ctx, ceiling, unbranched,nativeOnly,shortJoin)
     local st = G.State(id)
     if not st then return end
+    if Lib.buildingCollision and Lib.buildingCollision.worlds[id] then
+        local clear=runtime.BuildingClear(id,x,y,z,tx,ty,tz,ctx~=nil)
+        if clear~=true then
+            if ctx and clear==false then ctx.hitBuilding=true end
+            return clear
+        end
+    end
     local fine,fineCovered,finePending=G.surfacePage(st,x,y,ctx~=nil)
     local other,otherCovered,otherPending=G.surfacePage(st,tx,ty,ctx~=nil)
     local outdoorOnly = ctx and ctx.outdoorOnly

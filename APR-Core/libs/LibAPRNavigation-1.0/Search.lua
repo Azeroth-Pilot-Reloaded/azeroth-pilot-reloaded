@@ -2,7 +2,7 @@
 -- arrival can still be useful if it leaves enough resources to finish.
 -- Graph loading, candidate checks and result assembly all run through Step.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("search", 43) then return end
+if not Lib:BeginModule("search", 44) then return end
 Lib.Engine = {}
 local Engine = Lib.Engine
 local Search = {}
@@ -1109,7 +1109,8 @@ function Search:AssembleOne()
                 and (entrance.from.region ~= entrance.to.region
                 or entrance.from.accessKey ~= entrance.to.accessKey or entrance.from.floor ~= entrance.to.floor
                 or entrance.kind == "portal" and entrance.from.uiMapID ~= entrance.to.uiMapID
-                or self.previewRoute and not self.canWalk(entrance.from, entrance.to)))
+                or (self.previewRoute or self.allowIncumbent and self.previewEntryWalk and entrance.kind == "walk")
+                    and not self.canWalk(entrance.from, entrance.to)))
         if primeEntryWalk then self.entryWalkAttempted = true end
         self.materialization = {result = result, walks = assembly.walks, passages = assembly.passages, index = backwards and #segments or 1,
             pricing = self.lazyTerrain, increment = backwards and -1 or 1, primeEntryWalk = primeEntryWalk,
@@ -1364,8 +1365,13 @@ function Search:MaterializeOne()
                     local first = preview and preview[1]
                     if first and not first.breakBefore and (not self.entryWalkPreview or self.entryWalkPreview[1] ~= first) then
                         self.entryWalkPreview = {first, connection = connection}
+                        pending.proofWork = nil
                     end
-                    if not pending.primeEntryWalk then self:DeferPreviewWalk(pending, nodes) end
+                    -- Keep a slow approach to a walking crossing from starving
+                    -- alternative itineraries. A new departure prefix is progress.
+                    if not pending.primeEntryWalk or connection.kind == "walk" and not self.previewRoute then
+                        self:DeferPreviewWalk(pending, nodes)
+                    end
                     return
                 end
                 if status == "cancelled" then self:Cancel(); return end

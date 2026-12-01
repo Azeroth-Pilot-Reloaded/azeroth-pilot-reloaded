@@ -317,6 +317,12 @@ function nav:GetDestination(step, start)
         isInstance = coord.isInstance,
         region = coord.region,
     }
+    local data = APR.NavigationData
+    if destination.z == nil and data and data.GetForeverObjectiveHeight
+        and (step.PickUp or step.Done or step.Qpart) then
+        local targets = step.RaidIcon and APR.NormalizeRaidIconTargets and APR:NormalizeRaidIconTargets(step.RaidIcon)
+        destination.z = data:GetForeverObjectiveHeight(step, destination, targets)
+    end
     if APR.NavigationData and APR.NavigationData.NormalizeLocation then
         destination = APR.NavigationData:NormalizeLocation(destination)
     end

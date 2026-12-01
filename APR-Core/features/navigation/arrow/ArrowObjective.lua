@@ -185,6 +185,10 @@ function APR.Arrow:SetCoord()
     local pending = forever
         and navigation
         and (navigation.state == "planning" or navigation.state == "waiting_data" or navigation.state == "no_path")
+    if forever and (pending or blocked) then
+        self:SetArrowActive(false, 0, 0)
+        return
+    end
     local step, currentStepIndex, routeSteps = APR:GetCurrentStep()
     if not routeSteps or not step then
         if blocked or self.provisionalTarget then self:SetArrowActive(false, 0, 0) end
@@ -204,7 +208,7 @@ function APR.Arrow:SetCoord()
 
     local _, routeMapID = APR:GetCurrentRouteMapIDsAndName()
     local stepCoord, resolvedMap = APR:GetStepCoord(step, routeMapID, APR:GetPlayerParentMapID())
-    local provisional = forever and (blocked or pending or not APR.IsInRouteZone)
+    local provisional = forever and not APR.IsInRouteZone
     if provisional or blocked or not APR.IsInRouteZone then
         if
             provisional
