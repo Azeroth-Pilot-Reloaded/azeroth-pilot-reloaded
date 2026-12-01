@@ -45,6 +45,114 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Zone = 2482,
             _index = 3,
         },
+        -- Fenwick and the survival pack on the way to Elderwild.
+        {
+            PickUp = { 92702 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 25.28, 75.95),
+            RaidIcon = { { npcID = 249549, questID = 92702 } },
+            Faction = "Alliance",
+            IsQuestNotOnQuest = 92702,
+            IsQuestUncompleted = 92702,
+            Zone = 2482,
+            _index = 4,
+        },
+        {
+            Qpart = { [92702] = { 1 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 24.7, 78.06),
+            Range = 7,
+            Faction = "Alliance",
+            IsQuestOnQuest = 92702,
+            Zone = 2482,
+            _index = 5,
+        },
+        {
+            Done = { 92702 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 25.28, 75.95),
+            RaidIcon = { { npcID = 249549, questID = 92702 } },
+            Faction = "Alliance",
+            IsQuestReadyForTurnIn = 92702,
+            Zone = 2482,
+            _index = 6,
+        },
+        {
+            PickUp = { 92064 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 25.28, 75.95),
+            RaidIcon = { { npcID = 249549, questID = 92064 } },
+            Faction = "Alliance",
+            IsQuestCompleted = 92702,
+            IsQuestNotOnQuest = 92064,
+            IsQuestUncompleted = 92064,
+            Zone = 2482,
+            _index = 7,
+        },
+        {
+            Qpart = { [92064] = { 1 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 25.28, 75.95),
+            Range = 10,
+            RaidIcon = { { npcID = 254501, questID = 92064, objectiveIndex = 1 } },
+            Faction = "Alliance",
+            IsQuestOnQuest = 92064,
+            Zone = 2482,
+            _index = 8,
+        },
+        {
+            Done = { 92064 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 25.28, 75.95),
+            RaidIcon = { { npcID = 249549, questID = 92064 } },
+            Faction = "Alliance",
+            IsQuestReadyForTurnIn = 92064,
+            Zone = 2482,
+            _index = 9,
+        },
+        {
+            PickUp = { 96559 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 25.28, 75.95),
+            RaidIcon = { { npcID = 249549, questID = 96559 } },
+            Faction = "Alliance",
+            IsQuestCompleted = 92064,
+            IsQuestNotOnQuest = 96559,
+            IsQuestUncompleted = 96559,
+            Zone = 2482,
+            _index = 10,
+        },
+        {
+            Done = { 96559 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 25.47, 74.61),
+            RaidIcon = { { npcID = 254644, questID = 96559 } },
+            Faction = "Alliance",
+            IsQuestReadyForTurnIn = 96559,
+            Zone = 2482,
+            _index = 11,
+        },
+        {
+            PickUp = { 93383 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 25.47, 74.61),
+            RaidIcon = { { npcID = 254644, questID = 93383 } },
+            Faction = "Alliance",
+            IsQuestCompleted = 96559,
+            IsQuestNotOnQuest = 93383,
+            IsQuestUncompleted = 93383,
+            Zone = 2482,
+            _index = 12,
+        },
+        {
+            Qpart = { [93383] = { 1 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 25.47, 74.61),
+            Range = 5,
+            Faction = "Alliance",
+            IsQuestOnQuest = 93383,
+            Zone = 2482,
+            _index = 13,
+        },
+        {
+            Done = { 93383 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 25.47, 74.61),
+            RaidIcon = { { npcID = 254644, questID = 93383 } },
+            Faction = "Alliance",
+            IsQuestReadyForTurnIn = 93383,
+            Zone = 2482,
+            _index = 14,
+        },
 
         -- Elderwild and the western approach.
         {
@@ -54,7 +162,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestReadyForTurnIn = 91881,
             Zone = 2482,
-            _index = 4,
+            _index = 15,
         },
         {
             Done = { 94782 },
@@ -63,7 +171,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestReadyForTurnIn = 94782,
             Zone = 2482,
-            _index = 5,
+            _index = 16,
         },
         {
             Done = { 96830 },
@@ -72,7 +180,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestReadyForTurnIn = 96830,
             Zone = 2482,
-            _index = 6,
+            _index = 17,
         },
         {
             PickUp = { 92449 },
@@ -82,7 +190,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 92449,
             IsQuestUncompleted = 92449,
             Zone = 2482,
-            _index = 7,
+            _index = 18,
         },
         {
             PickUp = { 95026 },
@@ -92,7 +200,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 95026,
             IsQuestUncompleted = 95026,
             Zone = 2482,
-            _index = 8,
+            _index = 19,
         },
         {
             PickUp = { 95027 },
@@ -102,7 +210,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 95027,
             IsQuestUncompleted = 95027,
             Zone = 2482,
-            _index = 9,
+            _index = 20,
         },
         {
             PickUp = { 92609 },
@@ -112,7 +220,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 92609,
             IsQuestUncompleted = 92609,
             Zone = 2482,
-            _index = 10,
+            _index = 21,
         },
         {
             PickUp = { 96616 },
@@ -122,7 +230,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96616,
             IsQuestUncompleted = 96616,
             Zone = 2482,
-            _index = 11,
+            _index = 22,
         },
         {
             PickUp = { 92591 },
@@ -133,7 +241,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestUncompleted = 92591,
             MinLevel = 58,
             Zone = 2482,
-            _index = 12,
+            _index = 23,
         },
         {
             PickUp = { 92592 },
@@ -144,7 +252,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestUncompleted = 92592,
             MinLevel = 58,
             Zone = 2482,
-            _index = 13,
+            _index = 24,
         },
 
         -- Barkskin Burrow and the foothills quests that carry into the upper zone.
@@ -155,7 +263,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 93952,
             IsQuestUncompleted = 93952,
             Zone = 2482,
-            _index = 14,
+            _index = 25,
         },
         {
             Qpart = { [93952] = { 1 } },
@@ -164,7 +272,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 252063, questID = 93952, objectiveIndex = 1 } },
             IsQuestOnQuest = 93952,
             Zone = 2482,
-            _index = 15,
+            _index = 26,
         },
         {
             Done = { 93952 },
@@ -172,7 +280,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 256978, questID = 93952 } },
             IsQuestReadyForTurnIn = 93952,
             Zone = 2482,
-            _index = 16,
+            _index = 27,
         },
         {
             PickUp = { 92111 },
@@ -182,7 +290,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 92111,
             IsQuestUncompleted = 92111,
             Zone = 2482,
-            _index = 17,
+            _index = 28,
         },
         {
             Done = { 92111 },
@@ -190,7 +298,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 256646, questID = 92111 } },
             IsQuestReadyForTurnIn = 92111,
             Zone = 2482,
-            _index = 18,
+            _index = 29,
         },
         {
             PickUp = { 93831 },
@@ -200,7 +308,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 93831,
             IsQuestUncompleted = 93831,
             Zone = 2482,
-            _index = 19,
+            _index = 30,
         },
         {
             Qpart = { [93831] = { 1 } },
@@ -208,7 +316,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 65,
             IsQuestOnQuest = 93831,
             Zone = 2482,
-            _index = 20,
+            _index = 31,
         },
         {
             Done = { 93831 },
@@ -216,7 +324,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 256646, questID = 93831 } },
             IsQuestReadyForTurnIn = 93831,
             Zone = 2482,
-            _index = 21,
+            _index = 32,
         },
         {
             PickUp = { 91697 },
@@ -226,7 +334,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 91697,
             IsQuestUncompleted = 91697,
             Zone = 2482,
-            _index = 22,
+            _index = 33,
         },
         {
             Qpart = { [91697] = { 1 } },
@@ -234,7 +342,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 256650, questID = 91697, objectiveIndex = 1 } },
             IsQuestOnQuest = 91697,
             Zone = 2482,
-            _index = 23,
+            _index = 34,
         },
         {
             Qpart = { [91697] = { 2 } },
@@ -242,7 +350,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 256627, questID = 91697, objectiveIndex = 2 } },
             IsQuestOnQuest = 91697,
             Zone = 2482,
-            _index = 24,
+            _index = 35,
         },
         {
             Done = { 91697 },
@@ -250,7 +358,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 256627, questID = 91697 } },
             IsQuestReadyForTurnIn = 91697,
             Zone = 2482,
-            _index = 25,
+            _index = 36,
         },
         {
             PickUp = { 93825 },
@@ -260,7 +368,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 93825,
             IsQuestUncompleted = 93825,
             Zone = 2482,
-            _index = 26,
+            _index = 37,
         },
         {
             PickUp = { 93826 },
@@ -270,7 +378,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 93826,
             IsQuestUncompleted = 93826,
             Zone = 2482,
-            _index = 27,
+            _index = 38,
         },
         {
             PickUp = { 93827 },
@@ -280,7 +388,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 93827,
             IsQuestUncompleted = 93827,
             Zone = 2482,
-            _index = 28,
+            _index = 39,
         },
         {
             Qpart = { [95027] = { 1 } },
@@ -290,7 +398,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 95027,
             Zone = 2482,
-            _index = 29,
+            _index = 40,
         },
         {
             Qpart = { [92609] = { 1 } },
@@ -300,7 +408,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestOnQuest = 92609,
             Zone = 2482,
-            _index = 30,
+            _index = 41,
         },
         {
             Qpart = { [93825] = { 1 } },
@@ -308,7 +416,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 65,
             IsQuestOnQuest = 93825,
             Zone = 2482,
-            _index = 31,
+            _index = 42,
         },
 
         -- Mourning’s Rest and the return to Elderwild.
@@ -319,7 +427,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 90702,
             IsQuestUncompleted = 90702,
             Zone = 2482,
-            _index = 32,
+            _index = 43,
         },
         {
             PickUp = { 90865 },
@@ -329,7 +437,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 90865,
             IsQuestUncompleted = 90865,
             Zone = 2482,
-            _index = 33,
+            _index = 44,
         },
         {
             Qpart = { [90865] = { 1 } },
@@ -337,7 +445,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 60,
             IsQuestOnQuest = 90865,
             Zone = 2482,
-            _index = 34,
+            _index = 45,
         },
         {
             Qpart = { [90702] = { 1 } },
@@ -346,7 +454,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 90702,
             Zone = 2482,
-            _index = 35,
+            _index = 46,
         },
         {
             Qpart = { [92449] = { 1 } },
@@ -356,7 +464,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 92449,
             Zone = 2482,
-            _index = 36,
+            _index = 47,
         },
         {
             Qpart = { [92449] = { 2 } },
@@ -366,7 +474,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 92449,
             Zone = 2482,
-            _index = 37,
+            _index = 48,
         },
         {
             Qpart = { [95026] = { 1 } },
@@ -376,7 +484,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestOnQuest = 95026,
             Zone = 2482,
-            _index = 38,
+            _index = 49,
         },
         {
             Qpart = { [95026] = { 2 } },
@@ -386,7 +494,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestOnQuest = 95026,
             Zone = 2482,
-            _index = 39,
+            _index = 50,
         },
         {
             Qpart = { [92591] = { 1 } },
@@ -398,7 +506,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestOnQuest = 92591,
             MinLevel = 58,
             Zone = 2482,
-            _index = 40,
+            _index = 51,
         },
         {
             Qpart = { [92592] = { 1 } },
@@ -410,7 +518,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestOnQuest = 92592,
             MinLevel = 58,
             Zone = 2482,
-            _index = 41,
+            _index = 52,
         },
         {
             Done = { 90865 },
@@ -418,7 +526,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 264089, questID = 90865 } },
             IsQuestReadyForTurnIn = 90865,
             Zone = 2482,
-            _index = 42,
+            _index = 53,
         },
         {
             PickUp = { 92100 },
@@ -427,14 +535,14 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 92100,
             IsQuestUncompleted = 92100,
             Zone = 2482,
-            _index = 43,
+            _index = 54,
         },
         {
             Done = { 92100 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 8.75, 46.48),
             IsQuestReadyForTurnIn = 92100,
             Zone = 2482,
-            _index = 44,
+            _index = 55,
         },
         {
             PickUp = { 96550 },
@@ -443,7 +551,17 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96550,
             IsQuestUncompleted = 96550,
             Zone = 2482,
-            _index = 45,
+            _index = 56,
+        },
+        {
+            Qpart = { [96550] = { 1 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 8.74, 46.44),
+            GossipOptionIDs = { 137121, 137122, 137123, 137124 },
+            Button = { ["96550-1"] = 274795 },
+            RaidIcon = { { npcID = 255038, questID = 96550, objectiveIndex = 1 } },
+            IsQuestOnQuest = 96550,
+            Zone = 2482,
+            _index = 57,
         },
         {
             Done = { 96550 },
@@ -451,7 +569,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 255038, questID = 96550 } },
             IsQuestReadyForTurnIn = 96550,
             Zone = 2482,
-            _index = 46,
+            _index = 58,
         },
         {
             Qpart = { [96616] = { 1 } },
@@ -460,7 +578,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestOnQuest = 96616,
             Zone = 2482,
-            _index = 47,
+            _index = 59,
         },
         {
             Done = { 95027 },
@@ -469,7 +587,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestReadyForTurnIn = 95027,
             Zone = 2482,
-            _index = 48,
+            _index = 60,
         },
         {
             PickUp = { 91564 },
@@ -483,7 +601,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 91564,
             IsQuestUncompleted = 91564,
             Zone = 2482,
-            _index = 49,
+            _index = 61,
         },
         {
             Done = { 91564 },
@@ -492,7 +610,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestReadyForTurnIn = 91564,
             Zone = 2482,
-            _index = 50,
+            _index = 62,
         },
         {
             Done = { 92609 },
@@ -501,7 +619,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestReadyForTurnIn = 92609,
             Zone = 2482,
-            _index = 51,
+            _index = 63,
         },
         {
             Done = { 92449 },
@@ -510,7 +628,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestReadyForTurnIn = 92449,
             Zone = 2482,
-            _index = 52,
+            _index = 64,
         },
         {
             Done = { 95026 },
@@ -519,7 +637,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestReadyForTurnIn = 95026,
             Zone = 2482,
-            _index = 53,
+            _index = 65,
         },
         {
             Done = { 90702 },
@@ -528,7 +646,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestReadyForTurnIn = 90702,
             Zone = 2482,
-            _index = 54,
+            _index = 66,
         },
         {
             Done = { 96616 },
@@ -537,7 +655,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestReadyForTurnIn = 96616,
             Zone = 2482,
-            _index = 55,
+            _index = 67,
         },
         {
             Done = { 92591 },
@@ -546,7 +664,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestReadyForTurnIn = 92591,
             Zone = 2482,
-            _index = 56,
+            _index = 68,
         },
         {
             Done = { 92592 },
@@ -555,7 +673,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestReadyForTurnIn = 92592,
             Zone = 2482,
-            _index = 57,
+            _index = 69,
         },
         {
             PickUp = { 90750 },
@@ -566,7 +684,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 90750,
             IsQuestUncompleted = 90750,
             Zone = 2482,
-            _index = 58,
+            _index = 70,
         },
         {
             Qpart = { [90750] = { 1 } },
@@ -575,7 +693,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 90750,
             Zone = 2482,
-            _index = 59,
+            _index = 71,
         },
         {
             Done = { 90750 },
@@ -584,7 +702,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestReadyForTurnIn = 90750,
             Zone = 2482,
-            _index = 60,
+            _index = 72,
         },
         {
             PickUp = { 95218 },
@@ -595,7 +713,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 95218,
             IsQuestUncompleted = 95218,
             Zone = 2482,
-            _index = 61,
+            _index = 73,
         },
         {
             Done = { 95218 },
@@ -604,7 +722,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestReadyForTurnIn = 95218,
             Zone = 2482,
-            _index = 62,
+            _index = 74,
         },
         {
             PickUp = { 94832 },
@@ -615,7 +733,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 94832,
             IsQuestUncompleted = 94832,
             Zone = 2482,
-            _index = 63,
+            _index = 75,
         },
         {
             Done = { 94832 },
@@ -624,7 +742,59 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestReadyForTurnIn = 94832,
             Zone = 2482,
-            _index = 64,
+            _index = 76,
+        },
+        {
+            PickUp = { 96077 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 15.56, 52.08),
+            RaidIcon = { { npcID = 264521, questID = 96077 } },
+            Faction = "Alliance",
+            IsQuestCompleted = 94832,
+            IsQuestNotOnQuest = 96077,
+            IsQuestUncompleted = 96077,
+            Zone = 2482,
+            _index = 77,
+        },
+        {
+            PickUp = { 96674 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 15.9, 52.77),
+            RaidIcon = { { npcID = 248419, questID = 96674 } },
+            Faction = "Alliance",
+            IsQuestNotOnQuest = 96674,
+            IsQuestUncompleted = 96674,
+            IsQuestsCompleted = { 92449, 90702, 92591 },
+            Zone = 2482,
+            _index = 78,
+        },
+        {
+            Waypoint = 96674,
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 13.06, 51.63),
+            Range = 35,
+            DontHaveAura = 1296072,
+            Faction = "Alliance",
+            IsQuestOnQuest = 96674,
+            Not = { IsQuestReadyForTurnIn = 96674 },
+            Zone = 2482,
+            _index = 79,
+        },
+        {
+            Qpart = { [96674] = { 1 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 15.88, 52.61),
+            Range = 12,
+            RaidIcon = { { npcID = 265962, questID = 96674, objectiveIndex = 1 } },
+            Faction = "Alliance",
+            IsQuestOnQuest = 96674,
+            Zone = 2482,
+            _index = 80,
+        },
+        {
+            Done = { 96674 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 15.9, 52.77),
+            RaidIcon = { { npcID = 248419, questID = 96674 } },
+            Faction = "Alliance",
+            IsQuestReadyForTurnIn = 96674,
+            Zone = 2482,
+            _index = 81,
         },
         {
             PickUp = { 96622 },
@@ -635,7 +805,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96622,
             IsQuestUncompleted = 96622,
             Zone = 2482,
-            _index = 65,
+            _index = 82,
         },
         {
             Qpart = { [96622] = { 1 } },
@@ -644,7 +814,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestOnQuest = 96622,
             Zone = 2482,
-            _index = 66,
+            _index = 83,
         },
         {
             Qpart = { [96622] = { 2 } },
@@ -653,7 +823,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestOnQuest = 96622,
             Zone = 2482,
-            _index = 67,
+            _index = 84,
         },
         {
             Done = { 96622 },
@@ -662,7 +832,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestReadyForTurnIn = 96622,
             Zone = 2482,
-            _index = 68,
+            _index = 85,
         },
         {
             PickUp = { 91794 },
@@ -673,7 +843,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 91794,
             IsQuestUncompleted = 91794,
             Zone = 2482,
-            _index = 69,
+            _index = 86,
         },
         {
             PickUp = { 91688 },
@@ -684,7 +854,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 91688,
             IsQuestUncompleted = 91688,
             Zone = 2482,
-            _index = 70,
+            _index = 87,
         },
         {
             PickUp = { 95248 },
@@ -695,7 +865,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 95248,
             IsQuestUncompleted = 95248,
             Zone = 2482,
-            _index = 71,
+            _index = 88,
         },
 
         -- Cradle of Tranquility and Johun’s camp.
@@ -706,7 +876,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 93615,
             IsQuestUncompleted = 93615,
             Zone = 2482,
-            _index = 72,
+            _index = 89,
         },
         {
             PickUp = { 96979 },
@@ -715,7 +885,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96979,
             IsQuestUncompleted = 96979,
             Zone = 2482,
-            _index = 73,
+            _index = 90,
         },
         {
             PickUp = { 96145 },
@@ -724,7 +894,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96145,
             IsQuestUncompleted = 96145,
             Zone = 2482,
-            _index = 74,
+            _index = 91,
         },
         {
             Qpart = { [93615] = { 2 } },
@@ -732,7 +902,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 255771, questID = 93615, objectiveIndex = 2 } },
             IsQuestOnQuest = 93615,
             Zone = 2482,
-            _index = 75,
+            _index = 92,
         },
         {
             Qpart = { [93615] = { 1 } },
@@ -740,7 +910,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 255685, questID = 93615, objectiveIndex = 1 } },
             IsQuestOnQuest = 93615,
             Zone = 2482,
-            _index = 76,
+            _index = 93,
         },
         {
             Qpart = { [96979] = { 1 } },
@@ -748,7 +918,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Button = { ["96979-1"] = 275991 },
             IsQuestOnQuest = 96979,
             Zone = 2482,
-            _index = 77,
+            _index = 94,
         },
         {
             Done = { 96931 },
@@ -756,7 +926,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 267158, questID = 96931 } },
             IsQuestReadyForTurnIn = 96931,
             Zone = 2482,
-            _index = 78,
+            _index = 95,
         },
         {
             PickUp = { 96939 },
@@ -766,7 +936,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96939,
             IsQuestUncompleted = 96939,
             Zone = 2482,
-            _index = 79,
+            _index = 96,
         },
         {
             PickUp = { 96978 },
@@ -776,7 +946,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96978,
             IsQuestUncompleted = 96978,
             Zone = 2482,
-            _index = 80,
+            _index = 97,
         },
         {
             PickUp = { 96964 },
@@ -786,7 +956,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96964,
             IsQuestUncompleted = 96964,
             Zone = 2482,
-            _index = 81,
+            _index = 98,
         },
         {
             PickUp = { 92015 },
@@ -796,7 +966,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 92015,
             IsQuestUncompleted = 92015,
             Zone = 2482,
-            _index = 82,
+            _index = 99,
         },
         {
             Qpart = { [92015] = { 1 } },
@@ -805,7 +975,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 92015,
             Zone = 2482,
-            _index = 83,
+            _index = 100,
         },
         {
             Done = { 92015 },
@@ -814,7 +984,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestReadyForTurnIn = 92015,
             Zone = 2482,
-            _index = 84,
+            _index = 101,
         },
         {
             PickUp = { 92014 },
@@ -825,7 +995,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 92014,
             IsQuestUncompleted = 92014,
             Zone = 2482,
-            _index = 85,
+            _index = 102,
         },
         {
             Qpart = { [93615] = { 3 } },
@@ -833,7 +1003,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 255773, questID = 93615, objectiveIndex = 3 } },
             IsQuestOnQuest = 93615,
             Zone = 2482,
-            _index = 86,
+            _index = 103,
         },
         {
             Qpart = { [92014] = { 1 } },
@@ -842,7 +1012,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 92014,
             Zone = 2482,
-            _index = 87,
+            _index = 104,
         },
         {
             Done = { 92014 },
@@ -851,7 +1021,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestReadyForTurnIn = 92014,
             Zone = 2482,
-            _index = 88,
+            _index = 105,
         },
         {
             PickUp = { 96992 },
@@ -862,7 +1032,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96992,
             IsQuestUncompleted = 96992,
             Zone = 2482,
-            _index = 89,
+            _index = 106,
         },
         {
             Qpart = { [96992] = { 1 } },
@@ -871,7 +1041,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 96992,
             Zone = 2482,
-            _index = 90,
+            _index = 107,
         },
         {
             Qpart = { [96992] = { 2 } },
@@ -880,7 +1050,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 96992,
             Zone = 2482,
-            _index = 91,
+            _index = 108,
         },
         {
             Done = { 96992 },
@@ -889,7 +1059,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestReadyForTurnIn = 96992,
             Zone = 2482,
-            _index = 92,
+            _index = 109,
         },
         {
             PickUp = { 92593 },
@@ -900,7 +1070,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 92593,
             IsQuestUncompleted = 92593,
             Zone = 2482,
-            _index = 93,
+            _index = 110,
         },
         {
             Done = { 96978 },
@@ -908,7 +1078,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 255693, questID = 96978 } },
             IsQuestReadyForTurnIn = 96978,
             Zone = 2482,
-            _index = 94,
+            _index = 111,
         },
         {
             PickUp = { 93617 },
@@ -918,7 +1088,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 93617,
             IsQuestUncompleted = 93617,
             Zone = 2482,
-            _index = 95,
+            _index = 112,
         },
         {
             Qpart = { [93617] = { 1 } },
@@ -927,7 +1097,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 256809, questID = 93617, objectiveIndex = 1 } },
             IsQuestOnQuest = 93617,
             Zone = 2482,
-            _index = 96,
+            _index = 113,
         },
         {
             Done = { 93617 },
@@ -935,7 +1105,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 255693, questID = 93617 } },
             IsQuestReadyForTurnIn = 93617,
             Zone = 2482,
-            _index = 97,
+            _index = 114,
         },
         {
             Done = { 96939 },
@@ -943,7 +1113,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 267113, questID = 96939 } },
             IsQuestReadyForTurnIn = 96939,
             Zone = 2482,
-            _index = 98,
+            _index = 115,
         },
         {
             PickUp = { 92317 },
@@ -953,7 +1123,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 92317,
             IsQuestUncompleted = 92317,
             Zone = 2482,
-            _index = 99,
+            _index = 116,
         },
         {
             PickUp = { 96957 },
@@ -963,7 +1133,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96957,
             IsQuestUncompleted = 96957,
             Zone = 2482,
-            _index = 100,
+            _index = 117,
         },
         {
             Qpart = { [96957] = { 1 } },
@@ -971,7 +1141,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 55,
             IsQuestOnQuest = 96957,
             Zone = 2482,
-            _index = 101,
+            _index = 118,
         },
         {
             Qpart = { [92317] = { 1 } },
@@ -979,7 +1149,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 25,
             IsQuestOnQuest = 92317,
             Zone = 2482,
-            _index = 102,
+            _index = 119,
         },
         {
             Done = { 96957 },
@@ -987,7 +1157,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 267113, questID = 96957 } },
             IsQuestReadyForTurnIn = 96957,
             Zone = 2482,
-            _index = 103,
+            _index = 120,
         },
         {
             Done = { 93615 },
@@ -995,7 +1165,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 255683, questID = 93615 } },
             IsQuestReadyForTurnIn = 93615,
             Zone = 2482,
-            _index = 104,
+            _index = 121,
         },
         {
             Done = { 96979 },
@@ -1003,7 +1173,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 267109, questID = 96979 } },
             IsQuestReadyForTurnIn = 96979,
             Zone = 2482,
-            _index = 105,
+            _index = 122,
         },
         {
             PickUp = { 96991 },
@@ -1013,7 +1183,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96991,
             IsQuestUncompleted = 96991,
             Zone = 2482,
-            _index = 106,
+            _index = 123,
         },
 
         -- Shrine of Aviana and the Deadwood return loop.
@@ -1023,7 +1193,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96296,
             IsQuestUncompleted = 96296,
             Zone = 2482,
-            _index = 107,
+            _index = 124,
         },
         {
             Qpart = { [96296] = { 1 } },
@@ -1031,7 +1201,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 45,
             IsQuestOnQuest = 96296,
             Zone = 2482,
-            _index = 108,
+            _index = 125,
         },
         {
             Done = { 96296 },
@@ -1039,7 +1209,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 260825, questID = 96296 } },
             IsQuestReadyForTurnIn = 96296,
             Zone = 2482,
-            _index = 109,
+            _index = 126,
         },
         {
             Done = { 92171 },
@@ -1047,7 +1217,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 254131, questID = 92171 } },
             IsQuestReadyForTurnIn = 92171,
             Zone = 2482,
-            _index = 110,
+            _index = 127,
         },
         {
             PickUp = { 92500 },
@@ -1057,7 +1227,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 92500,
             IsQuestUncompleted = 92500,
             Zone = 2482,
-            _index = 111,
+            _index = 128,
         },
         {
             Done = { 96145 },
@@ -1065,7 +1235,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 260825, questID = 96145 } },
             IsQuestReadyForTurnIn = 96145,
             Zone = 2482,
-            _index = 112,
+            _index = 129,
         },
         {
             PickUp = { 91883 },
@@ -1074,7 +1244,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 91883,
             IsQuestUncompleted = 91883,
             Zone = 2482,
-            _index = 113,
+            _index = 130,
         },
         {
             PickUp = { 92147 },
@@ -1083,7 +1253,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 92147,
             IsQuestUncompleted = 92147,
             Zone = 2482,
-            _index = 114,
+            _index = 131,
         },
         {
             PickUp = { 96252 },
@@ -1092,7 +1262,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96252,
             IsQuestUncompleted = 96252,
             Zone = 2482,
-            _index = 115,
+            _index = 132,
         },
         {
             Qpart = { [91883] = { 1 } },
@@ -1101,7 +1271,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 260826, questID = 91883, objectiveIndex = 1 } },
             IsQuestOnQuest = 91883,
             Zone = 2482,
-            _index = 116,
+            _index = 133,
         },
         {
             Qpart = { [92500] = { 1 } },
@@ -1109,7 +1279,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 10,
             IsQuestOnQuest = 92500,
             Zone = 2482,
-            _index = 117,
+            _index = 134,
         },
         {
             Qpart = { [92147] = { 1 } },
@@ -1117,7 +1287,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 55,
             IsQuestOnQuest = 92147,
             Zone = 2482,
-            _index = 118,
+            _index = 135,
         },
         {
             Qpart = { [96252] = { 1 } },
@@ -1125,7 +1295,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 35,
             IsQuestOnQuest = 96252,
             Zone = 2482,
-            _index = 119,
+            _index = 136,
         },
         {
             Qpart = { [93827] = { 1 } },
@@ -1133,7 +1303,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 55,
             IsQuestOnQuest = 93827,
             Zone = 2482,
-            _index = 120,
+            _index = 137,
         },
         {
             Done = { 91883 },
@@ -1141,7 +1311,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 254131, questID = 91883 } },
             IsQuestReadyForTurnIn = 91883,
             Zone = 2482,
-            _index = 121,
+            _index = 138,
         },
         {
             Done = { 92147 },
@@ -1149,7 +1319,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 260825, questID = 92147 } },
             IsQuestReadyForTurnIn = 92147,
             Zone = 2482,
-            _index = 122,
+            _index = 139,
         },
         {
             Done = { 96252 },
@@ -1157,7 +1327,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 260825, questID = 96252 } },
             IsQuestReadyForTurnIn = 96252,
             Zone = 2482,
-            _index = 123,
+            _index = 140,
         },
         {
             Qpart = { [93826] = { 1 } },
@@ -1166,7 +1336,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 252116, questID = 93826, objectiveIndex = 1 } },
             IsQuestOnQuest = 93826,
             Zone = 2482,
-            _index = 124,
+            _index = 141,
         },
         {
             Qpart = { [93826] = { 2 } },
@@ -1175,7 +1345,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 252096, questID = 93826, objectiveIndex = 2 } },
             IsQuestOnQuest = 93826,
             Zone = 2482,
-            _index = 125,
+            _index = 142,
         },
         {
             Qpart = { [92446] = { 1 } },
@@ -1184,7 +1354,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestOnQuest = 92446,
             Zone = 2482,
-            _index = 126,
+            _index = 143,
         },
         {
             Done = { 93826 },
@@ -1192,7 +1362,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 256650, questID = 93826 } },
             IsQuestReadyForTurnIn = 93826,
             Zone = 2482,
-            _index = 127,
+            _index = 144,
         },
         {
             Done = { 93825 },
@@ -1200,7 +1370,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 260661, questID = 93825 } },
             IsQuestReadyForTurnIn = 93825,
             Zone = 2482,
-            _index = 128,
+            _index = 145,
         },
         {
             Done = { 93827 },
@@ -1208,7 +1378,26 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 256660, questID = 93827 } },
             IsQuestReadyForTurnIn = 93827,
             Zone = 2482,
-            _index = 129,
+            _index = 146,
+        },
+        {
+            PickUp = { 93925 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 20.55, 71.74),
+            RaidIcon = { { npcID = 256978, questID = 93925 } },
+            IsQuestCompleted = 93952,
+            IsQuestNotOnQuest = 93925,
+            IsQuestUncompleted = 93925,
+            ItemCount = { itemID = 263439, count = 8, operator = ">=" },
+            Zone = 2482,
+            _index = 147,
+        },
+        {
+            Done = { 93925 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 20.55, 71.74),
+            RaidIcon = { { npcID = 256978, questID = 93925 } },
+            IsQuestReadyForTurnIn = 93925,
+            Zone = 2482,
+            _index = 148,
         },
 
         -- Dae'gun and the eastern camps.
@@ -1219,7 +1408,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 92960,
             IsQuestUncompleted = 92960,
             Zone = 2482,
-            _index = 130,
+            _index = 149,
         },
         {
             PickUp = { 95793 },
@@ -1228,7 +1417,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 95793,
             IsQuestUncompleted = 95793,
             Zone = 2482,
-            _index = 131,
+            _index = 150,
         },
         {
             PickUp = { 96959 },
@@ -1237,7 +1426,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96959,
             IsQuestUncompleted = 96959,
             Zone = 2482,
-            _index = 132,
+            _index = 151,
         },
         {
             PickUp = { 97009 },
@@ -1246,7 +1435,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 97009,
             IsQuestUncompleted = 97009,
             Zone = 2482,
-            _index = 133,
+            _index = 152,
         },
         {
             Done = { 96964 },
@@ -1254,7 +1443,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 259695, questID = 96964 } },
             IsQuestReadyForTurnIn = 96964,
             Zone = 2482,
-            _index = 134,
+            _index = 153,
         },
         {
             PickUp = { 92335 },
@@ -1264,7 +1453,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 92335,
             IsQuestUncompleted = 92335,
             Zone = 2482,
-            _index = 135,
+            _index = 154,
         },
         {
             PickUp = { 96971 },
@@ -1274,21 +1463,21 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96971,
             IsQuestUncompleted = 96971,
             Zone = 2482,
-            _index = 136,
+            _index = 155,
         },
         {
             Qpart = { [96959] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 49.1, 36),
             IsQuestOnQuest = 96959,
             Zone = 2482,
-            _index = 137,
+            _index = 156,
         },
         {
             Qpart = { [96959] = { 2 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 54.8, 40),
             IsQuestOnQuest = 96959,
             Zone = 2482,
-            _index = 138,
+            _index = 157,
         },
         {
             Qpart = { [95793] = { 1 } },
@@ -1298,7 +1487,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 249229, questID = 95793, objectiveIndex = 1 } },
             IsQuestOnQuest = 95793,
             Zone = 2482,
-            _index = 139,
+            _index = 158,
         },
         {
             Qpart = { [92960] = { 1 } },
@@ -1307,7 +1496,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 55,
             IsQuestOnQuest = 92960,
             Zone = 2482,
-            _index = 140,
+            _index = 159,
         },
         {
             Qpart = { [97009] = { 1 } },
@@ -1316,7 +1505,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 55,
             IsQuestOnQuest = 97009,
             Zone = 2482,
-            _index = 141,
+            _index = 160,
         },
         {
             Qpart = { [92593] = { 1 } },
@@ -1324,7 +1513,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 92593,
             Zone = 2482,
-            _index = 142,
+            _index = 161,
         },
         {
             Qpart = { [96971] = { 1 } },
@@ -1332,14 +1521,14 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 40,
             IsQuestOnQuest = 96971,
             Zone = 2482,
-            _index = 143,
+            _index = 162,
         },
         {
             Qpart = { [92335] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 49.5, 34.6),
             IsQuestOnQuest = 92335,
             Zone = 2482,
-            _index = 144,
+            _index = 163,
         },
         {
             Qpart = { [91794] = { 1 } },
@@ -1347,7 +1536,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestOnQuest = 91794,
             Zone = 2482,
-            _index = 145,
+            _index = 164,
         },
         {
             Qpart = { [91794] = { 2 } },
@@ -1356,7 +1545,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestOnQuest = 91794,
             Zone = 2482,
-            _index = 146,
+            _index = 165,
         },
         {
             PickUp = { 96998 },
@@ -1365,7 +1554,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96998,
             IsQuestUncompleted = 96998,
             Zone = 2482,
-            _index = 147,
+            _index = 166,
         },
         {
             Qpart = { [92011] = { 1 } },
@@ -1373,7 +1562,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 35,
             IsQuestOnQuest = 92011,
             Zone = 2482,
-            _index = 148,
+            _index = 167,
         },
         {
             Qpart = { [92011] = { 2 } },
@@ -1381,7 +1570,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 35,
             IsQuestOnQuest = 92011,
             Zone = 2482,
-            _index = 149,
+            _index = 168,
         },
         {
             Qpart = { [92011] = { 3 } },
@@ -1389,7 +1578,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 35,
             IsQuestOnQuest = 92011,
             Zone = 2482,
-            _index = 150,
+            _index = 169,
         },
         {
             Done = { 92960 },
@@ -1397,7 +1586,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 263406, questID = 92960 } },
             IsQuestReadyForTurnIn = 92960,
             Zone = 2482,
-            _index = 151,
+            _index = 170,
         },
         {
             Done = { 95793 },
@@ -1405,7 +1594,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 249052, questID = 95793 } },
             IsQuestReadyForTurnIn = 95793,
             Zone = 2482,
-            _index = 152,
+            _index = 171,
         },
         {
             Done = { 96959 },
@@ -1413,7 +1602,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 267121, questID = 96959 } },
             IsQuestReadyForTurnIn = 96959,
             Zone = 2482,
-            _index = 153,
+            _index = 172,
         },
         {
             Done = { 97009 },
@@ -1421,7 +1610,34 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 267097, questID = 97009 } },
             IsQuestReadyForTurnIn = 97009,
             Zone = 2482,
-            _index = 154,
+            _index = 173,
+        },
+        {
+            PickUp = { 97010 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 63.21, 25.9),
+            RaidIcon = { { npcID = 267097, questID = 97010 } },
+            IsQuestCompleted = 97009,
+            IsQuestNotOnQuest = 97010,
+            IsQuestUncompleted = 97010,
+            Zone = 2482,
+            _index = 174,
+        },
+        {
+            Qpart = { [97010] = { 1 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 53.46, 33.37),
+            Range = 15,
+            Button = { ["97010-1"] = 276145 },
+            IsQuestOnQuest = 97010,
+            Zone = 2482,
+            _index = 175,
+        },
+        {
+            Done = { 97010 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 63.21, 25.9),
+            RaidIcon = { { npcID = 267097, questID = 97010 } },
+            IsQuestReadyForTurnIn = 97010,
+            Zone = 2482,
+            _index = 176,
         },
         {
             Done = { 96971 },
@@ -1429,7 +1645,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 259695, questID = 96971 } },
             IsQuestReadyForTurnIn = 96971,
             Zone = 2482,
-            _index = 155,
+            _index = 177,
         },
         {
             Done = { 92593 },
@@ -1438,7 +1654,18 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestReadyForTurnIn = 92593,
             Zone = 2482,
-            _index = 156,
+            _index = 178,
+        },
+        {
+            PickUp = { 96494 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 43.98, 37.77),
+            RaidIcon = { { npcID = 249234, questID = 96494 } },
+            Faction = "Alliance",
+            IsQuestNotOnQuest = 96494,
+            IsQuestUncompleted = 96494,
+            IsQuestsCompleted = { 92593, 92960, 95793, 96959, 96964, 96992 },
+            Zone = 2482,
+            _index = 179,
         },
         {
             PickUp = { 96003 },
@@ -1448,7 +1675,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96003,
             IsQuestUncompleted = 96003,
             Zone = 2482,
-            _index = 157,
+            _index = 180,
         },
         {
             Qpart = { [96003] = { 1 } },
@@ -1458,7 +1685,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 263394, questID = 96003, objectiveIndex = 1 } },
             IsQuestOnQuest = 96003,
             Zone = 2482,
-            _index = 158,
+            _index = 181,
         },
         {
             Qpart = { [96003] = { 2 } },
@@ -1468,7 +1695,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 263426, questID = 96003, objectiveIndex = 2 } },
             IsQuestOnQuest = 96003,
             Zone = 2482,
-            _index = 159,
+            _index = 182,
         },
         {
             Done = { 96003 },
@@ -1476,7 +1703,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 263406, questID = 96003 } },
             IsQuestReadyForTurnIn = 96003,
             Zone = 2482,
-            _index = 160,
+            _index = 183,
         },
         {
             PickUp = { 96025 },
@@ -1486,7 +1713,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 96025,
             IsQuestUncompleted = 96025,
             Zone = 2482,
-            _index = 161,
+            _index = 184,
         },
 
         -- Workshops, quest hand-offs and summit access.
@@ -1496,7 +1723,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 249235, questID = 92011 } },
             IsQuestReadyForTurnIn = 92011,
             Zone = 2482,
-            _index = 162,
+            _index = 185,
         },
         {
             PickUp = { 92328 },
@@ -1506,21 +1733,21 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 92328,
             IsQuestUncompleted = 92328,
             Zone = 2482,
-            _index = 163,
+            _index = 186,
         },
         {
             Qpart = { [92328] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 60.6, 61.2),
             IsQuestOnQuest = 92328,
             Zone = 2482,
-            _index = 164,
+            _index = 187,
         },
         {
             Qpart = { [92328] = { 2 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 60.6, 61.2),
             IsQuestOnQuest = 92328,
             Zone = 2482,
-            _index = 165,
+            _index = 188,
         },
         {
             Done = { 92328 },
@@ -1528,7 +1755,42 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 249235, questID = 92328 } },
             IsQuestReadyForTurnIn = 92328,
             Zone = 2482,
-            _index = 166,
+            _index = 189,
+        },
+        {
+            Group = { questID = 92329, Number = 2 },
+            IsQuestCompleted = 92328,
+            IsQuestUncompleted = 92329,
+            Not = { IsQuestReadyForTurnIn = 92329 },
+            Zone = 2482,
+            _index = 190,
+        },
+        {
+            PickUp = { 92329 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 60.01, 61.36),
+            RaidIcon = { { npcID = 249235, questID = 92329 } },
+            IsQuestCompleted = 92328,
+            IsQuestNotOnQuest = 92329,
+            IsQuestUncompleted = 92329,
+            Zone = 2482,
+            _index = 191,
+        },
+        {
+            Qpart = { [92329] = { 1 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 59.09, 64.16),
+            Range = 22,
+            RaidIcon = { { npcID = 251488, questID = 92329, objectiveIndex = 1 } },
+            IsQuestOnQuest = 92329,
+            Zone = 2482,
+            _index = 192,
+        },
+        {
+            Done = { 92329 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 60.01, 61.36),
+            RaidIcon = { { npcID = 249235, questID = 92329 } },
+            IsQuestReadyForTurnIn = 92329,
+            Zone = 2482,
+            _index = 193,
         },
         {
             Done = { 92317 },
@@ -1536,7 +1798,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 256222, questID = 92317 } },
             IsQuestReadyForTurnIn = 92317,
             Zone = 2482,
-            _index = 167,
+            _index = 194,
         },
         {
             Done = { 92335 },
@@ -1544,7 +1806,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 256222, questID = 92335 } },
             IsQuestReadyForTurnIn = 92335,
             Zone = 2482,
-            _index = 168,
+            _index = 195,
         },
         {
             Done = { 92500 },
@@ -1552,7 +1814,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 256222, questID = 92500 } },
             IsQuestReadyForTurnIn = 92500,
             Zone = 2482,
-            _index = 169,
+            _index = 196,
         },
         {
             PickUp = { 90647 },
@@ -1562,7 +1824,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 90647,
             IsQuestUncompleted = 90647,
             Zone = 2482,
-            _index = 170,
+            _index = 197,
         },
         {
             Done = { 91794 },
@@ -1571,7 +1833,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestReadyForTurnIn = 91794,
             Zone = 2482,
-            _index = 171,
+            _index = 198,
         },
         {
             Done = { 96998 },
@@ -1580,7 +1842,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestReadyForTurnIn = 96998,
             Zone = 2482,
-            _index = 172,
+            _index = 199,
         },
         {
             Done = { 92446 },
@@ -1589,14 +1851,14 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestReadyForTurnIn = 92446,
             Zone = 2482,
-            _index = 173,
+            _index = 200,
         },
         {
             GetFP = 559,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 68.7, 44.1),
             RaidIcon = { { npcID = 41861 } },
             Zone = 2482,
-            _index = 174,
+            _index = 201,
         },
         {
             Done = { 96991 },
@@ -1604,7 +1866,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 264795, questID = 96991 } },
             IsQuestReadyForTurnIn = 96991,
             Zone = 2482,
-            _index = 175,
+            _index = 202,
         },
         {
             Done = { 91688 },
@@ -1613,7 +1875,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Alliance",
             IsQuestReadyForTurnIn = 91688,
             Zone = 2482,
-            _index = 176,
+            _index = 203,
         },
         {
             Done = { 95248 },
@@ -1622,7 +1884,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Faction = "Horde",
             IsQuestReadyForTurnIn = 95248,
             Zone = 2482,
-            _index = 177,
+            _index = 204,
         },
         {
             Done = { 96025 },
@@ -1630,7 +1892,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 254915, questID = 96025 } },
             IsQuestReadyForTurnIn = 96025,
             Zone = 2482,
-            _index = 178,
+            _index = 205,
         },
         {
             Done = { 90647 },
@@ -1638,7 +1900,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 40833, questID = 90647 } },
             IsQuestReadyForTurnIn = 90647,
             Zone = 2482,
-            _index = 179,
+            _index = 206,
         },
         {
             PickUp = { 93197 },
@@ -1647,7 +1909,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestNotOnQuest = 93197,
             IsQuestUncompleted = 93197,
             Zone = 2482,
-            _index = 180,
+            _index = 207,
         },
 
         -- Level-cap circuit. Re-enter the chapter to pick up remaining summit quests.
@@ -1659,7 +1921,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestUncompleted = 92017,
             MinLevel = 60,
             Zone = 2482,
-            _index = 181,
+            _index = 208,
         },
         {
             PickUp = { 92533 },
@@ -1669,7 +1931,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestUncompleted = 92533,
             MinLevel = 60,
             Zone = 2482,
-            _index = 182,
+            _index = 209,
         },
         {
             PickUp = { 93407 },
@@ -1679,7 +1941,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestUncompleted = 93407,
             MinLevel = 60,
             Zone = 2482,
-            _index = 183,
+            _index = 210,
         },
         {
             PickUp = { 93584 },
@@ -1689,7 +1951,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestUncompleted = 93584,
             MinLevel = 60,
             Zone = 2482,
-            _index = 184,
+            _index = 211,
         },
         {
             PickUp = { 92169 },
@@ -1700,7 +1962,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             IsQuestUncompleted = 92169,
             MinLevel = 60,
             Zone = 2482,
-            _index = 185,
+            _index = 212,
         },
         {
             Qpart = { [92017] = { 1 } },
@@ -1709,7 +1971,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 55,
             IsQuestOnQuest = 92017,
             Zone = 2482,
-            _index = 186,
+            _index = 213,
         },
         {
             Qpart = { [92017] = { 2 } },
@@ -1718,7 +1980,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 55,
             IsQuestOnQuest = 92017,
             Zone = 2482,
-            _index = 187,
+            _index = 214,
         },
         {
             Qpart = { [92533] = { 1 } },
@@ -1727,7 +1989,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 55,
             IsQuestOnQuest = 92533,
             Zone = 2482,
-            _index = 188,
+            _index = 215,
         },
         {
             Qpart = { [92533] = { 2 } },
@@ -1736,7 +1998,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 55,
             IsQuestOnQuest = 92533,
             Zone = 2482,
-            _index = 189,
+            _index = 216,
         },
         {
             Qpart = { [93407] = { 1 } },
@@ -1745,7 +2007,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Range = 55,
             IsQuestOnQuest = 93407,
             Zone = 2482,
-            _index = 190,
+            _index = 217,
         },
         {
             Qpart = { [93584] = { 1 } },
@@ -1755,7 +2017,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 249551, questID = 93584, objectiveIndex = 1 } },
             IsQuestOnQuest = 93584,
             Zone = 2482,
-            _index = 191,
+            _index = 218,
         },
         {
             Qpart = { [93584] = { 2 } },
@@ -1765,7 +2027,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 264570, questID = 93584, objectiveIndex = 2 } },
             IsQuestOnQuest = 93584,
             Zone = 2482,
-            _index = 192,
+            _index = 219,
         },
         {
             Qpart = { [93422] = { 1, 2 } },
@@ -1774,7 +2036,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 264508, questID = 93422, objectiveIndex = 1 } },
             IsQuestOnQuest = 93422,
             Zone = 2482,
-            _index = 193,
+            _index = 220,
         },
         {
             Qpart = { [92169] = { 1 } },
@@ -1784,7 +2046,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Button = { ["92169-1"] = 267079 },
             IsQuestOnQuest = 92169,
             Zone = 2482,
-            _index = 194,
+            _index = 221,
         },
         {
             Qpart = { [92169] = { 2 } },
@@ -1794,7 +2056,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Button = { ["92169-2"] = 267079 },
             IsQuestOnQuest = 92169,
             Zone = 2482,
-            _index = 195,
+            _index = 222,
         },
         {
             Done = { 92017 },
@@ -1802,7 +2064,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 264795, questID = 92017 } },
             IsQuestReadyForTurnIn = 92017,
             Zone = 2482,
-            _index = 196,
+            _index = 223,
         },
         {
             Done = { 92533 },
@@ -1810,7 +2072,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 243855, questID = 92533 } },
             IsQuestReadyForTurnIn = 92533,
             Zone = 2482,
-            _index = 197,
+            _index = 224,
         },
         {
             Done = { 93407 },
@@ -1818,7 +2080,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 40833, questID = 93407 } },
             IsQuestReadyForTurnIn = 93407,
             Zone = 2482,
-            _index = 198,
+            _index = 225,
         },
         {
             Done = { 93584 },
@@ -1826,7 +2088,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 254915, questID = 93584 } },
             IsQuestReadyForTurnIn = 93584,
             Zone = 2482,
-            _index = 199,
+            _index = 226,
         },
         {
             Done = { 92169 },
@@ -1834,7 +2096,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 40833, questID = 92169 } },
             IsQuestReadyForTurnIn = 92169,
             Zone = 2482,
-            _index = 200,
+            _index = 227,
         },
         {
             Done = { 93422 },
@@ -1842,7 +2104,151 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 255151, questID = 93422 } },
             IsQuestReadyForTurnIn = 93422,
             Zone = 2482,
-            _index = 201,
+            _index = 228,
+        },
+        -- Summit errands unlocked by the Blackthorne camp.
+        {
+            PickUp = { 93547 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 68.79, 50.56),
+            RaidIcon = { { npcID = 40833, questID = 93547 } },
+            IsQuestCompleted = 93407,
+            IsQuestNotOnQuest = 93547,
+            IsQuestUncompleted = 93547,
+            Zone = 2482,
+            _index = 229,
+        },
+        {
+            PickUp = { 93127 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 68.79, 50.56),
+            RaidIcon = { { npcID = 40833, questID = 93127 } },
+            IsQuestCompleted = 93407,
+            IsQuestNotOnQuest = 93127,
+            IsQuestUncompleted = 93127,
+            Zone = 2482,
+            _index = 230,
+        },
+        {
+            Qpart = { [93547] = { 1 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 71.28, 48.83),
+            Range = 8,
+            IsQuestOnQuest = 93547,
+            Zone = 2482,
+            _index = 231,
+        },
+        {
+            Qpart = { [93547] = { 2 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 69.3, 45.56),
+            Range = 8,
+            IsQuestOnQuest = 93547,
+            Zone = 2482,
+            _index = 232,
+        },
+        {
+            Qpart = { [93547] = { 3 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 70.14, 48.62),
+            Range = 8,
+            IsQuestOnQuest = 93547,
+            Zone = 2482,
+            _index = 233,
+        },
+        {
+            Done = { 93547 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 68.79, 50.56),
+            RaidIcon = { { npcID = 40833, questID = 93547 } },
+            IsQuestReadyForTurnIn = 93547,
+            Zone = 2482,
+            _index = 234,
+        },
+        {
+            Qpart = { [93127] = { 2 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 68.34, 27.23),
+            Range = 8,
+            IsQuestOnQuest = 93127,
+            Zone = 2482,
+            _index = 235,
+        },
+        {
+            Qpart = { [93127] = { 1 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 83.15, 26.62),
+            Range = 8,
+            IsQuestOnQuest = 93127,
+            Zone = 2482,
+            _index = 236,
+        },
+        {
+            Qpart = { [96494] = { 1 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 84.97, 33.24),
+            Range = 14,
+            Faction = "Alliance",
+            IsQuestOnQuest = 96494,
+            Zone = 2482,
+            _index = 237,
+        },
+        {
+            Qpart = { [93127] = { 3 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 84.79, 36.52),
+            Range = 8,
+            IsQuestOnQuest = 93127,
+            Zone = 2482,
+            _index = 238,
+        },
+        {
+            Done = { 93127 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 68.79, 50.56),
+            RaidIcon = { { npcID = 40833, questID = 93127 } },
+            IsQuestReadyForTurnIn = 93127,
+            Zone = 2482,
+            _index = 239,
+        },
+        {
+            Done = { 96494 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 43.98, 37.77),
+            RaidIcon = { { npcID = 249234, questID = 96494 } },
+            Faction = "Alliance",
+            IsQuestReadyForTurnIn = 96494,
+            Zone = 2482,
+            _index = 240,
+        },
+        {
+            PickUp = { 96529 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 43.98, 37.77),
+            RaidIcon = { { npcID = 249234, questID = 96529 } },
+            Faction = "Alliance",
+            IsQuestCompleted = 96494,
+            IsQuestNotOnQuest = 96529,
+            IsQuestUncompleted = 96529,
+            Zone = 2482,
+            _index = 241,
+        },
+        -- Alliance deliveries before the shared postal circuit.
+        {
+            Done = { 96529 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 78.27, 70.74),
+            RaidIcon = { { npcID = 332, questID = 96529 } },
+            Faction = "Alliance",
+            IsQuestReadyForTurnIn = 96529,
+            Zone = 1453,
+            _index = 242,
+        },
+        {
+            PickUp = { 96676 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 78.27, 70.74),
+            RaidIcon = { { npcID = 332, questID = 96676 } },
+            Faction = "Alliance",
+            IsQuestCompleted = 96529,
+            IsQuestNotOnQuest = 96676,
+            IsQuestUncompleted = 96676,
+            Zone = 1453,
+            _index = 243,
+        },
+        {
+            Done = { 96077 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 43.39, 65.55),
+            RaidIcon = { { npcID = 2329, questID = 96077 } },
+            Faction = "Alliance",
+            IsQuestReadyForTurnIn = 96077,
+            Zone = 1429,
+            _index = 244,
         },
         {
             Done = { 93197 },
@@ -1850,8 +2256,61 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             RaidIcon = { { npcID = 11118, questID = 93197 } },
             IsQuestReadyForTurnIn = 93197,
             Zone = 1452,
-            _index = 202,
+            _index = 245,
         },
-        { RouteCompleted = true, _index = 203 },
+        {
+            PickUp = { 93406 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1452, 61.31, 38.87),
+            RaidIcon = { { npcID = 11118, questID = 93406 } },
+            IsQuestCompleted = 93197,
+            IsQuestNotOnQuest = 93406,
+            IsQuestUncompleted = 93406,
+            Zone = 1452,
+            _index = 246,
+        },
+        {
+            Qpart = { [93406] = { 1 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1452, 67.65, 41.75),
+            Range = 45,
+            IsQuestOnQuest = 93406,
+            Zone = 1452,
+            _index = 247,
+        },
+        {
+            Done = { 93406 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1452, 61.31, 38.87),
+            RaidIcon = { { npcID = 11118, questID = 93406 } },
+            IsQuestReadyForTurnIn = 93406,
+            Zone = 1452,
+            _index = 248,
+        },
+        {
+            PickUp = { 93269 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1452, 61.31, 38.87),
+            RaidIcon = { { npcID = 11118, questID = 93269 } },
+            IsQuestCompleted = 93406,
+            IsQuestNotOnQuest = 93269,
+            IsQuestUncompleted = 93269,
+            Zone = 1452,
+            _index = 249,
+        },
+        {
+            Done = { 96676 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 43.98, 37.77),
+            RaidIcon = { { npcID = 249234, questID = 96676 } },
+            Faction = "Alliance",
+            IsQuestReadyForTurnIn = 96676,
+            Zone = 2482,
+            _index = 250,
+        },
+        {
+            Done = { 93269 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 70.88, 51.57),
+            RaidIcon = { { npcID = 243815, questID = 93269 } },
+            IsQuestReadyForTurnIn = 93269,
+            Zone = 2482,
+            _index = 251,
+        },
+        { RouteCompleted = true, _index = 252 },
     },
 }

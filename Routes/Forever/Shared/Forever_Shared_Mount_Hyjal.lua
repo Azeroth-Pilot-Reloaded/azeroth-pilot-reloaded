@@ -15,6 +15,29 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
         { route = "Forever-Horde-Winterspring", conditions = { Faction = "Horde", SkipForLvl = 56 } },
     },
     steps = {
+        -- Breadcrumbs collected only when already in the source zone.
+        {
+            PickUp = { 91952 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 51.21, 82.11),
+            RaidIcon = { { npcID = 10922, questID = 91952 } },
+            IsQuestNotOnQuest = 91952,
+            IsQuestUncompleted = 91952,
+            MinLevel = 55,
+            OnlyInZones = { 1448 },
+            Zone = 1448,
+            _index = 1,
+        },
+        {
+            PickUp = { 92842 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 43, 83.6),
+            RaidIcon = { { npcID = 10840, questID = 92842 } },
+            IsQuestNotOnQuest = 92842,
+            IsQuestUncompleted = 92842,
+            MinLevel = 55,
+            OnlyInZones = { 1422 },
+            Zone = 1422,
+            _index = 2,
+        },
         -- Approach through Winterspring.
         {
             PickUp = { 92859 },
@@ -25,7 +48,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Not = { IsOneOfQuestsCompleted = { 94479, 95568, 95569, 96131, 92612, 96209, 95006, 93773 } },
             SkipInZones = { 2482 },
             Zone = 1452,
-            _index = 1,
+            _index = 3,
         },
         {
             Qpart = { [92859] = { 1, 2 } },
@@ -35,7 +58,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Not = { IsOneOfQuestsCompleted = { 94479, 95568, 95569, 96131, 92612, 96209, 95006, 93773 } },
             SkipInZones = { 2482 },
             Zone = 1452,
-            _index = 2,
+            _index = 4,
         },
         {
             Done = { 92859 },
@@ -45,7 +68,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Not = { IsOneOfQuestsCompleted = { 94479, 95568, 95569, 96131, 92612, 96209, 95006, 93773 } },
             SkipInZones = { 2482 },
             Zone = 1452,
-            _index = 3,
+            _index = 5,
         },
         {
             Waypoint = 94479,
@@ -55,7 +78,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Not = { AnyOf = { { IsQuestOnQuest = 92612 }, { IsQuestOnQuest = 96209 }, { IsQuestOnQuest = 95006 }, { IsQuestOnQuest = 93773 }, { IsQuestCompleted = 93773 } } },
             SkipInZones = { 2482 },
             Zone = 1452,
-            _index = 4,
+            _index = 6,
         },
         {
             UseItem = { itemID = 281234 },
@@ -65,26 +88,36 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Not = { AnyOf = { { IsQuestOnQuest = 92612 }, { IsQuestOnQuest = 96209 }, { IsQuestOnQuest = 95006 }, { IsQuestOnQuest = 93773 }, { IsQuestCompleted = 93773 } } },
             SkipInZones = { 2482 },
             Zone = 1452,
-            _index = 5,
+            _index = 7,
         },
         {
             Waypoint = 94479,
+            NonSkippableWaypoint = true,
             Note = { "AVOID_NEARBY_ELITE_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1452, 58.3, 82.2),
             Range = 25,
             Not = { AnyOf = { { IsQuestOnQuest = 92612 }, { IsQuestOnQuest = 96209 }, { IsQuestOnQuest = 95006 }, { IsQuestOnQuest = 93773 }, { IsQuestCompleted = 93773 } } },
             SkipInZones = { 2482 },
             Zone = 1452,
-            _index = 6,
+            _index = 8,
         },
         {
             Waypoint = 94479,
+            NonSkippableWaypoint = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 85.5, 73.2),
             ZoneStepTrigger = { mapID = 2482 },
             Not = { AnyOf = { { IsQuestOnQuest = 92612 }, { IsQuestOnQuest = 96209 }, { IsQuestOnQuest = 95006 }, { IsQuestOnQuest = 93773 }, { IsQuestCompleted = 93773 } } },
             SkipInZones = { 2482 },
             Zone = 2482,
-            _index = 7,
+            _index = 9,
+        },
+        {
+            Done = { 92842 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 79.84, 70.7),
+            RaidIcon = { { npcID = 266803, questID = 92842 } },
+            IsQuestReadyForTurnIn = 92842,
+            Zone = 2482,
+            _index = 10,
         },
         -- Faction introductions and the hermit's quests.
         {
@@ -94,7 +127,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Faction = "Alliance",
             IsQuestUncompleted = 96833,
             Zone = 2482,
-            _index = 8,
+            _index = 11,
         },
         {
             PickUp = { 96830 },
@@ -103,14 +136,14 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Faction = "Horde",
             IsQuestUncompleted = 96830,
             Zone = 2482,
-            _index = 9,
+            _index = 12,
         },
         {
             PickUp = { 94479 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 75.21, 77.3),
             IsQuestUncompleted = 94479,
             Zone = 2482,
-            _index = 10,
+            _index = 13,
         },
         {
             Done = { 96833 },
@@ -119,7 +152,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 96833,
             Zone = 2482,
-            _index = 11,
+            _index = 14,
         },
         {
             Done = { 94479 },
@@ -127,7 +160,15 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 256222, questID = 94479 } },
             IsQuestOnQuest = 94479,
             Zone = 2482,
-            _index = 12,
+            _index = 15,
+        },
+        {
+            Done = { 91952 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 73.26, 81.71),
+            RaidIcon = { { npcID = 256222, questID = 91952 } },
+            IsQuestReadyForTurnIn = 91952,
+            Zone = 2482,
+            _index = 16,
         },
         {
             PickUp = { 95568 },
@@ -135,7 +176,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 256222, questID = 95568 } },
             IsQuestUncompleted = 95568,
             Zone = 2482,
-            _index = 13,
+            _index = 17,
         },
         {
             PickUp = { 95569 },
@@ -143,7 +184,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 256222, questID = 95569 } },
             IsQuestUncompleted = 95569,
             Zone = 2482,
-            _index = 14,
+            _index = 18,
         },
         {
             PickUp = { 96796 },
@@ -152,7 +193,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 94479,
             IsQuestUncompleted = 96796,
             Zone = 2482,
-            _index = 15,
+            _index = 19,
         },
         {
             Qpart = { [95568] = { 1 } },
@@ -160,7 +201,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Range = 35,
             IsQuestOnQuest = 95568,
             Zone = 2482,
-            _index = 16,
+            _index = 20,
         },
         {
             Qpart = { [95569] = { 1 } },
@@ -168,7 +209,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Range = 45,
             IsQuestOnQuest = 95569,
             Zone = 2482,
-            _index = 17,
+            _index = 21,
         },
         {
             Done = { 95568 },
@@ -176,7 +217,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 256222, questID = 95568 } },
             IsQuestOnQuest = 95568,
             Zone = 2482,
-            _index = 18,
+            _index = 22,
         },
         {
             Done = { 95569 },
@@ -184,7 +225,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 256222, questID = 95569 } },
             IsQuestOnQuest = 95569,
             Zone = 2482,
-            _index = 19,
+            _index = 23,
         },
         {
             PickUp = { 93747 },
@@ -193,7 +234,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 95568,
             IsQuestUncompleted = 93747,
             Zone = 2482,
-            _index = 20,
+            _index = 24,
         },
         {
             PickUp = { 93759 },
@@ -202,7 +243,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestUncompleted = 93759,
             IsQuestsCompleted = { 94479, 95568, 95569 },
             Zone = 2482,
-            _index = 21,
+            _index = 25,
         },
         {
             Done = { 96796 },
@@ -211,7 +252,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 249235, questID = 96796 } },
             IsQuestOnQuest = 96796,
             Zone = 2482,
-            _index = 22,
+            _index = 26,
         },
         {
             PickUp = { 92594 },
@@ -220,7 +261,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 96796,
             IsQuestUncompleted = 92594,
             Zone = 2482,
-            _index = 23,
+            _index = 27,
         },
         {
             PickUp = { 92008 },
@@ -229,14 +270,14 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 96796,
             IsQuestUncompleted = 92008,
             Zone = 2482,
-            _index = 24,
+            _index = 28,
         },
         {
             GetFP = 3242,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 55.1, 82.55),
             RaidIcon = { 260626 },
             Zone = 2482,
-            _index = 25,
+            _index = 29,
         },
         {
             PickUp = { 91754 },
@@ -244,7 +285,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 248367, questID = 91754 } },
             IsQuestUncompleted = 91754,
             Zone = 2482,
-            _index = 26,
+            _index = 30,
         },
         {
             PickUp = { 91755 },
@@ -252,7 +293,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 248367, questID = 91755 } },
             IsQuestUncompleted = 91755,
             Zone = 2482,
-            _index = 27,
+            _index = 31,
         },
         {
             Qpart = { [91754] = { 1 } },
@@ -260,7 +301,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Range = 50,
             IsQuestOnQuest = 91754,
             Zone = 2482,
-            _index = 28,
+            _index = 32,
         },
         {
             Qpart = { [93759] = { 1 } },
@@ -268,7 +309,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Range = 40,
             IsQuestOnQuest = 93759,
             Zone = 2482,
-            _index = 29,
+            _index = 33,
         },
         {
             Qpart = { [93747] = { 2 } },
@@ -276,7 +317,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Button = { ["93747-2"] = 269944 },
             IsQuestOnQuest = 93747,
             Zone = 2482,
-            _index = 30,
+            _index = 34,
         },
         {
             Qpart = { [93747] = { 3 } },
@@ -284,7 +325,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Button = { ["93747-3"] = 269944 },
             IsQuestOnQuest = 93747,
             Zone = 2482,
-            _index = 31,
+            _index = 35,
         },
         {
             Qpart = { [93747] = { 1 } },
@@ -292,7 +333,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Button = { ["93747-1"] = 269944 },
             IsQuestOnQuest = 93747,
             Zone = 2482,
-            _index = 32,
+            _index = 36,
         },
         {
             Qpart = { [92594] = { 1 } },
@@ -301,7 +342,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 248395, questID = 92594, objectiveIndex = 1 } },
             IsQuestOnQuest = 92594,
             Zone = 2482,
-            _index = 33,
+            _index = 37,
         },
         {
             Qpart = { [91755] = { 1 } },
@@ -310,7 +351,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 248395, questID = 91755, objectiveIndex = 1 } },
             IsQuestOnQuest = 91755,
             Zone = 2482,
-            _index = 34,
+            _index = 38,
         },
         {
             Qpart = { [93759] = { 2 } },
@@ -318,7 +359,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Range = 40,
             IsQuestOnQuest = 93759,
             Zone = 2482,
-            _index = 35,
+            _index = 39,
         },
         {
             Qpart = { [91923] = { 1 } },
@@ -328,7 +369,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 249051, questID = 91923, objectiveIndex = 1 } },
             IsQuestOnQuest = 91923,
             Zone = 2482,
-            _index = 36,
+            _index = 40,
         },
         {
             Done = { 93747 },
@@ -336,7 +377,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 256222, questID = 93747 } },
             IsQuestOnQuest = 93747,
             Zone = 2482,
-            _index = 37,
+            _index = 41,
         },
         {
             Done = { 93759 },
@@ -344,7 +385,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 256222, questID = 93759 } },
             IsQuestOnQuest = 93759,
             Zone = 2482,
-            _index = 38,
+            _index = 42,
         },
         {
             PickUp = { 95611 },
@@ -353,7 +394,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 93759,
             IsQuestUncompleted = 95611,
             Zone = 2482,
-            _index = 39,
+            _index = 43,
         },
         {
             Qpart = { [95611] = { 1 } },
@@ -361,7 +402,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Button = { ["95611-1"] = 269998 },
             IsQuestOnQuest = 95611,
             Zone = 2482,
-            _index = 40,
+            _index = 44,
         },
         {
             Done = { 95611 },
@@ -369,7 +410,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 256222, questID = 95611 } },
             IsQuestOnQuest = 95611,
             Zone = 2482,
-            _index = 41,
+            _index = 45,
         },
         {
             PickUp = { 90487 },
@@ -378,7 +419,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestUncompleted = 90487,
             IsQuestsCompleted = { 93747, 95611 },
             Zone = 2482,
-            _index = 42,
+            _index = 46,
         },
         {
             Done = { 90487 },
@@ -386,7 +427,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 248366, questID = 90487 } },
             IsQuestOnQuest = 90487,
             Zone = 2482,
-            _index = 43,
+            _index = 47,
         },
         {
             Done = { 91754 },
@@ -394,7 +435,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 248367, questID = 91754 } },
             IsQuestOnQuest = 91754,
             Zone = 2482,
-            _index = 44,
+            _index = 48,
         },
         {
             Done = { 91755 },
@@ -402,7 +443,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 248367, questID = 91755 } },
             IsQuestOnQuest = 91755,
             Zone = 2482,
-            _index = 45,
+            _index = 49,
         },
         {
             PickUp = { 91770 },
@@ -411,7 +452,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestUncompleted = 91770,
             IsQuestsCompleted = { 91754, 91755 },
             Zone = 2482,
-            _index = 46,
+            _index = 50,
         },
         {
             Qpart = { [91770] = { 1 } },
@@ -420,7 +461,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 248366, questID = 91770, objectiveIndex = 1 } },
             IsQuestOnQuest = 91770,
             Zone = 2482,
-            _index = 47,
+            _index = 51,
         },
         {
             Done = { 91770 },
@@ -428,15 +469,15 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 248366, questID = 91770 } },
             IsQuestOnQuest = 91770,
             Zone = 2482,
-            _index = 48,
+            _index = 52,
         },
         {
             Done = { 91923 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 54.73, 84.6),
             RaidIcon = { { npcID = 265586, questID = 91923 } },
-            IsQuestOnQuest = 91923,
+            IsQuestReadyForTurnIn = 91923,
             Zone = 2482,
-            _index = 49,
+            _index = 53,
         },
         {
             PickUp = { 95766 },
@@ -445,7 +486,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 91770,
             IsQuestUncompleted = 95766,
             Zone = 2482,
-            _index = 50,
+            _index = 54,
         },
         {
             Qpart = { [92959] = { 1 } },
@@ -454,15 +495,15 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 248709, questID = 92959, objectiveIndex = 1 } },
             IsQuestOnQuest = 92959,
             Zone = 2482,
-            _index = 51,
+            _index = 55,
         },
         {
             Done = { 92959 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 53.59, 84.35),
             RaidIcon = { { npcID = 248366, questID = 92959 } },
-            IsQuestOnQuest = 92959,
+            IsQuestReadyForTurnIn = 92959,
             Zone = 2482,
-            _index = 52,
+            _index = 56,
         },
         -- Quest chains around the fel scar.
         {
@@ -471,7 +512,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 257753, questID = 95766 } },
             IsQuestOnQuest = 95766,
             Zone = 2482,
-            _index = 53,
+            _index = 57,
         },
         {
             PickUp = { 95317 },
@@ -479,7 +520,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 257753, questID = 95317 } },
             IsQuestUncompleted = 95317,
             Zone = 2482,
-            _index = 54,
+            _index = 58,
         },
         {
             PickUp = { 95320 },
@@ -487,7 +528,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 257753, questID = 95320 } },
             IsQuestUncompleted = 95320,
             Zone = 2482,
-            _index = 55,
+            _index = 59,
         },
         {
             Done = { 95320 },
@@ -495,7 +536,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 263757, questID = 95320 } },
             IsQuestOnQuest = 95320,
             Zone = 2482,
-            _index = 56,
+            _index = 60,
         },
         {
             PickUp = { 95318 },
@@ -504,7 +545,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 95320,
             IsQuestUncompleted = 95318,
             Zone = 2482,
-            _index = 57,
+            _index = 61,
         },
         {
             Qpart = { [95318] = { 1 } },
@@ -513,7 +554,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 260422, questID = 95318, objectiveIndex = 1 } },
             IsQuestOnQuest = 95318,
             Zone = 2482,
-            _index = 58,
+            _index = 62,
         },
         {
             Qpart = { [95317] = { 1 } },
@@ -522,7 +563,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 260422, questID = 95317, objectiveIndex = 1 } },
             IsQuestOnQuest = 95317,
             Zone = 2482,
-            _index = 59,
+            _index = 63,
         },
         {
             Done = { 95317 },
@@ -530,7 +571,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 257753, questID = 95317 } },
             IsQuestOnQuest = 95317,
             Zone = 2482,
-            _index = 60,
+            _index = 64,
         },
         {
             PickUp = { 95380 },
@@ -539,7 +580,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 95317,
             IsQuestUncompleted = 95380,
             Zone = 2482,
-            _index = 61,
+            _index = 65,
         },
         {
             PickUp = { 96262 },
@@ -548,7 +589,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 95317,
             IsQuestUncompleted = 96262,
             Zone = 2482,
-            _index = 62,
+            _index = 66,
         },
         {
             Done = { 95318 },
@@ -556,7 +597,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 263757, questID = 95318 } },
             IsQuestOnQuest = 95318,
             Zone = 2482,
-            _index = 63,
+            _index = 67,
         },
         {
             PickUp = { 95319 },
@@ -565,7 +606,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 95318,
             IsQuestUncompleted = 95319,
             Zone = 2482,
-            _index = 64,
+            _index = 68,
         },
         {
             Qpart = { [95319] = { 1 } },
@@ -573,14 +614,14 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Range = 40,
             IsQuestOnQuest = 95319,
             Zone = 2482,
-            _index = 65,
+            _index = 69,
         },
         {
             Qpart = { [95319] = { 2 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 48.1, 82.7),
             IsQuestOnQuest = 95319,
             Zone = 2482,
-            _index = 66,
+            _index = 70,
         },
         {
             Done = { 95319 },
@@ -588,7 +629,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 263757, questID = 95319 } },
             IsQuestOnQuest = 95319,
             Zone = 2482,
-            _index = 67,
+            _index = 71,
         },
         {
             PickUp = { 95378 },
@@ -597,7 +638,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 95319,
             IsQuestUncompleted = 95378,
             Zone = 2482,
-            _index = 68,
+            _index = 72,
         },
         {
             PickUp = { 95379 },
@@ -606,28 +647,28 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 95319,
             IsQuestUncompleted = 95379,
             Zone = 2482,
-            _index = 69,
+            _index = 73,
         },
         {
             Qpart = { [95378] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 47.48, 70.26),
             IsQuestOnQuest = 95378,
             Zone = 2482,
-            _index = 70,
+            _index = 74,
         },
         {
             Qpart = { [95378] = { 2 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 47.4, 70.59),
             IsQuestOnQuest = 95378,
             Zone = 2482,
-            _index = 71,
+            _index = 75,
         },
         {
             Qpart = { [95378] = { 3 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 42.47, 72.63),
             IsQuestOnQuest = 95378,
             Zone = 2482,
-            _index = 72,
+            _index = 76,
         },
         {
             Qpart = { [95379] = { 1 } },
@@ -635,7 +676,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 260440, questID = 95379, objectiveIndex = 1 } },
             IsQuestOnQuest = 95379,
             Zone = 2482,
-            _index = 73,
+            _index = 77,
         },
         {
             Done = { 95378 },
@@ -643,7 +684,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 263757, questID = 95378 } },
             IsQuestOnQuest = 95378,
             Zone = 2482,
-            _index = 74,
+            _index = 78,
         },
         {
             Done = { 95379 },
@@ -651,7 +692,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 263757, questID = 95379 } },
             IsQuestOnQuest = 95379,
             Zone = 2482,
-            _index = 75,
+            _index = 79,
         },
         {
             PickUp = { 96435 },
@@ -660,7 +701,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 95378,
             IsQuestUncompleted = 96435,
             Zone = 2482,
-            _index = 76,
+            _index = 80,
         },
         {
             Qpart = { [96435] = { 1 } },
@@ -668,7 +709,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Button = { ["96435-1"] = 273296 },
             IsQuestOnQuest = 96435,
             Zone = 2482,
-            _index = 77,
+            _index = 81,
         },
         {
             Done = { 96435 },
@@ -676,7 +717,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 40.63, 80.27),
             IsQuestOnQuest = 96435,
             Zone = 2482,
-            _index = 78,
+            _index = 82,
         },
         {
             Qpart = { [96255] = { 1 } },
@@ -684,7 +725,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 264306, questID = 96255, objectiveIndex = 1 } },
             IsQuestOnQuest = 96255,
             Zone = 2482,
-            _index = 79,
+            _index = 83,
         },
         {
             Qpart = { [96262] = { 1 } },
@@ -692,7 +733,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Range = 40,
             IsQuestOnQuest = 96262,
             Zone = 2482,
-            _index = 80,
+            _index = 84,
         },
         {
             Qpart = { [95380] = { 1 } },
@@ -700,15 +741,15 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Range = 40,
             IsQuestOnQuest = 95380,
             Zone = 2482,
-            _index = 81,
+            _index = 85,
         },
         {
             Done = { 96255 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 49.3, 77.1),
             RaidIcon = { { npcID = 263757, questID = 96255 } },
-            IsQuestOnQuest = 96255,
+            IsQuestReadyForTurnIn = 96255,
             Zone = 2482,
-            _index = 82,
+            _index = 86,
         },
         {
             PickUp = { 96322 },
@@ -717,7 +758,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 96255,
             IsQuestUncompleted = 96322,
             Zone = 2482,
-            _index = 83,
+            _index = 87,
         },
         {
             Qpart = { [96322] = { 1 } },
@@ -725,7 +766,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 263757, questID = 96322, objectiveIndex = 1 } },
             IsQuestOnQuest = 96322,
             Zone = 2482,
-            _index = 84,
+            _index = 88,
         },
         {
             Done = { 95380 },
@@ -733,7 +774,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 257753, questID = 95380 } },
             IsQuestOnQuest = 95380,
             Zone = 2482,
-            _index = 85,
+            _index = 89,
         },
         {
             Done = { 96262 },
@@ -741,7 +782,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 257753, questID = 96262 } },
             IsQuestOnQuest = 96262,
             Zone = 2482,
-            _index = 86,
+            _index = 90,
         },
         {
             Done = { 96322 },
@@ -749,7 +790,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 257753, questID = 96322 } },
             IsQuestOnQuest = 96322,
             Zone = 2482,
-            _index = 87,
+            _index = 91,
         },
         {
             PickUp = { 95316 },
@@ -758,7 +799,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestUncompleted = 95316,
             IsQuestsCompleted = { 95380, 96262 },
             Zone = 2482,
-            _index = 88,
+            _index = 92,
         },
         {
             Qpart = { [95316] = { 4 } },
@@ -766,7 +807,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Button = { ["95316-4"] = 273323 },
             IsQuestOnQuest = 95316,
             Zone = 2482,
-            _index = 89,
+            _index = 93,
         },
         {
             Qpart = { [95316] = { 3 } },
@@ -774,7 +815,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Button = { ["95316-3"] = 273323 },
             IsQuestOnQuest = 95316,
             Zone = 2482,
-            _index = 90,
+            _index = 94,
         },
         {
             Qpart = { [95316] = { 2 } },
@@ -782,7 +823,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Button = { ["95316-2"] = 273323 },
             IsQuestOnQuest = 95316,
             Zone = 2482,
-            _index = 91,
+            _index = 95,
         },
         {
             Qpart = { [95316] = { 1 } },
@@ -790,7 +831,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             Button = { ["95316-1"] = 273323 },
             IsQuestOnQuest = 95316,
             Zone = 2482,
-            _index = 92,
+            _index = 96,
         },
         {
             Done = { 95316 },
@@ -798,7 +839,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 257753, questID = 95316 } },
             IsQuestOnQuest = 95316,
             Zone = 2482,
-            _index = 93,
+            _index = 97,
         },
         {
             PickUp = { 91881 },
@@ -808,7 +849,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 95316,
             IsQuestUncompleted = 91881,
             Zone = 2482,
-            _index = 94,
+            _index = 98,
         },
         {
             PickUp = { 94782 },
@@ -818,7 +859,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 95316,
             IsQuestUncompleted = 94782,
             Zone = 2482,
-            _index = 95,
+            _index = 99,
         },
         {
             PickUp = { 96321 },
@@ -826,7 +867,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 278305, questID = 96321 } },
             IsQuestUncompleted = 96321,
             Zone = 2482,
-            _index = 96,
+            _index = 100,
         },
         {
             Done = { 96321 },
@@ -834,7 +875,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 257753, questID = 96321 } },
             IsQuestOnQuest = 96321,
             Zone = 2482,
-            _index = 97,
+            _index = 101,
         },
         {
             PickUp = { 96131 },
@@ -843,7 +884,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 96321,
             IsQuestUncompleted = 96131,
             Zone = 2482,
-            _index = 98,
+            _index = 102,
         },
         {
             Done = { 96131 },
@@ -851,7 +892,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 256222, questID = 96131 } },
             IsQuestOnQuest = 96131,
             Zone = 2482,
-            _index = 99,
+            _index = 103,
         },
         {
             PickUp = { 92612 },
@@ -860,7 +901,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 96131,
             IsQuestUncompleted = 92612,
             Zone = 2482,
-            _index = 100,
+            _index = 104,
         },
         -- Moonglade detour and the delivery from Everlook.
         {
@@ -869,7 +910,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 11802, questID = 92612 } },
             IsQuestOnQuest = 92612,
             Zone = 1450,
-            _index = 101,
+            _index = 105,
         },
         {
             PickUp = { 96209 },
@@ -878,7 +919,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 92612,
             IsQuestUncompleted = 96209,
             Zone = 1450,
-            _index = 102,
+            _index = 106,
         },
         {
             Done = { 96209 },
@@ -886,7 +927,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 216289, questID = 96209 } },
             IsQuestOnQuest = 96209,
             Zone = 1450,
-            _index = 103,
+            _index = 107,
         },
         {
             PickUp = { 95006 },
@@ -895,7 +936,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 96209,
             IsQuestUncompleted = 95006,
             Zone = 1450,
-            _index = 104,
+            _index = 108,
         },
         {
             Qpart = { [95006] = { 1 } },
@@ -903,7 +944,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 216289, questID = 95006, objectiveIndex = 1 } },
             IsQuestOnQuest = 95006,
             Zone = 1450,
-            _index = 105,
+            _index = 109,
         },
         {
             Done = { 95006 },
@@ -911,7 +952,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 11802, questID = 95006 } },
             IsQuestOnQuest = 95006,
             Zone = 1450,
-            _index = 106,
+            _index = 110,
         },
         {
             PickUp = { 93773 },
@@ -920,7 +961,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 95006,
             IsQuestUncompleted = 93773,
             Zone = 1450,
-            _index = 107,
+            _index = 111,
         },
         {
             Done = { 92008 },
@@ -928,7 +969,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 228216, questID = 92008 } },
             IsQuestOnQuest = 92008,
             Zone = 1452,
-            _index = 108,
+            _index = 112,
         },
         {
             PickUp = { 92009 },
@@ -937,7 +978,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 92008,
             IsQuestUncompleted = 92009,
             Zone = 1452,
-            _index = 109,
+            _index = 113,
         },
         {
             Qpart = { [92009] = { 1 } },
@@ -945,7 +986,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 249235, questID = 92009, objectiveIndex = 1 } },
             IsQuestOnQuest = 92009,
             Zone = 2482,
-            _index = 110,
+            _index = 114,
         },
         {
             Done = { 92009 },
@@ -953,7 +994,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 249235, questID = 92009 } },
             IsQuestOnQuest = 92009,
             Zone = 2482,
-            _index = 111,
+            _index = 115,
         },
         {
             Done = { 92594 },
@@ -961,7 +1002,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 249235, questID = 92594 } },
             IsQuestOnQuest = 92594,
             Zone = 2482,
-            _index = 112,
+            _index = 116,
         },
         {
             PickUp = { 92011 },
@@ -970,7 +1011,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 92009,
             IsQuestUncompleted = 92011,
             Zone = 2482,
-            _index = 113,
+            _index = 117,
         },
         {
             Done = { 93773 },
@@ -978,7 +1019,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             RaidIcon = { { npcID = 256222, questID = 93773 } },
             IsQuestOnQuest = 93773,
             Zone = 2482,
-            _index = 114,
+            _index = 118,
         },
         {
             PickUp = { 96930 },
@@ -987,7 +1028,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 93773,
             IsQuestUncompleted = 96930,
             Zone = 2482,
-            _index = 115,
+            _index = 119,
         },
         {
             PickUp = { 92171 },
@@ -996,11 +1037,11 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal"] = {
             IsQuestCompleted = 93773,
             IsQuestUncompleted = 92171,
             Zone = 2482,
-            _index = 116,
+            _index = 120,
         },
         {
             RouteCompleted = true,
-            _index = 117,
+            _index = 121,
         },
     },
 }
