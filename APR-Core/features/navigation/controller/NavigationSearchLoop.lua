@@ -70,7 +70,8 @@ function nav:RunPlanningSearch(options)
         -- cheap operations. The smaller fallback also bounds clients without it.
         local operationLimit = debugprofilestop and Constants.TIMED_OPERATION_LIMIT or Constants.UNTIMED_OPERATION_LIMIT
         local milliseconds = Constants.PLANNING_SLICE_MS
-        local entryPrefix = self.walkingPrefix and job.entryWalkPreview and self.walkingPreview == job.entryWalkPreview
+        local departurePreview = job.entryWalkPreview or job.localDeparturePreview
+        local entryPrefix = self.walkingPrefix and departurePreview and self.walkingPreview == departurePreview
         local terrainSearch = job.phase == "search" or job.phase == "access_proof" or job.phase == "transit_proof"
         -- A verified transit prefix leaves the destination unplanned. Keep
         -- the frame-adaptive waypoint budget until the full comparison ends.
@@ -79,6 +80,7 @@ function nav:RunPlanningSearch(options)
             and job.request.previewSameWorldTransit
             and job.phase == "search"
         local foreground = (self.localPathJob or coldTerrainSearch)
+            and not (job.request and job.request.nearbyGuideWalk)
             and (
                 self.state == "planning"
                 or transitPrefix
@@ -97,13 +99,15 @@ function nav:RunPlanningSearch(options)
             -- foreground allowance until the departure corridor can guide.
             if previousSliceAt then
                 local interval = now - previousSliceAt
-                if
+                if job.phase == "local_departure" then
+                    milliseconds = math.max(1, math.min(16, interval / 2))
+                elseif
                     step._mapWaypoint
                     and (self.state == "planning" or entryPrefix or transitPrefix)
                     and not self.localPathJob
                     and terrainSearch
                 then
-                    local cap = self.state == "planning"
+                    local cap = (self.state == "planning" or entryPrefix and not job.entryWalkPreview)
                             and job.request
                             and job.request.previewEntryWalk
                             and Constants.FIRST_WALK_MAX_MS
@@ -283,8 +287,9 @@ function nav:RunPlanningSearch(options)
                 if state == "planning" then self:Notify() end
                 if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
             end
-            if state == "planning" and job.entryWalkPreview then
-                self:UpdateWalkingPreview(job.entryWalkPreview, job)
+            departurePreview = job.entryWalkPreview or job.localDeparturePreview
+            if state == "planning" and departurePreview then
+                self:UpdateWalkingPreview(departurePreview, job)
                 if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
             elseif state == "planning" and job.phase == "transport" then
                 self:UpdateWalkingPreview(job.walkingPreview, job)

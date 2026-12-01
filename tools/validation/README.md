@@ -101,7 +101,7 @@ manifest are regenerated, and new captures identify revision 2026-10-30.1.
 Embedded third-party libraries and SavedVariables formats are unchanged.
 
 Navigation was already cooperative and cached. Running
-`python tools/validation/benchmark_navigation.py --runs 3` with Lua 5.1 on the
+`python tools/validation/benchmark_navigation.py --runs 3` from Route-generator with Lua 5.1 on the
 audit host gave these observations (milliseconds, three runs per scenario):
 
 | Scenario                | Median total work | 95th percentile slice | Maximum slice |
@@ -1097,7 +1097,7 @@ Local Lua 5.1 benchmarks (not in-game CPU/FPS measurements):
 The dense scenario performs the same 4,818 search operations and returns the same
 route. Paused-GC figures measure temporary allocation volume, not retained addon
 memory. Catalogue timings exclude the later resolution of selected labels;
-`benchmark_navigation.py --scenario catalog` reports eager and deferred variants
+The Route-generator benchmark (`--scenario catalog`) reports eager and deferred variants
 side by side. Timings vary with the host; regression tests use bounded work and
 query counts instead of timing thresholds. No WoW API, event or secure-action
 call signature changes in this optimization.

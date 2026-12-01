@@ -168,3 +168,23 @@ do
     blocked.x = 3 * F.cellSize - 3
     assert(departure(F.map({wall = true, disconnected = true}), 8, blocked, F.point(6, 1, 0), false) == "no_path")
 end
+
+-- A local preview for a distant pin must stay on the observed side of a
+-- geographic boundary and fail closed at a disconnected wall.
+do
+    local from, pin = F.point(2, 1, 0), F.point(6, 1, 0)
+    from.x, from.uiMapID, from.indoors, pin.uiMapID = 3 * F.cellSize - 3, 1, false, 2
+    local function preview(map, revision, mapped)
+        local walker, instance = F.provider(lib, map, revision)
+        instance.config = {}
+        function instance:CanWalk(a, b) return a.uiMapID == b.uiMapID end
+        function instance:GetRemappedMapID() return mapped end
+        return F.finish(walker:CreateDepartureJob(from, pin, {}))
+    end
+    local state, path = preview(F.map(), 9, 1)
+    assert(state == "ready" and #path >= 2)
+    F.near(path[1].x, from.x)
+    F.near(path[#path].x, from.x + 28)
+    assert(preview(F.map(), 10, 2) == "unavailable")
+    assert(preview(F.map({wall = true, disconnected = true}), 11, 1) == "unavailable")
+end

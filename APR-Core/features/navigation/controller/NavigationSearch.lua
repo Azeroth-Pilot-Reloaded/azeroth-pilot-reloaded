@@ -459,6 +459,8 @@ function nav:Update(context)
         end
     end
     self.search = APR.NavigationPlanner:Create({
+        nearbyGuideWalk = data.profile == "forever" and preferLocal and not step._service
+            and distance <= Constants.LOCAL_WALK_YARDS,
         -- Ordinary travel compares elapsed time across every available action.
         -- Access-only routing intentionally prefers a physical entrance and
         -- must be reserved for the steps that explain or unlock that entrance.
@@ -494,6 +496,7 @@ function nav:Update(context)
             and not deferDirect and not borderedJourney,
         previewEntryWalk = not compareTravelPreview and not compareFlightRoutes and (separatedTravel
             or data.profile == "retail" and step._mapWaypoint and deferDirect and start.uiMapID ~= goal.uiMapID
+            or data.profile == "forever" and distantMapWaypoint and borderedJourney and sameWalkingArea
             or data.profile == "forever" and step.serviceWaypoint == true and not sameWalkingArea),
         previewAccess = (intercontinental or compareIndoorTravel or separatedTravel and walkingProvider ~= nil)
             and not compareFlightRoutes and not keepPath and not keepDirect,
@@ -501,14 +504,22 @@ function nav:Update(context)
         directWalkingLegs = compareFlightRoutes,
         previewBuildingExit = start.indoors == true and not keepPath and not keepDirect
             and not waypointLeg and not waypointResume and not step._navigationUnlock,
+        previewLocalDeparture = data.profile == "forever" and distantMapWaypoint and borderedJourney
+            and sameWalkingArea and start.indoors == false and not keepPath and not keepDirect
+            and not waypointLeg and not waypointResume and not step._navigationUnlock,
         previewSameWorldTransit = previewTransit,
         walkingBorders = borderedJourney,
         waypointLeg = waypointLeg,
         waypointResume = waypointResume,
         sameWaypointConnection = SameWaypointConnection,
         planWaypointLanding = step._mapWaypoint == true and start.instanceID ~= goal.instanceID,
-        allowIncumbent = data.profile == "retail" and (step._mapWaypoint == true or intercontinental) and terrainNavigation
-            and not waypointLeg and not waypointResume,
+        -- Guide a distant Forever pin through verified crossings while the
+        -- full search continues comparing the measured walking times.
+        allowIncumbent = not waypointLeg and not waypointResume and (
+            coveredRetail and (step._mapWaypoint == true or intercontinental)
+            or data.profile == "forever" and walkingProvider ~= nil and distantMapWaypoint
+                and start.instanceID == goal.instanceID
+        ),
         progressiveTravel = data.profile == "forever"
             and (start.instanceID ~= goal.instanceID or distantMapWaypoint or borderedJourney)
             and (not step._service or step._mapWaypoint)

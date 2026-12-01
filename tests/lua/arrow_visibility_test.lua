@@ -211,7 +211,7 @@ gameVersion = "retail"
 verifyNavigation()
 gameVersion = "forever"
 
--- A same-world authored coordinate is a bearing while exact routing is pending.
+-- An unverified quest coordinate behind a wall cannot replace the corridor.
 do
     step.NoArrow, step.Waypoint = nil, 123
     step.Coord.mapID = 1411
@@ -222,13 +222,13 @@ do
     local previous = advanced
     APR.navigation.state = "planning"
     refresh()
-    assert(frame:IsShown() and arrow.x == step.Coord.x and arrow.y == step.Coord.y)
+    assert(not frame:IsShown() and not arrow.Active)
 
     APR.navigation.state = "no_path"
     refresh()
     playerX = step.Coord.x + 2
     tick()
-    assert(frame:IsShown() and advanced == previous, "A failed route keeps its bearing without completing the waypoint")
+    assert(not frame:IsShown() and advanced == previous, "A failed route cannot guide or complete the waypoint")
 
     instanceID = 1
     tick()

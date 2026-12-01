@@ -197,6 +197,30 @@ do
     result = complete(job)
     assert(result.totalSeconds == 3 and result.segments[1].id == "shortcut" and attempts == 2 and cancelled == 1,
         "Deferring the only connected walk must retry it without reporting missing data")
+
+    -- A distant walking gate can also have a slow approach. Without a
+    -- usable departure it must still yield to another fully verified option.
+    local gate = { instanceID = 1, region = "departure", uiMapID = 1, x = 1, y = 0 }
+    goal = { instanceID = 1, region = "departure", uiMapID = 2, x = 3, y = 0 }
+    start.uiMapID = 1
+    local gateEdges = {
+        { id = "gate", kind = "walk", from = gate, to = goal, mandatory = true, seconds = 1 },
+        { id = "detour", kind = "portal", from = start, to = goal, seconds = 10 },
+    }
+    attempts, cancelled = 0, 0
+    job = engine:CreateSearch({
+        start = start, goal = goal, edges = gateEdges, walkingProvider = provider,
+        canWalk = function(a, b) return a.uiMapID == b.uiMapID end,
+        walkSpeed = 1, walkingSpeedCeiling = 1, allowIncumbent = true,
+        batchTerrainWork = true, previewEntryWalk = true,
+    })
+    for _ = 1, 200 do
+        job:Step(4096, 1)
+        if job.incumbent or job.status ~= "planning" then break end
+    end
+    assert(cancelled == 1 and not job.entryWalkPreview and job.incumbent
+        and job.incumbent.segments[1].id == "detour",
+        "An unproved approach must leave the verified alternative available")
 end
 
 -- Compare with exhaustive feasible simple paths, including walking, portals,

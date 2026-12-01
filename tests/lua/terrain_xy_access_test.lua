@@ -336,6 +336,48 @@ assert(route(source, target, {}) == "unavailable")
 
 local revision = 14
 do
+    local galleryVertices = {}
+    for _, z in ipairs({0, 4}) do
+        galleryVertices[#galleryVertices+1] = double(0) .. double(0) .. double(z)
+        galleryVertices[#galleryVertices+1] = double(300) .. double(0) .. double(z)
+        galleryVertices[#galleryVertices+1] = double(0) .. double(12) .. double(z)
+    end
+    local function gallery(first, last, stair)
+        local columns = {}
+        for x = first, last do
+            for floorIndex, z in ipairs({0, 4}) do
+                local ordinal = floorIndex - 1
+                local edges = x < last and string.char(0, ordinal) or ""
+                if stair and x == 2 and ordinal == 0 then edges = edges .. string.char(0, 1) end
+                columns[#columns+1] = little(x, 2) .. little(1, 2) .. double(z) .. string.char(ordinal)
+                    .. little(#edges / 2, 2) .. edges
+            end
+        end
+        return "SFC1" .. little(first, 2) .. little(0, 2) .. little(last, 2) .. little(2, 2)
+            .. little(#columns, 4) .. little(#galleryVertices, 4) .. little(#faces, 4)
+            .. table.concat(columns) .. table.concat(galleryVertices) .. table.concat(faces)
+    end
+    for _, stair in ipairs({false, true}) do
+        local left, right = gallery(1, 4, stair), gallery(5, 250, false)
+        local halls = F.map({class="E"})
+        halls.surface = {"SFA1" .. little(2,4) .. little(#left,4) .. left .. little(#right,4) .. right}
+        revision = revision + 1
+        F.provider(lib, halls, revision)
+        local job = provider:CreatePathJob(source, {instanceID=900, x=7.8, y=1.1},
+            {walkingGoalXY=true, clock=function() return 0 end})
+        -- The gallery continues far past the goal. Checking the other floor
+        -- from its landing keeps the unrelated eastern corridor out of the search.
+        local state, result = job:Step(20, 1)
+        if stair then
+            assert(state == "unavailable" and result.unresolvedTo,
+                "A one-way stair in the other window makes both destination floors reachable")
+        else
+            assert(state == "ready" and result.path[#result.path].z == 0,
+                "An isolated roof allows guidance across windows to the unique reachable floor")
+        end
+    end
+end
+do
     -- The coarse cell omits both levels above its base. In the detailed
     -- geometry the intermediate model floor is still a possible departure.
     local roof = double(0) .. double(0) .. double(8)
@@ -361,21 +403,23 @@ do
     assert(route(unknown, floorGoal, {}) == "ready", "A native height still identifies the correct storey")
 end
 
-local halfNodes = {}
-for ix = 2, 16 do
-    local edge = ix < 16 and string.char(0, 0) or ""
-    halfNodes[#halfNodes+1] = little(ix, 4) .. little(3, 4) .. double(0)
-        .. string.char(0) .. little(#edge/2, 2) .. edge
+for _, resolution in ipairs({2, 4}) do
+    local samples = {}
+    for ix = resolution, 8*resolution do
+        local edge = ix < 8*resolution and string.char(0, 0) or ""
+        samples[#samples+1] = little(ix, 4) .. little(1.5*resolution, 4) .. double(0)
+            .. string.char(0) .. little(#edge/2, 2) .. edge
+    end
+    local sampled = "SFC"..resolution .. window:sub(5,12) .. little(#samples, 4) .. window:sub(17,24)
+        .. table.concat(samples) .. table.concat(vertices) .. table.concat(faces)
+    fineMap.surface[1] = "SFA1" .. little(1,4) .. little(#sampled,4) .. sampled
+    revision = revision + 1
+    F.provider(lib, fineMap, revision)
+    target.z = 0
+    state, routeXY = route(source, target, {})
+    assert(state == "ready" and #routeXY.path == 2, "Fine samples simplify to a single certified chord")
+    assert(proof(routeXY.path[1],routeXY.path[2]) == "ready")
 end
-local halfWindow = "SFC2" .. window:sub(5,12) .. little(#halfNodes, 4) .. window:sub(17,24)
-    .. table.concat(halfNodes) .. table.concat(vertices) .. table.concat(faces)
-fineMap.surface[1] = "SFA1" .. little(1,4) .. little(#halfWindow,4) .. halfWindow
-revision = revision + 1
-F.provider(lib, fineMap, revision)
-target.z = 0
-state, routeXY = route(source, target, {})
-assert(state == "ready" and #routeXY.path == 2, "Half-yard samples simplify to a single certified chord")
-assert(proof(routeXY.path[1],routeXY.path[2]) == "ready")
 
 for name, width in pairs({subclearance = 51, support = 21}) do
     local records = {}

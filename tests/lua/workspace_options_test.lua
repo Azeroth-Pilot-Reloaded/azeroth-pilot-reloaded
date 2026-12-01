@@ -102,6 +102,7 @@ local expectedOrder = {
     "group_Current_Step",
     "group_FillersFrame",
     "group_quest_order_list_step",
+    "navigation",
     "group_Arrow",
     "group_map_minimap",
     "group_AFK",
@@ -118,7 +119,7 @@ for index, id in ipairs(expectedOrder) do
     assert(sections[index].id == id, "Unexpected category order at " .. index)
 end
 local expectedViews = {
-    automation = { "main", "subgroup_waypoints", "group_gossip_automation", "group_reward_automation" },
+    automation = { "main", "group_gossip_automation", "group_reward_automation" },
     group_Current_Step = { "subgroup_CurrentStep", "placement", "currentStepTextAppearance" },
     group_quest_order_list_step = { "subgroup_QuestOrderList", "questOrderListTextAppearance" },
     group_Arrow = { "subgroup_Arrow", "arrowTextAppearance" },
@@ -174,7 +175,7 @@ APR.settings.profile.fillersFrameSnapToCurrentStep = true
 assert(fillerReset.disabled(), "An attached filler cannot have its position reset")
 APR.settings.profile.fillersFrameSnapToCurrentStep = false
 assert(not fillerReset.disabled(), "A detached filler can have its position reset")
-assert(not categories.general and not categories.tracking and not categories.navigation and not categories.progression)
+assert(not categories.general and not categories.tracking and not categories.progression)
 local combined = panels.automation.main.options.args
 local automation = combined.quests.args
 assert(
@@ -448,7 +449,10 @@ automation.autoAccept.set({ "autoAccept" }, true)
 assert(APR.settings.profile.autoAccept and APR.settings.profile.autoAcceptQuestRoute == false)
 automation.autoAcceptQuestRoute.set({ "autoAcceptQuestRoute" }, true)
 assert(APR.settings.profile.autoAcceptQuestRoute and APR.settings.profile.autoAccept == false)
-local waypoints = panels.automation.subgroup_waypoints.options.args
+local waypoints = panels.navigation.general.options.args
+assert(waypoints.useTerrainNavigation.order < waypoints.autoSkipAllWaypoints.order
+    and waypoints.autoSkipAllWaypoints.order < waypoints.autoSkipWaypointsFly.order,
+    "Terrain navigation comes first, followed by both waypoint preferences")
 local waypointRefreshes = 0
 local previousEvent = APR.event
 APR.event = {
@@ -471,8 +475,8 @@ assert(
     "Building the views cannot mutate the native schema"
 )
 assert(
-    APR.settings.optionsTable.args.group_Advanced_Automation.args.subgroup_waypoints,
-    "Moving automation cannot remove it from the native options schema"
+    APR.settings.optionsTable.args.navigation.args.autoSkipAllWaypoints,
+    "The native navigation category retains the waypoint controls"
 )
 print(
     "Workspace options: " .. count .. " settings/actions retained; original mutual exclusions and definitions preserved"
@@ -540,8 +544,11 @@ panel:Select("group_FillersFrame")
 assert(panel.selected == "group_FillersFrame" and not testButton:IsShown())
 panel:Select("group_Arrow")
 assert(panel.selected == "group_Arrow" and panel.view.id == "subgroup_Arrow")
+panel:Select("navigation")
+assert(opened:find("/navigation/general$") and not panel.viewTabs[1]:IsShown(),
+    "Selecting Navigation opens its controls directly without a tab bar")
 panel:Select("automation")
-panel:SelectView("subgroup_waypoints")
+panel:SelectView("group_gossip_automation")
 panel:Select("group_map_minimap")
 assert(
     panel.selected == "group_map_minimap" and #panel.section.views == 3,
@@ -549,7 +556,7 @@ assert(
 )
 panel:SelectView("group_minimap")
 panel:Select("automation")
-assert(panel.view.id == "subgroup_waypoints")
+assert(panel.view.id == "group_gossip_automation")
 panel:Select("group_map_minimap")
 assert(panel.view.id == "group_minimap")
 panel:Select("appearance")
@@ -764,7 +771,7 @@ local section = {
 panel.sections[#panel.sections + 1] = section
 panel.navigation:SetItems(panel.sections)
 panel.frame.scripts.OnShow()
-panel:Select("automation", "subgroup_waypoints")
+panel:Select("navigation")
 -- The native EditBox fires OnTextChanged for both typed and programmatically cleared text.
 local edit, setText = panel.searchBox, panel.searchBox.SetText
 function edit:SetText(text)
@@ -780,7 +787,7 @@ assert(panel.resultList:GetCount() == 2 and panel.resultList:GetItem(1).name == 
 edit:SetText("quartz")
 assert(panel.resultList:GetCount() == 0 and panel.noResults:IsShown())
 edit:SetText("  ")
-assert(panel.content:IsShown() and not panel.searchResults:IsShown() and panel.view.id == "subgroup_waypoints")
+assert(panel.content:IsShown() and not panel.searchResults:IsShown() and panel.selected == "navigation" and panel.view.id == "general")
 hidden = false
 edit:SetText("quartz")
 assert(panel.resultList:GetCount() == 1 and panel.resultList:GetItem(1).name == "Quartz dormant")
@@ -827,3 +834,35 @@ assert(panel.selected == "group_Arrow" and edit:GetText() == "" and not panel.se
 edit:SetText("halo")
 panel.frame.scripts.OnHide()
 assert(edit:GetText() == "" and not panel.resultHighlight:IsShown())
+
+-- A graph registered for this client enables the control, even when the
+-- player has chosen classic navigation. Another library consumer stays independent.
+local graphOption = APR.settings.optionsTable.args.navigation.args.useTerrainNavigation
+local settings = APR.settings
+local terrain = dofile("tests/lua/terrain_runtime_fixture.lua")
+for _, client in ipairs({ "retail", "forever" }) do
+    local fixture = dofile("tests/lua/navigation_fixture.lua")
+    fixture.profile = client
+    local data = fixture:Load({})
+    APR.settings = settings
+    settings.profile.useTerrainNavigation = true
+    local lib = LibStub("LibAPRNavigation-1.0")
+    assert(graphOption.disabled() and not graphOption.get())
+    local version, build = GetBuildInfo()
+    assert(lib:MatchesGeneratedTerrain(client, version .. "." .. build))
+    lib:RegisterTerrainData(client, 900, terrain.map())
+    local independent = lib:New({profile = client, environment = {}})
+    function lib.Instance:HasDeferredTerrainImports(world) return world == 900 end
+    assert(not graphOption.disabled() and graphOption.get())
+    function APR:NewModule() return {} end
+    dofile("APR-Core/features/navigation/Navigation.lua")
+    dofile("APR-Core/features/navigation/Services.lua")
+    function APR:InvalidatePlayerZoneCache() end
+    graphOption.set(nil, false)
+    assert(settings.profile.useTerrainNavigation == false and not graphOption.disabled() and not graphOption.get())
+    assert(data:GetWalkingProvider() == nil and independent:GetWalkingProvider():HasMap(900))
+    assert(not data:HasDeferredTerrainImports(900) and independent:HasDeferredTerrainImports(900))
+    graphOption.set(nil, true)
+    assert(settings.profile.useTerrainNavigation and graphOption.get() and data:GetWalkingProvider():HasMap(900))
+    assert(data:HasDeferredTerrainImports(900))
+end

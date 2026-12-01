@@ -6,26 +6,10 @@ import re
 import unittest
 from xml.etree import ElementTree
 
-from tools.terrain_ui.catalog import select, with_world_scopes
-
 LIBRARY = Path(__file__).resolve().parents[2] / "APR-Core/libs/LibAPRNavigation-1.0"
 
 
 class TerrainCatalogTests(unittest.TestCase):
-    def test_map_id_can_select_one_world_inside_a_geographic_group(self):
-        data = {
-            "worlds": {"501": {"id": 501, "name": {"en": "First map"}},
-                       "502": {"id": 502, "name": {"en": "Second map"}}},
-            "tree": [{"id": "ui:120", "name": {"en": "Continent"},
-                      "zones": [{"id": "122", "name": {"en": "Shared zone"}, "worlds": [501, 502]}]},
-                     {"id": "world:502", "name": {"en": "Second map"}, "world": 502, "zones": []}],
-        }
-        extended = with_world_scopes(data)
-        self.assertEqual(select(extended, {"continent": "map:501"})[:2], ([501], [{"en": "First map"}]))
-        self.assertEqual(select(extended, {"continent": "ui:120"})[0], [501, 502])
-        self.assertEqual(select(extended, {"continent": "world:502"})[0], [502])
-        self.assertEqual(len(extended["tree"]), len(data["tree"]) + 1)
-
     def test_generated_catalogues_publish_complete_packs_in_load_order(self):
         for index in (LIBRARY / "Data").glob("*/Terrain/Terrain.xml"):
             profile = index.parent.parent.name

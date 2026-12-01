@@ -1673,3 +1673,31 @@ t.nav:EndWorldLoading("PLAYER_ENTERING_WORLD")
 t:Drain()
 assert(not t.nav:IsNavigating() and #t.walks == 3 and APR.Services:GetStep().target == t.goal,
     "Reload never reuses a transport that disappeared from the live catalogue")
+
+t = waypointFixture()
+local graph = APR.NavigationData:GetWalkingProvider()
+function APR.NavigationData:HasTerrainData() return true end
+function APR.NavigationData:GetWalkingProvider()
+    if self.useTerrainNavigation ~= false then return graph end
+end
+function APR:InvalidatePlayerZoneCache() self.navigationGeometryRevision = (self.navigationGeometryRevision or 0) + 1 end
+t.holdArrival = true
+assert(APR.Services:StartWaypoint(t.goal))
+while #t.walks < 2 do t:Tick() end
+local oldTimer = assert(t.nav._searchTimer)
+APR.settings.profile.useTerrainNavigation = false
+t.nav:RefreshTerrainNavigation()
+oldTimer.callback()
+t:Drain()
+assert(#t.walks == 2 and APR.Services:GetStep().target == t.goal)
+local foundCrossing
+for _, leg in ipairs(t.nav.queue) do
+    assert(not leg.path, "Classic navigation must discard the previous walking corridor")
+    if leg.connectionID == "test-crossing" then foundCrossing = true end
+end
+assert(foundCrossing, "Classic navigation still uses the transport catalogue")
+t.holdArrival = false
+APR.settings.profile.useTerrainNavigation = true
+t.nav:RefreshTerrainNavigation()
+t:Drain()
+assert(#t.walks > 2 and t.nav:GetActiveStep().path and APR.Services:GetStep().target == t.goal)

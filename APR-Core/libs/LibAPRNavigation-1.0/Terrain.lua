@@ -2,7 +2,9 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
 local Runtime = Lib._TerrainNamespace
 Lib._TerrainNamespace = nil
-if not Runtime or not Lib:BeginModule("Terrain", 31) then return end
+if not Runtime or not Lib:BeginModule("Terrain", 37) then return end
+if Runtime.VisitBuildings then Lib.buildingCollision = {worlds={}, meshes={}} end
+Lib.guideTerrainVersion = 1
 local Grid = Runtime.PathGrid
 local Work = Runtime.Work
 local maps, providers = {}, setmetatable({}, { __mode = "kv" })
@@ -51,8 +53,11 @@ function Lib:RegisterTerrainData(profile, mapID, data, revision, generated)
     if not Finite(revision) or type(data) ~= "table" then return end
     generated = generated == true
     local previous = maps[mapID]
-    if previous and (previous.generated and not generated
-        or (previous.generated == generated and previous.revision >= revision)) then return end
+    if previous then
+        if previous.generated and not generated then return end
+        if previous.generated == generated and (previous.revision > revision or
+            (previous.revision == revision and not (previous.data.partialTerrain and not data.partialTerrain))) then return end
+    end
     -- Catalogue declarations contain immutable packed strings. The mutable field
     -- tables belong only to this runtime, never to the registering addon/global.
     local ok, private = pcall(Lib.Copy, data)
@@ -86,6 +91,7 @@ end
 
 local function Whole(data)
     if not Metadata(data) then return false end
+    if data.partialTerrain and (type(data.packed) ~= "table" or type(data.packed.grid) ~= "table") then return false end
     if data.partitionSchema then return Runtime.ValidPartition and Runtime.ValidPartition(data) or false end
     if data.counts then
         if type(data.counts) ~= "table" or type(data.packed) ~= "table" then return false end
@@ -573,6 +579,16 @@ local function Corridor(job, from, to)
     return shared
 end
 
+local function ClearsBuildings(map,points)
+    if not points or not Lib.buildingCollision or not Lib.buildingCollision.worlds[map] then return true end
+    for i=2,#points do
+        Work()
+        local a,b=points[i-1],points[i]
+        if Runtime.BuildingClear(map,a.x,a.y,a.z,b.x,b.y,b.z,true)~=true then return false end
+    end
+    return true
+end
+
 local function ExactRoute(job, from, target, refusedApproachAnchors)
     local destinations = job.context.serviceTargets
     local serviceTarget = job.context.serviceWalking and (not destinations or destinations[target])
@@ -670,6 +686,14 @@ local function ExactRoute(job, from, target, refusedApproachAnchors)
             points, reason, refusal = Runtime.Route(request)
             local fields = st.data.packed or st.data
             if reason == "unreachable" and (fields.clearance or fields.support or fields.surface) then refusal = nil end
+        end
+        if not ClearsBuildings(map,points) then
+            points,reason,refusal=nil,"unverified",nil
+            if geometryVerified and Endpoint(st,start) and Endpoint(st,goal) then
+                points,reason,refusal=Runtime.Route(request)
+                if not ClearsBuildings(map,points) then points,reason,refusal=nil,"unverified",nil end
+            end
+            geometryVerified=false
         end
         request.originTree, request.rejected, request.preview, request.resolveEndpoint = nil, nil, nil, nil
         request.refusedApproachAnchors = nil
@@ -1755,6 +1779,46 @@ end
 
 function Provider:CreatePathJob(from, to, context)
     return NewJob(self.owner, from, to, nil, context)
+end
+
+-- A remote pin can need a turn within the first few yards. Prove a short
+-- approach in the departure zone while the world itinerary is still unknown.
+local departureLookahead = 28
+function Provider:CreateDepartureJob(from, to, context)
+    local job = NewJob(self.owner, from, to, nil, context)
+    job.co = coroutine.create(function()
+        local owner = job.owner
+        if not Position(from) or not Position(to) or from.indoors ~= false
+            or from.instanceID ~= to.instanceID or not owner.GetRemappedMapID then return "unavailable" end
+        local dx, dy = to.x - from.x, to.y - from.y
+        local distance = math.sqrt(dx * dx + dy * dy)
+        if distance <= departureLookahead then return "unavailable" end
+        job.context.faction = job.context.faction or WalkingFaction(owner)
+        job.phase = SelectPhase(owner, from, job.context.faction)
+        job.walkMap = TerrainMap(from, job.phase)
+        local target = Copy(from)
+        local fraction = departureLookahead / distance
+        target.x, target.y, target.z = from.x + dx * fraction, from.y + dy * fraction, nil
+        if owner:GetRemappedMapID(from.uiMapID, from.instanceID, target.x, target.y) ~= from.uiMapID
+            or not SameApproachAccess(job, from, from, target) then return "unavailable" end
+        job.context.quick, job.context.walkingGoal = true, target
+        local status, result = ExactRoute(job, from, target)
+        if status ~= "ready" or result.yards > 2 * departureLookahead then return "unavailable" end
+        local prefix = { result.path[1] }
+        local costs = Runtime.FactionCostContext(Grid.State(job.walkMap), job.context.faction, true)
+        for i = 2, #result.path do
+            Work()
+            local point = result.path[i]
+            if owner:GetRemappedMapID(from.uiMapID, from.instanceID, point.x, point.y, point.z) ~= from.uiMapID
+                or not SameApproachAccess(job, from, from, point)
+                or costs and Runtime.HostileFraction(costs, prefix[#prefix], point) > 0 then break end
+            prefix[#prefix + 1] = point
+            if (point.x - from.x)^2 + (point.y - from.y)^2 >= 12^2 then break end
+        end
+        if #prefix >= 2 then return "ready", prefix end
+        return "unavailable"
+    end)
+    return job
 end
 
 local function SharedExitApproach(job, st, map, from, route)

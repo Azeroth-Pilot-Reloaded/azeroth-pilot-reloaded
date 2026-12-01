@@ -20,6 +20,91 @@ local function integer(s, p, width)
     return pair * 64 + digits[c]
 end
 
+-- Guide packs group the digits of the existing wire records into columns.
+-- Expand only a requested page. The ordinary graph and floor readers remain
+-- responsible for interpreting its directed edges and height semantics.
+local function guideRecords(bytes, name, width)
+    local out, chunks = {}, {}
+    local function emit(value, size)
+        local low = value % 64 + 1
+        if size == 1 then
+            out[#out + 1] = alphabet:sub(low, low)
+        else
+            local mid = floor(value / 64) % 64 + 1
+            if size == 2 then
+                out[#out + 1] = string.char(alphabet:byte(mid), alphabet:byte(low))
+            else
+                out[#out + 1] = string.char(alphabet:byte(floor(value / 4096) + 1), alphabet:byte(mid), alphabet:byte(low))
+            end
+        end
+        if #out == 2048 then
+            chunks[#chunks + 1] = table.concat(out)
+            out = {}
+        end
+    end
+    if name == "graph" then
+        local nodes = integer(bytes, 1, 2)
+        local start = 3 + nodes * 7
+        local edges = (#bytes - start + 1) / 14
+        assert(edges >= 0 and edges % 1 == 0, "invalid guide graph")
+        out[1] = bytes:sub(1, 2)
+        for i = 0, nodes - 1 do
+            work()
+            for col = 0, 6 do emit(bytes:byte(3 + col * nodes + i), 1) end
+        end
+        for i = 0, edges - 1 do
+            work()
+            for col = 0, 13 do
+                local v = bytes:byte(start + col * edges + i)
+                if col >= 6 and col < 12 then
+                    v = (v + bytes:byte(start + (3 + col % 3) * edges + i)) % 64
+                end
+                emit(v, 1)
+            end
+        end
+    else
+        assert(name == "floor" and #bytes >= 12, "invalid guide field")
+        local function little(pos, stride, count)
+            local value = 0
+            for i = count - 1, 0, -1 do value = value * 256 + bytes:byte(pos + i * stride) end
+            return value
+        end
+        local cells, layers, links = little(1, 1, 4), little(5, 1, 4), little(9, 1, 4)
+        assert(#bytes == 12 + 4*cells + 5*layers + 5*links, "invalid guide floors")
+        local floors = 13 + 4*cells
+        local previous, heights, row = 0, {}, 0
+        emit(cells, 3)
+        for i = 0, cells - 1 do
+            work()
+            previous = (previous + little(13 + i, cells, 3)) % 262144
+            emit(previous, 3)
+            local count = bytes:byte(13 + 3*cells + i)
+            emit(count, 1)
+            for layer = 1, count do
+                work()
+                emit(bytes:byte(floors + row), 1)
+                heights[layer] = ((heights[layer] or 0) + little(floors + layers + row, layers, 3)) % (64^width)
+                emit(heights[layer], width)
+                emit(bytes:byte(floors + 4*layers + row), 2)
+                row = row + 1
+            end
+        end
+        assert(row == layers, "invalid guide layer count")
+        emit(links, 3)
+        local start = floors + 5*layers
+        previous = 0
+        for i = 0, links - 1 do
+            work()
+            previous = (previous + little(start + i, links, 3)) % 262144
+            emit(previous, 3)
+            emit(bytes:byte(start + 3*links + i), 1)
+            emit(bytes:byte(start + 4*links + i), 1)
+        end
+    end
+    chunks[#chunks + 1] = table.concat(out)
+    return table.concat(chunks)
+end
+
 local function field(st, name, k)
     local data = st.data
     if data.partitionSchema and not runtime.EnsureTerrainPage(data, k + 1) then return nil end
@@ -38,7 +123,9 @@ local function field(st, name, k)
         assert(type(chunk) == "string" and #chunk <= 16384, "invalid terrain block")
         chunks[i] = chunk
     end
-    return table.concat(chunks)
+    local bytes = table.concat(chunks)
+    if blocks[0] then return guideRecords(bytes, name, data.heightDigits or 2) end
+    return bytes
 end
 
 local states, stamp, residency
@@ -53,6 +140,7 @@ function G.State(id)
     if not data then return end
     local tile = 1600 / 3
     local st = {
+        id = id,
         data = data,
         c = data.cells,
         unit = tile / data.cells,
@@ -138,7 +226,7 @@ local function double(s, p)
 end
 
 local function columnKey(x, y)
-    return (2*x + 65536) * 131072 + 2*y + 65536
+    return (4*x + 131072) * 262144 + 4*y + 131072
 end
 G.columnKey = columnKey
 
@@ -205,9 +293,9 @@ function G.canonicalNode(st,page,cell,layer)
     return n
 end
 
-local function halfCoordinate(s,p)
+local function signed32(s,p)
     local value=uint32(s,p)
-    return (value>=2147483648 and value-4294967296 or value)/2
+    return value>=2147483648 and value-4294967296 or value
 end
 
 local slopeLimitSquared = math.tan(math.rad(50))^2
@@ -226,18 +314,26 @@ function G.prepareFace(page,f)
     local nx,ny,nz=v*W-w*V,w*U-u*W,u*V-v*U
     f.nx,f.ny,f.nz=nx,ny,nz
     f.steep=nx*nx+ny*ny>slopeLimitSquared*nz*nz
+    if f.sourceSteep~=nil then f.steep=f.sourceSteep
+    elseif f.tilted then
+        -- Bound the error on the cross product of the two rounded edges.
+        local e=2*f.rounding
+        local error=e*(math.sqrt(u*u+v*v+w*w)+math.sqrt(U*U+V*V+W*W)+e)
+        f.steep=math.sqrt(nx*nx+ny*ny)+error>math.sqrt(slopeLimitSquared)*math.max(0,math.abs(nz)-error)
+    end
     f.low,f.high=math.min(a[3],b[3],c[3]),math.max(a[3],b[3],c[3])
     f.xmin,f.xmax=math.min(a[1],b[1],c[1]),math.max(a[1],b[1],c[1])
     f.ymin,f.ymax=math.min(a[2],b[2],c[2]),math.max(a[2],b[2],c[2])
 end
 
+local surfaceSteps = { SFC1=1, SFC2=.5, SFC4=.25 }
 local function readWindow(st, key, s)
     local format=s:sub(1,4)
-    assert(format=="SFC1" or format=="SFC2", "unsupported terrain surface")
-    local width=format=="SFC2" and 4 or 2
-    local coordinate=width==4 and halfCoordinate or int16
+    local step=assert(surfaceSteps[format], "unsupported terrain surface")
+    local width=step==1 and 2 or 4
+    local coordinate=width==4 and signed32 or int16
     local page = {xmin=int16(s,5), ymin=int16(s,7), xmax=int16(s,9), ymax=int16(s,11),
-        columns={}, bins={}, step=2/width,bytes=s}
+        columns={}, bins={}, step=step,bytes=s}
     -- The format and bounds identify the same window across tile extracts.
     -- Two resolutions covering the same coordinates can have different arcs.
     local windowID = s:sub(1,12)
@@ -246,7 +342,7 @@ local function readWindow(st, key, s)
     assert(page.xmin <= page.xmax and page.ymin <= page.ymax and n*(2*width+11) + nv*24 + nf*13 <= #s-24)
     for i = 1, n do
         work()
-        local x,y = coordinate(s,at),coordinate(s,at+width)
+        local x,y = coordinate(s,at)*step,coordinate(s,at+width)*step
         at=at+2*width
         local h, ord, count = double(s,at), s:byte(at+8), uint16(s,at+9)
         assert(x >= page.xmin and x <= page.xmax and y >= page.ymin and y <= page.ymax
@@ -306,10 +402,9 @@ local function readSurface(st, key)
         assert(size >= 24 and at+3+size <= #bytes, "invalid terrain window length")
         local start = at + 4
         local format = bytes:sub(start, start + 3)
-        assert(format == "SFC1" or format == "SFC2", "unsupported terrain surface")
+        local step = assert(surfaceSteps[format], "unsupported terrain surface")
         local n, nv, nf = uint32(bytes,start+12), uint32(bytes,start+16), uint32(bytes,start+20)
-        local step = format == "SFC2" and .5 or 1
-        assert(n * (step == .5 and 19 or 15) + nv * 24 + nf * 13 <= size - 24, "invalid terrain surface size")
+        assert(n * (step == 1 and 15 or 19) + nv * 24 + nf * 13 <= size - 24, "invalid terrain surface size")
         local window = {xmin=int16(bytes,start+4), ymin=int16(bytes,start+6),
             xmax=int16(bytes,start+8), ymax=int16(bytes,start+10), step=step,
             bytes=bytes, first=start, last=start+size-1}
@@ -481,7 +576,7 @@ local function readGrid(st, k, topologyOnly)
     local c = st.c
     local bits, n = runs(grid, c * c)
     assert(n == c * c, "short terrain grid")
-    local t = { bits = bits, z = {}, layers = {}, steps = {}, links = {}, cell = {} }
+    local t = { key = k, bits = bits, z = {}, layers = {}, steps = {}, links = {}, cell = {} }
     local heightWidth = st.data.heightDigits or 2
     local heightBias = heightWidth == 3 and 131072 or 2048
     heights(t, assert(field(st, "height", k)), c, st.data.zstep, heightWidth, heightBias)

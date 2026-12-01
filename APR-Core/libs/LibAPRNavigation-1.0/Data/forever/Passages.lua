@@ -991,6 +991,46 @@ AddPassageChain(catalogue.connections, "passage-stormwind-canal-bridge-ramp", {
     World(0, 1453, -8764.266, 618.667, 98.982, true),
     World(0, 1453, -8762.399, 635.733, 103.515),
 }, 4, nil, tramGroup)
+
+-- The Sanctum portal lands at the top of the tower's spiral stairs. Connect
+-- that landing to the street using the stairs and ramp from the 71139 terrain.
+AddPassageChain(catalogue.connections, "passage-stormwind-wizards-sanctum-ramp", {
+    World(0, 1453, -9014.94, 873.326, 148.616),
+    World(0, 1453, -9012, 870, 148.402, true),
+    World(0, 1453, -9010, 868.5, 146.759, true),
+    World(0, 1453, -9008, 867.5, 145.258, true),
+    World(0, 1453, -9006, 868, 143.969, true),
+    World(0, 1453, -9004, 870, 141.983, true),
+    World(0, 1453, -9003.5, 872, 140.601, true),
+    World(0, 1453, -9004, 874, 139.197, true),
+    World(0, 1453, -9005.5, 876, 137.463, true),
+    World(0, 1453, -9008.5, 876.5, 135.495, true),
+    World(0, 1453, -9010.5, 874.5, 133.553, true),
+    World(0, 1453, -9011.5, 872.5, 131.855, true),
+    World(0, 1453, -9011, 870.5, 130.236, true),
+    World(0, 1453, -9010, 869.5, 129.692, true),
+    World(0, 1453, -9004, 866, 129.692, true),
+    World(0, 1453, -8999.5, 862.5, 129.411, true),
+    World(0, 1453, -8996.5, 862.5, 128.496, true),
+    World(0, 1453, -8996, 862.5, 128.509, true),
+    World(0, 1453, -8993, 862, 126.955, true),
+    World(0, 1453, -8989.5, 862.5, 125.682, true),
+    World(0, 1453, -8986.5, 865, 124.334, true),
+    World(0, 1453, -8983.5, 869.5, 122.659, true),
+    World(0, 1453, -8984, 875.5, 120.919, true),
+    World(0, 1453, -8986, 880, 119.573, true),
+    World(0, 1453, -8990.5, 884.5, 118.079, true),
+    World(0, 1453, -8998.5, 887.5, 116.228, true),
+    World(0, 1453, -9006, 886, 114.705, true),
+    World(0, 1453, -9012, 880.5, 112.981, true),
+    World(0, 1453, -9013.5, 878.5, 112.46, true),
+    World(0, 1453, -9015, 872.5, 111.22, true),
+    World(0, 1453, -9014, 865, 109.678, true),
+    World(0, 1453, -9014, 864.5, 109.374, true),
+    World(0, 1453, -9011.5, 850.5, 106.165, true),
+    World(0, 1453, -9008.89, 845.37, 105.84),
+}, 1.5)
+
 -- The bridge and ramp from Spirit Rise cross terrain below the same XY.
 -- The path rejoins the regular terrain graph at the foot of the tower.
 AddPassageChain(catalogue.connections, "passage-thunder-bluff-spirit-rise", {
@@ -1114,4 +1154,4 @@ for _, lift in ipairs(undercityLifts) do
         Lift("elevator-undercity-" .. side .. "-surface-to-city", upper, lower, 13)
 end
 
-LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "passages", catalogue, 44)
+LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "passages", catalogue, 45)
