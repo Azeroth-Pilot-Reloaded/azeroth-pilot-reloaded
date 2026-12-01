@@ -158,7 +158,6 @@ function Model:Build(settings)
     end
     section("automation", L["AUTOMATION"], {
         { "main", Group(GENERAL, { quests = main, comfort = comfort }) },
-        { "subgroup_waypoints", CopyOption(advanced.subgroup_waypoints) },
         { "group_gossip_automation", CopyOption(source.group_gossip_automation) },
         { "group_reward_automation", CopyOption(source.group_reward_automation) },
     })
@@ -184,6 +183,7 @@ function Model:Build(settings)
     category("group_Current_Step", current)
     category("group_FillersFrame", CopyOption(source.group_Current_Step.args.subgroup_FillersFrame))
     category("group_quest_order_list_step", CopyOption(source.group_quest_order_list_step))
+    category("navigation", CopyOption(source.navigation))
     category("group_Arrow", CopyOption(source.group_Arrow))
     category("group_map_minimap", CopyOption(source.group_map_minimap))
     -- Flattening can replace reset controls, so normalize their spacers once more.
