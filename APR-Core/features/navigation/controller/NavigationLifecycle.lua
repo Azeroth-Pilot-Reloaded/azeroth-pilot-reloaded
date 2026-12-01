@@ -78,6 +78,7 @@ function nav:Cancel(reason, keepArrow)
         and reason ~= "replan"
         and reason ~= "search_failed"
         and reason ~= "entrance"
+        and reason ~= "terrain_setting"
         and APR.CancelNavigationUnlock
     then
         APR:CancelNavigationUnlock()
@@ -149,6 +150,30 @@ function nav:Cancel(reason, keepArrow)
 end--[[APR_DIAG]]; nav.Cancel = APRTrace("APR-Core/features/navigation/controller/NavigationLifecycle.lua:24:nav:Cancel#2", nav.Cancel)--[[/APR_DIAG]]
 
 function nav:ClearActivePath() self:Cancel("cleared") end--[[APR_DIAG]]; nav.ClearActivePath = APRTrace("APR-Core/features/navigation/controller/NavigationLifecycle.lua:149:nav:ClearActivePath#3", nav.ClearActivePath)--[[/APR_DIAG]]
+
+function nav:RefreshTerrainNavigation()
+    local data = APR.NavigationData
+    local enabled = APR.settings.profile.useTerrainNavigation ~= false
+    if not data or (data.useTerrainNavigation ~= false) == enabled then return end
+    data.useTerrainNavigation = enabled
+    if not data:HasTerrainData() then return end
+
+    local services = APR.Services
+    local request = services.request
+    services:CancelTraining()
+    if request and not request.training then services:CancelSearch() end
+    local step = services.active and services.active.step
+    if step then
+        step.serviceItinerary, step.serviceOrigin, step.serviceDeparture = nil, nil, nil
+        step.waypointResume, step.waypointLeg = nil, nil
+    end
+    self.lastWalkCorridor, self.walkingObservation, self.savedWaypointQueue = nil, nil, nil
+    self:Cancel("terrain_setting")
+    APR:InvalidatePlayerZoneCache()
+    self:ForceRefresh("terrain_setting")
+    if request and not request.training then services:Find(request.query, nil, true) end
+    self:RequestUpdate()
+end--[[APR_DIAG]]; nav.RefreshTerrainNavigation = APRTrace("APR-Core/features/navigation/controller/NavigationLifecycle.lua:154:nav:RefreshTerrainNavigation#1", nav.RefreshTerrainNavigation)--[[/APR_DIAG]]
 
 function nav:DiscardCandidate(reason)
     if not self.search then return false end

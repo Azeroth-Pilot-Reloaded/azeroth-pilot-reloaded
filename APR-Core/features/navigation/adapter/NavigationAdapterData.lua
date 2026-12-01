@@ -29,6 +29,24 @@ local Data = Lib:New({
 })
 APR.NavigationData, APR.NavigationEngine = Data, Lib.Engine
 
+function Data:HasTerrainData()
+    return Lib.Instance.GetWalkingProvider ~= nil and Lib.Instance.GetWalkingProvider(self) ~= nil
+end--[[APR_DIAG]]; Data.HasTerrainData = APRTrace("APR-Core/features/navigation/adapter/NavigationAdapterData.lua:32:Data:HasTerrainData#1", Data.HasTerrainData)--[[/APR_DIAG]]
+
+-- Apply APR's preference to every planner and service using this instance.
+function Data:GetWalkingProvider()
+    if self.useTerrainNavigation ~= false and Lib.Instance.GetWalkingProvider then
+        return Lib.Instance.GetWalkingProvider(self)
+    end
+end--[[APR_DIAG]]; Data.GetWalkingProvider = APRTrace("APR-Core/features/navigation/adapter/NavigationAdapterData.lua:37:Data:GetWalkingProvider#2", Data.GetWalkingProvider)--[[/APR_DIAG]]
+
+function Data:HasDeferredTerrainImports(world)
+    if self.useTerrainNavigation ~= false and Lib.Instance.HasDeferredTerrainImports then
+        return Lib.Instance.HasDeferredTerrainImports(self, world)
+    end
+    return false
+end--[[APR_DIAG]]; Data.HasDeferredTerrainImports = APRTrace("APR-Core/features/navigation/adapter/NavigationAdapterData.lua:43:Data:HasDeferredTerrainImports#3", Data.HasDeferredTerrainImports)--[[/APR_DIAG]]
+
 function Adapter:GetBlockedRouteText(blockers, styled)
     local text, lines = Data:GetBlockedRouteText(blockers)
     if not styled or not lines or not APR.WrapTextWithAppearanceColor then return text, lines end

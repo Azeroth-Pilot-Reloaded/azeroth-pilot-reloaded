@@ -127,6 +127,7 @@ function APR.settings:InitializeSettings()
             autoShareQuestWithFriend = false,
             firstAutoShareQuestWithFriend = true,
             autoSkipAllWaypoints = false,
+            useTerrainNavigation = true,
             autoSkipWaypointsFly = false,
             sojournerSkipCampaign = false,
             autoGossipQuestOptions = true,
@@ -291,6 +292,7 @@ function APR.settings:InitializeSettings()
     self.db.RegisterCallback(self, "OnProfileCopied", "RefreshProfile")
     self.db.RegisterCallback(self, "OnProfileReset", "RefreshProfile")
     self.profile = self.db.profile
+    if APR.NavigationData then APR.NavigationData.useTerrainNavigation = self.profile.useTerrainNavigation end
     -- Copy once per character. Keep the profile source for alts that migrate later.
     if self.db.char.bagUpgradeSuggestions == nil then
         self.db.char.bagUpgradeSuggestions = self.profile.bagUpgradeSuggestions ~= false
@@ -323,6 +325,7 @@ APR.settings.ChatCommand =
 function APR.settings:RefreshProfile()
     if APR.LayoutEditor then APR.LayoutEditor:Hide(false) end
     self.profile = self.db.profile
+    if APR.navigation and APR.navigation.RefreshTerrainNavigation then APR.navigation:RefreshTerrainNavigation() end
     if APR.LayoutEditor and APR.LayoutEditor.RestoreProfilePositions then
         APR.LayoutEditor:RestoreProfilePositions()
     end
@@ -1339,6 +1342,70 @@ function APR.settings:createBlizzOptions()
                     ),
                 },
             },
+            navigation = {
+                order = 6.5,
+                type = "group",
+                name = L["UI_NAVIGATION"],
+                args = {
+                    useTerrainNavigation = {
+                        order = 1,
+                        type = "toggle",
+                        name = FOLLOW_TERRAIN,
+                        desc = L["NAVIGATION_FOLLOW_TERRAIN_DESC"],
+                        width = "full",
+                        disabled = --[[APR_DIAG]]APRTrace("APR-Core/config/Config.lua:1704:callback#1", --[[/APR_DIAG]]function()
+                            local data = APR.NavigationData
+                            return not (data and data.HasTerrainData and data:HasTerrainData())
+                        end--[[APR_DIAG]])--[[/APR_DIAG]],
+                        get = --[[APR_DIAG]]APRTrace("APR-Core/config/Config.lua:1708:callback#2", --[[/APR_DIAG]]function()
+                            local data = APR.NavigationData
+                            return (data and data.GetWalkingProvider and data:GetWalkingProvider()) ~= nil
+                        end--[[APR_DIAG]])--[[/APR_DIAG]],
+                        set = --[[APR_DIAG]]APRTrace("APR-Core/config/Config.lua:1712:callback#3", --[[/APR_DIAG]]function(_, value)
+                            self.profile.useTerrainNavigation = value
+                            APR.navigation:RefreshTerrainNavigation()
+                        end--[[APR_DIAG]])--[[/APR_DIAG]],
+                    },
+                    autoSkipAllWaypoints = {
+                        order = 2,
+                        type = "toggle",
+                        name = L["AUTO_SKIP_WAYPOINT"],
+                        desc = L["AUTO_SKIP_WAYPOINT_DESC"],
+                        width = "full",
+                        get = GetProfileOption,
+                        --[[APR_DIAG]]
+                        set = APRTrace(
+                            "APR-Core/config/Config.lua:1217:callback#102", --[[/APR_DIAG]]
+                            function(info, value)
+                                SetProfileOption(info, value)
+                                if value then
+                                    self.profile.autoSkipWaypointsFly = false
+                                    if APR.event then APR.event:QueueStepRefresh() end
+                                end
+                            end --[[APR_DIAG]]
+                        ) --[[/APR_DIAG]],
+                    },
+                    autoSkipWaypointsFly = {
+                        order = 3,
+                        type = "toggle",
+                        name = L["AUTO_SKIP_WAYPOINT_FLY"],
+                        desc = L["AUTO_SKIP_WAYPOINT_FLY_DESC"],
+                        width = "full",
+                        get = GetProfileOption,
+                        --[[APR_DIAG]]
+                        set = APRTrace(
+                            "APR-Core/config/Config.lua:1229:callback#103", --[[/APR_DIAG]]
+                            function(info, value)
+                                SetProfileOption(info, value)
+                                if value then
+                                    self.profile.autoSkipAllWaypoints = false
+                                    if APR.event then APR.event:QueueStepRefresh() end
+                                end
+                            end --[[APR_DIAG]]
+                        ) --[[/APR_DIAG]],
+                    },
+                },
+            },
             group_Arrow = {
                 order = 7,
                 type = "group",
@@ -1681,52 +1748,6 @@ function APR.settings:createBlizzOptions()
                                                 ) --[[/APR_DIAG]],
                                                 nil -- Cancel: keep enabled
                                             )
-                                        end
-                                    end --[[APR_DIAG]]
-                                ) --[[/APR_DIAG]],
-                            },
-                        },
-                    },
-                    subgroup_waypoints = {
-                        order = 8.3,
-                        type = "group",
-                        inline = true,
-                        name = L["HEADER_WAYPOINT"],
-                        args = {
-                            autoSkipAllWaypoints = {
-                                order = 8.31,
-                                type = "toggle",
-                                name = L["AUTO_SKIP_WAYPOINT"],
-                                desc = L["AUTO_SKIP_WAYPOINT_DESC"],
-                                width = "full",
-                                get = GetProfileOption,
-                                --[[APR_DIAG]]
-                                set = APRTrace(
-                                    "APR-Core/config/Config.lua:1217:callback#102", --[[/APR_DIAG]]
-                                    function(info, value)
-                                        SetProfileOption(info, value)
-                                        if value then
-                                            self.profile.autoSkipWaypointsFly = false
-                                            if APR.event then APR.event:QueueStepRefresh() end
-                                        end
-                                    end --[[APR_DIAG]]
-                                ) --[[/APR_DIAG]],
-                            },
-                            autoSkipWaypointsFly = {
-                                order = 8.32,
-                                type = "toggle",
-                                name = L["AUTO_SKIP_WAYPOINT_FLY"],
-                                desc = L["AUTO_SKIP_WAYPOINT_FLY_DESC"],
-                                width = "full",
-                                get = GetProfileOption,
-                                --[[APR_DIAG]]
-                                set = APRTrace(
-                                    "APR-Core/config/Config.lua:1229:callback#103", --[[/APR_DIAG]]
-                                    function(info, value)
-                                        SetProfileOption(info, value)
-                                        if value then
-                                            self.profile.autoSkipAllWaypoints = false
-                                            if APR.event then APR.event:QueueStepRefresh() end
                                         end
                                     end --[[APR_DIAG]]
                                 ) --[[/APR_DIAG]],

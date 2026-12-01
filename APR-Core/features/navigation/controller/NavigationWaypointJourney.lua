@@ -75,6 +75,7 @@ function nav:SaveWaypointJourney(checkpoint)
             version = Constants.WAYPOINT_ITINERARY_VERSION,
             addon = APR.version,
             interface = APR.interfaceVersion,
+            terrain = WalkingProvider() ~= nil,
             segments = segments,
         }
         self.savedWaypointQueue = self.queue
@@ -102,6 +103,7 @@ function nav:GetWaypointResume(saved, start, goal)
         or saved.version ~= Constants.WAYPOINT_ITINERARY_VERSION
         or saved.addon ~= APR.version
         or saved.interface ~= APR.interfaceVersion
+        or saved.terrain ~= (WalkingProvider() ~= nil)
         or type(saved.segments) ~= "table"
         or type(saved.cursor) ~= "number"
         or saved.cursor < 1
