@@ -831,13 +831,24 @@ function UI:Tooltip(control, title, description)
     control:HookScript(
         "OnEnter", --[[APR_DIAG]]
         APRTrace("APR-Core/ui/foundations/Widgets.lua:565:callback#58", --[[/APR_DIAG]] function(self)
-            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-            -- Resolve recycled rows at hover time, including descriptions that return nil.
+            -- Recycled rows can temporarily have no title or description.
             local heading, body = title, description
             if type(heading) == "function" then heading = heading(self) end
             if type(body) == "function" then body = body(self) end
-            APR:SetTooltipText(GameTooltip, heading, "general", "accent")
-            if body then APR:AddTooltipLine(GameTooltip, body, "general", "base", true) end
+            local hasHeading = (not APR.CanAccessValue or APR:CanAccessValue(heading))
+                and type(heading) == "string"
+                and heading ~= ""
+            local hasBody = (not APR.CanAccessValue or APR:CanAccessValue(body))
+                and type(body) == "string"
+                and body ~= ""
+            if not hasHeading and not hasBody then
+                if GameTooltip:GetOwner() == self then GameTooltip:Hide() end
+                return
+            end
+
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            if hasHeading then APR:SetTooltipText(GameTooltip, heading, "general", "accent") end
+            if hasBody then APR:AddTooltipLine(GameTooltip, body, "general", "base", true) end
             GameTooltip:Show()
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
     )
@@ -845,7 +856,9 @@ function UI:Tooltip(control, title, description)
         "OnLeave", --[[APR_DIAG]]
         APRTrace(
             "APR-Core/ui/foundations/Widgets.lua:575:callback#59", --[[/APR_DIAG]]
-            function() GameTooltip:Hide() end --[[APR_DIAG]]
+            function(self)
+                if GameTooltip:GetOwner() == self then GameTooltip:Hide() end
+            end --[[APR_DIAG]]
         ) --[[/APR_DIAG]]
     )
 end--[[APR_DIAG]]
