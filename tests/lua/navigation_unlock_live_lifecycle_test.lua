@@ -171,6 +171,7 @@ APR.routeconfig.SchedulePathUiRefresh = noop
 APR.routeconfig:InitRouteConfig()
 APR.Buff = { RemoveAllBuffIcon = noop }
 APR.XPBuffOverlay = { QueueRefresh = noop }
+APR.questOrderList = { AddStepFromRoute = noop }
 APR.Debug, APR.UpdateMapId, APR.UpdateStep = noop, noop, noop
 function APR:GetSettingsProfile() return self.settings.profile end
 APR.InvalidatePlayerZoneCache = noop

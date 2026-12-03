@@ -68,6 +68,8 @@ function APR.routeconfig:InitRouteConfig()
 
             local routeZoneMapIDs, mapID, routeFileName, expansion = APR:GetCurrentRouteMapIDsAndName()
             APR:ActivateRoute(routeFileName ~= "" and routeFileName or nil)
+            -- The list must clear even if the current-step update is deferred.
+            if not APR.ActiveRoute then APR.questOrderList:AddStepFromRoute() end
             APR.XPBuffOverlay:QueueRefresh()
 
             APR:UpdateMapId()
