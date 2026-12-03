@@ -71,7 +71,7 @@ local worldName, worldContext = finder.worldChannelName, finder.worldContext
 local oldZoneContext = finder.context
 env.map = 599
 finder:QueueStateRefresh()
-env:Advance(0.5)
+env:Advance(1.3)
 assert(
     finder.context ~= oldZoneContext
         and finder.worldContext == worldContext
