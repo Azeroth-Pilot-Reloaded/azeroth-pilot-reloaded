@@ -3,7 +3,7 @@ local Fixture = dofile("tests/lua/party_finder_test_env.lua")
 local function Move(env, map)
     env.map = map
     env:Event("ZONE_CHANGED_NEW_AREA")
-    env:Advance(0.5)
+    env:Advance(1.3)
 end
 local function Deny(env, transport)
     env:Event(
@@ -71,6 +71,106 @@ for _, client in ipairs({ "forever", "retail" }) do
         env:Advance(6)
         assert(global:IsReady() and zone:IsReady() and finder.zoneChannel == zone and zone.frame == frame)
     end
+end
+
+for _, client in ipairs({ "forever", "retail" }) do
+    local base = client == "forever" and "APRAlliance" or "APR"
+    local oldName, nextName = base .. "Z501", base .. "Z502"
+    local env = Fixture.New({ client = client })
+    local finder = env.finder
+    assert(finder:Search())
+    local oldID, query = env.channels[oldName], finder.query
+    local joins, leaves = #env.joined, #env.left
+
+    -- Map and channel events can disagree repeatedly without moving the player.
+    for pass = 1, 6 do
+        env.map = pass % 2 == 0 and 502 or nil
+        env:Event("ZONE_CHANGED_NEW_AREA")
+        env:Advance(0.2)
+        env.map = 501
+        env:Event("CHANNEL_UI_UPDATE")
+        env:Advance(0.2)
+    end
+    assert(
+        #env.joined == joins and #env.left == leaves and env.channels[oldName] == oldID and finder.query == query,
+        "Transient missing or different maps keep the same native membership and local search"
+    )
+
+    env.map = 502
+    env:Event("ZONE_CHANGED_NEW_AREA")
+    env:Advance(0.9)
+    assert(env.channels[oldName] == oldID and not env.channels[nextName], "An unconfirmed map cannot replace the channel")
+    env:Advance(0.4)
+    assert(#env.joined == joins + 1 and #env.left == leaves + 1)
+    assert(
+        env.left[leaves + 1] == oldName
+            and env.joined[joins + 1] == nextName
+            and finder.query
+            and finder.query ~= query,
+        "A stable move replaces the old membership once without requiring another event"
+    )
+
+    env.map = 503
+    env:Event("ZONE_CHANGED_NEW_AREA")
+    env:Advance(0.2)
+    env.map = 504
+    env:Advance(1)
+    assert(
+        finder.channelName == nextName and #env.joined == joins + 1 and #env.left == leaves + 1,
+        "The timer must verify the live map instead of committing an obsolete candidate"
+    )
+    env:Advance(1.2)
+    assert(
+        finder.channelName == base .. "Z504" and #env.joined == joins + 2 and #env.left == leaves + 2,
+        "A candidate discovered by the timer also completes after it stabilizes"
+    )
+
+    env.map = 505
+    env:Event("ZONE_CHANGED_NEW_AREA")
+    for _ = 1, 6 do
+        env:Event("CHANNEL_UI_UPDATE")
+        env:Advance(0.24)
+    end
+    assert(
+        finder.channelName == base .. "Z505" and #env.joined == joins + 3 and #env.left == leaves + 3,
+        "Further observations of the same candidate must not delay its confirmation"
+    )
+
+    Move(env, nil)
+    assert(
+        not finder.zoneChannel and env.channels[base] == 7 and #env.joined == joins + 3 and #env.left == leaves + 4,
+        "A confirmed absent map releases the local channel once and preserves the global membership"
+    )
+
+    env.map = 506
+    env:Event("ZONE_CHANGED_NEW_AREA")
+    env:Advance(0.2)
+    assert(not finder.zoneChannel and #env.joined == joins + 3, "A fleeting valid map cannot open a new channel")
+    Move(env, nil)
+    assert(not finder.zoneChannel and #env.joined == joins + 3 and #env.left == leaves + 4)
+    Move(env, 506)
+    assert(finder.channelName == base .. "Z506" and #env.joined == joins + 4 and #env.left == leaves + 4)
+
+    env.map = 507
+    env:Event("ZONE_CHANGED_NEW_AREA")
+    env:Advance(0.2)
+    finder:SetOption("enabled", false)
+    env:Advance(1.2)
+    assert(not finder.zoneChannel and #env.joined == joins + 4, "Disabling discovery cancels a pending switch")
+
+    env = Fixture.New({ client = client })
+    joins = #env.joined
+    env.map = 502
+    env:Event("ZONE_CHANGED_NEW_AREA")
+    env:Advance(0.2)
+    env.channels[oldName] = nil
+    env:Event("CHANNEL_UI_UPDATE")
+    env:Advance(0.2)
+    assert(not env.channels[oldName] and #env.joined == joins, "An uncertain zone must not trigger a retry of the old one")
+    env.map = 501
+    env:Event("CHANNEL_UI_UPDATE")
+    env:Advance(0.2)
+    assert(env.channels[oldName] and #env.joined == joins + 1, "Returning to the known zone enables membership recovery")
 end
 
 for _, client in ipairs({ "forever", "retail" }) do
@@ -216,5 +316,5 @@ for _, client in ipairs({ "forever", "retail" }) do
     assert(withdrawn[7] and withdrawn[8] and not env.channels[base .. "Z501"])
 end
 print(
-    "Zone channels: factions, major maps/subzones, query continuity, independent rosters, world reach, bounded fallback and lifecycle passed"
+    "Zone channels: factions, debounced maps, query continuity, independent rosters, world reach, bounded fallback and lifecycle passed"
 )
