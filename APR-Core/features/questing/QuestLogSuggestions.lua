@@ -8,13 +8,17 @@ local L = LibStub("AceLocale-3.0"):GetLocale("APR")
 APR.QuestLogSuggestions = {}
 local Search = APR.QuestLogSuggestions
 
-local function ReadJournal()
+local function ReadJournal(questID)
     local quests = {}
     if not C_QuestLog or not C_QuestLog.GetNumQuestLogEntries or not C_QuestLog.GetInfo then return quests end
     for index = 1, C_QuestLog.GetNumQuestLogEntries() or 0 do
         local info = C_QuestLog.GetInfo(index)
-        if info and not info.isHeader and type(info.questID) == "number" and info.questID > 0 then
-            quests[info.questID] = true
+        local id = info and info.questID
+        if (not APR.CanAccessValue or APR:CanAccessValue(id)) and type(id) == "number" and id > 0
+            and not info.isHeader and (not questID or id == questID)
+        then
+            quests[id] = true
+            if questID then break end
         end
     end
     return quests
@@ -27,7 +31,7 @@ local function Eligible(key, data, maps)
     local low, high = APR.RouteCatalog:GetLevelRange(key, data, maps)
     local level = APR:GetPlayerEffectiveLevel()
     return (not low or level >= low) and (not high or level <= high)
-end--[[APR_DIAG]]; Eligible = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:23:Eligible#2", Eligible)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Eligible = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:27:Eligible#2", Eligible)--[[/APR_DIAG]]
 
 -- PickUp is evidence of a match, but an accepted quest resumes at its first
 -- remaining objective/turn-in, never at its already-completed acceptance.
@@ -53,29 +57,29 @@ local function Match(steps, quests, checkpoint)
         end
     end
     return count, first or pickup
-end--[[APR_DIAG]]; Match = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:34:Match#3", Match)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Match = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:38:Match#3", Match)--[[/APR_DIAG]]
 
 function Search:Cancel(expected)
     if expected and self.job ~= expected then return end
     local job = self.job
     self.job = nil
     if job and job.timer then job.timer:Cancel() end
-end--[[APR_DIAG]]; Search.Cancel = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:58:Search:Cancel#4", Search.Cancel)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Search.Cancel = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:62:Search:Cancel#4", Search.Cancel)--[[/APR_DIAG]]
 
 local function Current(job)
     return Search.job == job and APR.PlayerID == job.player
         and APR:GetSettingsProfile() == job.profile and job.profile.enableAddon ~= false
         and APRCustomPath[APR.PlayerID] == job.path and APR.ActiveRoute == job.active
         and not APR.startupQuestStatePending and not APR.routeValidationPending and not APR.routeValidationFailed
-end--[[APR_DIAG]]; Current = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:65:Current#5", Current)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Current = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:69:Current#5", Current)--[[/APR_DIAG]]
 
 function Search:StartRoute(job, result, fromQuest)
     if not Current(job) or APR:GetRouteData(result.key) ~= result.data or not Eligible(result.key, result.data, {}) then return false end
-    local quests = ReadJournal()
+    local quests = ReadJournal(job.questID)
     -- Resolve against the effective list before any writes: parallel insertions
     -- must not turn an authored step number into a different runtime instruction.
     local steps = APR:GetRouteSteps(result.key)
-    local count, index = Match(steps, quests, --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:78:callback#7", --[[/APR_DIAG]]function() end--[[APR_DIAG]])--[[/APR_DIAG]])
+    local count, index = Match(steps, quests, --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:82:callback#7", --[[/APR_DIAG]]function() end--[[APR_DIAG]])--[[/APR_DIAG]])
     if count == 0 or (fromQuest and not index) then return false end
     index = fromQuest and index or 1
     if not fromQuest then APR:ResetRoute(result.key) end
@@ -104,7 +108,13 @@ function Search:StartRoute(job, result, fromQuest)
     self:Cancel()
     APR.routeconfig:SendCustomPathUpdate()
     return true
-end--[[APR_DIAG]]; Search.StartRoute = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:72:Search:StartRoute#6", Search.StartRoute)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Search.StartRoute = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:76:Search:StartRoute#6", Search.StartRoute)--[[/APR_DIAG]]
+
+function Search:ChooseRoute(job, result, fromQuest)
+    if self:StartRoute(job, result, fromQuest) then return end
+    self:Cancel(job)
+    APR.questionDialog:CreateMessagePopup(L["QUEST_LOG_ROUTES_STALE"])
+end--[[APR_DIAG]]; Search.ChooseRoute = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:113:Search:ChooseRoute#8", Search.ChooseRoute)--[[/APR_DIAG]]
 
 function Search:ShowResults(job, results)
     if not Current(job) then self:Cancel() return end
@@ -114,7 +124,7 @@ function Search:ShowResults(job, results)
             table.remove(results, index)
         end
     end
-    table.sort(results, --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:117:callback#9", --[[/APR_DIAG]]function(a, b)
+    table.sort(results, --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:127:callback#10", --[[/APR_DIAG]]function(a, b)
         if a.localZone ~= b.localZone then return a.localZone end
         if a.count ~= b.count then return a.count > b.count end
         if a.data.label ~= b.data.label then return a.data.label < b.data.label end
@@ -122,40 +132,51 @@ function Search:ShowResults(job, results)
     end--[[APR_DIAG]])--[[/APR_DIAG]])
     local options = {}
     for _, result in ipairs(results) do
-        options[#options + 1] = { label = result.data.label .. " (" .. result.count .. ")", result = result }
+        local label = result.data.label
+        if not job.questID then label = label .. " (" .. result.count .. ")" end
+        options[#options + 1] = { label = label, result = result }
+    end
+    local message
+    if job.questID then
+        message = #results > 0 and L["QUEST_JOURNAL_START_ROUTE"] or L["QUEST_JOURNAL_NO_MATCHING_ROUTE"]
+    else
+        message = #results > 0 and L["QUEST_LOG_ROUTES_RESULTS"] or L["QUEST_LOG_ROUTES_EMPTY"]
     end
     job.publishing = true
-    APR.questionDialog:CreateSelectionPopup(L["QUEST_LOG_ROUTES"],
-        #results > 0 and L["QUEST_LOG_ROUTES_RESULTS"] or L["QUEST_LOG_ROUTES_EMPTY"], options,
-        --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:130:callback#10", --[[/APR_DIAG]]function(option)
+    APR.questionDialog:CreateSelectionPopup(L["QUEST_LOG_ROUTES"], message, options,
+        --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:147:callback#11", --[[/APR_DIAG]]function(option)
             if not Current(job) then return end
             local result = option.result
+            if job.questID then
+                self:ChooseRoute(job, result, true)
+                return
+            end
             APR.questionDialog:CreateSelectionPopup(result.data.label, L["QUEST_LOG_ROUTES_RESUME_WARNING"], {
                 { label = L["QUEST_LOG_ROUTES_BEGINNING"], fromQuest = false },
                 { label = L["QUEST_LOG_ROUTES_AT_QUEST"], fromQuest = true },
-            }, --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:136:callback#11", --[[/APR_DIAG]]function(choice)
-                if not self:StartRoute(job, result, choice.fromQuest) then
-                    self:Cancel(job)
-                    APR.questionDialog:CreateMessagePopup(L["QUEST_LOG_ROUTES_STALE"])
-                end
-            end--[[APR_DIAG]])--[[/APR_DIAG]], --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:141:callback#12", --[[/APR_DIAG]]function() self:Cancel(job) end--[[APR_DIAG]])--[[/APR_DIAG]])
-        end--[[APR_DIAG]])--[[/APR_DIAG]], --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:142:callback#13", --[[/APR_DIAG]]function() self:Cancel(job) end--[[APR_DIAG]])--[[/APR_DIAG]])
+            }, --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:157:callback#12", --[[/APR_DIAG]]function(choice)
+                self:ChooseRoute(job, result, choice.fromQuest)
+            end--[[APR_DIAG]])--[[/APR_DIAG]], --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:159:callback#13", --[[/APR_DIAG]]function() self:Cancel(job) end--[[APR_DIAG]])--[[/APR_DIAG]])
+        end--[[APR_DIAG]])--[[/APR_DIAG]], --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:160:callback#14", --[[/APR_DIAG]]function() self:Cancel(job) end--[[APR_DIAG]])--[[/APR_DIAG]])
     job.publishing = nil
-end--[[APR_DIAG]]; Search.ShowResults = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:109:Search:ShowResults#8", Search.ShowResults)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Search.ShowResults = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:119:Search:ShowResults#9", Search.ShowResults)--[[/APR_DIAG]]
 
-function Search:Run()
+function Search:Run(questID)
     self:Cancel()
     local profile = APR:GetSettingsProfile()
     if not profile or profile.enableAddon == false or APR.startupQuestStatePending
         or APR.routeValidationPending or APR.routeValidationFailed then return end
-    local job = { player = APR.PlayerID, profile = profile, path = APRCustomPath[APR.PlayerID], active = APR.ActiveRoute }
+    local job = {
+        player = APR.PlayerID, profile = profile, path = APRCustomPath[APR.PlayerID],
+        active = APR.ActiveRoute, questID = questID,
+    }
     self.job = job
-    local quests, candidates, results, maps, keys = ReadJournal(), {}, {}, {}, {}
+    local quests, candidates, results, maps, keys = ReadJournal(questID), {}, {}, {}, {}
     for key in pairs(APR.RouteQuestStepList) do keys[#keys + 1] = key end
     local currentMap = APR:GetPlayerParentMapID()
     APR.questionDialog:CreateSelectionPopup(L["QUEST_LOG_ROUTES"], L["QUEST_LOG_ROUTES_SEARCHING"], {}, nil,
-        --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:157:callback#15", --[[/APR_DIAG]]function() if not job.publishing then self:Cancel(job) end end--[[APR_DIAG]])--[[/APR_DIAG]])
-    job.worker = coroutine.create(--[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:158:callback#16", --[[/APR_DIAG]]function()
+        --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:178:callback#16", --[[/APR_DIAG]]function() if not job.publishing then self:Cancel(job) end end--[[APR_DIAG]])--[[/APR_DIAG]])
+    job.worker = coroutine.create(--[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:179:callback#17", --[[/APR_DIAG]]function()
         -- Cheap route metadata/access gates precede every step scan. Keys and
         -- definitions are snapshotted; imports cannot corrupt suspended scans.
         if next(quests) then
@@ -167,7 +188,7 @@ function Search:Run()
                         localZone = currentMap ~= nil and data.mapID == currentMap }
                 end
             end
-            table.sort(candidates, --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:170:callback#17", --[[/APR_DIAG]]function(a, b)
+            table.sort(candidates, --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:191:callback#18", --[[/APR_DIAG]]function(a, b)
                 if a.localZone ~= b.localZone then return a.localZone end
                 return a.key < b.key
             end--[[APR_DIAG]])--[[/APR_DIAG]])
@@ -204,12 +225,12 @@ function Search:Run()
             if debugprofilestop() - start >= 2 then break end
         end
         job.timer = C_Timer.NewTimer(0.01, Advance)
-    end--[[APR_DIAG]]; Advance = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:183:Advance#18", Advance)--[[/APR_DIAG]]
+    end--[[APR_DIAG]]; Advance = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:204:Advance#19", Advance)--[[/APR_DIAG]]
     job.timer = C_Timer.NewTimer(0.01, Advance)
-end--[[APR_DIAG]]; Search.Run = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:146:Search:Run#14", Search.Run)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Search.Run = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:164:Search:Run#15", Search.Run)--[[/APR_DIAG]]
 
 function Search:Open()
     self:Cancel()
     APR.questionDialog:CreateQuestionPopup("APR_QUEST_LOG_SEARCH", L["QUEST_LOG_ROUTES_SEARCH_WARNING"],
-        --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:214:callback#20", --[[/APR_DIAG]]function() self:Run() end--[[APR_DIAG]])--[[/APR_DIAG]], nil, SEARCH, CANCEL)
-end--[[APR_DIAG]]; Search.Open = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:211:Search:Open#19", Search.Open)--[[/APR_DIAG]]
+        --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:235:callback#21", --[[/APR_DIAG]]function() self:Run() end--[[APR_DIAG]])--[[/APR_DIAG]], nil, SEARCH, CANCEL)
+end--[[APR_DIAG]]; Search.Open = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:232:Search:Open#20", Search.Open)--[[/APR_DIAG]]

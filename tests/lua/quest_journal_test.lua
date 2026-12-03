@@ -1,8 +1,12 @@
 -- Invented quests, routes and native frame lifecycle.
 local locale = {
-    QUEST_JOURNAL_ACTIVE_ROUTE = "Route membership",
+    QUEST_JOURNAL_ACTIVE_ROUTE_HEADING = "Active route",
+    QUEST_JOURNAL_OTHER_ROUTES = "Other routes",
+    QUEST_JOURNAL_ASSOCIATED_ROUTES = "Associated routes",
     QUEST_JOURNAL_ACCEPTED_VIA_APR = "APR provenance",
     QUEST_JOURNAL_OUTSIDE_APR_ROUTES = "Outside provenance",
+    QUEST_JOURNAL_GUIDES = "APR Guides",
+    QUEST_JOURNAL_START_ROUTE = "Start at this quest",
 }
 function LibStub()
     return { GetLocale = function() return locale end }
@@ -16,8 +20,32 @@ local function Drain()
     while #timers > 0 do table.remove(timers, 1)() end
 end
 
-local frame
-function CreateFrame()
+local frame, CreateTexture
+function CreateFrame(kind, _, parent)
+    if parent then
+        local widget = {
+            GetPoint = function(self) return unpack(self.point or {}) end,
+            ClearAllPoints = function(self) self.point = nil end,
+            SetPoint = function(self, ...) self.point = { ... } end,
+            SetSize = function(self, width, height) self.width, self.height = width, height end,
+            SetNormalTexture = function(self, file) self.file = file end,
+            SetHighlightTexture = function(self, file) self.highlight = file end,
+            SetMouseMotionEnabled = function(self, enabled) self.mouseMotionEnabled = enabled end,
+            SetMouseClickEnabled = function(self, enabled) self.mouseClickEnabled = enabled end,
+            SetScript = function(self, script, fn) self[script] = fn end,
+            Show = function(self) self.shown = true end,
+            Hide = function(self)
+                local wasShown = self.shown
+                self.shown = false
+                if wasShown and self.OnHide then self:OnHide() end
+            end,
+            IsVisible = function(self) return self.shown end,
+            textures = {},
+            CreateTexture = CreateTexture,
+        }
+        if kind == "Button" then parent.button = widget else parent.hoverFrame = widget end
+        return widget
+    end
     frame = {
         registered = {},
         RegisterEvent = function(self, event) self.registered[event] = true end,
@@ -43,12 +71,27 @@ function hooksecurefunc(object, method, callback)
     end
 end
 
-local ownedRow, lines
+local ownedRow, lines, lineColors, tipShown
 GameTooltip = {
     IsOwned = function(_, row) return row == ownedRow end,
-    AddLine = function(_, value) lines[#lines + 1] = value end,
+    IsShown = function() return tipShown end,
+    SetOwner = function(self, owner, anchor)
+        assert(anchor == "ANCHOR_LEFT")
+        ownedRow = owner
+        self:ClearLines()
+    end,
+    ClearLines = function() lines, lineColors = {}, {} end,
+    AddLine = function(_, value, r, g, b)
+        lines[#lines + 1] = value
+        lineColors[value] = { r, g, b }
+    end,
+    AddTexture = function(_, asset)
+        assert(lines[#lines] == " " and asset:match("UI%-TooltipDivider%-Transparent$"))
+        lines[#lines] = "divider"
+    end,
     AddDoubleLine = function(_, label, value) lines[#lines + 1] = label .. " " .. value end,
-    Show = function() end,
+    Show = function() tipShown = true end,
+    Hide = function() ownedRow, tipShown = nil, false end,
 }
 local callback, owner
 EventRegistry = {
@@ -58,20 +101,23 @@ EventRegistry = {
     end,
 }
 local function Hover(row)
-    ownedRow, lines = row, { "Native quest title" }
+    ownedRow, lines, lineColors, tipShown = row, { "Native quest title" }, {}, true
     callback(owner, row, row.questID)
     return table.concat(lines, "|")
 end
 
-local function CreateTexture(self)
+function CreateTexture(self)
     local texture = {
+        GetPoint = function(self) return unpack(self.point or {}) end,
         ClearAllPoints = function(self) self.point = nil end,
         SetPoint = function(self, ...) self.point = { ... } end,
+        SetAllPoints = function(self) self.fillsParent = true end,
         SetSize = function(self, width, height) self.width, self.height = width, height end,
         SetColorTexture = function(self, ...) self.color = { ... } end,
         SetTexture = function(self, value) self.file = value end,
         Show = function(self) self.shown = true end,
         Hide = function(self) self.shown = false end,
+        SetShown = function(self, shown) self.shown = shown end,
     }
     self.textures[#self.textures + 1] = texture
     return texture
@@ -79,6 +125,8 @@ end
 local title = {
     value = "Native quest title",
     GetText = function(self) return self.value end,
+    SetText = function(self, value) self.value = value end,
+    IsVisible = function() return true end,
     GetWidth = function() return 230 end,
     GetWrappedWidth = function(self) return self.wrappedWidth or 110 end,
     GetLineHeight = function() return 14 end,
@@ -89,6 +137,22 @@ local title = {
     end,
 }
 local row = { Text = title, Checkbox = {}, textures = {}, CreateTexture = CreateTexture }
+local hudTitle = setmetatable({ value = "Tracked quest" }, { __index = title })
+local hudBlock = {
+    HeaderText = hudTitle, HeaderButton = {},
+    IsVisible = function() return true end,
+}
+local trackerVisible, inCombat = false, false
+function InCombatLockdown() return inCombat end
+local function CreateTracker()
+    return {
+        IsVisible = function() return trackerVisible end,
+        HookScript = function(self, script, fn) self[script] = fn end,
+        EnumerateActiveBlocks = function(self, fn) if self.block then fn(self.block) end end,
+        EndLayout = function(self, block) self.block = block end,
+        OnFreeBlock = function(self) self.block = nil end,
+    }
+end
 local nativeCalls, visible, detailsVisible = 0, true, false
 local header = { textures = {}, CreateTexture = CreateTexture }
 local details = {
@@ -129,6 +193,7 @@ local function ShowJournal()
         details.questID = questID
         visible, detailsVisible = false, true
     end
+    QuestObjectiveTracker, CampaignQuestObjectiveTracker = CreateTracker(), CreateTracker()
 end
 
 local activeQuests = { [501] = true, [510] = true, [521] = true }
@@ -153,15 +218,19 @@ C_GossipInfo = {
 
 local character, profile = {}, { enableAddon = true }
 local messages = {}
+local scannedQuest
 APR = {
     PlayerID = "Character A",
     ActiveRoute = "first",
     RouteQuestStepList = {
         first = {
+            label = "Active guide",
             steps = { { PickUp = { 501 }, Qpart = { [502] = { 1 } } }, { IsQuestCompleted = 521 } },
             parallelSteps = { { steps = { { DroppableQuest = { Qid = 503 } } } } },
         },
-        second = { scenarios = { { scenarioID = 4, steps = { { DoneDB = { 515 } } } } } },
+        second = { label = "Another guide", scenarios = { { scenarioID = 4, steps = { { DoneDB = { 515 } } } } } },
+        other = { label = "Another guide", steps = { { Done = { 502 } } } },
+        duplicate = { label = "Another guide", steps = { { Done = { 502 } } } },
         imported = { { QpartPart = { [516] = { 1 } } } },
         incompatible = { gameVersion = "other", steps = { { PickUp = { 521 } } } },
     },
@@ -169,6 +238,8 @@ APR = {
     GetCharacterSettings = function() return character end,
     GetSettingsProfile = function() return profile end,
     RegisterMessage = function(_, event, fn) messages[event] = fn end,
+    QuestLogSuggestions = { Run = function(_, id) scannedQuest = id end },
+    UI = { Tooltip = function(_, button, name, description) button.tooltip = { name, description } end },
 }
 APRData = { [APR.PlayerID] = { first = 1 } }
 dofile("APR-Core/utils/SecretUtils.lua")
@@ -190,8 +261,8 @@ assert(not frame.registered.ADDON_LOADED, "Demand-loaded hooks register once")
 
 QuestLogQuests_Update(501)
 Drain()
-assert(Hover(row) == "Native quest title|Route membership|Source Unknown")
-assert(row.textures[1].shown and #row.textures == 1 and not character.questJournalOrigins)
+assert(Hover(row) == "Native quest title| |APR Guides| |Active route|Active guide|divider|Source Unknown")
+assert(#row.textures == 0 and not character.questJournalOrigins, "Active membership has no decorative strip")
 assert(select(1, journal:GetStatus(503)), "The active declaration includes parallel steps and item starters")
 
 current, immediate = 502, true
@@ -200,33 +271,126 @@ QuestLogQuests_Update(502)
 title.value = "Titre long avec une marque |A:quest-marker:14:14|a"
 title.lines = { { right = 212, top = 108, bottom = 94 }, { right = 85, top = 94, bottom = 80 } }
 Drain()
-assert(Hover(row) == "Native quest title|Route membership|APR provenance")
-local logo = row.textures[2]
-assert(row.textures[1].shown and logo.shown and logo.file:match("APR_logo%.blp$") and #row.textures == 2)
+assert(Hover(row) ==
+    "Native quest title| |APR Guides| |Active route|Active guide| |Other routes|Another guide|divider|APR provenance")
+assert(table.concat(lineColors["Active guide"], ",") == "1,1,1")
+local gray = lineColors["Another guide"]
+assert(gray[1] > 0 and gray[1] < 1 and gray[1] == gray[2] and gray[2] == gray[3])
+local nativeAddTexture = GameTooltip.AddTexture
+GameTooltip.AddTexture = nil
+assert(Hover(row) ==
+    "Native quest title| |APR Guides| |Active route|Active guide| |Other routes|Another guide| |APR provenance")
+GameTooltip.AddTexture = nativeAddTexture
+local logo = row.textures[1]
+assert(logo.shown and logo.file:match("APR_logo%.blp$") and #row.textures == 1)
 assert(logo.point[1] == "LEFT" and logo.point[2] == title and logo.point[4] == 69 and logo.point[5] == 7)
 assert(title.value == "Titre long avec une marque |A:quest-marker:14:14|a")
+title.lines = { { right = 69, top = 94, bottom = 80 } }
+title:SetText("Titre long sans marque")
+Drain()
+assert(logo.point[4] == 53, "A removed inline icon moves the existing logo")
 title.lines, title.wrappedWidth = nil, 226
 QuestLogQuests_Update(502)
 Drain()
 assert(logo.shown and logo.point[2] == row.Checkbox, "A full title leaves the logo by the tracking control")
 title.wrappedWidth = nil
 
+trackerVisible = true
+hudBlock.id = 502
+QuestObjectiveTracker:EndLayout(hudBlock)
+Drain()
+local hudLogo = hudBlock.HeaderButton.hoverFrame
+assert(hudLogo.shown and hudLogo.point[2] == hudTitle and hudLogo.point[4] == 114)
+assert(hudLogo.textures[1].fillsParent and hudLogo.textures[1].file == logo.file)
+assert(hudLogo.mouseMotionEnabled and hudLogo.mouseClickEnabled == false and not hudLogo.OnClick)
+local expectedHUDTooltip = "APR Guides| |Active route|Active guide| |Other routes|Another guide|divider|APR provenance"
+hudLogo:OnEnter()
+assert(ownedRow == hudLogo and tipShown and table.concat(lines, "|") == expectedHUDTooltip)
+hudLogo:OnLeave()
+assert(not tipShown, "Leaving the logo closes its tooltip")
+hudLogo:OnEnter()
+Hover(row)
+hudLogo:OnLeave()
+assert(ownedRow == row and tipShown, "Leaving the logo preserves another frame's tooltip")
+hudLogo:OnEnter()
+hudTitle.wrappedWidth = 128
+hudTitle:SetText("Tracked quest |A:marker:12:12|a")
+Drain()
+assert(hudLogo.point[4] == 132)
+assert(ownedRow == hudLogo and table.concat(lines, "|") == expectedHUDTooltip,
+    "Refreshing the logo does not append another copy of the tooltip")
+hudTitle.wrappedWidth = nil
+hudTitle:SetText("Tracked quest")
+Drain()
+assert(hudLogo.point[4] == 114)
+hudTitle.wrappedWidth = 228
+hudBlock.poiButton = { IsShown = function() return true end }
+QuestObjectiveTracker:EndLayout(hudBlock)
+Drain()
+assert(hudLogo.point[2] == hudBlock.poiButton, "A full width title moves the logo next to the POI")
+hudBlock.poiButton = nil
+QuestObjectiveTracker:EndLayout(hudBlock)
+Drain()
+assert(hudLogo.point[1] == "RIGHT" and hudLogo.point[2] == hudTitle)
+hudTitle.wrappedWidth = nil
+profile.currentStepShowQuestTrackerLogo = false
+journal:QueueRefresh()
+Drain()
+assert(not hudLogo.shown and logo.shown and not tipShown)
+profile.currentStepShowQuestTrackerLogo = true
+journal:QueueRefresh()
+Drain()
+assert(hudLogo.shown and #hudLogo.textures == 1 and hudBlock.HeaderButton.hoverFrame == hudLogo)
+hudBlock.IsProtected = function() return true end
+inCombat, hudTitle.wrappedWidth = true, 120
+hudTitle:SetText("Tracked quest plus icon")
+Drain()
+assert(frame.registered.PLAYER_REGEN_ENABLED and hudLogo.point[4] == 114)
+inCombat = false
+Send("PLAYER_REGEN_ENABLED")
+Drain()
+assert(not frame.registered.PLAYER_REGEN_ENABLED and hudLogo.point[4] == 124)
+hudLogo:OnEnter()
+QuestObjectiveTracker:OnFreeBlock(hudBlock)
+assert(not hudLogo.shown and not tipShown, "A pooled HUD block releases its logo and tooltip")
+CampaignQuestObjectiveTracker:EndLayout(hudBlock)
+Drain()
+assert(hudLogo.shown)
+hudLogo:OnEnter()
+current, immediate = 503, true
+APR:AcceptQuest()
+hudBlock.id = 503
+CampaignQuestObjectiveTracker:EndLayout(hudBlock)
+Drain()
+assert(ownedRow == hudLogo and table.concat(lines, "|") == "APR Guides| |Active route|Active guide|divider|APR provenance",
+    "The open tooltip follows the quest represented by the reused block")
+hudBlock.id = 501
+CampaignQuestObjectiveTracker:EndLayout(hudBlock)
+Drain()
+assert(not hudLogo.shown and not tipShown, "A reused HUD block reflects the new quest")
+trackerVisible = false
+
 QuestMapFrame_ShowQuestDetails(502)
 Drain()
-local detailsLogo = header.textures[1]
+local detailsLogo = header.button
 assert(detailsLogo.shown and detailsLogo.file == logo.file and detailsLogo.point[2] == header)
+assert(detailsLogo.tooltip[1] == "APR" and detailsLogo.tooltip[2] == "Start at this quest")
+detailsLogo:OnClick()
+assert(scannedQuest == 502)
 QuestMapFrame_ShowQuestDetails(502)
 adjacentBadge.shown = true
 Drain()
 assert(detailsLogo.shown and detailsLogo.point[2] == adjacentBadge and detailsLogo.point[3] == "LEFT")
-assert(adjacentBadge.shown and #header.textures == 1)
+assert(adjacentBadge.shown and header.button == detailsLogo)
 adjacentBadge.shown = false
 details:OnShow()
 Drain()
 assert(detailsLogo.point[2] == header)
 QuestMapFrame_ShowQuestDetails(501)
 Drain()
-assert(not detailsLogo.shown, "Reusing the details panel for an unknown quest clears the logo")
+assert(detailsLogo.shown, "Route search is available for quests accepted by the player")
+detailsLogo:OnClick()
+assert(scannedQuest == 501, "The button reads the current detail quest")
 QuestMapFrame_ShowQuestDetails(502)
 Drain()
 profile.enableAddon = false
@@ -244,23 +408,25 @@ assert(not detailsLogo.shown)
 Receive(515)
 QuestLogQuests_Update(515)
 Drain()
-assert(Hover(row) == "Native quest title" and not row.textures[1].shown and not row.textures[2].shown)
+assert(Hover(row) == "Native quest title| |APR Guides| |Associated routes|Another guide" and not logo.shown)
 assert(APR:ActivateRoute("second"))
 Drain()
-assert(row.textures[1].shown and not row.textures[2].shown and Hover(row) == "Native quest title|Route membership")
+assert(not logo.shown and #row.textures == 1
+    and Hover(row) == "Native quest title| |APR Guides| |Active route|Another guide")
+assert(table.concat(lineColors["Another guide"], ",") == "1,1,1", "Activating a route turns its label white")
 Receive(516)
 assert(select(2, journal:GetStatus(516)) == nil, "Flat imported routes are part of the catalog")
 QuestLogQuests_Update(521)
 Receive(521)
 Drain()
-assert(Hover(row) == "Native quest title|Outside provenance")
-local outsideMarker = row.textures[3]
-assert(not row.textures[1].shown and not logo.shown and outsideMarker.shown and outsideMarker.width == 10)
-APR.RouteQuestStepList.new = { steps = { { Done = { 521 } } } }
+assert(Hover(row) == "Native quest title| |APR Guides|Outside provenance")
+local outsideMarker = row.textures[2]
+assert(not logo.shown and outsideMarker.shown and outsideMarker.width == 10)
+APR.RouteQuestStepList.new = { label = "New guide", steps = { { Done = { 521 } } } }
 APR._routeLookupRevision = 1
 messages.APR_Route_Catalog_Update()
 Drain()
-assert(Hover(row) == "Native quest title" and not outsideMarker.shown)
+assert(Hover(row) == "Native quest title| |APR Guides| |Associated routes|New guide" and not outsideMarker.shown)
 
 current, immediate = 510, false
 APR:AcceptQuest()
@@ -315,7 +481,7 @@ QuestLogQuests_Update(502)
 profile.enableAddon = false
 journal:QueueRefresh()
 Drain()
-assert(Hover(row) == "Native quest title" and not row.textures[1].shown and not row.textures[2].shown)
+assert(Hover(row) == "Native quest title" and not logo.shown and not outsideMarker.shown)
 profile.enableAddon = true
 visible = false
 local calls = nativeCalls
@@ -324,8 +490,8 @@ assert(#timers == 0)
 visible = true
 QuestScrollFrame:onShow()
 Drain()
-assert(Hover(row) == "Native quest title|APR provenance")
-assert(nativeCalls == calls and not row.textures[1].shown and row.textures[2].shown)
+assert(Hover(row) == "Native quest title| |APR Guides| |Associated routes|Active guide|Another guide|divider|APR provenance")
+assert(nativeCalls == calls and logo.shown and not outsideMarker.shown)
 
 -- Reload addon state while keeping only character SavedVariables.
 for object, methods in pairs(hooked) do
@@ -342,6 +508,7 @@ assert(frame.registered.QUEST_LOG_UPDATE)
 Send("QUEST_LOG_UPDATE")
 assert(not frame.registered.QUEST_LOG_UPDATE and not character.questJournalOrigins[510])
 assert(character.questJournalOrigins[502] == "apr")
-assert(Hover(row) == "Native quest title|APR provenance")
+assert(Hover(row) == "Native quest title| |APR Guides| |Associated routes|Active guide|Another guide|divider|APR provenance")
 character = {}
-assert(Hover(row) == "Native quest title|Source Unknown", "Provenance belongs to the character")
+assert(Hover(row) == "Native quest title| |APR Guides| |Associated routes|Active guide|Another guide|divider|Source Unknown",
+    "Provenance belongs to the character")
