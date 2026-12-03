@@ -67,6 +67,7 @@ local function SetProfileOption(info, value)
         APR.PawnRewards:RefreshSettings()
     end
     if info[#info] == "debug" and APR.SetDebugCapture then APR:SetDebugCapture(value) end
+    if info[#info] == "currentStepShowQuestTrackerLogo" and APR.QuestJournal then APR.QuestJournal:QueueRefresh() end
     if info[#info] == "checkForUpdate" and APR.versionCheck and APR.versionCheck.RefreshSettings then
         APR.versionCheck:RefreshSettings()
     end
@@ -149,6 +150,7 @@ function APR.settings:InitializeSettings()
             -- current step
             currentStepFrame = {},
             currentStepShow = true,
+            currentStepShowQuestTrackerLogo = true,
             currentStepLock = false,
             currentStepScale = 1,
             currentStepbackgroundColorAlpha = APR.Color.defaultLightBackdrop,
@@ -539,6 +541,14 @@ function APR.settings:createBlizzOptions()
                                         return not self.profile.enableAddon
                                     end --[[APR_DIAG]]
                                 ) --[[/APR_DIAG]],
+                            },
+                            currentStepShowQuestTrackerLogo = {
+                                order = 5.103,
+                                type = "toggle",
+                                name = L["QUEST_JOURNAL_TRACKER_LOGO"],
+                                width = "full",
+                                get = GetProfileOption,
+                                set = SetProfileOption,
                             },
                             forceHideUiInPartyRaid = {
                                 order = 5.105,

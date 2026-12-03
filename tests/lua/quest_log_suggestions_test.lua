@@ -121,4 +121,27 @@ search:Run(); results = drain(); results.select(results.options[1]); choice = di
 localRoute.conditions = { Class = "MAGE" }
 choice.select(choice.options[1])
 assert(notifications == 2, "Stale selection cannot bypass route gates")
+localRoute.conditions = nil
+journal = { { questID = 101 }, { questID = 102 }, { questID = 103 } }
+local unrelated = route("unrelated", "Unrelated", 7)
+unrelated.steps = { { Done = { 103 } } }
+local before = #dialogs
+search:Run(102)
+assert(#dialogs == before + 1 and not dialogs[#dialogs].accept and #timers == 1,
+    "The quest detail entry starts the scan without the warning")
+results = drain()
+assert(#results.options == 2 and results.options[1].label == "Local"
+    and results.options[1].result.count == 1, "Only the selected quest contributes to the search")
+before = #dialogs
+results.select(results.options[1])
+assert(#dialogs == before and APRData.player["local"] == 3 and notifications == 3,
+    "Choosing a route starts at this quest without the resume warning")
+search:Run(102)
+results = drain()
+journal = { { questID = 101 }, { questID = 103 } }
+results.select(results.options[1])
+assert(APRData.player["local"] == 3 and notifications == 3,
+    "Another matching quest cannot substitute for a quest removed during the targeted search")
+search:Run(102)
+assert(#drain().options == 0, "A removed quest returns no focused results")
 print("Journal suggestions: prefilter, bounded search, ranking, unique matches, choices, cancellation and stale state")
