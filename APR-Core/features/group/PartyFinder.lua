@@ -6,6 +6,7 @@ local APRPCall = APRInstrumentation and APRInstrumentation.PCall or pcall
 -- Discovers willing APR peers without rebuilding route/UI state on network traffic.
 -- Presence is private to each requester; the public channel carries bounded queries and withdrawals.
 local Constants = APR.GroupConstants.PartyFinder
+local ZONE_CONFIRM_DELAY = 1
 
 local L = LibStub("AceLocale-3.0"):GetLocale("APR")
 local P = APR.PartyFinderProtocol
@@ -207,9 +208,42 @@ end--[[APR_DIAG]]
 Finder.WithdrawChannels =
     APRTrace("APR-Core/features/group/PartyFinder.lua:186:Finder:WithdrawChannels#18", Finder.WithdrawChannels)--[[/APR_DIAG]]
 
+function Finder:UpdateDiscoveryZone()
+    local instance = self:IsDiscoveryInstance()
+    local map = not instance and self:GetZone() or false
+    -- Keep the committed zone through an intermittent map read. False records
+    -- a confirmed absence of a zone, even after its channel has been released.
+    if not instance and self.discoveryZone ~= nil and map ~= self.discoveryZone then
+        if self.pendingDiscoveryZone ~= map then
+            self.pendingDiscoveryZone = map
+            self:SetTimer(
+                "zoneChangeTimer",
+                ZONE_CONFIRM_DELAY,
+
+                --[[APR_DIAG]]
+                APRTrace("APR-Core/features/group/PartyFinder.lua:224:callback#79", --[[/APR_DIAG]]
+                    function() self:QueueStateRefresh(true) end --[[APR_DIAG]]
+                )--[[/APR_DIAG]]
+            )
+        end
+        if self.zoneChangeTimer then return self.discoveryZone end
+    end
+    if self.pendingDiscoveryZone ~= nil then
+        self.pendingDiscoveryZone = nil
+        self:CancelTimer("zoneChangeTimer")
+    end
+    if self.discoveryZone ~= map then
+        self.discoveryZone, self.localDirty = map, true
+    end
+    return map
+end--[[APR_DIAG]]
+Finder.UpdateDiscoveryZone =
+    APRTrace("APR-Core/features/group/PartyFinder.lua:211:Finder:UpdateDiscoveryZone#78", Finder.UpdateDiscoveryZone)--[[/APR_DIAG]]
+
 function Finder:RefreshZoneChannel()
     local global = APR.CommunicationChannel
-    local map = not self:IsDiscoveryInstance() and self:GetZone()
+    local map = self:UpdateDiscoveryZone()
+    if self.pendingDiscoveryZone ~= nil then return end
     local base = global and (global.ResolveName and global:ResolveName() or global.name)
     local name = base and type(map) == "number" and map > 0 and (base .. "Z" .. map) or nil
     if self.zoneChannel and self.zoneChannel.name ~= name then
@@ -414,7 +448,9 @@ function Finder:GetLocalState()
     local configured = type(primary) == "string" and primary ~= ""
     primary = configured and primary or P.LanguageFromLocale(GetLocale())
     local languages = P.NormalizeLanguages(primary, settings.spokenLanguages)
-    local map = self:GetZone()
+    local map = self.discoveryZone
+    if map == nil then map = self:GetZone() end
+    map = map or nil
     local context, warMode, worldContext, alternateContext, alternateWorldContext = self:GetContext(map)
     local _, _, class = UnitClass("player")
     local size = GetNumGroupMembers and GetNumGroupMembers() or 0
@@ -635,6 +671,8 @@ Finder.Send = APRTrace("APR-Core/features/group/PartyFinder.lua:485:Finder:Send#
 
 -- Discovery owns its zone lease and borrows the global membership shared with versions.
 function Finder:ReleaseChannel(withdraw)
+    self:CancelTimer("zoneChangeTimer")
+    self.discoveryZone, self.pendingDiscoveryZone, self.localDirty = nil, nil, true
     if self.StopAPRSweep then self:StopAPRSweep() end
     if withdraw then self:WithdrawChannels() end
     if withdraw and self.WithdrawFriends then self:WithdrawFriends() end
@@ -678,6 +716,10 @@ Finder.StopTransport =
     APRTrace("APR-Core/features/group/PartyFinder.lua:595:Finder:StopTransport#38", Finder.StopTransport)--[[/APR_DIAG]]
 
 function Finder:SuspendDiscovery(status)
+    if status == "departing" or status == "instance" then
+        self:CancelTimer("zoneChangeTimer")
+        self.pendingDiscoveryZone = nil
+    end
     if self.StopAPRSweep then self:StopAPRSweep() end
     self:CancelAPRRosterLoad()
     self.discoverySuspended, self.status = status, status
@@ -906,6 +948,11 @@ function Finder:Search(automatic)
     self.localDirty, self.searchWanted = true, true
     self:RefreshTransport(true)
     if not automatic and APR.CommunicationChannel then APR.CommunicationChannel:Retry() end
+    if not world and self.pendingDiscoveryZone ~= nil and not self.discoverySuspended then
+        self.status = "joining"
+        self:Notify()
+        return false, self.status
+    end
     local channelID = self.channelID
     local friends = self.HasFriendPeers and self:HasFriendPeers()
     if (not channelID and not friends) or self.discoverySuspended then
@@ -1079,6 +1126,7 @@ function Finder:CanAnswer(query, sender)
         or self:IsRestricted()
         or self:IsDiscoveryInstance()
         or self.discoverySuspended
+        or (query.mode ~= "world" and self.pendingDiscoveryZone ~= nil)
     then
         return false
     end
@@ -1189,6 +1237,7 @@ function Finder:ScheduleResponses()
                             and not self:IsRestricted()
                             and not self:IsDiscoveryInstance()
                             and not self.discoverySuspended
+                            and (entry.query.mode == "world" or self.pendingDiscoveryZone == nil)
                             and (not entry.query.aprQuery or self:IsAPRMember(chosen))
                             and (not entry.query.friendQuery or self.IsFriendSender and self:IsFriendSender(chosen))
                             and self:Matches(self:GetLocalState(), entry.query)

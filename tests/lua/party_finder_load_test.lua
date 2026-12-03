@@ -54,7 +54,7 @@ for _, client in ipairs({ "retail", "forever" }) do
     for index = 1, 100 do
         env.map, env.warMode, env.instance = 600 + index, index % 2 == 0, index % 5 == 0
         env:Event("ZONE_CHANGED_NEW_AREA")
-        env:Advance(0.5)
+        env:Advance(1.3)
         assert(
             finder.channelName == (not env.instance and (env.channelName .. "Z" .. env.map) or env.channelName)
                 and finder.worldChannelName == env.channelName
@@ -63,7 +63,8 @@ for _, client in ipairs({ "retail", "forever" }) do
     end
     env.instance = false
     env:Event("PLAYER_ENTERING_WORLD")
-    env:Advance(0.5)
+    env:Advance(1.6)
+    assert(finder.channelName == env.channelName .. "Z" .. env.map and finder.channelID ~= nil)
     local globalJoins, globalLeaves = 0, 0
     for _, name in ipairs(env.joined) do
         if name == env.channelName then globalJoins = globalJoins + 1 end

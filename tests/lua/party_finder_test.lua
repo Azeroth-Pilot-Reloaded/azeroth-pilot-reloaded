@@ -153,7 +153,7 @@ for _ = 1, 100 do
     env:Event("ZONE_CHANGED_NEW_AREA")
 end
 assert(env:ActiveTimers() == 1, "Zone bursts coalesce before any route or transport refresh")
-env:Advance(0.5)
+env:Advance(1.3)
 assert(
     finder.context ~= previousContext and #env.joined == 3 and #env.left == 1,
     "Changing zone replaces exactly one discovery membership"

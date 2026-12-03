@@ -248,7 +248,13 @@ Finder.GetBattleNetPeer =
     APRTrace("APR-Core/features/group/PartyFinderFriends.lua:187:Finder:GetBattleNetPeer#16", Finder.GetBattleNetPeer)--[[/APR_DIAG]]
 
 local function SameSearch(self, query)
-    if self.query ~= query or GetTime() >= query.expires or self.discoverySuspended or self:IsDiscoveryInstance() then
+    if
+        self.query ~= query
+        or GetTime() >= query.expires
+        or self.discoverySuspended
+        or self:IsDiscoveryInstance()
+        or (query.mode ~= "world" and self.pendingDiscoveryZone ~= nil)
+    then
         return false
     end
     local state = self:GetLocalState()
