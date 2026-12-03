@@ -383,3 +383,56 @@ assert(selectedValue == "ordinary" and providerCalls == 2, "Array selectors reta
 print(
     "Virtual catalog: bounded source reads/rows, direct captions, lazy opens, scrolling, refreshed sources and array fallback passed"
 )
+
+dofile("APR-Core/ui/foundations/TextStyles.lua")
+function APR:GetTextColor() return { 1, 1, 1, 1 } end
+GameTooltip = CreateFrame("GameTooltip", nil, UIParent)
+function GameTooltip:SetOwner(owner)
+    self.owner = owner
+    self.lines = {}
+end
+function GameTooltip:SetText(value)
+    assert(type(value) == "string", "Native tooltip titles require text")
+    self.lines = { value }
+end
+function GameTooltip:AddLine(value, _, _, _, wrap)
+    assert(type(value) == "string" and wrap, "Native tooltip descriptions require text and retain wrapping")
+    self.lines[#self.lines + 1] = value
+end
+function GameTooltip:NumLines() return #self.lines end
+
+local hoverRow = CreateFrame("Button", nil, UIParent)
+APR.UI:Tooltip(hoverRow, function(row) return row.item and row.item.title end, function(row)
+    return row.item and row.item.description
+end)
+GameTooltip:Hide()
+hoverRow.scripts.OnEnter(hoverRow)
+assert(not GameTooltip:IsShown() and GameTooltip:GetOwner() == nil, "An unbound row has no tooltip")
+
+hoverRow.item = { title = "First result", description = "First description" }
+hoverRow.scripts.OnEnter(hoverRow)
+assert(GameTooltip:IsShown() and GameTooltip:GetOwner() == hoverRow)
+assert(#GameTooltip.lines == 2 and GameTooltip.lines[1] == "First result" and GameTooltip.lines[2] == "First description")
+
+hoverRow.item = { description = "Description only" }
+hoverRow.scripts.OnEnter(hoverRow)
+assert(GameTooltip:IsShown() and #GameTooltip.lines == 1 and GameTooltip.lines[1] == "Description only")
+
+hoverRow.item = { title = "New result", description = false }
+hoverRow.scripts.OnEnter(hoverRow)
+assert(GameTooltip:IsShown() and #GameTooltip.lines == 1 and GameTooltip.lines[1] == "New result")
+
+hoverRow.item = nil
+hoverRow.scripts.OnEnter(hoverRow)
+assert(not GameTooltip:IsShown(), "An unbound row clears its old tooltip")
+
+GameTooltip:SetOwner(UIParent)
+GameTooltip:Show()
+hoverRow.scripts.OnEnter(hoverRow)
+hoverRow.scripts.OnLeave(hoverRow)
+assert(GameTooltip:IsShown() and GameTooltip:GetOwner() == UIParent, "An empty hover preserves another owner's tooltip")
+
+hoverRow.item = { title = "Current result" }
+hoverRow.scripts.OnEnter(hoverRow)
+hoverRow.scripts.OnLeave(hoverRow)
+assert(not GameTooltip:IsShown(), "Leaving a populated row hides its tooltip")
