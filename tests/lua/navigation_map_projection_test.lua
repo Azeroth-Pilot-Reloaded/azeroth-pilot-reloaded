@@ -179,9 +179,17 @@ WorldMapFrame:SetSize(1000, 800)
 Minimap:SetSize(200, 200)
 function WorldMapFrame:GetCanvas() return self end
 function WorldMapFrame:GetMapID() return shownMap end
-local overlayLevel, markerLevel = 45, 50
+local onScaleChanged
+function WorldMapFrame:OnCanvasScaleChanged() end
+local originalHook = hooksecurefunc
+function hooksecurefunc(frame, method, callback)
+    if frame == WorldMapFrame and method == "OnCanvasScaleChanged" then onScaleChanged = callback end
+    return originalHook(frame, method, callback)
+end
+local overlayLevel, highlightLevel, markerLevel = 45, 47, 50
 local pinLevels = {
     GetFrameLevelStart = function(_, layer)
+        if layer == "PIN_FRAME_LEVEL_MAP_HIGHLIGHT" then return highlightLevel end
         if layer == "PIN_FRAME_LEVEL_DIG_SITE" then return markerLevel end
     end,
 }
@@ -356,6 +364,60 @@ near(nextSegment.line.startPoint[3], arrivalX * 500, "The world map starts the n
 for i = 3, #APR.map.worldSegments do
     assert(not APR.map.worldSegments[i].line:IsShown(), "The overview never connects a transport discontinuity")
 end
+
+local stitched, fixedReads, hostOffset = true, 0, 0
+local artLevel = 230
+OpenMapAPI = {
+    major = 1,
+    IsStitched = function() return stitched end,
+    ArtTopLevel = function() return artLevel end,
+    CanvasFromWorldPos = function(world, north, west)
+        assert(world == playerInstance and north == playerY, "Canvas projection takes native world axes")
+        if west == resumed.Coord.x then fixedReads = fixedReads + 1 end
+        return hostOffset - west / 1000, .35
+    end,
+}
+local window = env.widget(UIParent)
+WorldMapFrame:SetParent(window)
+window:SetScale(.5)
+WorldMapFrame:SetScale(4)
+tick()
+local lastStroke
+for _, stroke in ipairs(APR.map.worldSegments) do
+    if stroke.line:IsShown() and stroke.cap:IsShown() then lastStroke = stroke end
+end
+assert(lastStroke and fixedReads == 1)
+local strokeFrame = lastStroke.line:GetParent()
+assert(strokeFrame:GetFrameLevel() > artLevel + 1, "The stitched quest area one level above the art stays below the stroke")
+-- Map providers can insert layers after APR initializes, while the route geometry is cached.
+overlayLevel, highlightLevel, markerLevel = 245, 247, 248
+tick()
+assert(overlayLevel < strokeFrame:GetFrameLevel() and strokeFrame:GetFrameLevel() < markerLevel,
+    "The cached route stays above native quest areas and below icons after the layers move")
+near(lastStroke.ax, 1000, "A visible stroke can begin beyond the host rectangle")
+near(lastStroke.bx, 1050, "The stroke extends into the adjacent zone")
+near(lastStroke.line.thickness, 1, "The stroke includes the map window's inherited scale")
+for i = 1, 100 do
+    window:SetScale(.5 + i / 100)
+    onScaleChanged()
+    near(lastStroke.cap:GetWidth() * window:GetScale() * 4, 2, "The join stays the configured width")
+    tick()
+end
+assert(fixedReads == 1, "A hundred zoom changes reuse the fixed route's stitched projection")
+shownMap, hostOffset = 2274, -1
+tick()
+assert(fixedReads == 2, "Switching the underlying host reprojects the same route")
+near(lastStroke.bx, 550)
+artLevel = 300
+tick()
+assert(strokeFrame:GetFrameLevel() > artLevel + 1 and fixedReads == 2,
+    "Raising stitched art updates the layer without reprojecting the route")
+stitched, shownMap = false, 947
+tick()
+assert(overlayLevel < strokeFrame:GetFrameLevel() and strokeFrame:GetFrameLevel() < markerLevel,
+    "The native map keeps the route between quest areas and markers")
+near(nextSegment.line.startPoint[3], arrivalX * 500, "Leaving the stitched view restores native clipping")
+OpenMapAPI = nil
 profile.enableAddon = false
 tick()
 for _, segment in ipairs(APR.map.worldSegments) do assert(not segment.line:IsShown() and not segment.cap:IsShown()) end
