@@ -138,6 +138,18 @@ local function Run(profile)
 
     APR.routeValidationPending = true -- Preview is available while the planner waits.
     assert(world("LeftButton", .75, .5))
+    assert(services:GetStep().target.uiMapID == 21, "A native continent click resolves its zone")
+    OpenMapAPI = {
+        major = 1, IsStitched = function() return true end,
+        CursorPosition = function() return .13, .78 end,
+        MapAt = function(u, v) assert(u == .13 and v == .78); return 21 end,
+        MapFromWorld = function(zone, u, v)
+            assert(zone == 21 and u == .13 and v == .78)
+            return .75, .5
+        end,
+    }
+    assert(world("LeftButton", 1.15, -.1), "A click beyond the host zone uses the visible zone")
+    OpenMapAPI = nil
     local preview = APR.navigationPreview:GetPoints()
     assert(#preview == 1 and preview[1].kind == "map_waypoint" and preview[1].breakBefore)
     assert(preview[1].uiMapID == 21 and preview[1].Coord.x == 250 and preview[1].Coord.y == 500)

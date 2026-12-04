@@ -127,6 +127,22 @@ tick()
 assert(rebuilds == 4 and #fixture.worldPins() == 8 and #fixture.miniPins() == 4)
 assert(created == 12, "Event bursts and lifecycle changes cannot grow warmed marker pools")
 
+local routePreview = {}
+APR.navigationPreview = {
+    routeCache = routePreview,
+    GetPoints = function() return {} end,
+    GetMapInstance = function() return 1 end,
+    ProjectPoint = function() return .5, .5 end,
+}
+map.messages.APR_MAP_UPDATE("APR_MAP_UPDATE", "guidance")
+tick()
+assert(APR.navigationPreview.routeCache == routePreview, "A planner publication reuses the authored preview")
+map.messages.APR_MAP_UPDATE("APR_MAP_UPDATE", "guidance")
+event(nil, "QUEST_LOG_UPDATE")
+map.messages.APR_MAP_UPDATE("APR_MAP_UPDATE", "guidance")
+tick()
+assert(not APR.navigationPreview.routeCache, "A quest change in the same frame still invalidates authored geometry")
+
 APR.ActiveRoute = nil
 profile.mapshowNextSteps, profile.minimapshowNextSteps = false, false
 function env.methods:RegisterForClicks(...) self.registeredClicks = { ... } end

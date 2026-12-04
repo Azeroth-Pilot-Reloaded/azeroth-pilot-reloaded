@@ -231,7 +231,7 @@ function nav:Notify(steeringOnly)
             APR.Arrow:UpdatePosition()
         end
     end
-    if APR.SendMessage then APR:SendMessage("APR_MAP_UPDATE") end
+    if APR.SendMessage then APR:SendMessage("APR_MAP_UPDATE", "guidance") end
     if steeringOnly then return end
     if APR.event and APR.event.QueueStepRefresh then APR.event:QueueStepRefresh() end
     self:Render()

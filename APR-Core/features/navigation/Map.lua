@@ -7,10 +7,10 @@ local APRPCall = APRInstrumentation and APRInstrumentation.PCall or pcall
 -- frames and pins, and never rewrite unchanged line endpoints.
 local hbdPins = LibStub("HereBeDragons-Pins-2.0")
 APR.map = APR:NewModule("MAP", "AceEvent-3.0")
-APR.map:RegisterMessage("APR_MAP_UPDATE", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/Map.lua:10:callback#1", --[[/APR_DIAG]]function()
+APR.map:RegisterMessage("APR_MAP_UPDATE", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/Map.lua:10:callback#1", --[[/APR_DIAG]]function(_, source)
     APR.map:RefreshNativeWaypointWatch()
     APR.map:RefreshGuidanceLines()
-    APR.map:QueueMapPins()
+    APR.map:QueueMapPins(source == "guidance")
 end--[[APR_DIAG]])--[[/APR_DIAG]])
 
 -- Other files in this manifest capture local references to these helpers.
