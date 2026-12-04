@@ -203,9 +203,16 @@ function APR:GetGameVersion() return APR.NavigationData.profile end
 for _, profile in ipairs({"forever", "retail"}) do
     APR.NavigationData.profile = profile
     player.x = 0
+    local rows = {}
+    local addRow = APR.currentStep.AddQuestSteps
+    function APR.currentStep:AddQuestSteps(key, text) rows[key] = text end
+    MAP_PIN = "Synthetic map pin"
     assert(services:StartWaypoint(point(100, 1)))
     drain()
     assert(nav:IsNavigating())
+    assert(rows["00_SERVICE_DESTINATION"] == MAP_PIN and rows[nav.NavigationStepKey] == "RUN_WAYPOINT",
+        "A manually placed pin has a waypoint instruction even on a direct walk")
+    APR.currentStep.AddQuestSteps, MAP_PIN = addRow, nil
     player.x = 79
     nav:PollArrival()
     assert(services.active, "Twenty-one yards is outside the map pin's arrival radius")

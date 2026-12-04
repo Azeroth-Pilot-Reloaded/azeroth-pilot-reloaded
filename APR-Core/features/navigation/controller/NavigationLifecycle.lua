@@ -282,13 +282,16 @@ function nav:InvalidatePathCache(reason)
     then
         APR.Services:CancelTraining()
     end
-    -- Keep an in-progress local proof while the objective and access still
-    -- match. The transport catalogue has not sampled any gates yet.
     local job = self.search
     local inputs = self._routeInputs
-    if (reason == "UPDATE_FACTION" or reason == "QUEST_LOG_UPDATE")
-        and self.localPathJob and job and job.phase == "prepare"
-        and job.slices == 0 and job.request and job.request.nearbyGuideWalk
+    local journalOrFaction = reason == "UPDATE_FACTION" or reason == "QUEST_LOG_UPDATE"
+    -- Update still checks the objective, position, geometry and walking access.
+    if journalOrFaction and self.state == "ready" and inputs and inputs.reachedWalkPoint then return end
+    -- Keep an in-progress local proof while the objective and access still
+    -- match. The transport catalogue has not sampled any gates yet.
+    if journalOrFaction
+        and job and (job.phase == "base_walk" or self.localPathJob and job.phase == "prepare"
+            and job.slices == 0 and job.request and job.request.nearbyGuideWalk)
         and inputs and inputs.geometryRevision == APR.navigationGeometryRevision
         and ContextCurrent(self._routedStepContext) and self:IsObjectiveCurrent(inputs)
         and APR.NavigationData:CanWalk(self.start, self.destination) == true then

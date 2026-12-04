@@ -154,10 +154,18 @@ function APR.Arrow:SetCoord()
             and (retained.instanceID == nil or instanceID == nil or retained.instanceID == instanceID)
         then
             self:SetArrowActive(true, coord and coord.x or 0, coord and coord.y or 0, retained.displayAction)
-        else
+        elseif retained then
             self:SetArrowActive(false, 0, 0)
         end
-        return
+        if retained then return end
+    end
+
+    if navigation and navigation.GetFallbackBearing then
+        local target, context = navigation:GetFallbackBearing()
+        if target then
+            self:SetArrowActive(true, target.y, target.x, nil, { context = context, instanceID = target.instanceID })
+            return
+        end
     end
 
     if APR.navigation and APR.navigation:IsNavigating() then

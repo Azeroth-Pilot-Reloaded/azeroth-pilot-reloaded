@@ -23,14 +23,19 @@ local function CanShowArrow(instanceID)
     local navigation = APR.navigation
     local provisional = APR.Arrow.provisionalTarget
     if provisional then
-        if
-            (navigation and (navigation.worldLoading or navigation.state == "instance"))
-            or (APR.Services and APR.Services:GetStep())
-        then
+        if navigation and (navigation.worldLoading or navigation.state == "instance") then return false end
+        if provisional.context.service then
+            if not (APR.Services and APR.Services:IsContextCurrent(provisional.context)) then return false end
+        elseif (APR.Services and APR.Services:GetStep()) or not APR:IsStepContextCurrent(provisional.context) then
             return false
         end
-        if not APR:IsStepContextCurrent(provisional.context) then return false end
-        if instanceID == nil then instanceID = WorldInstanceID(select(4, UnitPosition("player"))) end
+        if instanceID == nil then
+            instanceID = WorldInstanceID(select(4, UnitPosition("player")))
+            if instanceID == nil and APR.GetNavigationPlayerPosition then
+                local position = APR:GetNavigationPlayerPosition()
+                instanceID = position and position.isInstance and position.instanceID
+            end
+        end
         if provisional.instanceID ~= instanceID then return false end
     elseif
         navigation
@@ -116,7 +121,10 @@ local function UpdatePosition(self, playerX, playerY, facing, instanceID)
     local retained
     if navigation and navigation.retainedArrow then
         retained = navigation:GetRetainedArrow()
-        if not retained or (retained.instanceID ~= nil and instanceID ~= nil and retained.instanceID ~= instanceID) then
+        if not retained and not navigation.retainedArrow then
+            self:SetCoord()
+            return
+        elseif not retained or (retained.instanceID ~= nil and instanceID ~= nil and retained.instanceID ~= instanceID) then
             self:SetArrowActive(false, 0, 0)
             return
         end
@@ -126,7 +134,7 @@ local function UpdatePosition(self, playerX, playerY, facing, instanceID)
             self.x, self.y = retained.Coord.x, retained.Coord.y
         end
     end
-    local guidance = navigation and navigation:IsNavigating() and navigation:GetActiveStep()
+    local guidance = not self.provisionalTarget and navigation and navigation:IsNavigating() and navigation:GetActiveStep()
     local action = retained and retained.displayAction or (guidance and guidance.sourceFree and guidance.action)
     self:SetDisplayAction(action)
     if action then
@@ -135,7 +143,7 @@ local function UpdatePosition(self, playerX, playerY, facing, instanceID)
     end
     local questStep, currentStepIndex, routeSteps = APR:GetCurrentStep()
     local rangeTarget = self.rangeTarget
-    if not routeSteps and not retained and not guidance and not rangeTarget then
+    if not routeSteps and not retained and not guidance and not rangeTarget and not self.provisionalTarget then
         APR.ArrowFrame:Hide()
         return
     end

@@ -54,6 +54,23 @@ profile.enableAddon, profile.showArrow, profile.arrowFPS = true, true, 60
 APR.Arrow:SetCoord()
 APR.Arrow:UpdatePosition()
 assert(not APR.Arrow.Active and advances == 0, "Pending terrain planning must not let a nearby authored waypoint advance through the arrow")
+nav._routedStepContext = {}
+nav._routeInputs = nav:CapturePlanningInputs(authored, path[1], nav._routedStepContext)
+for _, state in ipairs({"planning", "waiting_data", "no_path"}) do
+    nav.state = state
+    APR.Arrow:SetCoord()
+    APR.Arrow:UpdatePosition()
+    assert(APR.Arrow.Active and APR.ArrowFrame:IsShown() and APR.Arrow.provisionalTarget
+        and APR.Arrow.x == final.y and APR.Arrow.y == final.x and advances == 0)
+end
+nav.start.isInstance = true
+APR.Arrow:SetCoord()
+assert(not APR.Arrow.Active, "An instance needs a known local approach")
+nav.start.floor, final.floor = 2, 2
+APR.Arrow:SetCoord()
+assert(APR.Arrow.Active and APR.Arrow.provisionalTarget, "A known shared instance floor can show the objective")
+nav.start.floor, final.floor = nil, nil
+nav.start.isInstance, nav._routeInputs, nav._routedStepContext, nav.state = nil, nil, nil, "planning"
 assert(#APR.navigationPreview:GetPoints() == 0, "Pending terrain planning must not draw an unverified direct map chord")
 authored.Waypoint, authored.Range = nil, 3
 nav.queue = {nav:PrepareGuidanceStep({kind="walk", from=path[1], to=final, path=path}, 1, 1, path[1])}
@@ -66,6 +83,7 @@ function warningUI:AddQuestSteps(key, text)
     self.questsList[key] = {text = text}
     if key == warningKey then warnings[#warnings + 1] = text end
 end
+function warningUI:AddQuestDivider(key) self.questsList[key] = {} end
 function warningUI:FlushPendingContainers()
     for key in pairs(self.pendingRemoval) do self.questsList[key] = nil end
     self.pendingRemoval = {}
@@ -113,14 +131,34 @@ end
 nav.queue[2] = portal
 departure.z = final.z + 20
 render(nav)
-assert(warningUI.questsList[guidanceKey].text == approach.label, "A portal on a different floor is not this waypoint")
+assert(not warningUI.questsList[guidanceKey], "A portal on a different floor is not this waypoint")
 departure.z = final.z
 portal.sourceFree = true
 render(nav)
-assert(warningUI.questsList[guidanceKey].text == approach.label, "A personal teleport has no required departure")
+assert(not warningUI.questsList[guidanceKey], "A personal teleport has no required departure")
 nav.queue[2] = nil
 render(nav)
-assert(warningUI.questsList[guidanceKey].text == approach.label, "An ordinary endpoint keeps its own instruction")
+assert(not warningUI.questsList[guidanceKey] and not warningUI.questsList[nav.NavigationDividerStepKey],
+    "An ordinary walk leaves the authored pickup as the instruction")
+
+local crossing = nav:PrepareGuidanceStep({kind="walk", mandatory=true, from=final, to=path[3]}, 2, 1, final)
+nav.queue[2] = crossing
+render(nav)
+assert(warningUI.questsList[guidanceKey].text == approach.label, "The approach to a required crossing has a waypoint")
+nav.cursor = 2
+render(nav)
+assert(warningUI.questsList[guidanceKey].text == crossing.label, "The crossing itself retains its instruction")
+nav.queue[2], nav.cursor = nil, 1
+render(nav)
+
+path[3].mandatory = true
+nav:AdvanceWalkingPath(approach, path[2], {})
+assert(approach.pathCursor == 3 and warningUI.questsList[guidanceKey].text == approach.label,
+    "Reaching a bend refreshes the frame when the next point is mandatory")
+nav:AdvanceWalkingPath(approach, path[3], {})
+assert(approach.pathCursor == 4 and not warningUI.questsList[guidanceKey]
+    and not warningUI.questsList[nav.NavigationDividerStepKey], "Passing the checkpoint clears its row and divider")
+path[3].mandatory, approach.pathCursor = nil, 2
 
 function nav:Render() end
 APR.Arrow:SetCoord()
@@ -381,7 +419,8 @@ do
     assert(nav.destination == pin and advances == 0 and not nav:GetActiveStep())
     local markerOnly = nav:GetPreview()
     assert(#markerOnly == 1 and markerOnly[1].kind == "map_waypoint" and markerOnly[1].breakBefore)
-    assert(not APR.Arrow.Active)
+    assert(APR.Arrow.Active and APR.Arrow.provisionalTarget and APR.Arrow.x == pin.y and APR.Arrow.y == pin.x,
+        "The remaining pin bearing cannot complete the service or create a walking segment")
     for _, pool in ipairs({APR.map.worldSegments, APR.map.minimapSegments}) do
         for _, segment in ipairs(pool) do assert(not segment.line:IsShown()) end
     end
@@ -404,9 +443,13 @@ do
     local leg = nav:PrepareGuidanceStep({kind="walk",from=road[1],to=road[#road],path=road}, 1, 1, road[1])
     nav.queue, nav.cursor, nav.context, nav.state = {leg}, 1, {}, "guiding"
     px, py = 28, 38
+    local event, refreshes = APR.event, 0
+    APR.event = {QueueStepRefresh = function() refreshes = refreshes + 1 end}
     nav:PollArrival()
+    APR.event = event
     assert(leg.pathCursor == 5 and leg.pathAimIndex == 7)
     assert(APR.Arrow.y == 65 and APR.Arrow.x == 0, "The arrow uses the proven aim ahead of the player's projection")
+    assert(refreshes == 0, "Steering to a new point on the same walk leaves the quest rows alone")
     local first = nav:GetPreview()[1]
     assert(first.Coord.y == 65 and first.Coord.x == 0, "Map lines start with the same forward aim as the arrow")
 end

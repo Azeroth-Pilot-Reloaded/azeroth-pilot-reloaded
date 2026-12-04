@@ -105,6 +105,40 @@ assert(costState == "ready" and batch.costs[1].state == "ready" and batch.costs[
 assert(batch.costs[1].seconds == 4 and batch.costs[1].weightedSeconds == 6)
 assert(inputs[2].batch and inputs[2].batch == inputs[3].batch,
     "A cost batch shares the Base source tree across targets")
+do
+    local originalSight = engine.Sight
+    local player, target = point(0, 40), point(0, 90)
+    local loaded, passable, samples = false, true, 0
+    local expectedX = 90
+    local context = {walkingOrigin = a, clock = options.clock, walkSpeed = 7,
+        liveWalkingPosition = function() samples = samples + 1; return player end}
+    function engine.Sight(_, from, to, _, work)
+        if work then
+            assert(from.x == 40)
+            fixture.near(to.x, expectedX)
+            for _ = 1, 150 do work() end
+            loaded = true
+        end
+        if loaded then return passable end
+    end
+    assert(provider:CanFollowWalkingSegment(player, target) == nil)
+    local preparing = provider:CreatePathJob(a, target, context)
+    assert(preparing:Step(1, 1) == "planning" and not loaded)
+    local state, ready = fixture.finish(preparing, 1)
+    assert(state == "ready" and loaded and ready.path.liveJoinIndex == 3 and samples == 1)
+    assert(ready.path[1].x == 0 and provider:CanFollowWalkingSegment(player, target),
+        "A sliced collision read prepares the moving player's join without changing the priced itinerary")
+    passable = false
+    state, ready = fixture.finish(provider:CreatePathJob(a, target, context), 1)
+    assert(state == "ready" and not ready.path.liveJoinIndex, "A loaded wall cannot certify a shortcut")
+    fixture.finish(provider:CreateCostJob(a, {target}, context), 1)
+    assert(samples == 2, "Cost comparisons do not probe the live player or warm steering pages")
+    passable, expectedX = true, 75
+    state, ready = fixture.finish(provider:CreatePathJob(a, point(0, 400), context), 1)
+    assert(state == "ready" and ready.path.liveJoinIndex == 3 and ready.path[3].x == 400)
+    fixture.near(ready.path.liveJoinPoint.x, expectedX)
+    engine.Sight = originalSight
+end
 assert(fixture.finish(provider:CreatePathJob(a, point(0, 17), options)) == "unavailable",
     "An unexpected lift from the terrain solver is unusable as a walking path")
 local landing = point(0, 0)

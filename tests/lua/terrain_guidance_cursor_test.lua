@@ -379,6 +379,24 @@ do
     assert(outdoor.leg.pathCursor == 20 and outdoor.nav:GetGuidanceTarget().x == 252,
         "A live observation beyond the original recovery window aims ahead in one poll")
 
+    local seams = { foreverBase = true }
+    for x = 0, 1000, 5 do
+        local p = point(x, 0, 12)
+        p.mode, p.geometryVerified, p.mandatory = "walk", true, true
+        if x >= 100 and x < 120 then p.mode = "swim" end
+        if x % 10 == 5 then p.discrete, p.arcYards = true, 5 end
+        seams[#seams + 1] = p
+    end
+    outdoor:route(seams)
+    local _, joined = outdoor.nav:AdvanceWalkingPath(outdoor.leg, point(427, 18, 12), outdoor.provider, true)
+    assert(joined and outdoor.leg.pathCursor >= 86 and outdoor.nav:GetGuidanceTarget().x > 427,
+        "A late graph result joins ahead of a moving player alongside densely spaced surface links")
+    outdoor:route(seams)
+    function outdoor.provider:CanFollowWalkingSegment() return false end
+    local _, blockedJoin = outdoor.nav:AdvanceWalkingPath(outdoor.leg, point(427, 18, 12), outdoor.provider, true)
+    assert(not blockedJoin and outdoor.leg.pathCursor == 2, "A wall blocks lateral rejoining across surface links")
+    function outdoor.provider:CanFollowWalkingSegment() return true end
+
     outdoor:route(straight)
     outdoor.leg.pathCursor = 4
     outdoor.height = nil

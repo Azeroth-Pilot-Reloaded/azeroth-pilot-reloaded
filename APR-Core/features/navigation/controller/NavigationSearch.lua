@@ -372,7 +372,7 @@ function nav:Update(context)
         self._searchTimer = nil
         if self.search then self.search:Cancel() end
     else
-        self:Cancel("replan", retainedArrow ~= nil)
+        self:Cancel("replan", retainedArrow ~= nil or self:GetFallbackBearing() ~= nil)
         self.retainedArrow = retainedArrow
     end
     self.context, self._routedStepContext, self.destination, self.start = context, context, goal, start
@@ -418,9 +418,11 @@ function nav:Update(context)
         )
     local withinWalkingThreshold = distance < threshold
     local distantMapWaypoint = step._mapWaypoint and not withinWalkingThreshold and start.uiMapID ~= goal.uiMapID
-    local previewBaseWalk = distantMapWaypoint and sameWalkingArea and not borderedJourney
+    local distantGuideWalk = data.profile == "forever" and preferLocal and not step._service
+        and not withinWalkingThreshold and start.uiMapID == goal.uiMapID
+    local previewBaseWalk = (distantMapWaypoint or distantGuideWalk) and sameWalkingArea and not borderedJourney
         and not keepPath and not keepDirect and not waypointLeg and not waypointResume
-        and walkingProvider.UsesBase and walkingProvider:UsesBase(start.instanceID)
+        and walkingProvider.CreatePathJob and walkingProvider.UsesBase and walkingProvider:UsesBase(start.instanceID)
     -- Prove the whole same-map approach independently of a long transport
     -- comparison. The walking job and world search still share a frame budget.
     local proveLocalWaypoint = data.profile == "retail"
@@ -483,6 +485,7 @@ function nav:Update(context)
         walkingProvider = walkingProvider,
         flight = flight,
         walkingOrigin = start,
+        liveWalkingPosition = Position,
         walkingOriginCorridor = corridor,
         walkingGoal = goal,
         walkingGoalRange = goalRange,
@@ -620,6 +623,7 @@ function nav:Update(context)
             walkingGoalApproach = distantMapWaypoint and Constants.MAP_WAYPOINT_APPROACH_RADIUS or nil,
             previewDeparture = step._mapWaypoint == true and terrainNavigation and not fliesToGoal and not proveLocalWaypoint,
             walkingOrigin = start,
+            liveWalkingPosition = Position,
             walkingOriginCorridor = corridor,
             walkingGoal = goal,
             walkingGoalRange = goalRange,

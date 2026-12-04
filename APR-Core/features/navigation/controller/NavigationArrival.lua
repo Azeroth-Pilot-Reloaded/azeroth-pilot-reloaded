@@ -36,6 +36,7 @@ function nav:PollArrival()
         return
     end
     local step, position = self:GetActiveStep(), Position()
+    local livePosition = position
     if self.instanceContext then
         local observed = position or (APR.GetNavigationPlayerContext and APR:GetNavigationPlayerContext())
         if observed and observed.instanceID ~= self.instanceContext.instanceID then
@@ -265,6 +266,11 @@ function nav:PollArrival()
                 self.state = "planning"
                 self:Notify()
             else
+                if endpoint and inputs and inputs.step and not inputs.step._service and not inputs.step._navigationUnlock then
+                    -- Keep the live sample that proved arrival. The next poll may have
+                    -- no native altitude even when the corridor supplied a known floor.
+                    inputs.position, inputs.reachedWalkPoint = livePosition, endpoint
+                end
                 self:MarkRouteReady(nil, position, sharedFloorArrival and endpoint or nil)
             end
         else

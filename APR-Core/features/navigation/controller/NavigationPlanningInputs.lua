@@ -22,6 +22,7 @@ local SameAccess = Shared.SameAccess
 local SameLocationFields = Shared.SameLocationFields
 local TerrainRequired = Shared.TerrainRequired
 local WalkingAccessReached = Shared.WalkingAccessReached
+local WalkingPointReached = Shared.WalkingPointReached
 local WalkingPosition = Shared.WalkingPosition
 local WalkingProjection = Shared.WalkingProjection
 local WalkingProvider = Shared.WalkingProvider
@@ -182,7 +183,13 @@ function nav:HasPlanningInputsChanged(position, verifiedWalkingCandidate)
     end
     local indoors = IsIndoors and IsIndoors() == true or false
     local geometryChanged = inputs.geometryRevision ~= APR.navigationGeometryRevision
-    local indoorsChanged = inputs.indoors ~= indoors or inputs.position.indoors ~= position.indoors
+    -- Some position providers annotate the surface only when known. A
+    -- missing annotation and an explicit observation of the same surface
+    -- must not invalidate an in-flight search on every native sample.
+    local oldSurface, surface = inputs.position.indoors, position.indoors
+    if oldSurface == nil then oldSurface = inputs.indoors end
+    if surface == nil then surface = indoors end
+    local indoorsChanged = inputs.indoors ~= indoors or oldSurface ~= surface
     local worldTransition = self.dirty and self.lastInvalidation == "world_transition"
     if not SameAccess(position, inputs.position) or geometryChanged or indoorsChanged or worldTransition then
         local data = APR.NavigationData
@@ -241,10 +248,34 @@ function nav:HasPlanningInputsChanged(position, verifiedWalkingCandidate)
     if inputs.stoppedInRange then
         return not self:IsLocalObjectiveInRange(inputs.step, position, self.destination, not indoors)
     end
+    local reached = inputs.reachedWalkPoint
+    if reached then
+        local previous = inputs.position
+        if position.x == previous.x and position.y == previous.y and position.z == previous.z then return false end
+        if reached.z == nil or Distance(position, reached) > Constants.WALK_ARRIVAL_RADIUS
+            or inputs.walkingGoalRange and Distance(position, self.destination) >= inputs.walkingGoalRange then
+            return true
+        end
+        local provider = WalkingProvider()
+        local observed = self:ObserveWalkingPosition(position, provider)
+        if not WalkingPointReached(WalkingPosition(observed, provider, self.lastWalkCorridor), reached, provider) then
+            return true
+        end
+        inputs.position = CopyLocation(position)
+        return false
+    end
     -- Walking around one objective does not alter the transport graph. Revisit
     -- the choice after meaningful displacement, while map and access changes
     -- bypass this movement allowance immediately.
     if self.search or verifiedWalkingCandidate then return false end
+    if self.reason == "walking_join" and inputs.joinObservation then
+        local now = Now()
+        if Distance(position, inputs.position) >= Constants.WALK_STRAY_DISTANCE then return true end
+        if Distance(position, inputs.joinObservation) >= 1 then
+            inputs.joinObservation, inputs.joinObservedAt = position, now
+        end
+        return now - inputs.joinObservedAt >= 2 * Constants.ARRIVAL_POLL_SECONDS
+    end
     if active and active.walkingFollow and active.walkingFollow.missedDrop then return true end
     if self.state == "waiting_data" and self.reason == "terrain_origin" then
         local previous = inputs.position
@@ -370,12 +401,12 @@ function nav:RefreshStalePlanningInputs()
         self:RequestUpdate()
         return
     end
-    self:Cancel("replan", retained ~= nil)
+    self:Cancel("replan", retained ~= nil or hadGuidance or self:GetFallbackBearing() ~= nil)
     if inputs then inputs.hadGuidance = hadGuidance or nil end
     self._routeInputs, self.context, self._routedStepContext = inputs, context, context
     self.destination, self.start, self.retainedArrow = destination, start, retained
     self.state, self.zoneReady, APR.IsInRouteZone = "planning", false, false
     self:ForceRefresh("planning_inputs_changed")
-    self:Render()
+    self:Notify()
     self:RequestUpdate()
 end--[[APR_DIAG]]; nav.RefreshStalePlanningInputs = APRTrace("APR-Core/features/navigation/controller/NavigationPlanningInputs.lua:305:nav:RefreshStalePlanningInputs#6", nav.RefreshStalePlanningInputs)--[[/APR_DIAG]]
