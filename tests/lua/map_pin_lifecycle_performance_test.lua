@@ -175,6 +175,39 @@ waypointPin.scripts.OnClick(waypointPin, "LeftButton")
 map:AddMapPins()
 assert(not waypoint and #fixture.worldPins() == 0 and #fixture.miniPins() == 0,
     "Control-click, the native removal gesture, clears the APR pin from both surfaces")
+
+-- A single guidance slot may represent transport, then different service destinations.
+profile.mapshowNextSteps, profile.minimapshowNextSteps = true, true
+profile.mapshowNextStepsColor, profile.minimapshowNextStepsColor = { 0, 1, 0 }, { 0, 1, 0 }
+function env.methods:SetTexture(texture) self.texture = texture end
+function env.methods:SetVertexColor(r, g, b) self.r, self.g, self.b = r, g, b end
+function env.methods:CreateTexture(_, layer, _, sublevel)
+    local region = env.widget(self)
+    region.layer, region.sublevel = layer, sublevel or 0
+    return region
+end
+waypoint = { generated = true, kind = "taxi", Coord = destination.Coord }
+map:AddMapPins()
+local worldPin, miniPin = fixture.worldPins()[1], fixture.miniPins()[1]
+waypoint = { generated = true, kind = "objective", step = { serviceType = "repair" }, Coord = destination.Coord }
+map:AddMapPins()
+for _, pin in ipairs({ worldPin, miniPin }) do
+    assert(pin.icon.r == 0 and pin.icon.g == 1 and pin.icon.b == 0, "A reused destination recovers its green base")
+    assert(pin.serviceIcon.texture == 136465 and pin.serviceIcon:GetPoint() == "CENTER")
+    assert(pin.serviceIcon.layer == pin.icon.layer and pin.serviceIcon.sublevel > pin.icon.sublevel)
+    assert(pin.serviceIcon:GetWidth() < pin:GetWidth(), "The centered service glyph leaves the base visible")
+end
+profile.mapshowNextStepsSize = 32
+function APR:ApplyTextStyle() end
+map:UpdateMapIconsStyle()
+assert(worldPin.serviceIcon:GetWidth() > miniPin.serviceIcon:GetWidth() and worldPin.serviceIcon:GetWidth() < 32)
+waypoint.step.serviceType = "mailbox"
+map:AddMapPins()
+assert(worldPin.serviceIcon.texture == 136459 and miniPin.serviceIcon.texture == 136459)
+waypoint = { generated = true, kind = "walk", Coord = destination.Coord }
+map:AddMapPins()
+assert(worldPin.serviceIcon.texture == nil and miniPin.serviceIcon.texture == nil,
+    "An intermediate point reusing the destination slot clears its service glyph on both maps")
 print(
     "Map pins: bounded pools across 200 steps, live tooltips/numbering, one burst rebuild, resize, disable and immediate refresh passed"
 )

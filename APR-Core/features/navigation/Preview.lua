@@ -118,7 +118,7 @@ function Preview:BuildRoutePoints(step, index, steps)
     while cursor <= #steps do
         local current = cursor == index and step or steps[cursor]
         if not current then break end
-        local destinationPin = current._mapWaypoint or current.serviceWaypoint
+        local destinationPin = current._mapWaypoint or current.serviceWaypoint or current.serviceType ~= nil
         local visible = destinationPin or not APR.StepFilterQoL or APR:StepFilterQoL(current)
         if visible then
             if current.NoArrow then break end
@@ -259,7 +259,7 @@ function Preview:Build(guidance, step, index, steps, cursor, passages)
             nextPoint
             and (
                 nextPoint.kind == "map_waypoint"
-                or (nextPoint.step and nextPoint.step.serviceWaypoint)
+                or (nextPoint.step and (nextPoint.step.serviceWaypoint or nextPoint.step.serviceType))
                 or (routePointIndex == 1 and points[#points] and points[#points].walkStep)
             )
         then

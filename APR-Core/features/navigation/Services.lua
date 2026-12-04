@@ -331,6 +331,7 @@ function Services:Start(record, target, origin, itinerary, departure, byCoordina
         _service = true,
         _mapWaypoint = record.waypoint,
         serviceWaypoint = byCoordinates,
+        serviceType = record.service,
         Zone = target.uiMapID,
         target = target,
         serviceOrigin = origin,

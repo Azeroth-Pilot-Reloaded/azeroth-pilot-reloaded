@@ -48,6 +48,20 @@ APR.NavigationConstants = {
             ["TRICORNER-BOTTOMLEFT"] = { true, true, false, true },
             ["TRICORNER-BOTTOMRIGHT"] = { false, true, true, true },
         },
+        serviceIcons = {
+            flight = 136456, -- Minimap/Tracking/FlightMaster
+            class = 136455, -- Minimap/Tracking/Class
+            trainer = 136463, -- Minimap/Tracking/Profession
+            weapon = 135274, -- Icons/INV_Sword_04
+            vendor = 132060, -- GossipFrame/VendorGossipIcon
+            repair = 136465, -- Minimap/Tracking/Repair
+            inn = 136458, -- Minimap/Tracking/Innkeeper
+            bank = 136453, -- Minimap/Tracking/Banker
+            mailbox = 136459, -- Minimap/Tracking/Mailbox
+            auction = 136452, -- Minimap/Tracking/Auctioneer
+            stable = 136466, -- Minimap/Tracking/StableMaster
+        },
+        SERVICE_ICON_SCALE = 0.70,
         guidanceIcons = {
             taxi = "Interface\\Icons\\Ability_Mount_Wyvern_01",
             flight = "Interface\\Icons\\Ability_Mount_Wyvern_01",
