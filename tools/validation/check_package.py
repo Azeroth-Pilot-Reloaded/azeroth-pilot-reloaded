@@ -1,11 +1,15 @@
 """Validate runtime dependencies and client-specific loading in an APR release."""
 from pathlib import Path
 import argparse
-import base64
 import re
-import struct
 import xml.etree.ElementTree as ET
-import zlib
+
+
+FOREVER_WALKING_RUNTIME = {
+    'ForeverProvider.lua', 'ForeverBase.lua', 'ForeverBaseData.lua', 'ForeverBaseDetail.lua',
+}
+NAVIGATION_LIBRARY = Path('APR-Core/libs/LibAPRNavigation-1.0')
+FOREVER_BASE = Path('Data/forever/Terrain')
 
 
 def read_manifest(path):
@@ -52,14 +56,17 @@ def manifest_references(path, game):
 
 
 def validate_terrain_loading(root, files, game):
-    library = (root / 'APR-Core/libs/LibAPRNavigation-1.0').resolve()
+    library = (root / NAVIGATION_LIBRARY).resolve()
     retail_terrain = library / 'Data/retail/Terrain'
+    forever_base = library / FOREVER_BASE
     if game == 'Standard':
         has_retail_terrain = retail_terrain / 'Terrain.xml' in files
         for path in files:
             if not path.is_relative_to(library):
                 continue
             relative = path.relative_to(library)
+            assert relative.name not in FOREVER_WALKING_RUNTIME and not path.is_relative_to(forever_base), \
+                f'Retail must not load Forever terrain: {relative}'
             if has_retail_terrain and (relative == Path('Terrain.lua') or relative.parts[0] == 'Terrain'
                                        or path.is_relative_to(retail_terrain)):
                 continue
@@ -70,44 +77,15 @@ def validate_terrain_loading(root, files, game):
     elif (library / 'Terrain_Camelot.xml').is_file():
         assert library / 'Terrain.lua' in files, 'Forever must load its terrain provider'
         assert not any(path.is_relative_to(retail_terrain) for path in files), 'Forever must not load Retail terrain'
-        indices = {path for path in files if path.parent == library / 'Data/forever/Terrain'
-                   and re.fullmatch(r'Index-\d+\.lua', path.name)}
-        if indices:
-            validate_terrain_companions(root, indices)
-
-
-def validate_terrain_companions(root, indices):
-    expected = set()
-    for index in indices:
-        source = index.read_text(encoding='utf-8')
-        identity = re.search(r'L:RegisterTerrainPartitionIndex\("forever",(\d+),(\d+),D,I\)', source)
-        pages = re.search(r'^I\.pages=\{([^{}]+)\}$', source, re.M)
-        assert identity and pages, f'Invalid terrain index: {index.name}'
-        world, revision = identity.groups()
-        assert index.name == f'Index-{world}.lua'
-        chunks = re.findall(r'"([^"]+)"', pages[1])
-        records = b''.join(zlib.decompress(base64.b64decode(block, validate=True)) for block in chunks)
-        assert records and len(records) % 16 == 0, f'Invalid terrain pages: {index.name}'
-        groups = {group for _, group, _, _, _ in struct.iter_unpack('<IIIHH', records)}
-        for group in groups:
-            name = f'APR_NavData_Forever_{world}_{group}'
-            companion = root.parent / name
-            toc = companion / f'{name}_Camelot.toc'
-            assert toc.is_file(), f'Missing terrain companion: {name}'
-            assert list(companion.glob('*.toc')) == [toc], f'Unexpected client TOC: {name}'
-            lines = [line.strip() for line in toc.read_text(encoding='utf-8-sig').splitlines()]
-            assert '## LoadOnDemand: 1' in lines and '## Dependencies: APR' in lines, f'Invalid terrain TOC: {name}'
-            scripts = [line for line in lines if line and not line.startswith('#')]
-            filename = f'World-{world}-Group-{group}.lua'
-            assert scripts == [filename] and (companion / filename).is_file(), f'Missing terrain group script: {name}'
-            with (companion / filename).open('rb') as stream:
-                stream.seek(max(0, (companion / filename).stat().st_size - 160))
-                tail = stream.read().rstrip()
-            assert tail.endswith(f'L:RegisterTerrainPartitionPages("forever",{world},{revision},{group},D)'.encode()), \
-                f'Mismatched terrain companion revision or identity: {name}'
-            expected.add(name)
-    found = {p.name for p in root.parent.glob('APR_NavData_Forever_*') if p.is_dir()}
-    assert found == expected, 'Unreferenced or absent terrain companions'
+        assert library / 'Terrain/ForeverBase.lua' in files, 'Forever must load its Base terrain engine'
+        index = forever_base / 'Terrain.xml'
+        assert index in files, 'Forever must load the embedded Base manifest'
+        declared = [(forever_base / reference).resolve() for reference in manifest_references(index, game)]
+        shipped = {path.resolve() for path in (forever_base / 'Nav').rglob('*.lua')}
+        assert shipped and len(declared) == len(shipped) and set(declared) == shipped and shipped <= files, \
+            'Incomplete or invalid embedded Forever Base navigation pack'
+        assert (root / 'CREDITS.md').is_file(), 'Missing navigation data credits'
+        assert (root / 'LICENSE').is_file(), 'Missing navigation data license'
 
 
 def validate_runtime_only(root):
@@ -118,7 +96,7 @@ def validate_runtime_only(root):
             continue
         relative = path.relative_to(root)
         # The packager generates the release changelog; license notices also stay.
-        if str(relative) == 'CHANGELOG.md' or path.name.upper().startswith(('LICENSE', 'COPYING')):
+        if relative.as_posix() in ('CHANGELOG.md', 'CREDITS.md') or path.name.upper().startswith(('LICENSE', 'COPYING')):
             continue
         assert not any(part.startswith('.') for part in relative.parts), f'Repository metadata in package: {relative}'
         assert path.suffix.lower() not in ('.md', '.svg', '.json', '.py', '.cmd', '.yml', '.yaml'), \
@@ -140,6 +118,13 @@ def validate_navigation(root, toc, game):
 
 
 def validate(root):
+    library = root / NAVIGATION_LIBRARY
+    forever_terrain = library / FOREVER_BASE
+    assert not (library / 'Data/forever/Base').exists() and all(
+        entry.name in {'Terrain.xml', 'Nav'} for entry in forever_terrain.glob('*')
+    ), 'Retired Forever terrain in package'
+    assert not any(path for pattern in ('APR_NavData_Forever_*', 'APR-ForeverTerrain*')
+                   for path in root.parent.glob(pattern)), 'Retired Forever terrain companion in package'
     retail = root / 'APR_Mainline.toc'
     forever = root / 'APR_Camelot.toc'
     assert retail.is_file() and forever.is_file(), 'Both client TOCs must exist in the same package'

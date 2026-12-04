@@ -143,6 +143,7 @@ local function AcquirePin(self, pool, key, stepIndex, step, scope, guidance)
     end
     pin.stepIndex, pin.step, pin.guidancePoint = stepIndex, step, guidance
     pin.text:SetText(guidance and "" or stepIndex)
+    if pin.SetAlpha then pin:SetAlpha(guidance and guidance.provisional and 0.7 or 1) end
     if guidance and pin.icon then
         local icon = Constants.guidanceIcons[guidance.kind or guidance.type]
         pin.icon:SetTexture(icon or "Interface\\Addons\\APR\\APR-Core\\assets\\Icon.tga")

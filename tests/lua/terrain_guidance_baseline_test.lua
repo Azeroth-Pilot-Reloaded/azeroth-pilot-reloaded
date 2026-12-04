@@ -141,6 +141,31 @@ do
 end
 
 do
+    local indoor = fixture("forever")
+    APR.NavigationData.profile = "forever"
+    indoor.position.indoors = true
+    indoor.provider.RequiresWalkingProof = function() return true end
+    indoor.localLimit, indoor.expectedDelay = 4, 0
+    local remaining = 13
+    indoor.onPathStep = function(job)
+        remaining = remaining - job.milliseconds
+        if remaining <= 0 then indoor.pathState = "ready" end
+    end
+    indoor.nav:Update()
+    local job = indoor.pathJobs[1]
+    assert(job.milliseconds == 4 and indoor.worldJobs[1].steps == 0)
+    indoor.localLimit, indoor.milliseconds = 6, 33
+    indoor:tick()
+    assert(job.milliseconds == 6 and not indoor.nav:GetActiveStep())
+    indoor.milliseconds = 42
+    indoor:tick()
+    assert(job.milliseconds == 3 and indoor.nav:GetActiveStep().kind == "walk"
+        and indoor.worldJobs[1].steps == 0 and not indoor.nav.search,
+        "A nearby indoor corridor uses three bounded slices at these frame intervals")
+    indoor.nav:Cancel("cleared")
+end
+
+for _, event in ipairs({ "UPDATE_FACTION", "QUEST_LOG_UPDATE" }) do
     local s = fixture("forever")
     APR.NavigationData.profile = "forever"
     s.provider.RequiresWalkingProof = function() return true end
@@ -149,12 +174,12 @@ do
     local path, world = s.pathJobs[1], s.worldJobs[1]
     for i = 1, 4 do
         s.milliseconds = i * 30
-        s.nav:InvalidatePathCache("UPDATE_FACTION")
+        s.nav:InvalidatePathCache(event)
         s.nav:Update()
         s:tick()
     end
     assert(#s.pathJobs == 1 and path.steps == 5 and not path.cancelled and world.steps == 0,
-        "Reputation updates preserve local terrain work while the approach remains accessible")
+        event .. " preserves local terrain work while the objective stays accessible")
     s.pathState = "ready"
     s:tick()
     assert(s.nav:GetActiveStep().kind == "walk" and not s.nav.search and world.steps == 0)
@@ -164,10 +189,22 @@ do
     APR.NavigationData.profile = "forever"
     s.nav:Update()
     s.allowed = false
-    s.nav:InvalidatePathCache("UPDATE_FACTION")
+    s.nav:InvalidatePathCache(event)
     s.nav:Update()
     assert(s.pathJobs[1].cancelled and #s.pathJobs == 1 and #s.worldJobs == 2 and not s.nav:GetActiveStep(),
-        "Reputation closing walking access still cancels the local search")
+        event .. " still cancels the local search when walking access closes")
+    s.nav:Cancel("cleared")
+end
+
+do
+    local s = fixture("forever")
+    APR.NavigationData.profile = "forever"
+    s.nav:Update()
+    s.step.Coord.y = 75
+    s.nav:InvalidatePathCache("QUEST_LOG_UPDATE")
+    s.nav:Update()
+    assert(s.pathJobs[1].cancelled and #s.pathJobs == 2 and s.pathJobs[2].to.x == 75,
+        "A quest update that moves the objective restarts the local proof")
     s.nav:Cancel("cleared")
 end
 
@@ -761,6 +798,9 @@ end
 s = fixture("forever")
 APR.NavigationData.profile = "forever"
 function s.provider:CanFollowWalkingSegment() return true end
+function s.provider:RequiresWalkingProof() return true end
+function s.provider:UsesBase(world) return world == 1 end
+s.localLimit, s.expectedDelay = 4, 0
 local prefixEnd = {x=20,y=0,z=0,instanceID=1,uiMapID=101}
 local suffixStart = {x=95,y=0,z=0,instanceID=1,uiMapID=101}
 s.onPathStep = function(job)
@@ -770,9 +810,15 @@ s.onPathStep = function(job)
     }
 end
 s.nav:Update()
+assert(s.pathJobs[1].milliseconds == 4 and s.worldJobs[1].steps == 0,
+    "A nearby outdoor Base route gets the foreground budget and runs before the world search")
 assert(s.nav:IsNavigating() and s.nav:GetGuidanceTarget() == prefixEnd and s.nav.search == s.worldJobs[1],
     "The arrow starts on the verified prefix while the goal and world search stay pending")
 assert(s.nav:GetPreview()[2].breakBefore, "The detached suffix cannot steer the arrow")
+s.milliseconds = 6
+s:tick()
+assert(s.pathJobs[1].milliseconds == 2 and s.nav:GetGuidanceTarget() == prefixEnd,
+    "A short frame shrinks the budget while the verified departure keeps guiding")
 s.position = prefixEnd
 s.nav:PollArrival()
 assert(s.nav.state == "planning" and not s.nav:GetActiveStep() and s.nav.search == s.worldJobs[1],
@@ -807,6 +853,99 @@ s.nav:Cancel("service_started")
 assert(s.nav.totalSeconds == nil and s.nav.totalCopper == nil and s.nav.plannedWalkSpeed == nil
     and s.nav.lastComparison == nil and s.nav.lastPlanning == nil,
     "A new objective must not report the previous itinerary's cost or comparison while it plans")
+
+for _, coldJoin in ipairs({false, true}) do
+    local s = fixture("forever")
+    APR.NavigationData.profile = "forever"
+    local function point(x, y, z)
+        return {x=x, y=y, z=z, instanceID=1, uiMapID=101, geometryVerified=true}
+    end
+    local origin, departure, landing, goal = point(0,0,10), point(15,0,10), point(20,0,5), point(100,0,5)
+    departure.mandatory, landing.mandatory, landing.discrete, landing.mode = true, true, true, "drop"
+    local oldPath = {origin, departure, landing, goal}
+    s.position, s.pathState = origin, "ready"
+    s.readyPathResult = {path=oldPath, seconds=100/7, yards=100}
+    s.provider.RequiresWalkingProof = function() return true end
+    function s.provider:CanFollowWalkingSegment(from, to)
+        if from.x >= 28 and to == departure then
+            if coldJoin then return nil end
+            return false
+        end
+        return true
+    end
+    s.nav:Update()
+    local leg = assert(s.nav:GetActiveStep())
+    assert(s.nav:GetGuidanceTarget() == departure)
+
+    s.position = point(28,4,10)
+    s.nav:PollArrival()
+    assert(s.nav:GetGuidanceTarget() == departure and not s.nav:HasPlanningInputsChanged(s.position),
+        "A sample on the upper floor cannot prove the player is past the drop")
+
+    s.position = point(28,4,5)
+    s.poll(nil, 0.5)
+    assert(leg.pathCursor == 2 and not s.nav:GetGuidanceTarget(),
+        "A missed drop retires its unreachable departure without marking it as visited")
+    local forward = point(45,4,5)
+    local replacement = {s.position, forward, goal}
+    s.readyPathResult = {path=replacement, seconds=125/7, yards=125}
+    local refresh = assert(s.nav._stepCheckTimer, "A missed drop requests an immediate route check")
+    refresh.callback()
+    assert(#s.pathJobs == 2 and s.pathJobs[2].from.x == 28 and s.pathJobs[2].from.z == 5)
+    assert(s.nav:GetActiveStep().path == replacement and s.nav:GetGuidanceTarget().x > s.position.x
+        and APRData.p.r == 1, "The new proved walk guides forward from the lower floor even with a longer estimate")
+    s.nav:Cancel("cleared")
+end
+
+for _, mapFirst in ipairs({true, false}) do
+    local s = fixture("forever")
+    APR.NavigationData.profile = "forever"
+    local indoors = true
+    function IsIndoors() return indoors end
+    local function point(x, map, inside)
+        return {x=x, y=0, z=0, instanceID=1, uiMapID=map, indoors=inside, region="shared"}
+    end
+    local origin, door, street, objective = point(0, 101, true), point(10, 101), point(25, 102), point(100, 102)
+    door.mandatory = true
+    local path = {origin, door, street, objective}
+    s.position, s.pathState = origin, "ready"
+    s.readyPathResult = {path=path, seconds=100/7, yards=100}
+    s.provider.RequiresWalkingProof = function() return true end
+    function s.provider:CanFollowWalkingSegment(from, to)
+        return s.allowed and from.z == to.z and from.instanceID == to.instanceID
+    end
+    s.localLimit = 4
+    s.nav:Update()
+    local generation, queue = s.nav.generation, s.nav.queue
+    local leg = assert(s.nav:GetActiveStep())
+    assert(leg.path == path and leg.pathCursor == 2 and not s.nav.search)
+
+    indoors = mapFirst
+    s.position = point(10, mapFirst and 102 or 101, indoors)
+    APR.navigationGeometryRevision = mapFirst and 1 or nil
+    s.nav:EndWorldLoading("LOADING_SCREEN_DISABLED")
+    s.nav:Update()
+    assert(s.nav.queue == queue and s.nav.generation == generation and leg.pathCursor == 3
+        and s.nav:GetGuidanceTarget().x >= street.x, "The route keeps its progress at the door")
+
+    indoors, s.position = false, point(20, 102, false)
+    APR.navigationGeometryRevision = 1
+    s.nav:EndWorldLoading("LOADING_SCREEN_DISABLED")
+    s.nav:Update()
+    assert(s.nav:GetActiveStep() == leg and s.nav.generation == generation and #s.pathJobs == 1
+        and #s.worldJobs == 1, "The later map or indoor observation keeps the same published path")
+
+    s.position = point(21, 103, false)
+    if mapFirst then
+        s.position.terrainPhase = "different"
+    else
+        s.nav.walkingPrefix = leg
+    end
+    s.nav:EndWorldLoading("LOADING_SCREEN_DISABLED")
+    s.nav:Update()
+    assert(#s.worldJobs == 2, "A new phase or a preview without a search still needs a new plan")
+    s.nav:Cancel("cleared")
+end
 
 do
     local indoor = fixture("forever")

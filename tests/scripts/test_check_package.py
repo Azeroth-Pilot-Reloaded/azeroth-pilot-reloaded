@@ -2,21 +2,21 @@
 
 from pathlib import Path
 from contextlib import chdir
-import base64
-import struct
 import tempfile
 import unittest
 from xml.sax.saxutils import quoteattr
-import zlib
 
-from tools.validation.check_package import validate, validate_runtime_files, validate_terrain_companions
+from tools.validation.check_package import (
+    validate,
+    validate_runtime_files,
+)
 
 
 class PackageValidationTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
-        self.root = Path(self.directory.name)
+        self.root = Path(self.directory.name) / "APR"
         for name, interface in (("APR.toc", 120105), ("APR_Mainline.toc", 120105), ("APR_Camelot.toc", 16001)):
             self.write(name, f"## Interface: {interface}\nAPR-Core/libs/LibAPRNavigation-1.0/LibAPRNavigation.xml\nRoutes/RouteList_[Game].xml\n")
         for game, flavor in (("Standard", "Standard"), ("Camelot", "Vanilla")):
@@ -80,9 +80,20 @@ class PackageValidationTests(unittest.TestCase):
 
     def test_keeps_runtime_artwork_and_license_notices(self):
         for relative in ("APR-Core/assets/ui/logo.tga", "APR-Core/assets/Arrow-APR.tga",
-                         "LICENSE", "APR-Core/assets/ui/mdi/LICENSE", "APR-Core/libs/Library/LICENSE"):
+                         "CREDITS.md", "LICENSE", "APR-Core/assets/ui/mdi/LICENSE", "APR-Core/libs/Library/LICENSE"):
             self.write(relative, "runtime artwork or license")
         validate(self.root)
+
+    def test_embedded_pack_requires_credits(self):
+        self.terrain_manifests()
+        (self.root / "CREDITS.md").unlink()
+        with self.assertRaisesRegex(AssertionError, "Missing navigation data credits"):
+            validate(self.root)
+
+    def test_forever_base_runtime_requires_embedded_data_in_the_archive(self):
+        self.terrain_manifests(pack=False)
+        with self.assertRaisesRegex(AssertionError, "Incomplete or invalid embedded Forever Base"):
+            validate(self.root)
 
     def test_accepts_wow_shared_schema_prefix(self):
         self.write("APR-Core/libs/LibAPRNavigation-1.0/Catalogue.xml",
@@ -94,42 +105,42 @@ class PackageValidationTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             validate(self.root)
 
-    def terrain_manifests(self):
+    def terrain_manifests(self, *, pack=True):
         library = "APR-Core/libs/LibAPRNavigation-1.0"
         self.write(f"{library}/Catalogue.xml", '<Ui><Include file="Terrain_[Game].xml"/></Ui>')
         self.write(f"{library}/Terrain_Standard.xml", '<Ui/>')
         self.write(f"{library}/Terrain_Camelot.xml",
-                   '<Ui><Script file="Terrain.lua"/><Include file="Data/forever/Terrain/Terrain.xml"/></Ui>')
+                   '<Ui><Script file="Terrain.lua"/><Script file="Terrain/ForeverBase.lua"/>'
+                   '<Include file="Data/forever/Terrain/Terrain.xml"/></Ui>')
         self.write(f"{library}/Terrain.lua", "-- synthetic terrain provider\n")
-        self.write(f"{library}/Data/forever/Terrain/Terrain.xml", '<Ui><Script file="Patch.lua"/></Ui>')
-        self.write(f"{library}/Data/forever/Terrain/Patch.lua", "-- synthetic packed map\n")
+        self.write(f"{library}/Terrain/ForeverBase.lua", "-- synthetic Base engine\n")
+        base = f"{library}/Data/forever/Terrain"
+        index = '<Ui><Script file="Nav/Nav7/Nav7.lua"/></Ui>' if pack else '<Ui/>'
+        self.write(f"{base}/Terrain.xml", index)
+        if pack:
+            self.write(f"{base}/Nav/Nav7/Nav7.lua", "-- synthetic navigation data")
+        self.write("CREDITS.md", "credits fixture")
+        self.write("LICENSE", "license fixture")
         return library
 
     def test_accepts_terrain_loaded_only_by_forever(self):
         self.terrain_manifests()
         validate(self.root)
 
-    def test_partitioned_release_requires_matching_on_demand_companions(self):
-        data = base64.b64encode(zlib.compress(struct.pack('<IIIHH', 1, 3, 0, 1, 7))).decode()
-        self.write("APR/Index-4.lua", f'I.pages={{"{data}"}}\nL:RegisterTerrainPartitionIndex("forever",4,8,D,I)\n')
-        group = "APR_NavData_Forever_4_3"
-        toc = f"{group}/{group}_Camelot.toc"
-        script = f"{group}/World-4-Group-3.lua"
-        manifest = "## LoadOnDemand: 1\n## Dependencies: APR\nWorld-4-Group-3.lua\n"
-        addon = self.root / "APR"
-        def check():
-            validate_terrain_companions(addon, {addon / "Index-4.lua"})
-        with self.assertRaisesRegex(AssertionError, "Missing terrain companion"):
-            check()
-        self.write(toc, manifest)
-        self.write(script, 'L:RegisterTerrainPartitionPages("forever",4,7,3,D)\n')
-        with self.assertRaisesRegex(AssertionError, "revision"):
-            check()
-        self.write(script, 'L:RegisterTerrainPartitionPages("forever",4,8,3,D)\n')
-        check()
-        self.write(toc, manifest.replace("LoadOnDemand: 1", "LoadOnDemand: 0"))
-        with self.assertRaisesRegex(AssertionError, "Invalid terrain TOC"):
-            check()
+    def test_rejects_retired_terrain_and_companions(self):
+        library = self.terrain_manifests()
+        retired = f"{library}/Data/forever/Terrain"
+        self.write(f"{retired}/Base.xml", '<Ui/>')
+        with self.assertRaisesRegex(AssertionError, "Retired Forever terrain in package"):
+            validate(self.root)
+        (self.root / retired / "Base.xml").unlink()
+        for name in ("APR_NavData_Forever_4_3", "APR-ForeverTerrain7"):
+            with self.subTest(name=name):
+                companion = self.root.parent / name
+                companion.mkdir()
+                with self.assertRaisesRegex(AssertionError, "Retired Forever terrain companion in package"):
+                    validate(self.root)
+                companion.rmdir()
 
     def test_accepts_relative_package_directory(self):
         self.terrain_manifests()
@@ -157,7 +168,7 @@ class PackageValidationTests(unittest.TestCase):
         self.write(f"{library}/{generated}", '<Ui><Include file="7/Terrain.xml"/></Ui>')
         self.write(f"{library}/Data/retail/Terrain/7/Terrain.xml", '<Ui/>')
         validate(self.root)
-        forever = "Data/forever/Terrain/7/Terrain.xml"
+        forever = "Data/forever/Terrain/Terrain.xml"
         self.write(f"{library}/{forever}", '<Ui/>')
         self.write(f"{library}/Terrain_Standard.xml", standard.replace('</Ui>', f'<Include file="{forever}"/></Ui>'))
         with self.assertRaisesRegex(AssertionError, "Retail.*Forever terrain"):

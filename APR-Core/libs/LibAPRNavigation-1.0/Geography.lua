@@ -1,7 +1,7 @@
 -- Project endpoints into world coordinates and identify their access regions.
 -- A shared position alone does not permit walking through a required entrance.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("geography", 27) then return end
+if not Lib:BeginModule("geography", 28) then return end
 local Instance = Lib.Instance
 -- These defaults are read-only, including CheckRequirements' character input.
 -- Reuse them across walking checks and retries of unavailable map ancestry.
@@ -393,6 +393,8 @@ end
 function Instance:GetJourneyWalkingZone(position)
     local zones, open = self.config.JourneyWalkingZones, self.config.JourneyOpenBorders or EMPTY
     if not zones or not position then return end
+    local provider = self.GetWalkingProvider and self:GetWalkingProvider()
+    if position.instanceID ~= nil and provider and provider.UsesBase and provider:UsesBase(position.instanceID) then return end
     local map = position.uiMapID
     for _ = 1, 10 do
         if not map or map == 0 then return end
@@ -414,13 +416,15 @@ end
 
 -- Without collision geometry, an observed interior near a recorded doorway
 -- can reach its inside terminal directly. The declared edge leads outside.
-function Instance:UsesIndoorPassageFallback(mapID)
-    return self.indoorPassages and self.indoorPassages[mapID]
-        and not (self.GetWalkingProvider and self:GetWalkingProvider()) or false
+function Instance:UsesIndoorPassageFallback(mapID, world)
+    if not self.indoorPassages or not self.indoorPassages[mapID] then return false end
+    local provider = self.GetWalkingProvider and self:GetWalkingProvider()
+    return not provider or not not (world ~= nil and provider.UsesBase and provider:UsesBase()
+        and not provider:UsesBase(world))
 end
 
 function Instance:GetFallbackIndoorPassageID(point)
-    if not point or point.indoors ~= true or not self:UsesIndoorPassageFallback(point.uiMapID)
+    if not point or point.indoors ~= true or not self:UsesIndoorPassageFallback(point.uiMapID, point.instanceID)
         or not Finite(point.x) or not Finite(point.y) then return end
     local passages = self.indoorPassages[point.uiMapID]
     local closest, best

@@ -25,6 +25,8 @@ local function Run(profile)
     end
     local data = fixture:Load({connections = {{id = "crossing", kind = "portal", seconds = 1,
         from = point(1, 11, 600, 500), to = point(2, 21, 300, 700)}}})
+    -- Install a synthetic terrain provider only where this fixture supplies geometry.
+    data.useTerrainNavigation = false
     local timers = {}
     C_Timer = {NewTimer = function(_, callback)
         local timer = {callback = callback, Cancel = function(self) self.cancelled = true end}

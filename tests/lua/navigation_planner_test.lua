@@ -340,6 +340,89 @@ do
 end
 
 do
+    local engine = dofile("tests/lua/navigation_engine_fixture.lua").Engine
+    local function point(x, z, region, access, floor, map)
+        return { x = x, y = 0, z = z, instanceID = 1, uiMapID = map, region = region, accessKey = access, floor = floor }
+    end
+    local approach, gate = point(0, 20, "outside", nil, nil, 1), point(10, 20, "outside", nil, nil, 1)
+    local hall = point(15, 20, "outside", "hall", "upper", 1)
+    local platform = point(30, 20, "outside", "hall", "upper", 1)
+    local wrongHeight = point(30, 5, "outside", "hall", "upper", 1)
+    local landing, goal = point(30, -12, "city", nil, "lower", 2), point(45, -12, "city", nil, "lower", 2)
+    local gatePassage = { id = "gate", kind = "passage", from = gate, to = hall, seconds = 1, mandatory = true }
+    local connector = { id = "hall", kind = "passage", from = hall, to = platform, seconds = 4, mandatory = true }
+    local wrongConnector = { id = "wrong-height", kind = "passage", from = hall, to = wrongHeight, seconds = 1 }
+    local lift = { id = "lift", kind = "elevator", from = platform, to = landing, seconds = 8, mandatory = true }
+    for _, scenario in ipairs({ "approach", "at gate", "blocked connector", "blocked landing", "faster alternative" }) do
+        local start = scenario == "at gate" and gate or approach
+        local fallback = { id = "other", kind = "portal", from = start, to = goal,
+            seconds = scenario == "faster alternative" and 1 or 90, sourceFree = true }
+        local edges = { gatePassage, lift, wrongConnector, fallback }
+        if scenario ~= "blocked connector" then edges[#edges + 1] = connector end
+        local estimate = { segments = {
+            { kind = "walk", from = start, to = gate }, gatePassage,
+            { kind = "walk", from = hall, to = point(30, 20, "outside", "hall", "upper", 1) }, lift,
+            { kind = "walk", from = landing, to = goal },
+        } }
+        local approaches, shortcuts = 0, 0
+        local terrain = { proveCandidatePaths = true, RequiresWalkingProof = function() return true end }
+        function terrain:CreatePathJob(from, to)
+            if from == start and to == gate then
+                approaches = approaches + 1
+                return Work("lift-approach", { path = { from, to }, seconds = 2 })
+            end
+            if from == landing and to == goal and scenario ~= "blocked landing" then
+                return Work("lift-landing", { path = { from, to }, seconds = 3 })
+            end
+            if from == hall and to == platform then shortcuts = shortcuts + 1 end
+            return { Step = function() return "no_path" end }
+        end
+        local plan = APR.NavigationPlanner:Create({
+            start = start, goal = goal, walkSpeed = 7, walkingSpeedCeiling = 7, budget = 0,
+            previewAccess = true, previewEntryWalk = true, batchTerrainWork = true,
+            walkingProvider = terrain, engine = engine,
+            canWalk = function(from, to)
+                return from.region == to.region and from.accessKey == to.accessKey and from.floor == to.floor
+            end,
+            data = {
+                CreateEdgeBuild = function() return Work("lift-catalogue", edges) end,
+                CreateZoneRoute = function() return Work("lift-estimate", estimate) end,
+            },
+            taxiData = { CreateEdgeBuild = function() return Work("lift-taxi", {}) end },
+            prepareSegment = function(segment) return segment end,
+        })
+        local first, preview
+        for slice = 1, 200 do
+            if plan:Step(4, 1) ~= "planning" then break end
+            if plan.entryWalkPreview then first = first or slice end
+            if plan.travelPreview and not preview then
+                preview = { slice = slice, segments = plan.travelPreview, shortcuts = shortcuts }
+            end
+        end
+        assert(plan.status == "ready", scenario)
+        local queue = plan.result.queue
+        if scenario == "blocked connector" or scenario == "blocked landing" then
+            assert(not preview and #queue == 1 and queue[1].id == fallback.id,
+                "Unproved geometry or an unavailable connector must leave the full search free to recover")
+        else
+            assert(preview and preview.slice < plan.slices and preview.shortcuts == 0,
+                "The reduced route avoids the fake shortcut and can guide while the full search runs")
+            local segments = preview.segments
+            local offset = start == gate and 0 or 1
+            assert(#segments == offset + 4)
+            assert(segments[offset + 1].id == gatePassage.id and segments[offset + 2].id == connector.id
+                and segments[offset + 3].id == lift.id and segments[offset + 3].to.z == -12
+                and segments[offset + 4].path[2] == goal, "Publish the ordered passage, lift and proved onward walk")
+            if start ~= gate then
+                assert(first and first < preview.slice and approaches == 1, "The first walk guides early and its proof is reused")
+            end
+            assert(queue[1].id == (scenario == "faster alternative" and fallback.id or segments[1].id),
+                "The final comparison can still replace the reduced route")
+        end
+    end
+end
+
+do
     local function point(x, world, region)
         return { x = x, y = 0, instanceID = world, region = region }
     end

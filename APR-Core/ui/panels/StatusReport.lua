@@ -337,6 +337,11 @@ local function NavigationSnapshot()
         { "status", "phase", "slices", "elapsedMilliseconds", "totalSliceMilliseconds", "maxSliceMilliseconds",
             "firstGuidanceMilliseconds" }
     )
+    local activeSearch = ReadableTable(navigation.search) and navigation.search.active
+    local terrainJob = navigation.localPathJob or (ReadableTable(activeSearch) and activeSearch.terrainJob)
+    if ReadableTable(terrainJob) then
+        snapshot.terrainSearch = SnapshotFields(terrainJob, { "status", "waitingFor", "workLastStep" })
+    end
     snapshot.firstGuidanceMilliseconds = SnapshotFields(navigation.guidanceMeasurement,
         { "source", "generation", "Published", "WorldMap", "Minimap", "Arrow", "cancelled", "approachOnly", "residualYards" })
     if ReadableTable(navigation.waypointApproach) then

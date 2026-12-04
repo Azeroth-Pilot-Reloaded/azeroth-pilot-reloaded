@@ -133,6 +133,26 @@ end--[[APR_DIAG]]; ScanTransitGroups = APRTrace("APR-Core/features/navigation/pl
 
 function Job:AdvancePhase(maxOperations, remainingMilliseconds)
     local request = self.request
+    if self.phase == "base_walk" then
+        local status, result = self.active:Step(maxOperations, remainingMilliseconds)
+        if status == "planning" then
+            self.localDeparturePreview = self.active.walkingPreview or self.localDeparturePreview
+            return
+        end
+        if status == "cancelled" then self:Cancel(); return end
+        if status == "ready" and result and result.geometryVerified and not result.approach and not result.partial then
+            local score = result.weightedSeconds or result.seconds
+            local segments = { { kind = "walk", from = request.start, to = request.goal,
+                path = result.path, seconds = result.seconds } }
+            self.earlyWalkingProof = { path = result.path, score = score, seconds = result.seconds,
+                weightedSeconds = result.weightedSeconds }
+            self.completePreview = { segments = segments, totalSeconds = result.seconds, scoredSeconds = score,
+                totalCopper = 0, resourcesUsed = {} }
+            self.travelPreview = segments
+        end
+        self.active, self.phase = nil, "prepare"
+        return
+    end
     if self.phase == "local_departure" then
         local status, path = self.active:Step(maxOperations, remainingMilliseconds)
         if status == "ready" then
@@ -211,10 +231,18 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
                 local hasIndoorAccess = access.indoorStart or access.indoorGoal
                 if access.exactEdges and #access.exactEdges > 0 and (hasIndoorAccess or not access.requireIndoorAccess) then
                     local canWalk
-                    if hasIndoorAccess then
+                    if hasIndoorAccess or access.elevatorWalks then
                         -- Narrow only the candidate graph. The complete search
                         -- can still depart by any permitted approach or action.
                         canWalk = --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/planner/NavigationPlannerPhases.lua:205:callback#7", --[[/APR_DIAG]]function(from, to)
+                            if access.elevatorWalks then
+                                for _, walk in ipairs(access.elevatorWalks) do
+                                    if SamePreviewPoint(from, walk.from) and SamePreviewPoint(to, walk.to) then
+                                        return not access.bridgedWalks[walk] and request.canWalk(from, to)
+                                    end
+                                end
+                                return false
+                            end
                             if access.indoorStart and from == request.start
                                     and (to.indoors ~= true or not NearIndoorAccess(from, to))
                                 or access.indoorGoal and to == request.goal
@@ -226,7 +254,7 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
                         end--[[APR_DIAG]])--[[/APR_DIAG]]
                     end
                     local maxSlices = request.planWaypointLanding and MAX_EXACT_ACCESS_SLICES
-                        or request.start.uiMapID ~= request.goal.uiMapID and MAX_INDOOR_TRANSFER_SLICES
+                        or (access.elevatorWalks or request.start.uiMapID ~= request.goal.uiMapID) and MAX_INDOOR_TRANSFER_SLICES
                         or MAX_INDOOR_ACCESS_SLICES
                     self.accessFallback = {
                         edges = access.edges,
@@ -247,7 +275,18 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
             local from, to = edge.from, edge.to
             -- The region graph omits local links. Restore eligible shortcuts
             -- on the way to a crossing before proving its walking approach.
-            if
+            if access.elevatorWalks then
+                if not edge.action and not edge.sourceFree and edge.mandatory ~= false
+                    and (edge.kind == "passage" or edge.kind == "walk") and from.instanceID == to.instanceID then
+                    for _, walk in ipairs(access.elevatorWalks) do
+                        if SamePreviewPoint(from, walk.from) and SamePreviewPoint(to, walk.to) then
+                            access.exactEdges[#access.exactEdges + 1] = edge
+                            access.bridgedWalks[walk] = true
+                            break
+                        end
+                    end
+                end
+            elseif
                 not (access.included and access.included[edge.id])
                 and not edge.action
                 and not edge.sourceFree
@@ -530,21 +569,39 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
             return
         end
         local connections = {}
-        local walks = request.compareTravelPreview and {} or nil
+        local checkElevator = request.walkingProvider and not request.compareTravelPreview
+            and request.start.instanceID == request.goal.instanceID
+        local walks = (request.compareTravelPreview or checkElevator) and {} or nil
+        local elevator, physical = false, checkElevator
+        -- The region graph can return a zero-length walk between each pair
+        -- of touching edges. Bound its input as well as the preview itself.
+        local limit = checkElevator and 2 * MAX_TRAVEL_PREVIEW_SEGMENTS + 1 or MAX_TRAVEL_PREVIEW_SEGMENTS
         -- Reuse the declared crossings. The terrain search must price and
         -- prove each generated walk between their endpoints for itself.
-        if status == "ready" and segments and #segments <= MAX_TRAVEL_PREVIEW_SEGMENTS then
+        if status == "ready" and segments and #segments <= limit then
             for _, segment in ipairs(segments) do
                 if segment.id and segment.mandatory ~= false then
                     connections[#connections + 1] = segment
-                elseif walks and segment.kind == "walk" then
+                    elevator = elevator or segment.kind == "elevator"
+                    physical = physical and not segment.sourceFree and not segment.action
+                        and segment.from.instanceID == request.start.instanceID
+                        and segment.to.instanceID == request.start.instanceID
+                elseif walks and segment.kind == "walk"
+                    and (not checkElevator or not SamePreviewPoint(segment.from, segment.to)) then
                     walks[#walks + 1] = segment
                 end
             end
         end
-        if #connections > 0 then
+        if physical and elevator and #connections + #walks <= MAX_TRAVEL_PREVIEW_SEGMENTS then
+            -- The region graph collapses local passages. Restore any declared
+            -- connector between its exact endpoints before asking terrain to
+            -- prove an unsupported shortcut to a lift. Only the remaining
+            -- gaps in the selected itinerary need terrain for the preview.
+            self.accessPreview = { index = 1, exactEdges = connections, elevatorWalks = walks, bridgedWalks = {} }
+            self.phase, self.active = "access_links", nil
+        elseif #connections > 0 and #segments <= MAX_TRAVEL_PREVIEW_SEGMENTS then
             local goal = connections[#connections].to
-            if walks then
+            if request.compareTravelPreview then
                 -- Prove the selected departure first, then verify the rest of
                 -- the same candidate without replacing its declared exits.
                 local canWalk =
@@ -682,7 +739,9 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
         if not catalogueMetadata.scopedWaitingData or catalogueMetadata.reason then
             self.waitingData = catalogueMetadata.waitingData
         end
-        if request.waypointResume and not request.waypointResume.hasTaxi then
+        if self.earlyWalkingProof then
+            self.phase, self.active = "taxi", ProviderJob(request.taxiData, request)
+        elseif request.waypointResume and not request.waypointResume.hasTaxi then
             self.phase, self.active = "restore_waypoint", nil
         elseif not request.waypointResume and request.previewAccess and request.compareTravelPreview then
             -- Choose the first candidate by total travel time on the available

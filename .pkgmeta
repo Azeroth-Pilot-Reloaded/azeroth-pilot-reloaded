@@ -45,8 +45,9 @@ ignore:
   - "APR-Core/libs/LibAPRNavigation-1.0/Data/*/Terrain/**/Tiles.json"
   - "APR-Core/libs/LibAPRNavigation-1.0/Data/*/Terrain/.install"
 
-  # Embedded libraries load through XML; their standalone TOCs/logo are unused.
-  - "APR-Core/libs/*.toc"
+  # HereBeDragons is embedded through XML.
+  - APR-Core/libs/HereBeDragons/HereBeDragons.toc
+  - APR-Core/libs/HereBeDragons/LibStub/LibStub.toc
 
   # Vendored optional modules absent from the runtime TOC/XML include graph.
   - APR-Core/libs/AceBucket-3.0

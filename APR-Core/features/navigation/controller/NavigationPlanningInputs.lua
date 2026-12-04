@@ -180,41 +180,52 @@ function nav:HasPlanningInputsChanged(position, verifiedWalkingCandidate)
     if not self.dirty and self:IsNavigating() and FollowingManualCrossing(self:GetActiveStep(), position) then
         return false
     end
-    if inputs.position.indoors ~= position.indoors then return true end
     local indoors = IsIndoors and IsIndoors() == true or false
     local geometryChanged = inputs.geometryRevision ~= APR.navigationGeometryRevision
-    local indoorsChanged = inputs.indoors ~= indoors
-    if not SameAccess(position, inputs.position) or geometryChanged or indoorsChanged then
-        local step = self:IsNavigating() and self:GetActiveStep()
+    local indoorsChanged = inputs.indoors ~= indoors or inputs.position.indoors ~= position.indoors
+    local worldTransition = self.dirty and self.lastInvalidation == "world_transition"
+    if not SameAccess(position, inputs.position) or geometryChanged or indoorsChanged or worldTransition then
         local data = APR.NavigationData
         if
-            self.dirty
-            or not (data and data.IsSameAccessRegion and HasWalkingPath(step) and not step.path.flight)
-            or (position.uiMapID == inputs.position.uiMapID and (geometryChanged or not indoorsChanged))
+            (self.dirty and not worldTransition)
+            or not (data and data.IsSameAccessRegion and HasWalkingPath(active) and not active.path.flight)
+            or (active == self.walkingPrefix and not self.search)
+            or (position.uiMapID == inputs.position.uiMapID and (geometryChanged or not (indoorsChanged or worldTransition)))
             or position.isInstance ~= inputs.position.isInstance
+            or position.terrainPhase ~= inputs.position.terrainPhase
             or data:IsSameAccessRegion(position, inputs.position) ~= true
-            or data:CanWalk(position, step.to) ~= true
+            or data:CanWalk(position, active.to) ~= true
+            or not self:IsItineraryValid()
         then
             return true
         end
         local provider = WalkingProvider()
+        if not (provider and provider.RequiresWalkingProof and provider.CanFollowWalkingSegment) then return true end
+        local observed = WalkingPosition(position, provider, active)
+        local cursor = active.pathCursor or 2
+        local _, offset = WalkingProjection(observed, active.path[cursor - 1], active.path[cursor])
+        if offset > Constants.WALK_OUTDOOR_JOIN_DISTANCE ^ 2 then return true end
+
+        -- The new map can arrive before the next arrival poll. Let the usual
+        -- walking checks advance past any bends the player already reached.
+        local previousTarget = self:GetGuidanceTarget()
+        self:AdvanceWalkingPath(active, observed, provider, true)
         local nextPoint = self:GetGuidanceTarget()
-        local observed = WalkingPosition(position, provider, step)
-        local join = not indoors and step.walkingFollow and step.walkingFollow.aim and "outdoor" or true
+        local join = not indoors and active.walkingFollow and active.walkingFollow.aim and "outdoor" or true
         if
-            not (
-                provider
-                and nextPoint
-                and provider.RequiresWalkingProof
-                and provider:RequiresWalkingProof(observed, nextPoint)
-                and provider.CanFollowWalkingSegment
-                and provider:CanFollowWalkingSegment(observed, nextPoint, join) == true
-            )
+            not nextPoint
+            or Distance(observed, nextPoint) > Constants.WALK_OUTDOOR_JOIN_DISTANCE
+            or not WalkingAccessReached(observed, nextPoint, false, provider)
+            or not provider:RequiresWalkingProof(observed, nextPoint)
+            or provider:CanFollowWalkingSegment(observed, nextPoint, join) ~= true
         then
             return true
         end
-        -- Re-anchor the observation while preserving the route and its cursor.
+        -- Subsequent observations compare against the new side of the threshold.
         inputs.position, inputs.indoors, inputs.geometryRevision = position, indoors, APR.navigationGeometryRevision
+        inputs.startedAt = Now()
+        if worldTransition then self.dirty, self._resumeAfterTransition, self._transitionProbe = false, nil, nil end
+        if nextPoint ~= previousTarget or cursor ~= active.pathCursor then self:Notify() end
         return false
     end
     -- Phase/quest access can close without changing the point's scalar fields.
@@ -234,6 +245,7 @@ function nav:HasPlanningInputsChanged(position, verifiedWalkingCandidate)
     -- the choice after meaningful displacement, while map and access changes
     -- bypass this movement allowance immediately.
     if self.search or verifiedWalkingCandidate then return false end
+    if active and active.walkingFollow and active.walkingFollow.missedDrop then return true end
     if self.state == "waiting_data" and self.reason == "terrain_origin" then
         local previous = inputs.position
         if position.z ~= previous.z then return true end
@@ -326,20 +338,34 @@ function nav:RefreshStalePlanningInputs()
         and self:IsAirborne()
         and (self:IsDirectRouteValid(position) or hadGuidance and active and active.kind == "walk" and self:IsItineraryValid())
     if not keepGuidance and hadGuidance and HasWalkingPath(active)
-        and inputs.geometryRevision == APR.navigationGeometryRevision then
+        and not active.path.flight and inputs.geometryRevision == APR.navigationGeometryRevision
+        and self:IsItineraryValid() then
         local provider = WalkingProvider()
-        local nextPoint = self:GetGuidanceTarget()
         local observed = WalkingPosition(position, provider, active)
-        local join = active.walkingFollow and active.walkingFollow.aim and "outdoor" or true
-        keepGuidance = provider
-            and provider.CanFollowWalkingSegment
-            and WalkingAccessReached(observed, nextPoint, nil, provider)
-            and provider:CanFollowWalkingSegment(observed, nextPoint, join) == true
-            and self:IsItineraryValid()
+        if active.pathTerrainJob
+            and WalkingAccessReached(observed, active.path[active.pathCursor or 2], false, provider) then
+            -- The arrival poll is already restoring proof for this corridor.
+            keepGuidance = true
+        elseif observed and provider and provider.CanFollowWalkingSegment then
+            local nextPoint = self:GetGuidanceTarget()
+            local join = active.walkingFollow and active.walkingFollow.aim and "outdoor" or true
+            keepGuidance = WalkingAccessReached(observed, nextPoint, false, provider)
+                and provider:CanFollowWalkingSegment(observed, nextPoint, join) == true
+            if not keepGuidance then
+                -- The stale bearing may still have a reachable successor on
+                -- this itinerary. Align it before resetting the publication.
+                self:AdvanceWalkingPath(active, observed, provider)
+                if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
+                nextPoint = self:GetGuidanceTarget()
+                join = active.walkingFollow and active.walkingFollow.aim and "outdoor" or true
+                keepGuidance = WalkingAccessReached(observed, nextPoint, false, provider)
+                    and provider:CanFollowWalkingSegment(observed, nextPoint, join) == true
+            end
+        end
     end
     if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
     if keepGuidance then
-        self:DiscardCandidate("planning_inputs_changed")
+        self:DiscardCandidate("planning_inputs_changed", true)
         self:ForceRefresh("planning_inputs_changed")
         self:RequestUpdate()
         return

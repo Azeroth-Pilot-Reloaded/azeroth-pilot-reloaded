@@ -2,11 +2,12 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
 local Runtime = Lib._TerrainNamespace
 Lib._TerrainNamespace = nil
-if not Runtime or not Lib:BeginModule("Terrain", 37) then return end
+if not Runtime or not Lib:BeginModule("Terrain", 38) then return end
 if Runtime.VisitBuildings then Lib.buildingCollision = {worlds={}, meshes={}} end
 Lib.guideTerrainVersion = 1
 local Grid = Runtime.PathGrid
 local Work = Runtime.Work
+local Base = Runtime.Base
 local maps, providers = {}, setmetatable({}, { __mode = "kv" })
 local activeProfile = "forever"
 local generation = 0
@@ -34,6 +35,7 @@ end
 
 function Lib:MatchesGeneratedTerrain(profile, build)
     if profile ~= "retail" and profile ~= "forever" then return false end
+    if profile == "forever" and Base then return false end
     local getBuildInfo = rawget(_G, "GetBuildInfo")
     if type(getBuildInfo) ~= "function" then return false end
     local version, number, _, interface = getBuildInfo()
@@ -49,6 +51,7 @@ end
 
 function Lib:RegisterTerrainData(profile, mapID, data, revision, generated)
     if profile ~= activeProfile or not Finite(mapID) or mapID < 0 or mapID % 1 ~= 0 then return end
+    if profile == "forever" and Base then return end
     revision = revision or 1
     if not Finite(revision) or type(data) ~= "table" then return end
     generated = generated == true
@@ -67,12 +70,18 @@ function Lib:RegisterTerrainData(profile, mapID, data, revision, generated)
 end
 
 function Lib.Instance:GetWalkingProvider()
-    if self.profile ~= activeProfile or not next(maps) then return nil end
-    if not providers[self] then providers[self] = setmetatable({ owner = self }, Provider) end
+    local base = Base ~= nil and Base.Selected(self)
+    if not base and (self.profile ~= activeProfile or not next(maps)) then return nil end
+    if not providers[self] then providers[self] = setmetatable({ owner = self, base = base }, Provider) end
     return providers[self]
 end
 
+function Provider:UsesBase(world)
+    return self.base and (world == nil or Base.Covers(world))
+end
+
 function Provider:HasMap(instanceID)
+    if self.base then return Base.Covers(instanceID) end
     return maps[instanceID] ~= nil
 end
 
@@ -168,12 +177,14 @@ end
 
 function Provider:RequiresWalkingProof(from, to)
     if not Position(from) or not Position(to) or from.instanceID ~= to.instanceID then return false end
+    if self.base then return Base.Covers(from.instanceID) end
     local phase = SelectPhase(self.owner, from.terrainPhase and from or to)
     return HasPage(TerrainMap(from, phase), from) and HasPage(TerrainMap(to, phase), to)
 end
 
 function Provider:HasWalkingCoverage(point)
     if not Position(point) then return false end
+    if self.base then return Base.Covers(point.instanceID) end
     local entry = maps[point.instanceID]
     return entry ~= nil and (not entry.generated or self:RequiresWalkingProof(point, point))
 end
@@ -181,6 +192,7 @@ end
 function Provider:GetWalkingPage(point)
     -- Search rejection keys are scoped to the geographical world. Phased
     -- candidates discard page-local rejection hints when returning costs.
+    if self.base then return (Base.Cell(point)) end
     local st = Grid.State(point.instanceID)
     if st then return Grid.locate(st, point.x, point.y) end
 end
@@ -190,6 +202,12 @@ end
 function Provider:IsSameWalkingCell(a, b)
     if not Position(a) or not Position(b) then return nil end
     if a.instanceID ~= b.instanceID then return false end
+    if self.base then
+        local tileA, cellA = Base.Cell(a)
+        local tileB, cellB = Base.Cell(b)
+        if tileA == nil or tileB == nil then return end
+        return tileA == tileB and cellA == cellB
+    end
     local phase = SelectPhase(self.owner, a)
     local map = TerrainMap(a, phase)
     if map ~= TerrainMap(b, phase) then return false end
@@ -232,11 +250,13 @@ end
 
 function Provider:GetGuidanceHeight(point)
     if not Position(point) then return nil end
+    if self.base then return Base.engine.Height(point.instanceID, point) end
     return GuidanceHeight(TerrainMap(point, SelectPhase(self.owner, point)), point)
 end
 
 function Provider:GetWalkingObservationHeight(point, previous)
     if not Position(point) then return end
+    if self.base then return Base.engine.Height(point.instanceID, point, previous) end
     local phase = SelectPhase(self.owner, point)
     local map = TerrainMap(point, phase)
     local height = GuidanceHeight(map, point)
@@ -265,12 +285,17 @@ local function RequiresNativeChord(from, to)
     return (from.geometryVerified or to.geometryVerified) and not (from.coarseEndpoint or to.coarseEndpoint)
 end
 
-local function WalkingFaction(owner)
+local function WalkingCharacter(owner)
     local env = owner and owner.env
     if env and env.getCharacter then
         local ok, character = pcall(env.getCharacter)
-        if ok and type(character) == "table" then return character.faction end
+        if ok and type(character) == "table" then return character end
     end
+end
+
+local function WalkingFaction(owner)
+    local character = WalkingCharacter(owner)
+    return character and character.faction
 end
 
 local function ChordMap(owner, from, to)
@@ -318,6 +343,11 @@ end
 
 function Provider:CanFollowWalkingSegment(from, to, joining)
     if not Position(from) or not Position(to) or from.instanceID ~= to.instanceID then return nil end
+    if self.base then
+        return Base.engine.Sight(from.instanceID, from, to, {
+            profile = WalkingFaction(self.owner), joining = joining,
+        })
+    end
     if to.sharedFloorChord then
         return SharedFloorChord(ChordMap(self.owner, from, to), from, to, WalkingFaction(self.owner), false) ~= nil
     end
@@ -467,6 +497,10 @@ local function CorridorHeight(provider, point, step, loadPages)
 end
 
 function Provider:GetWalkingCorridorHeight(point, step)
+    if self.base then
+        if Position(point) then return Base.CorridorHeight(point, step) end
+        return
+    end
     return CorridorHeight(self, point, step, false)
 end
 
@@ -547,7 +581,16 @@ local function Measure(points, context, factionCosts)
         local a, b = points[i - 1], points[i]
         local dz = Finite(a.z) and Finite(b.z) and b.z - a.z or 0
         local distance = math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2 + dz ^ 2)
-        local duration = distance / Speed(context, a, b)
+        local speed
+        if points.foreverBase then
+            if Finite(b.arcYards) and b.arcYards > 0 then distance = math.max(distance, b.arcYards) end
+            if b.mode == "swim" then
+                local mode
+                if context.walkSpeedFor then speed, mode = context.walkSpeedFor(a, b) end
+                if mode ~= "swim" or not Finite(speed) or speed <= 0 then speed = 4.722222 end
+            end
+        end
+        local duration = distance / (speed or Speed(context, a, b))
         yards, seconds = yards + distance, seconds + duration
         if factionCosts then
             local exposure = Runtime.HostileFraction(factionCosts, a, b)
@@ -1028,6 +1071,86 @@ local function DifferentWalkingRegion(job, from, target)
     return job.context.enforceWalkingRegion and (from.region and target.region and from.region ~= target.region
         or from.accessKey and target.accessKey and from.accessKey ~= target.accessKey
         or from.floor and target.floor and from.floor ~= target.floor)
+end
+
+local function BasePath(job, from, target, result)
+    local path = result.path
+    if type(path) ~= "table" or #path < 2 then return end
+    local route, common = { foreverBase = true }, Corridor(job, from, target)
+    for i, original in ipairs(path) do
+        Work()
+        local point = Copy(original)
+        if type(point) ~= "table" or point.mode == "lift"
+            or not Finite(point.x) or not Finite(point.y) or not Finite(point.z) then return end
+        local location = i == 1 and from or i == #path and result.state == "ready" and target or common
+        point.instanceID, point.geometryVerified = from.instanceID, true
+        for _, name in ipairs({ "uiMapID", "region", "accessKey", "floor", "isInstance", "indoors" }) do
+            if point[name] == nil then point[name] = location[name] end
+        end
+        if point.uiMapID == nil then point.uiMapID = from.uiMapID end
+        if i > 1 and (point.discrete or i > 2 and point.mode ~= route[i - 1].mode) then
+            route[i - 1].mandatory = true
+        end
+        if point.discrete then point.mandatory = true end
+        route[i] = point
+    end
+    return route
+end
+
+local function BaseRoute(job, from, target)
+    if not Position(target) then return "unavailable" end
+    if target.instanceID ~= from.instanceID or DifferentWalkingRegion(job, from, target) then return "no_path" end
+    if from.z == nil and job.context.walkingOriginCorridor then
+        from.z = Base.CorridorHeight(from, job.context.walkingOriginCorridor, Work)
+    end
+    local context, options = job.context, {}
+    for key, value in pairs(context) do options[key] = value end
+    options.profile = context.faction
+    options.allowLifts = false
+    options.passages = job.targets == nil
+    if job.targets and #job.targets > 1 then
+        job.baseBatch = job.baseBatch or {}
+        options.batch = job.baseBatch
+    end
+    if not job.targets and (context.previewWalking or context.previewDeparture) then
+        local passages
+        options.previewPassages = function(points)
+            passages = points
+            job.walkingPreview = { passages = passages }
+        end
+        options.preview = function(preview)
+            local path = BasePath(job, from, target, preview)
+            if path then job.walkingPreview = { { path = path }, passages = passages } end
+        end
+    end
+    local result = Base.engine.Route(from.instanceID, from, target, options, Work)
+    if not result then return "unavailable", { reason = "terrain_data_unavailable" } end
+    local status = result.state
+    if status ~= "ready" and status ~= "partial" then
+        if status == "unavailable" and not result.reason then
+            local info = Lib:GetForeverNavigationStatus(from.instanceID)
+            result.reason = info.loaded and "terrain_geometry_unavailable" or "terrain_pack_unavailable"
+        end
+        return status or "unavailable", result
+    end
+    local path = BasePath(job, from, target, result)
+    if not path then return "unavailable", { reason = "unverified_geometry" } end
+    result.path, result.geometryVerified = path, true
+    local yards, seconds = Measure(path, context)
+    if Finite(result.cost) and Finite(result.yards) then
+        -- The graph already prices swimming at a nominal multiplier. Remove
+        -- that allowance before applying the routing preference to physical time.
+        local nominal = result.yards + (result.wet or 0) * ((result.swimFactor or 1) - 1)
+        if nominal > 0 then result.weightedSeconds = seconds * math.max(1, result.cost / nominal) end
+    end
+    result.yards, result.seconds = yards, seconds
+    if status == "partial" then
+        local last = path[#path]
+        result.partial, result.goal, result.approach = true, Copy(target), Copy(last)
+        result.remainingYards = math.sqrt((last.x - target.x)^2 + (last.y - target.y)^2)
+        result.remainingHeight = target.z and target.z - last.z
+    end
+    return status, result
 end
 
 local function GroundRouteOnMap(job, from, target)
@@ -1632,6 +1755,12 @@ local function FlyFromInterior(job, target, ground)
 end
 
 local function Route(job, from, target)
+    if Base and Base.Selected(job.owner) then
+        if not Position(from) or not Base.Covers(from.instanceID) then
+            return "unavailable", { reason = "world_outside_coverage" }
+        end
+        return BaseRoute(job, from, target)
+    end
     local flight, covered = FlightRoute(job, from, target)
     if covered then return FlyToCoveredEntrance(job, from, target, covered) end
     if not flight then
@@ -1653,10 +1782,19 @@ end
 
 local function Run(job)
     Work()
-    if job.context.faction == nil then job.context.faction = WalkingFaction(job.owner) end
     local from = Copy(job.from)
-    job.phase = Position(from) and SelectPhase(job.owner, from, job.context.faction) or nil
-    local map = Position(from) and TerrainMap(from, job.phase)
+    local validFrom = Position(from)
+    local base = Base and Base.Selected(job.owner)
+    local context = job.context
+    if context.faction == nil or (base and context.level == nil) then
+        local character = WalkingCharacter(job.owner)
+        if character then
+            context.faction = context.faction or character.faction
+            if base then context.level = context.level or character.level end
+        end
+    end
+    job.phase = validFrom and not base and SelectPhase(job.owner, from, job.context.faction) or nil
+    local map = validFrom and not base and TerrainMap(from, job.phase)
     local entry = map and maps[map]
     if entry and map == from.instanceID and job.shareOrigin
         and (not entry.data.portalCostPerYard or job.targets and #job.targets > 1) then
@@ -1713,7 +1851,8 @@ local function Run(job)
             unverifiedGeometry = result and result.unverifiedGeometry,
             unresolvedFrom = result and result.unresolvedFrom, unresolvedTo = result and result.unresolvedTo,
             yards = result and result.yards, seconds = result and result.seconds,
-            weightedSeconds = result and result.weightedSeconds}
+            weightedSeconds = result and result.weightedSeconds, cost = result and result.cost,
+            reason = result and result.reason}
     end
     return "ready", { costs = costs }
 end
@@ -1725,7 +1864,8 @@ end
 
 local function SnapshotCorridor(walk)
     local cursor = walk.pathCursor or 2
-    local step = {kind = walk.kind, pathCursor = 2, path = {}}
+    local step = {kind = walk.kind, pathCursor = 2,
+        path = { foreverBase = walk.path and walk.path.foreverBase }}
     for i = 1, 3 do
         local p = walk.path and walk.path[cursor + i - 2]
         if p then step.path[i] = Lib.Copy(p) end
@@ -1748,7 +1888,9 @@ local function NewJob(owner, from, to, targets, context)
         walkingOrigin = context.walkingOrigin, previewWalking = context.previewWalking,
         previewDeparture = context.previewDeparture == true,
         previewGroundedDeparture = context.previewGroundedDeparture == true,
-        faction = context.faction, style = context.style, waterWalking = context.waterWalking, walkSpeed = context.walkSpeed,
+        faction = context.faction, level = context.level, style = context.style,
+        waterWalking = context.waterWalking, danger = context.danger,
+        walkSpeed = context.walkSpeed,
         walkSpeedFor = context.walkSpeedFor, walkSpeedAt = context.walkSpeedAt, quick = context.quick,
         flight = owner.profile == "retail" and context.flight or nil, flightEntrances = context.flightEntrances }
     local walk = context.walkingOriginCorridor
@@ -1769,6 +1911,11 @@ function Provider:CreateServiceOriginJob(point, walk, clock)
     local job = NewJob(self.owner, point, nil, nil, {clock = clock})
     local step = SnapshotCorridor(walk)
     job.co = coroutine.create(function()
+        if self.base then
+            if not Position(point) or not Base.Covers(point.instanceID) then return "unavailable" end
+            local height = Base.CorridorHeight(point, step, Work)
+            return height and "ready" or "unavailable", height
+        end
         local entry = maps[TerrainMap(point, SelectPhase(self.owner, point))]
         if not entry or not (entry.validated or Whole(entry.data)) then return "unavailable" end
         entry.validated = true
@@ -1785,6 +1932,7 @@ end
 -- approach in the departure zone while the world itinerary is still unknown.
 local departureLookahead = 28
 function Provider:CreateDepartureJob(from, to, context)
+    if self.base then return end
     local job = NewJob(self.owner, from, to, nil, context)
     job.co = coroutine.create(function()
         local owner = job.owner
@@ -1931,7 +2079,7 @@ local function RunExit(job)
 end
 
 function Provider:CreateExitJob(from, goal, context)
-    if not self.owner.GetExteriorWalkingMap or not Position(from) or not Position(goal) or from.indoors ~= true
+    if self.base or not self.owner.GetExteriorWalkingMap or not Position(from) or not Position(goal) or from.indoors ~= true
         or from.isInstance or from.accessKey or from.floor or from.noAutoconnect or not self:HasWalkingCoverage(from)
     then return end
     local job = NewJob(self.owner, from, goal, nil, context)
@@ -1945,6 +2093,21 @@ function Provider:CreatePassageJob(from, to, context)
     local job = NewJob(self.owner, from, to, nil, context)
     job.co = coroutine.create(function()
         if not self:RequiresWalkingProof(from,to) then return "unavailable" end
+        if self.base then
+            local a, b = Copy(from), Copy(to)
+            a.z = a.z or Base.engine.Height(a.instanceID, a, nil, Work)
+            b.z = b.z or Base.engine.Height(b.instanceID, b, nil, Work)
+            if not a.z or not b.z then return "unavailable" end
+            local clear, mode = Base.engine.Sight(a.instanceID, a, b, {
+                profile = job.context.faction or WalkingFaction(job.owner), waterWalking = job.context.waterWalking,
+            }, Work)
+            if clear == nil then return "unavailable" end
+            if not clear then return "no_path" end
+            b.mode = mode
+            local path = BasePath(job, a, b, { path = { a, b }, state = "ready" })
+            local yards, seconds = Measure(path, job.context)
+            return "ready", { path = path, yards = yards, seconds = seconds, geometryVerified = true }
+        end
         local map = ChordMap(self.owner, from, to)
         local entry = maps[map]
         if not entry then return "unavailable" end
@@ -1979,6 +2142,13 @@ function Provider:CreateWalkingSegmentJob(from, to, context)
         if not Position(from) or not Position(to) or not from.z or not to.z or from.instanceID ~= to.instanceID then
             return "unavailable"
         end
+        if self.base then
+            local clear = Base.engine.Sight(from.instanceID, from, to, {
+                profile = job.context.faction or WalkingFaction(job.owner), waterWalking = job.context.waterWalking,
+            }, Work)
+            if clear == nil then return "unavailable" end
+            return clear and "ready" or "no_path"
+        end
         local map, crosses = ChordMap(self.owner, from, to)
         local entry = maps[map]
         if not entry or not (entry.validated or Whole(entry.data)) then return "unavailable" end
@@ -1994,6 +2164,8 @@ end
 function Job:Cancel()
     self.surfacePages=nil
     self.walkingPreview = nil
+    self.waitingFor = nil
+    self.baseBatch = nil
     self.originTree, self.rejected = nil, nil
     self.status, self.result, self.co = "cancelled", nil, nil
     self.from, self.to, self.targets, self.context, self.owner = nil, nil, nil, nil, nil
@@ -2004,6 +2176,8 @@ function Job:Step(maxOperations, milliseconds)
     if self.status ~= "planning" then return self.status, self.result end
     if self.generation ~= generation then
         self.surfacePages=nil
+        self.walkingPreview, self.waitingFor = nil, nil
+        self.baseBatch = nil
         self.originTree, self.rejected = nil, nil
         self.status, self.co = "unavailable", nil
         self.from, self.to, self.targets, self.context, self.owner = nil, nil, nil, nil, nil
@@ -2026,6 +2200,8 @@ function Job:Step(maxOperations, milliseconds)
     end
     if self.status ~= "planning" then
         self.surfacePages=nil
+        self.waitingFor = nil
+        self.baseBatch = nil
         if self.shareOrigin and self.status == "ready" and self.originTree and self.originTree.tile
             and TerrainMap(self.from, self.phase) == self.from.instanceID then
             maps[self.from.instanceID].originTree = self.originTree

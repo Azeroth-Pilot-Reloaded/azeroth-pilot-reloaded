@@ -160,7 +160,13 @@ function Preview:BuildRoutePoints(step, index, steps)
     return points
 end--[[APR_DIAG]]; Preview.BuildRoutePoints = APRTrace("APR-Core/features/navigation/Preview.lua:95:Preview:BuildRoutePoints#5", Preview.BuildRoutePoints)--[[/APR_DIAG]]
 
-function Preview:Build(guidance, step, index, steps, cursor)
+local function passageLabel(passage)
+    local data = APR.NavigationData
+    local map = passage.labelMapID and data and data.GetMapAncestryInfo and data:GetMapAncestryInfo(passage.labelMapID)
+    return map and map.name or passage.name
+end--[[APR_DIAG]]; passageLabel = APRTrace("APR-Core/features/navigation/Preview.lua:163:passageLabel#6", passageLabel)--[[/APR_DIAG]]
+
+function Preview:Build(guidance, step, index, steps, cursor, passages)
     local routePoints = self:BuildRoutePoints(step, index, steps)
     local active = guidance and guidance[cursor or 1]
     local pathCursor = active and (active.pathAimIndex or active.pathCursor)
@@ -176,10 +182,12 @@ function Preview:Build(guidance, step, index, steps, cursor)
         and cached.pathCursor == pathCursor
         and cached.pathAimPoint == pathAimPoint
         and cached.routePoints == routePoints
+        and cached.passages == passages
     then
         return cached.points
     end
     local points = {}
+    local confirmed = passages and {} or nil
     for guidanceIndex = cursor or 1, #(guidance or {}) do
         local entry = guidance[guidanceIndex]
         local personalAction = entry.sourceFree == true and entry.action ~= nil
@@ -189,13 +197,16 @@ function Preview:Build(guidance, step, index, steps, cursor)
         local walkingPath = kind == "walk" and entry.path and #entry.path > 1
         local point = not personalAction and not walkingPath and self:Point(entry, true) or nil
         if walkingPath then
-            local first = guidanceIndex == (cursor or 1) and (pathCursor or 2) or 1
-            local aim = guidanceIndex == (cursor or 1) and pathAimPoint
+            local attached = guidanceIndex == (cursor or 1) and not entry.breakBefore
+            local first = attached and (pathCursor or 2) or 1
+            local aim = attached and pathAimPoint
+            local breakBefore = entry.breakBefore
             for pathIndex = aim and first - 1 or first, #entry.path do
-                local bend = enginePoint(pathIndex < first and aim or entry.path[pathIndex], entry)
+                local position = pathIndex < first and aim or entry.path[pathIndex]
+                local bend = enginePoint(position, entry)
                 if bend then
                     bend.kind = "walk"
-                    bend.breakBefore = entry.breakBefore and pathIndex == 1 or nil
+                    bend.breakBefore, breakBefore = breakBefore, nil
                     bend.estimated = entry.estimated
                     bend.exitPreview = entry.exitPrefix and entry.estimated or nil
                     bend.walkStep = entry
@@ -204,6 +215,20 @@ function Preview:Build(guidance, step, index, steps, cursor)
                     -- line from the indoor map so its edge can be clipped there too.
                     bend.uiMapID = entry.exitPrefix and entry.path[1].uiMapID or bend.uiMapID or entry.uiMapID
                     bend.terrainBend = entry.estimated or pathIndex < #entry.path
+                    for _, passage in ipairs(position.passages or {}) do
+                        if not attached or pathIndex > first or not aim
+                            or (passage.x - aim.x) * (position.x - aim.x)
+                                + (passage.y - aim.y) * (position.y - aim.y) >= 0 then
+                            local pin = enginePoint(passage, entry)
+                            pin.kind, pin.label, pin.arrival = "crossing", passageLabel(passage), nil
+                            if confirmed and passage.id then confirmed[passage.id] = true end
+                            pin.instanceID, pin.uiMapID, pin.walkStep = bend.instanceID, passage.uiMapID or bend.uiMapID, entry
+                            pin.estimated, pin.breakBefore = bend.estimated, bend.breakBefore
+                            bend.breakBefore = nil
+                            if pin.Coord.x == bend.Coord.x and pin.Coord.y == bend.Coord.y then bend = pin; break end
+                            append(points, pin)
+                        end
+                    end
                     append(points, bend)
                 end
             end
@@ -224,10 +249,13 @@ function Preview:Build(guidance, step, index, steps, cursor)
             end
         end
     end
+    local detachedOnly = passages and #points == 0
     for routePointIndex, point in ipairs(routePoints) do
         local nextPoint = self:Point(point, false)
         if nextPoint and active and routePointIndex > 1 then nextPoint.guideContinuation = true end
-        if
+        if nextPoint and detachedOnly then
+            nextPoint.breakBefore = true
+        elseif
             nextPoint
             and (
                 nextPoint.kind == "map_waypoint"
@@ -246,6 +274,14 @@ function Preview:Build(guidance, step, index, steps, cursor)
         end
         append(points, nextPoint)
     end
+    for _, passage in ipairs(passages or {}) do
+        if not confirmed[passage.id] then
+            local pin = enginePoint(passage, passage)
+            pin.kind, pin.label, pin.arrival = "crossing", passageLabel(passage), nil
+            pin.breakBefore, pin.breakAfter, pin.provisional = true, true, true
+            append(points, pin)
+        end
+    end
     if cursor then
         self.guidanceCache = {
             guidance = guidance,
@@ -253,11 +289,12 @@ function Preview:Build(guidance, step, index, steps, cursor)
             pathCursor = pathCursor,
             pathAimPoint = pathAimPoint,
             routePoints = routePoints,
+            passages = passages,
             points = points,
         }
     end
     return points
-end--[[APR_DIAG]]; Preview.Build = APRTrace("APR-Core/features/navigation/Preview.lua:163:Preview:Build#6", Preview.Build)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Preview.Build = APRTrace("APR-Core/features/navigation/Preview.lua:169:Preview:Build#7", Preview.Build)--[[/APR_DIAG]]
 
 function Preview:GetPoints()
     local navigation = APR.navigation
@@ -347,13 +384,13 @@ function Preview:GetPoints()
         points = points,
     }
     return points
-end--[[APR_DIAG]]; Preview.GetPoints = APRTrace("APR-Core/features/navigation/Preview.lua:258:Preview:GetPoints#7", Preview.GetPoints)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Preview.GetPoints = APRTrace("APR-Core/features/navigation/Preview.lua:294:Preview:GetPoints#8", Preview.GetPoints)--[[/APR_DIAG]]
 
 function Preview:CanConnect(a, b)
     if not a or not b or a.breakAfter or b.breakBefore then return false end
     if a.instanceID ~= nil and b.instanceID ~= nil and a.instanceID ~= b.instanceID then return false end
     return true
-end--[[APR_DIAG]]; Preview.CanConnect = APRTrace("APR-Core/features/navigation/Preview.lua:348:Preview:CanConnect#8", Preview.CanConnect)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Preview.CanConnect = APRTrace("APR-Core/features/navigation/Preview.lua:384:Preview:CanConnect#9", Preview.CanConnect)--[[/APR_DIAG]]
 
 -- Other files in this manifest capture local references to these helpers.
 APR.navigationPreview._helpers = {

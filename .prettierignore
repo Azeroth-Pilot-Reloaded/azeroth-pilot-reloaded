@@ -1,6 +1,7 @@
 Routes/
 APR-Core/libs/*
 !APR-Core/libs/LibAPRNavigation-1.0/
+APR-Core/libs/LibAPRNavigation-1.0/Data/forever/Terrain/
 .cache/
 .venv/
 .scratch/

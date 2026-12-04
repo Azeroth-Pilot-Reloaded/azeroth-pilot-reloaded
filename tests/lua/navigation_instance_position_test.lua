@@ -66,6 +66,8 @@ for _, profile in ipairs({ "retail", "forever" }) do
             },
         },
     })
+    -- This fixture exercises instance observations with invented coordinates.
+    data.useTerrainNavigation = false
     f.player = { x = 30, y = 40, z = -5, instanceID = 73 }
     APR.Debug = noop
     dofile("APR-Core/utils/Utils.lua")

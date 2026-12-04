@@ -847,12 +847,18 @@ for _, client in ipairs({ "retail", "forever" }) do
     APR.settings = settings
     settings.profile.useTerrainNavigation = true
     local lib = LibStub("LibAPRNavigation-1.0")
-    assert(graphOption.disabled() and not graphOption.get())
+    local availableBeforeRegistration = client == "forever"
+    local deferredImports = client == "retail"
+    assert(graphOption.disabled() == not availableBeforeRegistration and graphOption.get() == availableBeforeRegistration,
+        "Forever Base exposes the option without a separate terrain registration")
     local version, build = GetBuildInfo()
-    assert(lib:MatchesGeneratedTerrain(client, version .. "." .. build))
-    lib:RegisterTerrainData(client, 900, terrain.map())
+    local world = availableBeforeRegistration and 0 or 900
+    assert(lib:MatchesGeneratedTerrain(client, version .. "." .. build) == not availableBeforeRegistration)
+    if not availableBeforeRegistration then
+        lib:RegisterTerrainData(client, world, terrain.map())
+        function lib.Instance:HasDeferredTerrainImports(id) return id == world end
+    end
     local independent = lib:New({profile = client, environment = {}})
-    function lib.Instance:HasDeferredTerrainImports(world) return world == 900 end
     assert(not graphOption.disabled() and graphOption.get())
     function APR:NewModule() return {} end
     dofile("APR-Core/features/navigation/Navigation.lua")
@@ -860,9 +866,10 @@ for _, client in ipairs({ "retail", "forever" }) do
     function APR:InvalidatePlayerZoneCache() end
     graphOption.set(nil, false)
     assert(settings.profile.useTerrainNavigation == false and not graphOption.disabled() and not graphOption.get())
-    assert(data:GetWalkingProvider() == nil and independent:GetWalkingProvider():HasMap(900))
-    assert(not data:HasDeferredTerrainImports(900) and independent:HasDeferredTerrainImports(900))
+    assert(data:GetWalkingProvider() == nil and independent:GetWalkingProvider():HasMap(world))
+    assert(not data:HasDeferredTerrainImports(world)
+        and independent:HasDeferredTerrainImports(world) == deferredImports)
     graphOption.set(nil, true)
-    assert(settings.profile.useTerrainNavigation and graphOption.get() and data:GetWalkingProvider():HasMap(900))
-    assert(data:HasDeferredTerrainImports(900))
+    assert(settings.profile.useTerrainNavigation and graphOption.get() and data:GetWalkingProvider():HasMap(world))
+    assert(data:HasDeferredTerrainImports(world) == deferredImports)
 end

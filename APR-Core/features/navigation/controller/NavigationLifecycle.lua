@@ -175,12 +175,13 @@ function nav:RefreshTerrainNavigation()
     self:RequestUpdate()
 end--[[APR_DIAG]]; nav.RefreshTerrainNavigation = APRTrace("APR-Core/features/navigation/controller/NavigationLifecycle.lua:154:nav:RefreshTerrainNavigation#1", nav.RefreshTerrainNavigation)--[[/APR_DIAG]]
 
-function nav:DiscardCandidate(reason)
+function nav:DiscardCandidate(reason, keepWalkingPreview)
     if not self.search then return false end
     self.generation = self.generation + 1
     self:CancelLocalPath()
     self.search:Cancel()
     self.search = nil
+    if not keepWalkingPreview and self.walkingPreview and self.walkingPreview.passages then self.walkingPreview = nil end
     self.waypointPendingLeg, self.waypointPreview, self.pausedWaypointSearch = nil, nil, nil
     CancelTimer(self._searchTimer)
     self._searchTimer = nil
@@ -281,11 +282,15 @@ function nav:InvalidatePathCache(reason)
     then
         APR.Services:CancelTraining()
     end
-    -- Reputation can change access, but an accessible local walk keeps its
-    -- terrain work. The transport catalogue has not sampled any gates yet.
+    -- Keep an in-progress local proof while the objective and access still
+    -- match. The transport catalogue has not sampled any gates yet.
     local job = self.search
-    if reason == "UPDATE_FACTION" and self.localPathJob and job and job.phase == "prepare"
+    local inputs = self._routeInputs
+    if (reason == "UPDATE_FACTION" or reason == "QUEST_LOG_UPDATE")
+        and self.localPathJob and job and job.phase == "prepare"
         and job.slices == 0 and job.request and job.request.nearbyGuideWalk
+        and inputs and inputs.geometryRevision == APR.navigationGeometryRevision
+        and ContextCurrent(self._routedStepContext) and self:IsObjectiveCurrent(inputs)
         and APR.NavigationData:CanWalk(self.start, self.destination) == true then
         return
     end

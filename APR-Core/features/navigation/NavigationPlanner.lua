@@ -32,12 +32,14 @@ function Planner:Create(request)
     local provider = request.walkingProvider
     local exit = request.previewBuildingExit and provider and provider.CreateExitJob
         and provider:CreateExitJob(request.start, request.goal, request)
+    local baseWalk = not exit and request.previewBaseWalk and provider:CreatePathJob(request.start, request.goal, request)
     local departure = request.previewLocalDeparture and provider and provider.CreateDepartureJob
         and provider:CreateDepartureJob(request.start, request.goal, request)
     return setmetatable({
         request = request,
-        active = exit or departure or nil,
+        active = exit or baseWalk or departure or nil,
         phase = exit and "building_exit"
+            or baseWalk and "base_walk"
             or departure and "local_departure"
             or request.waypointLeg and "waypoint_leg"
             or request.waypointResume and not next(request.waypointResume.connections) and "restore_waypoint"
@@ -212,6 +214,7 @@ function Job:BeginSearch(approachRadius, accessEdges, accessGoal, previewRoute, 
         provenTimeUpperBound = not accessEdges and self.completePreview and self.completePreview.scoredSeconds or nil,
         allowIncumbent = not accessEdges and request.allowIncumbent and not self.waypointLeg,
         directWalkingLegs = not accessEdges and request.directWalkingLegs,
+        earlyWalkingProof = not accessEdges and self.earlyWalkingProof or nil,
         flight = request.flight,
         walkingGoal = accessGoal or request.walkingGoal,
         walkingGoalRange = exact and request.walkingGoalRange or nil,
@@ -343,6 +346,7 @@ function Job:Cancel()
     if self.active and self.active.Cancel then self.active:Cancel() end
     self.entryWalkPreview, self.accessPreview, self.accessFallback, self.completePreview = nil, nil, nil, nil
     self.localDeparturePreview = nil
+    self.earlyWalkingProof = nil
     self.accessEstimateDeadline = nil
     self.intercontinentalProof = nil
     self.buildingExitFallback = nil

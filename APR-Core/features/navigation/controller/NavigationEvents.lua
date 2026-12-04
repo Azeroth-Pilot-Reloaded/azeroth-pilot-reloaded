@@ -25,7 +25,7 @@ local navigationPoll = --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/cont
         -- Established outdoor walking guidance gets one extra observation.
         if previousElapsed < Constants.WALK_GUIDANCE_POLL_SECONDS and elapsed >= Constants.WALK_GUIDANCE_POLL_SECONDS then
             local step = nav:GetActiveStep()
-            if step and step.walkingFollow then nav:PollArrival() end
+            if step and (step.walkingFollow or step.pathTerrainJob) then nav:PollArrival() end
         end
         local request = APR.Services and APR.Services.request
         if request and request.waitingForOrigin then

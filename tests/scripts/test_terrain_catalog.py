@@ -10,6 +10,48 @@ LIBRARY = Path(__file__).resolve().parents[2] / "APR-Core/libs/LibAPRNavigation-
 
 
 class TerrainCatalogTests(unittest.TestCase):
+    def test_forever_base_catalogue_matches_embedded_manifest(self):
+        forever = LIBRARY / "Data" / "forever"
+        base = forever / "Terrain"
+        pack = json.loads((base / "PACK.json").read_bytes())
+        generation = json.loads((base / "Generation.json").read_bytes())
+        verification = generation["verification"]
+        self.assertEqual((pack["profile"], pack["format"]), ("forever", "base"))
+        worlds = set(pack["maps"])
+        self.assertTrue(worlds)
+        for world in worlds:
+            self.assertRegex(world, r"^(?:0|[1-9][0-9]*)$")
+
+        actual = {file.relative_to(base).as_posix() for file in base.rglob("*")
+                  if file.is_file()}
+        self.assertEqual(set(pack["files"]) | {"PACK.json", "Generation.json", "Terrain.xml"}, actual)
+
+        index = base / "Terrain.xml"
+        self.assertEqual(hashlib.sha256(index.read_bytes()).hexdigest(), pack["terrainManifestSha256"])
+        declared = [node.attrib["file"] for node in ElementTree.parse(index).getroot()]
+        self.assertEqual(verification["previous"]["maps"], pack["maps"])
+        self.assertEqual(verification["decodedFields"].keys(), worlds)
+        for world in worlds:
+            with self.subTest(world=world):
+                header, = (name for name in declared if Path(name).name == f"Nav{world}.lua")
+                folder = Path(header).parent
+                entries = [name for name in declared if Path(name).parent == folder]
+                self.assertEqual(entries[0], header)
+                content = (base / header).read_bytes()
+                self.assertIn(f"APRForeverNavigationData[{world}] =".encode(), content)
+                self.assertIn(f'blocks = "{pack["blocks"]}"'.encode(), content)
+                self.assertTrue((base / entries[-1]).read_bytes().rstrip().endswith(
+                    f"APRForeverNavigationData[{world}].ready = true".encode()))
+                self.assertEqual(sum(f["pages"] for f in verification["decodedFields"][world].values()),
+                                 pack["maps"][world]["pages"])
+
+        include = index.relative_to(LIBRARY).as_posix()
+        for xml in LIBRARY.glob("Terrain_*.xml"):
+            loader = ElementTree.parse(xml).getroot()
+            self.assertEqual(sum(node.get("file") == include for node in loader), xml.stem.endswith("_Camelot"))
+        self.assertFalse((forever / "Base").exists())
+        self.assertFalse((base / "Base").exists())
+
     def test_generated_catalogues_publish_complete_packs_in_load_order(self):
         for index in (LIBRARY / "Data").glob("*/Terrain/Terrain.xml"):
             profile = index.parent.parent.name
@@ -63,7 +105,7 @@ class TerrainCatalogTests(unittest.TestCase):
             for manifest in LIBRARY.glob("Terrain_*.xml")
             for node in ElementTree.parse(manifest).getroot()
             if (relative := node.attrib["file"].replace("\\", "/")).startswith("Data/")
-            and "/Terrain/" in relative
+            and relative.endswith("/Terrain/Terrain.xml")
         }
         self.assertTrue(declared, "At least one client manifest must load a terrain catalogue")
         self.assertEqual(catalogue_xml, {path for path in declared if path.is_file()})

@@ -1,7 +1,9 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
   <Include file="Terrain/Runtime.xml" />
-  <Script file="Terrain/Forever.lua" />
-  <Script file="Terrain/ForeverCaves.lua" />
+  <Script file="Terrain/ForeverBaseData.lua" />
+  <Script file="Terrain/ForeverBaseDetail.lua" />
+  <Script file="Terrain/ForeverBase.lua" />
+  <Script file="Terrain/ForeverProvider.lua" />
   <Script file="Terrain.lua" />
   <Script file="Terrain/ForeverObjectives.lua" />
   <Script file="Data/forever/QuestPoints.lua" />

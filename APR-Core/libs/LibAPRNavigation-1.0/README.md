@@ -195,13 +195,10 @@ transport references while comparing alternatives and materializes independent
 segment tables only for the winning itinerary, including automatic walks and
 the actual departure of a personal action.
 
-With no terrain graph registered for the client, walking legs run straight to
-the next reachable point. The navigator's default walking rule respects zone
-borders, access regions and declared passages. An observed indoor position
-within 100 yards of a matching indoor doorway uses its recorded crossing.
-Packages built from an empty client terrain directory receive an empty XML
-index. For an unpackaged installation, an empty `Data/<profile>/Terrain/Terrain.xml`
-manifest (`<Ui xmlns="http://www.blizzard.com/wow/ui/"/>`) loads zero graphs.
+In worlds outside terrain coverage, walking legs follow the navigator's default
+rules for zone borders, access regions and declared passages. An observed indoor
+position within 100 yards of a matching indoor doorway uses its recorded crossing.
+Packages without the optional Retail maps receive an empty Retail terrain index.
 
 `CreateEdgeBuild({ deferInstructions = true, ... })` opts out of resolving names
 for every candidate. These edges carry `instructionDeferred = true` and an
@@ -899,27 +896,23 @@ authorized region, connected through mandatory passages.
 
 ## Optional walking terrain
 
-`Terrain_[Game].xml` loads the walking provider and selects the client data.
-Standard loads locally generated Retail and PTR maps. Camelot loads the shipped
-Forever catalogue and eligible locally generated maps. A generated map registers
-only on its exact client build. The package validator checks both include graphs.
+`Terrain_[Game].xml` selects the client's walking data. Camelot loads the Base
+declarations from `Data/forever/Terrain/Terrain.xml` in the library at startup.
+Eastern Kingdoms (0), Kalimdor (1) and Zephras Isle (2991) are covered. The
+declarations stay compressed until a walking job needs a regional page or Trail
+tile. Source provenance and licensing are in [CREDITS.md](../../../CREDITS.md).
 
-The sibling Route-generator checkout contains the offline CLI in `tools/apr-terrain` and the [terrain generation interface](https://github.com/Azeroth-Pilot-Reloaded/Route-generator/blob/HEAD/tools/terrain_ui/README.md).
-Its README covers building the tools, generating a pack from a Forever or Retail client
-and checking it before installation. Raw geometry and build caches stay in the generator workspace.
-Generated maps use the router's format 2/3; private-map-derived distributions
-are not inputs. The APR Terrain launcher and Retail batch generator verify packs
-before publishing them under `Data/<profile>/Terrain/<mapID>`. The profile's
-`Terrain.xml` includes the map's `Terrain.xml`, which loads its `Nav/` files.
-Retail test products use `Data/retail/Terrain/<product>/<mapID>` so they can
-coexist with live maps. The exact build remains in the pack metadata and Lua
-load guards. Publishing a newer build replaces the map at the same path.
+Standard uses the generated Retail and PTR maps when installed. The Retail
+generator verifies the maps before writing them under `Data/retail/Terrain/<mapID>`.
+Test products use `Data/retail/Terrain/<product>/<mapID>`. The map's
+`Terrain.xml` includes its `Nav/` declarations, whose load guards check the
+exact client build. Raw geometry and build caches remain in the generator
+workspace. See the [terrain generation interface](https://github.com/Azeroth-Pilot-Reloaded/Route-generator/blob/HEAD/tools/terrain_ui/README.md).
 
-`library:RegisterTerrainData("forever", worldMapID, data, revision)` registers a
-complete immutable map declaration after all its parts have loaded. A newer
-revision replaces the declaration and invalidates pending walking work.
-`navigator:GetWalkingProvider()` returns an instance-bound provider for the active
-profile when its terrain declarations exist.
+`library:RegisterTerrainData("retail", worldMapID, data, revision)` registers a
+complete immutable Retail map declaration. A newer revision replaces the
+declaration and invalidates pending walking work. `navigator:GetWalkingProvider()`
+returns an instance-bound provider for the active profile.
 
 The optional `walkingProvider` search argument supplies caller-driven cost and
 path jobs. Both implement `Step(maxOperations, milliseconds)` and `Cancel()`;
@@ -948,11 +941,9 @@ the adjacent outgoing segment while preserving map/access/floor checks. A
 hairpin cannot steal progress from the incoming segment. Missing proof leaves
 the cursor unchanged until the existing planner supplies usable data.
 
-For ordinary Forever guide objectives on the player's map, APR finishes with
-the verified walking route when it measures at most 600 yards. A bounded search
-can join two neighbouring tiles using their directed terrain links. For longer
-journeys and service searches, a verified local corridor can guide while the
-full transport comparison runs. Changing the objective cancels unfinished work.
+For Forever guide objectives, map pins and services, a verified local corridor
+can guide while the full transport comparison runs. An incomplete preview ends
+at the last verified point. Changing the objective cancels unfinished work.
 
 When terrain coverage is unavailable, APR can publish the ordinary authorized
 walking estimate while the comparison continues. It does not attach a collision

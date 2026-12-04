@@ -37,6 +37,8 @@ function nav:RunPlanningSearch(options)
 
     local previousSliceAt, diagnosticSlices
     local coldTerrainSearch = walkingProvider ~= nil and not reuseItinerary
+    local foreverBase = data.profile == "forever" and walkingProvider and walkingProvider.UsesBase
+        and walkingProvider:UsesBase(start.instanceID)
     local trackTerrainFrame = data.profile == "forever"
         and data.BeginTerrainFrame
         and data.HasDeferredTerrainImports
@@ -72,15 +74,20 @@ function nav:RunPlanningSearch(options)
         local milliseconds = Constants.PLANNING_SLICE_MS
         local departurePreview = job.entryWalkPreview or job.localDeparturePreview
         local entryPrefix = self.walkingPrefix and departurePreview and self.walkingPreview == departurePreview
-        local terrainSearch = job.phase == "search" or job.phase == "access_proof" or job.phase == "transit_proof"
+        local terrainSearch = job.phase == "base_walk" or job.phase == "search"
+            or job.phase == "access_proof" or job.phase == "transit_proof"
         -- A verified transit prefix leaves the destination unplanned. Keep
         -- the frame-adaptive waypoint budget until the full comparison ends.
         local transitPrefix = self.travelPrefix
             and job.request
             and job.request.previewSameWorldTransit
             and job.phase == "search"
+        local nearbyGuideWalk = job.request and job.request.nearbyGuideWalk
+        -- Nearby routes can still cross terrain grids. Give the local proof
+        -- the foreground budget while the player is waiting for guidance.
+        local foregroundLocalPath = self.localPathJob and (start.indoors == true or foreverBase)
         local foreground = (self.localPathJob or coldTerrainSearch)
-            and not (job.request and job.request.nearbyGuideWalk)
+            and (not nearbyGuideWalk or foregroundLocalPath)
             and (
                 self.state == "planning"
                 or transitPrefix
@@ -203,7 +210,8 @@ function nav:RunPlanningSearch(options)
                             totalSliceMilliseconds = job.localMilliseconds,
                             maxSliceMilliseconds = job.localMaxMilliseconds,
                             firstGuidanceMilliseconds = job.firstGuidanceMilliseconds,
-                            elapsedMilliseconds = job.firstGuidanceMilliseconds,
+                            elapsedMilliseconds = job.startedAt and debugprofilestop
+                                and debugprofilestop() - job.startedAt,
                         }
                         return
                     end
@@ -276,8 +284,9 @@ function nav:RunPlanningSearch(options)
             end
             self.waypointPendingLeg = nil
         end
-        -- During takeoff, the published route stays visible until a replacement is ready.
-        if not keepTakeoffGuidance then
+        -- Keep the published route and its map fragments while a replacement
+        -- is being measured. Publishing the accepted result retires them.
+        if not keepTakeoffGuidance and not (keepPath and self:IsNavigating()) then
             if state ~= "cancelled" and (state ~= "ready" or job.waypointLeg and job.waypointLeg.transport) then
                 self:PublishTravelPrefix(job.travelPreview, job)
                 if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
@@ -297,7 +306,7 @@ function nav:RunPlanningSearch(options)
             elseif state == "planning" and job.phase == "search" and job.active and job.active.terrainJob then
                 self:UpdateWalkingPreview(job.active.terrainJob.walkingPreview, job)
                 if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
-            elseif state ~= "planning" then
+            elseif state ~= "planning" and not self:IsNavigating() then
                 self.walkingPreview = nil
             end
         end

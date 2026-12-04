@@ -71,6 +71,37 @@ local a, b = { instanceID = 10 }, { instanceID = 20 }
 assert(not preview:CanConnect(a, b), "Equal world numbers in unrelated instances never form a leg")
 b.instanceID = 10
 assert(preview:CanConnect(a, b), "Same-instance transport previews remain connected")
+local detached = preview:Build({
+    { kind = "walk", breakBefore = true, path = {
+        { x = 25, y = 35, uiMapID = 1, instanceID = 10 },
+        { x = 27, y = 37, uiMapID = 1, instanceID = 10 },
+    } },
+}, steps[1], 1, steps, 1)
+assert(detached[1].Coord.x == 35 and detached[1].breakBefore
+    and not preview:CanConnect({ instanceID = 10 }, detached[1])
+    and preview:CanConnect(detached[1], detached[2]),
+    "A detached walking fragment draws its internal leg without joining an unverified origin")
+local passages = {
+    { id = "gate:a", x = 40, y = 55, instanceID = 10, uiMapID = 1, name = "Gate" },
+    { id = "gate:b", x = 60, y = 76, instanceID = 10, uiMapID = 1, name = "Road" },
+}
+local early = preview:Build({}, steps[1], 1, steps, 1, passages)
+for _, point in ipairs(early) do assert(point.breakBefore, "Pins alone cannot enable a straight guide line") end
+local planned = preview:Build(guidance, steps[1], 1, steps, 1, passages)
+local near, far = planned[#planned - 1], planned[#planned]
+assert(near.provisional and far.provisional and near.label == "Gate" and far.label == "Road"
+    and not preview:CanConnect(planned[#planned - 2], near) and not preview:CanConnect(near, far),
+    "All planned pins are visible before proof, each detached from every line")
+local verified = preview:Build({{ kind = "walk", path = {
+    { x = 5, y = 5, instanceID = 10 },
+    { x = 42, y = 56, instanceID = 10, passages = {{ id = "gate:a", x = 40, y = 55, name = "Gate" }} },
+} }}, steps[1], 1, steps, 1, passages)
+assert(verified[1].label == "Gate" and not verified[1].provisional and preview:CanConnect(verified[1], verified[2]))
+assert(verified[#verified].label == "Road" and not verified[#verified - 1].provisional,
+    "The verified prefix replaces its own provisional pin while leaving a gap to the next one")
+local replaced = preview:Build(guidance, steps[1], 1, steps, 1)
+assert(replaced == preview:Build(guidance, steps[1], 1, steps, 1) and #replaced == #combined,
+    "A new preview identity cannot keep the previous route's provisional pins")
 local ax, ay, bx, by = preview:ClipMinimapSegment(-2, 0, 2, 0)
 assert(
     math.abs(ax + 0.9) < 1e-8 and math.abs(bx - 0.9) < 1e-8 and ay == 0 and by == 0,

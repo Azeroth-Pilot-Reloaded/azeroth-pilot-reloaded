@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 local lib = LibStub("LibAPRNavigation-1.0")
 local runtime = lib._TerrainNamespace
-if not lib:BeginModule("TerrainPartitions", 1) then return end
+if not lib:BeginModule("TerrainPartitions", 2) then return end
 
 local partitions = setmetatable({}, { __mode = "k" })
 local floor = math.floor
@@ -12,8 +12,8 @@ local blockSize = 16384
 local importStartWindowMs = 0.6
 
 function lib.Instance:HasDeferredTerrainImports(world)
-    return self.profile == "forever" and GetTime ~= nil and debugprofilestop ~= nil
-        and partitions[runtime.Data(world)] ~= nil
+    if self.profile ~= "forever" or not GetTime or not debugprofilestop then return false end
+    return partitions[runtime.Data(world)] ~= nil
 end
 
 -- One native import cannot be interrupted. Drivers share the first callback's
@@ -189,6 +189,7 @@ function lib:RegisterTerrainPartitionIndex(profile, world, revision, data, index
     if profile ~= "forever" or not unsigned(world) or not unsigned(revision)
         or type(index) ~= "table" or (index.schema ~= 1 and index.schema ~= 2) or type(data) ~= "table"
         or index.groupAddOnPrefix ~= "APR_NavData_Forever_" .. world .. "_" then return false end
+    if runtime.Base then return false end
     local old = runtime.Data(world)
     if old and old.partitionRevision == revision and partitions[old] then return true end
     local ok, state = pcall(decodePages, index, data)
@@ -250,10 +251,8 @@ function runtime.ValidPartition(data)
     return partitions[data] ~= nil
 end
 
-function runtime.EnsureTerrainPage(data, key)
-    local state = assert(partitions[data], "missing terrain partition")
-    local group = state.pageGroup[key]
-    if not group or state.groups[group] == true then return true end
+function runtime.ImportTerrainAddon(name, ready, deferCombat)
+    if ready() then return true end
     local job = runtime.active
     if not job or importing then return false end
     -- One synchronous client import can exceed the entire slice. Check the
@@ -265,22 +264,36 @@ function runtime.EnsureTerrainPage(data, key)
         -- After a frame boundary the pending request gets a turn even if
         -- preparing this callback again consumed the early import window.
         local late = token and not waited and debugprofilestop() - token.started > importStartWindowMs
+        local combat = deferCombat and InCombatLockdown and InCombatLockdown()
         if not job.partitionImportedThisStep and job.clock() < job.deadline
-            and not (frame and frame == lastImportFrame) and not (token and token.deferred) and not late then break end
-        if token then token.deferred = true end
+            and not (frame and frame == lastImportFrame) and not (token and token.deferred) and not late
+            and not combat then break end
+        if token and not combat then token.deferred = true end
+        job.waitingFor = combat and "combat" or "terrain_import"
         job.workLastStep = job.limit
         coroutine.yield()
-        if state.groups[group] == true then return true end
+        job.waitingFor = nil
+        if ready() then return true end
         local previous = frame
         frame = GetTime and GetTime()
         waited = waited or previous ~= frame
     end
-    assert(C_AddOns and C_AddOns.LoadAddOn, "terrain companion unavailable")
+    if not C_AddOns or not C_AddOns.LoadAddOn then return false, "terrain_companion_unavailable" end
     job.partitionImportedThisStep = true
     lastImportFrame = frame
     importing, runtime.active = true, nil
-    local ok, loaded = pcall(C_AddOns.LoadAddOn, state.prefix .. group)
+    local ok, loaded, reason = pcall(C_AddOns.LoadAddOn, name)
     importing, runtime.active = false, job
-    assert(ok and loaded and state.groups[group] == true, "incomplete terrain companion")
+    if ready() then return true end
+    return false, ok and (reason or (loaded and "incomplete_terrain_companion")) or "terrain_companion_unavailable"
+end
+
+function runtime.EnsureTerrainPage(data, key)
+    local state = assert(partitions[data], "missing terrain partition")
+    local group = state.pageGroup[key]
+    if not group or state.groups[group] == true then return true end
+    if not runtime.active or importing then return false end
+    local ready = runtime.ImportTerrainAddon(state.prefix .. group, function() return state.groups[group] == true end)
+    assert(ready, "incomplete terrain companion")
     return true
 end
