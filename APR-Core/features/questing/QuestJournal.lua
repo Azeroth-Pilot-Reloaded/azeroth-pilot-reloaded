@@ -102,10 +102,7 @@ function Journal:GetCatalogQuests()
     return self.catalogQuests or empty
 end--[[APR_DIAG]]; Journal.GetCatalogQuests = APRTrace("APR-Core/features/questing/QuestJournal.lua:83:Journal:GetCatalogQuests#7", Journal.GetCatalogQuests)--[[/APR_DIAG]]
 
-function Journal:GetStatus(questID)
-    if not IsQuestID(questID) then return false, nil end
-    local profile = APR:GetSettingsProfile()
-    if not profile or not profile.enableAddon then return false, nil end
+function Journal:GetActiveQuests()
     local route = APR.ActiveRoute
     local definition = APR:GetRouteData(route)
     local revision = APR._routeLookupRevision
@@ -114,7 +111,14 @@ function Journal:GetStatus(questID)
         self.activeRevision = revision
         self.activeQuests = definition and IndexRoute(route, definition, {})
     end
-    local active = self.activeQuests and self.activeQuests[questID] or false
+    return self.activeQuests or empty
+end--[[APR_DIAG]]; Journal.GetActiveQuests = APRTrace("APR-Core/features/questing/QuestJournal.lua:105:Journal:GetActiveQuests#8", Journal.GetActiveQuests)--[[/APR_DIAG]]
+
+function Journal:GetStatus(questID)
+    if not IsQuestID(questID) then return false, nil end
+    local profile = APR:GetSettingsProfile()
+    if not profile or not profile.enableAddon then return false, nil end
+    local active = self:GetActiveQuests()[questID] or false
     local origins = GetSavedOrigins()
     local origin = origins and origins[questID]
     if origin == "apr" then return active, "apr" end
@@ -390,16 +394,17 @@ function Journal:RefreshRows()
     local pool = scroll and scroll.titleFramePool
     if not pool or not scroll:IsVisible() then return end
     for row in pool:EnumerateActive() do
-        local _, origin = self:GetStatus(row.questID)
+        local active, origin = self:GetStatus(row.questID)
+        local showLogo = active or origin == "apr"
         local markers = self.markers[row]
         local outside = origin == "outside"
-        if row.Text and (markers or outside or origin == "apr") and self:CanLayout(row) then
+        if row.Text and (markers or outside or showLogo) and self:CanLayout(row) then
             if not markers then
                 markers = {}
                 self.markers[row] = markers
             end
             SetOutsideMarker(row, markers, outside)
-            if origin == "apr" then
+            if showLogo then
                 markers.logo = self:LayoutTitleLogo(row, row.Text, markers.logo)
             elseif markers.logo then
                 markers.logo:Hide()
@@ -409,15 +414,17 @@ function Journal:RefreshRows()
 end--[[APR_DIAG]]; Journal.RefreshRows = APRTrace("APR-Core/features/questing/QuestJournal.lua:388:Journal:RefreshRows#29", Journal.RefreshRows)--[[/APR_DIAG]]
 
 function Journal:RefreshTracker()
-    local profile, origins = APR:GetSettingsProfile(), GetSavedOrigins()
-    if not profile or not profile.enableAddon or profile.currentStepShowQuestTrackerLogo == false or not origins then
+    local profile = APR:GetSettingsProfile()
+    if not profile or not profile.enableAddon or profile.currentStepShowQuestTrackerLogo == false then
         for _, logo in pairs(self.trackerLogos) do logo:Hide() end
         return
     end
+    local origins = GetSavedOrigins() or empty
     local function RefreshBlock(block)
         local logo = self.trackerLogos[block]
         if not self:CanLayout(block) then return end
-        if block.HeaderText and block:IsVisible() and IsQuestID(block.id) and origins[block.id] == "apr" then
+        if block.HeaderText and block:IsVisible() and IsQuestID(block.id)
+            and (origins[block.id] == "apr" or self:GetActiveQuests()[block.id]) then
             logo = self:LayoutTitleLogo(block, block.HeaderText, logo, true)
             self.trackerLogos[block] = logo
             if logo and GameTooltip and GameTooltip:IsShown() and GameTooltip:IsOwned(logo) then
@@ -469,7 +476,7 @@ function Journal:AppendTooltip(owner, questID, standalone)
         return
     end
     local active, origin = self:GetStatus(questID)
-    if standalone and origin ~= "apr" then return end
+    if standalone and not active and origin ~= "apr" then return end
     local guides = self:GetCatalogQuests()[questID] or empty
     local activeLabel = active and self.definition and self.definition.label
     local labels = {}
