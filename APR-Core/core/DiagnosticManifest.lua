@@ -65,7 +65,7 @@ APRInstrumentation.coverage = {
     ["APR-Core/features/navigation/converter/RouteCoordinateSerialization.lua"] = {instrumented = 10, diagnosticHelpers = 0},
     ["APR-Core/features/navigation/converter/RouteCoordinateWindow.lua"] = {instrumented = 20, diagnosticHelpers = 0},
     ["APR-Core/features/navigation/map/MapEvents.lua"] = {instrumented = 3, diagnosticHelpers = 0},
-    ["APR-Core/features/navigation/map/MapLines.lua"] = {instrumented = 30, diagnosticHelpers = 0},
+    ["APR-Core/features/navigation/map/MapLines.lua"] = {instrumented = 34, diagnosticHelpers = 0},
     ["APR-Core/features/navigation/map/MapPins.lua"] = {instrumented = 17, diagnosticHelpers = 0},
     ["APR-Core/features/navigation/planner/NavigationPlannerPhases.lua"] = {instrumented = 8, diagnosticHelpers = 0},
     ["APR-Core/features/navigation/preview/PreviewClipping.lua"] = {instrumented = 3, diagnosticHelpers = 0},
