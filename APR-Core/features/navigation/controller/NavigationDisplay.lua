@@ -71,6 +71,26 @@ function nav:GetGuidanceTarget()
     if step then return step.kind == "walk" and step.to or step.from end
 end--[[APR_DIAG]]; nav.GetGuidanceTarget = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:67:nav:GetGuidanceTarget#3", nav.GetGuidanceTarget)--[[/APR_DIAG]]
 
+-- A bearing is display-only. It cannot certify a walking leg or complete an objective.
+function nav:GetFallbackBearing()
+    local active = self:GetActiveStep()
+    if self.state ~= "planning" and self.state ~= "waiting_data" and self.state ~= "no_path"
+        and not (self.state == "guiding" and active and active.pathArrowUnavailable) then return end
+    local step = self._routeInputs and self._routeInputs.step
+    if not step or step.NoArrow or self.worldLoading or self.instanceContext
+        or not self.start or not ContextCurrent(self._routedStepContext)
+        or not self:IsObjectiveCurrent(self._routeInputs) then return end
+    local target = active and active.pathArrowUnavailable and active.to or self.destination
+    local start = self.start
+    if not target or target.instanceID ~= start.instanceID
+        or type(target.x) ~= "number" or type(target.y) ~= "number" then return end
+    if start.isInstance or target.isInstance then
+        if not start.isInstance or not start.uiMapID or start.uiMapID ~= target.uiMapID
+            or start.floor == nil or start.floor ~= target.floor or start.accessKey ~= target.accessKey then return end
+    end
+    return target, self._routedStepContext
+end--[[APR_DIAG]]; nav.GetFallbackBearing = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:75:nav:GetFallbackBearing#4", nav.GetFallbackBearing)--[[/APR_DIAG]]
+
 function nav:BlocksDirectGuidance()
     if self:IsNavigating() then return false end
     if self.state == "planning" and self.search and self.search.request and self.search.request.deferDirect then
@@ -87,7 +107,7 @@ function nav:BlocksDirectGuidance()
     local service = APR.Services and APR.Services:GetStep()
     return (service and (service._mapWaypoint == true or service.serviceWaypoint == true))
         or (self.state ~= "ready" and TerrainRequired(self.start, self.destination))
-end--[[APR_DIAG]]; nav.BlocksDirectGuidance = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:74:nav:BlocksDirectGuidance#4", nav.BlocksDirectGuidance)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; nav.BlocksDirectGuidance = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:94:nav:BlocksDirectGuidance#5", nav.BlocksDirectGuidance)--[[/APR_DIAG]]
 
 function nav:CaptureRetainedArrow(position)
     if self.retainedArrow and self.retainedArrow.walkPoint then return self:GetRetainedArrow(position) end
@@ -140,7 +160,7 @@ function nav:CaptureRetainedArrow(position)
         inputs = self._routeInputs,
     }
     if not point or self:ConfirmRetainedWalk(target, position) then return target end
-end--[[APR_DIAG]]; nav.CaptureRetainedArrow = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:92:nav:CaptureRetainedArrow#5", nav.CaptureRetainedArrow)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; nav.CaptureRetainedArrow = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:112:nav:CaptureRetainedArrow#6", nav.CaptureRetainedArrow)--[[/APR_DIAG]]
 
 function nav:ConfirmRetainedWalk(target, position)
     local provider = WalkingProvider()
@@ -149,7 +169,7 @@ function nav:ConfirmRetainedWalk(target, position)
     return observed and (not target.walkPoint.z or observed.z ~= nil)
         and Shared.WalkingAccessReached(observed, target.walkPoint, false, provider)
         and provider:CanFollowWalkingSegment(observed, target.walkPoint, true) == true
-end--[[APR_DIAG]]; nav.ConfirmRetainedWalk = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:143:nav:ConfirmRetainedWalk#6", nav.ConfirmRetainedWalk)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; nav.ConfirmRetainedWalk = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:165:nav:ConfirmRetainedWalk#7", nav.ConfirmRetainedWalk)--[[/APR_DIAG]]
 
 function nav:GetRetainedArrow(position)
     local target = self.retainedArrow
@@ -168,7 +188,7 @@ function nav:GetRetainedArrow(position)
         end
         return target
     end
-end--[[APR_DIAG]]; nav.GetRetainedArrow = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:152:nav:GetRetainedArrow#7", nav.GetRetainedArrow)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; nav.GetRetainedArrow = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:174:nav:GetRetainedArrow#8", nav.GetRetainedArrow)--[[/APR_DIAG]]
 
 function nav:ShowServiceWaypoint(step, context, position)
     local target = step.target
@@ -187,16 +207,22 @@ function nav:ShowServiceWaypoint(step, context, position)
         }
     end
     self:Notify()
-end--[[APR_DIAG]]; nav.ShowServiceWaypoint = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:171:nav:ShowServiceWaypoint#8", nav.ShowServiceWaypoint)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; nav.ShowServiceWaypoint = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:193:nav:ShowServiceWaypoint#9", nav.ShowServiceWaypoint)--[[/APR_DIAG]]
 
-function nav:Notify()
+function nav:Notify(steeringOnly)
     local step = self:GetActiveStep()
     if self.state == "guiding" and step and self._routeInputs then self._routeInputs.hadGuidance = true end
     if self.waypointJourney then self:SaveWaypointJourney() end
     self:MarkGuidanceSurface("Published", step)
     if APR.Arrow then
-        APR.Arrow.currentStep = 0
-        APR.Arrow:SetCoord()
+        local target = steeringOnly and self:GetGuidanceTarget()
+        if target and self._renderedStep == step and APR.Arrow.Active and APR.Arrow.UpdatePosition and not APR.Arrow.provisionalTarget
+            and not self.retainedArrow and not APR.Arrow.displayAction and not APR.Arrow.rangeTarget then
+            APR.Arrow.x, APR.Arrow.y = target.y, target.x
+        else
+            APR.Arrow.currentStep = 0
+            APR.Arrow:SetCoord()
+        end
         if
             APR.Arrow.Active
             and APR.Arrow.UpdatePosition
@@ -205,14 +231,15 @@ function nav:Notify()
             APR.Arrow:UpdatePosition()
         end
     end
-    if APR.event and APR.event.QueueStepRefresh then APR.event:QueueStepRefresh() end
     if APR.SendMessage then APR:SendMessage("APR_MAP_UPDATE") end
+    if steeringOnly then return end
+    if APR.event and APR.event.QueueStepRefresh then APR.event:QueueStepRefresh() end
     self:Render()
-end--[[APR_DIAG]]; nav.Notify = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:190:nav:Notify#9", nav.Notify)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; nav.Notify = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:212:nav:Notify#10", nav.Notify)--[[/APR_DIAG]]
 
 function nav:RefreshStepForNavigation()
     if APR.UpdateStep then APR:UpdateStep() end
-end--[[APR_DIAG]]; nav.RefreshStepForNavigation = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:211:nav:RefreshStepForNavigation#10", nav.RefreshStepForNavigation)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; nav.RefreshStepForNavigation = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:240:nav:RefreshStepForNavigation#11", nav.RefreshStepForNavigation)--[[/APR_DIAG]]
 
 function nav:GuideInstanceEntry(context, point, destination, walkingEndpoint)
     local entrance = destination and destination.instanceEntrance
@@ -252,7 +279,7 @@ function nav:GuideInstanceEntry(context, point, destination, walkingEndpoint)
     APR.IsInRouteZone = false
     self:Notify()
     return true
-end--[[APR_DIAG]]; nav.GuideInstanceEntry = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:215:nav:GuideInstanceEntry#11", nav.GuideInstanceEntry)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; nav.GuideInstanceEntry = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:244:nav:GuideInstanceEntry#12", nav.GuideInstanceEntry)--[[/APR_DIAG]]
 
 function nav:MarkRouteReady(forceRefresh, arrivedPosition, walkingEndpoint)
     local service = APR.Services and APR.Services:GetStep()
@@ -321,7 +348,27 @@ function nav:MarkRouteReady(forceRefresh, arrivedPosition, walkingEndpoint)
     self._routedStepContext = CaptureContext()
     self.context, self._routeInputs, self.destination, self.start = self._routedStepContext, inputs, destination, start
     self:Notify()
-end--[[APR_DIAG]]; nav.MarkRouteReady = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:255:nav:MarkRouteReady#12", nav.MarkRouteReady)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; nav.MarkRouteReady = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:284:nav:MarkRouteReady#13", nav.MarkRouteReady)--[[/APR_DIAG]]
+
+local function GuidanceRowLabel(step, nextStep, service)
+    if step.kind ~= "walk" or step.action then return step.label end
+    local waypoint = NavigationText("RUN_WAYPOINT")
+    local label = step.label
+    local destination = service and APR.Services:GetLabel()
+    if service and service._mapWaypoint and label == destination then label = waypoint end
+    if label == waypoint then
+        local departure = nextStep and nextStep.mandatory and not nextStep.sourceFree and nextStep.from
+        local approach = departure and (step.to == departure
+            or SameLocationFields(step.to, departure, Constants.LOCATION_FIELDS))
+        if approach and nextStep.kind ~= "walk" and nextStep.label and nextStep.label ~= "" then
+            label = nextStep.label
+        elseif not service and not approach and not step.mandatory then
+            local point = step.path and step.path[step.pathCursor or 2]
+            if not (point and point.mandatory) then return end
+        end
+    end
+    if label ~= destination then return label end
+end--[[APR_DIAG]]; GuidanceRowLabel = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:353:GuidanceRowLabel#14", GuidanceRowLabel)--[[/APR_DIAG]]
 
 function nav:Render()
     if self.RefreshActivity then self:RefreshActivity() end
@@ -338,7 +385,10 @@ function nav:Render()
     end
     local step = self:GetActiveStep()
     local action = self:IsNavigating() and step and step.action
-    if APR.Services and APR.Services:GetStep() and ui.RefreshServiceProgress then ui:RefreshServiceProgress() end
+    local service = APR.Services and APR.Services:GetStep()
+    if service and ui.RefreshServiceProgress then ui:RefreshServiceProgress() end
+    local label = self:IsNavigating() and step
+        and GuidanceRowLabel(step, self.queue[(self.cursor or 1) + 1], service)
     local position = action and Position()
     local actionReady = action
             and not ActionPending(step)
@@ -349,38 +399,13 @@ function nav:Render()
     local hostile = step and step.kind == "walk" and step.path and step.path.lastHostileIndex
         and (step.pathCursor or 2) <= step.path.lastHostileIndex
     if self._renderedState ~= self.state or self._renderedStep ~= step or self._renderedActionReady ~= actionReady
-        or self._renderedHostile ~= hostile then
+        or self._renderedHostile ~= hostile or self._renderedLabel ~= label then
         self:ClearNavigationUiLines()
     end
     self._renderedState, self._renderedStep, self._renderedActionReady = self.state, step, actionReady
-    self._renderedHostile = hostile
+    self._renderedHostile, self._renderedLabel = hostile, label
     if self:IsNavigating() and step then
-        -- The service destination already has its own row. A final walking
-        -- instruction with the same label adds no information to that row.
-        local service = APR.Services and APR.Services:GetStep()
-        local duplicateDestination = service
-            and step.kind == "walk"
-            and not action
-            and step.label == APR.Services:GetLabel()
-        if not duplicateDestination then
-            local label = step.label
-            if step.kind == "walk" and label == NavigationText("RUN_WAYPOINT") then
-                local nextStep = self.queue[(self.cursor or 1) + 1]
-                -- Name the action at the end of the approach while the arrow still follows its path.
-                if
-                    nextStep
-                    and nextStep.mandatory
-                    and nextStep.kind ~= "walk"
-                    and not nextStep.sourceFree
-                    and nextStep.label
-                    and nextStep.label ~= ""
-                    and nextStep.from
-                    and (step.to == nextStep.from
-                        or SameLocationFields(step.to, nextStep.from, Constants.LOCATION_FIELDS))
-                then
-                    label = nextStep.label
-                end
-            end
+        if label then
             ui:AddQuestSteps(self.NavigationStepKey, label, step.id or 0, nil, true, false)
             if actionReady then
                 ui:AddStepButton(self.NavigationStepKey .. "-" .. tostring(step.id), action.data, action.type)
@@ -395,9 +420,15 @@ function nav:Render()
                 ui:AddQuestSteps(self.NavigationStepKey .. "-hostile", warning, 0, nil, true, false, self.ErrorTextColor)
             end
         end
-        if (hostile or not duplicateDestination) and ui.AddQuestDivider then
+        if (hostile or label) and ui.AddQuestDivider then
             ui:AddQuestDivider(self.NavigationDividerStepKey)
         end
+    elseif (self.state == "planning" or self.state == "waiting_data" or self.state == "no_path")
+        and not (self.blockers and #self.blockers > 0) and not self.waypointApproach and not self.unlockMissingText
+        and (self.state ~= "no_path" or APR.NavigationData and self.start and self.destination
+            and APR.NavigationData:CanWalk(self.start, self.destination) == true)
+        and (self:GetFallbackBearing() or self.retainedArrow) then
+        return
     elseif self.state == "no_path" then
         local text = APR.NavigationAdapter
                 and APR.NavigationAdapter.GetBlockedRouteText
@@ -440,7 +471,7 @@ function nav:Render()
         ui:AddQuestSteps(self.NavigationStepKey, text, 0, nil, true, false)
         if blocked and ui.AddQuestDivider then ui:AddQuestDivider(self.NavigationDividerStepKey) end
     end
-end--[[APR_DIAG]]; nav.Render = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:324:nav:Render#13", nav.Render)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; nav.Render = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:373:nav:Render#15", nav.Render)--[[/APR_DIAG]]
 
 function nav:GuideRestrictedInstance(context, step, start, goal, map)
     local previous = self.instanceContext
@@ -477,7 +508,7 @@ function nav:GuideRestrictedInstance(context, step, start, goal, map)
     end
     self:Notify()
     return true
-end--[[APR_DIAG]]; nav.GuideRestrictedInstance = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:442:nav:GuideRestrictedInstance#14", nav.GuideRestrictedInstance)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; nav.GuideRestrictedInstance = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:476:nav:GuideRestrictedInstance#16", nav.GuideRestrictedInstance)--[[/APR_DIAG]]
 
 function nav:UpdateInstanceExitApproach()
     local target = self.instanceExitTarget
@@ -534,7 +565,7 @@ function nav:UpdateInstanceExitApproach()
     approach.arrivalRange = Constants.WALK_ARRIVAL_RADIUS
     self.queue, self.cursor, self.state = { approach, exit }, 1, "guiding"
     self:Notify()
-end--[[APR_DIAG]]; nav.UpdateInstanceExitApproach = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:479:nav:UpdateInstanceExitApproach#15", nav.UpdateInstanceExitApproach)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; nav.UpdateInstanceExitApproach = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:513:nav:UpdateInstanceExitApproach#17", nav.UpdateInstanceExitApproach)--[[/APR_DIAG]]
 
 function nav:SearchFailed(blockers, missingCoverage)
     local unresolvedSurface = self.search and self.search.unresolvedSurface
@@ -595,7 +626,7 @@ function nav:SearchFailed(blockers, missingCoverage)
             and not (self.retainedArrow and self.retainedArrow.serviceWaypoint)
             and self:CaptureRetainedArrow(Position())
         or nil
-    self:Cancel("search_failed", retainedArrow ~= nil)
+    self:Cancel("search_failed", retainedArrow ~= nil or self:GetFallbackBearing() ~= nil)
     self.state, self.context, self._routedStepContext, self.destination = state, context, context, destination
     self.start = start
     self.waypointApproach = approach
@@ -615,4 +646,4 @@ function nav:SearchFailed(blockers, missingCoverage)
         and APR.StartNavigationUnlock then
         APR:StartNavigationUnlock(blockers, context)
     end
-end--[[APR_DIAG]]; nav.SearchFailed = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:536:nav:SearchFailed#16", nav.SearchFailed)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; nav.SearchFailed = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:570:nav:SearchFailed#18", nav.SearchFailed)--[[/APR_DIAG]]

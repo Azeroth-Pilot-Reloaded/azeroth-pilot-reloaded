@@ -18,6 +18,7 @@ local STYLES = {
     roads = { [0] = 1, 0.5, 1.6, 4, 2, 1 },
 }
 local HOSTILE = { Alliance = 16, Horde = 8 }
+local pricesByStyle = {}
 local diagonal = sqrt(2)
 local function noWork() end
 
@@ -85,9 +86,19 @@ local function context(st, options, work)
     options = options or {}
     local style = STYLES[options.style] or STYLES.balanced
     local profile = not options.homeHub and options.profile or nil
-    local prices, enemy = {}, HOSTILE[profile]
-    for class = 0, 47 do
-        prices[class] = (style[class % 8] or 1) * (enemy and floor(class / enemy) % 2 == 1 and 20 or 1)
+    local enemy = HOSTILE[profile]
+    local profiles = pricesByStyle[style]
+    if not profiles then
+        profiles = {}
+        pricesByStyle[style] = profiles
+    end
+    local prices = profiles[enemy or 0]
+    if not prices then
+        prices = {}
+        for class = 0, 47 do
+            prices[class] = (style[class % 8] or 1) * (enemy and floor(class / enemy) % 2 == 1 and 20 or 1)
+        end
+        profiles[enemy or 0] = prices
     end
     return {
         st = st, work = work, prices = prices, enemy = enemy,

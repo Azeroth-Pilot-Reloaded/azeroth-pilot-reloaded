@@ -86,7 +86,8 @@ local navigationPoll = --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/cont
     end
     if Enabled() and nav._routeInputs and not nav.search and ContextCurrent(nav._routedStepContext) then
         local position = Position()
-        if nav.state == "ready" and not nav._routeInputs.stoppedInRange or nav.reason == "terrain_origin" then
+        if (nav.state == "ready" and not nav._routeInputs.stoppedInRange and not nav._routeInputs.reachedWalkPoint)
+            or nav.reason == "terrain_origin" then
             position = nav:ObserveWalkingPosition(position, WalkingProvider())
         end
         if nav:HasPlanningInputsChanged(position) then nav:RequestUpdate() end

@@ -183,7 +183,7 @@ function nav:PrepareGuidanceStep(segment, index, generation, position)
             or nil,
         uiMapID = point.uiMapID,
         instanceID = point.instanceID,
-        mandatory = true,
+        mandatory = segment.kind ~= "walk" or segment.mandatory == true or segment.exitPrefix == true,
         generated = true,
         action = segment.action,
         sourceFree = segment.sourceFree == true,
@@ -269,7 +269,8 @@ function nav:PublishLocalPath(result, context, generation, job, inputs, unavaila
     local _, reachable = self:AdvanceWalkingPath(row, Position(), nil, true)
     if not PlanningRequestCurrent(self, context, generation, job, inputs) then return end
     if not reachable then
-        self:RefreshStalePlanningInputs()
+        -- This was a speculative local proof. The world job can still offer
+        -- a reachable departure, including a transport, from the same request.
         return
     end
     row.provisionalEstimate = unavailable or nil
@@ -455,10 +456,13 @@ function nav:Publish(result, context, generation)
         local request = job and job.request
         local remaining = self:GetRemainingSeconds(request and request.walkSpeedFor, request and request.flight)
         local candidate = result.totalSeconds or math.huge
-        -- Keep exact ties stable, but accept every meaningful improvement.
-        -- A fixed percentage/floor can retain a slower itinerary indefinitely.
-        local requiredGain = 0.001
         local step = self:GetActiveStep()
+        -- Sub-second differences between two terrain walks are smaller than
+        -- a player's movement during planning. Keep the current steering.
+        local first = (result.queue or result.segments or Constants.EMPTY_GUIDANCE)[1]
+        local sameWalk = self.cursor == #self.queue and HasWalkingPath(step) and HasWalkingPath(first)
+            and #(result.queue or result.segments) == 1
+        local requiredGain = sameWalk and 1 or 0.001
         local committed = ActionPending(step)
         local retained = committed or remaining - candidate <= requiredGain
         if retained and not committed and HasWalkingPath(step) and not step.path.flight
@@ -496,6 +500,7 @@ function nav:Publish(result, context, generation)
     end
     if not PlanningRequestCurrent(self, context, generation, nil, inputs) then return end
     local observed, cursor = Position(), 1
+    local missedMovingJoin
     if result.waypointLeg then
         queue, cursor, result.totalSeconds, result.totalCopper =
             self:JoinWaypointLeg(queue, result.waypointLeg, observed)
@@ -508,6 +513,9 @@ function nav:Publish(result, context, generation)
     else
         ReuseWalkingCursor(queue[1], self.walkingPrefix or (self.travelPrefix and self:GetActiveStep()))
         local _, reachable = self:AdvanceWalkingPath(queue[1], observed, nil, true)
+        missedMovingJoin = not reachable and HasWalkingPath(queue[1]) and queue[1].path.foreverBase
+            and inputs and observed and not self:IsNavigating() and SameAccess(observed, inputs.position)
+            and Distance(observed, inputs.position) > Constants.WALK_ARRIVAL_RADIUS and self:GetFallbackBearing()
         changed = not reachable
             or (
                 inputs
@@ -518,6 +526,17 @@ function nav:Publish(result, context, generation)
             )
     end
     if not PlanningRequestCurrent(self, context, generation, nil, inputs) then return end
+    if missedMovingJoin then
+        -- The graph was reachable from the old departure. Repeating the
+        -- whole search immediately can chase a moving player indefinitely.
+        -- Keep the destination visible and let the existing poll pick up a
+        -- new stretch of movement or the first stationary observation.
+        self.walkingPreview, self.walkingPrefix, self.travelPrefix, self.retainedArrow = nil, nil, nil, nil
+        self.queue, self.cursor, self.state, self.reason = {}, 1, "no_path", "walking_join"
+        inputs.position, inputs.joinObservation, inputs.joinObservedAt = observed, observed, Shared.Now()
+        self:Notify()
+        return
+    end
     if changed then
         self:RefreshStalePlanningInputs()
         return

@@ -392,20 +392,14 @@ function nav:RunPlanningSearch(options)
     end--[[APR_DIAG]]; advance = APRTrace("APR-Core/features/navigation/controller/NavigationSearchLoop.lua:46:advance#2", advance)--[[/APR_DIAG]]
     -- MarkRouteReady would cancel this newly created search. Notify through
     -- the ordinary arrow/step refresh flow while faster alternatives continue.
-    if seedDirect or waypointLeg then
+    if seedDirect or waypointLeg or self:GetFallbackBearing() then
         self:Notify()
     else
         self:Render()
         if self.state == "planning" and APR.NavigationAdapter and APR.NavigationAdapter.QueueWaypointRefresh then
             APR.NavigationAdapter:QueueWaypointRefresh()
         end
-        if
-            self.state == "planning"
-            and data.profile == "forever"
-            and not step._service
-            and APR.Arrow
-            and APR.Arrow.SetCoord
-        then
+        if self.state == "planning" and APR.Arrow and APR.Arrow.SetCoord then
             APR.Arrow:SetCoord()
         end
     end

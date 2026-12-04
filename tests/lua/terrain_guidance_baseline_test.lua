@@ -359,6 +359,52 @@ do
     pin.nav:Cancel("cleared")
 end
 
+for _, change in ipairs({"movement", "height", "access", "objective"}) do
+    local pickup = fixture("forever")
+    APR.NavigationData.profile = "forever"
+    pickup.step.Range, pickup.step.Coord.z = nil, nil
+    local endpoint = {x=100, y=0, z=0, instanceID=1, uiMapID=101}
+    pickup.readyPathResult = {path={pickup.position, endpoint}, seconds=15, yards=100}
+    pickup.pathState = "ready"
+    pickup.nav:Update()
+    assert(pickup.nav:IsNavigating())
+    pickup.position = {x=100, y=0, instanceID=1, uiMapID=101}
+    function pickup.provider:GetWalkingObservationHeight() return 0 end
+    pickup.nav:PollArrival()
+    assert(pickup.nav.state == "ready" and not pickup.nav:GetActiveStep())
+    local notifications = 0
+    APR.event = {QueueStepRefresh = function() notifications = notifications + 1 end}
+    for i = 1, 5 do
+        pickup.now = pickup.now + 1
+        if i == 4 then pickup.position.x = 99 end
+        pickup.nav:InvalidatePathCache(i % 2 == 0 and "UPDATE_FACTION" or "QUEST_LOG_UPDATE")
+        pickup.nav:Update()
+        pickup.poll(nil, 0.5)
+        assert(pickup.nav.state == "ready" and not pickup.nav:GetActiveStep(),
+            "A journal refresh at a reached pickup must not republish the walking instruction")
+    end
+    assert(notifications == 0 and #pickup.pathJobs == 1 and #pickup.worldJobs == 1 and APRData.p.r == 1)
+    if change == "movement" then
+        pickup.position.x = 50
+    elseif change == "height" then
+        pickup.position.z = 20
+    elseif change == "access" then
+        pickup.allowed = false
+    else
+        pickup.step.Coord.y = 150
+    end
+    pickup.readyPathResult = nil
+    pickup.nav:InvalidatePathCache("QUEST_LOG_UPDATE")
+    pickup.nav:Update()
+    assert(#pickup.worldJobs == 2, "A changed " .. change .. " after arrival requires a new route")
+    if change == "access" then
+        assert(not pickup.nav:IsNavigating() and #pickup.pathJobs == 1)
+    else
+        assert(pickup.nav:IsNavigating() and #pickup.pathJobs == 2)
+    end
+    pickup.nav:Cancel("cleared")
+end
+
 for _, profile in ipairs({"forever", "retail"}) do
     local area = fixture(profile)
     APR.NavigationData.profile = profile
@@ -443,11 +489,11 @@ do
     background.nav:Update()
     local active = assert(background.nav:GetActiveStep())
     local obsolete = assert(background.nav.search)
-    assert(calculations == 1, "An objective starts with visible planning feedback")
+    assert(calculations == 0, "A same-world objective guides without announcing the background search")
     background.nav:RefreshStalePlanningInputs()
     assert(obsolete.cancelled and background.nav:GetActiveStep() == active and background.nav:IsNavigating())
     background.nav:Update()
-    assert(background.nav.search and background.nav:GetActiveStep() == active and calculations == 1,
+    assert(background.nav.search and background.nav:GetActiveStep() == active and calculations == 0,
         "Refreshing a background calculation keeps the verified path and its guidance")
 
     APR.Arrow.Active, APR.Arrow.x, APR.Arrow.y = true, 999, 999
@@ -459,12 +505,12 @@ do
     APR.navigationGeometryRevision = 1
     background.pathState = "planning"
     background.nav:Update()
-    assert(background.nav.state == "planning" and not background.nav:GetActiveStep() and calculations == 2,
-        "A blocked corridor restores visible planning feedback")
+    assert(background.nav.state == "planning" and not background.nav:GetActiveStep() and calculations == 0
+        and background.nav:GetFallbackBearing().x == 100, "A blocked corridor restores the objective bearing")
     background.step.Coord.y = 200
     background.nav:Update()
-    assert(background.nav.state == "planning" and calculations == 3,
-        "A different objective gets its own calculation message")
+    assert(background.nav.state == "planning" and calculations == 0 and background.nav:GetFallbackBearing().x == 200,
+        "A different objective immediately replaces the old bearing")
     background.nav:Cancel("cleared")
     CALCULATING = nil
 
@@ -478,13 +524,83 @@ do
     prefix.nav.walkingPrefix = assert(prefix.nav:GetActiveStep())
     prefix.position = prefix.nav.walkingPrefix.to
     prefix.nav:PollArrival()
-    assert(prefix.nav.state == "planning" and prefix.nav.search and calculations == 1,
+    assert(prefix.nav.state == "planning" and prefix.nav.search and calculations == 0 and prefix.nav:GetFallbackBearing(),
         "Finishing a verified prefix does not announce the remaining background work")
     prefix.nav:Cancel("cleared")
 end
 
 -- The ordinary guide uses a short, physically verified walk on the same
 -- map without comparing unrelated transport. A long detour still compares.
+do
+    local moving = fixture("forever")
+    APR.NavigationData.profile = "forever"
+    moving.step.Coord.y, moving.position.indoors = 800, false
+    moving.provider.CanFollowWalkingSegment = function() return true end
+    moving.nav:Update()
+    local job, generation = moving.nav.search, moving.nav.generation
+    for sample = 1, 25 do
+        moving.now = moving.now + 1
+        moving.position.x, moving.position.y, moving.position.indoors = sample * 7, 18, nil
+        moving:tick()
+        assert(moving.nav.search == job and moving.nav.generation == generation
+            and moving.nav:GetFallbackBearing().x == 800)
+    end
+    local path = {foreverBase = true}
+    for x = 0, 800, 5 do
+        local p = {x=x, y=0, z=0, uiMapID=101, instanceID=1, mode="walk", geometryVerified=true, mandatory=true}
+        if x % 10 == 5 then p.discrete, p.arcYards = true, 5 end
+        path[#path + 1] = p
+    end
+    moving.readyPathResult = {path=path, seconds=120, yards=800}
+    moving.pathState = "ready"
+    moving:tick()
+    local leg = assert(moving.nav:GetActiveStep())
+    assert(moving.nav:GetGuidanceTarget().x > 175 and leg.pathCursor > 35
+        and #moving.pathJobs == 1 and #moving.worldJobs == 1 and moving.nav.search == job)
+    moving.nav:Cancel("cleared")
+end
+
+do
+    local distant = fixture("forever")
+    APR.NavigationData.profile = "forever"
+    distant.provider.UsesBase = function() return true end
+    distant.step.Coord.y = 2300
+    distant.nav:Update()
+    local job = distant.nav.search
+    assert(job.request.previewBaseWalk and not distant.nav.localPathJob,
+        "A distant same-map guide prices its walking baseline before the transport comparison")
+    job.phase = "base_walk"
+    distant.nav:InvalidatePathCache("QUEST_LOG_UPDATE")
+    distant.nav:Update()
+    assert(distant.nav.search == job and #distant.worldJobs == 1)
+    distant.nav:Cancel("cleared")
+end
+
+for _, keepMoving in ipairs({true, false}) do
+    local missed = fixture("forever")
+    local function vertex(x) return {x=x, y=0, z=0, instanceID=1, uiMapID=101} end
+    missed.provider.CanFollowWalkingSegment = function() return false end
+    missed.pathState = "no_path"
+    missed.nav:Update()
+    missed.position = vertex(40)
+    local path = {vertex(0), vertex(20), vertex(100), foreverBase=true}
+    missed.worldState = "ready"
+    missed.worldResult = {segments={{kind="walk", from=path[1], to=path[3], path=path, seconds=15}}}
+    missed:tick()
+    assert(missed.nav.reason == "walking_join" and not missed.nav.search and not missed.nav._stepCheckTimer
+        and missed.nav:GetFallbackBearing().x == 100)
+    missed.now, missed.position = missed.now + 0.5, vertex(45)
+    missed.poll(nil, 0.5)
+    assert(not missed.nav._stepCheckTimer, "A single off-line sample cannot immediately restart the world graph")
+    if keepMoving then missed.position = vertex(65) else missed.now = missed.now + 1 end
+    missed.poll(nil, 0.5)
+    local retry = assert(missed.nav._stepCheckTimer)
+    missed.worldState = "planning"
+    retry.callback()
+    assert(#missed.worldJobs == 2 and missed.nav.search.request.start.x == missed.position.x)
+    missed.nav:Cancel("cleared")
+end
+
 for _, yards in ipairs({599, 601}) do
     s=fixture("forever")
     APR.NavigationData.profile="forever"
@@ -519,10 +635,16 @@ for _, observation in ipairs({"cell", "altitude", "catalogue", "destination"}) d
     assert(not s.nav:IsNavigating() and s.nav:BlocksDirectGuidance())
     APR.Arrow.Active,APR.Arrow.x,APR.Arrow.y=true,100,12
     function APR.Arrow:SetArrowActive(active) self.Active=active end
+    function APR.Arrow:SetCoord()
+        local target = s.nav:GetFallbackBearing()
+        self.Active = target ~= nil
+        if target then self.x, self.y = target.y, target.x end
+    end
     s.worldState="waiting_data"
     s:tick()
-    assert(s.nav.state=="waiting_data" and #s.nav:GetPreview()==0 and not s.nav:GetRetainedArrow() and not APR.Arrow.Active,
-        "An unknown floor cannot leave a straight line or a stale arrow on screen")
+    assert(s.nav.state=="waiting_data" and #s.nav:GetPreview()==0 and not s.nav:GetRetainedArrow()
+        and APR.Arrow.Active and APR.Arrow.x==0 and APR.Arrow.y==100,
+        "An unknown floor keeps only the current destination bearing without drawing a walking path")
     s.now=s.now+8
     s.poll(nil,0.5)
     if s.otherDataPending then
@@ -777,8 +899,9 @@ do
     s.position.x = 15
     s.pathState = "ready"
     s:tick()
-    assert(not s.nav:IsNavigating() and s.worldJobs[1].cancelled,
-        "Moving behind a wall before publication cannot attach the player to an old corridor")
+    assert(not s.nav:IsNavigating() and s.nav.search == s.worldJobs[1] and not s.nav.search.cancelled
+        and s.nav.search.steps == 1 and s.nav:GetFallbackBearing().x == 100,
+        "Moving behind a wall rejects the old corridor while the original world search continues")
     s.nav:Cancel("cleared")
 end
 for _, isWaypoint in ipairs({true, false}) do

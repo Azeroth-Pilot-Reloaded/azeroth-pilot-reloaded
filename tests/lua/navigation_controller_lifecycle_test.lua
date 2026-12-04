@@ -63,6 +63,11 @@ local function fixture()
                     self:SetArrowActive(true, 0, 0)
                     return
                 end
+                local bearing = not guidance and APR.navigation:GetFallbackBearing()
+                if bearing then
+                    self:SetArrowActive(true, bearing.y, bearing.x)
+                    return
+                end
                 local coord = guidance and guidance.Coord or (APR.IsInRouteZone and step.Coord)
                 if coord then self:SetArrowActive(true, coord.x, coord.y) end
             end,
@@ -1232,7 +1237,7 @@ assert(
 )
 
 -- Geometry invalidation also preserves a direct target until the result is
--- published. A terminal failure, unlike missing data, retires that display.
+-- published. A terminal failure replaces that snapshot with the live objective.
 t = directFixture()
 hides = t.arrowHides
 APR.navigationGeometryRevision = 1
@@ -1251,8 +1256,9 @@ holdReplacement(t)
 APR.IsInRouteZone = false
 t.nav:SearchFailed()
 assert(
-    t.nav:GetState() == "no_path" and not t.nav.retainedArrow and not t.arrowActive,
-    "A completed no-path result removes the retained direction"
+    t.nav:GetState() == "no_path" and not t.nav.retainedArrow and t.arrowActive
+        and APR.Arrow.y == t.nav.destination.x and APR.Arrow.x == t.nav.destination.y,
+    "A completed no-path result replaces the retained direction with the same-world objective"
 )
 
 t = directFixture()
@@ -1379,7 +1385,8 @@ function APR:StartNavigationUnlock(blockers, context)
 end
 t:Update()
 assert(unlockRequests == 1, "A failed plan requests quest guidance for the original authored step")
-assert(t.nav.state == "no_path" and t.nav.blockers[1].id == lockedEdge.id and not t.arrowActive)
+assert(t.nav.state == "no_path" and t.nav.blockers[1].id == lockedEdge.id and t.arrowActive
+    and not t.nav:GetActiveStep() and APR.Arrow.y == t.nav.destination.x)
 local displayed
 for _, row in pairs(t.rows) do
     displayed = displayed or row.text == "Missing quest 84957"

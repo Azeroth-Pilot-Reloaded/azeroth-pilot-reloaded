@@ -2,7 +2,7 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
 local Runtime = Lib._TerrainNamespace
 Lib._TerrainNamespace = nil
-if not Runtime or not Lib:BeginModule("Terrain", 38) then return end
+if not Runtime or not Lib:BeginModule("Terrain", 39) then return end
 if Runtime.VisitBuildings then Lib.buildingCollision = {worlds={}, meshes={}} end
 Lib.guideTerrainVersion = 1
 local Grid = Runtime.PathGrid
@@ -1073,6 +1073,62 @@ local function DifferentWalkingRegion(job, from, target)
         or from.floor and target.floor and from.floor ~= target.floor)
 end
 
+-- A route search reads the graph, while live steering reads detailed collision
+-- pages. Load the short join here, where decompression can yield. A cold read
+-- in the display callback must never invalidate a whole freshly computed walk.
+local function PrepareBaseJoin(job, path)
+    local observe = job.context.liveWalkingPosition
+    if not observe then return end
+    local player = observe()
+    local origin = path[1]
+    if not Position(player) or player.instanceID ~= origin.instanceID or player.isInstance
+        or player.indoors or player.accessKey or player.floor then return end
+    local x, y = player.x, player.y
+    local displacement = math.sqrt((x - origin.x)^2 + (y - origin.y)^2)
+    local best, bestFraction, nearestSquared, along = nil, 0, math.huge, 0
+    for i = 2, #path do
+        Work()
+        local a, b = path[i - 1], path[i]
+        if a.indoors or b.indoors or b.floor or b.accessKey then break end
+        local dx, dy = b.x - a.x, b.y - a.y
+        local lengthSquared = dx * dx + dy * dy
+        local fraction = lengthSquared > 0 and ((x - a.x) * dx + (y - a.y) * dy) / lengthSquared or 0
+        fraction = math.max(0, math.min(1, fraction))
+        local distanceSquared = (x - a.x - fraction * dx)^2 + (y - a.y - fraction * dy)^2
+        local height = a.z + fraction * (b.z - a.z)
+        if distanceSquared < nearestSquared and (not player.z or math.abs(player.z - height) <= 5) then
+            best, bestFraction, nearestSquared = i, fraction, distanceSquared
+        end
+        along = along + math.sqrt(lengthSquared)
+        if along > displacement * 2 + 100 then break end
+    end
+    if not best or nearestSquared > 100^2 then return end
+    local options = { profile = job.context.faction, waterWalking = job.context.waterWalking }
+    for i = best, math.min(best + 4, #path) do
+        local target = path[i]
+        if target.indoors or target.floor or target.accessKey then break end
+        if (x - target.x)^2 + (y - target.y)^2 > 100^2 then
+            if i ~= best or target.discrete then break end
+            -- Sparse edges may have no vertex within steering range. Load
+            -- a short chord ahead of the player's projection on this edge.
+            local a = path[i - 1]
+            local dx, dy = target.x - a.x, target.y - a.y
+            local length = math.sqrt(dx * dx + dy * dy)
+            if length == 0 then break end
+            local t = math.min(1, bestFraction + 35 / length)
+            target = { x = a.x + t * dx, y = a.y + t * dy, z = a.z + t * (target.z - a.z),
+                instanceID = origin.instanceID, uiMapID = target.uiMapID, region = target.region }
+        end
+        if Base.engine.Sight(player.instanceID, player, target, options, Work) then
+            if displacement > 25 then
+                path.liveJoinIndex = i
+                path.liveJoinPoint = target ~= path[i] and target or nil
+            end
+            break
+        end
+    end
+end
+
 local function BasePath(job, from, target, result)
     local path = result.path
     if type(path) ~= "table" or #path < 2 then return end
@@ -1094,6 +1150,7 @@ local function BasePath(job, from, target, result)
         if point.discrete then point.mandatory = true end
         route[i] = point
     end
+    PrepareBaseJoin(job, route)
     return route
 end
 
@@ -1886,6 +1943,7 @@ local function NewJob(owner, from, to, targets, context)
         walkingGoalXY = context.walkingGoalXY,
         walkingPartialGoal = context.walkingPartialGoal,
         walkingOrigin = context.walkingOrigin, previewWalking = context.previewWalking,
+        liveWalkingPosition = not targets and from == context.walkingOrigin and context.liveWalkingPosition or nil,
         previewDeparture = context.previewDeparture == true,
         previewGroundedDeparture = context.previewGroundedDeparture == true,
         faction = context.faction, level = context.level, style = context.style,
