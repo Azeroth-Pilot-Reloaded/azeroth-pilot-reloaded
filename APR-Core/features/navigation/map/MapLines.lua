@@ -163,7 +163,9 @@ function APR.map:OnInit()
         self:QueueMapPins()
     end
     if hooksecurefunc and WorldMapFrame.SetMapID then
-        hooksecurefunc(WorldMapFrame, "SetMapID", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:173:callback#14", --[[/APR_DIAG]]function() self:QueueMapPins() end--[[APR_DIAG]])--[[/APR_DIAG]])
+        hooksecurefunc(WorldMapFrame, "SetMapID", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:173:callback#14", --[[/APR_DIAG]]function()
+            if WorldMapFrame:IsShown() and self.pinMapID ~= WorldMapFrame:GetMapID() then self:QueueMapPins(true) end
+        end--[[APR_DIAG]])--[[/APR_DIAG]])
     end
     if hooksecurefunc and WorldMapFrame.OnCanvasScaleChanged then
         hooksecurefunc(WorldMapFrame, "OnCanvasScaleChanged", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:178:callback#15", --[[/APR_DIAG]]function()
@@ -181,8 +183,14 @@ function APR.map:OnInit()
     for _, surface in ipairs({ WorldMapFrame, Minimap, WorldMapButton }) do
         if surface.HookScript then
             surface:HookScript("OnShow", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:192:callback#16", --[[/APR_DIAG]]function() self:QueueMapPins() end--[[APR_DIAG]])--[[/APR_DIAG]])
-            surface:HookScript("OnHide", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:193:callback#17", --[[/APR_DIAG]]function() self:RefreshActivity() end--[[APR_DIAG]])--[[/APR_DIAG]])
-            surface:HookScript("OnSizeChanged", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:200:callback#18", --[[/APR_DIAG]]function() self:QueueMapPins() end--[[APR_DIAG]])--[[/APR_DIAG]])
+            surface:HookScript("OnHide", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:193:callback#17", --[[/APR_DIAG]]function(hidden)
+                if hidden == WorldMapFrame then
+                    self.pinMapID = nil
+                    self:RemoveMapIcons()
+                end
+                self:RefreshActivity()
+            end--[[APR_DIAG]])--[[/APR_DIAG]])
+            surface:HookScript("OnSizeChanged", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapLines.lua:200:callback#18", --[[/APR_DIAG]]function() self:QueueMapPins(true) end--[[APR_DIAG]])--[[/APR_DIAG]])
         end
     end
 end--[[APR_DIAG]]; APR.map.OnInit = APRTrace("APR-Core/features/navigation/map/MapLines.lua:128:APR.map:OnInit#11", APR.map.OnInit)--[[/APR_DIAG]]
@@ -601,7 +609,6 @@ local function SetMinimapRotation(value)
     rotateMinimap = value == "1"
 end--[[APR_DIAG]]; SetMinimapRotation = APRTrace("APR-Core/features/navigation/map/MapLines.lua:610:SetMinimapRotation#34", SetMinimapRotation)--[[/APR_DIAG]]
 
-APR.map._helpers.WorldMapButton = WorldMapButton
 APR.map._helpers.UpdateMinimapData = UpdateMinimapData
 APR.map._helpers.SetMinimapRotation = SetMinimapRotation
 APR.map._helpers.Project = Project

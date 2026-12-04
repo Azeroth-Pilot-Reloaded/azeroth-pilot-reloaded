@@ -9,11 +9,11 @@ local Constants = APR.NavigationConstants.Map
 
 local Shared = APR.map._helpers
 local Project = Shared.Project
-local WorldMapButton = Shared.WorldMapButton
 local hbdPins = Shared.hbdPins
 
 APR.map.pinlist, APR.map.minimapPinlist = {}, {}
 APR.map.guidancePinlist, APR.map.guidanceMinimapPinlist = {}, {}
+local worldPlacements = setmetatable({}, { __mode = "k" })
 
 function APR.map:CreatePin(index, step, size, color, textScope, textColorProfileKey, textScaleProfileKey)
     local pin = CreateFrame("Button", nil, UIParent, "BackdropTemplate")
@@ -34,7 +34,7 @@ function APR.map:CreatePin(index, step, size, color, textScope, textColorProfile
         { colorProfileKey = textColorProfileKey, sizeScaleProfileKey = textScaleProfileKey }
     )
     pin.stepIndex, pin.step = index, step
-    pin:SetScript("OnEnter", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapPins.lua:37:callback#2", --[[/APR_DIAG]]function(self)
+    pin:SetScript("OnEnter", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapPins.lua:38:callback#2", --[[/APR_DIAG]]function(self)
         local generated, step = self.guidancePoint, self.step
         local title
         if generated then
@@ -54,9 +54,9 @@ function APR.map:CreatePin(index, step, size, color, textScope, textColorProfile
         end
         GameTooltip:Show()
     end--[[APR_DIAG]])--[[/APR_DIAG]])
-    pin:SetScript("OnLeave", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapPins.lua:57:callback#3", --[[/APR_DIAG]]function() GameTooltip:Hide() end--[[APR_DIAG]])--[[/APR_DIAG]])
+    pin:SetScript("OnLeave", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapPins.lua:58:callback#3", --[[/APR_DIAG]]function() GameTooltip:Hide() end--[[APR_DIAG]])--[[/APR_DIAG]])
     return pin
-end--[[APR_DIAG]]; APR.map.CreatePin = APRTrace("APR-Core/features/navigation/map/MapPins.lua:18:APR.map:CreatePin#1", APR.map.CreatePin)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.map.CreatePin = APRTrace("APR-Core/features/navigation/map/MapPins.lua:19:APR.map:CreatePin#1", APR.map.CreatePin)--[[/APR_DIAG]]
 
 local function StylePins(pool, scope)
     local prefix = scope == "map" and "mapshowNextSteps" or "minimapshowNextSteps"
@@ -79,17 +79,17 @@ local function StylePins(pool, scope)
             { colorProfileKey = prefix .. "ColorText", sizeScaleProfileKey = prefix .. "TextScale" }
         )
     end
-end--[[APR_DIAG]]; StylePins = APRTrace("APR-Core/features/navigation/map/MapPins.lua:61:StylePins#4", StylePins)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; StylePins = APRTrace("APR-Core/features/navigation/map/MapPins.lua:62:StylePins#4", StylePins)--[[/APR_DIAG]]
 
 function APR.map:UpdateMapIconsStyle()
     StylePins(self.pinlist, "map")
     StylePins(self.guidancePinlist, "map")
-end--[[APR_DIAG]]; APR.map.UpdateMapIconsStyle = APRTrace("APR-Core/features/navigation/map/MapPins.lua:79:APR.map:UpdateMapIconsStyle#5", APR.map.UpdateMapIconsStyle)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.map.UpdateMapIconsStyle = APRTrace("APR-Core/features/navigation/map/MapPins.lua:80:APR.map:UpdateMapIconsStyle#5", APR.map.UpdateMapIconsStyle)--[[/APR_DIAG]]
 
 function APR.map:UpdateMiniMapIconsStyle()
     StylePins(self.minimapPinlist, "minimap")
     StylePins(self.guidanceMinimapPinlist, "minimap")
-end--[[APR_DIAG]]; APR.map.UpdateMiniMapIconsStyle = APRTrace("APR-Core/features/navigation/map/MapPins.lua:84:APR.map:UpdateMiniMapIconsStyle#6", APR.map.UpdateMiniMapIconsStyle)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.map.UpdateMiniMapIconsStyle = APRTrace("APR-Core/features/navigation/map/MapPins.lua:85:APR.map:UpdateMiniMapIconsStyle#6", APR.map.UpdateMiniMapIconsStyle)--[[/APR_DIAG]]
 
 local function RemovePins(pool, world)
     if not pool or not next(pool) then return end
@@ -102,17 +102,18 @@ local function RemovePins(pool, world)
     else
         hbdPins:RemoveAllMinimapIcons(pool)
     end
-end--[[APR_DIAG]]; RemovePins = APRTrace("APR-Core/features/navigation/map/MapPins.lua:89:RemovePins#7", RemovePins)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; RemovePins = APRTrace("APR-Core/features/navigation/map/MapPins.lua:90:RemovePins#7", RemovePins)--[[/APR_DIAG]]
 
 function APR.map:RemoveMapIcons()
-    RemovePins(self.pinlist, true)
-    RemovePins(self.guidancePinlist, true)
-end--[[APR_DIAG]]; APR.map.RemoveMapIcons = APRTrace("APR-Core/features/navigation/map/MapPins.lua:102:APR.map:RemoveMapIcons#8", APR.map.RemoveMapIcons)--[[/APR_DIAG]]
+    if worldPlacements[self.pinlist] then RemovePins(self.pinlist, true) end
+    if worldPlacements[self.guidancePinlist] then RemovePins(self.guidancePinlist, true) end
+    worldPlacements[self.pinlist], worldPlacements[self.guidancePinlist] = nil, nil
+end--[[APR_DIAG]]; APR.map.RemoveMapIcons = APRTrace("APR-Core/features/navigation/map/MapPins.lua:103:APR.map:RemoveMapIcons#8", APR.map.RemoveMapIcons)--[[/APR_DIAG]]
 
 function APR.map:RemoveMiniMapIcons()
     RemovePins(self.minimapPinlist, false)
     RemovePins(self.guidanceMinimapPinlist, false)
-end--[[APR_DIAG]]; APR.map.RemoveMiniMapIcons = APRTrace("APR-Core/features/navigation/map/MapPins.lua:107:APR.map:RemoveMiniMapIcons#9", APR.map.RemoveMiniMapIcons)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.map.RemoveMiniMapIcons = APRTrace("APR-Core/features/navigation/map/MapPins.lua:109:APR.map:RemoveMiniMapIcons#9", APR.map.RemoveMiniMapIcons)--[[/APR_DIAG]]
 
 local function AcquirePin(self, pool, key, stepIndex, step, scope, guidance)
     local prefix = scope == "map" and "mapshowNextSteps" or "minimapshowNextSteps"
@@ -129,7 +130,7 @@ local function AcquirePin(self, pool, key, stepIndex, step, scope, guidance)
         )
         if guidance and guidance.kind == "map_waypoint" then
             pin:RegisterForClicks("RightButtonUp", "LeftButtonUp")
-            pin:SetScript("OnClick", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapPins.lua:127:callback#11", --[[/APR_DIAG]]function(_, button)
+            pin:SetScript("OnClick", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapPins.lua:129:callback#11", --[[/APR_DIAG]]function(_, button)
                 local services = APR.Services
                 local active = services and services.active
                 if
@@ -167,12 +168,50 @@ local function AcquirePin(self, pool, key, stepIndex, step, scope, guidance)
         if pin.serviceIcon then pin.serviceIcon:SetTexture(serviceIcon) end
     end
     return pin
-end--[[APR_DIAG]]; AcquirePin = APRTrace("APR-Core/features/navigation/map/MapPins.lua:112:AcquirePin#10", AcquirePin)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; AcquirePin = APRTrace("APR-Core/features/navigation/map/MapPins.lua:114:AcquirePin#10", AcquirePin)--[[/APR_DIAG]]
 
 local function PlaceWorldPin(pool, pin, mapID, x, y)
     if mapID == Constants.WORLD_MAP_ID or mapID == Constants.COSMIC_MAP_ID then return end
-    hbdPins:AddWorldMapIconMap(pool, pin, mapID, x, y, 3)
-end--[[APR_DIAG]]; PlaceWorldPin = APRTrace("APR-Core/features/navigation/map/MapPins.lua:154:PlaceWorldPin#12", PlaceWorldPin)--[[/APR_DIAG]]
+    local placements = worldPlacements[pool]
+    if not placements then
+        placements = { used = 0 }
+        worldPlacements[pool] = placements
+    end
+    local index = placements.used + 1
+    placements.used = index
+    local row = placements[index]
+    if not row then
+        row = {}
+        placements[index] = row
+    end
+    if row.pin ~= pin or row.mapID ~= mapID or row.x ~= x or row.y ~= y then
+        row.pin, row.mapID, row.x, row.y = pin, mapID, x, y
+        placements.changed = true
+    end
+end--[[APR_DIAG]]; PlaceWorldPin = APRTrace("APR-Core/features/navigation/map/MapPins.lua:157:PlaceWorldPin#12", PlaceWorldPin)--[[/APR_DIAG]]
+
+local function PublishWorldPins(pool)
+    local placements = worldPlacements[pool]
+    if not placements then return end
+    local used = placements.used
+    if not placements.changed and used == #placements
+        and placements.geometry == APR.navigationGeometryRevision then return end
+    -- Removing a group walks the map provider's shared pin pool. Navigation
+    -- previews often update the stroke or tooltip without moving any marker.
+    RemovePins(pool, true)
+    placements.geometry = APR.navigationGeometryRevision
+    placements.changed = true
+    local retry
+    for i = 1, used do
+        local row = placements[i]
+        if hbdPins:AddWorldMapIconMap(pool, row.pin, row.mapID, row.x, row.y, 3) == false then
+            retry = true
+        end
+    end
+    for i = #placements, used + 1, -1 do placements[i] = nil end
+    placements.changed = retry
+    if used == 0 then worldPlacements[pool] = nil end
+end--[[APR_DIAG]]; PublishWorldPins = APRTrace("APR-Core/features/navigation/map/MapPins.lua:177:PublishWorldPins#13", PublishWorldPins)--[[/APR_DIAG]]
 
 -- Static search locations share one quest step; they are neither waypoints
 -- to visit in order nor a live position for a roaming NPC.
@@ -203,14 +242,12 @@ local function PlaceSearchMarkers(self, step, stepIndex, routeMapID, mapID, play
             end
         end
     end
-end--[[APR_DIAG]]; PlaceSearchMarkers = APRTrace("APR-Core/features/navigation/map/MapPins.lua:161:PlaceSearchMarkers#13", PlaceSearchMarkers)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; PlaceSearchMarkers = APRTrace("APR-Core/features/navigation/map/MapPins.lua:200:PlaceSearchMarkers#14", PlaceSearchMarkers)--[[/APR_DIAG]]
 
-function APR.map:AddMapPins()
+local function CollectMapPins(self)
     self.pendingPinRefresh = nil
-    self.pinMapID = WorldMapFrame:GetMapID()
-    self.pinWidth, self.pinHeight = WorldMapButton:GetWidth(), WorldMapButton:GetHeight()
-    if APR.navigationPreview then APR.navigationPreview.routeCache = nil end
-    self:RemoveMapIcons()
+    local worldVisible = WorldMapFrame:IsShown() and (not WorldMapFrame.IsVisible or WorldMapFrame:IsVisible())
+    self.pinMapID = worldVisible and WorldMapFrame:GetMapID() or nil
     self:RemoveMiniMapIcons()
     local profile = APR.settings.profile
     if
@@ -226,12 +263,13 @@ function APR.map:AddMapPins()
     local service = APR.Services and APR.Services.active
     local waypoint = service and service.step and service.step._mapWaypoint
     if
-        not profile.enableAddon or (not waypoint and not profile.mapshowNextSteps and not profile.minimapshowNextSteps)
+        not profile.enableAddon
+        or (not waypoint and not (self.pinMapID and profile.mapshowNextSteps) and not profile.minimapshowNextSteps)
     then
         return
     end
-    local mapID, playerMapID = WorldMapFrame:GetMapID(), C_Map.GetBestMapForUnit("player")
-    local canShowWorldPins = mapID ~= Constants.COSMIC_MAP_ID and mapID ~= Constants.WORLD_MAP_ID
+    local mapID, playerMapID = self.pinMapID, C_Map.GetBestMapForUnit("player")
+    local canShowWorldPins = mapID and mapID ~= Constants.COSMIC_MAP_ID and mapID ~= Constants.WORLD_MAP_ID
     local showWorldPins = profile.mapshowNextSteps and canShowWorldPins
     if APR.navigationPreview then
         local guidanceSlot = 0
@@ -263,7 +301,8 @@ function APR.map:AddMapPins()
     local progress = APRData and APRData[APR.PlayerID]
     local current = progress and APR.ActiveRoute and progress[APR.ActiveRoute]
     if not current or not APR.RouteQuestStepList or not APR.RouteQuestStepList[APR.ActiveRoute] then return end
-    local worldCount, miniCount = profile.mapshowNextStepsCount or 0, profile.minimapshowNextStepsCount or 0
+    local worldCount = showWorldPins and profile.mapshowNextStepsCount or 0
+    local miniCount = profile.minimapshowNextSteps and profile.minimapshowNextStepsCount or 0
     -- Generated guidance above has its own visibility policy. Only authored
     -- markers need route resolution and live filtered numbering below.
     if (not showWorldPins or worldCount <= 0) and (not profile.minimapshowNextSteps or miniCount <= 0) then return end
@@ -312,26 +351,39 @@ function APR.map:AddMapPins()
             end
         end
     end
-end--[[APR_DIAG]]; APR.map.AddMapPins = APRTrace("APR-Core/features/navigation/map/MapPins.lua:190:APR.map:AddMapPins#14", APR.map.AddMapPins)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; CollectMapPins = APRTrace("APR-Core/features/navigation/map/MapPins.lua:229:CollectMapPins#15", CollectMapPins)--[[/APR_DIAG]]
+
+function APR.map:AddMapPins(keepRoutePreview)
+    if not keepRoutePreview and APR.navigationPreview then APR.navigationPreview.routeCache = nil end
+    if worldPlacements[self.pinlist] then worldPlacements[self.pinlist].used = 0 end
+    if worldPlacements[self.guidancePinlist] then worldPlacements[self.guidancePinlist].used = 0 end
+    CollectMapPins(self)
+    PublishWorldPins(self.pinlist)
+    PublishWorldPins(self.guidancePinlist)
+end--[[APR_DIAG]]; APR.map.AddMapPins = APRTrace("APR-Core/features/navigation/map/MapPins.lua:337:APR.map:AddMapPins#16", APR.map.AddMapPins)--[[/APR_DIAG]]
 -- Batch pin notifications independently of the optional live line animation.
-function APR.map:QueueMapPins()
+function APR.map:QueueMapPins(keepRoutePreview)
     if not self.stepLines or not C_Timer or not C_Timer.NewTimer then
-        self:AddMapPins()
+        self:AddMapPins(keepRoutePreview)
         self:RefreshActivity()
         return
     end
-    if self.pinRefreshTimer then return end
+    if self.pinRefreshTimer then
+        self.keepPinRoutePreview = self.keepPinRoutePreview and keepRoutePreview
+        return
+    end
+    self.keepPinRoutePreview = keepRoutePreview
     self.pendingPinRefresh = true
     local timer
-    timer = C_Timer.NewTimer(0, --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapPins.lua:308:callback#16", --[[/APR_DIAG]]function()
+    timer = C_Timer.NewTimer(0, --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapPins.lua:352:callback#18", --[[/APR_DIAG]]function()
         if self.pinRefreshTimer ~= timer then return end
         self.pinRefreshTimer = nil
         self.pendingPinRefresh = nil
-        self:AddMapPins()
+        self:AddMapPins(self.keepPinRoutePreview)
         self:RefreshActivity()
     end--[[APR_DIAG]])--[[/APR_DIAG]])
     self.pinRefreshTimer = timer
-end--[[APR_DIAG]]; APR.map.QueueMapPins = APRTrace("APR-Core/features/navigation/map/MapPins.lua:299:APR.map:QueueMapPins#15", APR.map.QueueMapPins)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.map.QueueMapPins = APRTrace("APR-Core/features/navigation/map/MapPins.lua:343:APR.map:QueueMapPins#17", APR.map.QueueMapPins)--[[/APR_DIAG]]
 
 function APR.map:ToggleMapPins()
     if self.pinRefreshTimer then
@@ -341,4 +393,4 @@ function APR.map:ToggleMapPins()
     self.pendingPinRefresh = nil
     self:AddMapPins()
     self:RefreshActivity()
-end--[[APR_DIAG]]; APR.map.ToggleMapPins = APRTrace("APR-Core/features/navigation/map/MapPins.lua:318:APR.map:ToggleMapPins#17", APR.map.ToggleMapPins)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.map.ToggleMapPins = APRTrace("APR-Core/features/navigation/map/MapPins.lua:362:APR.map:ToggleMapPins#19", APR.map.ToggleMapPins)--[[/APR_DIAG]]

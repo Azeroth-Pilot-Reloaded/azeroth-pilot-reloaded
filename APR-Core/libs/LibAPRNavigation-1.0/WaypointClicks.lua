@@ -1,5 +1,5 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("waypointClicks", 2) then return end
+if not Lib:BeginModule("waypointClicks", 3) then return end
 local Instance = Lib.Instance
 
 local function Number(value)
@@ -112,7 +112,21 @@ end
 
 local function WorldClick(map, button, x, y)
     local owner = ClickOwner(button)
-    local point = owner and owner:ResolveMapWaypoint(map:GetMapID(), x, y)
+    if not owner then return false end
+    local mapID = map:GetMapID()
+    local api = OpenMapAPI
+    if api and api.major == 1 and api.CursorPosition and api.MapAt and api.MapFromWorld
+        and api.IsStitched and api.IsStitched() then
+        local u, v = api.CursorPosition()
+        if Number(u) and Number(v) then
+            local zone = api.MapAt(u, v)
+            if MapID(zone) then
+                local zx, zy = api.MapFromWorld(zone, u, v)
+                if OnMap(zx, zy) then mapID, x, y = zone, zx, zy end
+            end
+        end
+    end
+    local point = owner:ResolveMapWaypoint(mapID, x, y)
     return point ~= nil and owner.waypointClickHandler(point, "worldmap") == true
 end
 
