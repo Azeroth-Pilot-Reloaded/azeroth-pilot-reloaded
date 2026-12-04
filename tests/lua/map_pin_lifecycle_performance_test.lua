@@ -205,24 +205,41 @@ end
 waypoint = { generated = true, kind = "taxi", Coord = destination.Coord }
 map:AddMapPins()
 local worldPin, miniPin = fixture.worldPins()[1], fixture.miniPins()[1]
+for _, pin in ipairs({ worldPin, miniPin }) do
+    assert(pin.guidanceIcon.texture == 136456 and pin.icon.g == 1 and pin.icon.r == 0)
+end
 waypoint = { generated = true, kind = "objective", step = { serviceType = "repair" }, Coord = destination.Coord }
 map:AddMapPins()
 for _, pin in ipairs({ worldPin, miniPin }) do
     assert(pin.icon.r == 0 and pin.icon.g == 1 and pin.icon.b == 0, "A reused destination recovers its green base")
-    assert(pin.serviceIcon.texture == 136465 and pin.serviceIcon:GetPoint() == "CENTER")
-    assert(pin.serviceIcon.layer == pin.icon.layer and pin.serviceIcon.sublevel > pin.icon.sublevel)
-    assert(pin.serviceIcon:GetWidth() < pin:GetWidth(), "The centered service glyph leaves the base visible")
+    assert(pin.guidanceIcon.texture == 136465 and pin.guidanceIcon:GetPoint() == "CENTER")
+    assert(pin.guidanceIcon.layer == pin.icon.layer and pin.guidanceIcon.sublevel > pin.icon.sublevel)
+    assert(pin.guidanceIcon:GetWidth() < pin:GetWidth(), "The centered service glyph leaves the base visible")
 end
 profile.mapshowNextStepsSize = 32
 function APR:ApplyTextStyle() end
 map:UpdateMapIconsStyle()
-assert(worldPin.serviceIcon:GetWidth() > miniPin.serviceIcon:GetWidth() and worldPin.serviceIcon:GetWidth() < 32)
+assert(worldPin.guidanceIcon:GetWidth() > miniPin.guidanceIcon:GetWidth() and worldPin.guidanceIcon:GetWidth() < 32)
 waypoint.step.serviceType = "mailbox"
 map:AddMapPins()
-assert(worldPin.serviceIcon.texture == 136459 and miniPin.serviceIcon.texture == 136459)
+assert(worldPin.guidanceIcon.texture == 136459 and miniPin.guidanceIcon.texture == 136459)
+for _, example in ipairs({
+    { "boat", nil, "boat" },
+    { "zeppelin", nil, "zeppelin" },
+    { "tram", nil, "tram" },
+    { "elevator", nil, "lift" },
+    { "crossing", "bridge", "bridge" },
+    { "crossing", "unknown", "signpost" },
+}) do
+    waypoint = { generated = true, kind = example[1], passageKind = example[2], Coord = destination.Coord }
+    map:AddMapPins()
+    local file = "navigation-" .. example[3] .. ".tga"
+    assert(worldPin.guidanceIcon.texture:sub(-#file) == file
+        and miniPin.guidanceIcon.texture == worldPin.guidanceIcon.texture)
+end
 waypoint = { generated = true, kind = "walk", Coord = destination.Coord }
 map:AddMapPins()
-assert(worldPin.serviceIcon.texture == nil and miniPin.serviceIcon.texture == nil,
+assert(worldPin.guidanceIcon.texture == nil and miniPin.guidanceIcon.texture == nil,
     "An intermediate point reusing the destination slot clears its service glyph on both maps")
 print(
     "Map pins: bounded pools across 200 steps, live tooltips/numbering, one burst rebuild, resize, disable and immediate refresh passed"

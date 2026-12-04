@@ -1,4 +1,7 @@
 -- Read-only configuration for navigation features. Runtime state stays with the owning module.
+local pinRoot = "Interface\\AddOns\\APR\\APR-Core\\assets\\ui\\navigation-"
+local signpost = pinRoot .. "signpost.tga"
+
 APR.NavigationConstants = {
     -- Arrow assets, atlas dimensions and visibility thresholds.
     Arrow = {
@@ -61,24 +64,33 @@ APR.NavigationConstants = {
             auction = 136452, -- Minimap/Tracking/Auctioneer
             stable = 136466, -- Minimap/Tracking/StableMaster
         },
-        SERVICE_ICON_SCALE = 0.70,
+        GUIDANCE_ICON_SCALE = 0.70,
         guidanceIcons = {
-            taxi = "Interface\\Icons\\Ability_Mount_Wyvern_01",
-            flight = "Interface\\Icons\\Ability_Mount_Wyvern_01",
-            verify_taxi = "Interface\\Icons\\Ability_Mount_Wyvern_01",
-            portal = "Interface\\Icons\\Spell_Arcane_TeleportStormWind",
-            teleport = "Interface\\Icons\\Spell_Arcane_TeleportStormWind",
-            boat = "Interface\\Icons\\INV_Misc_Map_01",
-            zeppelin = "Interface\\Icons\\Ability_Mount_RocketMount",
-            tram = "Interface\\Icons\\INV_Misc_Gear_01",
-            lift = "Interface\\Icons\\INV_Misc_Gear_01",
-            hearthstone = "Interface\\Icons\\INV_Misc_Rune_01",
-            hearth = "Interface\\Icons\\INV_Misc_Rune_01",
-            entry = "Interface\\Icons\\INV_Misc_Map_01",
-            crossing = "Interface\\Icons\\INV_Misc_Map_01",
-            passage = "Interface\\Icons\\INV_Misc_Map_01",
-            spell = "Interface\\Icons\\Spell_Arcane_TeleportStormWind",
-            item = "Interface\\Icons\\INV_Misc_Rune_01",
+            crossing = signpost,
+            passage = signpost,
+            pass = signpost,
+            bridge = pinRoot .. "bridge.tga",
+            cave = pinRoot .. "tunnel.tga",
+            tunnel = pinRoot .. "tunnel.tga",
+            gate = 1378629, -- Minimap/Suramar_Door_Icon
+            building = 1378629,
+            entry = 1378629,
+            instance_entry = 1502543, -- Minimap/Dungeon
+            instance_exit = 1378629,
+            taxi = 136456, -- Minimap/Tracking/FlightMaster
+            flight = 136456,
+            verify_taxi = 136456,
+            portal = 1502543,
+            teleport = 1502543,
+            boat = pinRoot .. "boat.tga",
+            zeppelin = pinRoot .. "zeppelin.tga",
+            tram = pinRoot .. "tram.tga",
+            lift = pinRoot .. "lift.tga",
+            elevator = pinRoot .. "lift.tga",
+            hearthstone = 134414, -- INV_Misc_Rune_01
+            hearth = 134414,
+            spell = 135736, -- Spell_Arcane_Blink
+            item = 133639, -- INV_Misc_Bag_10
         },
     },
 

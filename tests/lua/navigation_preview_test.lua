@@ -82,21 +82,22 @@ assert(detached[1].Coord.x == 35 and detached[1].breakBefore
     and preview:CanConnect(detached[1], detached[2]),
     "A detached walking fragment draws its internal leg without joining an unverified origin")
 local passages = {
-    { id = "gate:a", x = 40, y = 55, instanceID = 10, uiMapID = 1, name = "Gate" },
+    { id = "gate:a", x = 40, y = 55, instanceID = 10, uiMapID = 1, kind = "gate", name = "Gate" },
     { id = "gate:b", x = 60, y = 76, instanceID = 10, uiMapID = 1, name = "Road" },
 }
 local early = preview:Build({}, steps[1], 1, steps, 1, passages)
 for _, point in ipairs(early) do assert(point.breakBefore, "Pins alone cannot enable a straight guide line") end
 local planned = preview:Build(guidance, steps[1], 1, steps, 1, passages)
 local near, far = planned[#planned - 1], planned[#planned]
-assert(near.provisional and far.provisional and near.label == "Gate" and far.label == "Road"
+assert(near.passageKind == "gate" and near.provisional and far.provisional and near.label == "Gate" and far.label == "Road"
     and not preview:CanConnect(planned[#planned - 2], near) and not preview:CanConnect(near, far),
     "All planned pins are visible before proof, each detached from every line")
 local verified = preview:Build({{ kind = "walk", path = {
     { x = 5, y = 5, instanceID = 10 },
-    { x = 42, y = 56, instanceID = 10, passages = {{ id = "gate:a", x = 40, y = 55, name = "Gate" }} },
+    { x = 42, y = 56, instanceID = 10, passages = {{ id = "gate:a", x = 40, y = 55, kind = "gate", name = "Gate" }} },
 } }}, steps[1], 1, steps, 1, passages)
-assert(verified[1].label == "Gate" and not verified[1].provisional and preview:CanConnect(verified[1], verified[2]))
+assert(verified[1].passageKind == "gate" and verified[1].label == "Gate"
+    and not verified[1].provisional and preview:CanConnect(verified[1], verified[2]))
 assert(verified[#verified].label == "Road" and not verified[#verified - 1].provisional,
     "The verified prefix replaces its own provisional pin while leaving a gap to the next one")
 local replaced = preview:Build(guidance, steps[1], 1, steps, 1)
@@ -299,7 +300,9 @@ for _, pin in ipairs(worldPins[APR.map.guidancePinlist]) do
     assert(pin.stepIndex == nil and pin.text:GetText() == "", "Injected guidance never borrows route numbering")
 end
 local portalPin = worldPins[APR.map.guidancePinlist][2]
-assert(portalPin.icon.texture:find("Teleport", 1, true), "Mandatory transport uses a distinct icon")
+assert(portalPin.icon.texture:find("Icon.tga", 1, true) and portalPin.guidanceIcon.texture == 1502543,
+    "The portal appears above the usual map marker")
+assert(miniPins[APR.map.guidanceMinimapPinlist][2].guidanceIcon.texture == 1502543)
 tick()
 local visible = 0
 for _, segment in ipairs(APR.map.worldSegments) do

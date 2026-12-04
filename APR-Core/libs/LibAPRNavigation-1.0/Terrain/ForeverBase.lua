@@ -874,7 +874,7 @@ local function markPassages(st, path, work, planned)
                         distance = gap
                         best = { x = x, y = y, z = z, segmentEnd = i, along = offsets[i - 1] + sqrt(square) * t,
                             order = index, name = pass.name, uiMapID = pass.uiMapID or Data.ZoneAt(st, { x = x, y = y }),
-                            labelMapID = pass.labelMapID, id = pass.id }
+                            labelMapID = pass.labelMapID, id = pass.id, kind = pass.kind }
                     end
                 end
             end
