@@ -260,9 +260,17 @@ Send("ADDON_LOADED", "NativeInterfaces")
 assert(not frame.registered.ADDON_LOADED, "Demand-loaded hooks register once")
 
 QuestLogQuests_Update(501)
+trackerVisible = true
+hudBlock.id = 501
+QuestObjectiveTracker:EndLayout(hudBlock)
 Drain()
 assert(Hover(row) == "Native quest title| |APR Guides| |Active route|Active guide|divider|Source Unknown")
-assert(#row.textures == 0 and not character.questJournalOrigins, "Active membership has no decorative strip")
+local logo = row.textures[1]
+local hudLogo = hudBlock.HeaderButton.hoverFrame
+assert(logo.shown and hudLogo.shown and not character.questJournalOrigins)
+hudLogo:OnEnter()
+assert(table.concat(lines, "|") == "APR Guides| |Active route|Active guide|divider|Source Unknown")
+hudLogo:OnLeave()
 assert(select(1, journal:GetStatus(503)), "The active declaration includes parallel steps and item starters")
 
 current, immediate = 502, true
@@ -281,7 +289,6 @@ GameTooltip.AddTexture = nil
 assert(Hover(row) ==
     "Native quest title| |APR Guides| |Active route|Active guide| |Other routes|Another guide| |APR provenance")
 GameTooltip.AddTexture = nativeAddTexture
-local logo = row.textures[1]
 assert(logo.shown and logo.file:match("APR_logo%.blp$") and #row.textures == 1)
 assert(logo.point[1] == "LEFT" and logo.point[2] == title and logo.point[4] == 69 and logo.point[5] == 7)
 assert(title.value == "Titre long avec une marque |A:quest-marker:14:14|a")
@@ -295,11 +302,9 @@ Drain()
 assert(logo.shown and logo.point[2] == row.Checkbox, "A full title leaves the logo by the tracking control")
 title.wrappedWidth = nil
 
-trackerVisible = true
 hudBlock.id = 502
 QuestObjectiveTracker:EndLayout(hudBlock)
 Drain()
-local hudLogo = hudBlock.HeaderButton.hoverFrame
 assert(hudLogo.shown and hudLogo.point[2] == hudTitle and hudLogo.point[4] == 114)
 assert(hudLogo.textures[1].fillsParent and hudLogo.textures[1].file == logo.file)
 assert(hudLogo.mouseMotionEnabled and hudLogo.mouseClickEnabled == false and not hudLogo.OnClick)
@@ -364,7 +369,7 @@ CampaignQuestObjectiveTracker:EndLayout(hudBlock)
 Drain()
 assert(ownedRow == hudLogo and table.concat(lines, "|") == "APR Guides| |Active route|Active guide|divider|APR provenance",
     "The open tooltip follows the quest represented by the reused block")
-hudBlock.id = 501
+hudBlock.id = 515
 CampaignQuestObjectiveTracker:EndLayout(hudBlock)
 Drain()
 assert(not hudLogo.shown and not tipShown, "A reused HUD block reflects the new quest")
@@ -407,13 +412,22 @@ assert(not detailsLogo.shown)
 
 Receive(515)
 QuestLogQuests_Update(515)
+trackerVisible = true
 Drain()
 assert(Hover(row) == "Native quest title| |APR Guides| |Associated routes|Another guide" and not logo.shown)
+assert(not hudLogo.shown)
 assert(APR:ActivateRoute("second"))
 Drain()
-assert(not logo.shown and #row.textures == 1
+assert(logo.shown and #row.textures == 1
     and Hover(row) == "Native quest title| |APR Guides| |Active route|Another guide")
 assert(table.concat(lineColors["Another guide"], ",") == "1,1,1", "Activating a route turns its label white")
+assert(hudLogo.shown and character.questJournalOrigins[515] == "outside")
+hudLogo:OnEnter()
+assert(table.concat(lines, "|") == "APR Guides| |Active route|Another guide")
+assert(APR:ActivateRoute("first"))
+Drain()
+assert(not logo.shown and not hudLogo.shown and not tipShown, "Logos follow the active route on both surfaces")
+trackerVisible = false
 Receive(516)
 assert(select(2, journal:GetStatus(516)) == nil, "Flat imported routes are part of the catalog")
 QuestLogQuests_Update(521)
@@ -472,7 +486,6 @@ autoOffer = true
 journal:RequestAcceptance(527, true, C_GossipInfo.SelectAvailableQuest, 527)
 assert(select(2, journal:GetStatus(527)) == "apr", "An automatic selection can accept the quest itself")
 
-assert(APR:ActivateRoute("first"))
 current, noAutoAccept = 528, true
 APR:AcceptQuest()
 assert(not activeQuests[528] and select(2, journal:GetStatus(528)) == "unknown")
