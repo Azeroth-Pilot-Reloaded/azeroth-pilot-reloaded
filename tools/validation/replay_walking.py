@@ -1,4 +1,4 @@
-"""Replay a world-space walking trace through the embedded Forever terrain reader.
+"""Replay a world-space walking trace through the APR Base terrain provider.
 
 Input JSON: build, world, evidence ("geometry" or "recording"), points (north,
 west, altitude in yards). Optional blocked entries are pairs of XYZ points
@@ -8,9 +8,7 @@ can provide evidence about a single straight walking instruction.
 
 --inspect A B --terrain EXE --geometry DIR --extract DIR rebuilds a local
 fine surface window from the client, including swept entry and exit joins.
-The output includes SurfacePages.json, consumable by apr-terrain pack's
---surface-atlas when placed alongside the other extracts for that world.
-Re-run the same trace after packing to check the correction in the reader.
+Use that independent geometry to investigate a refused passage.
 
 Use /aprrc walktrace start and /aprrc walktrace stop in the route recorder.
 After the client saves APR-Recorder.lua, pass that file here with --record ID.
@@ -59,13 +57,21 @@ def recordings(path):
 
 class Reader:
     def __init__(self, build, catalog=None, library=LIB):
+        if not isinstance(build, str) or not re.fullmatch(r"\d+\.\d+\.\d+\.\d+", build):
+            raise ValueError("Expected the Forever client's version and build number")
         embedded = library / "Data/forever/Terrain"
-        catalog = catalog or embedded
-        manifest = catalog / "PACK.json"
-        pack = json.loads(manifest.read_bytes())
-        if pack["grid"]["build"] != build or pack["grid"]["product"] != "wowf":
-            raise ValueError("Trace and loaded Forever pack have different identities")
-        self.digest = hashlib.sha256(manifest.read_bytes()).hexdigest()
+        self.catalog = catalog or embedded
+        manifest = (self.catalog / "PACK.json").read_bytes()
+        generation = json.loads((self.catalog / "Generation.json").read_bytes())
+        self.digest = hashlib.sha256(manifest).hexdigest()
+        if self.digest != generation["packManifestSha256"]:
+            raise ValueError("Checksum mismatch for APR Base file PACK.json")
+        pack = json.loads(manifest)
+        if (pack["profile"], pack["format"]) != ("forever", "base"):
+            raise ValueError("Expected an APR Base terrain catalogue")
+        self.source_build = pack["grid"]["build"]
+        self.worlds = {int(world) for world in pack["maps"]}
+        self.hashes = pack["files"] | {"Terrain.xml": pack["terrainManifestSha256"]}
         self.lua = lua = LuaRuntime(encoding=None, unpack_returned_tuples=True)
         lua.globals().decode = base64.b64decode
         lua.globals().inflate = zlib.decompress
@@ -80,23 +86,20 @@ class Reader:
 
         def load(path):
             if path == embedded / "Terrain.xml":
-                path = catalog / "Terrain.xml"
+                for child in ET.fromstring(self.verified("Terrain.xml")):
+                    name = child.attrib["file"]
+                    lua.execute(self.verified(name), name=name)
+                return
             if path.suffix == ".xml":
-                files = [child.attrib["file"].replace("\\","/") for child in ET.parse(path).getroot()]
-                if path == catalog / "Terrain.xml" and files != pack["loadOrder"]:
-                    raise ValueError("The terrain XML load order differs from the pack manifest")
-                for name in files:
-                    load(path.parent / name)
+                for child in ET.parse(path).getroot():
+                    if name := child.get("file"):
+                        load(path.parent / name.replace("\\", "/"))
             else:
-                content = path.read_bytes()
-                if path.is_relative_to(catalog):
-                    name = path.relative_to(catalog).as_posix()
-                    if hashlib.sha256(content).hexdigest() != pack["files"].get(name):
-                        raise ValueError(f"Checksum mismatch for loaded terrain script {name}")
-                lua.execute(content, name=str(path))
+                lua.execute(path.read_bytes(), name=str(path))
 
         load(library.parent / "HereBeDragons/LibStub/LibStub.lua")
-        for name in ("Core.lua", "Geography.lua", "Terrain_Camelot.xml"):
+        for name in ("Core.lua", "Geography.lua", "Data/forever/Geography.lua",
+                     "Data/forever/Passages.lua", "Terrain_Camelot.xml"):
             load(library / name)
         self.query = lua.eval("""
             function(map,a,b,segment)
@@ -117,7 +120,15 @@ class Reader:
             end
         """)
 
+    def verified(self, name):
+        content = (self.catalog / name).read_bytes()
+        if hashlib.sha256(content).hexdigest() != self.hashes.get(name):
+            raise ValueError(f"Checksum mismatch for APR Base file {name}")
+        return content
+
     def run(self, world, a, b, segment=False):
+        if world not in self.worlds:
+            return "unavailable", []
         result = self.query(world, self.lua.table_from(a), self.lua.table_from(b), segment)
         state, path = result if isinstance(result, tuple) else (result, None)
         points = [] if path is None else [[path[i][k] for k in (b"x", b"y", b"z")]
@@ -146,6 +157,7 @@ def replay(reader, trace):
                               or any(a > b for a,b in zip(times,times[1:]))):
         raise ValueError("Expected one monotonic time for every position")
     return {"build": trace["build"], "world": world, "evidence": evidence, "packSha256": reader.digest,
+            "packSourceBuild": getattr(reader, "source_build", None),
             "recordedSeconds": times[-1]-times[0] if times and evidence == "recording" else None,
             "state": state, "path": path, "samples": samples, "blockedAscents": blocked,
             "arrivalHeightError": abs(path[-1][2]-points[-1][2]) if path and path[-1][2] is not None else None}
@@ -203,7 +215,7 @@ def inspect(args, trace):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("trace", type=Path)
-    parser.add_argument("--catalog", type=Path, help="Replay a previously shipped terrain catalog with the same reader")
+    parser.add_argument("--catalog", type=Path, help="Replay with an alternate verified APR Base catalogue")
     parser.add_argument("--library", type=Path, default=LIB, help="Verify and replay an installed LibAPRNavigation checkout")
     recording = parser.add_mutually_exclusive_group()
     recording.add_argument("--record", type=int, metavar="ID")

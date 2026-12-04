@@ -2,7 +2,7 @@
 -- arrival can still be useful if it leaves enough resources to finish.
 -- Graph loading, candidate checks and result assembly all run through Step.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("search", 44) then return end
+if not Lib:BeginModule("search", 46) then return end
 Lib.Engine = {}
 local Engine = Lib.Engine
 local Search = {}
@@ -366,19 +366,24 @@ function Search:PrepareDirectWalk(goalNode, priority)
     self.walkChecks = self.walkChecks + 1
     local seconds = false
     if self.canWalk(from, to) then
-        if self.boundedWalking and not self:CanEstimateWalks(from.instanceID) then
+        if self.earlyWalkingProof and goalNode == self.goalNode then
+            seconds = self.earlyWalkingProof.score
+            self.terrainDirectSeconds = seconds
+            self.lazyTerrain = self.batchTerrainWork
+        elseif self.boundedWalking and not self:CanEstimateWalks(from.instanceID) then
             if self.proveCandidatePaths then return end
             self.directGoalNode = goalNode
             self.terrainJob = self.walkingProvider:CreateCostJob(from, {to}, self.walkingContext)
             self.phase = "terrain_direct"
             return
-        end
-        seconds = self:GetWalkSeconds(from, to, self.startNode, goalNode)
-        if self.boundedWalking then
-            -- Other worlds may still need catalogue endpoints as terrain waypoints.
-            self.terrainDirectSeconds = math.min(self.terrainDirectSeconds or math.huge, seconds)
         else
-            self.directSeconds = math.min(self.directSeconds or math.huge, seconds)
+            seconds = self:GetWalkSeconds(from, to, self.startNode, goalNode)
+            if self.boundedWalking then
+                -- Other worlds may still need catalogue endpoints as terrain waypoints.
+                self.terrainDirectSeconds = math.min(self.terrainDirectSeconds or math.huge, seconds)
+            else
+                self.directSeconds = math.min(self.directSeconds or math.huge, seconds)
+            end
         end
     end
     self:GetWalkingCache(self.startNode)[goalNode] = seconds
@@ -933,7 +938,7 @@ function Search:CheckWalk(pending, target)
         local from, to = self.nodes[label.node], self.nodes[target]
         self.walkChecks = self.walkChecks + 1
         if target ~= self.blockedTerrainGoal and self.canWalk(from, to) then
-            local known = self.walkingEvidence and self:GetWalkingEvidence(label.node, target)
+            local known = (self.walkingEvidence or self.earlyWalkingProof) and self:GetWalkingEvidence(label.node, target)
             if known then
                 seconds = known.score
             elseif not pending.estimateWalks then
@@ -1102,10 +1107,11 @@ function Search:AssembleOne()
             or first.from.region ~= last.to.region or first.from.uiMapID ~= last.to.uiMapID
             or first.from.accessKey ~= last.to.accessKey or first.from.floor ~= last.to.floor)
         local entrance = self.previewDeparture and last or segments[2]
+        local previewEntry = not self.requireCompleteProof and (self.previewEntryWalk or self.previewRoute)
+            or self.previewEntryWalk and self.previewRoute
         local primeEntryWalk = self.proveCandidatePaths and not self.entryWalkAttempted and departure
             and departure.from == self.startNode and entrance and not entrance.sourceFree
-            and entrance.mandatory and (self.previewDeparture or not self.requireCompleteProof
-                and (backwards or uncertainDeparture) and (self.previewEntryWalk or self.previewRoute)
+            and entrance.mandatory and (self.previewDeparture or previewEntry and (backwards or uncertainDeparture)
                 and (entrance.from.region ~= entrance.to.region
                 or entrance.from.accessKey ~= entrance.to.accessKey or entrance.from.floor ~= entrance.to.floor
                 or entrance.kind == "portal" and entrance.from.uiMapID ~= entrance.to.uiMapID
@@ -1175,8 +1181,9 @@ function Search:RememberWalkingProof(nodes, result)
 end
 
 function Search:GetWalkingEvidence(from, to)
+    if from == self.startNode and to == self.goalNode and self.earlyWalkingProof then return self.earlyWalkingProof end
     local evidence, keys = self.walkingEvidence, self.evidenceKeys
-    local row = evidence.rows[keys[from]]
+    local row = evidence and evidence.rows[keys[from]]
     return row and row[keys[to]]
 end
 
@@ -1345,13 +1352,18 @@ function Search:MaterializeOne()
                         if pending.primeEntryWalk then
                             context = {}
                             for key, value in pairs(self.walkingContext) do context[key] = value end
-                            context.walkingGoal, context.previewWalking = segment.to, true
+                            context.previewWalking = true
                             -- A service can share the proven prefix of its
                             -- exact candidate. A quick departure may point
                             -- down a different corridor in the same area.
                             context.previewDeparture = not context.serviceWalking
                             context.previewGroundedDeparture = self.previewDeparture
-                            context.walkingGoalRange, context.walkingGoalXY, context.walkingGoalApproach = nil, nil, nil
+                            -- An exact candidate only adds a preview here. Its
+                            -- completed walk can also price the full search.
+                            if not self.requireCompleteProof or self.previewDeparture then
+                                context.walkingGoal = segment.to
+                                context.walkingGoalRange, context.walkingGoalXY, context.walkingGoalApproach = nil, nil, nil
+                            end
                         end
                         self.terrainJob = self.walkingProvider:CreatePathJob(segment.from, segment.to, context)
                     else
@@ -1382,7 +1394,8 @@ function Search:MaterializeOne()
                 -- the ordinary backwards order when the graph needs this leg.
                 self.entryWalkProof = {from = nodes.from, to = nodes.to, status = status, result = result}
                 if status == "ready" and result and type(result.path) == "table" and #result.path >= 2
-                    and (not self.previewDeparture or IsCompleteWalkingProof(result.path, result)) then
+                    and (not (self.previewDeparture or self.requireCompleteProof)
+                        or IsCompleteWalkingProof(result.path, result)) then
                     self.entryWalkPreview = {{path = result.path}, connection = connection}
                 end
                 pending.primeEntryWalk = nil
@@ -1399,7 +1412,8 @@ function Search:MaterializeOne()
                 self:ReconsiderWalkingEdge(nodes, false)
                 return
             end
-            if self.previewRoute and self.walkingEvidence and self.proveCandidatePaths and not reuseEntryProof then
+            if self.previewRoute and self.walkingEvidence and self.proveCandidatePaths
+                and (not reuseEntryProof or self.requireCompleteProof and not self.previewDeparture) then
                 self:RecordWalkingEvidence(nodes, status, seconds, result)
             end
             if seconds and (self.previewRoute or self.allowIncumbent) then
@@ -1426,7 +1440,7 @@ function Search:MaterializeOne()
         pending.index = pending.index + pending.increment
         return
     end
-    local evidence = self.walkingEvidence and self:GetWalkingEvidence(nodes.from, nodes.to)
+    local evidence = (self.walkingEvidence or self.earlyWalkingProof) and self:GetWalkingEvidence(nodes.from, nodes.to)
     if evidence and evidence.score == segment.seconds and evidence.path then
         segment.path = evidence.path
         ApplyWalkingDuration(pending, segment, evidence)
@@ -1633,6 +1647,7 @@ function Engine:CreateSearch(request)
         previewRoute = request.previewRoute == true,
         requireCompleteProof = request.requireCompleteProof == true,
         walkingEvidence = request.walkingEvidence,
+        earlyWalkingProof = not request.goals and request.earlyWalkingProof or nil,
         evidenceKeys = request.walkingEvidence and {} or nil,
         strictWalking = (request.requireVerifiedWalks == true or request.requireCompleteProof == true)
             and request.walkingProvider ~= nil,
@@ -1661,7 +1676,9 @@ function Engine:CreateSearch(request)
         previewWalking = request.previewWalking,
         shareWalkingOrigin = search.batchTerrainWork,
         walkingOrigin = request.start, walkingOriginCorridor = request.walkingOriginCorridor,
-        faction = request.faction, serviceWalking = request.serviceWalking, serviceTargets = search.serviceTargets,
+        faction = request.faction, level = request.level, serviceWalking = request.serviceWalking,
+        serviceTargets = search.serviceTargets,
+        style = request.style, waterWalking = request.waterWalking, danger = request.danger,
         walkSpeed = search.walkSpeed,
         walkSpeedFor = search.walkSpeedFor,
         walkSpeedAt = search.walkSpeedAt,

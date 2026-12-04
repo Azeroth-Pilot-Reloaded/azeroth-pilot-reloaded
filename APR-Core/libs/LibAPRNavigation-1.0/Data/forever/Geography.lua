@@ -1,5 +1,71 @@
 -- Declarative travel data. Names are resolved through the game client.
+local elwynn, duskwood = 1429, 1431
+
 LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "geography", {
+    -- Zone information used by the walking preview and its danger model.
+    walkingZones = {
+        [1411] = { name = "Durotar", c = 1, top = 1808.333, bottom = -1716.667, left = -1962.5, right = -7250, minimumLevel = 1 },
+        [1412] = { name = "Mulgore", c = 1, top = 266.666, bottom = -3835.416, left = 2479.167, right = -3675, minimumLevel = 3 },
+        [1413] = { name = "The Barrens", c = 1, top = 1612.5, bottom = -5143.75, left = 2622.917, right = -7510.417, minimumLevel = 8 },
+        [1416] = { name = "Alterac Mountains", c = 0, top = 1500, bottom = -366.667, left = 783.333, right = -2016.667, minimumLevel = 30 },
+        [1417] = { name = "Arathi Highlands", c = 0, top = -133.333, bottom = -2533.333, left = -866.667, right = -4466.667, minimumLevel = 31 },
+        [1418] = { name = "Badlands", c = 0, top = -5889.583, bottom = -7547.917, left = -2079.167, right = -4566.667, minimumLevel = 36 },
+        [1419] = { name = "Blasted Lands", c = 0, top = -10566.666, bottom = -12800, left = -1241.667, right = -4591.667, minimumLevel = 45 },
+        [1420] = { name = "Tirisfal Glades", c = 0, top = 3837.5, bottom = 825, left = 3033.333, right = -1485.417, minimumLevel = 1 },
+        [1421] = { name = "Silverpine Forest", c = 0, top = 1666.667, bottom = -1133.333, left = 3450, right = -750, minimumLevel = 11 },
+        [1422] = { name = "Western Plaguelands", c = 0, top = 3366.667, bottom = 500, left = 416.667, right = -3883.333, minimumLevel = 51 },
+        [1423] = { name = "Eastern Plaguelands", c = 0, top = 3691.667, bottom = 825, left = -2256.25, right = -6558.334, minimumLevel = 54 },
+        [1424] = { name = "Hillsbrad Foothills", c = 0, top = 400, bottom = -1733.333, left = 1066.667, right = -2133.333, minimumLevel = 21 },
+        [1425] = { name = "The Hinterlands", c = 0, top = 1466.667, bottom = -1100, left = -1575, right = -5425, minimumLevel = 42 },
+        [1426] = { name = "Dun Morogh", c = 0, top = -3877.083, bottom = -7160.417, left = 1802.083, right = -3122.917, minimumLevel = 2 },
+        [1427] = { name = "Searing Gorge", c = 0, top = -6100, bottom = -7587.5, left = -322.917, right = -2554.167, minimumLevel = 45 },
+        [1428] = { name = "Burning Steppes", c = 0, top = -7031.25, bottom = -8983.333, left = -266.667, right = -3195.833, minimumLevel = 50 },
+        [1429] = { name = "Elwynn Forest", c = 0, top = -7939.583, bottom = -10254.166, left = 1535.417, right = -1935.417, minimumLevel = 1 },
+        [1430] = { name = "Deadwind Pass", c = 0, top = -9866.666, bottom = -11533.333, left = -833.333, right = -3333.333, minimumLevel = 55 },
+        [1431] = { name = "Duskwood", c = 0, top = -9716.666, bottom = -11516.666, left = 833.333, right = -1866.667, minimumLevel = 21 },
+        [1432] = { name = "Loch Modan", c = 0, top = -4487.5, bottom = -6327.083, left = -1993.75, right = -4752.083, minimumLevel = 10 },
+        [1433] = { name = "Redridge Mountains", c = 0, top = -8575, bottom = -10022.916, left = -1681.25, right = -3852.084, minimumLevel = 16 },
+        [1434] = { name = "Stranglethorn Vale", c = 0, top = -11168.75, bottom = -15422.916, left = 2220.833, right = -4160.417, minimumLevel = 32 },
+        [1435] = { name = "Swamp of Sorrows", c = 0, top = -9620.833, bottom = -11150, left = -2222.917, right = -4516.667, minimumLevel = 36 },
+        [1436] = { name = "Westfall", c = 0, top = -9400, bottom = -11733.333, left = 3016.667, right = -483.333, minimumLevel = 10 },
+        [1437] = { name = "Wetlands", c = 0, top = -2147.917, bottom = -4904.167, left = -389.583, right = -4525, minimumLevel = 21 },
+        [1438] = { name = "Teldrassil", c = 1, top = 11831.25, bottom = 8437.5, left = 3814.583, right = -1277.083, minimumLevel = 1 },
+        [1439] = { name = "Darkshore", c = 1, top = 8333.333, bottom = 3966.667, left = 2941.667, right = -3608.333, minimumLevel = 10 },
+        [1440] = { name = "Ashenvale", c = 1, top = 4672.917, bottom = 829.167, left = 1700, right = -4066.667, minimumLevel = 19 },
+        [1441] = { name = "Thousand Needles", c = 1, top = -3966.667, bottom = -6900, left = -433.333, right = -4833.333, minimumLevel = 25 },
+        [1442] = { name = "Stonetalon Mountains", c = 1, top = 2916.667, bottom = -339.583, left = 3245.833, right = -1637.5, minimumLevel = 16 },
+        [1443] = { name = "Desolace", c = 1, top = 452.083, bottom = -2545.833, left = 4233.333, right = -262.5, minimumLevel = 31 },
+        [1444] = { name = "Feralas", c = 1, top = -2366.667, bottom = -7000, left = 5441.667, right = -1508.333, minimumLevel = 41 },
+        [1445] = { name = "Dustwallow Marsh", c = 1, top = -2033.333, bottom = -5533.333, left = -975, right = -6225, minimumLevel = 36 },
+        [1446] = { name = "Tanaris", c = 1, top = -5875, bottom = -10475, left = -218.75, right = -7118.75, minimumLevel = 42 },
+        [1447] = { name = "Azshara", c = 1, top = 5341.667, bottom = 1960.417, left = -3277.083, right = -8347.916, minimumLevel = 47 },
+        [1448] = { name = "Felwood", c = 1, top = 7133.333, bottom = 3300, left = 1641.667, right = -4108.333, minimumLevel = 48 },
+        [1449] = { name = "Un'Goro Crater", c = 1, top = -5966.667, bottom = -8433.333, left = 533.333, right = -3166.667, minimumLevel = 49 },
+        [1450] = { name = "Moonglade", c = 1, top = 8491.666, bottom = 6952.083, left = -1381.25, right = -3689.583, minimumLevel = 23 },
+        [1451] = { name = "Silithus", c = 1, top = -5958.334, bottom = -8281.25, left = 2537.5, right = -945.834, minimumLevel = 55 },
+        [1452] = { name = "Winterspring", c = 1, top = 8533.333, bottom = 3800, left = -316.667, right = -7416.667, minimumLevel = 54 },
+        [1453] = { name = "Stormwind City", c = 0, top = -7995.83, bottom = -9154.17, left = 1722.92, right = -14.584 },
+        [1454] = { name = "Orgrimmar", c = 1, top = 2273.877, bottom = 1338.461, left = -3680.601, right = -5083.206 },
+        [1455] = { name = "Ironforge", c = 0, top = -4569.241, bottom = -5096.846, left = -713.591, right = -1504.216 },
+        [1456] = { name = "Thunder Bluff", c = 1, top = -850, bottom = -1545.833, left = 516.667, right = -527.083 },
+        [1457] = { name = "Darnassus", c = 1, top = 10238.316, bottom = 9532.587, left = 2938.363, right = 1880.03 },
+        [1458] = { name = "Undercity", c = 0, top = 1877.945, bottom = 1237.841, left = 873.193, right = -86.182 },
+        [2482] = { minimumLevel = 56 },
+        [2521] = { name = "Zephras Isle", c = 2991, top = 4956.25, bottom = 1247.917, left = 4231.25, right = -1331.25, minimumLevel = 2 },
+        [2548] = { name = "Riverglades", c = 0, top = -6466.666, bottom = -9700, left = -1891.666, right = -6741.666, minimumLevel = 37 },
+    },
+    previewOpenBorders = {
+        elwynn, duskwood, 0,
+        1431, 1436, 0,
+        1411, 1413, 0,
+        1416, 1424, 0,
+    },
+    wildWalkingMaps = { 2482, 2652 },
+    walkingAreas = {
+        { id = "rutheran-village", name = "Rut'theran Village", map = 1438, c = 1, top = 9065.3, bottom = 8437.5, left = 1523.3, right = 352.3 },
+        { id = "wizards-sanctum-chamber", name = "Wizard's Sanctum", map = 1453, c = 0, top = -8975, bottom = -9030, left = 900, right = 840, zmin = 10, zmax = 50 },
+        { id = "rohashi-spires", name = "Rohashi Spires", map = 2521, c = 2991, top = 3157.7, bottom = 2935.2, left = 448.7, right = -24.1, zmin = 1100, zmax = 1300, subzone = 16630 },
+    },
     config = {
         -- Classic exposes world instance 369 in the tram, but no native UI map.
         -- Retain the legacy guide identity; coordinates remain world yards.
@@ -38,9 +104,9 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "geography", {
         },
         -- Elwynn Forest shares continuous walkable terrain with Duskwood and Westfall.
         JourneyOpenBorders = {
-            [1429] = { [1431] = true, [1436] = true },
-            [1431] = { [1429] = true },
-            [1436] = { [1429] = true },
+            [elwynn] = { [duskwood] = true, [1436] = true },
+            [duskwood] = { [elwynn] = true },
+            [1436] = { [elwynn] = true },
         },
         -- The live client can expose the overlapping map artwork while
         -- UnitPosition supplies only XY. Use the native area names then.
@@ -315,4 +381,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "geography", {
             },
         },
     },
-}, 41)
+}, 42)

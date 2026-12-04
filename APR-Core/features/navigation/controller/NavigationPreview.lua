@@ -43,6 +43,8 @@ function nav:UpdateWalkingPreview(fragments, job)
             self.walkingPrefix, self.queue, self.cursor, self.state = row, { row }, 1, "guiding"
             self.retainedArrow = nil
             published = true
+        elseif current and self:IsNavigating() then
+            return
         end
     end
     self.walkingPreview = fragments
@@ -119,7 +121,7 @@ function nav:GetPreview()
         or fragments
         or self.waypointPendingLeg and self.waypointPendingLeg.after
         or Constants.EMPTY_GUIDANCE
-    if guiding and self.walkingPrefix and fragments and fragments[#fragments].breakBefore then
+    if guiding and self.walkingPrefix and fragments and fragments[#fragments] and fragments[#fragments].breakBefore then
         guidance = { self.walkingPrefix, fragments.estimate or fragments[#fragments] }
         if fragments.estimate then guidance[3] = fragments[#fragments] end
     elseif not guiding and fragments and fragments.estimate then
@@ -169,7 +171,9 @@ function nav:GetPreview()
     if unlockPreview then
         step, index, steps = unlockPreview, 1, { unlockPreview }
     end
-    if APR.navigationPreview then return APR.navigationPreview:Build(guidance, step, index, steps, cursor) end
+    if APR.navigationPreview then
+        return APR.navigationPreview:Build(guidance, step, index, steps, cursor, fragments and fragments.passages)
+    end
     local remaining = {}
     for i = cursor, #guidance do
         remaining[#remaining + 1] = guidance[i]

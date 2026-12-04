@@ -329,6 +329,10 @@ function EdgeBuild:AddDirection(definition, prepared, source, destination, suffi
         end
         return
     end
+    if from.instanceID == to.instanceID and definition.kind == "walk" and definition.id:match("^forever%-border%-%d+$") then
+        local provider = self.owner.GetWalkingProvider and self.owner:GetWalkingProvider()
+        if provider and provider.UsesBase and provider:UsesBase(from.instanceID) then return end
+    end
     if definition.originRadius then
         local origin = self.context.playerPosition
         if not origin or type(origin.x) ~= "number" or type(origin.y) ~= "number"

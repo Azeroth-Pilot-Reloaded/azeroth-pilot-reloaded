@@ -454,7 +454,6 @@ local function portalWalk(ctx, key, tile, from, to)
         end
     end
     local costs, prev = walk(ctx, tile, from, to)
-    if not costs[to] and ctx.obstruction and runtime.foreverNativeFloors then return end
     assert(costs[to], "invalid intra-tile connection")
     local nodes = unravel(prev, to)
     if cache and #nodes <= 512 then
@@ -1980,19 +1979,6 @@ local function coarseConnector(st, request, point, departing)
     end
 end
 
--- A stored coarse graph centre can lie above the actual floor. Resolve
--- only exact grid anchors, keeping the normal tolerance for player locations.
-local function centreFloor(st,page,p)
-    if not runtime.foreverNativeFloors or not p.z then return end
-    local k,c=G.locate(st,p.x,p.y)
-    local tile=k and G.grid(st,k)
-    local node=tile and G.closest(tile,c,p.z)
-    if not node then return end
-    local x,y=G.position(st,k,c)
-    if abs(x-p.x)>0.00001 or abs(y-p.y)>0.00001 or abs(G.centerHeight(tile,node)-p.z)>0.00001 then return end
-    return chooseHeight(standingHeights(page,p),p.z,st.data.zstep+0.5)
-end
-
 function runtime.SurfaceRoute(request,eager,allWindows,stepDown)
     local st=G.State(request.map)
     local from,to=request.from,request.to
@@ -2003,7 +1989,7 @@ function runtime.SurfaceRoute(request,eager,allWindows,stepDown)
     local multipleWindows=mixed or allWindows
     local departure,sourceZ,arrival,arrivalHeight
     if startPage then
-        sourceZ=departureHeight(startPage,from) or centreFloor(st,startPage,from)
+        sourceZ=departureHeight(startPage,from)
     else
         departure,sourceZ=coarseConnector(st,request,from,true)
         if not departure then return false end
@@ -2027,7 +2013,7 @@ function runtime.SurfaceRoute(request,eager,allWindows,stepDown)
         end
     end
     if goalPage and to.z~=nil then
-        local gz=chooseHeight(heights,to.z,request.serviceTarget and 5 or 1.05) or centreFloor(st,goalPage,to)
+        local gz=chooseHeight(heights,to.z,request.serviceTarget and 5 or 1.05)
         heights=gz and dryFooting(goalPage,precisePoint(to,gz)) and {gz} or {}
     elseif #heights>1 and not request.resolveGoalXY then
         return true,nil,"surface",{unresolvedSurface=true,unresolvedFrom=not sourceZ,unresolvedTo=true}

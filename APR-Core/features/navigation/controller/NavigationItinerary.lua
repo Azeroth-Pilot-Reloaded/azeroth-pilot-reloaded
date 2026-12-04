@@ -41,7 +41,10 @@ function nav:IsItineraryValid()
         -- measured incumbent or survive a definitive complete-search refusal.
         if step.provisionalEstimate or MissingWalkProof(step, provider) then return false end
         local departure = step.from
-        if index == self.cursor then departure = Position() end
+        if index == self.cursor then
+            if step.walkingFollow and step.walkingFollow.missedDrop then return false end
+            departure = Position()
+        end
         if step.kind == "walk" and departure and data then
             if index == self.cursor and step.path and step.path.flight and not self:CanFlyHere() then return false end
             -- Explicit crossings can join two access regions. An observed
@@ -93,13 +96,18 @@ end--[[APR_DIAG]]; nav.IsItineraryValid = APRTrace("APR-Core/features/navigation
 function nav:GetRemainingSeconds(walkSpeedFor, flight)
     local position, seconds = Position(), 0
     local speed = self:GetMovementSpeed()
-    local function walkSeconds(from, to, speedFor)
+    local function walkSeconds(from, to, speedFor, base)
         speedFor = speedFor or walkSpeedFor
         local liveSpeed = speedFor and speedFor(from, to) or speed
+        local distance = SpatialDistance(from, to)
+        if base then
+            if not speedFor and to.mode == "swim" then liveSpeed = self:GetSwimmingSpeed() end
+            if to.arcYards then distance = math.max(distance, to.arcYards) end
+        end
         if type(liveSpeed) ~= "number" or liveSpeed <= 0 or liveSpeed ~= liveSpeed or liveSpeed == math.huge then
             liveSpeed = speed
         end
-        return SpatialDistance(from, to) / liveSpeed
+        return distance / liveSpeed
     end--[[APR_DIAG]]; walkSeconds = APRTrace("APR-Core/features/navigation/controller/NavigationItinerary.lua:90:walkSeconds#3", walkSeconds)--[[/APR_DIAG]]
     for index = self.cursor, #self.queue do
         local step = self.queue[index]
@@ -128,12 +136,12 @@ function nav:GetRemainingSeconds(walkSpeedFor, flight)
                 duration = 0
                 local groundSpeedFor = flight and flight.groundSpeedFor
                 if index == self.cursor and step.pathAimPoint then
-                    duration = walkSeconds(from, step.pathAimPoint, groundSpeedFor)
+                    duration = walkSeconds(from, step.pathAimPoint, groundSpeedFor, step.path.foreverBase)
                     from = step.pathAimPoint
                 end
                 for pathIndex = index == self.cursor and (step.pathAimIndex or step.pathCursor or 2) or 2, #step.path do
                     local point = step.path[pathIndex]
-                    duration = duration + walkSeconds(from, point, groundSpeedFor)
+                    duration = duration + walkSeconds(from, point, groundSpeedFor, step.path.foreverBase)
                     from = point
                 end
             else

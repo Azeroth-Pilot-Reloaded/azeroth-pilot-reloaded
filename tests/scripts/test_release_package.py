@@ -39,23 +39,21 @@ class ReleasePackageTests(unittest.TestCase):
             self.assertEqual((dest / "icon.tga").read_bytes(), b"\0@\n\xff")
             self.assertEqual((dest / "empty.xml").read_bytes(), b"")
 
-    def test_empty_terrain_pack_loads_with_the_other_clients_catalogue_present(self):
+    def test_packager_creates_an_empty_index_for_optional_retail_terrain(self):
         library = Path("APR-Core/libs/LibAPRNavigation-1.0")
-        for empty, other in (("retail", "forever"), ("forever", "retail")):
-            source, dest = self.root / empty, self.root / (empty + "-release")
-            files = {}
-            for game, profile in (("Standard", "retail"), ("Camelot", "forever")):
-                files[library / f"Terrain_{game}.xml"] = f'<Ui><Include file="Data/{profile}/Terrain/Terrain.xml"/></Ui>'
-            other_index = library / "Data" / other / "Terrain/Terrain.xml"
-            files[other_index] = '<Ui><Script file="Map.lua"/></Ui>'
-            files[other_index.with_name("Map.lua")] = "-- terrain declaration"
-            for path, content in files.items():
-                (source / path).parent.mkdir(parents=True, exist_ok=True)
-                (source / path).write_text(content, encoding="utf-8")
-            entries = (f"\t{p.as_posix()}\n" for p in files)
-            self.assertEqual(list(bulk.stage(source, dest, entries, "unix", include_retail_terrain=True)), [])
-            self.assertEqual(list(ElementTree.parse(dest / library / "Data" / empty / "Terrain/Terrain.xml").getroot()), [])
-            self.assertEqual((dest / other_index).read_text(encoding="utf-8"), files[other_index])
+        source, dest = self.root / "source", self.root / "release"
+        files = {
+            library / "Terrain_Standard.xml": '<Ui><Include file="Data/retail/Terrain/Terrain.xml"/></Ui>',
+            library / "Terrain_Camelot.xml": '<Ui><Include file="Data/forever/Terrain/Terrain.xml"/></Ui>',
+            Path(bulk.FOREVER_BASE_PREFIX) / "Terrain.xml": '<Ui/>',
+        }
+        for path, content in files.items():
+            (source / path).parent.mkdir(parents=True, exist_ok=True)
+            (source / path).write_text(content, encoding="utf-8")
+        entries = (f"\t{p.as_posix()}\n" for p in files)
+        self.assertEqual(list(bulk.stage(source, dest, entries, "unix", include_retail_terrain=True)), [])
+        self.assertFalse(list(ElementTree.parse(dest / library / "Data/retail/Terrain/Terrain.xml").getroot()))
+        self.assertTrue((dest / library / "Data/forever/Terrain/Terrain.xml").is_file())
 
     def test_retail_terrain_requires_opt_in_even_from_a_full_checkout(self):
         library = "APR-Core/libs/LibAPRNavigation-1.0"
@@ -69,7 +67,7 @@ class ReleasePackageTests(unittest.TestCase):
             index: '<Ui><Script file="maps/tile.lua"/></Ui>',
             tile: "-- map", marked: "-- @project-version@", plain: "-- raw",
             f"{library}/Data/retail/TerrainRules.lua": "-- retail geography",
-            f"{library}/Data/forever/Terrain/map.lua": "-- forever map",
+            bulk.FOREVER_BASE_PREFIX + "Nav/Nav0/map.lua": "-- forever map",
             "Routes/Retail/guide.lua": "-- guide",
         }
         source = self.root / "source"
@@ -91,6 +89,25 @@ class ReleasePackageTests(unittest.TestCase):
         self.assertEqual(list(bulk.stage(source, full, entries, "unix", include_retail_terrain=True)), [marked, plain])
         self.assertEqual((full / index).read_text(encoding="utf-8"), files[index])
         self.assertEqual((full / tile).read_text(encoding="utf-8"), files[tile])
+
+    def test_forever_base_stages_exact_data_and_manifest(self):
+        source, dest = self.root / "source", self.root / "release"
+        base = bulk.FOREVER_BASE_PREFIX
+        files = {
+            base + "Terrain.xml": (
+                b'<Ui><Script file="Nav/Shared/RecordedFloorHints.lua"/>'
+                b'<Script file="Nav/Nav7/World.lua"/></Ui>\n'
+            ),
+            base + "Nav/Shared/RecordedFloorHints.lua": b'FloorHints = "eJxjAAAAAQAB"\n',
+            base + "Nav/Nav7/World.lua": b'Packed = "eJxjAAAAAQAB"\n',
+        }
+        for name, body in files.items():
+            path = source / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(body)
+        self.assertEqual(list(bulk.stage(source, dest, (f"\t{name}\n" for name in files), "dos")), [])
+        for name, body in files.items():
+            self.assertEqual((dest / name).read_bytes(), body)
 
     def test_delegates_tocs_substitutions_binary_text_and_plain_copy(self):
         files = {"Addon.toc": b"## Interface: 12345", "embed.lua": b"-- @CurseForge-Project-Slug: lib@",

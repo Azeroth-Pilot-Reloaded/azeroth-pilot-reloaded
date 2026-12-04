@@ -15,6 +15,7 @@ local ContextCurrent = Shared.ContextCurrent
 local Distance = Shared.Distance
 local Enabled = Shared.Enabled
 local Exempt = Shared.Exempt
+local HasWalkingPath = Shared.HasWalkingPath
 local L = Shared.L
 local NavigationText = Shared.NavigationText
 local ObjectiveStep = Shared.ObjectiveStep
@@ -81,7 +82,8 @@ function nav:Update(context)
         end
     end
     if
-        (not self.dirty or self._routeInputs and self._routeInputs.stoppedInRange)
+        (not self.dirty or self._routeInputs and self._routeInputs.stoppedInRange
+            or self.lastInvalidation == "world_transition" and HasWalkingPath(self:GetActiveStep()))
         and ContextCurrent(self._routedStepContext)
         and not self:HasPlanningInputsChanged(start)
     then
@@ -416,6 +418,9 @@ function nav:Update(context)
         )
     local withinWalkingThreshold = distance < threshold
     local distantMapWaypoint = step._mapWaypoint and not withinWalkingThreshold and start.uiMapID ~= goal.uiMapID
+    local previewBaseWalk = distantMapWaypoint and sameWalkingArea and not borderedJourney
+        and not keepPath and not keepDirect and not waypointLeg and not waypointResume
+        and walkingProvider.UsesBase and walkingProvider:UsesBase(start.instanceID)
     -- Prove the whole same-map approach independently of a long transport
     -- comparison. The walking job and world search still share a frame budget.
     local proveLocalWaypoint = data.profile == "retail"
@@ -492,7 +497,7 @@ function nav:Update(context)
         allowEarlyWalkingApproach = distantMapWaypoint
             and start.instanceID == goal.instanceID
             and start.region == goal.region,
-        previewWalking = terrainNavigation and not compareTravelPreview and not compareFlightRoutes
+        previewWalking = previewBaseWalk or terrainNavigation and not compareTravelPreview and not compareFlightRoutes
             and not deferDirect and not borderedJourney,
         previewEntryWalk = not compareTravelPreview and not compareFlightRoutes and (separatedTravel
             or data.profile == "retail" and step._mapWaypoint and deferDirect and start.uiMapID ~= goal.uiMapID
@@ -508,6 +513,7 @@ function nav:Update(context)
             and sameWalkingArea and start.indoors == false and not keepPath and not keepDirect
             and not waypointLeg and not waypointResume and not step._navigationUnlock,
         previewSameWorldTransit = previewTransit,
+        previewBaseWalk = previewBaseWalk,
         walkingBorders = borderedJourney,
         waypointLeg = waypointLeg,
         waypointResume = waypointResume,

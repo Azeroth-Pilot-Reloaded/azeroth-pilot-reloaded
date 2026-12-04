@@ -329,6 +329,7 @@ APR.navigation = {
         slices = 7,
         elapsedMilliseconds = 125,
         totalSliceMilliseconds = 5,
+        active = { terrainJob = { status = "planning", waitingFor = "combat", workLastStep = 0 } },
     },
     retainedArrow = {
         Coord = { x = 10, y = 20 },
@@ -373,6 +374,8 @@ assert(
         and text:find("**slices**: 7", 1, true),
     "The bounded navigation snapshot reports actual planning latency and CPU work"
 )
+assert(text:find("**waitingFor**: combat", 1, true),
+    "A paused terrain search exposes the wait without performing more routing")
 assert(text:find("**continuationReuses**: 3", 1, true), "Status identifies reuse of a precomputed continuation")
 assert(
     text:find("**controllerRevision**: 5", 1, true)

@@ -159,4 +159,14 @@ finish()
 assert(nav:IsNavigating() and nav:GetGuidanceTarget().y == 40 and math.abs(nav.totalSeconds-90/7) < 1e-8,
     "The real planner must deliver the terrain path and physical ETA to the controller for a nearby objective")
 nav:Cancel("cleared")
+APR.NavigationData.profile = "forever"
+function provider:UsesBase() return true end
+function GetUnitSpeed() return 0, 7, 0, 3 end
+local mixed = {foreverBase = true,
+    {x=0,y=0,z=0,instanceID=0}, {x=7,y=0,z=0,instanceID=0,mode="walk"},
+    {x=16,y=0,z=0,instanceID=0,mode="swim"}}
+nav.queue, nav.cursor = {{kind="walk", from=mixed[1], to=mixed[3], path=mixed, seconds=4}}, 1
+local _, _, _, speedFor = nav:GetWalkingSpeedModel(mixed[1], 2000)
+assert(math.abs(nav:GetRemainingSeconds(speedFor)-4) < 1e-8, "ETA must keep the actual swim speed")
+assert(math.abs(nav:GetRemainingSeconds()-4) < 1e-8, "A live ETA also prices swimming without a search speed model")
 print("Terrain guidance: provider dispatch, local bypass prevention, polyline cursor/ETA/preview, unchanged guide and Retail passed")

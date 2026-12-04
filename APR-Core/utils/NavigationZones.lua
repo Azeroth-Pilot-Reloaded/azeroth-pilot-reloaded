@@ -757,7 +757,7 @@ function APR:GetNavigationPlayerPosition()
                 end
             end
             if position and position.indoors == nil and self.NavigationData.UsesIndoorPassageFallback
-                and self.NavigationData:UsesIndoorPassageFallback(position.uiMapID) and IsIndoors then
+                and self.NavigationData:UsesIndoorPassageFallback(position.uiMapID, position.instanceID) and IsIndoors then
                 local indoors = IsIndoors()
                 if (not self.CanAccessValue or self:CanAccessValue(indoors)) and indoors == true then
                     position.indoors = true

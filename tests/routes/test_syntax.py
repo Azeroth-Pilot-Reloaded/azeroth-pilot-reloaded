@@ -1,5 +1,6 @@
 """Validate every packaged route with the same Lua grammar and declaration schema."""
 
+from codecs import BOM_UTF8
 from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
@@ -30,7 +31,9 @@ class RouteSyntaxTests(unittest.TestCase):
         self.assertTrue(files, "No addon Lua files found")
         for path in files:
             with self.subTest(file=path.relative_to(ROOT).as_posix()):
-                valid, error = self.compile_source(path.read_text(encoding="utf-8-sig"), "@" + path.as_posix())
+                # Packed Lua string literals can contain arbitrary bytes.
+                source = path.read_bytes().removeprefix(BOM_UTF8)
+                valid, error = self.compile_source(source, "@" + path.as_posix())
                 self.assertTrue(valid, error)
 
     def test_client_manifests_reference_existing_unique_routes(self):

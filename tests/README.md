@@ -44,10 +44,10 @@ content changed, run the common route validator instead of adding a regression
 that locks in the edit. API-specific item/spell identifiers are appropriate when
 the identifier itself is the client contract being tested.
 
-Tests never repair tracked sources. Generators and repair tools are exercised on
-temporary fixtures; content validation only reports invalid input. Keep tests
-deterministic and run the complete suite before finishing. Repository-wide agent
-instructions are in [AGENTS.md](../AGENTS.md).
+Tests never repair tracked sources. Route and navigation data generation tests
+use temporary fixtures in the [Route-generator repository](https://github.com/Azeroth-Pilot-Reloaded/Route-generator).
+Keep APR's tests deterministic and run the complete suite before finishing.
+Repository-wide agent instructions are in [AGENTS.md](../AGENTS.md).
 
 `manifest_fixture.lua` follows XML Script/Include ordering and the `[Game]`
 selector. Its default excludes distributed terrain declarations, so engine

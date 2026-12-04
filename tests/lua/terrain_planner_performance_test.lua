@@ -258,6 +258,18 @@ local request = {start = a, goal = goal, walkingProvider = p, walkingSpeedCeilin
         return {Step = function() return "no_path" end, GetResult = function() end}
     end}}
 assert(finish(APR.NavigationPlanner:Create(request), p) == "no_path" and seen == 2)
+
+local proved = { path = {a, goal}, score = 30, seconds = 12, weightedSeconds = 30 }
+p = provider({})
+status, result = finish(create(p, { edges = {}, earlyWalkingProof = proved }), p)
+assert(status == "ready" and result.totalSeconds == 12 and result.scoredSeconds == 30
+    and result.segments[1].path == proved.path and p:Queried(0, 7) == 0 and #p.paths == 0,
+    "The planner reuses the exact walk and keeps the risk score separate from the elapsed time")
+p = provider({})
+local shortcut = edge(a, goal, 20)
+status, result = finish(create(p, { edges = {shortcut}, earlyWalkingProof = proved }), p)
+assert(status == "ready" and result.segments[1].kind == "boat" and result.totalSeconds == 20,
+    "APR can still choose a quicker weighted transport after the walk is proved")
 print("Bounded terrain planner: priority physical direct, admissible 3D pruning, ceilings, transport improvements, retry, multi-goals and shared budgets passed")
 
 -- Foreground work may spend the remaining slice on the winning corridor.

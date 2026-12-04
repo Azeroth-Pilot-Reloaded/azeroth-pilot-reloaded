@@ -297,6 +297,7 @@ do
     local destination = { uiMapID = child, instanceID = 0, x = 70, y = 0 }
     local unlisted = { uiMapID = other, instanceID = 0, x = 100, y = 0 }
     local behindGate = { uiMapID = closed, instanceID = 0, x = 140, y = 0 }
+    function data:GetWalkingProvider() return nil end
     assert(data:CanWalkJourney(start, destination) and data:CanWalkJourney(destination, start))
     assert(data:CanWalkJourney(destination, unlisted) and not data:CanWalkJourney(start, unlisted))
     assert(data:RequiresJourneyCrossing(start, behindGate) and not data:CanWalkJourney(destination, behindGate))
@@ -315,6 +316,15 @@ do
     repeat status, result = search:Step(32) until status ~= "planning"
     assert(status == "ready" and result.totalSeconds == 10 and result.segments[1].to == destination,
         "A declared open border remains a walking link in the indexed journey search")
+
+    function data:GetWalkingProvider()
+        return { UsesBase = function(_, world) return world == 0 end }
+    end
+    assert(data:CanWalkJourney(start, behindGate) and not data:GetJourneyWalkingBucket(behindGate),
+        "A covered same-world journey may ask the terrain graph to prove its own crossing")
+    behindGate.instanceID = 777
+    assert(not data:CanWalkJourney(start, behindGate) and data:GetJourneyWalkingBucket(behindGate) == closed,
+        "The terrain provider does not open a route into an uncovered world")
 end
 print(
     "Standalone geography: parentless/World/Cosmic Zone/Micro/Orphan access, boundaries and stable host guidance passed"

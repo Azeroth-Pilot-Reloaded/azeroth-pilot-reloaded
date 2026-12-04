@@ -219,7 +219,13 @@ function APR.map:RefreshActivity()
         and (not WorldMapFrame.IsVisible or WorldMapFrame:IsVisible())
         and profile.showMapLine
     local points = profile and profile.enableAddon and (mini or world) and DisplayPoints()
-    local active = points and #points > 0 and not (#points == 1 and points[1].breakBefore)
+    local active = points and #points > 0 and not points[1].breakBefore
+    if points and not active then
+        for i = 2, #points do
+            local previous, point = points[i - 1], points[i]
+            if not previous.breakAfter and not point.breakBefore then active = true; break end
+        end
+    end
     if active then
         if not self.linesActive then
             self.linesActive = true

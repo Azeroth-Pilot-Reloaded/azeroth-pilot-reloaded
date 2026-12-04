@@ -8,10 +8,13 @@ Lib._TerrainNamespace = runtime
 -- planner operation (which would spread a single cold tile over minutes).
 -- Every potentially growing loop in the terrain reader and search checkpoints here.
 -- No timer or event owns this worker: only the consumer's Job:Step resumes it.
-function runtime.Work()
+function runtime.Work(checkDeadline)
     local job = runtime.active
     if not job then return end
-    if job.quantum > 0 then job.quantum = job.quantum - 1; return end
+    if job.quantum > 0 and (not checkDeadline or job.clock() < job.deadline) then
+        job.quantum = job.quantum - 1
+        return
+    end
     while job.workLastStep >= job.limit or job.clock() >= job.deadline do
         coroutine.yield()
         job = runtime.active

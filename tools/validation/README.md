@@ -3,6 +3,10 @@
 All regression tests now live in `tests/`. Run `python tests/run.py` for all
 Python, Lua and route syntax checks; see `tests/README.md` for dependencies and CI.
 
+Route and navigation data generation tools live in the
+[Route-generator repository](https://github.com/Azeroth-Pilot-Reloaded/Route-generator).
+APR ships the resulting declarations and validates them in its own test suite.
+
 ## Forever route audit
 
 Run `python tools/validation/audit_forever_routes.py --json .cache/forever-route-audit/report.json`
@@ -25,12 +29,8 @@ prerequisites that cannot be proved offline. Warnings require source review; abs
 of findings does not certify quest/NPC availability, loot or progression in the client.
 Tests for these mechanisms use invented declarations rather than fixed guide content.
 
-After reviewing a completion gap, the explicit repair tool can normalize final
-ordinary markers with `python tools/validation/route_completion.py Routes/Forever --unconditional`.
-Add `--check` to preview without writing. It keeps route entry
-restrictions, earlier completion shortcuts, action filters, scenario blocks and
-temporary-route lifecycles; only filters on the last ordinary `RouteCompleted`
-marker are removed. This is an authoring operation, never an automatic test repair.
+After reviewing a completion gap, use the [Route-generator authoring tools](https://github.com/Azeroth-Pilot-Reloaded/Route-generator)
+to preview or repair final ordinary `RouteCompleted` steps.
 
 ## Formatting in VS Code
 
@@ -268,12 +268,6 @@ up to 8,192 metric names, 100 slow calls, 1,000 journal entries, 100 frame spike
 and 600 resource samples; older ring entries are overwritten. Coverage means
 instrumented source definitions, not proof that every function ran in a session.
 
-Route syntax checks report a missing `RouteCompleted = true` without modifying
-the route. Scenario routes keep their separate instance completion flow. Run
-`python tools/validation/route_completion.py` explicitly to repair ordinary
-endings, or add `--check` for a read-only report. The repair preserves existing
-steps, comments, encoding and line endings; a second repair makes no changes.
-
 Current-step rendering regression:
 
 ```text
@@ -375,15 +369,19 @@ patch to the pinned WoW Packager revision so ordinary files are staged in bulk
 and up to four CurseForge locale exports can run concurrently. When updating that
 revision, test a tag and an untagged commit on Linux with
 `python3 .github/packager/run.py /path/to/patched/release.sh -d`.
-The five-minute build budget ends when every release ZIP passes the 250 MiB
-download limit. Archive size and build time appear in the Actions summary.
+The five-minute build budget ends when every release ZIP passes the 200 MB
+(200,000,000 bytes) download limit. Archive size and build time appear in the Actions summary.
 
-Automatic releases and manual runs with the default settings ship all routes and
-the Forever terrain. The Retail terrain index is empty so the client can load
-the navigation library without the detailed Retail maps. To include those maps,
+Automatic releases and manual runs ship all routes and the Forever Base pack,
+including its detailed geometry and recorded floor hints. The Camelot manifest
+loads the pack directly from LibAPRNavigation. Forever navigation uses the
+landmarks, crossing approaches and zone data from the APR catalogues.
+The release includes the data credits and GPL license.
+The Retail terrain index is empty by default so the client can load the
+navigation library without the detailed Retail maps. To include those maps,
 select **Include Retail terrain data** in **Run workflow**, or set
 `APR_INCLUDE_RETAIL_TERRAIN=true` when running the packager locally. The same
-250 MiB limit applies to this option.
+200 MB limit applies to this option.
 
 Automatic external waypoints:
 
@@ -1133,3 +1131,27 @@ and their corresponding exterior landings
 They are exit-only passages with no invented native map or entry permission.
 Verify both halls in the actual Forever client, plus local objectives and an
 exterior objective while inside a dungeon, before claiming native-client QA.
+
+## Forever Base walking
+
+The [Route-generator navigation tools](https://github.com/Azeroth-Pilot-Reloaded/Route-generator)
+import and verify the Camelot Base catalogue under
+`APR-Core/libs/LibAPRNavigation-1.0/Data/forever/Terrain`.
+`PACK.json` lists the APR declarations, their hashes and their load order.
+`Generation.json` records the build, pinned source revision and pack hash,
+and verification results. Both manifests identify the generator
+relative to Route-generator. Camelot reads `Terrain.xml` from the library in
+source installations and releases.
+
+For client QA, install the staged APR archive. Check the provider for the
+current world before recording timings:
+
+```lua
+/dump LibStub("LibAPRNavigation-1.0"):GetForeverNavigationStatus(0)
+```
+
+Record the delay to first guidance and the longest frames during loading and
+planning. For a before-and-after comparison, use an earlier APR build on the
+same client with the same endpoints. Exercise a guide objective, a map pin and
+a service destination, including combat, a loading screen and switching
+targets during a search. Start client QA on Forever `1.60.1.71139`.

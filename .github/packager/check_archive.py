@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 
-MAX_BYTES = 250 * 1024**2
+MAX_BYTES = 200_000_000
 
 
 def check_archives(paths, seconds, summary=None):
@@ -14,7 +14,7 @@ def check_archives(paths, seconds, summary=None):
         size = path.stat().st_size
         if not size:
             raise ValueError(f"{path.name} is empty")
-        message = f"Packaged `{path.name}` in **{seconds} s** ({size / 1024**2:.2f} MiB)."
+        message = f"Packaged `{path.name}` in **{seconds} s** ({size / 1_000_000:.2f} MB)."
         print(message, flush=True)
         if summary:
             with open(summary, "a", encoding="utf-8") as output:
@@ -22,7 +22,9 @@ def check_archives(paths, seconds, summary=None):
         if size > MAX_BYTES:
             oversized.append(path.name)
     if oversized:
-        raise ValueError(f"Release exceeds the 250 MiB download limit: {', '.join(oversized)}")
+        raise ValueError(
+            f"Release exceeds the {MAX_BYTES:,}-byte download limit: {', '.join(oversized)}"
+        )
 
 
 if __name__ == "__main__":

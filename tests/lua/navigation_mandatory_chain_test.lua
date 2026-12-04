@@ -56,6 +56,8 @@ for _, profile in ipairs({ "retail", "forever" }) do
         config = { JourneyWalkingZones = { [101] = true, [102] = true } },
         connections = { { id = "gate", kind = "passage", from = door, to = road, seconds = 2 } },
     })
+    -- These invented corridors exercise declared access without terrain.
+    data.useTerrainNavigation = false
     local function finish(job)
         local status, result
         repeat status, result = job:Step(32) until status ~= "planning"
@@ -82,6 +84,7 @@ for _, profile in ipairs({ "retail", "forever" }) do
     data = fixture:Load({ connections = {
         { id = "door", kind = "walk", from = door, to = road, bidirectional = true, seconds = 2 },
     } })
+    data.useTerrainNavigation = false
     request.start, request.goal = data:NormalizeLocation(room), data:NormalizeLocation(goal)
     request.edges = data:BuildEdges(request)
     for _, direction in ipairs({ "forward", "reverse" }) do
@@ -96,6 +99,10 @@ for _, profile in ipairs({ "retail", "forever" }) do
     assert(data:CanWalkJourney(elsewhere, request.goal), "An interior without a recorded door keeps direct guidance")
     data.GetWalkingProvider = function() return {} end
     assert(data:CanWalkJourney(request.start, request.goal), "With a terrain pack the provider resolves the corridor")
+    local base = { UsesBase = function(_, world) return world == nil or world == 0 end }
+    data.GetWalkingProvider = function() return base end
+    assert(not data:UsesIndoorPassageFallback(101, 0) and data:UsesIndoorPassageFallback(101, 900),
+        "Ordinary declared passages remain usable in worlds without Base coverage")
 end
 
 -- Walking in a station with no terrain pack must use its explicit platform

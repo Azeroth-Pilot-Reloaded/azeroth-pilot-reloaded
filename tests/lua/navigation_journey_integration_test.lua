@@ -33,6 +33,8 @@ local function Run(profile)
             },
         },
     })
+    -- The synthetic transport catalogue includes no authored terrain.
+    data.useTerrainNavigation = false
     data.env.getActionCastSeconds = function() return 2 end
     local noop = function() end
     function UnitIsDeadOrGhost() return state.dead end

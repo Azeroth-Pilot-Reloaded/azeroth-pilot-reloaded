@@ -112,7 +112,9 @@ function nav:PollArrival()
         -- Comparing candidates may evict pages for a later corridor. Restore
         -- its next chords in bounded slices before using them for live floors.
         if
-            (step.walkingLanding or self.waypointApproach or self.destination and self.destination.indoors ~= nil)
+            (step.path.foreverBase or step.walkingLanding or self.waypointApproach
+                or self.destination and self.destination.indoors ~= nil)
+            and position.instanceID == step.path[1].instanceID
             and walkingProvider.CreateWalkingSegmentJob
             and walkingProvider.CanFollowWalkingSegment
         then

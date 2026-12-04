@@ -179,6 +179,7 @@ do
     IsIndoors = function() return false end
     local threshold = point(20,0)
     threshold.uiMapID = 72
+    border.position = threshold
     border.nav._routeInputs.indoors = true
     assert(not border.nav:HasPlanningInputsChanged(threshold), "A confirmed corridor survives crossing the threshold on the same map")
     border.nav._routeInputs.indoors = true
@@ -417,7 +418,52 @@ do
     outdoor:poll(origin)
     assert(outdoor.nav:GetGuidanceTarget() == behind, "A mandatory bend still takes precedence over the short aim")
 
+    outdoor.height = 12
+    function outdoor.provider:CanFollowWalkingSegment() return true end
+    outdoor:route({point(0,0,12), point(40,0,12), point(0,4,12), point(0,60,12)})
+    outdoor:poll(point(18,3,12))
+    assert(outdoor.leg.pathCursor == 2, "A slightly closer return edge cannot take over before the hairpin")
+
+    local crossing = {point(0,0,12), point(35,0,12), point(35,20,12), point(20,20,12), point(20,-20,12)}
+    outdoor:route(crossing)
+    outdoor:poll(point(20,6,12))
+    assert(outdoor.leg.pathCursor == 2, "A later crossing cannot steal progress from a plausible earlier edge")
+    outdoor:poll(point(34,14,12))
+    assert(outdoor.leg.pathCursor == 3, "The immediate outgoing edge takes over after the missed turn")
+
     IsIndoors, GetTime = originalIndoors, originalTime
+end
+
+do
+    local cold = fixture()
+    local originalIndoors = IsIndoors
+    function IsIndoors() return false end
+    local path = {point(0,0,12), point(20,0,12), point(45,10,12), point(80,10,12)}
+    path.foreverBase, path[3].mandatory = true, true
+    local leg = cold:route(path)
+    cold.nav.walkingPrefix = leg
+    local warm, slices, jobs = false, 0, 0
+    function cold.provider:CanFollowWalkingSegment()
+        if warm then return true end
+    end
+    function cold.provider:CreateWalkingSegmentJob(from, to)
+        assert(from == path[1] and to == path[2])
+        jobs = jobs + 1
+        return {Step=function(_, operations, milliseconds)
+            assert(operations == 256 and milliseconds == 1)
+            slices = slices + 1
+            if slices == 1 then return "planning" end
+            warm = true
+            return "ready"
+        end}
+    end
+    cold:poll(point(33,8,12))
+    assert(leg.pathCursor == 2 and cold.nav:GetActiveStep() == leg and not leg.pathArrowUnavailable,
+        "A cold preview retains its published guidance while restoring local terrain")
+    cold:poll(point(34,8,12))
+    assert(leg.pathCursor == 3 and cold.nav:GetGuidanceTarget() == path[3] and jobs == 1 and slices == 2,
+        "The existing walk resumes at the next reachable vertex after a bounded terrain restore")
+    IsIndoors = originalIndoors
 end
 
 s=fixture()

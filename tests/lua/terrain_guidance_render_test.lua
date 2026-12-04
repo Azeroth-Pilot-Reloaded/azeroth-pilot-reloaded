@@ -411,6 +411,106 @@ do
     assert(first.Coord.y == 65 and first.Coord.x == 0, "Map lines start with the same forward aim as the arrow")
 end
 do
+    nav:Cancel("step_changed")
+    nav.Render = render
+    APR.NavigationData.profile = "forever"
+    local function vertex(x, y)
+        return {x=x, y=y, z=0, instanceID=0, uiMapID=1, geometryVerified=true}
+    end
+    local road = {vertex(0,0), vertex(40,0), vertex(70,20), vertex(78,20), vertex(130,20)}
+    local goal = vertex(160,20)
+    road[3].mandatory, road[4].mandatory, road[4].discrete = true, true, true
+    road[3].passages = {{x=67, y=18, z=0, name="Synthetic crossing"}}
+    local provider = {}
+    function provider:CanFollowWalkingSegment(from, to)
+        if from.x == 10 then return to == road[2] end
+        if from.x == 50 then return to.x > 51 and to.x < 60 and to.y < from.y end
+        return from.x == 70 and to == road[3]
+    end
+    local function walk(path, instruction)
+        return {kind="walk", path=path, from=path[1], to=path[#path], instruction=instruction}
+    end
+    APR.NavigationData.GetWalkingProvider = function() return provider end
+    local leg = nav:PrepareGuidanceStep(walk(road, "Follow the verified approach"), 1, nav.generation, road[1])
+    local context, queue = {}, {leg}
+    local fragments = {{path=road}, passages={}}
+    nav.queue, nav.cursor, nav.state = queue, 1, "guiding"
+    nav.walkingPrefix, nav.walkingPreview = leg, fragments
+    nav.start, nav.destination, nav.context, nav._routedStepContext = road[1], goal, context, context
+    nav._routeInputs = nav:CapturePlanningInputs(authored, road[1], context)
+    px, py = 0, 10
+    nav:Notify()
+    assert(APR.Arrow.Active and APR.Arrow.y == 40)
+
+    -- Move between polls, then reject a result whose start can no longer be joined.
+    local requestUpdate = nav.RequestUpdate
+    local retries = 0
+    function nav:RequestUpdate() retries = retries + 1 end
+    px, py = 12, 50
+    nav:Publish({segments={walk({vertex(-90,-60), vertex(-40,-60), goal})}}, context, nav.generation)
+    assert(retries == 1 and nav.queue == queue and nav.walkingPreview == fragments and nav.state == "guiding",
+        "An unusable replacement keeps the verified walking publication while requesting a new search")
+    assert(leg.pathCursor == 3 and APR.Arrow.Active and APR.Arrow.y > 51 and APR.Arrow.y < 60,
+        "A short safe join beyond the skipped bend keeps the arrow visible")
+    local remaining = nav:GetPreview()
+    assert(remaining[1].Coord.x == APR.Arrow.x and remaining[1].Coord.y == APR.Arrow.y)
+    assert(remaining[2].kind == "crossing" and remaining[2].label == "Synthetic crossing",
+        "The remaining passage stays visible ahead of the short aim")
+    assert(APR.map.minimapSegments[1].line:IsShown() and APR.map.worldSegments[1].line:IsShown())
+    assert(warningUI.questsList[guidanceKey].text == leg.label)
+
+    local retired = {Cancel=function(self) self.cancelled = true end}
+    nav.search, leg.pathTerrainJob = retired, {}
+    nav:RefreshStalePlanningInputs()
+    assert(retired.cancelled and retries == 2 and nav.walkingPreview == fragments and nav.queue == queue)
+    assert(APR.Arrow.Active and warningUI.questsList[guidanceKey].text == leg.label,
+        "Discarding a stale search during a local terrain restore keeps all published guidance")
+    leg.pathTerrainJob = nil
+
+    -- A new reference to the old corridor cannot overwrite that publication mid-search.
+    local candidate = {phase="transport", request={}, walkingPreview={{path=road}}}
+    function candidate:Step()
+        if not self.ready then return "planning" end
+        return "ready", {segments={walk({road[3], goal}, "Follow the replacement")}, totalSeconds=20}
+    end
+    local pending, originalTimer = nil, C_Timer
+    C_Timer = {NewTimer=function(_, callback) pending = callback; return {Cancel=function() end} end}
+    nav.search = candidate
+    nav:RunPlanningSearch({context=context, generation=nav.generation, data=APR.NavigationData, start=road[1],
+        goal=goal, step=authored, walkingProvider=provider, keepPath=true})
+    assert(pending and nav.search == candidate and nav.queue == queue and nav.walkingPreview == fragments)
+    assert(APR.Arrow.Active and APR.map.minimapSegments[1].line:IsShown()
+        and warningUI.questsList[guidanceKey].text == leg.label)
+    local finishCandidate = pending
+
+    px, py = 20, 70
+    nav:PollArrival()
+    assert(leg.pathCursor == 4 and APR.Arrow.Active and APR.Arrow.y == 78,
+        "The mandatory departure releases its discrete crossing once reached, without claiming the landing")
+    candidate.ready = true
+    finishCandidate()
+    assert(not nav.search and nav.queue ~= queue and nav.state == "guiding" and APR.Arrow.Active)
+    assert(APR.Arrow.y == goal.x and APR.map.minimapSegments[1].line:IsShown()
+        and warningUI.questsList[guidanceKey].text == "Follow the replacement" and APRData.p.r == 1,
+        "An accepted replacement updates the arrow, minimap and instruction without advancing the guide")
+    C_Timer, nav.RequestUpdate = originalTimer, requestUpdate
+    nav.Render = function() end
+    APR.NavigationData.GetWalkingProvider = function() return terrain end
+end
+do
+    local oldPath = {path[1], {x=0,y=20,z=0,instanceID=0,uiMapID=1}, path[2], path[3], path[4]}
+    local required = {x=0,y=20,z=0,instanceID=0,uiMapID=1,mandatory=true}
+    local newPath = {oldPath[1], required, oldPath[3], oldPath[4], oldPath[5]}
+    local leg = nav:PrepareGuidanceStep({kind="walk", path=oldPath, from=oldPath[1], to=oldPath[5]},
+        1, nav.generation, oldPath[1])
+    leg.pathCursor = 4
+    nav.queue, nav.cursor, nav.walkingPrefix, nav.state = {leg}, 1, leg, "guiding"
+    px, py = 40, 4
+    nav:UpdateWalkingPreview({{path=newPath}})
+    assert(nav.walkingPrefix ~= leg and nav:GetGuidanceTarget() == required,
+        "A replacement with the same active edge must still visit its newly mandatory vertex")
+end
+do
     px, py = 0, 0
     local exit = {
         path[1],
