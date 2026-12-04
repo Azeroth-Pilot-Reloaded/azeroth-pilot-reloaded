@@ -668,6 +668,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
             Qpart = { [96607] = { 1, 2 } },
             Emote = { manual = true, emote = "sit", npcID = 0 },
             Coord = { x = 445.5, y = 2165.9 },
+            Range = 5,
             EmoteETA = 59,
             Zone = 1420,
             _index = 85,
