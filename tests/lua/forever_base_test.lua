@@ -40,6 +40,29 @@ local height, witness = Engine.Height(world, Fixture.point(1, 1, 20))
 assert(height == 20 and Engine.Height(world, Fixture.point(2, 1), witness) == 20)
 assert(Engine.Height(world, Fixture.point(3, 1), witness) == nil)
 
+-- A cold indoor start can share XY with a disconnected exterior surface.
+local storeys = data.floor[1]
+data = make()
+data.floor[1] = storeys
+data.class[1] = string.rep("A", cells * cells) .. "EE"
+local inside = Fixture.point(1, 1)
+inside.indoors = true
+local upper = Fixture.point(2, 1, 20)
+assert(Engine.Route(world, inside, upper).state == "ready")
+assert(Engine.Height(world, inside) == 20)
+assert(Engine.Route(world, inside, Fixture.point(2, 1, 0)).state == "no_path")
+inside.z = 0
+assert(Engine.Height(world, inside) == 0 and Engine.Route(world, inside, upper).state == "no_path")
+
+-- Several plausible indoor storeys stay unresolved until there is evidence.
+data = make()
+data.floor[1] = storeys
+data.class[1] = string.rep("E", cells * cells + 2)
+inside.z = nil
+assert(Engine.Route(world, inside, upper).startSurface.z == 20)
+assert(Engine.Height(world, inside) == nil)
+assert(Engine.Height(world, inside, Fixture.point(1, 1, 0)) == 0)
+
 -- A recorded floor hint resolves an unobserved height without connecting floors.
 data = make()
 data.floor[1] = column(1) .. column(low) .. "BB" .. column(40) .. "AA" .. column(0)

@@ -1640,6 +1640,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Qpart = { [96607] = { 1, 2 } },
             Emote = { manual = true, emote = "sit", npcID = 0 },
             Coord = { x = 445.5, y = 2165.9 },
+            Range = 5,
             EmoteETA = 59,
             Zone = 1420,
             _index = 179,
@@ -1874,21 +1875,13 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             _index = 204,
         },
         {
-            Grind = 7,
-            Coord = { x = 454.6, y = 2224.2 },
-            Range = 30,
-            AllOf = { { AnyOf = { { IsQuestNotOnQuest = 375, IsQuestUncompleted = 375 } } } },
-            Zone = 1420,
-            _index = 205,
-        },
-        {
             Waypoint = 375,
             Coord = { x = 263.3, y = 2246.4 },
             Range = 4,
             IsQuestNotOnQuest = 375,
             MinLevel = 7,
             Zone = 1420,
-            _index = 206,
+            _index = 205,
         },
         {
             Waypoint = 375,
@@ -1897,7 +1890,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestNotOnQuest = 375,
             MinLevel = 7,
             Zone = 1420,
-            _index = 207,
+            _index = 206,
         },
         {
             PickUp = { 375 },
@@ -1907,7 +1900,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Button = { ["99134-1"] = 286176 },
             MinLevel = 7,
             Zone = 1420,
-            _index = 208,
+            _index = 207,
         },
         {
             Done = { 5651 },
@@ -1917,7 +1910,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Class = "PRIEST",
             Race = "Scourge",
             Zone = 1420,
-            _index = 209,
+            _index = 208,
         },
         {
             PickUp = { 5650 },
@@ -1927,7 +1920,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Class = "PRIEST",
             Race = "Scourge",
             Zone = 1420,
-            _index = 210,
+            _index = 209,
         },
         {
             LearnSkill = { spellID = 589 },
@@ -1936,7 +1929,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestUncompleted = 5481,
             MinLevel = 4,
             Zone = 1420,
-            _index = 211,
+            _index = 210,
         },
         {
             LearnSkill = { spellID = 1243 },
@@ -1945,7 +1938,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestUncompleted = 5481,
             MinLevel = 1,
             Zone = 1420,
-            _index = 212,
+            _index = 211,
         },
         {
             LearnSkill = { spellIDs = { 591, 17 } },
@@ -1956,7 +1949,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestUncompleted = 5481,
             MinLevel = 6,
             Zone = 1420,
-            _index = 213,
+            _index = 212,
         },
         {
             LearnSkill = { spellID = 2052 },
@@ -1967,7 +1960,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestUncompleted = 5481,
             MinLevel = 4,
             Zone = 1420,
-            _index = 214,
+            _index = 213,
         },
         {
             LearnSkill = { spellID = 116 },
@@ -1976,7 +1969,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestUncompleted = 5481,
             MinLevel = 4,
             Zone = 1420,
-            _index = 215,
+            _index = 214,
         },
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
@@ -1987,7 +1980,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestUncompleted = 5481,
             MinLevel = 6,
             Zone = 1420,
-            _index = 216,
+            _index = 215,
         },
         {
             LearnSkill = { spellIDs = { 100, 772 } },
@@ -1996,7 +1989,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestUncompleted = 5481,
             MinLevel = 4,
             Zone = 1420,
-            _index = 217,
+            _index = 216,
         },
         {
             LearnSkill = { spellID = 3127 },
@@ -2008,7 +2001,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             MinLevel = 6,
             Money = { operator = ">=", copper = 100 },
             Zone = 1420,
-            _index = 218,
+            _index = 217,
         },
         {
             LearnSkill = { spellID = 1757 },
@@ -2020,7 +2013,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             MinLevel = 6,
             Money = { operator = ">=", copper = 100 },
             Zone = 1420,
-            _index = 219,
+            _index = 218,
         },
         {
             SellItems = { junk = true, questID = 5481 },
@@ -2030,7 +2023,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Class = "WARLOCK",
             DontHaveSpell = 6307,
             Zone = 1420,
-            _index = 220,
+            _index = 219,
         },
         {
             BuyMerchant = { { quantity = 1, itemID = 16321, questID = 404 } },
@@ -2043,7 +2036,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             ItemCount = { count = 1, itemID = 16321, operator = "<" },
             Money = { operator = ">=", copper = 105 },
             Zone = 1420,
-            _index = 221,
+            _index = 220,
         },
         {
             LearnSkill = { spellID = 172 },
@@ -2052,7 +2045,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestUncompleted = 5481,
             MinLevel = 4,
             Zone = 1420,
-            _index = 222,
+            _index = 221,
         },
         {
             LearnSkill = { spellIDs = { 695, 1454 } },
@@ -2064,7 +2057,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             MinLevel = 6,
             Money = { operator = ">=", copper = 200 },
             Zone = 1420,
-            _index = 223,
+            _index = 222,
         },
         {
             LearnSkill = { spellID = 695 },
@@ -2075,7 +2068,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestUncompleted = 5481,
             MinLevel = 6,
             Zone = 1420,
-            _index = 224,
+            _index = 223,
         },
         {
             LearnProfession = 7411,
@@ -2087,7 +2080,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestUncompleted = 5481,
             MinLevel = 5,
             Zone = 1420,
-            _index = 225,
+            _index = 224,
         },
         {
             BuyMerchant = { { isSupply = true, quantity = 10, itemID = 4605, questID = 367, targetStock = true } },
@@ -2099,7 +2092,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             ItemCount = { count = 10, itemID = 4605, operator = "<" },
             Money = { copper = 262, operator = ">=" },
             Zone = 1420,
-            _index = 226,
+            _index = 225,
         },
         {
             BuyMerchant = { { isSupply = true, quantity = 15, itemID = 1179, questID = 367, targetStock = true } },
@@ -2111,7 +2104,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             ItemCount = { count = 15, itemID = 1179, operator = "<" },
             Money = { copper = 393, operator = ">=" },
             Zone = 1420,
-            _index = 227,
+            _index = 226,
         },
         {
             BuyMerchant = { { isSupply = true, quantity = 10, itemID = 1179, questID = 367, targetStock = true } },
@@ -2123,7 +2116,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             ItemCount = { count = 10, itemID = 1179, operator = "<" },
             Money = { copper = 262, operator = ">=" },
             Zone = 1420,
-            _index = 228,
+            _index = 227,
         },
         {
             BuyMerchant = { { isSupply = true, quantity = 5, itemID = 4605, questID = 367, targetStock = true } },
@@ -2135,7 +2128,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             ItemCount = { count = 5, itemID = 4605, operator = "<" },
             Money = { copper = 131, operator = ">=" },
             Zone = 1420,
-            _index = 229,
+            _index = 228,
         },
         {
             Qpart = { [99141] = { 2 } },
@@ -2144,7 +2137,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             GossipOptionIDs = { 142730 },
             Button = { ["99134-1"] = 286176 },
             Zone = 1420,
-            _index = 230,
+            _index = 229,
         },
         {
             PickUp = { 97558 },
@@ -2152,7 +2145,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Coord = { x = 77.2, y = 2026.7 },
             Button = { ["99134-1"] = 286176 },
             Zone = 1420,
-            _index = 231,
+            _index = 230,
         },
         {
             PickUp = { 367 },
@@ -2160,7 +2153,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Coord = { x = 346.94, y = 2258.95 },
             Button = { ["99134-1"] = 286176 },
             Zone = 1420,
-            _index = 232,
+            _index = 231,
         },
         {
             Qpart = { [5650] = { 1 } },
@@ -2171,7 +2164,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Class = "PRIEST",
             Race = "Scourge",
             Zone = 1420,
-            _index = 233,
+            _index = 232,
         },
         {
             Qpart = { [404] = { 1 } },
@@ -2181,7 +2174,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Button = { ["99134-1"] = 286176 },
             RaidIcon = { { npcID = 1526, questID = 404, objectiveIndex = 1 }, { npcID = 1525, questID = 404, objectiveIndex = 1 } },
             Zone = 1420,
-            _index = 234,
+            _index = 233,
         },
         {
             Qpart = { [99141] = { 3 } },
@@ -2190,7 +2183,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Coord = { x = 844.0, y = 2174.45 },
             Range = 30,
             Zone = 1420,
-            _index = 235,
+            _index = 234,
         },
         {
             Qpart = { [5481] = { 1 } },
@@ -2198,7 +2191,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Coord = { x = 1135.91, y = 2211.2 },
             Range = 30,
             Zone = 1420,
-            _index = 236,
+            _index = 235,
         },
         {
             Note = { "SAVE_60_LINEN_CLOTH_QUESTING_WAND_LATER" },
@@ -2206,7 +2199,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Class = "PRIEST",
             EquippedItemStat = { { slot = 18, stat = "QUALITY", operator = "<", value = 7.0, precision = 1, allowMissing = true }, { slot = 18, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = "<", value = 11.3, precision = 1, allowMissing = true } },
             IsQuestUncompleted = 5481,
-            _index = 237,
+            _index = 236,
         },
         {
             Qpart = { [365] = { 1 } },
@@ -2214,7 +2207,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Coord = { x = 1411.78, y = 2312.575 },
             Range = 30,
             Zone = 1420,
-            _index = 238,
+            _index = 237,
         },
         {
             PickUp = { 99144 },
@@ -2224,7 +2217,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             NoAutoAccept = true,
             Race = { "Orc", "Scourge" },
             Zone = 1420,
-            _index = 239,
+            _index = 238,
         },
         {
             Qpart = { [99144] = { 1 } },
@@ -2232,7 +2225,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Coord = { x = 1268.0, y = 2368.2 },
             Race = { "Orc", "Scourge" },
             Zone = 1420,
-            _index = 240,
+            _index = 239,
         },
         {
             Qpart = { [427] = { 1 } },
@@ -2242,7 +2235,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             RaidIcon = { { npcID = 1535, questID = 427, objectiveIndex = 1 } },
             Class = { "ROGUE", "WARRIOR" },
             Zone = 1420,
-            _index = 241,
+            _index = 240,
         },
         {
             Qpart = { [427] = { 1 } },
@@ -2251,7 +2244,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             RaidIcon = { { npcID = 1535, questID = 427, objectiveIndex = 1 } },
             Class = { "MAGE", "PALADIN", "PRIEST", "WARLOCK" },
             Zone = 1420,
-            _index = 242,
+            _index = 241,
         },
         {
             Qpart = { [367] = { 1 }, [97558] = { 2 } },
@@ -2259,7 +2252,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Range = 30,
             RaidIcon = { { npcID = 1547 } },
             Zone = 1420,
-            _index = 243,
+            _index = 242,
         },
         {
             DeathSkip = true,
@@ -2267,7 +2260,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Hardcore = false,
             IsQuestUncompleted = 5481,
             SkipForLvl = 10,
-            _index = 244,
+            _index = 243,
         },
         {
             Done = { 5481 },
@@ -2276,7 +2269,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Range = 30,
             Hardcore = false,
             Zone = 1420,
-            _index = 245,
+            _index = 244,
         },
         {
             PickUp = { 5482 },
@@ -2285,7 +2278,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Range = 30,
             Hardcore = false,
             Zone = 1420,
-            _index = 246,
+            _index = 245,
         },
         {
             Done = { 404 },
@@ -2294,7 +2287,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             GossipOptionIDs = { 142723 },
             Button = { ["99134-1"] = 286176 },
             Zone = 1420,
-            _index = 247,
+            _index = 246,
         },
         {
             PickUp = { 426 },
@@ -2303,7 +2296,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             GossipOptionIDs = { 142723 },
             Button = { ["99134-1"] = 286176 },
             Zone = 1420,
-            _index = 248,
+            _index = 247,
         },
         {
             Qpart = { [99141] = { 1 } },
@@ -2312,7 +2305,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             GossipOptionIDs = { 142723 },
             Button = { ["99134-1"] = 286176 },
             Zone = 1420,
-            _index = 249,
+            _index = 248,
         },
         {
             Done = { 367, 365 },
@@ -2320,7 +2313,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Coord = { x = 346.94, y = 2258.95 },
             Button = { ["99134-1"] = 286176 },
             Zone = 1420,
-            _index = 250,
+            _index = 249,
         },
         {
             PickUp = { 368, 407 },
@@ -2328,7 +2321,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Coord = { x = 346.94, y = 2258.95 },
             Button = { ["99134-1"] = 286176 },
             Zone = 1420,
-            _index = 251,
+            _index = 250,
         },
         {
             PickUp = { 95314 },
@@ -2337,7 +2330,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Button = { ["99134-1"] = 286176 },
             MinLevel = 7,
             Zone = 1420,
-            _index = 252,
+            _index = 251,
         },
         {
             LootItems = { { itemID = 208185, quantity = 1, includeBank = false } },
@@ -2346,7 +2339,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Button = { ["99134-1"] = 286176 },
             Class = "MAGE",
             IsQuestUncompleted = 427,
-            _index = 253,
+            _index = 252,
         },
         {
             Qpart = { [99134] = { 1 } },
@@ -2355,51 +2348,51 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Range = 30,
             Button = { ["99134-1"] = 286176 },
             Zone = 1420,
-            _index = 254,
+            _index = 253,
         },
         {
             Done = { 427 },
             Coord = { x = 295.87, y = 2277.93 },
             Zone = 1420,
-            _index = 255,
+            _index = 254,
         },
         {
             PickUp = { 370 },
             Coord = { x = 295.87, y = 2277.93 },
             Zone = 1420,
-            _index = 256,
+            _index = 255,
         },
         {
             Done = { 99141, 99134 },
             Coord = { x = 295.87, y = 2277.93 },
             Zone = 1420,
-            _index = 257,
+            _index = 256,
         },
         {
             DestroyItems = { items = { 286176 } },
             IsQuestUncompleted = 99144,
             Race = { "Orc", "Scourge" },
-            _index = 258,
+            _index = 257,
         },
         {
             Waypoint = 374,
             Coord = { x = 280.06, y = 2270.7 },
             Range = 5,
             Zone = 1420,
-            _index = 259,
+            _index = 258,
         },
         {
             Waypoint = 374,
             Coord = { x = 288.64, y = 2285.46 },
             Range = 5,
             Zone = 1420,
-            _index = 260,
+            _index = 259,
         },
         {
             PickUp = { 374, 398, 358 },
             Coord = { x = 265.15, y = 2305.94 },
             Zone = 1420,
-            _index = 261,
+            _index = 260,
         },
         {
             Done = { 99144 },
@@ -2408,7 +2401,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             MinLevel = 8,
             Race = { "Orc", "Scourge" },
             Zone = 1420,
-            _index = 262,
+            _index = 261,
         },
         {
             LearnSkill = { spellIDs = { 19740, 20271 } },
@@ -2417,7 +2410,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestUncompleted = 99144,
             MinLevel = 4,
             Zone = 1420,
-            _index = 263,
+            _index = 262,
         },
         {
             LearnSkill = { spellID = 679 },
@@ -2426,7 +2419,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestUncompleted = 99144,
             MinLevel = 6,
             Zone = 1420,
-            _index = 264,
+            _index = 263,
         },
         {
             LearnSkill = { spellID = 853 },
@@ -2435,14 +2428,14 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestUncompleted = 99144,
             MinLevel = 8,
             Zone = 1420,
-            _index = 265,
+            _index = 264,
         },
         {
             Done = { 99144 },
             Coord = { x = 311.9, y = 2250.7 },
             Race = { "Orc", "Scourge" },
             Zone = 1420,
-            _index = 266,
+            _index = 265,
         },
         {
             Waypoint = 5650,
@@ -2452,7 +2445,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestOnQuest = 5650,
             Race = "Scourge",
             Zone = 1420,
-            _index = 267,
+            _index = 266,
         },
         {
             Waypoint = 5650,
@@ -2462,7 +2455,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestOnQuest = 5650,
             Race = "Scourge",
             Zone = 1420,
-            _index = 268,
+            _index = 267,
         },
         {
             Done = { 5650 },
@@ -2470,7 +2463,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Class = "PRIEST",
             Race = "Scourge",
             Zone = 1420,
-            _index = 269,
+            _index = 268,
         },
         {
             LearnSkill = { spellIDs = { 589, 2052 } },
@@ -2479,7 +2472,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestUncompleted = 96658,
             MinLevel = 4,
             Zone = 1420,
-            _index = 270,
+            _index = 269,
         },
         {
             LearnSkill = { spellID = 1243 },
@@ -2488,7 +2481,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             IsQuestUncompleted = 96658,
             MinLevel = 1,
             Zone = 1420,
-            _index = 271,
+            _index = 270,
         },
         {
             LearnSkill = { spellIDs = { 591, 17 } },
@@ -2496,6 +2489,14 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Class = "PRIEST",
             IsQuestUncompleted = 96658,
             MinLevel = 6,
+            Zone = 1420,
+            _index = 271,
+        },
+        {
+            Grind = 7,
+            Coord = { x = 454.6, y = 2224.2 },
+            Range = 30,
+            AllOf = { { AnyOf = { { IsQuestNotOnQuest = 375, IsQuestUncompleted = 375 } } } },
             Zone = 1420,
             _index = 272,
         },

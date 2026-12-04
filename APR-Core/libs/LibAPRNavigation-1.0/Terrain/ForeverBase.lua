@@ -234,6 +234,19 @@ local function selectSurface(ctx, p, previous, goal, snap)
         end
         if not height then height = Data.RecordedFloorHint(st, p.x, p.y, nil, ctx.work) end
     end
+    -- A roof and several indoor storeys can share one XY. Without height
+    -- evidence, only the indoor surfaces are candidates for an indoor player.
+    if not goal and height == nil and p.indoors == true and tile.layers[cell] then
+        local indoor = {}
+        for i = 0, #tile.layers[cell] do
+            local node = i == 0 and cell or tile.layers[cell][i]
+            if tile.z[node] and (tile.class[node] or 0) % 8 == 4 then indoor[#indoor + 1] = node end
+        end
+        if #indoor > 0 then
+            if snap or #indoor == 1 then return tile, indoor[1], indoor end
+            return tile, nil, indoor
+        end
+    end
     local best, gap = Data.Nearest(tile, cell, height)
     if height == nil and not best then
         local layers = tile.layers[cell]
@@ -1100,13 +1113,13 @@ end
 
 local function search(st, from, to, options, work, deferPreview)
     local ctx = context(st, options, work)
-    local first, start = selectSurface(ctx, from, options.previousSurface, false, true)
+    local first, start, starts = selectSurface(ctx, from, options.previousSurface, false, true)
     local last, finish = selectSurface(ctx, to, nil, true, true)
     if not first or not last or not start or not finish then
         return { state = "unavailable", reason = ctx.unavailable and "data" or "surface" }
     end
     local startSurface, goalSurface = point(st, first, start), point(st, last, finish)
-    local starts = searchSurfaces(ctx, first, start, from, options.previousSurface)
+    starts = starts or searchSurfaces(ctx, first, start, from, options.previousSurface)
     local goals = searchSurfaces(ctx, last, finish, to)
     if first.key == last.key then
         local tree = localTree(ctx, first, starts, goals)
@@ -1201,7 +1214,7 @@ function Engine.Height(world, p, previous, work)
     local st = Data.State(world, work)
     if not st then return end
     local ctx = context(st, nil, work)
-    local tile, node = selectSurface(ctx, p, previous, false, false)
+    local tile, node, indoor = selectSurface(ctx, p, previous, false, false)
     if node then
         local witness = point(st, tile, node)
         witness.x, witness.y = p.x, p.y
@@ -1217,7 +1230,7 @@ function Engine.Height(world, p, previous, work)
         end
         return tile.z[node], witness
     end
-    if Detail and not previous then return Detail.Height(st, p, work) end
+    if Detail and not previous and not indoor then return Detail.Height(st, p, work) end
 end
 
 function Engine.Sight(world, from, to, options, work)
