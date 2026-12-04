@@ -607,6 +607,7 @@ for _, profile in ipairs({"forever","retail"}) do
         assert(waypoint.Coord.x == 0 and waypoint.Coord.y == 70 and not nav:IsNavigating())
         local preview = nav:GetPreview()
         assert(#preview == 1 and preview[1].generated and preview[1].breakBefore and preview[1].Coord.y == 70)
+        assert(preview[1].step.serviceType == "repair", "The initial destination identifies the selected service")
         waypointShown = true
     end
     local terrain={HasMap=function() return true end}

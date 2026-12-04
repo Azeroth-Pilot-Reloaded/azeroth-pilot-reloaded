@@ -62,7 +62,12 @@ local function StylePins(pool, scope)
     local prefix = scope == "map" and "mapshowNextSteps" or "minimapshowNextSteps"
     local profile = APR.settings.profile
     for _, pin in pairs(pool) do
-        pin:SetSize(profile[prefix .. "Size"], profile[prefix .. "Size"])
+        local size = profile[prefix .. "Size"]
+        pin:SetSize(size, size)
+        if pin.serviceIcon then
+            local iconSize = size * Constants.SERVICE_ICON_SCALE
+            pin.serviceIcon:SetSize(iconSize, iconSize)
+        end
         if pin.guidancePoint and Constants.guidanceIcons[pin.guidancePoint.kind or pin.guidancePoint.type] then
             pin.icon:SetVertexColor(1, 1, 1)
         else
@@ -147,7 +152,19 @@ local function AcquirePin(self, pool, key, stepIndex, step, scope, guidance)
     if guidance and pin.icon then
         local icon = Constants.guidanceIcons[guidance.kind or guidance.type]
         pin.icon:SetTexture(icon or "Interface\\Addons\\APR\\APR-Core\\assets\\Icon.tga")
-        if icon then pin.icon:SetVertexColor(1, 1, 1) end
+        if icon then
+            pin.icon:SetVertexColor(1, 1, 1)
+        else
+            pin.icon:SetVertexColor(unpack(profile[prefix .. "Color"]))
+        end
+        local serviceIcon = guidance.step and Constants.serviceIcons[guidance.step.serviceType]
+        if serviceIcon and not pin.serviceIcon then
+            pin.serviceIcon = pin:CreateTexture(nil, "OVERLAY", nil, 1)
+            pin.serviceIcon:SetPoint("CENTER", pin, "CENTER")
+            local size = pin:GetWidth() * Constants.SERVICE_ICON_SCALE
+            pin.serviceIcon:SetSize(size, size)
+        end
+        if pin.serviceIcon then pin.serviceIcon:SetTexture(serviceIcon) end
     end
     return pin
 end--[[APR_DIAG]]; AcquirePin = APRTrace("APR-Core/features/navigation/map/MapPins.lua:112:AcquirePin#10", AcquirePin)--[[/APR_DIAG]]

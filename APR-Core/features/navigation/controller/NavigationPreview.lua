@@ -113,7 +113,7 @@ end--[[APR_DIAG]]; nav.PublishTravelPrefix = APRTrace("APR-Core/features/navigat
 
 function nav:GetPreview()
     local service = APR.Services and APR.Services:GetStep()
-    local servicePin = service and (service._mapWaypoint or service.serviceWaypoint)
+    local servicePin = service and (service._mapWaypoint or service.serviceWaypoint or service.serviceType)
     local guiding = self:IsNavigating()
     local fragments = (not guiding or self.walkingPrefix) and self.walkingPreview
     if self:BlocksDirectGuidance() and not fragments and not servicePin then return Constants.EMPTY_GUIDANCE end
