@@ -220,7 +220,7 @@ function Preview:Build(guidance, step, index, steps, cursor, passages)
                             or (passage.x - aim.x) * (position.x - aim.x)
                                 + (passage.y - aim.y) * (position.y - aim.y) >= 0 then
                             local pin = enginePoint(passage, entry)
-                            pin.kind, pin.label, pin.arrival = "crossing", passageLabel(passage), nil
+                            pin.kind, pin.passageKind, pin.label, pin.arrival = "crossing", passage.kind, passageLabel(passage), nil
                             if confirmed and passage.id then confirmed[passage.id] = true end
                             pin.instanceID, pin.uiMapID, pin.walkStep = bend.instanceID, passage.uiMapID or bend.uiMapID, entry
                             pin.estimated, pin.breakBefore = bend.estimated, bend.breakBefore
@@ -277,7 +277,7 @@ function Preview:Build(guidance, step, index, steps, cursor, passages)
     for _, passage in ipairs(passages or {}) do
         if not confirmed[passage.id] then
             local pin = enginePoint(passage, passage)
-            pin.kind, pin.label, pin.arrival = "crossing", passageLabel(passage), nil
+            pin.kind, pin.passageKind, pin.label, pin.arrival = "crossing", passage.kind, passageLabel(passage), nil
             pin.breakBefore, pin.breakAfter, pin.provisional = true, true, true
             append(points, pin)
         end
