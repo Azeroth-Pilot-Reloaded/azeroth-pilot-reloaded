@@ -654,13 +654,13 @@ function nav:AdvanceWalkingPath(step, position, provider, beforePublication)
         end
     end
     if beforePublication then
-        local departure = step.path[cursor - 1]
+        local crossingDeparture = step.path[cursor - 1]
         -- A directed crossing is already proved by the graph. The player
         -- can join at its departure even when its landing has no straight chord.
         return cursor >= #step.path, aim ~= nil or (not unavailable and (atStart
             or provider:CanFollowWalkingSegment(position, target, true) == true
-            or target.discrete and target.geometryVerified and departure.geometryVerified
-                and WalkingPointReached(position, departure, provider)))
+            or target.discrete and target.geometryVerified and crossingDeparture.geometryVerified
+                and WalkingPointReached(position, crossingDeparture, provider)))
     end
     return cursor >= #step.path and (not endpoint.mandatory or WalkingPointReached(position, endpoint, provider))
 end--[[APR_DIAG]]; nav.AdvanceWalkingPath = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:494:nav:AdvanceWalkingPath#14", nav.AdvanceWalkingPath)--[[/APR_DIAG]]

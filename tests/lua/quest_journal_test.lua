@@ -137,19 +137,33 @@ local title = {
     end,
 }
 local row = { Text = title, Checkbox = {}, textures = {}, CreateTexture = CreateTexture }
-local hudTitle = setmetatable({ value = "Tracked quest" }, { __index = title })
+local hudTitle = setmetatable({
+    value = "Tracked quest",
+    GetWidth = function(self) return self.layoutWidth end,
+}, { __index = title })
 local hudBlock = {
     HeaderText = hudTitle, HeaderButton = {},
     IsVisible = function() return true end,
+    AdjustRightEdgeOffset = function(self, offset) self.rightEdgeOffset = self.rightEdgeOffset + offset end,
 }
 local trackerVisible, inCombat = false, false
 function InCombatLockdown() return inCombat end
-local function CreateTracker()
+local function CreateTracker(isVisible)
     return {
-        IsVisible = function() return trackerVisible end,
+        IsVisible = isVisible or function() return trackerVisible end,
         HookScript = function(self, script, fn) self[script] = fn end,
         EnumerateActiveBlocks = function(self, fn) if self.block then fn(self.block) end end,
-        EndLayout = function(self, block) self.block = block end,
+        GetBlock = function(self, id)
+            assert(self.block.id == id)
+            self.block.rightEdgeOffset = 0
+        end,
+        GetExistingBlock = function(self, id) return self.block.id == id and self.block end,
+        EndLayout = function(self, block)
+            self.block = block
+            self:GetBlock(block.id)
+            block.HeaderText.layoutWidth = 230 + block.rightEdgeOffset - (block.itemButtonWidth or 0)
+        end,
+        MarkDirty = function(self) self:EndLayout(self.block) end,
         OnFreeBlock = function(self) self.block = nil end,
     }
 end
@@ -259,6 +273,23 @@ ShowJournal()
 Send("ADDON_LOADED", "NativeInterfaces")
 assert(not frame.registered.ADDON_LOADED, "Demand-loaded hooks register once")
 
+-- The optional details frame is created at login, after the native hooks are ready.
+local alternateNotice = { IsShown = function(self) return self.shown end }
+local alternateHeader = { AccountCompletedNotice = alternateNotice }
+local alternateDetails = {
+    BackFrame = alternateHeader,
+    IsVisible = function(self) return self.shown end,
+    HookScript = details.HookScript,
+}
+KT_QuestMapFrame = { DetailsFrame = alternateDetails }
+function KT_QuestMapFrame_ShowQuestDetails(questID)
+    alternateDetails.questID = questID
+    if not alternateDetails.shown then
+        alternateDetails.shown = true
+        if alternateDetails.OnShow then alternateDetails:OnShow() end
+    end
+end
+
 QuestLogQuests_Update(501)
 trackerVisible = true
 hudBlock.id = 501
@@ -328,20 +359,26 @@ hudTitle.wrappedWidth = nil
 hudTitle:SetText("Tracked quest")
 Drain()
 assert(hudLogo.point[4] == 114)
-hudTitle.wrappedWidth = 228
+hudBlock.itemButtonWidth = 20
 hudBlock.poiButton = { IsShown = function() return true end }
+hudTitle.wrappedWidth = 194
 QuestObjectiveTracker:EndLayout(hudBlock)
 Drain()
-assert(hudLogo.point[2] == hudBlock.poiButton, "A full width title moves the logo next to the POI")
+assert(hudTitle:GetWidth() == 194, "The title leaves room for both the logo and the native action button")
+assert(hudLogo.point[1] == "LEFT" and hudLogo.point[2] == hudTitle and hudLogo.point[4] == 198)
+assert(hudLogo.point[4] + hudLogo.width == 210, "The full title and logo fit before the action button")
 hudBlock.poiButton = nil
+hudTitle.lines = { { right = 214, top = 108, bottom = 94 }, { right = 75, top = 94, bottom = 80 } }
 QuestObjectiveTracker:EndLayout(hudBlock)
 Drain()
-assert(hudLogo.point[1] == "RIGHT" and hudLogo.point[2] == hudTitle)
-hudTitle.wrappedWidth = nil
+assert(hudLogo.point[2] == hudTitle and hudLogo.point[4] == 59 and hudLogo.point[5] == 7,
+    "A wrapped title keeps the logo after its last line")
+hudTitle.wrappedWidth, hudTitle.lines = nil, nil
 profile.currentStepShowQuestTrackerLogo = false
 journal:QueueRefresh()
 Drain()
 assert(not hudLogo.shown and logo.shown and not tipShown)
+assert(hudTitle:GetWidth() == 210, "Disabling the logo returns its space to the title")
 profile.currentStepShowQuestTrackerLogo = true
 journal:QueueRefresh()
 Drain()
@@ -373,7 +410,64 @@ hudBlock.id = 515
 CampaignQuestObjectiveTracker:EndLayout(hudBlock)
 Drain()
 assert(not hudLogo.shown and not tipShown, "A reused HUD block reflects the new quest")
+assert(hudTitle:GetWidth() == 210, "A reused block for an unmarked quest recovers its title width")
 trackerVisible = false
+
+-- Tracker providers can finish loading after the native journal has installed its hooks.
+visible = false
+local alternateVisible = true
+local alternate = CreateTracker(function() return alternateVisible end)
+KT_QuestObjectiveTracker = alternate
+local alternateTitle = setmetatable({ value = "Alternate title", GetWidth = hudTitle.GetWidth }, { __index = title })
+local alternateBlock = {
+    id = 501, HeaderText = alternateTitle, HeaderButton = {}, IsVisible = hudBlock.IsVisible,
+    AdjustRightEdgeOffset = hudBlock.AdjustRightEdgeOffset,
+}
+local lineTitle = setmetatable({ value = "Pooled title |A:quest-marker:14:14|a" }, { __index = title })
+local pooledLine = { mode = "quest", Quest = { Id = 502 }, label = lineTitle, IsVisible = hudBlock.IsVisible }
+local objectiveLine = { mode = "objective", Quest = pooledLine.Quest, label = title, IsVisible = hudBlock.IsVisible }
+local lineTracker = { UpdateFormatting = function() end }
+APR.QuestTracker = {
+    GetPooledQuestTracker = function()
+        local rows = { pooledLine, objectiveLine }
+        return lineTracker, { GetHighestIndex = function() return #rows end, GetLine = function(i) return rows[i] end }
+    end,
+}
+Send("PLAYER_ENTERING_WORLD")
+alternate:EndLayout(alternateBlock)
+Drain()
+local alternateLogo = alternateBlock.HeaderButton.hoverFrame
+assert(alternateLogo.shown and alternateTitle:GetWidth() == 214, "The alternate block reserves title space")
+
+TrackedQuests = { IsVisible = function() return true end }
+lineTracker:UpdateFormatting()
+Drain()
+local pooledLogo = pooledLine.hoverFrame
+assert(pooledLogo.shown and pooledLogo.point[2] == lineTitle and not objectiveLine.hoverFrame)
+assert(lineTitle.value == "Pooled title |A:quest-marker:14:14|a")
+pooledLogo:OnEnter()
+assert(table.concat(lines, "|") == expectedHUDTooltip, "The pooled title uses its own quest ID for hover")
+pooledLine.mode = "objective"
+lineTracker:UpdateFormatting()
+Drain()
+assert(not pooledLogo.shown and not tipShown, "Reusing a quest title for an objective clears its logo")
+pooledLine.mode, pooledLine.Quest = "quest", { Id = 515 }
+lineTracker:UpdateFormatting()
+Drain()
+assert(not pooledLogo.shown, "A title outside the active route and acceptance receipts stays unmarked")
+pooledLine.Quest.Id = 501
+lineTracker:UpdateFormatting()
+Drain()
+assert(pooledLogo.shown and pooledLine.hoverFrame == pooledLogo and #pooledLogo.textures == 1)
+profile.currentStepShowQuestTrackerLogo = false
+journal:QueueRefresh()
+Drain()
+assert(not pooledLogo.shown and not alternateLogo.shown and alternateTitle:GetWidth() == 230)
+profile.currentStepShowQuestTrackerLogo = true
+alternate:OnFreeBlock(alternateBlock)
+alternateVisible = false
+TrackedQuests, KT_QuestObjectiveTracker = nil, nil
+visible = true
 
 QuestMapFrame_ShowQuestDetails(502)
 Drain()
@@ -409,6 +503,35 @@ assert(detailsLogo.shown)
 visible, detailsVisible = true, false
 details:OnHide()
 assert(not detailsLogo.shown)
+
+visible = false
+KT_QuestMapFrame_ShowQuestDetails(502)
+Drain()
+local alternateDetailsLogo = alternateHeader.button
+assert(alternateDetailsLogo and alternateDetailsLogo.shown and alternateDetailsLogo.file == detailsLogo.file,
+    "The optional details panel has its own APR button even with all native surfaces hidden")
+assert(alternateDetailsLogo.point[2] == alternateHeader and not detailsLogo.shown)
+alternateDetailsLogo:OnClick()
+assert(scannedQuest == 502)
+alternateNotice.shown = true
+KT_QuestMapFrame_ShowQuestDetails(501)
+Drain()
+assert(alternateHeader.button == alternateDetailsLogo and alternateDetailsLogo.point[2] == alternateNotice,
+    "A quest change refreshes the header even while the panel stays visible")
+alternateDetailsLogo:OnClick()
+assert(scannedQuest == 501)
+profile.enableAddon = false
+journal:QueueRefresh()
+Drain()
+assert(not alternateDetailsLogo.shown)
+profile.enableAddon = true
+journal:QueueRefresh()
+Drain()
+assert(alternateDetailsLogo.shown)
+alternateDetails.shown = false
+alternateDetails:OnHide()
+assert(not alternateDetailsLogo.shown)
+visible = true
 
 Receive(515)
 QuestLogQuests_Update(515)
