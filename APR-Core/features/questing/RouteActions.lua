@@ -373,12 +373,25 @@ function APR:GetRouteActionState()
     return self.routeActionState
 end--[[APR_DIAG]]; APR.GetRouteActionState = APRTrace("APR-Core/features/questing/RouteActions.lua:328:APR:GetRouteActionState#15", APR.GetRouteActionState)--[[/APR_DIAG]]
 
-function APR:GetRouteActionText(key, rule, isCurrentStep, state)
+function APR:GetRouteActionText(key, rule, isCurrentStep, state, step)
     local label = L[key:upper()]
     if type(rule) ~= "table" then return label end
 
     if key == "LearnSkill" and rule.allAvailable == true then
-        return isCurrentStep and L["LEARNSKILL_ALL_AVAILABLE"] or label
+        local lines = { L["LEARNSKILL_ALL_AVAILABLE"] }
+        if step and step.Class then
+            local classes = type(step.Class) == "table" and step.Class or { step.Class }
+            local names = {}
+            for _, class in ipairs(classes) do
+                names[#names + 1] = (LOCALIZED_CLASS_NAMES_MALE and LOCALIZED_CLASS_NAMES_MALE[class]) or class
+            end
+            if #names > 0 then lines[#lines + 1] = table.concat(names, "/") .. " - " .. TRAINER end
+        end
+        local npcName = rule.npcID and APRData and APRData.NPCList and APRData.NPCList[rule.npcID]
+        if npcName then lines[#lines + 1] = npcName end
+        local zone = step and step.Zone and self:GetMapInfoCached(step.Zone)
+        if zone and zone.name then lines[#lines + 1] = zone.name end
+        return table.concat(lines, "\n")
     end
 
     local function Fallback()
@@ -593,7 +606,7 @@ function APR:HandleRouteAction(step)
                 else self:QueueRouteItemDestruction(state) end
             end
             if self.currentStep and self.currentStep.AddQuestSteps then
-                self.currentStep:AddQuestSteps(key, self:GetRouteActionText(key, rule, true, state), key, false, true)
+                self.currentStep:AddQuestSteps(key, self:GetRouteActionText(key, rule, true, state, step), key, false, true)
             end
             if self.currentStep and key == "TameBeast" then
                 self.currentStep:AddStepButton(key .. "-spell", rule.spellID or 1515, "spell")
