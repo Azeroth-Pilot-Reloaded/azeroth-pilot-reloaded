@@ -183,6 +183,8 @@ class GuardAuditTests(unittest.TestCase):
                 HandleMissingQuest = function() count.missing = count.missing + 1 end,
                 Contains = function() return false end,
                 TrackQuest = noop}
+            -- This fixture tests missing-quest reporting, not presentation text.
+            function APR:GetTurnInQuestDetails(_, ids) return ids end
             APR.currentStep.AddQuestStepsWithDetails = noop
             APRData = {synthetic = {BonusSkips = {}}}
             C_QuestLog = {IsQuestFlaggedCompleted = function() return false end}
