@@ -330,7 +330,7 @@ function APR:GetStepString(step, skipNote, nextStep)
         return self:GetLootMoneyStepText(step.LootMoney), "LootMoney"
     end
     for _, key in ipairs(self.routeActionKeys or {}) do
-        if step[key] then return self:GetRouteActionText(key, step[key]), key end
+        if step[key] then return self:GetRouteActionText(key, step[key], false, nil, step), key end
     end
     if step.SkillGoal then return self:GetSkillGoalStepText(step.SkillGoal), "SkillGoal" end
     if not skipNote and step.Note then
