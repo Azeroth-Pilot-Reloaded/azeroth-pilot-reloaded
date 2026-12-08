@@ -1,6 +1,7 @@
 -- One synthetic step can contain many objectives. Its model preparation and
 -- viewport binding must both yield without publishing incomplete content.
 local env = dofile("tests/lua/route_ui_test_env.lua")
+dofile("APR-Core/utils/StepUtils.lua")
 local function noop() end
 local now, charge, failures = 0, false, {}
 local failText

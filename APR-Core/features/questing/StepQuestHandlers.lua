@@ -146,7 +146,11 @@ function handlers.PickUp(step, showStepDetails, currentStepIndex)
             APR:NextQuestStep()
             return true
         elseif showStepDetails then
-            APR.currentStep:AddQuestStepsWithDetails("PickUp", L["PICK_UP_Q"], { myQuestID })
+            APR.currentStep:AddQuestStepsWithDetails(
+                "PickUp",
+                L["PICK_UP_Q"],
+                APR:GetPickUpQuestDetails(step, { myQuestID })
+            )
         end
     else
         local completedCount = 0
@@ -165,7 +169,11 @@ function handlers.PickUp(step, showStepDetails, currentStepIndex)
             APR:NextQuestStep()
             return true
         elseif showStepDetails then
-            APR.currentStep:AddQuestStepsWithDetails("PickUp", L["PICK_UP_Q"], uncompletedIDs)
+            APR.currentStep:AddQuestStepsWithDetails(
+                "PickUp",
+                L["PICK_UP_Q"],
+                APR:GetPickUpQuestDetails(step, uncompletedIDs)
+            )
         end
     end
 end--[[APR_DIAG]]
@@ -207,7 +215,11 @@ function handlers.Done(step, showStepDetails, currentStepIndex)
         end
         if showStepDetails then
             if questToHighlight then
-                APR.currentStep:AddQuestStepsWithDetails("Done", L["TURN_IN_Q"], { questToHighlight })
+                APR.currentStep:AddQuestStepsWithDetails(
+                    "Done",
+                    L["TURN_IN_Q"],
+                    APR:GetTurnInQuestDetails(step, { questToHighlight })
+                )
             elseif missingQuestID then
                 ShowMissingQuest(missingQuestID)
             end
@@ -234,7 +246,11 @@ function handlers.Done(step, showStepDetails, currentStepIndex)
             APR:UpdateNextStep()
             return true
         elseif showStepDetails then
-            APR.currentStep:AddQuestStepsWithDetails("Done", L["TURN_IN_Q"], uncompletedIDs)
+            APR.currentStep:AddQuestStepsWithDetails(
+                "Done",
+                L["TURN_IN_Q"],
+                APR:GetTurnInQuestDetails(step, uncompletedIDs)
+            )
         end
     end
     if questToHighlight then

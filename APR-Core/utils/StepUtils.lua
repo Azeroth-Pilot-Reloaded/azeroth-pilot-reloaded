@@ -447,6 +447,76 @@ end--[[APR_DIAG]]
 APR.GetLootItemsStepText =
     APRTrace("APR-Core/utils/StepUtils.lua:334:APR:GetLootItemsStepText#10", APR.GetLootItemsStepText)--[[/APR_DIAG]]
 
+-- Use only this interaction step's authored targets, preserving quest-to-NPC associations.
+function APR:GetQuestInteractionText(step, questID, actionLabel)
+    local title = self:GetQuestTitle(questID) or (tostring(questID) .. " - " .. UNKNOWN)
+    local targets = step and step.RaidIcon
+    if type(targets) == "number" then
+        targets = { targets }
+    elseif type(targets) == "table" and targets.npcID then
+        targets = { targets }
+    end
+    if type(targets) ~= "table" then return title end
+    local matching, shared = {}, {}
+    for _, entry in ipairs(targets) do
+        local npcID = type(entry) == "table" and entry.npcID or entry
+        local targetQuest = type(entry) == "table" and entry.questID or nil
+        if type(npcID) == "number" then
+            if targetQuest == questID then
+                matching[#matching + 1] = npcID
+            elseif targetQuest == nil then
+                shared[#shared + 1] = npcID
+            end
+        end
+    end
+    -- An unqualified target is safe only when it identifies one recipient.
+    local candidates = #matching > 0 and matching or (#shared == 1 and shared or {})
+    local names, seen = {}, {}
+    for _, npcID in ipairs(candidates) do
+        local name = self:GetRaidIconNpcName(npcID)
+        if name and not seen[name] then
+            seen[name] = true
+            names[#names + 1] = name
+        end
+    end
+    if #names > 0 then
+        return title .. " — " .. string.format(actionLabel, table.concat(names, ", "))
+    end
+    return title
+end--[[APR_DIAG]]
+APR.GetQuestInteractionText =
+    APRTrace("APR-Core/utils/StepUtils.lua:433:APR:GetQuestInteractionText#12", APR.GetQuestInteractionText)--[[/APR_DIAG]]
+
+function APR:GetTurnInQuestText(step, questID)
+    return self:GetQuestInteractionText(step, questID, L["TURN_IN_TO_NPC"])
+end--[[APR_DIAG]]
+APR.GetTurnInQuestText = APRTrace("APR-Core/utils/StepUtils.lua:464:APR:GetTurnInQuestText#13", APR.GetTurnInQuestText)--[[/APR_DIAG]]
+
+function APR:GetPickUpQuestText(step, questID)
+    return self:GetQuestInteractionText(step, questID, L["PICK_UP_FROM_NPC"])
+end--[[APR_DIAG]]
+APR.GetPickUpQuestText = APRTrace("APR-Core/utils/StepUtils.lua:468:APR:GetPickUpQuestText#14", APR.GetPickUpQuestText)--[[/APR_DIAG]]
+
+function APR:GetPickUpQuestDetails(step, questIDs)
+    local details = {}
+    for _, questID in ipairs(questIDs) do
+        details[#details + 1] = { questID = questID, questName = self:GetPickUpQuestText(step, questID) }
+    end
+    return details
+end--[[APR_DIAG]]
+APR.GetPickUpQuestDetails =
+    APRTrace("APR-Core/utils/StepUtils.lua:472:APR:GetPickUpQuestDetails#15", APR.GetPickUpQuestDetails)--[[/APR_DIAG]]
+
+function APR:GetTurnInQuestDetails(step, questIDs)
+    local details = {}
+    for _, questID in ipairs(questIDs) do
+        details[#details + 1] = { questID = questID, questName = self:GetTurnInQuestText(step, questID) }
+    end
+    return details
+end--[[APR_DIAG]]
+APR.GetTurnInQuestDetails =
+    APRTrace("APR-Core/utils/StepUtils.lua:480:APR:GetTurnInQuestDetails#16", APR.GetTurnInQuestDetails)--[[/APR_DIAG]]
+
 --- Build the waypoint summary text by scanning upcoming steps for actionable instructions.
 -- Notes are a fallback only when no upcoming action can describe the destination.
 function APR:CheckWaypointText()
@@ -461,7 +531,7 @@ function APR:CheckWaypointText()
         end
         return false
     end--[[APR_DIAG]]
-    IsInList = APRTrace("APR-Core/utils/StepUtils.lua:348:IsInList#12", IsInList)--[[/APR_DIAG]]
+    IsInList = APRTrace("APR-Core/utils/StepUtils.lua:494:IsInList#18", IsInList)--[[/APR_DIAG]]
 
     local steps = APR:GetRouteSteps(APR.ActiveRoute)
     local step, i = self:GetNextApplicableStep(steps, currentStepIndex - 1)
@@ -471,6 +541,26 @@ function APR:CheckWaypointText()
 
         if stepKey then
             if IsInList(stepKey, APR.mainStepOptions) then
+                -- Waypoint summaries need the destination quests as well as the action label.
+                if stepKey == "PickUp" or stepKey == "Done" or stepKey == "Qpart" or stepKey == "QpartPart" then
+                    local questIDs = self:GetStepQuestIDs({ [stepKey] = step[stepKey] })
+                    if stepKey == "Qpart" or stepKey == "QpartPart" then table.sort(questIDs) end
+                    local seen = {}
+                    for _, questID in ipairs(questIDs) do
+                        if not seen[questID] then
+                            seen[questID] = true
+                            local name
+                            if stepKey == "Done" then
+                                name = self:GetTurnInQuestText(step, questID)
+                            elseif stepKey == "PickUp" then
+                                name = self:GetPickUpQuestText(step, questID)
+                            else
+                                name = self:GetQuestTitle(questID)
+                            end
+                            stepText = stepText .. "\n- " .. (name or (tostring(questID) .. " - " .. UNKNOWN))
+                        end
+                    end
+                end
                 return "[" .. L["WAYPOINT"] .. "] - " .. stepText
             elseif not step["Waypoint"] and IsInList(stepKey, APR.secondaryStepOptions) then
                 return "[" .. L["WAYPOINT"] .. "] - " .. stepText
