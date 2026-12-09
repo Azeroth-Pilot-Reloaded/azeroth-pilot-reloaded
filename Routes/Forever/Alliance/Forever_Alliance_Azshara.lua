@@ -873,7 +873,6 @@ APR.RouteQuestStepList["Forever-Alliance-Azshara"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.4, y = -4614.5 },
             SkipIfCooldown = { { itemID = 6948, operator = ">", seconds = 2, once = true } },
             Class = "MAGE",
             HasSpell = 3562,
@@ -898,7 +897,6 @@ APR.RouteQuestStepList["Forever-Alliance-Azshara"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -2593.82, y = 7867.06 },
             SkipIfCooldown = { { itemID = 6948, operator = ">", seconds = 2, once = true } },
             Class = "DRUID",
             HasSpell = 18960,

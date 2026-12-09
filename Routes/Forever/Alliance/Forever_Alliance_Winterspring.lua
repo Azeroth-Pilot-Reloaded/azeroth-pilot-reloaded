@@ -160,8 +160,7 @@ APR.RouteQuestStepList["Forever-Alliance-Winterspring-Silithus"] = {
             _index = 14,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 12042 },
-            Coord = { x = -2593.82, y = 7867.21 },
+            LearnSkill = { allAvailable = true },
             Class = "DRUID",
             OnlyInZones = { 1450 },
             Zone = 1450,
@@ -879,8 +878,7 @@ APR.RouteQuestStepList["Forever-Alliance-Winterspring-Silithus"] = {
             _index = 91,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 12042 },
-            Coord = { x = -2593.82, y = 7867.21 },
+            LearnSkill = { allAvailable = true },
             Class = "DRUID",
             OnlyInZones = { 1450 },
             Race = { "NightElf", "Skyborne" },

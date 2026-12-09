@@ -73,7 +73,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.48, y = -4614.62 },
             Class = "MAGE",
             IsQuestUncompleted = 637,
             MinLevel = 1,
@@ -101,7 +100,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1111.62, y = -4599.09 },
             Class = "WARLOCK",
             IsQuestUncompleted = 637,
             MinLevel = 1,
@@ -111,7 +109,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -896.55, y = -4601.68 },
             Class = "PALADIN",
             IsQuestUncompleted = 637,
             MinLevel = 1,
@@ -121,7 +118,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 47.3, 13.5),
             Class = "SHAMAN",
             IsQuestUncompleted = 637,
             MinLevel = 1,
@@ -309,7 +305,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 61.609, 15.269),
             Class = "HUNTER",
             IsQuestUncompleted = 1274,
             MinLevel = 30,
@@ -318,9 +313,8 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
             _index = 34,
         },
         {
-            LearnSkill = { allAvailable = true },
+            LearnSkill = { allAvailable = true, pet = true },
             Note = { "NATURE_FROST_RESISTANCES_MAXED_PET" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 61.576, 15.996),
             Class = "HUNTER",
             IsQuestUncompleted = 1274,
             MinLevel = 30,
@@ -365,7 +359,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
         {
             LearnSkill = { allAvailable = true },
             ExtraLineText = "HIT_LEVEL_30_TURNING_FEW_QUESTS_STORMWIND_REMEMBER",
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 61.609, 15.269),
             Class = "HUNTER",
             IsQuestUncompleted = 1241,
             MinLevel = 1,
@@ -756,7 +749,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -2593.82, y = 7867.21 },
             Class = "DRUID",
             IsQuestUncompleted = 78,
             MinLevel = 30,
@@ -1385,7 +1377,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [335] = { 1 } },
-            Coord = { x = -2593.82, y = 7867.21 },
             Class = "DRUID",
             MinLevel = 32,
             OnlyInZones = { 1450 },
@@ -1544,7 +1535,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [335] = { 1 } },
-            Coord = { x = 885.34, y = -9006.15 },
             Class = "MAGE",
             IsQuestUncompleted = 1078,
             MinLevel = 1,
@@ -1633,7 +1623,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [335] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 78.68, 45.79),
             Class = "WARRIOR",
             IsQuestUncompleted = 1246,
             MinLevel = 1,
@@ -1651,7 +1640,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [335] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 74.65, 52.83),
             Class = "ROGUE",
             IsQuestUncompleted = 1246,
             MinLevel = 1,
@@ -1774,7 +1762,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 26.117, 77.225),
             Class = "WARLOCK",
             IsQuestUncompleted = 336,
             MinLevel = 1,
@@ -1818,7 +1805,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 38.67, 32.82),
             Class = "PALADIN",
             IsQuestUncompleted = 336,
             MinLevel = 1,
@@ -1828,7 +1814,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 38.54, 26.86),
             Class = "PRIEST",
             IsQuestUncompleted = 336,
             MinLevel = 1,
@@ -1925,7 +1910,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 61.609, 15.269),
             Class = "HUNTER",
             IsQuestUncompleted = 2923,
             MinLevel = 1,
@@ -2082,7 +2066,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 26.117, 77.225),
             Class = "WARLOCK",
             IsQuestUncompleted = 1738,
             MinLevel = 1,
@@ -2263,7 +2246,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 202 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 57.12, 57.69),
             Class = { "HUNTER", "PALADIN", "WARRIOR" },
             IsQuestUncompleted = 90,
             MinLevel = 1,
@@ -2272,7 +2254,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { spellIDs = { 201, 1180 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 57.12, 57.69),
             Class = "MAGE",
             IsQuestUncompleted = 90,
             MinLevel = 1,
@@ -2282,7 +2263,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 201 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 57.12, 57.69),
             Class = { "ROGUE", "WARLOCK" },
             IsQuestUncompleted = 90,
             MinLevel = 1,
@@ -2291,7 +2271,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 1180 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 57.12, 57.69),
             Class = { "DRUID", "PRIEST" },
             IsQuestUncompleted = 90,
             MinLevel = 1,
@@ -2917,7 +2896,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -2593.82, y = 7867.06 },
             Class = "DRUID",
             IsQuestOnQuest = 5061,
             MinLevel = 1,
@@ -3056,7 +3034,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         {
             LearnProfession = 7934,
             Note = { "ASK_PALADIN_DRUID_REMOVE_POISON_POSSIBLE" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 43.07, 26.155),
             Class = "ROGUE",
             HasAura = 9991,
             IsQuestUncompleted = 2359,
@@ -3124,7 +3101,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         {
             LearnProfession = 7934,
             Note = { "MAKE_ANTI_VENOM_REMOVE_TOUCH_ZANZIL_DEBUFF", "ASK_PALADIN_DRUID_REMOVE_POISON_POSSIBLE" },
-            Coord = { x = 805.62, y = -8517.28 },
             Class = "ROGUE",
             IsQuestUncompleted = 90,
             MinLevel = 5,
@@ -3638,7 +3614,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 109.36, y = -9461.84 },
             Class = "WARRIOR",
             IsQuestUncompleted = 69,
             MinLevel = 1,
@@ -3647,7 +3622,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 109.04, y = -9468.16 },
             Class = "PALADIN",
             IsQuestUncompleted = 69,
             MinLevel = 1,
@@ -3677,7 +3651,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 34.28, y = -9471.61 },
             Class = "MAGE",
             IsQuestUncompleted = 1076,
             MinLevel = 1,
@@ -3687,7 +3660,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 33.14, y = -9460.75 },
             Class = "PRIEST",
             IsQuestUncompleted = 1076,
             MinLevel = 1,
@@ -3697,7 +3669,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 12.69, y = -9465.75 },
             Class = "ROGUE",
             IsQuestUncompleted = 1076,
             MinLevel = 1,
@@ -3727,7 +3698,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 885.34, y = -9006.15 },
             Class = "MAGE",
             IsQuestUncompleted = 1076,
             MinLevel = 1,
@@ -3772,7 +3742,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 26.117, 77.225),
             Class = "WARLOCK",
             IsQuestUncompleted = 70,
             MinLevel = 1,
@@ -3814,7 +3783,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 20.898, 55.491),
             Class = "DRUID",
             IsQuestUncompleted = 174,
             MinLevel = 1,
@@ -3857,7 +3825,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 38.67, 32.82),
             Class = "PALADIN",
             IsQuestUncompleted = 174,
             MinLevel = 1,
@@ -3867,7 +3834,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 38.54, 26.86),
             Class = "PRIEST",
             IsQuestUncompleted = 174,
             MinLevel = 1,
@@ -3877,7 +3843,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 61.609, 15.269),
             Class = "HUNTER",
             IsQuestUncompleted = 174,
             MinLevel = 1,
@@ -3903,7 +3868,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 78.68, 45.79),
             Class = "WARRIOR",
             IsQuestUncompleted = 174,
             MinLevel = 1,
@@ -3912,7 +3876,6 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 74.65, 52.83),
             Class = "ROGUE",
             IsQuestUncompleted = 174,
             MinLevel = 1,

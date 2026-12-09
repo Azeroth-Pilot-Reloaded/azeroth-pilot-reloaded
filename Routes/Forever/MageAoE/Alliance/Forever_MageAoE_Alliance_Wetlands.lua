@@ -267,7 +267,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Wetlands"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [484] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 27.17, 8.58),
             IsQuestUncompleted = 288,
             MinLevel = 1,
             Zone = 1455,
@@ -967,7 +966,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Wetlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 38.62, 79.3),
             IsQuestUncompleted = 1939,
             MinLevel = 1,
             Zone = 1453,

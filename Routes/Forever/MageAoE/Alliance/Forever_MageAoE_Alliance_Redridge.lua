@@ -197,7 +197,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Redridge"] = {
         },
         {
             LearnSkill = { spellIDs = { 201, 1180 } },
-            Coord = { x = 612.99, y = -8796.14 },
             IsQuestUncompleted = 120,
             MinLevel = 1,
             Zone = 1453,

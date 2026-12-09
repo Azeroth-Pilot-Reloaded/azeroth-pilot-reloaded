@@ -58,7 +58,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.48, y = -4614.62 },
             Class = "MAGE",
             IsQuestUncompleted = 484,
             MinLevel = 1,
@@ -77,7 +76,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1111.62, y = -4599.09 },
             Class = "WARLOCK",
             IsQuestUncompleted = 484,
             MinLevel = 1,
@@ -87,7 +85,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -896.55, y = -4601.68 },
             Class = "PALADIN",
             IsQuestUncompleted = 484,
             MinLevel = 1,
@@ -117,7 +114,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands"] = {
         },
         {
             LearnSkill = { spellID = 3562 },
-            Coord = { x = -915.17, y = -4606.6 },
             Class = "MAGE",
             IsQuestUncompleted = 484,
             MinLevel = 20,
@@ -477,7 +473,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands"] = {
         },
         {
             LearnSkill = { spellID = 197 },
-            Coord = { x = -1197.27, y = -5041.49 },
             Class = "WARRIOR",
             IsQuestUncompleted = 968,
             MinLevel = 1,
@@ -487,7 +482,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands"] = {
         },
         {
             LearnSkill = { spellIDs = { 197, 199 } },
-            Coord = { x = -1197.27, y = -5041.49 },
             Class = "WARRIOR",
             IsQuestUncompleted = 968,
             MinLevel = 1,
@@ -497,7 +491,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1234.65, y = -5035.67 },
             Class = "WARRIOR",
             IsQuestUncompleted = 968,
             MinLevel = 1,
@@ -506,7 +499,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.48, y = -4614.62 },
             Class = "MAGE",
             IsQuestUncompleted = 968,
             MinLevel = 1,
@@ -516,7 +508,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1120.72, y = -4650.12 },
             Class = "ROGUE",
             IsQuestUncompleted = 968,
             MinLevel = 1,
@@ -525,7 +516,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -912.88, y = -4625.99 },
             Class = "PRIEST",
             IsQuestUncompleted = 968,
             MinLevel = 1,
@@ -535,7 +525,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1111.62, y = -4599.09 },
             Class = "WARLOCK",
             IsQuestUncompleted = 968,
             MinLevel = 1,
@@ -545,7 +534,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -896.55, y = -4601.68 },
             Class = "PALADIN",
             IsQuestUncompleted = 968,
             MinLevel = 1,
@@ -1374,7 +1362,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Alternative"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.48, y = -4614.62 },
             Class = "MAGE",
             IsQuestUncompleted = 1075,
             MinLevel = 1,
@@ -1385,7 +1372,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Alternative"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -912.88, y = -4625.99 },
             Class = "PRIEST",
             IsQuestUncompleted = 1075,
             MinLevel = 1,
@@ -1396,7 +1382,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Alternative"] = {
         },
         {
             LearnSkill = { spellIDs = { 197, 199 } },
-            Coord = { x = -1197.27, y = -5041.49 },
             Class = "WARRIOR",
             IsQuestUncompleted = 1075,
             MinLevel = 1,
@@ -1406,7 +1391,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Alternative"] = {
         },
         {
             LearnSkill = { spellIDs = { 197, 266 } },
-            Coord = { x = -1197.27, y = -5041.49 },
             Class = "HUNTER",
             IsQuestUncompleted = 1075,
             MinLevel = 1,
@@ -1435,7 +1419,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Alternative"] = {
         },
         {
             LearnSkill = { spellID = 1075 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 20.898, 55.491),
             Class = "DRUID",
             MinLevel = 24,
             Zone = 1453,
@@ -1502,7 +1485,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 885.34, y = -9006.15 },
             Class = "MAGE",
             IsQuestUncompleted = 269,
             MinLevel = 28,
@@ -1555,7 +1537,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 26.117, 77.225),
             Class = "WARLOCK",
             IsQuestUncompleted = 269,
             MinLevel = 28,
@@ -1586,7 +1567,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 38.67, 32.82),
             Class = "PALADIN",
             IsQuestUncompleted = 269,
             MinLevel = 28,
@@ -1597,7 +1577,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 38.54, 26.86),
             Class = "PRIEST",
             IsQuestUncompleted = 269,
             MinLevel = 28,
@@ -1628,7 +1607,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 78.68, 45.79),
             Class = "WARRIOR",
             IsQuestUncompleted = 269,
             MinLevel = 28,
@@ -1638,7 +1616,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 74.65, 52.83),
             Class = "ROGUE",
             IsQuestUncompleted = 269,
             MinLevel = 28,
@@ -1648,7 +1625,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 20.898, 55.491),
             Class = "DRUID",
             IsQuestUncompleted = 269,
             MinLevel = 28,
@@ -1731,7 +1707,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 61.609, 15.269),
             Class = "HUNTER",
             IsQuestUncompleted = 2923,
             MinLevel = 28,
@@ -4122,7 +4097,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hunter"] = {
         },
         {
             LearnSkill = { spellID = 266 },
-            Coord = { x = -1197.27, y = -5041.49 },
             IsQuestUncompleted = 968,
             ItemCount = { itemID = 5352, count = 1, operator = ">=" },
             MinLevel = 1,
@@ -4148,7 +4122,6 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hunter"] = {
         },
         {
             LearnSkill = { spellID = 266 },
-            Coord = { x = -1197.27, y = -5041.49 },
             IsQuestUncompleted = 1072,
             ItemCount = { itemID = 5352, count = 1, operator = "<" },
             MinLevel = 1,

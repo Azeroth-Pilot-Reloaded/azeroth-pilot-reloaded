@@ -3915,7 +3915,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnProfession = 3273,
-            Coord = { x = 171.03, y = 1524.8 },
             AnyOf = {
                 { Class = { "ROGUE", "WARRIOR" }, Race = { "Orc", "Troll" } },
                 { Class = "WARRIOR", Race = "Scourge" },
@@ -3927,7 +3926,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         {
             LearnProfession = 3273,
             Fillers = { [1886] = { 1 } },
-            Coord = { x = 171.03, y = 1524.8 },
             Class = "ROGUE",
             MinLevel = 5,
             Race = "Scourge",
@@ -3936,7 +3934,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnProfession = 3273,
-            Coord = { x = 171.03, y = 1524.8 },
             Class = { "ROGUE", "WARRIOR" },
             MinLevel = 5,
             Race = "Skyborne",
@@ -3986,7 +3983,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnProfession = 3276,
-            Coord = { x = 171.03, y = 1524.8 },
             AnyOf = {
                 { Class = { "ROGUE", "WARRIOR" }, Race = { "Orc", "Troll" } },
                 { Class = "WARRIOR", Race = "Scourge" },
@@ -3999,7 +3995,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         {
             LearnProfession = 3276,
             Fillers = { [1886] = { 1 } },
-            Coord = { x = 171.03, y = 1524.8 },
             Class = "ROGUE",
             MinLevel = 5,
             Race = "Scourge",
@@ -4009,7 +4004,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnProfession = 3276,
-            Coord = { x = 171.03, y = 1524.8 },
             Class = { "ROGUE", "WARRIOR" },
             MinLevel = 5,
             Race = "Skyborne",
@@ -4060,7 +4054,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnProfession = 3274,
-            Coord = { x = 171.03, y = 1524.8 },
             AnyOf = {
                 { Class = { "ROGUE", "WARRIOR" }, Race = { "Orc", "Troll" } },
                 { Class = "WARRIOR", Race = "Scourge" },
@@ -4073,7 +4066,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         {
             LearnProfession = 3274,
             Fillers = { [1886] = { 1 } },
-            Coord = { x = 171.03, y = 1524.8 },
             Class = "ROGUE",
             MinLevel = 1,
             Race = "Scourge",
@@ -4083,7 +4075,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnProfession = 3274,
-            Coord = { x = 171.03, y = 1524.8 },
             Class = { "ROGUE", "WARRIOR" },
             MinLevel = 1,
             Race = "Skyborne",
@@ -4128,7 +4119,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         {
             LearnSkill = { spellID = 1758 },
             Fillers = { [1886] = { 1 } },
-            Coord = { x = 68.66, y = 1416.69 },
             Class = "ROGUE",
             IsQuestOnQuest = 1898,
             MinLevel = 14,
@@ -4140,7 +4130,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         {
             LearnSkill = { spellID = 6761 },
             Fillers = { [1886] = { 1 } },
-            Coord = { x = 68.66, y = 1416.69 },
             Class = "ROGUE",
             IsQuestOnQuest = 1898,
             MinLevel = 16,
@@ -4637,7 +4626,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnProfession = 3276,
-            Coord = { x = 171.03, y = 1524.8 },
             Class = { "MAGE", "PALADIN", "PRIEST", "WARLOCK" },
             MinLevel = 5,
             Skill = { skill = "firstaid", rank = 40, operator = ">=" },
@@ -4646,7 +4634,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnProfession = 3276,
-            Coord = { x = 171.03, y = 1524.8 },
             Class = "DRUID",
             MinLevel = 5,
             Skill = { skill = "firstaid", rank = 40, operator = ">=" },
@@ -4679,7 +4666,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnProfession = 3274,
-            Coord = { x = 171.03, y = 1524.8 },
             Class = { "MAGE", "PALADIN", "PRIEST", "WARLOCK" },
             MinLevel = 1,
             Skill = { skill = "firstaid", rank = 50, operator = ">=" },
@@ -4688,7 +4674,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnProfession = 3274,
-            Coord = { x = 171.03, y = 1524.8 },
             Class = "DRUID",
             MinLevel = 1,
             Skill = { skill = "firstaid", rank = 50, operator = ">=" },
@@ -4698,7 +4683,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnSkill = { spellID = 2137 },
-            Coord = { x = 56.38, y = 1813.81 },
             Class = "MAGE",
             MinLevel = 14,
             SkipForLvl = 16,
@@ -4707,7 +4691,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnSkill = { spellID = 2120 },
-            Coord = { x = 56.38, y = 1813.81 },
             Class = "MAGE",
             MinLevel = 16,
             Zone = 1458,
@@ -4715,7 +4698,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnSkill = { spellID = 6222 },
-            Coord = { x = 20.02, y = 1776.42 },
             Class = "WARLOCK",
             MinLevel = 14,
             Race = "Scourge",
@@ -4725,7 +4707,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnSkill = { spellID = 1455 },
-            Coord = { x = 20.02, y = 1776.42 },
             Class = "WARLOCK",
             MinLevel = 16,
             Race = "Scourge",
@@ -4734,7 +4715,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnSkill = { spellID = 647 },
-            Coord = { x = 418.5, y = 1782.6 },
             Class = "PALADIN",
             MinLevel = 14,
             SkipForLvl = 16,
@@ -4743,7 +4723,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnSkill = { spellID = 7294 },
-            Coord = { x = 418.5, y = 1782.6 },
             Class = "PALADIN",
             MinLevel = 16,
             Zone = 1458,
@@ -5179,7 +5158,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnSkill = { spellID = 5178 },
-            Coord = { x = -2593.82, y = 7866.9 },
             Class = "DRUID",
             MinLevel = 14,
             SkipForLvl = 16,
@@ -5188,7 +5166,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnSkill = { spellID = 8925 },
-            Coord = { x = -2593.82, y = 7866.9 },
             Class = "DRUID",
             MinLevel = 16,
             Zone = 1450,
@@ -5393,7 +5370,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnSkill = { spellID = 1758 },
-            Coord = { x = -4710.94, y = 268.26 },
             Class = "ROGUE",
             MinLevel = 14,
             Race = { "Orc", "Skyborne", "Troll" },
@@ -5404,7 +5380,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         {
             LearnSkill = { spellID = 1758 },
             Fillers = { [1886] = { 1 } },
-            Coord = { x = -4710.94, y = 268.26 },
             Class = "ROGUE",
             MinLevel = 14,
             Race = "Scourge",
@@ -5414,7 +5389,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnSkill = { spellID = 6761 },
-            Coord = { x = -4710.94, y = 268.26 },
             Class = "ROGUE",
             MinLevel = 16,
             Race = { "Orc", "Skyborne", "Troll" },
@@ -5424,7 +5398,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         {
             LearnSkill = { spellID = 6761 },
             Fillers = { [1886] = { 1 } },
-            Coord = { x = -4710.94, y = 268.26 },
             Class = "ROGUE",
             MinLevel = 16,
             Race = "Scourge",
@@ -5433,7 +5406,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnSkill = { spellID = 8122 },
-            Coord = { x = -4831.5, y = 295.05 },
             Class = "PRIEST",
             MinLevel = 14,
             SkipForLvl = 16,
@@ -5442,7 +5414,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnSkill = { spellID = 8102 },
-            Coord = { x = -4831.5, y = 295.05 },
             Class = "PRIEST",
             MinLevel = 16,
             Zone = 1411,
@@ -5450,7 +5421,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnSkill = { spellID = 285 },
-            Coord = { x = -4827.27, y = 311.62 },
             Class = "WARRIOR",
             MinLevel = 16,
             Zone = 1411,
@@ -5458,7 +5428,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnSkill = { spellID = 6222 },
-            Coord = { x = -4837.31, y = 356.03 },
             Class = "WARLOCK",
             MinLevel = 14,
             SkipForLvl = 16,
@@ -5467,7 +5436,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             LearnSkill = { spellID = 1455 },
-            Coord = { x = -4837.31, y = 356.03 },
             Class = "WARLOCK",
             MinLevel = 16,
             Zone = 1411,

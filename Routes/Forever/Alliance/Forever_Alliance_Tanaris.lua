@@ -81,7 +81,6 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-First-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4538.44, y = -3727.65 },
             Class = "WARRIOR",
             IsQuestUncompleted = 6624,
             Zone = 1445,
@@ -89,7 +88,6 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-First-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4513.29, y = -3692.68 },
             Class = "PALADIN",
             IsQuestUncompleted = 6624,
             Race = { "Dwarf", "Human" },
@@ -240,7 +238,6 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-First-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -2593.82, y = 7867.21 },
             Class = "DRUID",
             IsQuestUncompleted = 2864,
             OnlyInZones = { 1450 },
@@ -263,7 +260,6 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-First-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.4, y = -4614.5 },
             Class = "MAGE",
             IsQuestUncompleted = 2864,
             OnlyInZones = { 1455 },
@@ -1937,7 +1933,6 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -2593.82, y = 7867.21 },
             Class = "DRUID",
             IsQuestUncompleted = 1691,
             OnlyInZones = { 1450 },
@@ -1960,7 +1955,6 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.4, y = -4614.5 },
             Class = "MAGE",
             IsQuestUncompleted = 1691,
             OnlyInZones = { 1455 },

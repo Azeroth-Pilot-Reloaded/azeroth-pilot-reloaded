@@ -1879,7 +1879,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-12-16"] = {
         },
         {
             LearnSkill = { spellID = 782 },
-            Coord = { x = -2593.82, y = 7866.9 },
             SkipIfCooldown = { { itemID = 6948, operator = ">", seconds = 2, once = false } },
             Class = "DRUID",
             MinLevel = 14,
@@ -1890,7 +1889,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-12-16"] = {
         },
         {
             LearnSkill = { spellID = 8925 },
-            Coord = { x = -2593.82, y = 7866.9 },
             SkipIfCooldown = { { itemID = 6948, operator = ">", seconds = 2, once = false } },
             Class = "DRUID",
             MinLevel = 16,
@@ -1922,7 +1920,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-12-16"] = {
         },
         {
             LearnSkill = { spellID = 2645 },
-            Coord = { x = 269.92, y = -980.4 },
             Class = "SHAMAN",
             MinLevel = 14,
             Race = "Tauren",
@@ -1931,10 +1928,9 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-12-16"] = {
             _index = 158,
         },
         {
-            LearnSkill = { spellID = 8498 },
-            Coord = { x = 269.92, y = -980.4 },
+            LearnSkill = { spellID = 408342 },
             Class = "SHAMAN",
-            MinLevel = 16,
+            MinLevel = 22,
             Race = "Tauren",
             Zone = 1456,
             _index = 159,
@@ -1982,7 +1978,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-12-16"] = {
         },
         {
             LearnSkill = { spellID = 13795 },
-            Coord = { x = -100.5, y = -1454.75 },
             Class = "HUNTER",
             MinLevel = 16,
             Race = "Tauren",
@@ -1991,7 +1986,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-12-16"] = {
         },
         {
             LearnSkill = { spellID = 24556 },
-            Coord = { x = -47.69, y = -1434.64 },
             Class = "HUNTER",
             MinLevel = 12,
             Race = "Tauren",
@@ -2000,7 +1994,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-12-16"] = {
         },
         {
             LearnSkill = { spellID = 1160 },
-            Coord = { x = -81.09, y = -1457.74 },
             Class = "WARRIOR",
             MinLevel = 14,
             Race = "Tauren",
@@ -2010,7 +2003,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-12-16"] = {
         },
         {
             LearnSkill = { spellID = 285 },
-            Coord = { x = -81.09, y = -1457.74 },
             Class = "WARRIOR",
             MinLevel = 16,
             Race = "Tauren",

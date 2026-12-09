@@ -269,9 +269,7 @@ function nav:GetDestination(step, start)
         return target, target.uiMapID
     end
     if
-        not step.Coord
-        and not step.Coords
-        and (step.LearnProfession or step.LearnSkill)
+        (step.LearnSkill or (step.LearnProfession and not step.Coord and not step.Coords))
         and APR.Services
         and APR.Services.GetTrainingDestination
     then

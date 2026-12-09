@@ -1127,7 +1127,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 1866 },
-            Coord = { x = 253.9, y = -950.2 },
             Class = "PALADIN",
             MinLevel = 20,
             SkipForLvl = 22,
@@ -1136,7 +1135,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 1026 },
-            Coord = { x = 253.9, y = -950.2 },
             Class = "PALADIN",
             MinLevel = 22,
             Zone = 1456,
@@ -1351,7 +1349,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 6202 },
-            Coord = { x = -4362.55, y = 1834.7 },
             Class = "WARLOCK",
             MinLevel = 22,
             SkipForLvl = 24,
@@ -1360,7 +1357,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 6223 },
-            Coord = { x = -4362.55, y = 1834.7 },
             Class = "WARLOCK",
             MinLevel = 24,
             Zone = 1454,
@@ -1376,7 +1372,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 921 },
-            Coord = { x = -4284.42, y = 1771.28 },
             Class = "ROGUE",
             MinLevel = 4,
             Zone = 1454,
@@ -1384,7 +1379,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 8676 },
-            Coord = { x = -4284.42, y = 1771.28 },
             Class = "ROGUE",
             MinLevel = 18,
             Zone = 1454,
@@ -1392,7 +1386,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 1943 },
-            Coord = { x = -4284.42, y = 1771.28 },
             Class = "ROGUE",
             MinLevel = 20,
             Zone = 1454,
@@ -1400,7 +1393,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellIDs = { 1856, 1725 } },
-            Coord = { x = -4284.42, y = 1771.28 },
             Class = "ROGUE",
             MinLevel = 22,
             Zone = 1454,
@@ -1408,7 +1400,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 1785 },
-            Coord = { x = -4284.42, y = 1771.28 },
             Class = "ROGUE",
             MinLevel = 20,
             Zone = 1454,
@@ -1482,7 +1473,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 2138 },
-            Coord = { x = -4218.64, y = 1473.72 },
             Class = "MAGE",
             MinLevel = 22,
             SkipForLvl = 24,
@@ -1491,7 +1481,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 2121 },
-            Coord = { x = -4218.64, y = 1473.72 },
             Class = "MAGE",
             MinLevel = 24,
             Zone = 1454,
@@ -1499,7 +1488,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 3567 },
-            Coord = { x = -4222.85, y = 1474.94 },
             Class = "MAGE",
             MinLevel = 20,
             Zone = 1454,
@@ -1514,8 +1502,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
             _index = 156,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 6018 },
-            Coord = { x = -4179.79, y = 1452.58 },
+            LearnSkill = { allAvailable = true },
             Class = "PRIEST",
             MinLevel = 1,
             Race = "Troll",
@@ -1524,7 +1511,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 8103 },
-            Coord = { x = -4179.79, y = 1452.58 },
             Class = "PRIEST",
             MinLevel = 22,
             Race = "Scourge",
@@ -1534,7 +1520,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 3747 },
-            Coord = { x = -4179.79, y = 1452.58 },
             Class = "PRIEST",
             MinLevel = 24,
             Race = "Scourge",
@@ -1772,8 +1757,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
             _index = 184,
         },
         {
-            LearnSkill = { spellID = 8498 },
-            Coord = { x = -4225.09, y = 1933.29 },
+            LearnSkill = { spellID = 408342 },
             Class = "SHAMAN",
             MinLevel = 22,
             SkipForLvl = 24,
@@ -1782,7 +1766,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 905 },
-            Coord = { x = -4225.09, y = 1933.29 },
             Class = "SHAMAN",
             MinLevel = 24,
             Zone = 1454,
@@ -1790,7 +1773,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellIDs = { 197, 2567 } },
-            Coord = { x = -4824.0, y = 2090.54 },
             Class = "WARRIOR",
             MinLevel = 1,
             Race = { "Scourge", "Tauren", "Troll" },
@@ -1799,7 +1781,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 197 },
-            Coord = { x = -4824.0, y = 2090.54 },
             Class = "PALADIN",
             MinLevel = 1,
             Zone = 1454,
@@ -1807,7 +1788,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 2567 },
-            Coord = { x = -4824.0, y = 2090.54 },
             Class = "WARRIOR",
             MinLevel = 1,
             Race = "Orc",
@@ -1816,7 +1796,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 6192 },
-            Coord = { x = -4801.42, y = 1980.53 },
             Class = "WARRIOR",
             MinLevel = 22,
             SkipForLvl = 24,
@@ -1825,7 +1804,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 5308 },
-            Coord = { x = -4801.42, y = 1980.53 },
             Class = "WARRIOR",
             MinLevel = 24,
             Zone = 1454,
@@ -1923,7 +1901,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 14323 },
-            Coord = { x = -4607.02, y = 2100.64 },
             Class = "HUNTER",
             MinLevel = 22,
             SkipForLvl = 24,
@@ -1932,7 +1909,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 14262 },
-            Coord = { x = -4607.02, y = 2100.64 },
             Class = "HUNTER",
             MinLevel = 24,
             Zone = 1454,
@@ -1940,7 +1916,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             LearnSkill = { spellID = 24558 },
-            Coord = { x = -4611.09, y = 2135.15 },
             Class = "HUNTER",
             MinLevel = 24,
             Zone = 1454,

@@ -87,7 +87,6 @@ APR.RouteQuestStepList["Forever-Alliance-Swamp-of-Sorrows"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 26.117, 77.225),
             Class = "WARLOCK",
             Race = { "Gnome", "Human" },
             Zone = 1453,
@@ -158,7 +157,6 @@ APR.RouteQuestStepList["Forever-Alliance-Swamp-of-Sorrows"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 38.67, 32.82),
             Class = "PALADIN",
             Race = { "Dwarf", "Human" },
             Zone = 1453,
@@ -166,7 +164,6 @@ APR.RouteQuestStepList["Forever-Alliance-Swamp-of-Sorrows"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 38.54, 26.86),
             Class = "PRIEST",
             Race = { "Dwarf", "Gnome", "Human", "NightElf" },
             Zone = 1453,
@@ -197,21 +194,18 @@ APR.RouteQuestStepList["Forever-Alliance-Swamp-of-Sorrows"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 78.68, 45.79),
             Class = "WARRIOR",
             Zone = 1453,
             _index = 20,
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 74.65, 52.83),
             Class = "ROGUE",
             Zone = 1453,
             _index = 21,
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 61.609, 15.269),
             Class = "HUNTER",
             Race = { "Dwarf", "Human", "NightElf", "Skyborne" },
             Zone = 1453,
@@ -219,7 +213,6 @@ APR.RouteQuestStepList["Forever-Alliance-Swamp-of-Sorrows"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 61.576, 15.996),
             Class = "HUNTER",
             Race = { "Dwarf", "Human", "NightElf", "Skyborne" },
             Zone = 1453,
@@ -738,8 +731,6 @@ APR.RouteQuestStepList["Forever-Alliance-Swamp-of-Sorrows"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Note = { "UPSTAIRS" },
-            Coord = { x = 509.57, y = -14450.8 },
             Class = "ROGUE",
             OnlyInZones = { 1434 },
             Zone = 1434,
@@ -786,7 +777,6 @@ APR.RouteQuestStepList["Forever-Alliance-Swamp-of-Sorrows"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 885.34, y = -9006.15 },
             Class = "MAGE",
             Race = { "Gnome", "Human", "Skyborne" },
             Zone = 1453,
@@ -880,7 +870,6 @@ APR.RouteQuestStepList["Forever-Alliance-Swamp-of-Sorrows"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 38.67, 32.82),
             Class = "PALADIN",
             Race = { "Dwarf", "Human" },
             Zone = 1453,
@@ -888,7 +877,6 @@ APR.RouteQuestStepList["Forever-Alliance-Swamp-of-Sorrows"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 38.54, 26.86),
             Class = "PRIEST",
             Race = { "Dwarf", "Gnome", "Human", "NightElf" },
             Zone = 1453,
@@ -912,7 +900,6 @@ APR.RouteQuestStepList["Forever-Alliance-Swamp-of-Sorrows"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 78.68, 45.79),
             Class = "WARRIOR",
             Zone = 1453,
             _index = 102,
@@ -939,7 +926,6 @@ APR.RouteQuestStepList["Forever-Alliance-Swamp-of-Sorrows"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 61.609, 15.269),
             Class = "HUNTER",
             Race = { "Dwarf", "Human", "NightElf", "Skyborne" },
             Zone = 1453,
@@ -947,7 +933,6 @@ APR.RouteQuestStepList["Forever-Alliance-Swamp-of-Sorrows"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 61.576, 15.996),
             Class = "HUNTER",
             Race = { "Dwarf", "Human", "NightElf", "Skyborne" },
             Zone = 1453,

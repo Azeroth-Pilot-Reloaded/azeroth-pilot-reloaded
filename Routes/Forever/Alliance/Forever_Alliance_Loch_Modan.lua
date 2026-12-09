@@ -600,7 +600,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Human"] = {
         {
             LearnSkill = { spellID = 2567 },
             Fillers = { [418] = { 1 } },
-            Coord = { x = -1203.78, y = -5041.97 },
             Class = "WARRIOR",
             IsQuestUncompleted = 6261,
             Zone = 1455,
@@ -609,7 +608,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [418] = { 1 } },
-            Coord = { x = -1234.65, y = -5035.67 },
             Class = "WARRIOR",
             IsQuestUncompleted = 6261,
             OnlyInZones = { 1455 },
@@ -741,7 +739,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Human"] = {
         {
             LearnSkill = { spellID = 202 },
             Fillers = { [418] = { 1 } },
-            Coord = { x = 613, y = -8796.03 },
             Class = { "PALADIN", "WARRIOR" },
             IsQuestUncompleted = 6261,
             Zone = 1453,
@@ -750,7 +747,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Human"] = {
         {
             LearnSkill = { spellIDs = { 201, 227 } },
             Fillers = { [418] = { 1 } },
-            Coord = { x = 613, y = -8796.03 },
             Class = { "MAGE", "WARLOCK" },
             IsQuestUncompleted = 6261,
             Zone = 1453,
@@ -759,7 +755,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Human"] = {
         {
             LearnSkill = { spellID = 201 },
             Fillers = { [418] = { 1 } },
-            Coord = { x = 613, y = -8796.03 },
             Class = "ROGUE",
             IsQuestUncompleted = 6261,
             Zone = 1453,
@@ -768,7 +763,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Human"] = {
         {
             LearnSkill = { spellID = 227 },
             Fillers = { [418] = { 1 } },
-            Coord = { x = 613, y = -8796.03 },
             Class = "PRIEST",
             IsQuestUncompleted = 6261,
             Zone = 1453,
@@ -828,7 +822,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [418] = { 1 } },
-            Coord = { x = 1029.89, y = -8971.06 },
             Class = "WARLOCK",
             IsQuestUncompleted = 1338,
             Zone = 1453,
@@ -867,7 +860,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [418] = { 1 } },
-            Coord = { x = 885.34, y = -9006.15 },
             Class = "MAGE",
             IsQuestUncompleted = 1338,
             Zone = 1453,
@@ -956,7 +948,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [418] = { 1 } },
-            Coord = { x = 861.14, y = -8573.03 },
             Class = "PALADIN",
             IsQuestUncompleted = 1338,
             Zone = 1453,
@@ -965,7 +956,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [418] = { 1 } },
-            Coord = { x = 862.89, y = -8519.61 },
             Class = "PRIEST",
             IsQuestUncompleted = 1338,
             Zone = 1453,
@@ -982,7 +972,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [418] = { 1 } },
-            Coord = { x = 552.78, y = -8415.71 },
             Class = "HUNTER",
             IsQuestUncompleted = 95065,
             Zone = 1453,
@@ -991,7 +980,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [418] = { 1 } },
-            Coord = { x = 553.22, y = -8422.23 },
             Class = "HUNTER",
             IsQuestUncompleted = 95065,
             Zone = 1453,
@@ -1000,7 +988,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [418] = { 1 } },
-            Coord = { x = 377.47, y = -8752.39 },
             Class = "ROGUE",
             IsQuestUncompleted = 6261,
             Zone = 1453,
@@ -1027,7 +1014,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [418] = { 1 } },
-            Coord = { x = 323.3, y = -8689.29 },
             Class = "WARRIOR",
             IsQuestUncompleted = 6261,
             Zone = 1453,
@@ -2495,7 +2481,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { spellID = 196 },
-            Coord = { x = -1197.27, y = -5041.49 },
             Class = "ROGUE",
             IsQuestUncompleted = 2218,
             Zone = 1455,
@@ -2503,7 +2488,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -907.69, y = -4592.93 },
             Class = "PALADIN",
             IsQuestUncompleted = 1784,
             Race = "Dwarf",
@@ -2556,8 +2540,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1086.5, y = -4642.4 },
-            RaidIcon = { { npcID = 258098 } },
             Class = "SHAMAN",
             IsQuestUncompleted = 36,
             Race = "Dwarf",
@@ -2566,7 +2548,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.48, y = -4614.62 },
             Class = "MAGE",
             IsQuestUncompleted = 36,
             Race = "Gnome",
@@ -2575,7 +2556,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -912.88, y = -4625.99 },
             Class = "PRIEST",
             IsQuestUncompleted = 36,
             Zone = 1455,
@@ -2591,7 +2571,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1120.72, y = -4650.12 },
             Class = "ROGUE",
             IsQuestUncompleted = 36,
             Zone = 1455,
@@ -2608,7 +2587,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1111.62, y = -4599.09 },
             Class = "WARLOCK",
             IsQuestUncompleted = 36,
             Race = "Gnome",
@@ -2666,7 +2644,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1234.65, y = -5035.67 },
             Class = "WARRIOR",
             IsQuestUncompleted = 36,
             Zone = 1455,
@@ -3437,7 +3414,6 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Hunter"] = {
         },
         {
             LearnProfession = 2550,
-            Coord = { x = -1188.54, y = -4761.37 },
             IsQuestUncompleted = 301,
             MinLevel = 5,
             Zone = 1455,
@@ -3530,14 +3506,12 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Hunter"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 552.78, y = -8415.71 },
             IsQuestUncompleted = 95065,
             Zone = 1453,
             _index = 86,
         },
         {
             LearnSkill = { spellID = 227 },
-            Coord = { x = 613, y = -8796.03 },
             IsQuestUncompleted = 95065,
             Zone = 1453,
             _index = 87,

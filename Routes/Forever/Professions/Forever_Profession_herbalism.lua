@@ -75,8 +75,6 @@ APR.RouteQuestStepList["Forever-Profession-herbalism"] = {
         {
             LearnProfession = 2368,
             Note = { "FOREVER_PROF_HERBALISM_JOURNEYMAN" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 31.5, 62.61),
-            RaidIcon = 5502,
             Faction = "Alliance",
             Zone = 1453,
             _index = 9,
@@ -84,26 +82,20 @@ APR.RouteQuestStepList["Forever-Profession-herbalism"] = {
         {
             LearnProfession = 2368,
             Note = { "FOREVER_PROF_HERBALISM_JOURNEYMAN" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 55.62, 39.46),
-            RaidIcon = 3404,
             Faction = "Horde",
             Zone = 1454,
             _index = 10,
         },
         {
-            LearnSkill = { spellID = 1229705, npcID = 5502 },
+            LearnSkill = { spellID = 1229705 },
             Note = { "FOREVER_PROF_HERBALISM_JOURNEYMAN" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 31.5, 62.61),
-            RaidIcon = 5502,
             Faction = "Alliance",
             Zone = 1453,
             _index = 11,
         },
         {
-            LearnSkill = { spellID = 1229705, npcID = 3404 },
+            LearnSkill = { spellID = 1229705 },
             Note = { "FOREVER_PROF_HERBALISM_JOURNEYMAN" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 55.62, 39.46),
-            RaidIcon = 3404,
             Faction = "Horde",
             Zone = 1454,
             _index = 12,
@@ -187,8 +179,6 @@ APR.RouteQuestStepList["Forever-Profession-herbalism"] = {
         {
             LearnProfession = 3570,
             Note = { "FOREVER_PROF_HERBALISM_EXPERT" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 31.5, 62.61),
-            RaidIcon = 5502,
             Faction = "Alliance",
             Zone = 1453,
             _index = 22,
@@ -196,8 +186,6 @@ APR.RouteQuestStepList["Forever-Profession-herbalism"] = {
         {
             LearnProfession = 3570,
             Note = { "FOREVER_PROF_HERBALISM_EXPERT" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 55.62, 39.46),
-            RaidIcon = 3404,
             Faction = "Horde",
             Zone = 1454,
             _index = 23,
@@ -226,8 +214,6 @@ APR.RouteQuestStepList["Forever-Profession-herbalism"] = {
         {
             LearnProfession = 11993,
             Note = { "FOREVER_PROF_HERBALISM_ARTISAN" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 31.5, 62.61),
-            RaidIcon = 5502,
             Faction = "Alliance",
             Zone = 1453,
             _index = 27,
@@ -235,8 +221,6 @@ APR.RouteQuestStepList["Forever-Profession-herbalism"] = {
         {
             LearnProfession = 11993,
             Note = { "FOREVER_PROF_HERBALISM_ARTISAN" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 55.62, 39.46),
-            RaidIcon = 3404,
             Faction = "Horde",
             Zone = 1454,
             _index = 28,

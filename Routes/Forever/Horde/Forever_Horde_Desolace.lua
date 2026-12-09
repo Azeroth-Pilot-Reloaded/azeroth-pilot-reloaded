@@ -46,7 +46,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
     steps = {
         {
             LearnSkill = { spellID = 1823 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.46, 27.2),
             Class = "DRUID",
             IsQuestUncompleted = 1136,
             MinLevel = 34,
@@ -57,7 +56,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 1823 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.46, 27.2),
             Class = "DRUID",
             IsQuestUncompleted = 1136,
             MinLevel = 36,
@@ -81,7 +79,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 13552 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 59.11, 86.87),
             Class = "HUNTER",
             IsQuestUncompleted = 1088,
             MinLevel = 34,
@@ -92,7 +89,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14284 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 59.11, 86.87),
             Class = "HUNTER",
             IsQuestUncompleted = 1088,
             MinLevel = 36,
@@ -102,7 +98,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 24560 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 54.08, 84),
             Class = "HUNTER",
             IsQuestUncompleted = 1088,
             MinLevel = 36,
@@ -112,7 +107,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11554 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 57.56, 85.48),
             Class = "WARRIOR",
             IsQuestUncompleted = 1088,
             MinLevel = 34,
@@ -122,7 +116,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 1680 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 57.56, 85.48),
             Class = "WARRIOR",
             IsQuestUncompleted = 1088,
             MinLevel = 36,
@@ -131,7 +124,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 16314 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.84, 21.11),
             Class = "SHAMAN",
             IsQuestUncompleted = 1088,
             MinLevel = 34,
@@ -142,7 +134,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10412 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.84, 21.11),
             Class = "SHAMAN",
             IsQuestUncompleted = 1088,
             MinLevel = 36,
@@ -152,7 +143,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 2767 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 24.56, 22.58),
             Class = "PRIEST",
             IsQuestUncompleted = 1088,
             MinLevel = 34,
@@ -163,7 +153,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 15264 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 24.56, 22.58),
             Class = "PRIEST",
             IsQuestUncompleted = 1088,
             MinLevel = 36,
@@ -173,7 +162,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8492 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 25.18, 20.95),
             Class = "MAGE",
             IsQuestUncompleted = 1088,
             MinLevel = 34,
@@ -184,7 +172,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8495 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 25.18, 20.95),
             Class = "MAGE",
             IsQuestUncompleted = 1088,
             MinLevel = 36,
@@ -194,7 +181,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 3566 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.48, 16.91),
             Class = "MAGE",
             IsQuestUncompleted = 1088,
             MinLevel = 30,
@@ -1271,7 +1257,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 9493 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.46, 27.2),
             Class = "DRUID",
             IsQuestUncompleted = 1436,
             MinLevel = 36,
@@ -1282,7 +1267,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 5201 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.46, 27.2),
             Class = "DRUID",
             IsQuestUncompleted = 1436,
             MinLevel = 38,
@@ -1316,7 +1300,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14303 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 59.11, 86.87),
             Class = "HUNTER",
             IsQuestUncompleted = 1436,
             MinLevel = 36,
@@ -1327,7 +1310,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14320 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 59.11, 86.87),
             Class = "HUNTER",
             IsQuestUncompleted = 1436,
             MinLevel = 38,
@@ -1337,7 +1319,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 24560 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 54.08, 84),
             Class = "HUNTER",
             IsQuestUncompleted = 1436,
             MinLevel = 36,
@@ -1369,7 +1350,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 1680 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 57.56, 85.48),
             Class = "WARRIOR",
             IsQuestUncompleted = 1436,
             MinLevel = 36,
@@ -1379,7 +1359,6 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8820 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 57.56, 85.48),
             Class = "WARRIOR",
             IsQuestUncompleted = 1436,
             MinLevel = 38,

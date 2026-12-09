@@ -279,7 +279,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { spellID = 6673 },
-            Coord = { x = 778.07, y = 10526.62 },
             Class = "WARRIOR",
             IsQuestUncompleted = 4495,
             MinLevel = 1,
@@ -574,7 +573,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 778.07, y = 10526.62 },
             Class = "WARRIOR",
             IsQuestUncompleted = 459,
             MinLevel = 1,
@@ -637,7 +635,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         {
             LearnSkill = { spellID = 8921 },
             Note = { "ASCEND_ALDRASSIL_TREE" },
-            Coord = { x = 829.54, y = 10464.01 },
             Class = "DRUID",
             IsQuestUncompleted = 459,
             MinLevel = 4,
@@ -665,7 +662,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         {
             LearnSkill = { spellID = 1978 },
             Note = { "ASCEND_ALDRASSIL_TREE" },
-            Coord = { x = 827.86, y = 10458.51 },
             Class = "HUNTER",
             IsQuestUncompleted = 459,
             MinLevel = 4,
@@ -1034,7 +1030,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 801.64, y = 10458.75 },
             Class = "PRIEST",
             IsQuestUncompleted = 97979,
             MinLevel = 1,
@@ -1223,7 +1218,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 985.45, y = 9905.43 },
             Class = "PRIEST",
             IsQuestUncompleted = 2159,
             MinLevel = 1,
@@ -1310,7 +1304,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 952, y = 9822.22 },
             Class = "WARRIOR",
             IsQuestUncompleted = 2159,
             MinLevel = 1,
@@ -1319,7 +1312,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 943.85, y = 9790.28 },
             Class = "ROGUE",
             IsQuestUncompleted = 2159,
             MinLevel = 1,
@@ -1393,7 +1385,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { spellID = 1978 },
-            Coord = { x = 928.83, y = 9812.34 },
             Class = "HUNTER",
             IsQuestUncompleted = 928,
             MinLevel = 4,
@@ -1402,7 +1393,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { spellID = 3044 },
-            Coord = { x = 928.83, y = 9812.34 },
             Class = "HUNTER",
             IsQuestUncompleted = 928,
             MinLevel = 6,
@@ -1412,7 +1402,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         {
             LearnSkill = { allAvailable = true },
             Note = { "PRIORITIZE_THORNS_CANNOT_AFFORD_TRAINING" },
-            Coord = { x = 966.05, y = 9741.85 },
             Class = "DRUID",
             IsQuestUncompleted = 928,
             MinLevel = 1,
@@ -1433,7 +1422,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnProfession = 2550,
-            Coord = { x = 906.17, y = 9751.02 },
             IsQuestUncompleted = 96634,
             MinLevel = 5,
             Money = { copper = 94, operator = ">=" },
@@ -1604,7 +1592,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 985.45, y = 9905.43 },
             Class = "PRIEST",
             IsQuestUncompleted = 87288,
             MinLevel = 1,
@@ -1665,7 +1652,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 928.83, y = 9812.34 },
             Class = "HUNTER",
             IsQuestUncompleted = 489,
             MinLevel = 8,
@@ -1674,7 +1660,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 943.85, y = 9790.28 },
             Class = "ROGUE",
             IsQuestUncompleted = 489,
             MinLevel = 8,
@@ -1696,7 +1681,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 952, y = 9822.22 },
             Class = "WARRIOR",
             IsQuestUncompleted = 489,
             MinLevel = 8,
@@ -1747,7 +1731,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 966.05, y = 9741.85 },
             Class = "DRUID",
             IsQuestUncompleted = 489,
             MinLevel = 8,
@@ -2016,7 +1999,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 966.05, y = 9741.85 },
             Class = "DRUID",
             IsQuestUncompleted = 96634,
             MinLevel = 8,
@@ -2025,7 +2007,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnProfession = 2550,
-            Coord = { x = 906.17, y = 9751.02 },
             IsQuestUncompleted = 96634,
             MinLevel = 5,
             Zone = 1438,
@@ -2084,7 +2065,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 928.83, y = 9812.34 },
             Class = "HUNTER",
             IsQuestUncompleted = 489,
             MinLevel = 8,
@@ -2093,7 +2073,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 943.85, y = 9790.28 },
             Class = "ROGUE",
             IsQuestUncompleted = 489,
             MinLevel = 8,
@@ -2102,7 +2081,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 952, y = 9822.22 },
             Class = "WARRIOR",
             IsQuestUncompleted = 489,
             MinLevel = 8,
@@ -2121,7 +2099,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnProfession = 3273,
-            Coord = { x = 999.4, y = 9902.92 },
             Class = { "ROGUE", "WARRIOR" },
             IsQuestUncompleted = 489,
             MinLevel = 5,
@@ -2130,7 +2107,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 985.45, y = 9905.43 },
             Class = "PRIEST",
             IsQuestUncompleted = 489,
             MinLevel = 1,
@@ -2583,8 +2559,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         {
             LearnSkill = { spellID = 227 },
             Note = { "STAFF_BAGS_EQUIP" },
-            Coord = { x = 2329.19, y = 9908.53 },
-            GossipOptionIDs = { 96881 },
             Class = "HUNTER",
             IsQuestUncompleted = 922,
             MinLevel = 1,
@@ -2608,7 +2582,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnProfession = 7411,
-            Coord = { x = 2315.9, y = 10148.2 },
             SkipForPrimaryProfessions = 2,
             AllOf = { { ItemCount = { itemID = 11287, count = 1, operator = "<" } } },
             Class = "PRIEST",
@@ -2691,7 +2664,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnProfession = 14293,
-            Coord = { x = 2315.9, y = 10148.2 },
             AllOf = { { ItemCount = { itemID = 11287, count = 1, operator = "<" } } },
             Class = "PRIEST",
             EquippedItemStat = { slot = 18, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = "<", value = 11.12, precision = 2, allowMissing = true },
@@ -2796,7 +2768,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 2563.92, y = 10179.04 },
             Class = "DRUID",
             IsQuestUncompleted = 5921,
             MinLevel = 10,
@@ -3261,7 +3232,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { spellID = 1978 },
-            Coord = { x = 928.83, y = 9812.34 },
             Class = "HUNTER",
             IsQuestUncompleted = 6063,
             MinLevel = 4,
@@ -3270,7 +3240,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { spellID = 3044 },
-            Coord = { x = 928.83, y = 9812.34 },
             Class = "HUNTER",
             IsQuestUncompleted = 6063,
             MinLevel = 6,
@@ -3279,7 +3248,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { spellID = 13165 },
-            Coord = { x = 928.83, y = 9812.34 },
             Class = "HUNTER",
             IsQuestUncompleted = 6063,
             MinLevel = 10,
@@ -3593,7 +3561,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [937] = { 1 } },
-            Coord = { x = 952, y = 9822.22 },
             Class = "WARRIOR",
             IsQuestUncompleted = 99050,
             MinLevel = 1,
@@ -3603,7 +3570,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [937] = { 1 } },
-            Coord = { x = 943.85, y = 9790.28 },
             Class = "ROGUE",
             IsQuestUncompleted = 99050,
             MinLevel = 1,
@@ -3620,7 +3586,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 928.83, y = 9812.34 },
             Class = "HUNTER",
             IsQuestUncompleted = 6063,
             MinLevel = 1,
@@ -3706,7 +3671,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { spellID = 921 },
-            Coord = { x = 943.85, y = 9790.28 },
             Class = "ROGUE",
             IsQuestUncompleted = 2242,
             MinLevel = 4,
@@ -3723,7 +3687,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 985.45, y = 9905.43 },
             Class = "PRIEST",
             IsQuestUncompleted = 487,
             MinLevel = 1,
@@ -4242,8 +4205,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Note = { "UP_RAMP" },
-            Coord = { x = 2491.75, y = 10176.21 },
             Class = "HUNTER",
             IsQuestUncompleted = 923,
             MinLevel = 1,
@@ -4351,8 +4312,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             LearnSkill = { spellID = 227 },
-            Coord = { x = 2329.19, y = 9908.53 },
-            GossipOptionIDs = { 96881 },
             Class = { "PRIEST", "WARRIOR" },
             IsQuestUncompleted = 6344,
             MinLevel = 1,
@@ -4362,8 +4321,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         {
             LearnSkill = { spellID = 227 },
             Note = { "STAFF_BAGS_EQUIP" },
-            Coord = { x = 2329.19, y = 9908.53 },
-            GossipOptionIDs = { 96881 },
             Class = "HUNTER",
             IsQuestUncompleted = 6344,
             MinLevel = 1,

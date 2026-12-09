@@ -831,8 +831,7 @@ APR.RouteQuestStepList["Forever-Alliance-Hillsbrad-Foothills"] = {
             _index = 93,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 12042 },
-            Coord = { x = -2593.82, y = 7867.21 },
+            LearnSkill = { allAvailable = true },
             Class = "DRUID",
             OnlyInZones = { 1450 },
             Race = { "NightElf", "Skyborne" },

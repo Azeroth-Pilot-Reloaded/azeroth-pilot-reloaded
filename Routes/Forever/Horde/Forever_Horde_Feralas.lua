@@ -724,7 +724,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 1824 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 76, 42.3),
             Class = "DRUID",
             IsQuestUncompleted = 1205,
             MinLevel = 44,
@@ -735,7 +734,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 9821 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 76, 42.3),
             Class = "DRUID",
             IsQuestUncompleted = 1205,
             MinLevel = 46,
@@ -831,7 +829,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10185 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.36, 85.54),
             Class = "MAGE",
             IsQuestUncompleted = 1262,
             MinLevel = 44,
@@ -842,7 +839,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10197 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.36, 85.54),
             Class = "MAGE",
             IsQuestUncompleted = 1262,
             MinLevel = 46,
@@ -852,7 +848,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10927 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             IsQuestUncompleted = 1262,
             MinLevel = 44,
@@ -863,7 +858,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10945 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             IsQuestUncompleted = 1262,
             MinLevel = 46,
@@ -894,7 +888,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 16315 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
             Class = "SHAMAN",
             IsQuestUncompleted = 7732,
             MinLevel = 44,
@@ -905,7 +898,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10472 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
             Class = "SHAMAN",
             IsQuestUncompleted = 7732,
             MinLevel = 46,
@@ -930,7 +922,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11584 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 79.91, 31.36),
             Class = "WARRIOR",
             IsQuestUncompleted = 3121,
             MinLevel = 44,
@@ -940,7 +931,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11578 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 79.91, 31.36),
             Class = "WARRIOR",
             IsQuestUncompleted = 3121,
             MinLevel = 46,
@@ -1021,7 +1011,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14285 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.05, 18.52),
             Class = "HUNTER",
             IsQuestUncompleted = 3121,
             MinLevel = 44,
@@ -1032,7 +1021,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14304 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.05, 18.52),
             Class = "HUNTER",
             IsQuestUncompleted = 3121,
             MinLevel = 46,
@@ -1043,7 +1031,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         {
             LearnSkill = { spellID = 825 },
             Note = { "CHOOSE_RACIAL_MOUNT_COLOUR" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 69.4, 13.14),
             Class = { "HUNTER", "MAGE", "ROGUE", "SHAMAN", "WARRIOR" },
             IsQuestUncompleted = 3121,
             MinLevel = 40,
@@ -1095,7 +1082,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11341 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             IsQuestUncompleted = 197,
             MinLevel = 44,
@@ -1106,7 +1092,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11293 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             IsQuestUncompleted = 197,
             MinLevel = 46,
@@ -1129,7 +1114,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11671 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             IsQuestUncompleted = 197,
             MinLevel = 44,
@@ -1140,7 +1124,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11699 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             IsQuestUncompleted = 197,
             MinLevel = 46,
@@ -2037,7 +2020,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 22828 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 76, 42.3),
             Class = "DRUID",
             IsQuestUncompleted = 648,
             MinLevel = 48,
@@ -2047,7 +2029,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 9884 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 76, 42.3),
             Class = "DRUID",
             IsQuestUncompleted = 648,
             MinLevel = 50,
@@ -2058,7 +2039,6 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 9894 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 76, 42.3),
             Class = "DRUID",
             IsQuestUncompleted = 648,
             MinLevel = 52,

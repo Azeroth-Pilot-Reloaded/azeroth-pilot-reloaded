@@ -974,7 +974,6 @@ APR.RouteQuestStepList["Forever-Horde-Searing-Gorge"] = {
         },
         {
             LearnSkill = { spellID = 9894 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 52.53, 40.58),
             Class = "DRUID",
             MinLevel = 52,
             OnlyInZones = { 1450 },
@@ -984,7 +983,6 @@ APR.RouteQuestStepList["Forever-Horde-Searing-Gorge"] = {
         },
         {
             LearnSkill = { spellID = 9904 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 52.53, 40.58),
             Class = "DRUID",
             MinLevel = 54,
             OnlyInZones = { 1450 },

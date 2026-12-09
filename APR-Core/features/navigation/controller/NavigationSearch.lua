@@ -116,7 +116,7 @@ function nav:Update(context)
         self:Notify()
         return
     end
-    if not step._service and (step.Coord or step.Coords) and APR.Services and APR.Services.training then
+    if not step._service and not step.LearnSkill and (step.Coord or step.Coords) and APR.Services and APR.Services.training then
         APR.Services:CancelTraining()
     end
     local goal, map, entranceReason, entranceBlockers, coordinateFree, entered = self:GetDestination(step, start)
@@ -211,9 +211,7 @@ function nav:Update(context)
     if goal.instanceEntrance and self:GuideInstanceEntry(context, start, goal) then return end
     if self:GuideHousingExit(context, step, start, goal) then return end
     local threshold = self:GetThreshold()
-    local training = not step.Coord
-        and not step.Coords
-        and (step.LearnProfession or step.LearnSkill)
+    local training = (step.LearnSkill or (step.LearnProfession and not step.Coord and not step.Coords))
         and APR.Services
         and APR.Services.training
     self.zoneReady = training and APR.NavigationData:IsServiceArrival(start, goal)

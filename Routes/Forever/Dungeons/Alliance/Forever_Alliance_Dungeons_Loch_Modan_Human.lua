@@ -841,7 +841,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             LearnSkill = { spellID = 2567 },
-            Coord = { x = -1203.78, y = -5041.97 },
             Class = "WARRIOR",
             MinLevel = 1,
             Zone = 1455,
@@ -849,7 +848,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1234.65, y = -5035.67 },
             Class = "WARRIOR",
             MinLevel = 1,
             OnlyInZones = { 1455 },
@@ -920,7 +918,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             LearnSkill = { spellID = 202 },
-            Coord = { x = 613.0, y = -8796.03 },
             Class = { "PALADIN", "WARRIOR" },
             MinLevel = 1,
             Zone = 1453,
@@ -928,7 +925,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             LearnSkill = { spellIDs = { 201, 227 } },
-            Coord = { x = 613.0, y = -8796.03 },
             Class = { "MAGE", "WARLOCK" },
             MinLevel = 1,
             Zone = 1453,
@@ -936,7 +932,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             LearnSkill = { spellID = 201 },
-            Coord = { x = 613.0, y = -8796.03 },
             Class = "ROGUE",
             MinLevel = 1,
             Zone = 1453,
@@ -944,7 +939,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             LearnSkill = { spellID = 227 },
-            Coord = { x = 613.0, y = -8796.03 },
             Class = "PRIEST",
             MinLevel = 1,
             Zone = 1453,
@@ -1026,7 +1020,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 1029.89, y = -8971.06 },
             Class = "WARLOCK",
             MinLevel = 1,
             Zone = 1453,
@@ -1051,7 +1044,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 885.34, y = -9006.15 },
             Class = "MAGE",
             MinLevel = 1,
             Zone = 1453,
@@ -1119,7 +1111,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 861.14, y = -8573.03 },
             Class = "PALADIN",
             MinLevel = 1,
             Zone = 1453,
@@ -1127,7 +1118,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 862.89, y = -8519.61 },
             Class = "PRIEST",
             MinLevel = 1,
             Zone = 1453,
@@ -1149,15 +1139,13 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 552.78, y = -8415.71 },
             Class = "HUNTER",
             MinLevel = 1,
             Zone = 1453,
             _index = 112,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 2879 },
-            Coord = { x = 553.22, y = -8422.23 },
+            LearnSkill = { allAvailable = true, pet = true },
             Class = "HUNTER",
             MinLevel = 1,
             Zone = 1453,
@@ -1165,7 +1153,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 377.47, y = -8752.39 },
             Class = "ROGUE",
             MinLevel = 1,
             Zone = 1453,
@@ -1189,7 +1176,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 323.3, y = -8689.29 },
             Class = "WARRIOR",
             MinLevel = 1,
             Zone = 1453,

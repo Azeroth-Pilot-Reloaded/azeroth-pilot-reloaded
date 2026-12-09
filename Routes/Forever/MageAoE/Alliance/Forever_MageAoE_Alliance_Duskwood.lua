@@ -295,7 +295,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Duskwood-First-Visit"] = {
             LearnSkill = { allAvailable = true },
             Fillers = { [90] = { 1 } },
             ExtraLineText = "TRAIN_CLASS_SPELLS_MAKE_SURE_LEAST_20_SILVER",
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 36.87, 81.15),
             IsQuestUncompleted = 1338,
             MinLevel = 1,
             Zone = 1453,
@@ -304,7 +303,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Duskwood-First-Visit"] = {
         {
             LearnSkill = { spellID = 3561 },
             Fillers = { [90] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 39.83, 79.46),
             IsQuestUncompleted = 1338,
             MinLevel = 20,
             Zone = 1453,
@@ -751,7 +749,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Duskwood-First-Visit"] = {
         {
             LearnSkill = { allAvailable = true },
             Note = { "SWITCH_FROST_AOE_TALENT_BUILD_NOT_ALREADY", "SAVE_MONEY_FOR_SPELLS" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 36.87, 81.13),
             IsQuestUncompleted = 347,
             MinLevel = 1,
             Zone = 1453,
@@ -871,7 +868,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Duskwood-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 3562 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 25.51, 7.08),
             IsQuestUncompleted = 942,
             MinLevel = 20,
             Zone = 1455,
@@ -1372,7 +1368,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Duskwood-Second-Visit"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [91] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 36.86, 81.13),
             IsQuestUncompleted = 1940,
             MinLevel = 1,
             Zone = 1453,
@@ -2081,7 +2076,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Duskwood-Second-Visit"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [337] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 36.86, 81.13),
             IsQuestUncompleted = 1245,
             MinLevel = 1,
             Zone = 1453,
@@ -2208,7 +2202,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Duskwood-Second-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 27.17, 8.58),
             HasSpell = 3562,
             IsQuestUncompleted = 270,
             MinLevel = 1,

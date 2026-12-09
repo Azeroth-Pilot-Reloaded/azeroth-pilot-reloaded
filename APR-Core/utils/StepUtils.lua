@@ -330,7 +330,11 @@ function APR:GetStepString(step, skipNote, nextStep)
         return self:GetLootMoneyStepText(step.LootMoney), "LootMoney"
     end
     for _, key in ipairs(self.routeActionKeys or {}) do
-        if step[key] then return self:GetRouteActionText(key, step[key]), key end
+        if step[key] then return self:GetRouteActionText(key, step[key], false, nil, step), key end
+    end
+    if step.LearnProfession then
+        local text = string.format(L["LEARN_PROFESSION_DETAILS"], self:GetSpellName(step.LearnProfession) or UNKNOWN)
+        return self:GetTrainingStepText(text, step), "LearnProfession"
     end
     if step.SkillGoal then return self:GetSkillGoalStepText(step.SkillGoal), "SkillGoal" end
     if not skipNote and step.Note then
@@ -1092,6 +1096,12 @@ APR.GetStepZoneForPlayer =
 --- Resolve the coordinate for a step, supporting multi-zone coordinates.
 function APR:GetStepCoord(step, fallbackMapID, zoneHint)
     if not step then
+        return nil
+    end
+
+    if step.LearnSkill or (step.LearnProfession and not step.Coord and not step.Coords) then
+        local owner = self.Services and self.Services.PeekTraining and self.Services:PeekTraining(step)
+        if owner then return owner.coord, owner.target.uiMapID end
         return nil
     end
 

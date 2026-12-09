@@ -64,7 +64,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8492 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.36, 85.54),
             Class = "MAGE",
             MinLevel = 34,
             OnlyInZones = { 1454 },
@@ -75,7 +74,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8427 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.36, 85.54),
             Class = "MAGE",
             MinLevel = 36,
             OnlyInZones = { 1454 },
@@ -86,7 +84,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8413 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.36, 85.54),
             Class = "MAGE",
             MinLevel = 38,
             OnlyInZones = { 1454 },
@@ -108,7 +105,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8058 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
             Class = "SHAMAN",
             MinLevel = 34,
             OnlyInZones = { 1454 },
@@ -119,7 +115,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10412 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
             Class = "SHAMAN",
             MinLevel = 36,
             OnlyInZones = { 1454 },
@@ -130,7 +125,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10391 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
             Class = "SHAMAN",
             MinLevel = 38,
             OnlyInZones = { 1454 },
@@ -140,7 +134,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8696 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             MinLevel = 34,
             OnlyInZones = { 1454 },
@@ -151,7 +144,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8691 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             MinLevel = 36,
             OnlyInZones = { 1454 },
@@ -162,7 +154,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8621 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             MinLevel = 38,
             OnlyInZones = { 1454 },
@@ -186,7 +177,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 7648 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             MinLevel = 34,
             OnlyInZones = { 1454 },
@@ -197,7 +187,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 2362 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             MinLevel = 36,
             OnlyInZones = { 1454 },
@@ -208,7 +197,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11711 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             MinLevel = 38,
             OnlyInZones = { 1454 },
@@ -230,7 +218,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 2767 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             MinLevel = 34,
             OnlyInZones = { 1454 },
@@ -241,7 +228,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 6066 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             MinLevel = 36,
             OnlyInZones = { 1454 },
@@ -252,7 +238,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 6078 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             MinLevel = 38,
             OnlyInZones = { 1454 },
@@ -372,7 +357,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 24560 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.34, 14.83),
             Class = "HUNTER",
             MinLevel = 36,
             OnlyInZones = { 1454 },
@@ -925,7 +909,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14303 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 31.23, 28.68),
             Class = "HUNTER",
             MinLevel = 36,
             OnlyInZones = { 1434 },
@@ -936,7 +919,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14320 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 31.23, 28.68),
             Class = "HUNTER",
             MinLevel = 38,
             OnlyInZones = { 1434 },
@@ -1090,7 +1072,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14303 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 31.23, 28.68),
             Class = "HUNTER",
             MinLevel = 36,
             OnlyInZones = { 1434 },
@@ -1449,7 +1430,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8691 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 26.82, 77.15),
             Class = "ROGUE",
             MinLevel = 36,
             OnlyInZones = { 1434 },
@@ -1460,7 +1440,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8621 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 26.82, 77.15),
             Class = "ROGUE",
             MinLevel = 38,
             OnlyInZones = { 1434 },
@@ -1583,7 +1562,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
     steps = {
         {
             LearnSkill = { spellID = 8423 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.36, 85.54),
             Class = "MAGE",
             MinLevel = 40,
             OnlyInZones = { 1454 },
@@ -1594,7 +1572,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10159 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.36, 85.54),
             Class = "MAGE",
             MinLevel = 42,
             OnlyInZones = { 1454 },
@@ -1604,7 +1581,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11417 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.7, 85.36),
             Class = "MAGE",
             MinLevel = 40,
             OnlyInZones = { 1454 },
@@ -1614,7 +1590,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8134 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
             Class = "SHAMAN",
             MinLevel = 40,
             OnlyInZones = { 1454 },
@@ -1624,8 +1599,7 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
             _index = 4,
         },
         {
-            LearnSkill = { spellID = 11314 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
+            LearnSkill = { spellID = 408344 },
             Class = "SHAMAN",
             MinLevel = 42,
             OnlyInZones = { 1454 },
@@ -1635,7 +1609,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8624 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             MinLevel = 40,
             OnlyInZones = { 1454 },
@@ -1646,7 +1619,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 6774 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             MinLevel = 42,
             OnlyInZones = { 1454 },
@@ -1670,7 +1642,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11665 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             MinLevel = 40,
             OnlyInZones = { 1454 },
@@ -1681,7 +1652,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 6789 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             MinLevel = 42,
             OnlyInZones = { 1454 },
@@ -1794,7 +1764,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14324 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.05, 18.52),
             Class = "HUNTER",
             MinLevel = 40,
             OnlyInZones = { 1454 },
@@ -1804,8 +1773,7 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
             _index = 19,
         },
         {
-            LearnSkill = { spellID = 14289 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.05, 18.52),
+            LearnSkill = { spellID = 2643 },
             Class = "HUNTER",
             MinLevel = 42,
             OnlyInZones = { 1454 },
@@ -1815,7 +1783,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14925 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.34, 14.83),
             Class = "HUNTER",
             MinLevel = 40,
             OnlyInZones = { 1454 },
@@ -1826,7 +1793,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 24561 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.34, 14.83),
             Class = "HUNTER",
             MinLevel = 42,
             OnlyInZones = { 1454 },
@@ -1852,7 +1818,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8106 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             MinLevel = 40,
             OnlyInZones = { 1454 },
@@ -1863,7 +1828,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10898 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             MinLevel = 42,
             OnlyInZones = { 1454 },
@@ -1873,7 +1837,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11608 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 79.91, 31.36),
             Class = "WARRIOR",
             MinLevel = 40,
             OnlyInZones = { 1454 },
@@ -1883,7 +1846,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11550 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 79.91, 31.36),
             Class = "WARRIOR",
             MinLevel = 42,
             OnlyInZones = { 1454 },
@@ -1899,7 +1861,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         {
             LearnSkill = { spellID = 825 },
             Note = { "CHOOSE_RACIAL_MOUNT_COLOUR" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 69.4, 13.14),
             Class = { "HUNTER", "MAGE", "ROGUE", "SHAMAN", "WARRIOR" },
             MinLevel = 40,
             Money = { copper = 900000, operator = ">=" },
@@ -2365,7 +2326,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 6774 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 26.82, 77.15),
             Class = "ROGUE",
             MinLevel = 42,
             Race = { "Orc", "Scourge", "Skyborne", "Troll" },
@@ -2374,7 +2334,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11341 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 26.82, 77.15),
             Class = "ROGUE",
             MinLevel = 44,
             Race = { "Orc", "Scourge", "Skyborne", "Troll" },
@@ -2479,7 +2438,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10892 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 24.56, 22.58),
             Class = "PRIEST",
             MinLevel = 42,
             Race = { "Scourge", "Troll" },
@@ -2488,7 +2446,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10927 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 24.56, 22.58),
             Class = "PRIEST",
             MinLevel = 44,
             Race = { "Scourge", "Troll" },
@@ -2496,7 +2453,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10159 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 25.18, 20.95),
             Class = "MAGE",
             MinLevel = 42,
             Race = { "Orc", "Scourge", "Troll" },
@@ -2505,7 +2461,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10185 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 25.18, 20.95),
             Class = "MAGE",
             MinLevel = 44,
             Race = { "Orc", "Scourge", "Troll" },
@@ -2542,7 +2497,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 9750 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.46, 27.2),
             Class = "DRUID",
             MinLevel = 42,
             Race = { "Skyborne", "Tauren" },
@@ -2551,7 +2505,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 9752 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.46, 27.2),
             Class = "DRUID",
             MinLevel = 44,
             Race = { "Skyborne", "Tauren" },
@@ -2559,7 +2512,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 13553 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 59.11, 86.87),
             Class = "HUNTER",
             MinLevel = 42,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -2568,7 +2520,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14285 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 59.11, 86.87),
             Class = "HUNTER",
             MinLevel = 44,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -2576,7 +2527,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 24561 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 54.08, 84),
             Class = "HUNTER",
             MinLevel = 42,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -2584,7 +2534,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11550 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 57.56, 85.48),
             Class = "WARRIOR",
             MinLevel = 42,
             SkipForLvl = 44,
@@ -2592,14 +2541,12 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11584 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 57.56, 85.48),
             Class = "WARRIOR",
             MinLevel = 44,
             Zone = 1456,
         },
         {
-            LearnSkill = { spellID = 11314 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.84, 21.11),
+            LearnSkill = { spellID = 408344 },
             Class = "SHAMAN",
             MinLevel = 42,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -2608,7 +2555,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 16315 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.84, 21.11),
             Class = "SHAMAN",
             MinLevel = 44,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -2629,8 +2575,7 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
             Zone = 1456,
         },
         {
-            LearnSkill = { spellID = 132245 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1412, 47.64, 58.47),
+            LearnSkill = { spellID = 18995 },
             MinLevel = 40,
             Money = { operator = ">=", copper = 900000 },
             Race = "Tauren",
@@ -3785,7 +3730,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Third-Visit"] = {
         },
         {
             LearnSkill = { spellID = 9823 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 76, 42.3),
             Class = "DRUID",
             MinLevel = 46,
             Race = { "Skyborne", "Tauren" },
@@ -3794,7 +3738,6 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Third-Visit"] = {
         },
         {
             LearnSkill = { spellID = 22828 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 76, 42.3),
             Class = "DRUID",
             MinLevel = 48,
             Race = { "Skyborne", "Tauren" },
