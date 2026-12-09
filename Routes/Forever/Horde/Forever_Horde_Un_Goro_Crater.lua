@@ -1127,7 +1127,6 @@ APR.RouteQuestStepList["Forever-Horde-Un-Goro-Crater"] = {
         },
         {
             LearnSkill = { spellID = 10199 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 25.18, 20.95),
             Class = "MAGE",
             MinLevel = 54,
             SkipForLvl = 56,
@@ -1136,7 +1135,6 @@ APR.RouteQuestStepList["Forever-Horde-Un-Goro-Crater"] = {
         },
         {
             LearnSkill = { spellID = 10157 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 25.18, 20.95),
             Class = "MAGE",
             MinLevel = 56,
             Zone = 1456,
@@ -1196,8 +1194,7 @@ APR.RouteQuestStepList["Forever-Horde-Un-Goro-Crater"] = {
             _index = 128,
         },
         {
-            LearnSkill = { spellID = 14290 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 59.11, 86.87),
+            LearnSkill = { spellID = 2643 },
             Class = "HUNTER",
             MinLevel = 54,
             SkipForLvl = 56,
@@ -1206,7 +1203,6 @@ APR.RouteQuestStepList["Forever-Horde-Un-Goro-Crater"] = {
         },
         {
             LearnSkill = { spellID = 14305 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 59.11, 86.87),
             Class = "HUNTER",
             MinLevel = 56,
             Zone = 1456,
@@ -1214,7 +1210,6 @@ APR.RouteQuestStepList["Forever-Horde-Un-Goro-Crater"] = {
         },
         {
             LearnSkill = { spellID = 24631 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 54.08, 84),
             Class = "HUNTER",
             MinLevel = 54,
             Zone = 1456,
@@ -1244,7 +1239,6 @@ APR.RouteQuestStepList["Forever-Horde-Un-Goro-Crater"] = {
         },
         {
             LearnSkill = { spellID = 11605 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 57.56, 85.48),
             Class = "WARRIOR",
             MinLevel = 54,
             SkipForLvl = 56,
@@ -1253,7 +1247,6 @@ APR.RouteQuestStepList["Forever-Horde-Un-Goro-Crater"] = {
         },
         {
             LearnSkill = { spellID = 20662 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 57.56, 85.48),
             Class = "WARRIOR",
             MinLevel = 56,
             Zone = 1456,
@@ -1261,7 +1254,6 @@ APR.RouteQuestStepList["Forever-Horde-Un-Goro-Crater"] = {
         },
         {
             LearnSkill = { spellID = 10408 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.84, 21.11),
             Class = "SHAMAN",
             MinLevel = 54,
             SkipForLvl = 56,
@@ -1270,7 +1262,6 @@ APR.RouteQuestStepList["Forever-Horde-Un-Goro-Crater"] = {
         },
         {
             LearnSkill = { spellID = 10432 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.84, 21.11),
             Class = "SHAMAN",
             MinLevel = 56,
             Zone = 1456,
@@ -1288,7 +1279,6 @@ APR.RouteQuestStepList["Forever-Horde-Un-Goro-Crater"] = {
         },
         {
             LearnSkill = { spellID = 10900 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 24.56, 22.58),
             Class = "PRIEST",
             MinLevel = 54,
             SkipForLvl = 56,
@@ -1297,7 +1287,6 @@ APR.RouteQuestStepList["Forever-Horde-Un-Goro-Crater"] = {
         },
         {
             LearnSkill = { spellID = 10929 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 24.56, 22.58),
             Class = "PRIEST",
             MinLevel = 56,
             Zone = 1456,
@@ -1335,7 +1324,6 @@ APR.RouteQuestStepList["Forever-Horde-Un-Goro-Crater"] = {
         },
         {
             LearnSkill = { spellID = 9857 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.46, 27.2),
             Class = "DRUID",
             MinLevel = 54,
             SkipForLvl = 56,
@@ -1344,7 +1332,6 @@ APR.RouteQuestStepList["Forever-Horde-Un-Goro-Crater"] = {
         },
         {
             LearnSkill = { spellID = 22829 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.46, 27.2),
             Class = "DRUID",
             MinLevel = 56,
             Zone = 1456,

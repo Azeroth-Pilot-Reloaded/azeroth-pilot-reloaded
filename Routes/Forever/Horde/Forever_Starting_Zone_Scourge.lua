@@ -322,7 +322,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 1459 },
-            Coord = { x = 1635.23, y = 1847.44 },
             Class = "MAGE",
             IsQuestUncompleted = 364,
             MinLevel = 1,
@@ -340,7 +339,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 348 },
-            Coord = { x = 1636.59, y = 1839.01 },
             Class = "WARLOCK",
             IsQuestUncompleted = 1470,
             MinLevel = 1,
@@ -399,7 +397,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 6673 },
-            Coord = { x = 1556.61, y = 1862.5 },
             Class = "WARRIOR",
             IsQuestUncompleted = 364,
             MinLevel = 1,
@@ -1028,7 +1025,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 1627.55, y = 1848.65 },
             Class = "PALADIN",
             IsQuestUncompleted = 3902,
             MinLevel = 4,
@@ -1038,7 +1034,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 589 },
-            Coord = { x = 1627.55, y = 1848.65 },
             Class = "PRIEST",
             IsQuestUncompleted = 3902,
             MinLevel = 4,
@@ -1048,7 +1043,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 2052, 589 } },
-            Coord = { x = 1627.55, y = 1848.65 },
             Class = "PRIEST",
             IsQuestUncompleted = 3902,
             MinLevel = 4,
@@ -1058,7 +1052,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 1243 },
-            Coord = { x = 1627.55, y = 1848.65 },
             Class = "PRIEST",
             IsQuestUncompleted = 3902,
             MinLevel = 1,
@@ -1068,7 +1061,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 589 },
-            Coord = { x = 1627.55, y = 1848.65 },
             Class = "PRIEST",
             IsQuestUncompleted = 3902,
             MinLevel = 4,
@@ -1078,7 +1070,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 589 },
-            Coord = { x = 1627.55, y = 1848.65 },
             Class = "PRIEST",
             IsQuestUncompleted = 3902,
             MinLevel = 4,
@@ -1088,7 +1079,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 172 },
-            Coord = { x = 1636.59, y = 1839.01 },
             Class = "WARLOCK",
             IsQuestUncompleted = 3902,
             MinLevel = 4,
@@ -1097,7 +1087,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = { x = 1635.23, y = 1847.44 },
             Class = "MAGE",
             IsQuestUncompleted = 3902,
             MinLevel = 4,
@@ -1145,7 +1134,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 100, 772 } },
-            Coord = { x = 1556.61, y = 1862.5 },
             Class = "WARRIOR",
             IsQuestUncompleted = 3095,
             MinLevel = 4,
@@ -1164,7 +1152,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 772 },
-            Coord = { x = 1556.61, y = 1862.5 },
             Class = "WARRIOR",
             IsQuestUncompleted = 3902,
             MinLevel = 4,
@@ -1183,7 +1170,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             LearnProfession = 2575,
             Note = { "ALLOW_FIND_ROUGH_STONES_TO_CRAFT_SHARPENING" },
-            Coord = { x = 1577.1, y = 1854.6 },
             SkipForPrimaryProfessions = 2,
             Class = { "PALADIN", "ROGUE", "WARRIOR" },
             IsQuestUncompleted = 3902,
@@ -1497,7 +1483,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 20271, 19740 } },
-            Coord = { x = 1628.3, y = 1837.3 },
             Class = "PALADIN",
             IsQuestUncompleted = 91208,
             MinLevel = 4,
@@ -1507,7 +1492,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 20271 },
-            Coord = { x = 1628.3, y = 1837.3 },
             Class = "PALADIN",
             IsQuestUncompleted = 91208,
             MinLevel = 4,
@@ -1577,7 +1561,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnProfession = 3908,
-            Coord = { x = 656.92, y = 2164.66 },
             SkipForPrimaryProfessions = 2,
             Class = "PRIEST",
             IsQuestUncompleted = 86784,
@@ -1771,7 +1754,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 19740, 20271 } },
-            Coord = { x = 311.6, y = 2250.8 },
             Class = "PALADIN",
             IsQuestUncompleted = 8,
             MinLevel = 4,
@@ -1781,7 +1763,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             LearnSkill = { spellID = 679 },
             Fillers = { [99134] = { 1 } },
-            Coord = { x = 311.6, y = 2250.8 },
             Button = { ["99134-1"] = 286176 },
             Class = "PALADIN",
             IsQuestUncompleted = 8,
@@ -1857,7 +1838,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             LearnProfession = 2550,
             Fillers = { [99134] = { 1 } },
-            Coord = { x = 243.2, y = 2288.1 },
             Button = { ["99134-1"] = 286176 },
             IsQuestUncompleted = 96658,
             MinLevel = 5,
@@ -1924,7 +1904,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 589 },
-            Coord = { x = 251.14, y = 2265.28 },
             Class = "PRIEST",
             IsQuestUncompleted = 5481,
             MinLevel = 4,
@@ -1933,7 +1912,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 1243 },
-            Coord = { x = 251.14, y = 2265.28 },
             Class = "PRIEST",
             IsQuestUncompleted = 5481,
             MinLevel = 1,
@@ -1943,7 +1921,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             LearnSkill = { spellIDs = { 591, 17 } },
             Fillers = { [99134] = { 1 } },
-            Coord = { x = 251.14, y = 2265.28 },
             Button = { ["99134-1"] = 286176 },
             Class = "PRIEST",
             IsQuestUncompleted = 5481,
@@ -1954,7 +1931,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             LearnSkill = { spellID = 2052 },
             Fillers = { [99134] = { 1 } },
-            Coord = { x = 251.14, y = 2265.28 },
             Button = { ["99134-1"] = 286176 },
             Class = "PRIEST",
             IsQuestUncompleted = 5481,
@@ -1964,7 +1940,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = { x = 233.06, y = 2256.84 },
             Class = "MAGE",
             IsQuestUncompleted = 5481,
             MinLevel = 4,
@@ -1974,7 +1949,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
             Fillers = { [99134] = { 1 } },
-            Coord = { x = 233.06, y = 2256.84 },
             Button = { ["99134-1"] = 286176 },
             Class = "MAGE",
             IsQuestUncompleted = 5481,
@@ -1984,7 +1958,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 100, 772 } },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 5481,
             MinLevel = 4,
@@ -1994,7 +1967,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             LearnSkill = { spellID = 3127 },
             Fillers = { [99134] = { 1 } },
-            Coord = { x = 238.49, y = 2255.03 },
             Button = { ["99134-1"] = 286176 },
             Class = "WARRIOR",
             IsQuestUncompleted = 5481,
@@ -2006,7 +1978,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             LearnSkill = { spellID = 1757 },
             Fillers = { [99134] = { 1 } },
-            Coord = { x = 243.01, y = 2271.0 },
             Button = { ["99134-1"] = 286176 },
             Class = "ROGUE",
             IsQuestUncompleted = 5481,
@@ -2040,7 +2011,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 172 },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 5481,
             MinLevel = 4,
@@ -2050,7 +2020,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             LearnSkill = { spellIDs = { 695, 1454 } },
             Fillers = { [99134] = { 1 } },
-            Coord = { x = 250.24, y = 2259.25 },
             Button = { ["99134-1"] = 286176 },
             Class = "WARLOCK",
             IsQuestUncompleted = 5481,
@@ -2062,7 +2031,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             LearnSkill = { spellID = 695 },
             Fillers = { [99134] = { 1 } },
-            Coord = { x = 250.24, y = 2259.25 },
             Button = { ["99134-1"] = 286176 },
             Class = "WARLOCK",
             IsQuestUncompleted = 5481,
@@ -2073,7 +2041,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             LearnProfession = 7411,
             Fillers = { [99134] = { 1 } },
-            Coord = { x = 242.55, y = 2284.25 },
             Button = { ["99134-1"] = 286176 },
             SkipForPrimaryProfessions = 2,
             Class = { "PRIEST", "WARLOCK" },
@@ -2405,7 +2372,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 19740, 20271 } },
-            Coord = { x = 311.6, y = 2251.0 },
             Class = "PALADIN",
             IsQuestUncompleted = 99144,
             MinLevel = 4,
@@ -2414,7 +2380,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 679 },
-            Coord = { x = 311.6, y = 2251.0 },
             Class = "PALADIN",
             IsQuestUncompleted = 99144,
             MinLevel = 6,
@@ -2423,7 +2388,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 853 },
-            Coord = { x = 311.6, y = 2251.0 },
             Class = "PALADIN",
             IsQuestUncompleted = 99144,
             MinLevel = 8,
@@ -2467,7 +2431,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 589, 2052 } },
-            Coord = { x = 251.14, y = 2265.28 },
             Class = "PRIEST",
             IsQuestUncompleted = 96658,
             MinLevel = 4,
@@ -2476,7 +2439,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 1243 },
-            Coord = { x = 251.14, y = 2265.28 },
             Class = "PRIEST",
             IsQuestUncompleted = 96658,
             MinLevel = 1,
@@ -2485,7 +2447,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 591, 17 } },
-            Coord = { x = 251.14, y = 2265.28 },
             Class = "PRIEST",
             IsQuestUncompleted = 96658,
             MinLevel = 6,
@@ -2525,7 +2486,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 139 },
-            Coord = { x = 251.14, y = 2265.28 },
             Class = "PRIEST",
             IsQuestUncompleted = 96658,
             MinLevel = 8,
@@ -2534,7 +2494,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = { x = 233.06, y = 2256.84 },
             Class = "MAGE",
             IsQuestUncompleted = 96658,
             MinLevel = 4,
@@ -2543,7 +2502,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
-            Coord = { x = 233.06, y = 2256.84 },
             Class = "MAGE",
             IsQuestUncompleted = 96658,
             MinLevel = 6,
@@ -2552,7 +2510,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 205 },
-            Coord = { x = 233.06, y = 2256.84 },
             Class = "MAGE",
             IsQuestUncompleted = 96658,
             MinLevel = 8,
@@ -2561,7 +2518,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 100, 772 } },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 96658,
             MinLevel = 4,
@@ -2570,7 +2526,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 3127 },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 96658,
             MinLevel = 6,
@@ -2579,7 +2534,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 284 },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 96658,
             MinLevel = 8,
@@ -2588,7 +2542,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 1757 },
-            Coord = { x = 243.01, y = 2271.0 },
             Class = "ROGUE",
             IsQuestUncompleted = 96658,
             MinLevel = 6,
@@ -2597,7 +2550,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 6760 },
-            Coord = { x = 243.01, y = 2271.0 },
             Class = "ROGUE",
             IsQuestUncompleted = 96658,
             MinLevel = 8,
@@ -2606,7 +2558,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 172 },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 96658,
             MinLevel = 4,
@@ -2615,7 +2566,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 695, 1454 } },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 96658,
             MinLevel = 6,
@@ -2624,7 +2574,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 980 },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 96658,
             MinLevel = 8,
@@ -2633,7 +2582,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnProfession = 2550,
-            Coord = { x = 243.2, y = 2288.1 },
             IsQuestUncompleted = 96658,
             MinLevel = 5,
             Zone = 1420,
@@ -2648,7 +2596,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             LearnProfession = 3273,
             Note = { "CRAFT_WAITING" },
-            Coord = { x = 240.29, y = 2246.3 },
             Class = { "ROGUE", "WARRIOR" },
             IsQuestUncompleted = 5481,
             MinLevel = 5,
@@ -2699,7 +2646,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 19740, 20271 } },
-            Coord = { x = 311.6, y = 2250.8 },
             Class = "PALADIN",
             IsQuestUncompleted = 5481,
             MinLevel = 4,
@@ -2708,7 +2654,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 853 },
-            Coord = { x = 311.6, y = 2250.8 },
             Class = "PALADIN",
             IsQuestUncompleted = 5481,
             MinLevel = 8,
@@ -2717,7 +2662,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 679 },
-            Coord = { x = 311.6, y = 2250.8 },
             Class = "PALADIN",
             IsQuestUncompleted = 5481,
             MinLevel = 6,
@@ -2852,7 +2796,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 100, 772 } },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 398,
             MinLevel = 4,
@@ -2861,7 +2804,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 3127 },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 398,
             MinLevel = 6,
@@ -2870,7 +2812,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 284 },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 398,
             MinLevel = 8,
@@ -2879,7 +2820,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 1757 },
-            Coord = { x = 243.01, y = 2271.0 },
             Class = "ROGUE",
             IsQuestUncompleted = 398,
             MinLevel = 6,
@@ -2888,7 +2828,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 6760 },
-            Coord = { x = 243.01, y = 2271.0 },
             Class = "ROGUE",
             IsQuestUncompleted = 398,
             MinLevel = 8,
@@ -3163,7 +3102,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 589, 2052 } },
-            Coord = { x = 251.14, y = 2265.28 },
             Class = "PRIEST",
             IsQuestUncompleted = 97558,
             MinLevel = 4,
@@ -3172,7 +3110,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 1243 },
-            Coord = { x = 251.14, y = 2265.28 },
             Class = "PRIEST",
             IsQuestUncompleted = 97558,
             MinLevel = 1,
@@ -3181,7 +3118,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 17, 591 } },
-            Coord = { x = 251.14, y = 2265.28 },
             Class = "PRIEST",
             IsQuestUncompleted = 97558,
             MinLevel = 6,
@@ -3190,7 +3126,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 139 },
-            Coord = { x = 251.14, y = 2265.28 },
             Class = "PRIEST",
             IsQuestUncompleted = 97558,
             MinLevel = 8,
@@ -3199,7 +3134,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = { x = 233.06, y = 2256.84 },
             Class = "MAGE",
             IsQuestUncompleted = 97558,
             MinLevel = 4,
@@ -3208,7 +3142,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
-            Coord = { x = 233.06, y = 2256.84 },
             Class = "MAGE",
             IsQuestUncompleted = 97558,
             MinLevel = 6,
@@ -3217,7 +3150,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 205 },
-            Coord = { x = 233.06, y = 2256.84 },
             Class = "MAGE",
             IsQuestUncompleted = 97558,
             MinLevel = 8,
@@ -3226,7 +3158,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 100, 772 } },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 97558,
             MinLevel = 4,
@@ -3235,7 +3166,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 3127 },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 97558,
             MinLevel = 6,
@@ -3244,7 +3174,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 284 },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 97558,
             MinLevel = 8,
@@ -3253,7 +3182,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 1757 },
-            Coord = { x = 243.01, y = 2271.0 },
             Class = "ROGUE",
             IsQuestUncompleted = 97558,
             MinLevel = 6,
@@ -3262,7 +3190,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 6760 },
-            Coord = { x = 243.01, y = 2271.0 },
             Class = "ROGUE",
             IsQuestUncompleted = 97558,
             MinLevel = 8,
@@ -3271,7 +3198,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 172 },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 97558,
             MinLevel = 4,
@@ -3280,7 +3206,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 695, 1454 } },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 97558,
             MinLevel = 6,
@@ -3289,7 +3214,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 980 },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 97558,
             MinLevel = 8,
@@ -3299,7 +3223,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             LearnProfession = 3273,
             Note = { "CRAFT_WAITING" },
-            Coord = { x = 240.29, y = 2246.3 },
             Class = { "ROGUE", "WARRIOR" },
             IsQuestUncompleted = 97558,
             MinLevel = 5,
@@ -3348,7 +3271,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 19740, 20271 } },
-            Coord = { x = 311.6, y = 2251.0 },
             Class = "PALADIN",
             IsQuestUncompleted = 97558,
             MinLevel = 4,
@@ -3357,7 +3279,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 679 },
-            Coord = { x = 311.6, y = 2251.0 },
             Class = "PALADIN",
             IsQuestUncompleted = 97558,
             MinLevel = 6,
@@ -3366,7 +3287,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 853 },
-            Coord = { x = 311.6, y = 2251.0 },
             Class = "PALADIN",
             IsQuestUncompleted = 97558,
             MinLevel = 8,
@@ -3417,7 +3337,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 19740, 20271 } },
-            Coord = { x = 311.6, y = 2250.8 },
             Class = "PALADIN",
             IsQuestUncompleted = 97558,
             MinLevel = 4,
@@ -3426,7 +3345,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 853 },
-            Coord = { x = 311.6, y = 2250.8 },
             Class = "PALADIN",
             IsQuestUncompleted = 97558,
             MinLevel = 8,
@@ -3435,7 +3353,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 679 },
-            Coord = { x = 311.6, y = 2250.8 },
             Class = "PALADIN",
             IsQuestUncompleted = 97558,
             MinLevel = 6,
@@ -3661,7 +3578,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 251.14, y = 2265.28 },
             Class = "PRIEST",
             IsQuestUncompleted = 374,
             MinLevel = 1,
@@ -3682,7 +3598,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 238.49, y = 2254.43 },
             Class = "WARRIOR",
             IsOneOfQuestsUncompleted = { 1498, 1818 },
             MinLevel = 1,
@@ -3725,7 +3640,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 172 },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 1478,
             MinLevel = 4,
@@ -3734,7 +3648,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 695, 1454 } },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 1478,
             MinLevel = 6,
@@ -3743,7 +3656,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 980 },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 1478,
             MinLevel = 8,
@@ -3752,7 +3664,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 707 },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 1478,
             MinLevel = 10,
@@ -3761,7 +3672,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 243.01, y = 2270.7 },
             Class = "ROGUE",
             IsQuestUncompleted = 1885,
             MinLevel = 1,
@@ -3907,7 +3817,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 311.6, y = 2251.0 },
             Class = "PALADIN",
             IsQuestUncompleted = 374,
             MinLevel = 1,
@@ -4423,7 +4332,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 201 },
-            Coord = { x = 323.57, y = 1668.5 },
             Class = "ROGUE",
             IsQuestUncompleted = 1885,
             MinLevel = 1,
@@ -4433,7 +4341,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             LearnProfession = 2575,
             Note = { "ALLOW_FIND_ROUGH_STONES_TO_CRAFT_SHARPENING" },
-            Coord = { x = 335.37, y = 1638.29 },
             SkipForPrimaryProfessions = 2,
             AnyOf = { { Class = "ROGUE", IsQuestUncompleted = 1885 }, { Class = "WARRIOR", IsQuestUncompleted = 374 } },
             Class = { "ROGUE", "WARRIOR" },
@@ -4454,7 +4361,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnProfession = 2018,
-            Coord = { x = 295.94, y = 1691.61 },
             SkipForPrimaryProfessions = 2,
             AnyOf = { { Class = "ROGUE", IsQuestUncompleted = 1885 }, { Class = "WARRIOR", IsQuestUncompleted = 374 } },
             Class = { "ROGUE", "WARRIOR" },
@@ -4994,7 +4900,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 251.14, y = 2265.28 },
             Class = "PRIEST",
             IsQuestUncompleted = 99142,
             MinLevel = 12,
@@ -5003,7 +4908,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 100, 772 } },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 99142,
             MinLevel = 4,
@@ -5012,7 +4916,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 3127 },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 99142,
             MinLevel = 6,
@@ -5021,7 +4924,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 284 },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 99142,
             MinLevel = 8,
@@ -5030,7 +4932,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 7384 },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 99142,
             MinLevel = 12,
@@ -5039,7 +4940,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 172 },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 99142,
             MinLevel = 4,
@@ -5048,7 +4948,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 695, 1454 } },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 99142,
             MinLevel = 6,
@@ -5057,7 +4956,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 980 },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 99142,
             MinLevel = 8,
@@ -5066,7 +4964,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 707 },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 99142,
             MinLevel = 10,
@@ -5075,7 +4972,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 755 },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 99142,
             MinLevel = 12,
@@ -5084,7 +4980,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 1757 },
-            Coord = { x = 243.01, y = 2270.7 },
             Class = "ROGUE",
             IsQuestUncompleted = 99142,
             MinLevel = 6,
@@ -5093,7 +4988,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 6760 },
-            Coord = { x = 243.01, y = 2270.7 },
             Class = "ROGUE",
             IsQuestUncompleted = 99142,
             MinLevel = 8,
@@ -5102,7 +4996,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 1766 },
-            Coord = { x = 243.01, y = 2270.7 },
             Class = "ROGUE",
             IsQuestUncompleted = 99142,
             MinLevel = 12,
@@ -5111,7 +5004,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = { x = 233.52, y = 2256.84 },
             Class = "MAGE",
             IsQuestUncompleted = 99142,
             MinLevel = 4,
@@ -5120,7 +5012,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
-            Coord = { x = 233.52, y = 2256.84 },
             Class = "MAGE",
             IsQuestUncompleted = 99142,
             MinLevel = 6,
@@ -5129,7 +5020,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 205 },
-            Coord = { x = 233.52, y = 2256.84 },
             Class = "MAGE",
             IsQuestUncompleted = 99142,
             MinLevel = 8,
@@ -5138,7 +5028,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 145 },
-            Coord = { x = 233.52, y = 2256.84 },
             Class = "MAGE",
             IsQuestUncompleted = 99142,
             MinLevel = 12,
@@ -5147,7 +5036,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 19740, 20271 } },
-            Coord = { x = 311.6, y = 2251.0 },
             Class = "PALADIN",
             IsQuestUncompleted = 99142,
             MinLevel = 4,
@@ -5156,7 +5044,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 679 },
-            Coord = { x = 311.6, y = 2251.0 },
             Class = "PALADIN",
             IsQuestUncompleted = 99142,
             MinLevel = 6,
@@ -5165,7 +5052,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 853 },
-            Coord = { x = 311.6, y = 2251.0 },
             Class = "PALADIN",
             IsQuestUncompleted = 99142,
             MinLevel = 8,
@@ -5174,7 +5060,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 678 },
-            Coord = { x = 311.6, y = 2251.0 },
             Class = "PALADIN",
             IsQuestUncompleted = 99142,
             MinLevel = 12,
@@ -5750,7 +5635,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 251.14, y = 2265.28 },
             Class = "PRIEST",
             IsQuestUncompleted = 356,
             MinLevel = 12,
@@ -5759,7 +5643,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 100, 772 } },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 356,
             MinLevel = 4,
@@ -5768,7 +5651,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 3127 },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 356,
             MinLevel = 6,
@@ -5777,7 +5659,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 284 },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 356,
             MinLevel = 8,
@@ -5786,7 +5667,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 7384 },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 356,
             MinLevel = 12,
@@ -5795,7 +5675,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 172 },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 356,
             MinLevel = 4,
@@ -5804,7 +5683,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 695, 1454 } },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 356,
             MinLevel = 6,
@@ -5813,7 +5691,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 980 },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 356,
             MinLevel = 8,
@@ -5822,7 +5699,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 707 },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 356,
             MinLevel = 10,
@@ -5831,7 +5707,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 755 },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 356,
             MinLevel = 12,
@@ -5840,7 +5715,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 1757 },
-            Coord = { x = 243.01, y = 2270.7 },
             Class = "ROGUE",
             IsQuestUncompleted = 356,
             MinLevel = 6,
@@ -5849,7 +5723,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 6760 },
-            Coord = { x = 243.01, y = 2270.7 },
             Class = "ROGUE",
             IsQuestUncompleted = 356,
             MinLevel = 8,
@@ -5858,7 +5731,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 1766 },
-            Coord = { x = 243.01, y = 2270.7 },
             Class = "ROGUE",
             IsQuestUncompleted = 356,
             MinLevel = 12,
@@ -5867,7 +5739,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = { x = 233.52, y = 2256.84 },
             Class = "MAGE",
             IsQuestUncompleted = 356,
             MinLevel = 4,
@@ -5876,7 +5747,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
-            Coord = { x = 233.52, y = 2256.84 },
             Class = "MAGE",
             IsQuestUncompleted = 356,
             MinLevel = 6,
@@ -5885,7 +5755,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 205 },
-            Coord = { x = 233.52, y = 2256.84 },
             Class = "MAGE",
             IsQuestUncompleted = 356,
             MinLevel = 8,
@@ -5894,7 +5763,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 145 },
-            Coord = { x = 233.52, y = 2256.84 },
             Class = "MAGE",
             IsQuestUncompleted = 356,
             MinLevel = 12,
@@ -6309,7 +6177,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnProfession = 3908,
-            Coord = { x = 201.05, y = 1686.94 },
             SkipForPrimaryProfessions = 2,
             Class = "PRIEST",
             EquippedItemStat = { { slot = 18, stat = "QUALITY", operator = "<", value = 7.0, precision = 1, allowMissing = true }, { slot = 18, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = "<", value = 11.3, precision = 1, allowMissing = true } },
@@ -6330,7 +6197,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnProfession = 7623,
-            Coord = { x = 201.05, y = 1686.94 },
             Class = "PRIEST",
             EquippedItemStat = { { slot = 18, stat = "QUALITY", operator = "<", value = 7.0, precision = 1, allowMissing = true }, { slot = 18, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = "<", value = 11.3, precision = 1, allowMissing = true } },
             HasSpell = 3908,
@@ -6361,7 +6227,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnProfession = 7411,
-            Coord = { x = 273.87, y = 1482.36 },
             SkipForPrimaryProfessions = 2,
             Class = "PRIEST",
             EquippedItemStat = { { slot = 18, stat = "QUALITY", operator = "<", value = 7.0, precision = 1, allowMissing = true }, { slot = 18, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = "<", value = 11.3, precision = 1, allowMissing = true } },
@@ -6400,7 +6265,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnProfession = 14293,
-            Coord = { x = 273.2, y = 1491.71 },
             Class = "PRIEST",
             EquippedItemStat = { { slot = 18, stat = "QUALITY", operator = "<", value = 7.0, precision = 1, allowMissing = true }, { slot = 18, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = "<", value = 11.3, precision = 1, allowMissing = true } },
             HasSpell = 7411,
@@ -6497,7 +6361,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 19740, 20271 } },
-            Coord = { x = 311.6, y = 2251.0 },
             Class = "PALADIN",
             IsQuestUncompleted = 95314,
             MinLevel = 4,
@@ -6506,7 +6369,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 679 },
-            Coord = { x = 311.6, y = 2251.0 },
             Class = "PALADIN",
             IsQuestUncompleted = 95314,
             MinLevel = 6,
@@ -6515,7 +6377,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 853 },
-            Coord = { x = 311.6, y = 2251.0 },
             Class = "PALADIN",
             IsQuestUncompleted = 95314,
             MinLevel = 8,
@@ -6524,7 +6385,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 678 },
-            Coord = { x = 311.6, y = 2251.0 },
             Class = "PALADIN",
             IsQuestUncompleted = 95314,
             MinLevel = 12,
@@ -7076,7 +6936,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 251.14, y = 2265.28 },
             Class = "PRIEST",
             IsQuestUncompleted = 96895,
             Race = "Troll",
@@ -7085,7 +6944,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 233.06, y = 2256.84 },
             Class = "MAGE",
             IsQuestUncompleted = 96895,
             Zone = 1420,
@@ -7093,7 +6951,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 238.49, y = 2255.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 96895,
             Zone = 1420,
@@ -7101,7 +6958,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnSkill = { spellID = 1766 },
-            Coord = { x = 243.01, y = 2271.0 },
             Class = "ROGUE",
             IsQuestUncompleted = 96895,
             MinLevel = 12,
@@ -7111,7 +6967,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 243.01, y = 2271.0 },
             Class = "ROGUE",
             IsQuestUncompleted = 96895,
             Zone = 1420,
@@ -7119,7 +6974,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 250.24, y = 2259.25 },
             Class = "WARLOCK",
             IsQuestUncompleted = 1478,
             Zone = 1420,
@@ -7679,7 +7533,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnSkill = { spellID = 201 },
-            Coord = { x = 323.57, y = 1668.5 },
             Class = "ROGUE",
             IsQuestUncompleted = 435,
             MinLevel = 1,
@@ -7727,7 +7580,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnProfession = 7411,
-            Coord = { x = 273.87, y = 1482.36 },
             SkipForPrimaryProfessions = 2,
             Class = "PRIEST",
             EquippedItemStat = { { slot = 18, stat = "QUALITY", operator = "<", value = 7.0, precision = 1, allowMissing = true }, { slot = 18, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = "<", value = 11.3, precision = 1, allowMissing = true } },
@@ -7739,7 +7591,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnProfession = 3908,
-            Coord = { x = 194.24, y = 1681.5 },
             SkipForPrimaryProfessions = 2,
             Class = "PRIEST",
             EquippedItemStat = { { slot = 18, stat = "QUALITY", operator = "<", value = 7.0, precision = 1, allowMissing = true }, { slot = 18, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = "<", value = 11.3, precision = 1, allowMissing = true } },
@@ -7762,7 +7613,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnProfession = 7623,
-            Coord = { x = 194.34, y = 1681.63 },
             Class = "PRIEST",
             EquippedItemStat = { { slot = 18, stat = "QUALITY", operator = "<", value = 7.0, precision = 1, allowMissing = true }, { slot = 18, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = "<", value = 11.3, precision = 1, allowMissing = true } },
             HasSpell = 3908,
@@ -7826,7 +7676,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnProfession = 14293,
-            Coord = { x = 273.2, y = 1491.71 },
             Class = "PRIEST",
             EquippedItemStat = { { slot = 18, stat = "QUALITY", operator = "<", value = 7.0, precision = 1, allowMissing = true }, { slot = 18, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = "<", value = 11.3, precision = 1, allowMissing = true } },
             HasSpell = 7411,
@@ -7847,7 +7696,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnSkill = { spellID = 1766 },
-            Coord = { x = 68.66, y = 1416.69 },
             Class = "ROGUE",
             IsQuestUncompleted = 435,
             MinLevel = 12,
@@ -7857,7 +7705,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 68.66, y = 1416.69 },
             Class = "ROGUE",
             IsQuestUncompleted = 435,
             Zone = 1458,
@@ -7865,7 +7712,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnSkill = { spellID = 145 },
-            Coord = { x = 56.38, y = 1813.81 },
             Class = "MAGE",
             IsQuestUncompleted = 435,
             MinLevel = 12,
@@ -7875,7 +7721,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 56.38, y = 1813.81 },
             Class = "MAGE",
             IsQuestUncompleted = 435,
             Zone = 1458,
@@ -7883,7 +7728,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnSkill = { spellID = 755 },
-            Coord = { x = 20.02, y = 1776.42 },
             Class = "WARLOCK",
             IsQuestUncompleted = 435,
             MinLevel = 12,
@@ -7893,7 +7737,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 20.02, y = 1776.42 },
             Class = "WARLOCK",
             IsQuestUncompleted = 435,
             Zone = 1458,
@@ -7901,7 +7744,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnSkill = { spellID = 588 },
-            Coord = { x = 416.91, y = 1757.03 },
             Class = "PRIEST",
             IsQuestUncompleted = 435,
             MinLevel = 12,
@@ -7912,7 +7754,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 416.91, y = 1757.03 },
             Class = "PRIEST",
             IsQuestUncompleted = 435,
             Race = "Troll",
@@ -7921,7 +7762,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnSkill = { spellID = 7384 },
-            Coord = { x = 418.35, y = 1767.02 },
             Class = "WARRIOR",
             IsQuestUncompleted = 435,
             MinLevel = 12,
@@ -7931,7 +7771,6 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 418.35, y = 1767.02 },
             Class = "WARRIOR",
             IsQuestUncompleted = 435,
             Zone = 1458,

@@ -314,12 +314,24 @@ APR.NormalizeRaidIconTargets =
 
 -- An explicit list owns targeting; action-derived targets remain legacy fallbacks.
 function APR:GetStepRaidIconTargets(step)
-    return step
-        and (
-            step.RaidIcon
-            or (step.KillNPC and step.KillNPC.npcID)
-            or (step.DroppableQuest and step.DroppableQuest.MobId)
-        )
+    if not step then return end
+    if step.LearnSkill or step.LearnProfession then
+        local owner = self.Services and self.Services.PeekTraining and self.Services:PeekTraining(step)
+        local instructor = owner and owner.record and owner.record.npcID
+        if instructor then
+            if not step.RaidIcon then return instructor end
+            local targets = { instructor }
+            local authored = step.RaidIcon
+            if type(authored) == "table" and not authored.npcID then
+                for _, target in ipairs(authored) do targets[#targets + 1] = target end
+            else
+                targets[#targets + 1] = authored
+            end
+            return targets
+        end
+    end
+    if step.RaidIcon then return step.RaidIcon end
+    return (step.KillNPC and step.KillNPC.npcID) or (step.DroppableQuest and step.DroppableQuest.MobId)
 end--[[APR_DIAG]]
 APR.GetStepRaidIconTargets =
     APRTrace("APR-Core/utils/TargetUtils.lua:306:APR:GetStepRaidIconTargets#1020", APR.GetStepRaidIconTargets)--[[/APR_DIAG]]

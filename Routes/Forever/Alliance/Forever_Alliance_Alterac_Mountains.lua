@@ -1761,7 +1761,6 @@ APR.RouteQuestStepList["Forever-Alliance-Alterac-Arathi"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -2593.82, y = 7867.21 },
             Class = "DRUID",
             HasSpell = 18960,
             IsQuestUncompleted = 554,
@@ -2078,7 +2077,6 @@ APR.RouteQuestStepList["Forever-Alliance-Alterac-Arathi"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1111.62, y = -4599.09 },
             Class = "WARLOCK",
             IsQuestUncompleted = 4965,
             MinLevel = 1,
@@ -2113,7 +2111,6 @@ APR.RouteQuestStepList["Forever-Alliance-Alterac-Arathi"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 38.67, 32.82),
             Class = "PALADIN",
             IsQuestUncompleted = 6624,
             MinLevel = 1,

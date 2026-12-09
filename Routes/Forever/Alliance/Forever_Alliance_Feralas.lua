@@ -388,7 +388,6 @@ APR.RouteQuestStepList["Forever-Alliance-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -2593.82, y = 7867.21 },
             Class = "DRUID",
             IsQuestUncompleted = 4127,
             MinLevel = 1,
@@ -411,7 +410,6 @@ APR.RouteQuestStepList["Forever-Alliance-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 885.34, y = -9006.15 },
             Class = "MAGE",
             IsQuestUncompleted = 4127,
             MinLevel = 1,
@@ -1217,7 +1215,6 @@ APR.RouteQuestStepList["Forever-Alliance-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -2593.82, y = 7867.21 },
             Class = "DRUID",
             IsQuestUncompleted = 3022,
             MinLevel = 1,
@@ -1387,7 +1384,6 @@ APR.RouteQuestStepList["Forever-Alliance-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 3565 },
-            Coord = { x = 2508.69, y = 9658.7 },
             Class = "MAGE",
             IsQuestUncompleted = 4267,
             MinLevel = 30,
@@ -1397,7 +1393,6 @@ APR.RouteQuestStepList["Forever-Alliance-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1457, 37.9, 82.74),
             Class = "PRIEST",
             IsQuestUncompleted = 4267,
             MinLevel = 1,
@@ -1445,7 +1440,6 @@ APR.RouteQuestStepList["Forever-Alliance-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 2316.91, y = 9991.88 },
             Class = "WARRIOR",
             IsQuestUncompleted = 2982,
             MinLevel = 1,
@@ -1464,7 +1458,6 @@ APR.RouteQuestStepList["Forever-Alliance-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1457, 37, 21.92),
             Class = "ROGUE",
             IsQuestUncompleted = 2982,
             MinLevel = 1,
@@ -1474,7 +1467,6 @@ APR.RouteQuestStepList["Forever-Alliance-Feralas-First-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 2511.04, y = 10178.01 },
             Class = "HUNTER",
             IsQuestUncompleted = 2982,
             MinLevel = 1,
@@ -1496,7 +1488,6 @@ APR.RouteQuestStepList["Forever-Alliance-Feralas-First-Visit"] = {
         {
             LearnSkill = { spellID = 828 },
             Note = { "CHOOSE_RACIAL_MOUNT_COLOUR" },
-            Coord = { x = 2533.2, y = 10129.88 },
             IsQuestUncompleted = 2982,
             MinLevel = 40,
             OnlyInZones = { 1457 },

@@ -344,9 +344,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1459 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 41.55, 23.67),
-            GossipOptionIDs = { 136807, 1 },
-            RaidIcon = { { npcID = 251379 } },
             IsQuestUncompleted = 92464,
             MinLevel = 1,
             Money = { copper = 10, operator = ">=" },
@@ -549,9 +546,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 41.55, 23.67),
-            GossipOptionIDs = { 136807, 1 },
-            RaidIcon = { { npcID = 251379 } },
             IsQuestUncompleted = 92471,
             MinLevel = 4,
             Money = { copper = 100, operator = ">=" },
@@ -864,8 +858,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.87),
-            RaidIcon = { { npcID = 251379 } },
             IsQuestUncompleted = 92596,
             MinLevel = 4,
             Zone = 2521,
@@ -873,9 +865,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.87),
-            GossipOptionIDs = { 136807, 1 },
-            RaidIcon = { { npcID = 251379 } },
             IsQuestUncompleted = 92596,
             MinLevel = 6,
             Money = { copper = 300, operator = ">=" },
@@ -884,9 +873,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.87),
-            GossipOptionIDs = { 136807, 1 },
-            RaidIcon = { { npcID = 251379 } },
             IsQuestUncompleted = 92596,
             MinLevel = 6,
             Money = { copper = 200, operator = ">=" },
@@ -1030,8 +1016,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnProfession = 2550,
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.851, 43.848),
-            RaidIcon = { { npcID = 251905 } },
             IsQuestCompleted = 92553,
             ItemCount = { itemID = 6889, count = 1, operator = ">=" },
             MinLevel = 5,
@@ -1259,9 +1243,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnProfession = 2550,
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.85, 43.84),
-            GossipOptionIDs = { 137551 },
-            RaidIcon = { { npcID = 251905 } },
             IsQuestUncompleted = 92553,
             MinLevel = 5,
             Zone = 2521,
@@ -1353,8 +1334,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.87),
-            RaidIcon = { { npcID = 251379 } },
             IsQuestUncompleted = 93319,
             MinLevel = 4,
             Zone = 2521,
@@ -1362,9 +1341,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136, 1296017 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.87),
-            GossipOptionIDs = { 136807, 1 },
-            RaidIcon = { { npcID = 251379 } },
             IsQuestUncompleted = 93319,
             MinLevel = 6,
             Money = { copper = 300, operator = ">=" },
@@ -1407,9 +1383,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnProfession = 3273,
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.073, 46.306),
-            GossipOptionIDs = { 137555 },
-            RaidIcon = { { npcID = 257018 } },
             IsQuestUncompleted = 96638,
             ItemCount = { itemID = 2589, count = 5, operator = ">=" },
             MinLevel = 5,
@@ -1907,8 +1880,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.86),
-            RaidIcon = { { npcID = 254086 } },
             IsQuestUncompleted = 94413,
             MinLevel = 4,
             Zone = 2521,
@@ -1916,8 +1887,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136, 1296017 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.86),
-            RaidIcon = { { npcID = 254086 } },
             IsQuestUncompleted = 94413,
             MinLevel = 6,
             Zone = 2521,
@@ -1925,9 +1894,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 5143, 205, 118 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.86),
-            GossipOptionIDs = { 136807 },
-            RaidIcon = { { npcID = 254086 } },
             IsQuestUncompleted = 94413,
             MinLevel = 8,
             Money = { copper = 600, operator = ">=" },
@@ -1936,9 +1902,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 5143 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.86),
-            GossipOptionIDs = { 136807 },
-            RaidIcon = { { npcID = 254086 } },
             IsQuestUncompleted = 94413,
             MinLevel = 8,
             Money = { copper = 200, operator = ">=" },
@@ -3333,8 +3296,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            RaidIcon = { { npcID = 252373 } },
             IsQuestUncompleted = 92850,
             MinLevel = 4,
             Zone = 2521,
@@ -3342,8 +3303,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136, 1296017 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            RaidIcon = { { npcID = 252373 } },
             IsQuestUncompleted = 92850,
             MinLevel = 6,
             Zone = 2521,
@@ -3351,8 +3310,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 118, 205, 5143 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            RaidIcon = { { npcID = 252373 } },
             IsQuestUncompleted = 92850,
             MinLevel = 8,
             Zone = 2521,
@@ -3361,8 +3318,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         {
             LearnSkill = { spellIDs = { 168, 122, 5504, 5505 } },
             Fillers = { [93949] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            GossipOptionIDs = { 136807 },
             RaidIcon = { { npcID = 252373, questID = 93949, objectiveIndex = 1 } },
             IsQuestUncompleted = 92850,
             MinLevel = 10,
@@ -4791,8 +4746,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            RaidIcon = { { npcID = 252373 } },
             IsQuestUncompleted = 92640,
             MinLevel = 4,
             Zone = 2521,
@@ -4800,8 +4753,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136, 1296017 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            RaidIcon = { { npcID = 252373 } },
             IsQuestUncompleted = 92640,
             MinLevel = 6,
             Zone = 2521,
@@ -4809,8 +4760,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 118, 205, 5143 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            RaidIcon = { { npcID = 252373 } },
             IsQuestUncompleted = 92640,
             MinLevel = 8,
             Zone = 2521,
@@ -4818,8 +4767,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 122, 168, 5504, 5505 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            RaidIcon = { { npcID = 252373 } },
             IsQuestUncompleted = 92640,
             MinLevel = 10,
             Zone = 2521,
@@ -4827,9 +4774,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 145, 604, 130 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            GossipOptionIDs = { 136807 },
-            RaidIcon = { { npcID = 252373 } },
             IsQuestUncompleted = 92640,
             MinLevel = 12,
             Money = { copper = 2400, operator = ">=" },

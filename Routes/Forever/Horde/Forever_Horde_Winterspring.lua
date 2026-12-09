@@ -966,7 +966,6 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 52.53, 40.58),
             Class = "DRUID",
             Race = { "Skyborne", "Tauren" },
             Zone = 1450,
@@ -1186,7 +1185,6 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 25.18, 20.95),
             Class = "MAGE",
             Race = { "Orc", "Scourge", "Troll" },
             Zone = 1456,
@@ -1336,7 +1334,6 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 59.11, 86.87),
             Class = "HUNTER",
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
             Zone = 1456,
@@ -1364,14 +1361,12 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 57.56, 85.48),
             Class = "WARRIOR",
             Zone = 1456,
             _index = 144,
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.84, 21.11),
             Class = "SHAMAN",
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
             Zone = 1456,
@@ -1379,7 +1374,6 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 24.56, 22.58),
             Class = "PRIEST",
             Race = { "Scourge", "Troll" },
             Zone = 1456,
@@ -1387,7 +1381,6 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.46, 27.2),
             Class = "DRUID",
             Race = { "Skyborne", "Tauren" },
             Zone = 1456,

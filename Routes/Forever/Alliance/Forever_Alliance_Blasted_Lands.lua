@@ -892,7 +892,6 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.4, y = -4614.5 },
             Class = "MAGE",
             OnlyInZones = { 1455 },
             Zone = 1455,

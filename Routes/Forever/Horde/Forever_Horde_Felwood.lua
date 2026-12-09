@@ -1907,7 +1907,6 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { spellID = 9857 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 52.53, 40.58),
             Class = "DRUID",
             IsQuestUncompleted = 5055,
             MinLevel = 54,
@@ -1918,7 +1917,6 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { spellID = 22829 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 52.53, 40.58),
             Class = "DRUID",
             IsQuestUncompleted = 5055,
             MinLevel = 56,
@@ -2916,7 +2914,6 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { spellID = 10929 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             IsQuestUncompleted = 5095,
             MinLevel = 56,
@@ -2927,7 +2924,6 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { spellID = 10947 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             IsQuestUncompleted = 5095,
             MinLevel = 58,
@@ -2937,7 +2933,6 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { spellID = 10432 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
             Class = "SHAMAN",
             IsQuestUncompleted = 5095,
             MinLevel = 56,
@@ -2948,7 +2943,6 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { spellID = 10473 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
             Class = "SHAMAN",
             IsQuestUncompleted = 5095,
             MinLevel = 58,
@@ -2958,7 +2952,6 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { spellID = 20662 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 79.91, 31.36),
             Class = "WARRIOR",
             IsQuestUncompleted = 5095,
             MinLevel = 56,
@@ -2968,7 +2961,6 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { spellID = 11597 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 79.91, 31.36),
             Class = "WARRIOR",
             IsQuestUncompleted = 5095,
             MinLevel = 58,
@@ -2977,7 +2969,6 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { spellID = 11689 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             IsQuestUncompleted = 5095,
             MinLevel = 56,
@@ -2988,7 +2979,6 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { spellID = 11713 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             IsQuestUncompleted = 5095,
             MinLevel = 58,
@@ -3009,7 +2999,6 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { spellID = 11300 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             IsQuestUncompleted = 5095,
             MinLevel = 56,
@@ -3020,7 +3009,6 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { spellID = 11305 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             IsQuestUncompleted = 5095,
             MinLevel = 58,
@@ -3043,7 +3031,6 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { spellID = 14305 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.05, 18.52),
             Class = "HUNTER",
             IsQuestUncompleted = 5095,
             MinLevel = 56,
@@ -3054,7 +3041,6 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { spellID = 14322 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.05, 18.52),
             Class = "HUNTER",
             IsQuestUncompleted = 5095,
             MinLevel = 58,
@@ -3100,7 +3086,6 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { spellID = 10157 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.15, 10.05),
             Class = "MAGE",
             IsQuestUncompleted = 5095,
             MinLevel = 56,
@@ -3112,7 +3097,6 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { spellID = 10054 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.15, 10.05),
             Class = "MAGE",
             IsQuestUncompleted = 5095,
             MinLevel = 58,

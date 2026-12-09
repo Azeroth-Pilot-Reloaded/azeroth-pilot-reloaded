@@ -135,7 +135,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Hinterlands"] = {
         },
         {
             LearnSkill = { spellID = 3563 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 84.18, 15.59),
             Class = "MAGE",
             DontHaveSpell = 3563,
             MinLevel = 20,
@@ -228,7 +227,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Hinterlands"] = {
         {
             LearnSkill = { spellID = 10906 },
             Note = { "CHOOSE_RACIAL_MOUNT_COLOUR" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 60.09, 52.54),
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARRIOR" },
             IsQuestUncompleted = 650,
             MinLevel = 40,

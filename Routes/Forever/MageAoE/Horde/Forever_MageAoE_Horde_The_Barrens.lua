@@ -617,7 +617,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4224.67, y = 1472.41 },
             AnyOf = { { Race = "Troll", IsQuestUncompleted = 6384 }, { Race = { "Orc", "Scourge" }, IsQuestUncompleted = 869 } },
             MinLevel = 1,
             Zone = 1454,

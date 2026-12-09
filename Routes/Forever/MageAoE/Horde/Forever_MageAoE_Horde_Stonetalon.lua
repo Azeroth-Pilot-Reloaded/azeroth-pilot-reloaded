@@ -580,7 +580,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Stonetalon-Barrens"] = {
         {
             LearnSkill = { allAvailable = true },
             Note = { "NOT_RESPEC_AOE_YET_VE_GONE_FIRE" },
-            Coord = { x = 254.06, y = -995.78 },
             IsQuestUncompleted = 1062,
             MinLevel = 1,
             Zone = 1456,
@@ -777,7 +776,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Stonetalon-Barrens"] = {
         {
             LearnSkill = { allAvailable = true },
             Note = { "SWITCH_FROST_AOE_TALENT_BUILD_NOT_ALREADY" },
-            Coord = { x = 254.06, y = -995.78 },
             IsQuestUncompleted = 876,
             MinLevel = 1,
             Zone = 1456,

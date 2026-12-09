@@ -108,14 +108,12 @@ APR.RouteQuestStepList["Forever-Alliance-Burning-Steppes"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -912.88, y = -4625.99 },
             Class = "PRIEST",
             Zone = 1455,
             _index = 9,
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -896.55, y = -4601.68 },
             Class = "PALADIN",
             Zone = 1455,
             _index = 10,
@@ -130,7 +128,6 @@ APR.RouteQuestStepList["Forever-Alliance-Burning-Steppes"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1120.72, y = -4650.12 },
             Class = "ROGUE",
             Zone = 1455,
             _index = 12,
@@ -145,7 +142,6 @@ APR.RouteQuestStepList["Forever-Alliance-Burning-Steppes"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1111.62, y = -4599.09 },
             Class = "WARLOCK",
             Zone = 1455,
             _index = 14,
@@ -207,14 +203,12 @@ APR.RouteQuestStepList["Forever-Alliance-Burning-Steppes"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1234.65, y = -5035.67 },
             Class = "WARRIOR",
             Zone = 1455,
             _index = 21,
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1266.02, y = -5006.57 },
             Class = "HUNTER",
             Zone = 1455,
             _index = 22,
@@ -1189,7 +1183,6 @@ APR.RouteQuestStepList["Forever-Alliance-Burning-Steppes"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 20.898, 55.491),
             Class = "DRUID",
             OnlyInZones = { 1453 },
             Zone = 1453,
@@ -1242,7 +1235,6 @@ APR.RouteQuestStepList["Forever-Alliance-Burning-Steppes"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.4, y = -4614.5 },
             Class = "MAGE",
             Zone = 1455,
             _index = 138,
@@ -1476,21 +1468,18 @@ APR.RouteQuestStepList["Forever-Alliance-Burning-Steppes"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -912.88, y = -4625.99 },
             Class = "PRIEST",
             Zone = 1455,
             _index = 165,
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -896.55, y = -4601.68 },
             Class = "PALADIN",
             Zone = 1455,
             _index = 166,
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1120.72, y = -4650.12 },
             Class = "ROGUE",
             Zone = 1455,
             _index = 167,
@@ -1505,7 +1494,6 @@ APR.RouteQuestStepList["Forever-Alliance-Burning-Steppes"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1111.62, y = -4599.09 },
             Class = "WARLOCK",
             Zone = 1455,
             _index = 169,
@@ -1530,14 +1518,12 @@ APR.RouteQuestStepList["Forever-Alliance-Burning-Steppes"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1234.65, y = -5035.67 },
             Class = "WARRIOR",
             Zone = 1455,
             _index = 172,
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1266.02, y = -5006.57 },
             Class = "HUNTER",
             Zone = 1455,
             _index = 173,

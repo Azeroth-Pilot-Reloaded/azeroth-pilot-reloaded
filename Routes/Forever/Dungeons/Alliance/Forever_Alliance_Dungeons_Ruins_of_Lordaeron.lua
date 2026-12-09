@@ -677,7 +677,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Ruins-of-Lordaeron"] = {
         },
         {
             LearnSkill = { spellID = 1804 },
-            Coord = { x = 377.61, y = -8752.3 },
             Class = "ROGUE",
             MinLevel = 18,
             Race = "NightElf",
@@ -687,7 +686,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Ruins-of-Lordaeron"] = {
         },
         {
             LearnSkill = { spellID = 1804 },
-            Coord = { x = 377.61, y = -8752.3 },
             Class = "ROGUE",
             MinLevel = 20,
             Race = "NightElf",
@@ -696,7 +694,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Ruins-of-Lordaeron"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 377.61, y = -8752.3 },
             Class = "ROGUE",
             MinLevel = 20,
             Race = "NightElf",
@@ -862,7 +859,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Ruins-of-Lordaeron"] = {
         },
         {
             LearnSkill = { spellID = 1804 },
-            Coord = { x = 377.61, y = -8752.3 },
             Class = "ROGUE",
             MinLevel = 18,
             Race = { "Dwarf", "Gnome", "Human", "Skyborne" },
@@ -872,7 +868,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Ruins-of-Lordaeron"] = {
         },
         {
             LearnSkill = { spellID = 1804 },
-            Coord = { x = 377.61, y = -8752.3 },
             Class = "ROGUE",
             MinLevel = 20,
             Race = { "Dwarf", "Gnome", "Human", "Skyborne" },
@@ -881,7 +876,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Ruins-of-Lordaeron"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 377.61, y = -8752.3 },
             Class = "ROGUE",
             MinLevel = 20,
             Race = { "Dwarf", "Gnome", "Human", "Skyborne" },
@@ -998,7 +992,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Ruins-of-Lordaeron"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 323.3, y = -8689.29 },
             Class = "WARRIOR",
             MinLevel = 20,
             Zone = 1453,
@@ -1006,7 +999,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Ruins-of-Lordaeron"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 552.78, y = -8415.71 },
             Class = "HUNTER",
             MinLevel = 20,
             Zone = 1453,
@@ -1014,7 +1006,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Ruins-of-Lordaeron"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 1347.6192, y = -8591.2168 },
             Class = "DRUID",
             MinLevel = 20,
             Zone = 1453,
@@ -1040,7 +1031,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Ruins-of-Lordaeron"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 1029.89, y = -8971.06 },
             Class = "WARLOCK",
             MinLevel = 20,
             Zone = 1453,
@@ -1066,7 +1056,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Ruins-of-Lordaeron"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 885.34, y = -9006.15 },
             Class = "MAGE",
             MinLevel = 20,
             Zone = 1453,
@@ -1101,7 +1090,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Ruins-of-Lordaeron"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 861.14, y = -8573.03 },
             Class = "PALADIN",
             MinLevel = 20,
             Zone = 1453,
@@ -1109,7 +1097,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Ruins-of-Lordaeron"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 862.89, y = -8519.61 },
             Class = "PRIEST",
             MinLevel = 20,
             Zone = 1453,

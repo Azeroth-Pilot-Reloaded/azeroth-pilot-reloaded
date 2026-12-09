@@ -450,7 +450,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 9493 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 52.53, 40.58),
             Class = "DRUID",
             MinLevel = 36,
             OnlyInZones = { 1450 },
@@ -460,7 +459,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 5201 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 52.53, 40.58),
             Class = "DRUID",
             MinLevel = 38,
             OnlyInZones = { 1450 },
@@ -580,7 +578,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8427 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.36, 85.54),
             Class = "MAGE",
             MinLevel = 36,
             OnlyInZones = { 1454 },
@@ -590,7 +587,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8413 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.36, 85.54),
             Class = "MAGE",
             MinLevel = 38,
             OnlyInZones = { 1454 },
@@ -599,7 +595,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11417 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.7, 85.36),
             Class = "MAGE",
             MinLevel = 40,
             OnlyInZones = { 1454 },
@@ -644,7 +639,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10412 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
             Class = "SHAMAN",
             MinLevel = 36,
             OnlyInZones = { 1454 },
@@ -654,7 +648,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10391 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
             Class = "SHAMAN",
             MinLevel = 38,
             OnlyInZones = { 1454 },
@@ -663,7 +656,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 2362 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             MinLevel = 36,
             OnlyInZones = { 1454 },
@@ -673,7 +665,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11711 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             MinLevel = 38,
             OnlyInZones = { 1454 },
@@ -693,7 +684,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 1680 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 79.91, 31.36),
             Class = "WARRIOR",
             MinLevel = 36,
             OnlyInZones = { 1454 },
@@ -702,7 +692,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8820 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 79.91, 31.36),
             Class = "WARRIOR",
             MinLevel = 38,
             OnlyInZones = { 1454 },
@@ -822,7 +811,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14303 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.05, 18.52),
             Class = "HUNTER",
             MinLevel = 36,
             OnlyInZones = { 1454 },
@@ -832,7 +820,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14320 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.05, 18.52),
             Class = "HUNTER",
             MinLevel = 38,
             OnlyInZones = { 1454 },
@@ -841,7 +828,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 24560 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.34, 14.83),
             Class = "HUNTER",
             MinLevel = 36,
             OnlyInZones = { 1454 },
@@ -850,7 +836,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 6066 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             MinLevel = 36,
             OnlyInZones = { 1454 },
@@ -860,7 +845,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 6078 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             MinLevel = 38,
             OnlyInZones = { 1454 },
@@ -1313,7 +1297,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14304 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 47.27, 53.42),
             Class = "HUNTER",
             MinLevel = 46,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -1323,7 +1306,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14321 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 47.27, 53.42),
             Class = "HUNTER",
             MinLevel = 48,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -1332,7 +1314,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 24562 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 47.35, 52.89),
             Class = "HUNTER",
             MinLevel = 48,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -1341,7 +1322,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11699 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 48.64, 55.64),
             Class = "WARLOCK",
             MinLevel = 46,
             Race = { "Orc", "Scourge", "Troll" },
@@ -1351,7 +1331,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11712 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 48.64, 55.64),
             Class = "WARLOCK",
             MinLevel = 48,
             Race = { "Orc", "Scourge", "Troll" },
@@ -1370,7 +1349,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10586 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 48.19, 57.94),
             Class = "SHAMAN",
             MinLevel = 46,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -1380,7 +1358,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10431 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 48.19, 57.94),
             Class = "SHAMAN",
             MinLevel = 48,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -1389,7 +1366,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11578 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 44.89, 57.62),
             Class = "WARRIOR",
             MinLevel = 46,
             SkipForLvl = 48,
@@ -1398,7 +1374,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 20661 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 44.89, 57.62),
             Class = "WARRIOR",
             MinLevel = 48,
             Zone = 1435,
@@ -1540,7 +1515,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 9823 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 76, 42.3),
             Class = "DRUID",
             MinLevel = 46,
             Race = { "Skyborne", "Tauren" },
@@ -1550,7 +1524,6 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 22828 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 76, 42.3),
             Class = "DRUID",
             MinLevel = 48,
             Race = { "Skyborne", "Tauren" },

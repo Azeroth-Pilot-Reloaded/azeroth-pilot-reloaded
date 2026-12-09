@@ -169,7 +169,6 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             LearnSkill = { spellID = 14262 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 59.13, 86.91),
             Class = "HUNTER",
             MinLevel = 24,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -179,7 +178,6 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             LearnSkill = { spellID = 3045 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 59.13, 86.91),
             Class = "HUNTER",
             MinLevel = 26,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -188,7 +186,6 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             LearnSkill = { spellID = 24558 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 54.07, 84.02),
             Class = "HUNTER",
             MinLevel = 24,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -197,7 +194,6 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             LearnSkill = { spellID = 5308 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 57.59, 85.5),
             Class = "WARRIOR",
             MinLevel = 24,
             SkipForLvl = 26,
@@ -206,7 +202,6 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             LearnSkill = { spellID = 6178 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 57.27, 87.34),
             Class = "WARRIOR",
             MinLevel = 26,
             Zone = 1456,
@@ -256,7 +251,6 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.48, 27.25),
             Class = "DRUID",
             IsQuestOnQuest = 31,
             IsQuestUncompleted = 31,
@@ -327,7 +321,6 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             LearnSkill = { spellID = 3747 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 25.31, 15.24),
             Class = "PRIEST",
             IsQuestUncompleted = 843,
             MinLevel = 24,
@@ -338,7 +331,6 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             LearnSkill = { spellID = 992 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 25.31, 15.24),
             Class = "PRIEST",
             IsQuestUncompleted = 843,
             MinLevel = 26,
@@ -348,7 +340,6 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             LearnSkill = { spellID = 8400 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.74, 14.48),
             Class = "MAGE",
             IsQuestUncompleted = 843,
             MinLevel = 24,
@@ -359,7 +350,6 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             LearnSkill = { spellID = 120 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.74, 14.48),
             Class = "MAGE",
             IsQuestUncompleted = 843,
             MinLevel = 26,
@@ -369,7 +359,6 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             LearnSkill = { spellID = 905 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 23.64, 18.74),
             Class = "SHAMAN",
             IsQuestUncompleted = 1536,
             MinLevel = 24,
@@ -380,7 +369,6 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             LearnSkill = { spellID = 8190 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 23.64, 18.74),
             Class = "SHAMAN",
             IsQuestUncompleted = 1536,
             MinLevel = 26,
@@ -397,8 +385,6 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             LearnProfession = 3278,
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 29.68, 21.19),
-            RaidIcon = { { npcID = 2798 } },
             DontHaveSpell = { 3278 },
             HasSpell = 3273,
             Money = { copper = 1000, operator = ">=" },
@@ -2030,7 +2016,6 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             LearnSkill = { spellID = 1850 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 52.53, 40.58),
             Class = "DRUID",
             MinLevel = 26,
             Zone = 1450,
@@ -2038,7 +2023,6 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             LearnSkill = { spellID = 3029 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 52.53, 40.58),
             Class = "DRUID",
             MinLevel = 28,
             Zone = 1450,

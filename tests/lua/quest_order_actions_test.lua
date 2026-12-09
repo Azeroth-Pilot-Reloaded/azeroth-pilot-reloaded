@@ -367,6 +367,23 @@ assert(
     preview.stepList[1].title == "SELLITEMS:\nItem 20 (SELL_ITEM_EQUIPPED)\nUnknown (404)\nSell supplies\nVENDOR_TRASH"
 )
 assert(preview.stepList[2].title == "LEARNSKILL:\nSpell 20\nSpell 21")
+assert(preview.stepList[8].title == L.LEARNSKILL_ALL_AVAILABLE and TRAINER == nil)
+local lesson = { LearnSkill = { allAvailable = true }, Class = "MAGE", Zone = 77 }
+LOCALIZED_CLASS_NAMES_MALE = { MAGE = "Localized mage" }
+local chosen
+APR.Services = { GetTrainingDestination = forbidden, PeekTraining = function(_, step)
+    if step == lesson then return chosen end
+end }
+local function trainingSurfaces(expected)
+    assert(render({lesson}).stepList[1].title == expected)
+    assert(APR:GetStepString(lesson) == expected)
+    assert(APR:GetRouteActionText("LearnSkill", lesson.LearnSkill, true, nil, lesson) == expected)
+end
+trainingSurfaces(L.LEARNSKILL_ALL_AVAILABLE .. "\nLocalized mage")
+chosen = { record = {npcID = 9999, name = "Chosen instructor", class = "MAGE"}, target = {uiMapID = 99} }
+trainingSurfaces(L.LEARNSKILL_ALL_AVAILABLE .. "\nLocalized mage\nChosen instructor\nZone")
+APR.Services = nil
+
 for _, key in ipairs({ "BankDeposit", "BankWithdraw", "DestroyItems" }) do
     local rule = { items = { 20, { itemID = 404 } }, text = "Item advice" }
     assert(render({ { [key] = rule } }).stepList[1].title

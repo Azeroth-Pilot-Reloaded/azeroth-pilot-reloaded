@@ -47,7 +47,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Silverpine-Hillsbrad"] = {
         {
             LearnSkill = { spellID = 3567 },
             ExtraLineText = "UPSTAIRS",
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.69, 85.38),
             IsQuestUncompleted = 3301,
             MinLevel = 20,
             Zone = 1454,
@@ -56,7 +55,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Silverpine-Hillsbrad"] = {
         {
             LearnSkill = { allAvailable = true },
             Note = { "SWITCH_FROST_AOE_TALENT_BUILD_NOT_ALREADY", "SAVE_MONEY_FOR_SPELLS" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.34, 85.56),
             IsQuestUncompleted = 3301,
             MinLevel = 22,
             Zone = 1454,
@@ -121,7 +119,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Silverpine-Hillsbrad"] = {
         {
             LearnSkill = { spellID = 3563 },
             Note = { "NOT_ENOUGH_MONEY_VENDOR_THINGS_REAGENT_VENDOR" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 84.2, 15.55),
             IsQuestUncompleted = 3301,
             MinLevel = 20,
             Zone = 1458,
@@ -319,7 +316,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Silverpine-Hillsbrad"] = {
             LearnSkill = { allAvailable = true },
             Fillers = { [527] = { 4 } },
             Note = { "SAVE_MONEY_FOR_SPELLS" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.14, 10.03),
             IsQuestUncompleted = 527,
             MinLevel = 1,
             Zone = 1458,
@@ -344,7 +340,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Silverpine-Hillsbrad"] = {
         {
             LearnSkill = { spellIDs = { 201, 1180 } },
             Fillers = { [527] = { 4 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 57.3, 32.76),
             IsQuestUncompleted = 527,
             MinLevel = 1,
             Zone = 1458,
@@ -593,7 +588,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Silverpine-Hillsbrad"] = {
             LearnSkill = { allAvailable = true },
             Fillers = { [567] = { 4 }, [529] = { 3 } },
             Note = { "SAVE_MONEY_FOR_SPELLS" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.14, 10.03),
             IsQuestUncompleted = 529,
             MinLevel = 1,
             Zone = 1458,
@@ -787,7 +781,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Silverpine-Hillsbrad"] = {
             LearnSkill = { allAvailable = true },
             Fillers = { [567] = { 4, 1, 3 } },
             Note = { "SAVE_MONEY_FOR_SPELLS" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.14, 10.03),
             IsQuestUncompleted = 539,
             MinLevel = 1,
             Zone = 1458,

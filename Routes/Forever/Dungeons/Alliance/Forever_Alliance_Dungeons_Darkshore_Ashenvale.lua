@@ -735,7 +735,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -2593.82, y = 7867.06 },
             Class = "DRUID",
             MinLevel = 1,
             Zone = 1450,

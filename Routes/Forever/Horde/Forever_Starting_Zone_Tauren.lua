@@ -131,7 +131,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { spellID = 6673 },
-            Coord = { x = -213.61, y = -2880.71 },
             Class = "WARRIOR",
             IsQuestUncompleted = 752,
             MinLevel = 1,
@@ -141,7 +140,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { spellID = 8017 },
-            Coord = { x = -264.47, y = -2874.2 },
             Class = "SHAMAN",
             IsQuestUncompleted = 752,
             MinLevel = 1,
@@ -429,7 +427,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { spellIDs = { 100, 772 } },
-            Coord = { x = -213.61, y = -2880.71 },
             Class = "WARRIOR",
             MinLevel = 4,
             Money = { copper = 200, operator = ">=" },
@@ -438,7 +435,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -213.61, y = -2880.71 },
             Class = "WARRIOR",
             IsQuestUncompleted = 95805,
             Money = { copper = 100, operator = ">=" },
@@ -456,7 +452,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -225.94, y = -2865.64 },
             Class = "HUNTER",
             IsQuestUncompleted = 95805,
             Money = { copper = 100, operator = ">=" },
@@ -474,7 +469,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -268.58, y = -2873.52 },
             Class = "DRUID",
             IsQuestUncompleted = 95805,
             Money = { copper = 100, operator = ">=" },
@@ -521,7 +515,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -264.47, y = -2874.2 },
             Class = "SHAMAN",
             IsQuestUncompleted = 95805,
             Money = { copper = 100, operator = ">=" },
@@ -876,7 +869,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -264.47, y = -2874.2 },
             Class = "SHAMAN",
             IsQuestUncompleted = 96659,
             Zone = 1412,
@@ -884,7 +876,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { spellIDs = { 1130, 3044 } },
-            Coord = { x = -225.94, y = -2865.64 },
             Class = "HUNTER",
             IsQuestUncompleted = 96659,
             MinLevel = 6,
@@ -894,7 +885,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -225.94, y = -2865.64 },
             Class = "HUNTER",
             IsQuestUncompleted = 96659,
             Zone = 1412,
@@ -902,7 +892,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { spellIDs = { 467, 5177 } },
-            Coord = { x = -268.58, y = -2873.52 },
             Class = "DRUID",
             IsQuestUncompleted = 96659,
             MinLevel = 6,
@@ -912,7 +901,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -268.58, y = -2873.52 },
             Class = "DRUID",
             IsQuestUncompleted = 96659,
             Zone = 1412,
@@ -920,7 +908,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { spellIDs = { 3127, 6343 } },
-            Coord = { x = -213.61, y = -2880.71 },
             Class = "WARRIOR",
             IsQuestUncompleted = 96659,
             MinLevel = 6,
@@ -930,7 +917,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -213.61, y = -2880.71 },
             Class = "WARRIOR",
             IsQuestUncompleted = 96659,
             Zone = 1412,
@@ -1522,7 +1508,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         {
             LearnProfession = 3273,
             Fillers = { [99411] = { 1 } },
-            Coord = { x = -356.43, y = -2357.03 },
             Button = { ["99411-1"] = 287505 },
             Class = "WARRIOR",
             IsQuestUncompleted = 96661,
@@ -1621,7 +1606,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         {
             LearnProfession = 2550,
             Fillers = { [99411] = { 1 } },
-            Coord = { x = -285, y = -2263.4 },
             Button = { ["99411-1"] = 287505 },
             DontHaveSpell = 2550,
             IsQuestOnQuest = 96661,
@@ -1670,7 +1654,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -408.32, y = -2180.3 },
             Class = "HUNTER",
             IsQuestUncompleted = 99079,
             Zone = 1412,
@@ -1678,7 +1661,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -442.74, y = -2315.59 },
             Class = "DRUID",
             IsQuestUncompleted = 99079,
             Zone = 1412,
@@ -1686,7 +1668,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -496.17, y = -2347.78 },
             Class = "WARRIOR",
             IsQuestUncompleted = 99079,
             Zone = 1412,
@@ -1694,7 +1675,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -437.61, y = -2298.8 },
             Class = "SHAMAN",
             IsQuestUncompleted = 99079,
             Zone = 1412,
@@ -1837,7 +1817,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -408.32, y = -2180.3 },
             Class = "HUNTER",
             IsQuestUncompleted = 766,
             Zone = 1412,
@@ -1978,7 +1957,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         {
             LearnProfession = 2550,
             Fillers = { [99411] = { 1 } },
-            Coord = { x = -285, y = -2263.4 },
             Button = { ["99411-1"] = 287505 },
             DontHaveSpell = 2550,
             IsQuestOnQuest = 96661,
@@ -2074,7 +2052,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -437.61, y = -2298.8 },
             Class = "SHAMAN",
             IsQuestUncompleted = 99411,
             Zone = 1412,
@@ -2082,7 +2059,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -442.74, y = -2315.59 },
             Class = "DRUID",
             IsQuestUncompleted = 99411,
             Zone = 1412,
@@ -2090,7 +2066,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -496.17, y = -2347.78 },
             Class = "WARRIOR",
             IsQuestUncompleted = 99411,
             Zone = 1412,
@@ -2098,7 +2073,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -408.32, y = -2180.3 },
             Class = "HUNTER",
             IsQuestUncompleted = 99411,
             Zone = 1412,
@@ -2583,7 +2557,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -496.17, y = -2347.78 },
             Class = "WARRIOR",
             IsQuestUncompleted = 751,
             MinLevel = 1,
@@ -2606,7 +2579,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -437.61, y = -2298.8 },
             Class = "SHAMAN",
             IsQuestUncompleted = 751,
             MinLevel = 1,
@@ -2623,7 +2595,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -408.32, y = -2180.3 },
             Class = "HUNTER",
             IsQuestUncompleted = 6061,
             MinLevel = 1,
@@ -2632,7 +2603,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -442.74, y = -2315.59 },
             Class = "DRUID",
             IsQuestUncompleted = 5928,
             MinLevel = 1,
@@ -2649,7 +2619,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -442.74, y = -2315.59 },
             Class = "DRUID",
             IsQuestUncompleted = 5928,
             Zone = 1412,
@@ -2913,7 +2882,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { spellID = 24547 },
-            Coord = { x = -47.79, y = -1435.06 },
             Class = "HUNTER",
             IsQuestUncompleted = 751,
             MinLevel = 10,
@@ -2922,7 +2890,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { spellID = 227 },
-            Coord = { x = 89.46, y = -1286.5 },
             Class = "HUNTER",
             IsQuestUncompleted = 751,
             MinLevel = 1,
@@ -3264,7 +3231,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { spellID = 199 },
-            Coord = { x = 89.46, y = -1286.5 },
             Class = { "DRUID", "SHAMAN" },
             IsQuestUncompleted = 775,
             MinLevel = 1,
@@ -3477,7 +3443,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnProfession = 8613,
-            Coord = { x = 52.93, y = -1150.53 },
             SkipForPrimaryProfessions = 2,
             IsQuestUncompleted = 768,
             MinLevel = 1,
@@ -3893,7 +3858,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -437.61, y = -2298.8 },
             Class = "SHAMAN",
             IsQuestUncompleted = 860,
             Zone = 1412,
@@ -3901,7 +3865,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -442.74, y = -2315.59 },
             Class = "DRUID",
             IsQuestUncompleted = 886,
             Zone = 1412,
@@ -3909,7 +3872,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -496.17, y = -2347.78 },
             Class = "WARRIOR",
             IsQuestUncompleted = 860,
             Zone = 1412,
@@ -3917,7 +3879,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -408.32, y = -2180.3 },
             Class = "HUNTER",
             IsQuestUncompleted = 860,
             Zone = 1412,

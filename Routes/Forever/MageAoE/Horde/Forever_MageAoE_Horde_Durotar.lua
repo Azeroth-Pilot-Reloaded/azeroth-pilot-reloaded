@@ -198,7 +198,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 1459 },
-            Coord = { x = -4210.22, y = -625.33 },
             MinLevel = 1,
             Zone = 1411,
             _index = 23,
@@ -300,7 +299,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = { x = -4210.22, y = -625.33 },
             MinLevel = 4,
             Zone = 1411,
             _index = 37,
@@ -576,7 +574,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnProfession = 7411,
-            Coord = { x = -4960, y = -791.3 },
             SkipForPrimaryProfessions = 2,
             MinLevel = 5,
             Zone = 1411,
@@ -607,7 +604,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
-            Coord = { x = -4939.36, y = -838.941 },
             MinLevel = 6,
             Zone = 1411,
             _index = 81,
@@ -707,7 +703,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnProfession = 2550,
-            Coord = { x = -4665.4, y = 311.9 },
             MinLevel = 5,
             Zone = 1411,
             _index = 96,
@@ -1275,28 +1270,24 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = { x = -4939.36, y = -838.94 },
             MinLevel = 4,
             Zone = 1411,
             _index = 173,
         },
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
-            Coord = { x = -4939.36, y = -838.94 },
             MinLevel = 6,
             Zone = 1411,
             _index = 174,
         },
         {
             LearnSkill = { spellID = 118 },
-            Coord = { x = -4939.36, y = -838.94 },
             MinLevel = 8,
             Zone = 1411,
             _index = 175,
         },
         {
-            LearnSkill = { npcID = 5880, allAvailable = true },
-            Coord = { x = -4939.36, y = -838.94 },
+            LearnSkill = { allAvailable = true },
             Zone = 1411,
             _index = 176,
         },

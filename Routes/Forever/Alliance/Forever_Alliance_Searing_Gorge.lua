@@ -782,7 +782,6 @@ APR.RouteQuestStepList["Forever-Alliance-Searing-Gorge"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.4, y = -4614.5 },
             Class = "MAGE",
             OnlyInZones = { 1455 },
             Race = { "Gnome", "Human", "Skyborne" },
@@ -937,7 +936,6 @@ APR.RouteQuestStepList["Forever-Alliance-Searing-Gorge"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 20.898, 55.491),
             Class = "DRUID",
             MinLevel = 52,
             Zone = 1453,

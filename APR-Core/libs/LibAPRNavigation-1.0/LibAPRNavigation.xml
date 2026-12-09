@@ -31,6 +31,7 @@
   <Script file="Data/retail/Spells.lua" />
   <Script file="Data/retail/Passages.lua" />
   <Script file="Data/retail/UnlockRoutes.lua" />
+  <Script file="Data/forever/Training.lua" />
   <Script file="Data/forever/Services.lua" />
   <Script file="Data/forever/Geography.lua" />
   <Script file="Data/forever/InstanceEntrances.lua" />

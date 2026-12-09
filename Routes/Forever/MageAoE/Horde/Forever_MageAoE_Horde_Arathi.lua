@@ -108,7 +108,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Arathi-Alterac"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.14, 10.03),
             IsQuestUncompleted = 1164,
             MinLevel = 1,
             Zone = 1458,
@@ -204,7 +203,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Arathi-Alterac"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.14, 10.03),
             IsQuestUncompleted = 676,
             MinLevel = 1,
             Zone = 1458,
@@ -373,7 +371,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Arathi-Alterac"] = {
         {
             LearnSkill = { allAvailable = true },
             Note = { "SAVE_MONEY_FOR_SPELLS" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.14, 10.03),
             IsQuestUncompleted = 556,
             MinLevel = 1,
             Zone = 1458,

@@ -99,7 +99,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Elwynn-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 34.28, y = -9471.61 },
             Class = "MAGE",
             MinLevel = 1,
             Zone = 1429,
@@ -108,7 +107,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Elwynn-Dwarf-Gnome"] = {
         {
             LearnSkill = { allAvailable = true },
             Note = { "PRIORITIZE_TRAINING_DUAL_WIELD" },
-            Coord = { x = 12.69, y = -9465.75 },
             Class = "ROGUE",
             MinLevel = 1,
             Zone = 1429,
@@ -134,7 +132,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Elwynn-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 109.04, y = -9468.16 },
             Class = "PALADIN",
             MinLevel = 1,
             Zone = 1429,
@@ -496,7 +493,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Elwynn-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 1029.89, y = -8971.06 },
             Class = "WARLOCK",
             MinLevel = 1,
             Zone = 1453,
@@ -651,7 +647,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Elwynn-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 109.36, y = -9461.84 },
             Class = "WARRIOR",
             MinLevel = 12,
             Zone = 1429,
@@ -659,7 +654,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Elwynn-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 109.04, y = -9468.16 },
             Class = "PALADIN",
             MinLevel = 12,
             Zone = 1429,
@@ -676,7 +670,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Elwynn-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 34.28, y = -9471.61 },
             Class = "MAGE",
             MinLevel = 12,
             Zone = 1429,
@@ -684,7 +677,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Elwynn-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 33.14, y = -9460.75 },
             Class = "PRIEST",
             MinLevel = 12,
             Zone = 1429,
@@ -692,7 +684,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Elwynn-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 12.69, y = -9465.75 },
             Class = "ROGUE",
             MinLevel = 12,
             Zone = 1429,

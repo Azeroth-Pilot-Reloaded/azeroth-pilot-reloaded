@@ -513,7 +513,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 2563.98, y = 10179.0 },
             Class = "DRUID",
             IsQuestOnQuest = 6001,
             MinLevel = 1,
@@ -653,7 +652,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         {
             LearnProfession = 2575,
             Note = { "ALLOW_MAKE_ROUGH_SHARPENING_STONES_INCREASE_MELEE", "NOT_WANT_SKIP_STEP" },
-            Coord = { x = 440.16, y = 6545.84 },
             SkipForPrimaryProfessions = 2,
             Class = { "ROGUE", "WARRIOR" },
             MinLevel = 5,
@@ -663,7 +661,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         {
             LearnProfession = 2018,
             Note = { "ALLOW_MAKE_ROUGH_SHARPENING_STONES_INCREASE_MELEE", "NOT_WANT_SKIP_STEP" },
-            Coord = { x = 440.16, y = 6545.84 },
             SkipForPrimaryProfessions = 2,
             Class = { "ROGUE", "WARRIOR" },
             MinLevel = 5,
@@ -1713,7 +1710,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 1095.5, y = -8741.7 },
             Class = "DRUID",
             MinLevel = 1,
             Zone = 1453,
@@ -1721,7 +1717,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 862.89, y = -8519.61 },
             Class = "PRIEST",
             MinLevel = 1,
             Zone = 1453,
@@ -1742,7 +1737,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             LearnSkill = { spellID = 202 },
-            Coord = { x = 613.12, y = -8795.96 },
             Class = { "HUNTER", "WARRIOR" },
             MinLevel = 1,
             Zone = 1453,
@@ -1750,7 +1744,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             LearnSkill = { spellID = 201 },
-            Coord = { x = 613.12, y = -8795.96 },
             Class = "ROGUE",
             MinLevel = 1,
             Zone = 1453,
@@ -1791,7 +1784,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 377.47, y = -8752.39 },
             Class = "ROGUE",
             MinLevel = 1,
             Zone = 1453,
@@ -1799,15 +1791,13 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 552.78, y = -8415.71 },
             Class = "HUNTER",
             MinLevel = 1,
             Zone = 1453,
             _index = 204,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 2879 },
-            Coord = { x = 553.22, y = -8422.23 },
+            LearnSkill = { allAvailable = true, pet = true },
             Class = "HUNTER",
             MinLevel = 1,
             Zone = 1453,
@@ -1868,7 +1858,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1234.65, y = -5035.67 },
             Class = "WARRIOR",
             MinLevel = 1,
             Zone = 1455,
@@ -1886,7 +1875,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         {
             LearnSkill = { spellIDs = { 2567, 199 } },
             Note = { "TRAIN_THROWN_2H_MACES_NOT_EARLIER" },
-            Coord = { x = -1197.27, y = -5041.49 },
             Class = "WARRIOR",
             MinLevel = 1,
             Zone = 1455,
@@ -3259,7 +3247,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 2563.92, y = 10179.04 },
             Class = "DRUID",
             MinLevel = 1,
             Zone = 1457,
@@ -3369,7 +3356,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1266.1, y = -5006.7 },
             Class = "HUNTER",
             MinLevel = 1,
             Zone = 1455,
@@ -3377,7 +3363,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -897.2, y = -4607.2 },
             Class = "PRIEST",
             MinLevel = 1,
             Zone = 1455,
@@ -3385,7 +3370,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1120.72, y = -4650.12 },
             Class = "ROGUE",
             MinLevel = 1,
             Zone = 1455,
@@ -3393,7 +3377,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1234.65, y = -5035.67 },
             Class = "WARRIOR",
             MinLevel = 1,
             Zone = 1455,

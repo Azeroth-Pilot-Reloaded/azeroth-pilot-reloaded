@@ -1166,7 +1166,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Hunter"] = {
         },
         {
             LearnProfession = 2550,
-            Coord = { x = -1188.54, y = -4761.37 },
             MinLevel = 5,
             Zone = 1455,
             _index = 122,
@@ -1240,14 +1239,12 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Hunter"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 552.78, y = -8415.71 },
             MinLevel = 1,
             Zone = 1453,
             _index = 134,
         },
         {
             LearnSkill = { spellID = 227 },
-            Coord = { x = 613.0, y = -8796.03 },
             MinLevel = 1,
             Zone = 1453,
             _index = 135,

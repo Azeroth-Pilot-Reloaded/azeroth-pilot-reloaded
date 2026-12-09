@@ -94,7 +94,6 @@ APR.RouteQuestStepList["Forever-Alliance-Elwynn-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 34.28, y = -9471.61 },
             Class = "MAGE",
             IsQuestUncompleted = 40,
             MinLevel = 1,
@@ -104,7 +103,6 @@ APR.RouteQuestStepList["Forever-Alliance-Elwynn-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 33.14, y = -9460.75 },
             Class = "PRIEST",
             IsQuestUncompleted = 40,
             MinLevel = 10,
@@ -114,7 +112,6 @@ APR.RouteQuestStepList["Forever-Alliance-Elwynn-Forest"] = {
         {
             LearnSkill = { allAvailable = true },
             Note = { "PRIORITIZE_TRAINING_DUAL_WIELD" },
-            Coord = { x = 12.69, y = -9465.75 },
             Class = "ROGUE",
             IsQuestUncompleted = 40,
             MinLevel = 1,
@@ -144,7 +141,6 @@ APR.RouteQuestStepList["Forever-Alliance-Elwynn-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 109.04, y = -9468.16 },
             Class = "PALADIN",
             IsQuestUncompleted = 35,
             MinLevel = 1,
@@ -505,7 +501,6 @@ APR.RouteQuestStepList["Forever-Alliance-Elwynn-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 1029.89, y = -8971.06 },
             Class = "WARLOCK",
             IsQuestUncompleted = 1688,
             MinLevel = 1,
@@ -684,7 +679,6 @@ APR.RouteQuestStepList["Forever-Alliance-Elwynn-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 109.36, y = -9461.84 },
             Class = "WARRIOR",
             IsQuestUncompleted = 88,
             MinLevel = 12,
@@ -693,7 +687,6 @@ APR.RouteQuestStepList["Forever-Alliance-Elwynn-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 109.04, y = -9468.16 },
             Class = "PALADIN",
             IsQuestUncompleted = 88,
             MinLevel = 12,
@@ -712,7 +705,6 @@ APR.RouteQuestStepList["Forever-Alliance-Elwynn-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 34.28, y = -9471.61 },
             Class = "MAGE",
             IsQuestUncompleted = 88,
             MinLevel = 12,
@@ -722,7 +714,6 @@ APR.RouteQuestStepList["Forever-Alliance-Elwynn-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 33.14, y = -9460.75 },
             Class = "PRIEST",
             IsQuestUncompleted = 88,
             MinLevel = 12,
@@ -731,7 +722,6 @@ APR.RouteQuestStepList["Forever-Alliance-Elwynn-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 12.69, y = -9465.75 },
             Class = "ROGUE",
             IsQuestUncompleted = 88,
             MinLevel = 12,
@@ -1191,7 +1181,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { spellID = 6673 },
-            Coord = { x = -208.4, y = -8918.35 },
             Class = "WARRIOR",
             IsQuestUncompleted = 783,
             MinLevel = 1,
@@ -1595,7 +1584,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { spellID = 348 },
-            Coord = { x = -195.59, y = -8926.73 },
             Class = "WARLOCK",
             IsQuestUncompleted = 1598,
             MinLevel = 1,
@@ -1805,7 +1793,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -188.23, y = -8851.58 },
             Class = "MAGE",
             IsQuestUncompleted = 18,
             MinLevel = 1,
@@ -1843,7 +1830,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -193.34, y = -8853.59 },
             Class = "PRIEST",
             IsQuestUncompleted = 18,
             MinLevel = 1,
@@ -1881,7 +1867,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -208.4, y = -8918.35 },
             Class = "WARRIOR",
             IsQuestUncompleted = 18,
             MinLevel = 1,
@@ -1899,7 +1884,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -215.03, y = -8914.58 },
             Class = "PALADIN",
             IsQuestUncompleted = 18,
             MinLevel = 1,
@@ -1932,8 +1916,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -242.1, y = -8884.2 },
-            RaidIcon = { { npcID = 248415 } },
             Class = "HUNTER",
             IsQuestUncompleted = 18,
             MinLevel = 1,
@@ -1942,7 +1924,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { spellID = 172 },
-            Coord = { x = -195.59, y = -8926.73 },
             Class = "WARLOCK",
             IsQuestUncompleted = 18,
             MinLevel = 4,
@@ -2112,7 +2093,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { spellID = 1784 },
-            Coord = { x = -210.9, y = -8863.47 },
             Class = "ROGUE",
             IsQuestUncompleted = 6,
             MinLevel = 1,
@@ -2121,7 +2101,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { spellID = 921 },
-            Coord = { x = -210.9, y = -8863.47 },
             Class = "ROGUE",
             IsQuestUncompleted = 6,
             MinLevel = 4,
@@ -2523,7 +2502,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnProfession = 2018,
             Note = { "CRAFT_SHARPENING_STONE_WEIGHTSTONE_SPARE_MATERIALS_USEFUL" },
-            Coord = { x = 87.87, y = -9456.65 },
             SkipForPrimaryProfessions = 2,
             Class = { "ROGUE", "WARRIOR" },
             IsQuestUncompleted = 54,
@@ -2534,7 +2512,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnProfession = 2018,
             Note = { "CRAFT_SHARPENING_STONE_WEIGHTSTONE_SPARE_MATERIALS_USEFUL" },
-            Coord = { x = 87.87, y = -9456.65 },
             SkipForPrimaryProfessions = 2,
             Class = "PALADIN",
             IsQuestUncompleted = 54,
@@ -2655,7 +2632,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnProfession = 2550,
             Note = { "KEEP_SPARE_MEAT_COOKING_NOT_MAKE_SEPARATE" },
-            Coord = { x = -5.63, y = -9467.21 },
             IsQuestUncompleted = 96626,
             MinLevel = 5,
             Money = { copper = 100, operator = ">=" },
@@ -2699,7 +2675,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -5.36, y = -9472.76 },
             Class = "WARLOCK",
             IsQuestUncompleted = 85,
             MinLevel = 1,
@@ -2753,7 +2728,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 34.28, y = -9471.61 },
             Class = "MAGE",
             IsQuestUncompleted = 85,
             MinLevel = 1,
@@ -2780,7 +2754,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 33.14, y = -9460.75 },
             Class = "PRIEST",
             IsQuestUncompleted = 85,
             MinLevel = 1,
@@ -2789,7 +2762,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 12.69, y = -9465.75 },
             Class = "ROGUE",
             IsQuestUncompleted = 85,
             MinLevel = 1,
@@ -2810,7 +2782,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 109.36, y = -9461.84 },
             Class = "WARRIOR",
             IsQuestUncompleted = 85,
             MinLevel = 1,
@@ -2819,7 +2790,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 109.04, y = -9468.16 },
             Class = "PALADIN",
             IsQuestUncompleted = 85,
             MinLevel = 1,
@@ -2863,7 +2833,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 107.2, y = -9472.4 },
             Class = "HUNTER",
             IsQuestUncompleted = 85,
             MinLevel = 1,
@@ -3532,7 +3501,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 107.2, y = -9472.4 },
             Class = "HUNTER",
             IsQuestUncompleted = 99127,
             MinLevel = 1,
@@ -3542,7 +3510,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 109.36, y = -9461.84 },
             Class = "WARRIOR",
             IsQuestUncompleted = 99127,
             MinLevel = 1,
@@ -3552,7 +3519,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 109.04, y = -9468.16 },
             Class = "PALADIN",
             IsQuestUncompleted = 99127,
             MinLevel = 1,
@@ -3572,7 +3538,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = -5.36, y = -9472.76 },
             Class = "WARLOCK",
             IsQuestUncompleted = 99127,
             MinLevel = 1,
@@ -3630,7 +3595,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 34.28, y = -9471.61 },
             Class = "MAGE",
             IsQuestUncompleted = 99127,
             MinLevel = 1,
@@ -3650,7 +3614,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 33.14, y = -9460.75 },
             Class = "PRIEST",
             IsQuestUncompleted = 99127,
             MinLevel = 1,
@@ -3660,7 +3623,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 12.69, y = -9465.75 },
             Class = "ROGUE",
             IsQuestUncompleted = 99127,
             MinLevel = 1,
@@ -3670,7 +3632,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnProfession = 3273,
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 29.35, y = -9456.79 },
             Class = { "PALADIN", "ROGUE", "WARRIOR" },
             IsQuestUncompleted = 99127,
             MinLevel = 5,
@@ -4686,7 +4647,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnProfession = 3273,
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 29.35, y = -9456.79 },
             Class = { "ROGUE", "WARRIOR" },
             IsQuestUncompleted = 39,
             MinLevel = 5,
@@ -4695,7 +4655,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { spellID = 921 },
-            Coord = { x = 12.69, y = -9465.75 },
             Class = "ROGUE",
             IsQuestUncompleted = 39,
             MinLevel = 4,
@@ -4705,7 +4664,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { spellIDs = { 674, 2983 } },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 12.69, y = -9465.75 },
             Class = "ROGUE",
             IsQuestUncompleted = 39,
             MinLevel = 10,
@@ -4810,7 +4768,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 107.2, y = -9472.4 },
             RaidIcon = { { npcID = 251507, questID = 91775, objectiveIndex = 2 } },
             Class = "HUNTER",
             IsQuestUncompleted = 94792,
@@ -4914,9 +4871,8 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             _index = 412,
         },
         {
-            LearnSkill = { allAvailable = true },
+            LearnSkill = { allAvailable = true, pet = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 85.0, y = -9475.8 },
             RaidIcon = { { npcID = 258930, questID = 91775, objectiveIndex = 2 } },
             Class = "HUNTER",
             IsQuestUncompleted = 99129,
@@ -4946,7 +4902,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 109.36, y = -9461.84 },
             Class = "WARRIOR",
             IsQuestUncompleted = 99129,
             MinLevel = 1,
@@ -4988,7 +4943,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 109.04, y = -9468.16 },
             Class = "PALADIN",
             IsQuestUncompleted = 99129,
             MinLevel = 10,
@@ -5009,7 +4963,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 109.04, y = -9468.16 },
             Class = "PALADIN",
             IsQuestUncompleted = 99129,
             MinLevel = 12,
@@ -5038,7 +4991,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = -8.58, y = -9473.41 },
             Class = "WARLOCK",
             IsQuestUncompleted = 99129,
             MinLevel = 1,
@@ -5150,9 +5102,8 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             _index = 434,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 377 },
+            LearnSkill = { allAvailable = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 33.14, y = -9460.75 },
             Class = "PRIEST",
             MinLevel = 10,
             Zone = 1429,
@@ -5161,7 +5112,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 34.28, y = -9471.61 },
             Class = "MAGE",
             IsQuestUncompleted = 99129,
             MinLevel = 10,
@@ -5529,7 +5479,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { spellID = 202 },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 613.0, y = -8796.03 },
             Class = "WARRIOR",
             IsQuestUncompleted = 6281,
             MinLevel = 1,
@@ -5550,7 +5499,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { spellIDs = { 201, 227 } },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 613.0, y = -8796.03 },
             AnyOf = { { Class = "MAGE", IsQuestUncompleted = 6281 }, { Class = "WARLOCK", IsQuestUncompleted = 1685 } },
             Class = { "MAGE", "WARLOCK" },
             MinLevel = 1,
@@ -5561,7 +5509,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { spellID = 201 },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 613.0, y = -8796.03 },
             Class = "ROGUE",
             IsQuestUncompleted = 6281,
             MinLevel = 1,
@@ -5572,7 +5519,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { spellID = 227 },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 613.0, y = -8796.03 },
             AnyOf = { { Class = "WARLOCK", IsQuestUncompleted = 1685 }, { Class = { "MAGE", "PRIEST" }, IsQuestUncompleted = 6281 } },
             Class = { "PRIEST", "MAGE", "WARLOCK" },
             MinLevel = 1,
@@ -5582,7 +5528,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { spellID = 202 },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 613.0, y = -8796.03 },
             Class = "PALADIN",
             IsQuestUncompleted = 6281,
             MinLevel = 1,
@@ -5991,7 +5936,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 1029.89, y = -8971.06 },
             Class = "WARLOCK",
             IsQuestUncompleted = 1688,
             MinLevel = 12,
@@ -6086,7 +6030,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { spellID = 921 },
-            Coord = { x = 377.47, y = -8752.39 },
             Class = "ROGUE",
             IsQuestUncompleted = 6281,
             MinLevel = 4,
@@ -6096,7 +6039,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { spellIDs = { 674, 2983 } },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 377.47, y = -8752.39 },
             Class = "ROGUE",
             IsQuestUncompleted = 6281,
             MinLevel = 10,
@@ -6258,9 +6200,8 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             _index = 549,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 376 },
+            LearnSkill = { allAvailable = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 862.89, y = -8519.61 },
             Range = 5,
             Class = "PRIEST",
             IsQuestCompleted = 94774,
@@ -6269,9 +6210,8 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             _index = 550,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 376 },
+            LearnSkill = { allAvailable = true },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = 862.89, y = -8519.61 },
             Range = 5,
             Class = "PRIEST",
             IsQuestUncompleted = 94774,
@@ -6434,7 +6374,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             LearnSkill = { spellID = 2687 },
             Fillers = { [91775] = { 2 } },
             Note = { "ENSURE_SAVE_20S_70C_LATER" },
-            Coord = { x = -1234.65, y = -5035.67 },
             Class = "WARRIOR",
             IsQuestUncompleted = 314,
             MinLevel = 10,
@@ -6474,7 +6413,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { spellID = 2567 },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = -1205.65, y = -5042.12 },
             Class = "WARRIOR",
             IsQuestUncompleted = 314,
             MinLevel = 1,
@@ -6484,7 +6422,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { spellID = 199 },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = -1197.27, y = -5041.49 },
             Class = "WARRIOR",
             IsQuestUncompleted = 314,
             MinLevel = 1,
@@ -6644,7 +6581,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { spellID = 122 },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = -928.4, y = -4614.51 },
             Class = "MAGE",
             IsQuestUncompleted = 314,
             MinLevel = 10,
@@ -6654,7 +6590,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { spellID = 633 },
             Fillers = { [91775] = { 2 } },
-            Coord = { x = -896.47, y = -4601.65 },
             Class = "PALADIN",
             IsQuestUncompleted = 314,
             MinLevel = 10,
@@ -6874,7 +6809,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             LearnProfession = 2550,
             Fillers = { [91775] = { 2 } },
             Note = { "KEEP_SPARE_MEAT_COOKING_NOT_MAKE_SEPARATE" },
-            Coord = { x = -1565.58, y = -5666.24 },
             IsQuestUncompleted = 432,
             MinLevel = 5,
             Zone = 1426,
@@ -6907,7 +6841,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnProfession = 2575,
             Fillers = { [91775] = { 2 } },
-            Coord = { x = -1612.12, y = -5697.89 },
             SkipForPrimaryProfessions = 2,
             Class = { "PALADIN", "ROGUE", "WARRIOR" },
             HasSpell = 2018,

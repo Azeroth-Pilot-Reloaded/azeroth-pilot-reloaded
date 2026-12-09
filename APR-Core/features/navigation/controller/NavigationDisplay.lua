@@ -459,8 +459,8 @@ function nav:Render()
                 or L["NAVIGATION_CALCULATING"]
         end
         if self.waypointApproach and self.waypointApproach.reached then
-            local label = self.waypointApproach.label
-            text = text and (text .. "\n" .. label) or label
+            local approachLabel = self.waypointApproach.label
+            text = text and (text .. "\n" .. approachLabel) or approachLabel
         end
         local blocked = self.blockers and #self.blockers > 0
         if blocked and APR.NavigationAdapter and APR.NavigationAdapter.GetBlockedRouteText then

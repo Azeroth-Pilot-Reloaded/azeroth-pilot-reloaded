@@ -3,7 +3,7 @@ local APRTrace = APRInstrumentation and APRInstrumentation.Wrap or function(_, f
 local APRYield = APRInstrumentation and APRInstrumentation.Yield or coroutine.yield
 local APRResume = APRInstrumentation and APRInstrumentation.Resume or coroutine.resume
 local APRPCall = APRInstrumentation and APRInstrumentation.PCall or pcall
--- Discovers service destinations in bounded slices and owns the guide’s training lookup.
+-- Discovers service destinations in bounded slices and owns the guide's training lookup.
 
 local Constants = APR.NavigationConstants.Services
 
@@ -23,18 +23,27 @@ function Services:IsTrainingCurrent(owner)
         and APR.settings.profile.enableAddon
         and APR:IsStepContextCurrent(owner.context)
         and APR:GetCurrentStep() == owner.step
-        and not owner.step.Coord
-        and not owner.step.Coords
+        and (owner.step.LearnSkill or (owner.step.LearnProfession and not owner.step.Coord and not owner.step.Coords))
         and (not APR.AreConditionalFiltersMet or APR:AreConditionalFiltersMet(owner.step))
 end--[[APR_DIAG]]; Services.IsTrainingCurrent = APRTrace("APR-Core/features/navigation/services/ServiceSearch.lua:20:Services:IsTrainingCurrent#1", Services.IsTrainingCurrent)--[[/APR_DIAG]]
 
 function Services:CancelTraining()
     if self.request and self.request.training then self:CancelSearch() end
     self.training = nil
-end--[[APR_DIAG]]; Services.CancelTraining = APRTrace("APR-Core/features/navigation/services/ServiceSearch.lua:31:Services:CancelTraining#2", Services.CancelTraining)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Services.CancelTraining = APRTrace("APR-Core/features/navigation/services/ServiceSearch.lua:29:Services:CancelTraining#2", Services.CancelTraining)--[[/APR_DIAG]]
+
+-- Reading a row, map pin or waypoint preview must never own a search.
+function Services:PeekTraining(step)
+    local owner = self.training
+    if owner and owner.step == step and owner.target and owner.geometry == APR.navigationGeometryRevision
+        and owner.profile == Profile() and APR:IsStepContextCurrent(owner.context) then
+        return owner
+    end
+end--[[APR_DIAG]]; Services.PeekTraining = APRTrace("APR-Core/features/navigation/services/ServiceSearch.lua:35:Services:PeekTraining#3", Services.PeekTraining)--[[/APR_DIAG]]
 
 function Services:GetTrainingDestination(step)
-    if step.Coord or step.Coords or not (step.LearnProfession or step.LearnSkill) then
+    if step ~= APR:GetCurrentStep() then return end
+    if not step.LearnSkill and (not step.LearnProfession or step.Coord or step.Coords) then
         self:CancelTraining()
         return
     end
@@ -42,12 +51,18 @@ function Services:GetTrainingDestination(step)
     local spells = step.LearnProfession and { step.LearnProfession }
         or (rule.spellID and { rule.spellID })
         or rule.spellIDs
+    if spells and APR.IsSpellKnown then
+        local missing = {}
+        for _, id in ipairs(spells) do
+            if not APR:IsSpellKnown(id) then missing[#missing + 1] = id end
+        end
+        if #missing == 0 then self:CancelTraining(); return end
+        spells = missing
+    end
     local data = APR.NavigationData
     if not data or not data.GetTrainingServiceQuery then return nil, nil, "pending_data" end
-    local query =
-        data:GetTrainingServiceQuery(spells and #spells == 1 and spells[1] or nil, step.LearnProfession ~= nil)
+    local query = data:GetTrainingServiceQuery(spells, step.LearnProfession ~= nil, rule.pet)
     query.npcID = rule.npcID
-    if spells and #spells > 1 then query.spellIDs = spells end
     local signature = tostring(query.service) .. ":" .. tostring(query.skill) .. ":" .. tostring(query.npcID)
     for _, id in ipairs(spells or {}) do
         signature = signature .. ":" .. tostring(id)
@@ -82,7 +97,7 @@ function Services:GetTrainingDestination(step)
     if owner.target then return owner.target, owner.target.uiMapID end
     if not self.request and owner.status ~= "no_path" then self:Find(query, owner) end
     return nil, nil, owner.status == "no_path" and "service_not_found" or "pending_data"
-end--[[APR_DIAG]]; Services.GetTrainingDestination = APRTrace("APR-Core/features/navigation/services/ServiceSearch.lua:36:Services:GetTrainingDestination#3", Services.GetTrainingDestination)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Services.GetTrainingDestination = APRTrace("APR-Core/features/navigation/services/ServiceSearch.lua:43:Services:GetTrainingDestination#4", Services.GetTrainingDestination)--[[/APR_DIAG]]
 
 function Services:Find(query, training, resuming)
     local nav = APR.navigation
@@ -128,8 +143,8 @@ function Services:Find(query, training, resuming)
         speed = nav:GetMovementSpeed(nav:GetThreshold())
         local ground = math.min(nav:GetMovementSpeed(2000), 14)
         if profile == "forever" then ceiling = math.max(speed, ground) end
-        speedAt = --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/services/ServiceSearch.lua:128:callback#5", --[[/APR_DIAG]]function(point) return data.GetWalkingSpeed and data:GetWalkingSpeed(point, speed, ground) or speed end--[[APR_DIAG]])--[[/APR_DIAG]]
-        speedFor = --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/services/ServiceSearch.lua:129:callback#6", --[[/APR_DIAG]]function(a, b) return math.min(speedAt(a), speedAt(b)) end--[[APR_DIAG]])--[[/APR_DIAG]]
+        speedAt = --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/services/ServiceSearch.lua:145:callback#6", --[[/APR_DIAG]]function(point) return data.GetWalkingSpeed and data:GetWalkingSpeed(point, speed, ground) or speed end--[[APR_DIAG]])--[[/APR_DIAG]]
+        speedFor = --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/services/ServiceSearch.lua:146:callback#7", --[[/APR_DIAG]]function(a, b) return math.min(speedAt(a), speedAt(b)) end--[[APR_DIAG]])--[[/APR_DIAG]]
     end
     local activeWalk = profile == "forever"
             and nav.state == "guiding"
@@ -210,7 +225,7 @@ function Services:Find(query, training, resuming)
             return
         end
         return true
-    end--[[APR_DIAG]]; inputsCurrent = APRTrace("APR-Core/features/navigation/services/ServiceSearch.lua:172:inputsCurrent#7", inputsCurrent)--[[/APR_DIAG]]
+    end--[[APR_DIAG]]; inputsCurrent = APRTrace("APR-Core/features/navigation/services/ServiceSearch.lua:190:inputsCurrent#8", inputsCurrent)--[[/APR_DIAG]]
     local nextCheck, previousFrame
     local function advance()
         if self.request ~= request or request.generation ~= self.generation or not request.job then return end
@@ -310,7 +325,14 @@ function Services:Find(query, training, resuming)
                 training.status = status
                 if status == "ready" then
                     training.target, training.record = result.target, result.record
+                    local target = result.target
+                    training.coord = { x = target.y, y = target.x, z = target.z,
+                        instanceID = target.instanceID, mapID = target.uiMapID }
                     nav:ForceRefresh("training_destination")
+                    if APR.event and APR.event.QueueStepRefresh then APR.event:QueueStepRefresh() end
+                    if QuestOrderListFrame_StepHolder and APR.questOrderList then
+                        APR.questOrderList:UpdateFrameContents()
+                    end
                     nav:RequestUpdate()
                 end
             elseif status == "ready" then
@@ -323,10 +345,10 @@ function Services:Find(query, training, resuming)
                 )
             end
         end
-    end--[[APR_DIAG]]; advance = APRTrace("APR-Core/features/navigation/services/ServiceSearch.lua:211:advance#8", advance)--[[/APR_DIAG]]
+    end--[[APR_DIAG]]; advance = APRTrace("APR-Core/features/navigation/services/ServiceSearch.lua:229:advance#9", advance)--[[/APR_DIAG]]
     if not training then Message("SERVICE_SEARCHING") end
     request.timer = C_Timer.NewTimer(0, advance)
     return true
-end--[[APR_DIAG]]; Services.Find = APRTrace("APR-Core/features/navigation/services/ServiceSearch.lua:87:Services:Find#4", Services.Find)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Services.Find = APRTrace("APR-Core/features/navigation/services/ServiceSearch.lua:101:Services:Find#5", Services.Find)--[[/APR_DIAG]]
 
 APR.Services._helpers = nil

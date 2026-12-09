@@ -1,7 +1,7 @@
 local fixture = dofile("tests/lua/navigation_fixture.lua")
 fixture:Load()
 local allowed = {repair = true, auction = true, bank = true, stable = true, vendor = true,
-    trainer = true, class = true, weapon = true, inn = true, mailbox = true}
+    pet = true, trainer = true, class = true, weapon = true, inn = true, mailbox = true}
 for profile, records in pairs(LibStub("LibAPRNavigation-1.0").serviceLocations) do
     local seen = {}
     for _, record in ipairs(records) do
@@ -27,7 +27,7 @@ for profile, records in pairs(LibStub("LibAPRNavigation-1.0").serviceLocations) 
             end
         end
         if record.skill then assert(type(record.skillName) == "string" and record.skillName ~= "") end
-        if record.service == "class" then assert(type(record.class) == "string") end
+        if (record.service == "class" or record.service == "pet") then assert(type(record.class) == "string") end
         if record.service == "trainer" and profile == "retail" then
             assert(type(record.expansion) == "number" and record.expansion >= 0 and record.expansion <= 11)
             assert(type(record.expansionName) == "string" and record.expansionName ~= "")
@@ -40,3 +40,45 @@ for profile, records in pairs(LibStub("LibAPRNavigation-1.0").serviceLocations) 
     end
 end
 print("Service catalogs: common coordinate, identity, readable-name, specialization, faction and duplicate contracts passed")
+
+for _, profile in ipairs({"forever", "retail"}) do
+    local lib = LibStub("LibAPRNavigation-1.0")
+    local data = lib:New({profile = profile, environment = {}})
+    local character = {class = "MAGE", level = 90, faction = "Alliance"}
+    if profile == "retail" then
+        local rank = 0
+        data.env.getSkillLevel = function(id) assert(id == 171); return rank end
+        local query = data:GetTrainingServiceQuery(471003, true)
+        local instructor = {service = "trainer", npcID = 9400001, spellIDs = {471003}}
+        instructor.skill, instructor.expansion = 171, 11
+        assert(data:ServiceMatches(instructor, query, character) == false)
+        rank = 1
+        assert(data:ServiceMatches(instructor, query, character) == true)
+        instructor.expansion = 10
+        assert(data:ServiceMatches(instructor, query, character) == false)
+        instructor.expansion, instructor.skill = 11, 164
+        assert(data:ServiceMatches(instructor, query, character) == false)
+        data.env.getSkillLevel = nil
+    else
+        local query = data:GetTrainingServiceQuery(197)
+        local instructor = {service = "weapon", npcID = 9400001, spellIDs = {197}}
+        instructor.skill = 172
+        assert(data:ServiceMatches(instructor, query, character) == false)
+        character.class = "WARRIOR"
+        assert(data:ServiceMatches(instructor, query, character) == true)
+        character.class = "MAGE"
+    end
+end
+
+local catalog = LibStub("LibAPRNavigation-1.0")
+local instructors = {}
+for _, record in ipairs(catalog.serviceLocations.forever) do
+    if record.npcID then instructors[record.npcID] = true end
+end
+for npcID, curriculum in pairs(catalog.foreverTraining) do
+    assert(instructors[npcID], "A curriculum needs a registered location")
+    for spell, minimum in pairs(curriculum) do
+        assert(spell == "maxLevel" or (type(spell) == "number" and spell > 0 and spell % 1 == 0))
+        assert(minimum == true or (type(minimum) == "number" and minimum > 0))
+    end
+end

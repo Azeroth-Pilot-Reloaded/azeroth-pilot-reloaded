@@ -2439,7 +2439,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -2593.82, y = 7866.9 },
             Class = "DRUID",
             Race = "Tauren",
             Zone = 1450,
@@ -2534,7 +2533,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 269.92, y = -980.4 },
             Class = "SHAMAN",
             Race = "Tauren",
             Zone = 1456,
@@ -2573,7 +2571,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -100.5, y = -1454.75 },
             Class = "HUNTER",
             Race = "Tauren",
             Zone = 1456,
@@ -2581,7 +2578,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { spellID = 24556 },
-            Coord = { x = -47.69, y = -1434.64 },
             Class = "HUNTER",
             MinLevel = 12,
             Race = "Tauren",
@@ -2590,7 +2586,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -81.09, y = -1457.74 },
             Class = "WARRIOR",
             Race = "Tauren",
             Zone = 1456,
@@ -3588,7 +3583,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         {
             LearnProfession = 3276,
             Note = { "SKIP_REQUIRED_SUPPLIES_MISSING" },
-            Coord = { x = -4160.01, y = 1483.17 },
             AnyOf = { { AnyOf = { { Race = "Skyborne", Class = { "DRUID", "HUNTER", "ROGUE", "WARRIOR" } }, { Race = { "Scourge", "Tauren" } } } }, { Race = { "Orc", "Troll" } } },
             HasSpell = 3273,
             MinLevel = 5,
@@ -3599,7 +3593,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         {
             LearnProfession = 3276,
             Note = { "SKIP_REQUIRED_SUPPLIES_MISSING" },
-            Coord = { x = -4160.01, y = 1483.17 },
             Class = "SHAMAN",
             HasSpell = 3273,
             MinLevel = 5,
@@ -3629,7 +3622,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         {
             LearnProfession = 3274,
             Note = { "SKIP_REQUIRED_SUPPLIES_MISSING" },
-            Coord = { x = -4160.01, y = 1483.17 },
             AnyOf = { { AnyOf = { { Race = "Skyborne", Class = { "DRUID", "HUNTER", "ROGUE", "WARRIOR" } }, { Race = { "Scourge", "Tauren" } } } }, { Race = { "Orc", "Troll" } } },
             MinLevel = 1,
             Skill = { skill = "firstaid", rank = 50, operator = ">=" },
@@ -3639,7 +3631,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         {
             LearnProfession = 3274,
             Note = { "SKIP_REQUIRED_SUPPLIES_MISSING" },
-            Coord = { x = -4160.01, y = 1483.17 },
             Class = "SHAMAN",
             MinLevel = 1,
             Race = "Skyborne",
@@ -3649,7 +3640,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4179.79, y = 1452.58 },
             AnyOf = { { Race = "Troll" }, { Race = "Scourge" } },
             Class = "PRIEST",
             Race = { "Scourge", "Troll" },
@@ -3658,7 +3648,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4218.64, y = 1473.72 },
             AnyOf = { { Race = { "Orc", "Troll" } }, { Race = "Scourge" } },
             Class = "MAGE",
             Race = { "Orc", "Scourge", "Troll" },
@@ -3820,7 +3809,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { spellID = 1160 },
-            Coord = { x = -4801.42, y = 1980.53 },
             Class = "WARRIOR",
             MinLevel = 14,
             Race = "Tauren",
@@ -3829,7 +3817,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4801.42, y = 1980.53 },
             AnyOf = { { Race = { "Orc", "Troll" } }, { Race = { "Scourge", "Skyborne", "Tauren" } } },
             Class = "WARRIOR",
             Zone = 1454,
@@ -3903,7 +3890,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4607.02, y = 2100.64 },
             AnyOf = { { Race = { "Orc", "Troll" } }, { Race = { "Skyborne", "Tauren" } } },
             Class = "HUNTER",
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -3912,7 +3898,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { spellID = 24557 },
-            Coord = { x = -4611.09, y = 2135.15 },
             AnyOf = { { Race = { "Orc", "Troll" } }, { Race = { "Skyborne", "Tauren" } } },
             Class = "HUNTER",
             MinLevel = 18,
@@ -3922,7 +3907,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { spellID = 227 },
-            Coord = { x = -4824.0, y = 2090.54 },
             AnyOf = { { Race = { "Orc", "Troll" } }, { Race = "Scourge" } },
             Class = { "HUNTER", "PRIEST" },
             MinLevel = 1,
@@ -3933,7 +3917,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { spellID = 264 },
-            Coord = { x = -4824.0, y = 2090.54 },
             Class = "HUNTER",
             MinLevel = 1,
             Race = "Tauren",
@@ -3942,7 +3925,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { spellIDs = { 197, 227 } },
-            Coord = { x = -4824.0, y = 2090.54 },
             AnyOf = { { Race = { "Orc", "Troll" } }, { Race = { "Scourge", "Tauren" } } },
             Class = "WARRIOR",
             MinLevel = 1,
@@ -3954,7 +3936,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { spellID = 197 },
-            Coord = { x = -4824.0, y = 2090.54 },
             Class = { "WARRIOR", "PALADIN", "SHAMAN" },
             DontHaveSpell = 197,
             MinLevel = 1,
@@ -4047,7 +4028,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { spellID = 2645 },
-            Coord = { x = -4225.09, y = 1933.29 },
             Class = "SHAMAN",
             MinLevel = 14,
             Race = "Tauren",
@@ -4055,17 +4035,15 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
             _index = 383,
         },
         {
-            LearnSkill = { spellID = 8498 },
-            Coord = { x = -4225.09, y = 1933.29 },
+            LearnSkill = { spellID = 408342 },
             Class = "SHAMAN",
-            MinLevel = 16,
+            MinLevel = 22,
             Race = "Tauren",
             Zone = 1454,
             _index = 384,
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4225.09, y = 1933.29 },
             Class = "SHAMAN",
             Race = { "Orc", "Tauren", "Troll" },
             Zone = 1454,
@@ -4073,7 +4051,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4225.09, y = 1933.29 },
             Class = "SHAMAN",
             Race = "Skyborne",
             Zone = 1454,
@@ -4098,7 +4075,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4284.42, y = 1771.28 },
             AnyOf = { { Race = { "Orc", "Troll" } }, { Race = { "Scourge", "Skyborne" } } },
             Class = "ROGUE",
             Race = { "Orc", "Scourge", "Skyborne", "Troll" },
@@ -4208,7 +4184,6 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4362.55, y = 1834.7 },
             Class = "WARLOCK",
             Race = { "Orc", "Scourge", "Troll" },
             Zone = 1454,

@@ -1320,7 +1320,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { spellID = 1430 },
-            Coord = { x = -2593.82, y = 7866.9 },
             SkipIfCooldown = { { itemID = 6948, operator = ">", seconds = 2, once = false } },
             Class = "DRUID",
             MinLevel = 18,
@@ -1330,7 +1329,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { spellID = 768 },
-            Coord = { x = -2593.82, y = 7866.9 },
             SkipIfCooldown = { { itemID = 6948, operator = ">", seconds = 2, once = false } },
             Class = "DRUID",
             MinLevel = 20,
@@ -1654,7 +1652,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4357.36, y = 1850.41 },
             Class = "WARLOCK",
             MinLevel = 1,
             Zone = 1454,
@@ -2075,7 +2072,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { spellIDs = { 199, 227 } },
-            Coord = { x = 89.46, y = -1286.5 },
             Class = { "SHAMAN", "WARRIOR" },
             MinLevel = 1,
             Race = { "Orc", "Scourge", "Troll" },
@@ -2084,7 +2080,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { spellID = 227 },
-            Coord = { x = 89.46, y = -1286.5 },
             AnyOf = {
                 { Class = { "HUNTER", "WARLOCK" }, Race = "Orc" },
                 { Class = { "HUNTER", "PRIEST", "WARLOCK" }, Race = "Troll" },
@@ -2096,7 +2091,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { spellID = 198 },
-            Coord = { x = 89.46, y = -1286.5 },
             Class = "ROGUE",
             MinLevel = 1,
             Race = { "Orc", "Scourge", "Troll" },
@@ -2114,7 +2108,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         {
             LearnSkill = { spellID = 6761 },
             Note = { "STEALTHED" },
-            Coord = { x = 104.5, y = -1308.4 },
             Class = "ROGUE",
             MinLevel = 16,
             SkipForLvl = 20,
@@ -2124,7 +2117,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         {
             LearnSkill = { spellID = 1943 },
             Note = { "STEALTHED" },
-            Coord = { x = 104.5, y = -1308.4 },
             Class = "ROGUE",
             MinLevel = 20,
             Zone = 1456,
@@ -2273,7 +2265,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 252.49, y = -956.04 },
             Class = "PRIEST",
             MinLevel = 1,
             Race = "Troll",
@@ -2290,7 +2281,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 252.49, y = -956.04 },
             Class = "PRIEST",
             MinLevel = 1,
             Race = "Scourge",
@@ -2299,7 +2289,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { spellID = 12051 },
-            Coord = { x = 279.32, y = -950.76 },
             Class = "MAGE",
             MinLevel = 20,
             SkipForLvl = 22,
@@ -2308,7 +2297,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { spellID = 2138 },
-            Coord = { x = 279.32, y = -950.76 },
             Class = "MAGE",
             MinLevel = 22,
             Zone = 1456,
@@ -2316,7 +2304,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { spellID = 1866 },
-            Coord = { x = 253.9, y = -950.2 },
             Class = "PALADIN",
             MinLevel = 20,
             SkipForLvl = 22,
@@ -2325,7 +2312,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { spellID = 1026 },
-            Coord = { x = 253.9, y = -950.2 },
             Class = "PALADIN",
             MinLevel = 22,
             Zone = 1456,
@@ -2333,7 +2319,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { spellID = 2645 },
-            Coord = { x = 269.92, y = -980.4 },
             Class = "SHAMAN",
             MinLevel = 20,
             SkipForLvl = 22,
@@ -2341,8 +2326,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
             _index = 210,
         },
         {
-            LearnSkill = { spellID = 8498 },
-            Coord = { x = 269.92, y = -980.4 },
+            LearnSkill = { spellID = 408342 },
             Class = "SHAMAN",
             MinLevel = 22,
             Zone = 1456,
@@ -2371,7 +2355,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         {
             LearnProfession = 3277,
             Note = { "SKIP_STEP_NOT_LINEN_CLOTH_REACH_80_SKILL" },
-            Coord = { x = 206.88, y = -997.45 },
             Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK", "WARRIOR" },
             HasSpell = 3273,
             MinLevel = 5,
@@ -2381,7 +2364,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         {
             LearnProfession = 3277,
             Note = { "SKIP_STEP_NOT_LINEN_CLOTH_REACH_80_SKILL" },
-            Coord = { x = 206.88, y = -997.45 },
             Class = "ROGUE",
             HasSpell = 3273,
             MinLevel = 5,
@@ -2391,7 +2373,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         {
             LearnProfession = 7934,
             Note = { "SKIP_STEP_NOT_LINEN_CLOTH_REACH_80_SKILL" },
-            Coord = { x = 206.88, y = -997.45 },
             Class = "ROGUE",
             HasSpell = 3273,
             MinLevel = 5,
@@ -2586,7 +2567,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -281.59, y = -1039.61 },
             Class = "DRUID",
             MinLevel = 1,
             Zone = 1456,
@@ -2984,7 +2964,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { spellID = 5118 },
-            Coord = { x = -100.5, y = -1454.75 },
             Class = "HUNTER",
             MinLevel = 20,
             SkipForLvl = 22,
@@ -2993,7 +2972,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { spellID = 5118 },
-            Coord = { x = -100.5, y = -1454.75 },
             Class = "HUNTER",
             MinLevel = 22,
             Zone = 1456,
@@ -3001,7 +2979,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { spellID = 24494 },
-            Coord = { x = -47.69, y = -1434.64 },
             Class = "HUNTER",
             MinLevel = 20,
             Zone = 1456,
@@ -3035,7 +3012,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnSkill = { spellID = 845 },
-            Coord = { x = -81.09, y = -1457.74 },
             Class = "WARRIOR",
             MinLevel = 20,
             Zone = 1456,

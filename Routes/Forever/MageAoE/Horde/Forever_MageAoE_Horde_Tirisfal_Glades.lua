@@ -150,7 +150,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 1459 },
-            Coord = { x = 1635.23, y = 1847.44 },
             IsQuestUncompleted = 364,
             MinLevel = 1,
             Zone = 1420,
@@ -370,7 +369,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = { x = 1635.23, y = 1847.44 },
             IsQuestUncompleted = 3902,
             MinLevel = 4,
             Zone = 1420,
@@ -760,7 +758,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         {
             LearnProfession = 2550,
             Fillers = { [99134] = { 1 } },
-            Coord = { x = 243.2, y = 2288.1 },
             Button = { ["99134-1"] = 286176 },
             IsQuestUncompleted = 96658,
             MinLevel = 5,
@@ -815,7 +812,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = { x = 233.06, y = 2256.84 },
             IsQuestUncompleted = 5481,
             MinLevel = 4,
             Zone = 1420,
@@ -824,7 +820,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
             Fillers = { [99134] = { 1 } },
-            Coord = { x = 233.06, y = 2256.84 },
             Button = { ["99134-1"] = 286176 },
             IsQuestUncompleted = 5481,
             MinLevel = 6,
@@ -1103,7 +1098,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = { x = 233.06, y = 2256.84 },
             IsQuestUncompleted = 96658,
             MinLevel = 4,
             Zone = 1420,
@@ -1111,7 +1105,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
-            Coord = { x = 233.06, y = 2256.84 },
             IsQuestUncompleted = 96658,
             MinLevel = 6,
             Zone = 1420,
@@ -1119,7 +1112,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 205 },
-            Coord = { x = 233.06, y = 2256.84 },
             IsQuestUncompleted = 96658,
             MinLevel = 8,
             Zone = 1420,
@@ -1127,7 +1119,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnProfession = 2550,
-            Coord = { x = 243.2, y = 2288.1 },
             IsQuestUncompleted = 96658,
             MinLevel = 5,
             Zone = 1420,
@@ -1320,7 +1311,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = { x = 233.06, y = 2256.84 },
             IsQuestUncompleted = 97558,
             MinLevel = 4,
             Zone = 1420,
@@ -1328,7 +1318,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
-            Coord = { x = 233.06, y = 2256.84 },
             IsQuestUncompleted = 97558,
             MinLevel = 6,
             Zone = 1420,
@@ -1336,7 +1325,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 205 },
-            Coord = { x = 233.06, y = 2256.84 },
             IsQuestUncompleted = 97558,
             MinLevel = 8,
             Zone = 1420,
@@ -2011,7 +1999,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = { x = 233.52, y = 2256.84 },
             IsQuestUncompleted = 99142,
             MinLevel = 4,
             Zone = 1420,
@@ -2019,7 +2006,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
-            Coord = { x = 233.52, y = 2256.84 },
             IsQuestUncompleted = 99142,
             MinLevel = 6,
             Zone = 1420,
@@ -2027,7 +2013,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 205 },
-            Coord = { x = 233.52, y = 2256.84 },
             IsQuestUncompleted = 99142,
             MinLevel = 8,
             Zone = 1420,
@@ -2035,7 +2020,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 145 },
-            Coord = { x = 233.52, y = 2256.84 },
             IsQuestUncompleted = 99142,
             MinLevel = 12,
             Zone = 1420,
@@ -2234,7 +2218,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = { x = 233.52, y = 2256.84 },
             IsQuestUncompleted = 356,
             MinLevel = 4,
             Zone = 1420,
@@ -2242,7 +2225,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
-            Coord = { x = 233.52, y = 2256.84 },
             IsQuestUncompleted = 356,
             MinLevel = 6,
             Zone = 1420,
@@ -2250,7 +2232,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 205 },
-            Coord = { x = 233.52, y = 2256.84 },
             IsQuestUncompleted = 356,
             MinLevel = 8,
             Zone = 1420,
@@ -2258,7 +2239,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         },
         {
             LearnSkill = { spellID = 145 },
-            Coord = { x = 233.52, y = 2256.84 },
             IsQuestUncompleted = 356,
             MinLevel = 12,
             Zone = 1420,

@@ -1422,8 +1422,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Darkshore"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [986] = { 1 } },
-            Note = { "UPSTAIRS" },
-            Coord = { x = 34.28, y = -9471.61 },
             IsQuestUncompleted = 244,
             MinLevel = 1,
             Zone = 1429,

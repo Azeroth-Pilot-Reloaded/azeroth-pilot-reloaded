@@ -172,7 +172,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Leveling-Camps"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [658] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 27.17, 8.58),
             HasSpell = 3562,
             IsQuestUncompleted = 661,
             MinLevel = 1,
@@ -535,7 +534,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Leveling-Camps"] = {
             LearnSkill = { allAvailable = true },
             Fillers = { [658] = { 1 } },
             Note = { "SAVE_MONEY_LEVEL_40_MOUNT" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 27.17, 8.58),
             IsQuestUncompleted = 1219,
             MinLevel = 1,
             Zone = 1455,
@@ -612,7 +610,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Leveling-Camps"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [658] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 27.17, 8.58),
             HasSpell = 3562,
             IsQuestUncompleted = 1204,
             MinLevel = 1,
@@ -624,7 +621,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Leveling-Camps"] = {
             LearnSkill = { spellID = 10907 },
             Fillers = { [658] = { 1 } },
             ExtraLineText = "RUN_DUN_MOROGH_GET_MOUNT_MOUNT_TRAINING",
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1426, 49.15, 48.05),
             IsQuestUncompleted = 1204,
             MinLevel = 40,
             Race = "Gnome",
@@ -643,7 +639,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Leveling-Camps"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [658] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 36.86, 81.13),
             HasSpell = 3561,
             IsQuestUncompleted = 1204,
             MinLevel = 1,
@@ -673,7 +668,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Leveling-Camps"] = {
             LearnSkill = { spellID = 824 },
             Fillers = { [658] = { 1 } },
             ExtraLineText = "RUN_EASTVALE_GET_MOUNT_MOUNT_TRAINING",
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 84.32, 64.87),
             IsQuestUncompleted = 1204,
             MinLevel = 40,
             Race = "Human",
@@ -730,7 +724,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Leveling-Camps"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [658] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 27.17, 8.58),
             HasSpell = 3562,
             IsQuestUncompleted = 1707,
             MinLevel = 1,
@@ -928,7 +921,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Leveling-Camps"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [658] = { 1 }, [8365] = { 1 }, [2875] = { 1 }, [2876] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 27.17, 8.58),
             IsQuestUncompleted = 8365,
             MinLevel = 1,
             Zone = 1455,
@@ -1100,7 +1092,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Leveling-Camps"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [658] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 27.17, 8.58),
             IsQuestUncompleted = 2781,
             MinLevel = 1,
             Zone = 1455,
@@ -1230,7 +1221,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Leveling-Camps"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [658] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 27.17, 8.58),
             HasSpell = 3562,
             IsQuestUncompleted = 992,
             MinLevel = 1,

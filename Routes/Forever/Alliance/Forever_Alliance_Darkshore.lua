@@ -338,7 +338,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { spellID = 16828 },
             Note = { "FIGHT_PET_LEARN_ABILITIES" },
-            Coord = { x = 355.07, y = 5079.08 },
             Range = 30,
             Class = "HUNTER",
             DontHaveSpell = { 16828, 17255 },
@@ -712,7 +711,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [2118] = { 1 } },
-            Coord = { x = 2563.98, y = 10179.0 },
             Button = { ["2118-1"] = 7586 },
             Class = "DRUID",
             IsQuestOnQuest = 6001,
@@ -865,7 +863,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             LearnProfession = 2575,
-            Coord = { x = 440.16, y = 6545.84 },
             SkipForPrimaryProfessions = 2,
             Class = { "ROGUE", "WARRIOR" },
             IsQuestUncompleted = 2178,
@@ -876,7 +873,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             LearnProfession = 2018,
-            Coord = { x = 440.16, y = 6545.84 },
             SkipForPrimaryProfessions = 2,
             Class = { "ROGUE", "WARRIOR" },
             IsQuestUncompleted = 2178,
@@ -1934,9 +1930,8 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
             _index = 200,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 5505 },
+            LearnSkill = { allAvailable = true },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Coord = { x = 1095.5, y = -8741.7 },
             Class = "DRUID",
             IsQuestUncompleted = 97914,
             MinLevel = 1,
@@ -1947,7 +1942,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Coord = { x = 862.89, y = -8519.61 },
             Class = "PRIEST",
             IsQuestUncompleted = 97914,
             MinLevel = 1,
@@ -1974,7 +1968,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Coord = { x = 377.47, y = -8752.39 },
             Class = "ROGUE",
             IsQuestUncompleted = 97220,
             MinLevel = 1,
@@ -2005,7 +1998,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Coord = { x = 323.3, y = -8689.29 },
             Class = "WARRIOR",
             IsQuestUncompleted = 97220,
             MinLevel = 1,
@@ -2016,7 +2008,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { spellID = 202 },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Coord = { x = 613.12, y = -8795.96 },
             Class = { "HUNTER", "WARRIOR" },
             IsQuestUncompleted = 97220,
             MinLevel = 1,
@@ -2027,7 +2018,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { spellID = 201 },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Coord = { x = 613.12, y = -8795.96 },
             Class = "ROGUE",
             IsQuestUncompleted = 97220,
             MinLevel = 1,
@@ -2079,7 +2069,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Coord = { x = 552.78, y = -8415.71 },
             Class = "HUNTER",
             IsQuestUncompleted = 314,
             MinLevel = 1,
@@ -2090,7 +2079,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Coord = { x = 553.22, y = -8422.23 },
             Class = "HUNTER",
             IsQuestUncompleted = 314,
             MinLevel = 1,
@@ -2158,7 +2146,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { spellIDs = { 2567, 199 } },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Coord = { x = -1197.27, y = -5041.49 },
             Class = "WARRIOR",
             IsQuestUncompleted = 314,
             MinLevel = 1,
@@ -3195,7 +3182,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Coord = { x = -1266.1, y = -5006.7 },
             Class = "HUNTER",
             IsQuestUncompleted = 4812,
             MinLevel = 1,
@@ -3206,7 +3192,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Coord = { x = -897.2, y = -4607.2 },
             Class = "PRIEST",
             IsQuestUncompleted = 4812,
             MinLevel = 1,
@@ -3267,7 +3252,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Coord = { x = -1120.72, y = -4650.12 },
             Class = "ROGUE",
             IsQuestUncompleted = 4812,
             MinLevel = 1,
@@ -3278,7 +3262,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Coord = { x = -1234.65, y = -5035.67 },
             Class = "WARRIOR",
             IsQuestUncompleted = 4812,
             MinLevel = 1,
@@ -3300,7 +3283,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Coord = { x = -2593.82, y = 7867.06 },
             Class = "DRUID",
             IsQuestUncompleted = 4812,
             MinLevel = 1,
@@ -4054,7 +4036,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Coord = { x = 2563.98, y = 10179.0 },
             Class = "DRUID",
             IsQuestUncompleted = 26,
             MinLevel = 1,
@@ -5072,7 +5053,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [1002] = { 1 }, [6123] = { 1 } },
-            Coord = { x = -2593.82, y = 7867.06 },
             Class = "DRUID",
             IsQuestUncompleted = 963,
             MinLevel = 18,
@@ -6557,7 +6537,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 2511.01, y = 10178.05 },
             Class = "HUNTER",
             IsQuestUncompleted = 942,
             MinLevel = 1,
@@ -6567,8 +6546,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             LearnSkill = { spellIDs = { 264, 227 } },
-            Coord = { x = 2329.19, y = 9908.6 },
-            GossipOptionIDs = { 96881 },
             Class = "HUNTER",
             IsQuestUncompleted = 942,
             MinLevel = 1,
@@ -6631,7 +6608,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [6123] = { 1 }, [1138] = { 1 } },
-            Coord = { x = -2593.82, y = 7867.06 },
             Class = "DRUID",
             IsQuestUncompleted = 4727,
             MinLevel = 1,
@@ -7226,8 +7202,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1086.5, y = -4642.4 },
-            RaidIcon = { { npcID = 258098 } },
             Class = "SHAMAN",
             IsQuestUncompleted = 968,
             MinLevel = 1,
@@ -7785,7 +7759,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [93] = { 1 } },
-            Coord = { x = 663.38, y = 2365.17 },
             Class = "HUNTER",
             IsQuestUncompleted = 1020,
             MinLevel = 1,
@@ -7796,7 +7769,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [93] = { 1 } },
-            Coord = { x = 661.42, y = 2373.12 },
             Class = "HUNTER",
             IsQuestUncompleted = 1020,
             MinLevel = 1,
@@ -7807,7 +7779,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LearnSkill = { spellID = 5118 },
             Fillers = { [93] = { 1 } },
-            Coord = { x = 661.42, y = 2373.12 },
             Class = "HUNTER",
             IsQuestUncompleted = 1020,
             MinLevel = 20,
@@ -8270,7 +8241,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 2511.04, y = 10178.01 },
             Class = "HUNTER",
             IsQuestUncompleted = 942,
             MinLevel = 22,
@@ -8289,8 +8259,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             LearnSkill = { spellIDs = { 264, 227 } },
-            Coord = { x = 2329.19, y = 9908.6 },
-            GossipOptionIDs = { 96881 },
             Class = "HUNTER",
             IsQuestUncompleted = 942,
             MinLevel = 1,
@@ -8429,7 +8397,6 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore-Ashenvale"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -2593.82, y = 7867.06 },
             Class = "DRUID",
             IsQuestUncompleted = 3765,
             MinLevel = 1,

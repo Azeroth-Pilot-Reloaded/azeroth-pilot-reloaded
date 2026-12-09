@@ -1613,7 +1613,6 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             LearnSkill = { spellID = 10157 },
             Fillers = { [5211] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.15, 10.05),
             Class = "MAGE",
             MinLevel = 56,
             Race = { "Orc", "Scourge", "Troll" },
@@ -1624,7 +1623,6 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             LearnSkill = { spellID = 10054 },
             Fillers = { [5211] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.15, 10.05),
             Class = "MAGE",
             MinLevel = 58,
             Race = { "Orc", "Scourge", "Troll" },
@@ -1648,7 +1646,6 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             LearnSkill = { spellID = 11689 },
             Fillers = { [5211] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 88.93, 15.86),
             Class = "WARLOCK",
             MinLevel = 56,
             Race = { "Orc", "Scourge", "Troll" },
@@ -1659,7 +1656,6 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             LearnSkill = { spellID = 11713 },
             Fillers = { [5211] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 88.93, 15.86),
             Class = "WARLOCK",
             MinLevel = 58,
             Race = { "Orc", "Scourge", "Troll" },
@@ -1669,7 +1665,6 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [5211] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.7, 16.07),
             Class = "WARLOCK",
             Race = { "Orc", "Scourge", "Troll" },
             Zone = 1458,
@@ -1678,7 +1673,6 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             LearnSkill = { spellID = 10929 },
             Fillers = { [5211] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 47.55, 18.91),
             Class = "PRIEST",
             MinLevel = 56,
             Race = { "Scourge", "Troll" },
@@ -1689,7 +1683,6 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             LearnSkill = { spellID = 10947 },
             Fillers = { [5211] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 47.55, 18.91),
             Class = "PRIEST",
             MinLevel = 58,
             Race = { "Scourge", "Troll" },
@@ -1699,7 +1692,6 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             LearnSkill = { spellID = 20662 },
             Fillers = { [5211] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 48.32, 15.98),
             Class = "WARRIOR",
             MinLevel = 56,
             SkipForLvl = 58,
@@ -1709,7 +1701,6 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             LearnSkill = { spellID = 11597 },
             Fillers = { [5211] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 48.32, 15.98),
             Class = "WARRIOR",
             MinLevel = 58,
             Zone = 1458,
@@ -1718,7 +1709,6 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             LearnSkill = { spellID = 11300 },
             Fillers = { [5211] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 83.86, 72.06),
             Class = "ROGUE",
             MinLevel = 56,
             Race = { "Orc", "Scourge", "Skyborne", "Troll" },
@@ -1729,7 +1719,6 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             LearnSkill = { spellID = 11305 },
             Fillers = { [5211] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 83.86, 72.06),
             Class = "ROGUE",
             MinLevel = 58,
             Race = { "Orc", "Scourge", "Skyborne", "Troll" },

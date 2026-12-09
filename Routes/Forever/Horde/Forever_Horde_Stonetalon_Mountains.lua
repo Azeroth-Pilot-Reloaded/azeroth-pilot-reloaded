@@ -625,7 +625,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -2593.82, y = 7866.9 },
             Class = "DRUID",
             IsQuestUncompleted = 3261,
             Race = { "Skyborne", "Tauren" },
@@ -1035,7 +1034,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4225.09, y = 1933.29 },
             Class = "SHAMAN",
             IsQuestUncompleted = 1528,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -1067,7 +1065,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4357.36, y = 1850.41 },
             Class = "WARLOCK",
             IsQuestUncompleted = 1507,
             MinLevel = 1,
@@ -1611,7 +1608,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { spellIDs = { 199, 227 } },
-            Coord = { x = 89.46, y = -1286.5 },
             Class = { "SHAMAN", "WARRIOR" },
             IsQuestUncompleted = 853,
             MinLevel = 1,
@@ -1621,7 +1617,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 227 },
-            Coord = { x = 89.46, y = -1286.5 },
             AnyOf = { { Race = "Troll", Class = { "HUNTER", "PRIEST", "WARLOCK" } }, { Race = "Orc", Class = { "HUNTER", "WARLOCK" } }, { Race = "Scourge", Class = { "PRIEST", "WARLOCK", "WARRIOR" } } },
             IsQuestUncompleted = 853,
             MinLevel = 1,
@@ -1630,7 +1625,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 198 },
-            Coord = { x = 89.46, y = -1286.5 },
             Class = "ROGUE",
             IsQuestUncompleted = 853,
             MinLevel = 1,
@@ -1656,7 +1650,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         {
             LearnSkill = { allAvailable = true },
             Note = { "STEALTHED" },
-            Coord = { x = 104.5, y = -1308.4 },
             Class = "ROGUE",
             IsQuestUncompleted = 853,
             Race = { "Orc", "Scourge", "Skyborne", "Troll" },
@@ -1776,7 +1769,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 252.49, y = -956.04 },
             Class = "PRIEST",
             IsQuestUncompleted = 1489,
             MinLevel = 1,
@@ -1795,7 +1787,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 252.49, y = -956.04 },
             Class = "PRIEST",
             IsQuestUncompleted = 1489,
             MinLevel = 1,
@@ -1805,7 +1796,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 279.32, y = -950.76 },
             Class = "MAGE",
             IsQuestUncompleted = 1489,
             Race = { "Orc", "Scourge", "Troll" },
@@ -1814,7 +1804,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 1866 },
-            Coord = { x = 253.9, y = -950.2 },
             Class = "PALADIN",
             IsQuestUncompleted = 1489,
             MinLevel = 20,
@@ -1825,7 +1814,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 1026 },
-            Coord = { x = 253.9, y = -950.2 },
             Class = "PALADIN",
             IsQuestUncompleted = 1489,
             MinLevel = 22,
@@ -1835,7 +1823,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 269.92, y = -980.4 },
             Class = "SHAMAN",
             IsQuestUncompleted = 1489,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -1852,7 +1839,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         {
             LearnProfession = 3277,
             Note = { "SKIP_REQUIRED_SUPPLIES_MISSING" },
-            Coord = { x = 206.88, y = -997.45 },
             Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK", "WARRIOR" },
             HasSpell = 3273,
             IsQuestUncompleted = 1489,
@@ -1864,7 +1850,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         {
             LearnProfession = 3277,
             Note = { "SKIP_REQUIRED_SUPPLIES_MISSING" },
-            Coord = { x = 206.88, y = -997.45 },
             Class = "ROGUE",
             HasSpell = 3273,
             IsQuestUncompleted = 1489,
@@ -1877,7 +1862,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         {
             LearnProfession = 7934,
             Note = { "SKIP_REQUIRED_SUPPLIES_MISSING" },
-            Coord = { x = 206.88, y = -997.45 },
             Class = "ROGUE",
             HasSpell = 3273,
             IsQuestUncompleted = 1489,
@@ -1958,7 +1942,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -281.59, y = -1039.61 },
             Class = "DRUID",
             IsQuestUncompleted = 27,
             MinLevel = 1,
@@ -2442,7 +2425,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -100.5, y = -1454.75 },
             Class = "HUNTER",
             IsQuestUncompleted = 852,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -2451,7 +2433,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 24494 },
-            Coord = { x = -47.69, y = -1434.64 },
             Class = "HUNTER",
             IsQuestUncompleted = 852,
             MinLevel = 20,
@@ -2491,7 +2472,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -81.09, y = -1457.74 },
             Class = "WARRIOR",
             IsQuestUncompleted = 852,
             Zone = 1456,
@@ -3895,7 +3875,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 1866 },
-            Coord = { x = 253.9, y = -950.2 },
             Class = "PALADIN",
             MinLevel = 20,
             Race = "Scourge",
@@ -3905,7 +3884,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 1026 },
-            Coord = { x = 253.9, y = -950.2 },
             Class = "PALADIN",
             MinLevel = 22,
             Race = "Scourge",
@@ -4108,7 +4086,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4362.55, y = 1834.7 },
             Class = "WARLOCK",
             Race = { "Orc", "Scourge", "Troll" },
             Zone = 1454,
@@ -4130,7 +4107,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4284.42, y = 1771.28 },
             Class = "ROGUE",
             IsQuestUncompleted = 2460,
             Race = { "Orc", "Scourge", "Skyborne", "Troll" },
@@ -4229,7 +4205,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4218.64, y = 1473.72 },
             Class = "MAGE",
             Race = { "Orc", "Scourge", "Troll" },
             Zone = 1454,
@@ -4237,7 +4212,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 12051 },
-            Coord = { x = -4222.85, y = 1474.94 },
             Class = "MAGE",
             MinLevel = 20,
             Race = { "Orc", "Scourge", "Troll" },
@@ -4246,7 +4220,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 2138 },
-            Coord = { x = -4222.85, y = 1474.94 },
             Class = "MAGE",
             MinLevel = 22,
             Race = { "Orc", "Scourge", "Troll" },
@@ -4255,7 +4228,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 2121 },
-            Coord = { x = -4222.85, y = 1474.94 },
             Class = "MAGE",
             MinLevel = 24,
             Race = { "Orc", "Scourge", "Troll" },
@@ -4264,7 +4236,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 3567 },
-            Coord = { x = -4222.85, y = 1474.94 },
             Class = "MAGE",
             MinLevel = 20,
             Race = { "Orc", "Scourge", "Troll" },
@@ -4273,7 +4244,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4222.85, y = 1474.94 },
             Class = "MAGE",
             Race = { "Orc", "Scourge", "Troll" },
             Zone = 1454,
@@ -4289,8 +4259,7 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
             _index = 454,
         },
         {
-            LearnSkill = { npcID = 6018, allAvailable = true },
-            Coord = { x = -4179.79, y = 1452.58 },
+            LearnSkill = { allAvailable = true },
             Class = "PRIEST",
             MinLevel = 1,
             Race = "Troll",
@@ -4299,7 +4268,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4179.79, y = 1452.58 },
             Class = "PRIEST",
             Race = "Scourge",
             Zone = 1454,
@@ -4541,7 +4509,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4225.09, y = 1933.29 },
             Class = "SHAMAN",
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
             Zone = 1454,
@@ -4549,7 +4516,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 197 },
-            Coord = { x = -4824, y = 2090.54 },
             Class = "WARRIOR",
             MinLevel = 1,
             Race = { "Scourge", "Tauren", "Troll" },
@@ -4558,7 +4524,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 197 },
-            Coord = { x = -4824, y = 2090.54 },
             Class = "PALADIN",
             DontHaveSpell = 197,
             MinLevel = 1,
@@ -4568,14 +4533,12 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4801.42, y = 1980.53 },
             Class = "WARRIOR",
             Zone = 1454,
             _index = 483,
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4607.02, y = 2100.64 },
             Class = "HUNTER",
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
             Zone = 1454,
@@ -4583,7 +4546,6 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 24558 },
-            Coord = { x = -4611.09, y = 2135.15 },
             Class = "HUNTER",
             MinLevel = 24,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },

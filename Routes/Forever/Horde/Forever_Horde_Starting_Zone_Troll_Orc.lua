@@ -325,7 +325,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 6673 },
-            Coord = { x = -4230.31, y = -639.43 },
             Class = "WARRIOR",
             MinLevel = 1,
             Money = { copper = 10, operator = ">=" },
@@ -334,7 +333,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 8017 },
-            Coord = { x = -4203.87, y = -623.92 },
             Class = "SHAMAN",
             MinLevel = 1,
             Money = { copper = 10, operator = ">=" },
@@ -367,7 +365,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 348 },
-            Coord = { x = -4111.87, y = -607 },
             Class = "WARLOCK",
             MinLevel = 1,
             Money = { copper = 10, operator = ">=" },
@@ -667,7 +664,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 53 },
-            Coord = { x = -4144.65, y = -588.67 },
             Class = "ROGUE",
             MinLevel = 4,
             Money = { copper = 400, operator = ">=" },
@@ -697,7 +693,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnProfession = 2575,
-            Coord = { x = -4106, y = -593.4 },
             SkipForPrimaryProfessions = 2,
             Class = { "ROGUE", "WARRIOR" },
             Zone = 1411,
@@ -747,7 +742,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 172 },
-            Coord = { x = -4111.87, y = -607 },
             Class = "WARLOCK",
             MinLevel = 4,
             Money = { copper = 100, operator = ">=" },
@@ -801,7 +795,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 1459 },
-            Coord = { x = -4210.22, y = -625.33 },
             Class = "MAGE",
             MinLevel = 1,
             Money = { copper = 10, operator = ">=" },
@@ -948,7 +941,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 172 },
-            Coord = { x = -4111.87, y = -607 },
             Class = "WARLOCK",
             MinLevel = 4,
             Money = { copper = 100, operator = ">=" },
@@ -957,7 +949,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 8042 },
-            Coord = { x = -4204.4, y = -629.91 },
             Class = "SHAMAN",
             MinLevel = 4,
             Money = { copper = 100, operator = ">=" },
@@ -973,7 +964,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = { x = -4210.22, y = -625.33 },
             Class = "MAGE",
             MinLevel = 4,
             Money = { copper = 100, operator = ">=" },
@@ -982,7 +972,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellIDs = { 1243, 589 } },
-            Coord = { x = -4202.28, y = -617.22 },
             Class = "PRIEST",
             MinLevel = 4,
             Money = { copper = 110, operator = ">=" },
@@ -991,7 +980,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 1243 },
-            Coord = { x = -4202.28, y = -617.22 },
             Class = "PRIEST",
             MinLevel = 1,
             Money = { copper = 10, operator = ">=" },
@@ -1000,7 +988,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 589 },
-            Coord = { x = -4202.28, y = -617.22 },
             Class = "PRIEST",
             MinLevel = 4,
             Money = { copper = 100, operator = ">=" },
@@ -1031,7 +1018,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 1978 },
-            Coord = { x = -4227.66, y = -635.2 },
             Class = "HUNTER",
             MinLevel = 4,
             Money = { copper = 100, operator = ">=" },
@@ -1040,7 +1026,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellIDs = { 100, 772 } },
-            Coord = { x = -4230.31, y = -639.43 },
             Class = "WARRIOR",
             DontHaveSpell = 772,
             MinLevel = 4,
@@ -1050,7 +1035,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 100 },
-            Coord = { x = -4230.31, y = -639.43 },
             Class = "WARRIOR",
             MinLevel = 4,
             Money = { copper = 100, operator = ">=" },
@@ -1643,7 +1627,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnProfession = 7411,
-            Coord = { x = -4960, y = -791.3 },
             SkipForPrimaryProfessions = 2,
             Class = { "HUNTER", "MAGE", "PRIEST", "SHAMAN", "WARLOCK" },
             MinLevel = 5,
@@ -1787,7 +1770,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
-            Coord = { x = -4939.36, y = -838.941 },
             Class = "MAGE",
             MinLevel = 6,
             Zone = 1411,
@@ -1882,7 +1864,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnProfession = 2550,
-            Coord = { x = -4665.4, y = 311.9 },
             MinLevel = 5,
             Zone = 1411,
             _index = 206,
@@ -2009,40 +1990,35 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
             _index = 224,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 3169 },
-            Coord = { x = -4827.27, y = 311.62 },
+            LearnSkill = { allAvailable = true },
             Class = "WARRIOR",
             IsOneOfQuestsUncompleted = { 784 },
             Zone = 1411,
             _index = 225,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 3173 },
-            Coord = { x = -4839.96, y = 307.04 },
+            LearnSkill = { allAvailable = true },
             Class = "SHAMAN",
             IsQuestUncompleted = 784,
             Zone = 1411,
             _index = 226,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 3172 },
-            Coord = { x = -4837.31, y = 356.03 },
+            LearnSkill = { allAvailable = true },
             Class = "WARLOCK",
             IsQuestUncompleted = 784,
             Zone = 1411,
             _index = 227,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 3171 },
-            Coord = { x = -4704.07, y = 275.31 },
+            LearnSkill = { allAvailable = true },
             Class = "HUNTER",
             IsQuestUncompleted = 784,
             Zone = 1411,
             _index = 228,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 3170 },
-            Coord = { x = -4710.94, y = 268.26 },
+            LearnSkill = { allAvailable = true },
             Class = "ROGUE",
             IsQuestUncompleted = 784,
             Zone = 1411,
@@ -2065,8 +2041,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
             _index = 231,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 3706 },
-            Coord = { x = -4831.5, y = 295.05 },
+            LearnSkill = { allAvailable = true },
             Class = "PRIEST",
             IsQuestUncompleted = 5648,
             Zone = 1411,
@@ -2113,7 +2088,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         {
             LearnProfession = 2575,
             Note = { "ALLOW_FIND_ROUGH_STONES_TO_CRAFT_SHARPENING" },
-            Coord = { x = -4701.95, y = 366.96 },
             SkipForPrimaryProfessions = 2,
             Class = { "ROGUE", "WARRIOR" },
             MinLevel = 5,
@@ -2133,7 +2107,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnProfession = 2018,
-            Coord = { x = -4714.64, y = 372.6 },
             SkipForPrimaryProfessions = 2,
             Class = { "ROGUE", "WARRIOR" },
             MinLevel = 5,
@@ -2305,7 +2278,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnProfession = 3273,
-            Coord = { x = -4826.74, y = 330.3 },
             Class = { "ROGUE", "WARRIOR" },
             MinLevel = 5,
             Money = { copper = 100, operator = ">=" },
@@ -2706,43 +2678,37 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
             _index = 307,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 3169 },
-            Coord = { x = -4827.27, y = 311.62 },
+            LearnSkill = { allAvailable = true },
             Class = "WARRIOR",
             Zone = 1411,
             _index = 308,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 3173 },
-            Coord = { x = -4839.96, y = 307.04 },
+            LearnSkill = { allAvailable = true },
             Class = "SHAMAN",
             Zone = 1411,
             _index = 309,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 3172 },
-            Coord = { x = -4837.31, y = 356.03 },
+            LearnSkill = { allAvailable = true },
             Class = "WARLOCK",
             Zone = 1411,
             _index = 310,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 3171 },
-            Coord = { x = -4704.07, y = 275.31 },
+            LearnSkill = { allAvailable = true },
             Class = "HUNTER",
             Zone = 1411,
             _index = 311,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 3170 },
-            Coord = { x = -4710.94, y = 268.26 },
+            LearnSkill = { allAvailable = true },
             Class = "ROGUE",
             Zone = 1411,
             _index = 312,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 3706 },
-            Coord = { x = -4831.5, y = 295.05 },
+            LearnSkill = { allAvailable = true },
             Class = "PRIEST",
             Zone = 1411,
             _index = 313,
@@ -2764,7 +2730,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = { x = -4939.36, y = -838.94 },
             Class = "MAGE",
             MinLevel = 4,
             Zone = 1411,
@@ -2772,7 +2737,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
-            Coord = { x = -4939.36, y = -838.94 },
             Class = "MAGE",
             MinLevel = 6,
             Zone = 1411,
@@ -2780,15 +2744,13 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 118 },
-            Coord = { x = -4939.36, y = -838.94 },
             Class = "MAGE",
             MinLevel = 8,
             Zone = 1411,
             _index = 318,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 5880 },
-            Coord = { x = -4939.36, y = -838.94 },
+            LearnSkill = { allAvailable = true },
             Class = "MAGE",
             Zone = 1411,
             _index = 319,
@@ -3159,9 +3121,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
             _index = 365,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 3171 },
-            Note = { "GET_INSIDE" },
-            Coord = { x = -4704.07, y = 275.31 },
+            LearnSkill = { allAvailable = true },
             Class = "HUNTER",
             MinLevel = 1,
             Zone = 1411,
@@ -3735,7 +3695,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 24547 },
-            Coord = { x = -4611.09, y = 2135.15 },
             Class = "HUNTER",
             MinLevel = 10,
             Zone = 1454,
@@ -4083,7 +4042,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellIDs = { 100, 772 } },
-            Coord = { x = -4827.27, y = 311.62 },
             Class = "WARRIOR",
             MinLevel = 4,
             Zone = 1411,
@@ -4091,7 +4049,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellIDs = { 3127, 6343 } },
-            Coord = { x = -4827.27, y = 311.62 },
             Class = "WARRIOR",
             MinLevel = 6,
             Zone = 1411,
@@ -4099,7 +4056,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 284 },
-            Coord = { x = -4827.27, y = 311.62 },
             Class = "WARRIOR",
             MinLevel = 8,
             Zone = 1411,
@@ -4107,7 +4063,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 6546 },
-            Coord = { x = -4827.27, y = 311.62 },
             Class = "WARRIOR",
             MinLevel = 10,
             Zone = 1411,
@@ -4135,7 +4090,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 8042 },
-            Coord = { x = -4839.96, y = 307.04 },
             Class = "SHAMAN",
             MinLevel = 4,
             Zone = 1411,
@@ -4143,7 +4097,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 332 },
-            Coord = { x = -4839.96, y = 307.04 },
             Class = "SHAMAN",
             MinLevel = 6,
             Zone = 1411,
@@ -4151,7 +4104,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 8044 },
-            Coord = { x = -4839.96, y = 307.04 },
             Class = "SHAMAN",
             MinLevel = 8,
             Zone = 1411,
@@ -4159,7 +4111,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 8050 },
-            Coord = { x = -4839.96, y = 307.04 },
             Class = "SHAMAN",
             MinLevel = 10,
             Zone = 1411,
@@ -4167,7 +4118,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 172 },
-            Coord = { x = -4837.31, y = 356.03 },
             Class = "WARLOCK",
             MinLevel = 4,
             Zone = 1411,
@@ -4175,7 +4125,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellIDs = { 695, 1454 } },
-            Coord = { x = -4837.31, y = 356.03 },
             Class = "WARLOCK",
             MinLevel = 6,
             Zone = 1411,
@@ -4183,7 +4132,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 1120 },
-            Coord = { x = -4837.31, y = 356.03 },
             Class = "WARLOCK",
             MinLevel = 10,
             Zone = 1411,
@@ -4240,8 +4188,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
             _index = 491,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 3706 },
-            Coord = { x = -4831.5, y = 295.05 },
+            LearnSkill = { allAvailable = true },
             Class = "PRIEST",
             MinLevel = 1,
             Zone = 1411,
@@ -4249,7 +4196,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 1978 },
-            Coord = { x = -4704.07, y = 275.31 },
             Class = "HUNTER",
             MinLevel = 4,
             Zone = 1411,
@@ -4257,7 +4203,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellIDs = { 3044, 1130 } },
-            Coord = { x = -4704.07, y = 275.31 },
             Class = "HUNTER",
             MinLevel = 6,
             Zone = 1411,
@@ -4265,7 +4210,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 5116 },
-            Coord = { x = -4704.07, y = 275.31 },
             Class = "HUNTER",
             MinLevel = 8,
             Zone = 1411,
@@ -4273,8 +4217,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 13549 },
-            Note = { "GET_INSIDE" },
-            Coord = { x = -4704.07, y = 275.31 },
             Class = "HUNTER",
             MinLevel = 10,
             Zone = 1411,
@@ -4282,7 +4224,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 53 },
-            Coord = { x = -4710.94, y = 268.26 },
             Class = "ROGUE",
             MinLevel = 4,
             Zone = 1411,
@@ -4290,7 +4231,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellIDs = { 1757, 1776 } },
-            Coord = { x = -4710.94, y = 268.26 },
             Class = "ROGUE",
             MinLevel = 6,
             Zone = 1411,
@@ -4298,7 +4238,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 6760 },
-            Coord = { x = -4710.94, y = 268.26 },
             Class = "ROGUE",
             MinLevel = 8,
             Zone = 1411,
@@ -4306,7 +4245,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 674 },
-            Coord = { x = -4710.94, y = 268.26 },
             Class = "ROGUE",
             MinLevel = 10,
             Zone = 1411,
@@ -5092,8 +5030,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
             _index = 587,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 6018 },
-            Coord = { x = -4179.79, y = 1452.58 },
+            LearnSkill = { allAvailable = true },
             Class = "PRIEST",
             MinLevel = 1,
             Zone = 1454,
@@ -5254,7 +5191,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 1978 },
-            Coord = { x = -4607.02, y = 2100.64 },
             Class = "HUNTER",
             MinLevel = 4,
             Zone = 1454,
@@ -5262,7 +5198,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellIDs = { 1130, 3044 } },
-            Coord = { x = -4607.02, y = 2100.64 },
             Class = "HUNTER",
             MinLevel = 6,
             Zone = 1454,
@@ -5270,7 +5205,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 5116 },
-            Coord = { x = -4607.02, y = 2100.64 },
             Class = "HUNTER",
             MinLevel = 8,
             Zone = 1454,
@@ -5278,7 +5212,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 13549 },
-            Coord = { x = -4607.02, y = 2100.64 },
             Class = "HUNTER",
             MinLevel = 10,
             Zone = 1454,
@@ -5286,7 +5219,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 14281 },
-            Coord = { x = -4607.02, y = 2100.64 },
             Class = "HUNTER",
             MinLevel = 12,
             Zone = 1454,
@@ -5294,7 +5226,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 24556 },
-            Coord = { x = -4611.09, y = 2135.15 },
             Class = "HUNTER",
             MinLevel = 12,
             Zone = 1454,
@@ -5364,7 +5295,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 8042 },
-            Coord = { x = -4225.09, y = 1933.29 },
             Class = "SHAMAN",
             MinLevel = 4,
             Zone = 1454,
@@ -5372,7 +5302,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 332 },
-            Coord = { x = -4225.09, y = 1933.29 },
             Class = "SHAMAN",
             MinLevel = 6,
             Zone = 1454,
@@ -5380,7 +5309,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 8044 },
-            Coord = { x = -4225.09, y = 1933.29 },
             Class = "SHAMAN",
             MinLevel = 8,
             Zone = 1454,
@@ -5388,7 +5316,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 8050 },
-            Coord = { x = -4225.09, y = 1933.29 },
             Class = "SHAMAN",
             MinLevel = 10,
             Zone = 1454,
@@ -5449,7 +5376,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 172 },
-            Coord = { x = -4362.13, y = 1834.51 },
             Class = "WARLOCK",
             MinLevel = 4,
             Zone = 1454,
@@ -5457,7 +5383,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellIDs = { 695, 1454 } },
-            Coord = { x = -4362.13, y = 1834.51 },
             Class = "WARLOCK",
             MinLevel = 6,
             Zone = 1454,
@@ -5465,7 +5390,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             LearnSkill = { spellID = 1120 },
-            Coord = { x = -4362.13, y = 1834.51 },
             Class = "WARLOCK",
             MinLevel = 10,
             Zone = 1454,

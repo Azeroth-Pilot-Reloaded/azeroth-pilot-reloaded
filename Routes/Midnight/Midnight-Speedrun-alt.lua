@@ -738,7 +738,6 @@ APR.RouteQuestStepList["2393-Midnight-Speedrun-alt"] = {
         {
             LearnProfession = 471012,
             _comment = "Leatherworking",
-            Coord = { x = -4545.9, y = 8729.9 },
             HasSpell = 264577,
             SkipForLvl = "MidnightDelves",
             Zone = 2395,
@@ -747,7 +746,6 @@ APR.RouteQuestStepList["2393-Midnight-Speedrun-alt"] = {
         {
             LearnProfession = 471014,
             _comment = "Skinning",
-            Coord = { x = -4548.1, y = 8733.2 },
             HasSpell = 194174,
             SkipForLvl = "MidnightDelves",
             Zone = 2395,
@@ -775,7 +773,6 @@ APR.RouteQuestStepList["2393-Midnight-Speedrun-alt"] = {
         {
             LearnProfession = 471007,
             _comment = "Engineering",
-            Coord = { x = -4557.1, y = 8761 },
             HasSpell = 264475,
             SkipForLvl = "MidnightDelves",
             Zone = 2395,
@@ -784,7 +781,6 @@ APR.RouteQuestStepList["2393-Midnight-Speedrun-alt"] = {
         {
             LearnProfession = 471013,
             _comment = "Mining",
-            Coord = { x = -4531.1, y = 8784.1 },
             HasSpell = 2575,
             SkipForLvl = "MidnightDelves",
             Zone = 2395,
@@ -812,7 +808,6 @@ APR.RouteQuestStepList["2393-Midnight-Speedrun-alt"] = {
         {
             LearnProfession = 471004,
             _comment = "Blacksmithing",
-            Coord = { x = -4560.4, y = 8804.3 },
             HasSpell = 264434,
             SkipForLvl = "MidnightDelves",
             Zone = 2395,
@@ -840,7 +835,6 @@ APR.RouteQuestStepList["2393-Midnight-Speedrun-alt"] = {
         {
             LearnProfession = 471010,
             _comment = "Inscription",
-            Coord = { x = -4652, y = 8807.3 },
             HasSpell = 264494,
             SkipForLvl = "MidnightDelves",
             Zone = 2395,
@@ -868,7 +862,6 @@ APR.RouteQuestStepList["2393-Midnight-Speedrun-alt"] = {
         {
             LearnProfession = 471003,
             _comment = "Alchemy",
-            Coord = { x = -4655.5, y = 8800.6 },
             HasSpell = 264211,
             SkipForLvl = "MidnightDelves",
             Zone = 2395,
@@ -877,7 +870,6 @@ APR.RouteQuestStepList["2393-Midnight-Speedrun-alt"] = {
         {
             LearnProfession = 471009,
             _comment = "Herbalism",
-            Coord = { x = -4690.8, y = 8811.1 },
             HasSpell = 265819,
             SkipForLvl = "MidnightDelves",
             Zone = 2395,
@@ -886,7 +878,6 @@ APR.RouteQuestStepList["2393-Midnight-Speedrun-alt"] = {
         {
             LearnProfession = 471006,
             _comment = "Enchanting",
-            Coord = { x = -4682.3, y = 8765.4 },
             HasSpell = 264455,
             SkipForLvl = "MidnightDelves",
             Zone = 2395,
@@ -914,7 +905,6 @@ APR.RouteQuestStepList["2393-Midnight-Speedrun-alt"] = {
         {
             LearnProfession = 471011,
             _comment = "Jewelcrafting",
-            Coord = { x = -4687.4, y = 8742 },
             HasSpell = 264532,
             SkipForLvl = "MidnightDelves",
             Zone = 2395,
@@ -942,7 +932,6 @@ APR.RouteQuestStepList["2393-Midnight-Speedrun-alt"] = {
         {
             LearnProfession = 471015,
             _comment = "Tailoring",
-            Coord = { x = -4687.8, y = 8762.7 },
             HasSpell = 264616,
             SkipForLvl = "MidnightDelves",
             Zone = 2395,
@@ -951,7 +940,6 @@ APR.RouteQuestStepList["2393-Midnight-Speedrun-alt"] = {
         {
             LearnProfession = 471008,
             _comment = "Fishing",
-            Coord = { x = -4593.4, y = 8643.6 },
             HasSpell = 131474,
             SkipForLvl = "MidnightDelves",
             Zone = 2395,

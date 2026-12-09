@@ -188,9 +188,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 6673 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.66, 24.13),
-            GossipOptionIDs = { 136813, 1 },
-            RaidIcon = { { npcID = 251964 } },
             Class = "WARRIOR",
             DontHaveSpell = 5242,
             IsQuestUncompleted = 94414,
@@ -389,9 +386,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1126 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 41.653, 23.337),
-            GossipOptionIDs = { 136805 },
-            RaidIcon = { { npcID = 251373 } },
             Class = "DRUID",
             IsQuestUncompleted = 92464,
             MinLevel = 1,
@@ -410,9 +404,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1459 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 41.55, 23.67),
-            GossipOptionIDs = { 136807, 1 },
-            RaidIcon = { { npcID = 251379 } },
             Class = "MAGE",
             Faction = "Alliance",
             IsQuestUncompleted = 92464,
@@ -451,9 +442,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 8017 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 42.79, 23.57),
-            GossipOptionIDs = { 136811 },
-            RaidIcon = { { npcID = 251374 } },
             Class = "SHAMAN",
             Faction = "Horde",
             IsQuestUncompleted = 92464,
@@ -976,9 +964,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 100, 772 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.66, 24.14),
-            GossipOptionIDs = { 136813, 1 },
-            RaidIcon = { { npcID = 251964 } },
             Class = "WARRIOR",
             DontHaveSpell = { 6178, 6546 },
             IsQuestUncompleted = 92532,
@@ -1014,9 +999,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 100, 772 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.66, 24.14),
-            GossipOptionIDs = { 136813, 1 },
-            RaidIcon = { { npcID = 251964 } },
             Class = "WARRIOR",
             DontHaveSpell = { 6178, 6546 },
             IsQuestUncompleted = 92532,
@@ -1035,9 +1017,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 13163, 1978 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 42.467, 23.731),
-            GossipOptionIDs = { 136808 },
-            RaidIcon = { { npcID = 251376 } },
             Class = "HUNTER",
             IsQuestUncompleted = 92469,
             MinLevel = 4,
@@ -1069,9 +1048,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 8921, 774 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 41.653, 23.337),
-            GossipOptionIDs = { 136805 },
-            RaidIcon = { { npcID = 251373 } },
             Class = "DRUID",
             IsQuestUncompleted = 92471,
             MinLevel = 4,
@@ -1106,9 +1082,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 8042 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 42.788, 23.566),
-            GossipOptionIDs = { 136811 },
-            RaidIcon = { { npcID = 251374 } },
             Class = "SHAMAN",
             Faction = "Horde",
             IsQuestUncompleted = 92598,
@@ -1128,9 +1101,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 41.55, 23.67),
-            GossipOptionIDs = { 136807, 1 },
-            RaidIcon = { { npcID = 251379 } },
             Class = "MAGE",
             Faction = "Alliance",
             IsQuestUncompleted = 92471,
@@ -1553,8 +1523,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.87),
-            RaidIcon = { { npcID = 251379 } },
             Class = "MAGE",
             IsQuestUncompleted = 92596,
             MinLevel = 4,
@@ -1563,9 +1531,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.87),
-            GossipOptionIDs = { 136807, 1 },
-            RaidIcon = { { npcID = 251379 } },
             Class = "MAGE",
             Faction = "Alliance",
             IsQuestUncompleted = 92596,
@@ -1576,9 +1541,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.87),
-            GossipOptionIDs = { 136807, 1 },
-            RaidIcon = { { npcID = 251379 } },
             Class = "MAGE",
             Faction = "Alliance",
             IsQuestUncompleted = 92596,
@@ -1670,9 +1632,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.454, 44.872),
-            GossipOptionIDs = { 136811 },
-            RaidIcon = { { npcID = 254082 } },
             Class = "SHAMAN",
             Faction = "Horde",
             IsQuestUncompleted = 92514,
@@ -1708,9 +1667,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1757, 1776 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.16, 43.26),
-            GossipOptionIDs = { 136810 },
-            RaidIcon = { { npcID = 254087 } },
             AnyOf = { { IsQuestUncompleted = 92514, Faction = "Horde" }, { IsQuestUncompleted = 93461, Faction = "Alliance" } },
             Class = "ROGUE",
             DontHaveSpell = 1777,
@@ -1721,9 +1677,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1757 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.16, 43.26),
-            GossipOptionIDs = { 136810 },
-            RaidIcon = { { npcID = 254087 } },
             AnyOf = { { IsQuestUncompleted = 92514, Faction = "Horde" }, { IsQuestUncompleted = 93461, Faction = "Alliance" } },
             Class = "ROGUE",
             MinLevel = 6,
@@ -1749,9 +1702,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 3127 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 44.95, 45.1),
-            GossipOptionIDs = { 136813 },
-            RaidIcon = { { npcID = 254088 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 93461 }, { Faction = "Horde", IsQuestUncompleted = 92514 } },
             Class = "WARRIOR",
             MinLevel = 6,
@@ -1785,8 +1735,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1978, 13163 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.263, 44.236),
-            RaidIcon = { { npcID = 254084 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 93461 }, { Faction = "Horde", IsQuestUncompleted = 92514 } },
             Class = "HUNTER",
             MinLevel = 4,
@@ -1795,9 +1743,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 3044, 1130 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.263, 44.236),
-            GossipOptionIDs = { 136808 },
-            RaidIcon = { { npcID = 254084 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 93461 }, { Faction = "Horde", IsQuestUncompleted = 92514 } },
             Class = "HUNTER",
             MinLevel = 6,
@@ -1831,8 +1776,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 774, 8921 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.154, 44.217),
-            RaidIcon = { { npcID = 254081 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 93461 }, { Faction = "Horde", IsQuestUncompleted = 92514 } },
             Class = "DRUID",
             MinLevel = 4,
@@ -1841,9 +1784,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 467, 5177 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.154, 44.217),
-            GossipOptionIDs = { 136805 },
-            RaidIcon = { { npcID = 254081 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 93461 }, { Faction = "Horde", IsQuestUncompleted = 92514 } },
             Class = "DRUID",
             MinLevel = 6,
@@ -1885,9 +1825,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 3044, 1130 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.263, 44.236),
-            GossipOptionIDs = { 136808 },
-            RaidIcon = { { npcID = 254084 } },
             Class = "HUNTER",
             IsQuestUncompleted = 92553,
             MinLevel = 6,
@@ -1897,9 +1834,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 467, 5177 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.154, 44.217),
-            GossipOptionIDs = { 136805 },
-            RaidIcon = { { npcID = 254081 } },
             Class = "DRUID",
             IsQuestUncompleted = 92553,
             MinLevel = 6,
@@ -2038,8 +1972,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnProfession = 2550,
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.851, 43.848),
-            RaidIcon = { { npcID = 251905 } },
             IsQuestCompleted = 92553,
             ItemCount = { itemID = 6889, count = 1, operator = ">=" },
             MinLevel = 5,
@@ -2131,9 +2063,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1757, 1776 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.16, 43.26),
-            GossipOptionIDs = { 136810 },
-            RaidIcon = { { npcID = 254087 } },
             Class = "ROGUE",
             DontHaveSpell = 1777,
             IsQuestUncompleted = 92553,
@@ -2144,9 +2073,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1757 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.16, 43.26),
-            GossipOptionIDs = { 136810 },
-            RaidIcon = { { npcID = 254087 } },
             Class = "ROGUE",
             IsQuestUncompleted = 92553,
             MinLevel = 6,
@@ -2322,9 +2248,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnProfession = 2550,
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.85, 43.84),
-            GossipOptionIDs = { 137551 },
-            RaidIcon = { { npcID = 251905 } },
             IsQuestUncompleted = 92553,
             MinLevel = 5,
             Zone = 2521,
@@ -2450,8 +2373,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.87),
-            RaidIcon = { { npcID = 251379 } },
             Class = "MAGE",
             IsQuestUncompleted = 93319,
             MinLevel = 4,
@@ -2460,9 +2381,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136, 1296017 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.87),
-            GossipOptionIDs = { 136807, 1 },
-            RaidIcon = { { npcID = 251379 } },
             Class = "MAGE",
             Faction = "Alliance",
             IsQuestUncompleted = 93319,
@@ -2473,8 +2391,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.454, 44.872),
-            RaidIcon = { { npcID = 254082 } },
             Class = "SHAMAN",
             Faction = "Horde",
             IsQuestUncompleted = 93319,
@@ -2485,9 +2401,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1757, 1776 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.16, 43.26),
-            GossipOptionIDs = { 136810 },
-            RaidIcon = { { npcID = 254087 } },
             Class = "ROGUE",
             DontHaveSpell = 1777,
             IsQuestUncompleted = 93319,
@@ -2498,9 +2411,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1757 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.16, 43.26),
-            GossipOptionIDs = { 136810 },
-            RaidIcon = { { npcID = 254087 } },
             Class = "ROGUE",
             IsQuestUncompleted = 93319,
             MinLevel = 6,
@@ -2510,9 +2420,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 3127 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 44.95, 45.1),
-            GossipOptionIDs = { 136813 },
-            RaidIcon = { { npcID = 254088 } },
             Class = "WARRIOR",
             IsQuestUncompleted = 93319,
             MinLevel = 6,
@@ -2522,8 +2429,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1978, 13163 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.263, 44.236),
-            RaidIcon = { { npcID = 254084 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 96638 }, { Faction = "Horde", IsQuestUncompleted = 94411 } },
             Class = "HUNTER",
             MinLevel = 4,
@@ -2532,9 +2437,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 3044, 1130 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.263, 44.236),
-            GossipOptionIDs = { 136808 },
-            RaidIcon = { { npcID = 254084 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 96638 }, { Faction = "Horde", IsQuestUncompleted = 94411 } },
             Class = "HUNTER",
             MinLevel = 6,
@@ -2544,8 +2446,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 774, 8921 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.154, 44.217),
-            RaidIcon = { { npcID = 254081 } },
             Class = "DRUID",
             IsQuestUncompleted = 93319,
             MinLevel = 4,
@@ -2554,9 +2454,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 467, 5177 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.154, 44.217),
-            GossipOptionIDs = { 136805 },
-            RaidIcon = { { npcID = 254081 } },
             Class = "DRUID",
             IsQuestUncompleted = 93319,
             MinLevel = 6,
@@ -2566,8 +2463,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnProfession = 2018,
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 44.89, 44.36),
-            RaidIcon = { { npcID = 251913 } },
             SkipForPrimaryProfessions = 2,
             Class = { "ROGUE", "SHAMAN", "WARRIOR" },
             IsQuestUncompleted = 93319,
@@ -2671,9 +2566,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnProfession = 3273,
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.073, 46.306),
-            GossipOptionIDs = { 137555 },
-            RaidIcon = { { npcID = 257018 } },
             ClassNot = { "ROGUE", "WARRIOR" },
             IsQuestUncompleted = 96638,
             ItemCount = { itemID = 2589, count = 5, operator = ">=" },
@@ -2684,9 +2576,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnProfession = 3273,
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.073, 46.306),
-            GossipOptionIDs = { 137555 },
-            RaidIcon = { { npcID = 257018 } },
             Class = { "ROGUE", "WARRIOR" },
             IsQuestUncompleted = 96638,
             MinLevel = 5,
@@ -3222,9 +3111,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 284, 1715 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 44.95, 45.1),
-            GossipOptionIDs = { 136813 },
-            RaidIcon = { { npcID = 254088 } },
             Class = "WARRIOR",
             DontHaveSpell = { 8198, 7372 },
             IsQuestUncompleted = 93318,
@@ -3235,9 +3121,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 6343 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 44.95, 45.1),
-            GossipOptionIDs = { 136813 },
-            RaidIcon = { { npcID = 254088 } },
             Class = "WARRIOR",
             DontHaveSpell = { 8198, 7372 },
             IsQuestUncompleted = 93318,
@@ -3255,8 +3138,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 774, 8921 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.153, 44.225),
-            RaidIcon = { { npcID = 254081 } },
             Class = "DRUID",
             IsQuestUncompleted = 92517,
             MinLevel = 4,
@@ -3265,8 +3146,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 467, 5177 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.153, 44.225),
-            RaidIcon = { { npcID = 254081 } },
             Class = "DRUID",
             IsQuestUncompleted = 92517,
             MinLevel = 6,
@@ -3275,9 +3154,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 339, 5186 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.153, 44.225),
-            GossipOptionIDs = { 136805 },
-            RaidIcon = { { npcID = 254081 } },
             Class = "DRUID",
             IsQuestUncompleted = 92517,
             MinLevel = 8,
@@ -3287,8 +3163,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1978, 13163 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.263, 44.236),
-            RaidIcon = { { npcID = 254084 } },
             Class = "HUNTER",
             IsQuestUncompleted = 92517,
             MinLevel = 4,
@@ -3297,8 +3171,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1130, 3044 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.263, 44.236),
-            RaidIcon = { { npcID = 254084 } },
             Class = "HUNTER",
             IsQuestUncompleted = 92517,
             MinLevel = 6,
@@ -3307,9 +3179,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 5116, 3127, 14260 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.263, 44.236),
-            GossipOptionIDs = { 136808 },
-            RaidIcon = { { npcID = 254084 } },
             Class = "HUNTER",
             IsQuestUncompleted = 92517,
             MinLevel = 8,
@@ -3405,8 +3274,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.454, 44.872),
-            RaidIcon = { { npcID = 254082 } },
             Class = "SHAMAN",
             Faction = "Horde",
             IsQuestUncompleted = 97967,
@@ -3446,8 +3313,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.86),
-            RaidIcon = { { npcID = 254086 } },
             Class = "MAGE",
             IsQuestUncompleted = 94413,
             MinLevel = 4,
@@ -3456,8 +3321,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136, 1296017 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.86),
-            RaidIcon = { { npcID = 254086 } },
             Class = "MAGE",
             IsQuestUncompleted = 94413,
             MinLevel = 6,
@@ -3466,9 +3329,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 5143, 205, 118 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.86),
-            GossipOptionIDs = { 136807 },
-            RaidIcon = { { npcID = 254086 } },
             Class = "MAGE",
             Faction = "Alliance",
             IsQuestUncompleted = 94413,
@@ -3479,9 +3339,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 5143 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.1, 45.86),
-            GossipOptionIDs = { 136807 },
-            RaidIcon = { { npcID = 254086 } },
             Class = "MAGE",
             Faction = "Alliance",
             IsQuestUncompleted = 94413,
@@ -3645,8 +3502,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1757 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.15, 43.27),
-            RaidIcon = { { npcID = 254087 } },
             Class = "ROGUE",
             MinLevel = 6,
             Zone = 2521,
@@ -3654,8 +3509,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1776 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.15, 43.27),
-            RaidIcon = { { npcID = 254087 } },
             Class = "ROGUE",
             DontHaveSpell = 1777,
             MinLevel = 6,
@@ -3665,9 +3518,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         {
             LearnSkill = { spellIDs = { 5277, 6760 } },
             Fillers = { [92553] = { 2, 1 }, [92515] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.15, 43.27),
-            GossipOptionIDs = { 136810 },
-            RaidIcon = { { npcID = 254087 } },
             Class = "ROGUE",
             MinLevel = 8,
             Money = { copper = 400, operator = ">=" },
@@ -5462,8 +5312,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 58.313, 78.499),
-            RaidIcon = { { npcID = 252382 } },
             Class = "SHAMAN",
             Faction = "Horde",
             IsQuestUncompleted = 97243,
@@ -6048,8 +5896,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 3127 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.89, 72.87),
-            RaidIcon = { { npcID = 252377 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 92850 }, { Faction = "Horde", IsQuestUncompleted = 93159 } },
             Class = "WARRIOR",
             MinLevel = 6,
@@ -6059,8 +5905,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         {
             LearnSkill = { spellIDs = { 6546, 2687 } },
             Fillers = { [93949] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.89, 72.87),
-            GossipOptionIDs = { 136813 },
             RaidIcon = { { npcID = 252377, questID = 93949, objectiveIndex = 1 } },
             Class = "WARRIOR",
             Faction = "Alliance",
@@ -6072,9 +5916,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 6546, 2687 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.89, 72.87),
-            GossipOptionIDs = { 136813 },
-            RaidIcon = { { npcID = 252377 } },
             Class = "WARRIOR",
             Faction = "Horde",
             IsQuestUncompleted = 93159,
@@ -6165,8 +6006,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 774, 8921 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 63.983, 75.093),
-            RaidIcon = { { npcID = 252359 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 92850 }, { Faction = "Horde", IsQuestUncompleted = 94006 } },
             Class = "DRUID",
             MinLevel = 4,
@@ -6175,8 +6014,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 467, 5177 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 63.983, 75.093),
-            RaidIcon = { { npcID = 252359 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 92850 }, { Faction = "Horde", IsQuestUncompleted = 94006 } },
             Class = "DRUID",
             MinLevel = 6,
@@ -6185,8 +6022,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 339, 5186 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 63.983, 75.093),
-            RaidIcon = { { npcID = 252359 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 92850 }, { Faction = "Horde", IsQuestUncompleted = 94006 } },
             Class = "DRUID",
             MinLevel = 8,
@@ -6196,8 +6031,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         {
             LearnSkill = { spellIDs = { 16689, 1058, 5232, 8924 } },
             Fillers = { [93949] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 63.983, 75.093),
-            GossipOptionIDs = { 140781 },
             RaidIcon = { { npcID = 252359, questID = 93949, objectiveIndex = 1 } },
             Class = "DRUID",
             Faction = "Alliance",
@@ -6209,9 +6042,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 16689, 1058, 5232, 8924 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 63.983, 75.093),
-            GossipOptionIDs = { 140781 },
-            RaidIcon = { { npcID = 252359 } },
             Class = "DRUID",
             Faction = "Horde",
             IsQuestUncompleted = 94006,
@@ -6237,8 +6067,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1757 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.9, 72.48),
-            RaidIcon = { { npcID = 252379 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 92850 }, { Faction = "Horde", IsQuestUncompleted = 93159 } },
             Class = "ROGUE",
             DontHaveSpell = { 8696, 6774, 2070 },
@@ -6248,8 +6076,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1776 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.9, 72.48),
-            RaidIcon = { { npcID = 252379 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 92850 }, { Faction = "Horde", IsQuestUncompleted = 93159 } },
             Class = "ROGUE",
             DontHaveSpell = { 8696, 6774, 2070, 1777 },
@@ -6259,8 +6085,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 5277, 6760 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.9, 72.48),
-            RaidIcon = { { npcID = 252379 } },
             AnyOf = { { IsQuestUncompleted = 92850, Faction = "Alliance" }, { IsQuestUncompleted = 93159, Faction = "Horde" } },
             Class = "ROGUE",
             DontHaveSpell = { 8696, 6774, 2070 },
@@ -6271,8 +6095,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         {
             LearnSkill = { spellIDs = { 674, 6770, 5171, 2983 } },
             Fillers = { [93949] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.9, 72.48),
-            GossipOptionIDs = { 136810 },
             RaidIcon = { { npcID = 252379, questID = 93949, objectiveIndex = 1 } },
             Class = "ROGUE",
             DontHaveSpell = { 8696, 6774, 2070 },
@@ -6298,9 +6120,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 674, 6770, 5171, 2983 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.9, 72.48),
-            GossipOptionIDs = { 136810 },
-            RaidIcon = { { npcID = 252379 } },
             Class = "ROGUE",
             DontHaveSpell = { 8696, 6774, 2070 },
             Faction = "Horde",
@@ -6312,8 +6131,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1978, 13163 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.571, 72.639),
-            RaidIcon = { { npcID = 252389 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 92850 }, { Faction = "Horde", IsQuestUncompleted = 94978 } },
             Class = "HUNTER",
             MinLevel = 4,
@@ -6322,8 +6139,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1130, 3044 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.571, 72.639),
-            RaidIcon = { { npcID = 252389 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 92850 }, { Faction = "Horde", IsQuestUncompleted = 94978 } },
             Class = "HUNTER",
             MinLevel = 6,
@@ -6332,8 +6147,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 3127, 5116, 14260 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.571, 72.639),
-            RaidIcon = { { npcID = 252389 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 92850 }, { Faction = "Horde", IsQuestUncompleted = 94978 } },
             Class = "HUNTER",
             MinLevel = 8,
@@ -6343,8 +6156,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         {
             LearnSkill = { spellIDs = { 13165, 13549 } },
             Fillers = { [93949] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.571, 72.639),
-            GossipOptionIDs = { 136808 },
             RaidIcon = { { npcID = 252389, questID = 93949, objectiveIndex = 1 } },
             Class = "HUNTER",
             Faction = "Alliance",
@@ -6356,9 +6167,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 13165, 13549 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.571, 72.639),
-            GossipOptionIDs = { 136808 },
-            RaidIcon = { { npcID = 252389 } },
             Class = "HUNTER",
             Faction = "Horde",
             IsQuestUncompleted = 94978,
@@ -6425,8 +6233,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            RaidIcon = { { npcID = 252373 } },
             Class = "MAGE",
             IsQuestUncompleted = 92850,
             MinLevel = 4,
@@ -6435,8 +6241,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136, 1296017 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            RaidIcon = { { npcID = 252373 } },
             Class = "MAGE",
             IsQuestUncompleted = 92850,
             MinLevel = 6,
@@ -6445,8 +6249,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 118, 205, 5143 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            RaidIcon = { { npcID = 252373 } },
             Class = "MAGE",
             IsQuestUncompleted = 92850,
             MinLevel = 8,
@@ -6456,8 +6258,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         {
             LearnSkill = { spellIDs = { 168, 122, 5504, 5505 } },
             Fillers = { [93949] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            GossipOptionIDs = { 136807 },
             RaidIcon = { { npcID = 252373, questID = 93949, objectiveIndex = 1 } },
             Class = "MAGE",
             Faction = "Alliance",
@@ -6660,9 +6460,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 4195, 24547 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.605, 72.527),
-            GossipOptionIDs = { 97876 },
-            RaidIcon = { { npcID = 254411 } },
             Class = "HUNTER",
             Faction = "Horde",
             IsQuestUncompleted = 98512,
@@ -6686,7 +6483,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         {
             LearnSkill = { spellID = 2981 },
             Note = { "FIGHT_PET_LEARN_ABILITIES" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 53.799, 72.161),
             Range = 35,
             RaidIcon = { { npcID = 254588 } },
             Class = "HUNTER",
@@ -6943,9 +6739,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 4195, 24547 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.605, 72.527),
-            GossipOptionIDs = { 97876 },
-            RaidIcon = { { npcID = 254411 } },
             Class = "HUNTER",
             Faction = "Alliance",
             IsQuestUncompleted = 92840,
@@ -8839,8 +8632,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 3127 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.89, 72.87),
-            RaidIcon = { { npcID = 252377 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 94491 }, { Faction = "Horde", IsQuestUncompleted = 94896 } },
             Class = "WARRIOR",
             DontHaveSpell = { 6574, 6190 },
@@ -8850,8 +8641,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 2687, 6546 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.89, 72.87),
-            RaidIcon = { { npcID = 252377 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 94491 }, { Faction = "Horde", IsQuestUncompleted = 94896 } },
             Class = "WARRIOR",
             DontHaveSpell = { 6574, 6190 },
@@ -8873,8 +8662,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1757 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.91, 72.48),
-            RaidIcon = { { npcID = 252379 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 94491 }, { Faction = "Horde", IsQuestUncompleted = 94896 } },
             Class = "ROGUE",
             MinLevel = 6,
@@ -8883,8 +8670,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1776 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.91, 72.48),
-            RaidIcon = { { npcID = 252379 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 94491 }, { Faction = "Horde", IsQuestUncompleted = 94896 } },
             Class = "ROGUE",
             DontHaveSpell = 1777,
@@ -8894,8 +8679,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 5277, 6760 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.91, 72.48),
-            RaidIcon = { { npcID = 252379 } },
             AnyOf = { { IsQuestUncompleted = 94491, Faction = "Alliance" }, { IsQuestUncompleted = 94896, Faction = "Horde" } },
             Class = "ROGUE",
             MinLevel = 8,
@@ -8904,8 +8687,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 674, 2983, 5171, 6770 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.91, 72.48),
-            RaidIcon = { { npcID = 252379 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 94491 }, { Faction = "Horde", IsQuestUncompleted = 94896 } },
             Class = "ROGUE",
             DontHaveSpell = { 8696, 6774, 2070 },
@@ -8915,9 +8696,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1766, 3127 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.91, 72.48),
-            GossipOptionIDs = { 136810 },
-            RaidIcon = { { npcID = 252379 } },
             Class = "ROGUE",
             Faction = "Alliance",
             IsQuestUncompleted = 94491,
@@ -8928,8 +8706,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1978, 13163 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.571, 72.639),
-            RaidIcon = { { npcID = 252389 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 94491 }, { Faction = "Horde", IsQuestUncompleted = 94896 } },
             Class = "HUNTER",
             MinLevel = 4,
@@ -8938,8 +8714,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1130, 3044 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.571, 72.639),
-            RaidIcon = { { npcID = 252389 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 94491 }, { Faction = "Horde", IsQuestUncompleted = 94896 } },
             Class = "HUNTER",
             MinLevel = 6,
@@ -8948,8 +8722,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 3127, 5116, 14260 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.571, 72.639),
-            RaidIcon = { { npcID = 252389 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 94491 }, { Faction = "Horde", IsQuestUncompleted = 94896 } },
             Class = "HUNTER",
             MinLevel = 8,
@@ -8958,8 +8730,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 13165, 13549 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.571, 72.639),
-            RaidIcon = { { npcID = 252389 } },
             AnyOf = { { Faction = "Alliance", IsQuestUncompleted = 94491 }, { Faction = "Horde", IsQuestUncompleted = 94896 } },
             Class = "HUNTER",
             MinLevel = 10,
@@ -8968,8 +8738,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 14281 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.571, 72.639),
-            RaidIcon = { { npcID = 252389 } },
             Class = "HUNTER",
             Faction = "Alliance",
             IsQuestUncompleted = 94491,
@@ -8980,9 +8748,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 5242, 7384, 72 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.89, 72.87),
-            GossipOptionIDs = { 136813 },
-            RaidIcon = { { npcID = 252377 } },
             Class = "WARRIOR",
             DontHaveSpell = { 1671, 7887 },
             Faction = "Alliance",
@@ -9033,8 +8798,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 774, 8921 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.153, 44.225),
-            RaidIcon = { { npcID = 254081 } },
             Class = "DRUID",
             IsQuestUncompleted = 94896,
             MinLevel = 4,
@@ -9043,8 +8806,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 467, 5177 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.153, 44.225),
-            RaidIcon = { { npcID = 254081 } },
             Class = "DRUID",
             IsQuestUncompleted = 94896,
             MinLevel = 6,
@@ -9053,8 +8814,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 339, 5186 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.153, 44.225),
-            RaidIcon = { { npcID = 254081 } },
             Class = "DRUID",
             IsQuestUncompleted = 94896,
             MinLevel = 8,
@@ -9063,8 +8822,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1058, 5232, 8924, 16689 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.153, 44.225),
-            RaidIcon = { { npcID = 254081 } },
             Class = "DRUID",
             IsQuestUncompleted = 94896,
             MinLevel = 10,
@@ -9073,8 +8830,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 5229, 8936 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 45.153, 44.225),
-            RaidIcon = { { npcID = 254081 } },
             Class = "DRUID",
             Faction = "Alliance",
             IsQuestUncompleted = 94896,
@@ -9385,8 +9140,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 116 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            RaidIcon = { { npcID = 252373 } },
             Class = "MAGE",
             IsQuestUncompleted = 92640,
             MinLevel = 4,
@@ -9395,8 +9148,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 143, 2136, 1296017 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            RaidIcon = { { npcID = 252373 } },
             Class = "MAGE",
             IsQuestUncompleted = 92640,
             MinLevel = 6,
@@ -9405,8 +9156,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 118, 205, 5143 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            RaidIcon = { { npcID = 252373 } },
             Class = "MAGE",
             IsQuestUncompleted = 92640,
             MinLevel = 8,
@@ -9415,8 +9164,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 122, 168, 5504, 5505 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            RaidIcon = { { npcID = 252373 } },
             Class = "MAGE",
             IsQuestUncompleted = 92640,
             MinLevel = 10,
@@ -9425,9 +9172,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 145, 604, 130 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 65.91, 80.58),
-            GossipOptionIDs = { 136807 },
-            RaidIcon = { { npcID = 252373 } },
             Class = "MAGE",
             Faction = "Alliance",
             IsQuestUncompleted = 92640,
@@ -10267,8 +10011,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 3127 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.89, 72.87),
-            RaidIcon = { { npcID = 252377 } },
             Class = "WARRIOR",
             DontHaveSpell = { 1671, 7887 },
             Faction = "Horde",
@@ -10279,8 +10021,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 2687, 6546 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.89, 72.87),
-            RaidIcon = { { npcID = 252377 } },
             Class = "WARRIOR",
             DontHaveSpell = { 1671, 7887 },
             Faction = "Horde",
@@ -10291,9 +10031,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 5242, 7384, 72 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.89, 72.87),
-            GossipOptionIDs = { 136813 },
-            RaidIcon = { { npcID = 252377 } },
             Class = "WARRIOR",
             DontHaveSpell = { 1671, 7887 },
             Faction = "Horde",
@@ -10305,9 +10042,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1160, 6572, 1310185 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.89, 72.87),
-            GossipOptionIDs = { 136813 },
-            RaidIcon = { { npcID = 252377 } },
             Class = "WARRIOR",
             DontHaveSpell = { 6574, 6190 },
             Faction = "Horde",
@@ -10319,8 +10053,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1757 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.9, 72.48),
-            RaidIcon = { { npcID = 252379 } },
             Class = "ROGUE",
             Faction = "Horde",
             IsQuestUncompleted = 93737,
@@ -10330,8 +10062,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1776 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.9, 72.48),
-            RaidIcon = { { npcID = 252379 } },
             Class = "ROGUE",
             DontHaveSpell = 1777,
             Faction = "Horde",
@@ -10342,8 +10072,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 5277, 6760 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.9, 72.48),
-            RaidIcon = { { npcID = 252379 } },
             Class = "ROGUE",
             Faction = "Horde",
             IsQuestUncompleted = 93737,
@@ -10353,8 +10081,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 674, 2983, 5171, 6770 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.9, 72.48),
-            RaidIcon = { { npcID = 252379 } },
             Class = "ROGUE",
             DontHaveSpell = { 8696, 6774, 2070 },
             Faction = "Horde",
@@ -10365,9 +10091,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1766, 3127 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 59.9, 72.48),
-            GossipOptionIDs = { 136810 },
-            RaidIcon = { { npcID = 252379 } },
             Class = "ROGUE",
             Faction = "Horde",
             IsQuestUncompleted = 93737,
@@ -11092,8 +10815,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 774, 8921 } },
-            Coord = { x = -281.5, y = -1039.9 },
-            RaidIcon = { { npcID = 3033 } },
             Class = "DRUID",
             Faction = "Horde",
             IsQuestUncompleted = 97246,
@@ -11103,8 +10824,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 467, 5177 } },
-            Coord = { x = -281.5, y = -1039.9 },
-            RaidIcon = { { npcID = 3033 } },
             Class = "DRUID",
             Faction = "Horde",
             IsQuestUncompleted = 97246,
@@ -11114,8 +10833,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 339, 5186 } },
-            Coord = { x = -281.5, y = -1039.9 },
-            RaidIcon = { { npcID = 3033 } },
             Class = "DRUID",
             Faction = "Horde",
             IsQuestUncompleted = 97246,
@@ -11125,8 +10842,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1058, 5232, 8924, 16689 } },
-            Coord = { x = -281.5, y = -1039.9 },
-            RaidIcon = { { npcID = 3033 } },
             Class = "DRUID",
             Faction = "Horde",
             IsQuestUncompleted = 97246,
@@ -11136,8 +10851,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 5229 },
-            Coord = { x = -281.5, y = -1039.9 },
-            RaidIcon = { { npcID = 3033 } },
             Class = "DRUID",
             Faction = "Horde",
             IsQuestUncompleted = 97246,
@@ -11147,8 +10860,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 8936 },
-            Coord = { x = -281.5, y = -1039.9 },
-            RaidIcon = { { npcID = 3033 } },
             Class = "DRUID",
             Faction = "Horde",
             IsQuestUncompleted = 97246,
@@ -11159,8 +10870,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 5178 },
-            Coord = { x = -281.5, y = -1039.9 },
-            RaidIcon = { { npcID = 3033 } },
             Class = "DRUID",
             Faction = "Horde",
             IsQuestUncompleted = 97246,
@@ -11307,8 +11016,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1978, 13163 } },
-            Coord = { x = -4607.02, y = 2100.64 },
-            RaidIcon = { { npcID = 3352 } },
             Class = "HUNTER",
             Faction = "Horde",
             IsQuestUncompleted = 97242,
@@ -11318,8 +11025,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 1130, 3044 } },
-            Coord = { x = -4607.02, y = 2100.64 },
-            RaidIcon = { { npcID = 3352 } },
             Class = "HUNTER",
             Faction = "Horde",
             IsQuestUncompleted = 97242,
@@ -11329,8 +11034,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 3127, 5116, 14260 } },
-            Coord = { x = -4607.02, y = 2100.64 },
-            RaidIcon = { { npcID = 3352 } },
             Class = "HUNTER",
             Faction = "Horde",
             IsQuestUncompleted = 97242,
@@ -11340,8 +11043,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 13165, 13549 } },
-            Coord = { x = -4607.02, y = 2100.64 },
-            RaidIcon = { { npcID = 3352 } },
             Class = "HUNTER",
             Faction = "Horde",
             IsQuestUncompleted = 97242,
@@ -11351,8 +11052,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 14281 },
-            Coord = { x = -4607.02, y = 2100.64 },
-            RaidIcon = { { npcID = 3352 } },
             Class = "HUNTER",
             Faction = "Horde",
             IsQuestUncompleted = 97242,
@@ -11362,8 +11061,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 13795 },
-            Coord = { x = -4607.02, y = 2100.64 },
-            RaidIcon = { { npcID = 3352 } },
             Class = "HUNTER",
             Faction = "Horde",
             IsQuestUncompleted = 97242,
@@ -11373,8 +11070,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 24556 },
-            Coord = { x = -4611.09, y = 2135.15 },
-            RaidIcon = { { npcID = 10088 } },
             Class = "HUNTER",
             Faction = "Horde",
             IsQuestUncompleted = 97242,
@@ -11384,8 +11079,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 3127 },
-            Coord = { x = -4801.42, y = 1980.53 },
-            RaidIcon = { { npcID = 3353 } },
             Class = "WARRIOR",
             Faction = "Horde",
             IsQuestUncompleted = 97242,
@@ -11395,8 +11088,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 2687, 6546 } },
-            Coord = { x = -4801.42, y = 1980.53 },
-            RaidIcon = { { npcID = 3353 } },
             Class = "WARRIOR",
             Faction = "Horde",
             IsQuestUncompleted = 97242,
@@ -11406,8 +11097,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 6572, 1310185 } },
-            Coord = { x = -4801.42, y = 1980.53 },
-            RaidIcon = { { npcID = 3353 } },
             Class = "WARRIOR",
             DontHaveSpell = { 6574, 6190 },
             Faction = "Horde",
@@ -11418,8 +11107,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 72, 5242 } },
-            Coord = { x = -4801.42, y = 1980.53 },
-            RaidIcon = { { npcID = 3353 } },
             Class = "WARRIOR",
             DontHaveSpell = { 1671, 7887 },
             Faction = "Horde",
@@ -11430,8 +11117,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 7384 },
-            Coord = { x = -4801.42, y = 1980.53 },
-            RaidIcon = { { npcID = 3353 } },
             Class = "WARRIOR",
             Faction = "Horde",
             IsQuestUncompleted = 97242,
@@ -11442,8 +11127,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1160 },
-            Coord = { x = -4801.42, y = 1980.53 },
-            RaidIcon = { { npcID = 3353 } },
             Class = "WARRIOR",
             Faction = "Horde",
             IsQuestUncompleted = 97242,
@@ -11537,8 +11220,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 408341 },
-            Coord = { x = -4225.09, y = 1933.29 },
-            RaidIcon = { { npcID = 3344 } },
             Class = "SHAMAN",
             Faction = "Horde",
             IsQuestUncompleted = 96895,
@@ -11549,8 +11230,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 8045 },
-            Coord = { x = -4225.09, y = 1933.29 },
-            RaidIcon = { { npcID = 3344 } },
             Class = "SHAMAN",
             Faction = "Horde",
             IsQuestUncompleted = 96895,
@@ -11560,8 +11239,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1757 },
-            Coord = { x = -4296.34, y = 1762.67 },
-            RaidIcon = { { npcID = 3328 } },
             Class = "ROGUE",
             Faction = "Horde",
             IsQuestUncompleted = 96895,
@@ -11571,8 +11248,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1776 },
-            Coord = { x = -4296.34, y = 1762.67 },
-            RaidIcon = { { npcID = 3328 } },
             Class = "ROGUE",
             DontHaveSpell = 1777,
             Faction = "Horde",
@@ -11583,8 +11258,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 5277, 6760 } },
-            Coord = { x = -4296.34, y = 1762.67 },
-            RaidIcon = { { npcID = 3328 } },
             Class = "ROGUE",
             Faction = "Horde",
             IsQuestUncompleted = 96895,
@@ -11594,8 +11267,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellIDs = { 674, 2983, 5171, 6770 } },
-            Coord = { x = -4296.34, y = 1762.67 },
-            RaidIcon = { { npcID = 3328 } },
             Class = "ROGUE",
             DontHaveSpell = { 8696, 6774, 2070 },
             Faction = "Horde",
@@ -11606,8 +11277,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 3127 },
-            Coord = { x = -4296.34, y = 1762.67 },
-            RaidIcon = { { npcID = 3328 } },
             Class = "ROGUE",
             Faction = "Horde",
             IsQuestUncompleted = 96895,
@@ -11617,8 +11286,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1766 },
-            Coord = { x = -4296.34, y = 1762.67 },
-            RaidIcon = { { npcID = 3328 } },
             Class = "ROGUE",
             Faction = "Horde",
             IsQuestUncompleted = 96895,
@@ -11629,8 +11296,6 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Skyborne"] = {
         },
         {
             LearnSkill = { spellID = 1758 },
-            Coord = { x = -4296.34, y = 1762.67 },
-            RaidIcon = { { npcID = 3328 } },
             Class = "ROGUE",
             Faction = "Horde",
             IsQuestUncompleted = 96895,
@@ -12175,8 +11840,6 @@ APR.RouteQuestStepList["Forever-Alliance-Horde-Zephras-Isle"] = {
         },
         {
             LearnSkill = { spellIDs = { 5232, 8924 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 63.983, 75.093),
-            RaidIcon = { { npcID = 252359 } },
             Class = "DRUID",
             MinLevel = 10,
             Zone = 2521,

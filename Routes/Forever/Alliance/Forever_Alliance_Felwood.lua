@@ -75,7 +75,6 @@ APR.RouteQuestStepList["Forever-Alliance-Felwood"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -2593.82, y = 7867.21 },
             Class = "DRUID",
             OnlyInZones = { 1450 },
             Race = { "NightElf", "Skyborne" },
@@ -103,7 +102,6 @@ APR.RouteQuestStepList["Forever-Alliance-Felwood"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.4, y = -4614.5 },
             Class = "MAGE",
             OnlyInZones = { 1455 },
             Race = { "Gnome", "Human", "Skyborne" },
@@ -257,7 +255,6 @@ APR.RouteQuestStepList["Forever-Alliance-Felwood"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 2511.04, y = 10178.01 },
             Class = "HUNTER",
             Race = { "Dwarf", "Human", "NightElf", "Skyborne" },
             Zone = 1457,
@@ -272,14 +269,12 @@ APR.RouteQuestStepList["Forever-Alliance-Felwood"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 2316.93, y = 9991.98 },
             Class = "WARRIOR",
             Zone = 1457,
             _index = 27,
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 2537.24, y = 9654.38 },
             Class = "PRIEST",
             Race = { "Dwarf", "Gnome", "Human", "NightElf" },
             Zone = 1457,
@@ -295,7 +290,6 @@ APR.RouteQuestStepList["Forever-Alliance-Felwood"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 2546.89, y = 10083.761 },
             Class = "ROGUE",
             Zone = 1457,
             _index = 30,
@@ -4250,7 +4244,6 @@ APR.RouteQuestStepList["Forever-Alliance-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 2563.98, y = 10179 },
             Class = "DRUID",
             OnlyInZones = { 1457 },
             Race = { "NightElf", "Skyborne" },
@@ -4259,7 +4252,6 @@ APR.RouteQuestStepList["Forever-Alliance-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 2511.04, y = 10178.01 },
             Class = "HUNTER",
             OnlyInZones = { 1457 },
             Race = { "Dwarf", "Human", "NightElf", "Skyborne" },
@@ -4312,7 +4304,6 @@ APR.RouteQuestStepList["Forever-Alliance-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.4, y = -4614.5 },
             Class = "MAGE",
             OnlyInZones = { 1455 },
             Race = { "Gnome", "Human", "Skyborne" },
@@ -4366,7 +4357,6 @@ APR.RouteQuestStepList["Forever-Alliance-Felwood-Winterspring"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.4, y = -4614.5 },
             Class = "MAGE",
             DontHaveSpell = { 3562 },
             Zone = 1455,

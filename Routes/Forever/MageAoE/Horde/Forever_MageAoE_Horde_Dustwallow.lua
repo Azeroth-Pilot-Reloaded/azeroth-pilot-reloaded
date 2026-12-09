@@ -184,7 +184,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Leveling-Camps"] = {
             LearnSkill = { allAvailable = true },
             Fillers = { [1177] = { 1 } },
             Note = { "SAVE_MONEY_LEVEL_40_MOUNT" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.16, 10.01),
             IsQuestUncompleted = 1177,
             MinLevel = 1,
             Zone = 1458,
@@ -279,7 +278,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Leveling-Camps"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.16, 10.01),
             HasSpell = 3563,
             IsQuestUncompleted = 1707,
             MinLevel = 1,
@@ -298,7 +296,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Leveling-Camps"] = {
         {
             LearnSkill = { spellID = 10906 },
             ExtraLineText = "RUN_TIRISFAL_GLADES_GET_MOUNT_MOUNT_TRAINING",
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 59.93, 52.57),
             IsQuestUncompleted = 1707,
             MinLevel = 40,
             Race = "Scourge",
@@ -315,7 +312,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Leveling-Camps"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.34, 85.56),
             HasSpell = 3567,
             IsQuestUncompleted = 1707,
             MinLevel = 1,
@@ -326,7 +322,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Leveling-Camps"] = {
         {
             LearnSkill = { spellID = 10861 },
             ExtraLineText = "RUN_ORGRIMMAR_WAY_SEN_JIN_GET_MOUNT_MOUNT_TRAINING",
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1411, 55.21, 75.53),
             IsQuestUncompleted = 1707,
             MinLevel = 40,
             Race = "Troll",
@@ -368,7 +363,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Leveling-Camps"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.16, 10.01),
             HasSpell = 3563,
             IsQuestUncompleted = 1707,
             MinLevel = 1,
@@ -648,7 +642,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Leveling-Camps"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [8365] = { 1 }, [2875] = { 1 }, [2876] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.16, 10.01),
             IsQuestUncompleted = 8365,
             MinLevel = 1,
             Zone = 1458,
@@ -815,7 +808,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Leveling-Camps"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.16, 10.01),
             IsQuestUncompleted = 2781,
             MinLevel = 1,
             Zone = 1458,
@@ -934,7 +926,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Leveling-Camps"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.16, 10.01),
             IsQuestUncompleted = 5405,
             MinLevel = 1,
             Zone = 1458,
@@ -1380,7 +1371,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Leveling-Camps"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.16, 10.01),
             IsQuestUncompleted = 5023,
             MinLevel = 1,
             Zone = 1458,

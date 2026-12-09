@@ -1401,7 +1401,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Westfall"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 377.47, y = -8752.39 },
             Class = "ROGUE",
             DontHaveSpell = 1758,
             MinLevel = 1,
@@ -1431,7 +1430,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Westfall"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 323.3, y = -8689.29 },
             Class = "WARRIOR",
             DontHaveSpell = 1160,
             MinLevel = 1,
@@ -1456,7 +1454,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Westfall"] = {
         {
             LearnSkill = { allAvailable = true },
             Note = { "TRAINED_EARLIER_SKIP_STEP" },
-            Coord = { x = 552.78, y = -8415.71 },
             Class = "HUNTER",
             MinLevel = 1,
             SkipForLvl = 15,
@@ -1495,7 +1492,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Westfall"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 1029.89, y = -8971.06 },
             Class = "WARLOCK",
             DontHaveSpell = 6222,
             MinLevel = 1,
@@ -1514,7 +1510,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Westfall"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 885.34, y = -9006.15 },
             Class = "MAGE",
             DontHaveSpell = 2137,
             MinLevel = 1,
@@ -1565,7 +1560,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Westfall"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 861.14, y = -8573.03 },
             Class = "PALADIN",
             DontHaveSpell = 19742,
             MinLevel = 1,

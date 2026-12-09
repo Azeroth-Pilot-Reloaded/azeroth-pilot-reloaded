@@ -219,7 +219,8 @@ function handlers.RenderRequirements(step, showStepDetails, currentStepIndex)
             return true
         end
         local name = APR:GetSpellName(spellID) or UNKNOWN
-        APR.currentStep:AddQuestSteps("LEARN_PROFESSION", format(L["LEARN_PROFESSION_DETAILS"], name), name)
+        local text = APR:GetTrainingStepText(format(L["LEARN_PROFESSION_DETAILS"], name), step)
+        APR.currentStep:AddQuestSteps("LEARN_PROFESSION", text, name)
     end
 
     if step.SkillGoal then

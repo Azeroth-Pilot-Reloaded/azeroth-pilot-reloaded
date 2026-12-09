@@ -1360,7 +1360,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             LearnSkill = { spellID = 9634 },
-            Coord = { x = -2593.82, y = 7866.9 },
             Class = "DRUID",
             MinLevel = 40,
             SkipForLvl = 42,
@@ -1369,7 +1368,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
         },
         {
             LearnSkill = { spellID = 9750 },
-            Coord = { x = -2593.82, y = 7866.9 },
             Class = "DRUID",
             MinLevel = 42,
             Zone = 1450,

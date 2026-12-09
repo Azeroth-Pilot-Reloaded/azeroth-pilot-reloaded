@@ -253,7 +253,7 @@ function APR.questOrderList:CreateRouteRenderer(layout, activeRouteSteps, curren
                     container, activeQuestId = addStepFrame(
                         layout,
                         displayStepIndex,
-                        APR:GetRouteActionText(actionKey, actionRule),
+                        APR:GetRouteActionText(actionKey, actionRule, false, nil, step),
                         colorByCompletion(
                             isRouteActionComplete(actionKey, rule, isCurrentStep, checkpoint),
                             currentStepIndex,
@@ -802,7 +802,7 @@ function APR.questOrderList:CreateRouteRenderer(layout, activeRouteSteps, curren
                     container, activeQuestId = addStepFrameWithQuest(
                         layout,
                         displayStepIndex,
-                        L["LEARN_PROFESSION"],
+                        APR:GetTrainingStepText(L["LEARN_PROFESSION"], step),
                         questInfo,
                         color,
                         isCurrentStep

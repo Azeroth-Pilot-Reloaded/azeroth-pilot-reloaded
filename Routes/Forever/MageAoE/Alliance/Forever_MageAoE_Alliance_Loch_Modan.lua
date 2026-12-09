@@ -842,7 +842,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Loch-Modan"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.25, y = -4614.46 },
             IsQuestUncompleted = 983,
             MinLevel = 1,
             Race = "Human",
@@ -947,7 +946,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Loch-Modan"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -537.29, y = -5587.04 },
             IsQuestUncompleted = 983,
             MinLevel = 1,
             Race = "Gnome",

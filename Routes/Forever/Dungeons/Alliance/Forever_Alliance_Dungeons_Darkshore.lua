@@ -156,7 +156,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore"] = {
         {
             LearnSkill = { spellID = 16828 },
             Note = { "SEND_PET_ATTACK_THISTLE_BEAR_PET_STUNNED" },
-            Coord = { x = 355.07, y = 5079.08 },
             Range = 30,
             Class = "HUNTER",
             DontHaveSpell = 17255,
@@ -1117,7 +1116,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 2563.98, y = 10179.0 },
             Class = "DRUID",
             MinLevel = 1,
             Zone = 1457,
@@ -1231,7 +1229,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 1095.5, y = -8741.7 },
             Class = "DRUID",
             MinLevel = 1,
             SkipInZones = { 1455, 1426 },
@@ -1260,7 +1257,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 1029.89, y = -8971.06 },
             Class = "WARLOCK",
             MinLevel = 1,
             SkipInZones = { 1455, 1426 },
@@ -1278,7 +1274,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 885.34, y = -9006.15 },
             Class = "MAGE",
             MinLevel = 1,
             SkipInZones = { 1455, 1426 },
@@ -1307,7 +1302,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 861.14, y = -8573.03 },
             Class = "PALADIN",
             MinLevel = 1,
             SkipInZones = { 1455, 1426 },
@@ -1316,7 +1310,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 862.89, y = -8519.61 },
             Class = "PRIEST",
             MinLevel = 1,
             SkipInZones = { 1455, 1426 },
@@ -1325,7 +1318,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 552.78, y = -8415.71 },
             Class = "HUNTER",
             MinLevel = 1,
             SkipInZones = { 1455, 1426 },
@@ -1333,8 +1325,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore"] = {
             _index = 164,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 2879 },
-            Coord = { x = 553.22, y = -8422.23 },
+            LearnSkill = { allAvailable = true, pet = true },
             Class = "HUNTER",
             MinLevel = 1,
             SkipInZones = { 1455, 1426 },
@@ -1343,7 +1334,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 377.47, y = -8752.39 },
             Class = "ROGUE",
             MinLevel = 1,
             SkipInZones = { 1455, 1426 },
@@ -1370,7 +1360,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 323.3, y = -8689.29 },
             Class = "WARRIOR",
             MinLevel = 1,
             SkipInZones = { 1455, 1426 },
