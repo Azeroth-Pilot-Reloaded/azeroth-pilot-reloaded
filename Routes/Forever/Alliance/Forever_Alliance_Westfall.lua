@@ -632,7 +632,6 @@ APR.RouteQuestStepList["Forever-Alliance-Westfall"] = {
         },
         {
             LearnSkill = { spellID = 2567 },
-            Coord = { x = -1205.65, y = -5042.12 },
             Class = "WARRIOR",
             DontHaveSpell = 2567,
             Race = "Skyborne",
@@ -641,7 +640,6 @@ APR.RouteQuestStepList["Forever-Alliance-Westfall"] = {
         },
         {
             LearnSkill = { spellID = 199 },
-            Coord = { x = -1197.27, y = -5041.49 },
             Class = "WARRIOR",
             DontHaveSpell = 199,
             Race = "Skyborne",
@@ -710,7 +708,6 @@ APR.RouteQuestStepList["Forever-Alliance-Westfall"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 377.47, y = -8752.39 },
             Class = "ROGUE",
             DontHaveSpell = 1758,
             Zone = 1453,
@@ -736,7 +733,6 @@ APR.RouteQuestStepList["Forever-Alliance-Westfall"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 323.3, y = -8689.29 },
             Class = "WARRIOR",
             DontHaveSpell = 1160,
             Zone = 1453,
@@ -752,7 +748,6 @@ APR.RouteQuestStepList["Forever-Alliance-Westfall"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 1095.5, y = -8741.7 },
             Class = "DRUID",
             Zone = 1453,
             _index = 81,
@@ -781,7 +776,6 @@ APR.RouteQuestStepList["Forever-Alliance-Westfall"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 1029.89, y = -8971.06 },
             Class = "WARLOCK",
             DontHaveSpell = 6222,
             Race = { "Gnome", "Human" },
@@ -800,7 +794,6 @@ APR.RouteQuestStepList["Forever-Alliance-Westfall"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 885.34, y = -9006.15 },
             Class = "MAGE",
             DontHaveSpell = 2137,
             Race = { "Gnome", "Human", "Skyborne" },
@@ -836,7 +829,6 @@ APR.RouteQuestStepList["Forever-Alliance-Westfall"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 861.14, y = -8573.03 },
             Class = "PALADIN",
             DontHaveSpell = 19742,
             Race = { "Dwarf", "Human" },
@@ -845,7 +837,6 @@ APR.RouteQuestStepList["Forever-Alliance-Westfall"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 862.89, y = -8519.61 },
             Class = "PRIEST",
             DontHaveSpell = 8122,
             Race = { "Dwarf", "Gnome", "Human", "NightElf" },

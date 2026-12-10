@@ -648,7 +648,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Deadmines"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 52.53, 40.57),
             Class = "DRUID",
             MinLevel = 1,
             Zone = 1450,
@@ -965,7 +964,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Deadmines"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 377.47, y = -8752.39 },
             Class = "ROGUE",
             MinLevel = 1,
             Zone = 1453,
@@ -1173,7 +1171,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Deadmines"] = {
         {
             LearnProfession = 7934,
             Note = { "ASK_PALADIN_DRUID_REMOVE_POISON_POSSIBLE" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 43.07, 26.155),
             Class = "ROGUE",
             HasAura = 9991,
             ItemCount = { operator = "<", count = 1, itemID = 6452 },
@@ -1204,7 +1201,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Deadmines"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 377.47, y = -8752.39 },
             Class = "ROGUE",
             DontHaveSpell = 1785,
             MinLevel = 20,
@@ -1214,7 +1210,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Deadmines"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 377.47, y = -8752.39 },
             Class = "ROGUE",
             DontHaveSpell = 1759,
             MinLevel = 22,
@@ -1275,7 +1270,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Deadmines"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 323.3, y = -8689.29 },
             Class = "WARRIOR",
             MinLevel = 1,
             Zone = 1453,
@@ -1301,15 +1295,13 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Deadmines"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 552.78, y = -8415.71 },
             Class = "HUNTER",
             MinLevel = 1,
             Zone = 1453,
             _index = 151,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 2879 },
-            Coord = { x = 553.22, y = -8422.23 },
+            LearnSkill = { allAvailable = true, pet = true },
             Class = "HUNTER",
             MinLevel = 1,
             Zone = 1453,
@@ -1356,8 +1348,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Deadmines"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1086.5, y = -4642.4 },
-            RaidIcon = { { npcID = 258098 } },
             Class = "SHAMAN",
             DontHaveSpell = 2645,
             MinLevel = 1,
@@ -1366,8 +1356,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Deadmines"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1086.5, y = -4642.4 },
-            RaidIcon = { { npcID = 258098 } },
             Class = "SHAMAN",
             DontHaveSpell = 408342,
             MinLevel = 22,
@@ -1416,7 +1404,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Deadmines"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 1029.89, y = -8971.06 },
             Class = "WARLOCK",
             MinLevel = 1,
             Zone = 1453,
@@ -1439,7 +1426,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Deadmines"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 885.34, y = -9006.15 },
             Class = "MAGE",
             MinLevel = 1,
             Zone = 1453,
@@ -1463,7 +1449,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Deadmines"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 861.14, y = -8573.03 },
             Class = "PALADIN",
             MinLevel = 1,
             Zone = 1453,
@@ -1471,7 +1456,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Deadmines"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 862.89, y = -8519.61 },
             Class = "PRIEST",
             MinLevel = 1,
             Zone = 1453,

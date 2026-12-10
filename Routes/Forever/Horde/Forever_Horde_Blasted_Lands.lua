@@ -184,7 +184,6 @@ APR.RouteQuestStepList["Forever-Horde-Blasted-Lands"] = {
         },
         {
             LearnSkill = { spellID = 8643 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 26.82, 77.15),
             Class = "ROGUE",
             MinLevel = 50,
             OnlyInZones = { 1434 },
@@ -195,7 +194,6 @@ APR.RouteQuestStepList["Forever-Horde-Blasted-Lands"] = {
         },
         {
             LearnSkill = { spellID = 11342 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 26.82, 77.15),
             Class = "ROGUE",
             MinLevel = 52,
             OnlyInZones = { 1434 },
@@ -231,7 +229,6 @@ APR.RouteQuestStepList["Forever-Horde-Blasted-Lands"] = {
         },
         {
             LearnSkill = { spellID = 13554 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 47.27, 53.42),
             Class = "HUNTER",
             MinLevel = 50,
             OnlyInZones = { 1435 },
@@ -242,7 +239,6 @@ APR.RouteQuestStepList["Forever-Horde-Blasted-Lands"] = {
         },
         {
             LearnSkill = { spellID = 13543 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 47.27, 53.42),
             Class = "HUNTER",
             MinLevel = 52,
             OnlyInZones = { 1435 },
@@ -252,7 +248,6 @@ APR.RouteQuestStepList["Forever-Horde-Blasted-Lands"] = {
         },
         {
             LearnSkill = { spellID = 17925 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 48.64, 55.64),
             Class = "WARLOCK",
             MinLevel = 50,
             OnlyInZones = { 1435 },
@@ -263,7 +258,6 @@ APR.RouteQuestStepList["Forever-Horde-Blasted-Lands"] = {
         },
         {
             LearnSkill = { spellID = 11675 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 48.64, 55.64),
             Class = "WARLOCK",
             MinLevel = 52,
             OnlyInZones = { 1435 },
@@ -284,7 +278,6 @@ APR.RouteQuestStepList["Forever-Horde-Blasted-Lands"] = {
         },
         {
             LearnSkill = { spellID = 10437 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 48.19, 57.94),
             Class = "SHAMAN",
             MinLevel = 50,
             OnlyInZones = { 1435 },
@@ -295,7 +288,6 @@ APR.RouteQuestStepList["Forever-Horde-Blasted-Lands"] = {
         },
         {
             LearnSkill = { spellID = 10467 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 48.19, 57.94),
             Class = "SHAMAN",
             MinLevel = 52,
             OnlyInZones = { 1435 },
@@ -305,7 +297,6 @@ APR.RouteQuestStepList["Forever-Horde-Blasted-Lands"] = {
         },
         {
             LearnSkill = { spellID = 1719 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 44.89, 57.62),
             Class = "WARRIOR",
             MinLevel = 50,
             OnlyInZones = { 1435 },
@@ -315,7 +306,6 @@ APR.RouteQuestStepList["Forever-Horde-Blasted-Lands"] = {
         },
         {
             LearnSkill = { spellID = 11551 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 44.89, 57.62),
             Class = "WARRIOR",
             MinLevel = 52,
             OnlyInZones = { 1435 },

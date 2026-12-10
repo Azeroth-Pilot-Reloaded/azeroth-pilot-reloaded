@@ -2313,7 +2313,6 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 885.34, y = -9006.15 },
             Class = "MAGE",
             OnlyInZones = { 1453 },
             Race = { "Gnome", "Human", "Skyborne" },

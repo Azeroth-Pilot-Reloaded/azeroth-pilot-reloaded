@@ -492,16 +492,16 @@ for _, profile in ipairs({"forever", "retail"}) do
     APR.NavigationData.profile = profile
     -- These spell IDs test the public skill/spell contract, not shipped routes.
     learning({LearnProfession = 2259})
-    local initial = trainer(71, 4)
+    local initial = trainer(71, 4, {2259})
     initial.skill = 171
     APR.NavigationData.serviceLocations = {trainer(70, 1), initial}
     nav:GetDestination(authored); drain()
     assert(services.training.record.npcID == 71,
-        "Initial profession learning reuses the existing skill catalog without spell metadata")
+        "Initial training requires the profession and the lesson")
     learning({LearnSkill = {spellID = 900099}})
-    APR.NavigationData.serviceLocations = {trainer(72, 4, nil, "class", "MAGE")}
+    APR.NavigationData.serviceLocations = {trainer(70, 1, nil, "class", "MAGE"), trainer(72, 4, {900099}, "class", "MAGE")}
     nav:GetDestination(authored); drain()
-    assert(services.training.record.npcID == 72, "Ordinary class training works without capability metadata")
+    assert(services.training.record.npcID == 72, "An unverified nearby class instructor cannot displace a confirmed teacher")
     learning({LearnProfession = 900101}) -- No Zone is necessary.
     APR.NavigationData.serviceLocations = {
         trainer(1, 1, {900100}), -- Earlier rank is insufficient.
@@ -539,7 +539,29 @@ for _, profile in ipairs({"forever", "retail"}) do
         trainer(22, 3, nil, "class", "MAGE")}
     nav:GetDestination(authored); drain()
     assert(services.training.record.npcID == 22, "All-available training uses the character's class")
+    local all = APR.NavigationData:GetTrainingServiceQuery(nil)
+    assert(APR.NavigationData:CanTrainAt(22, all, character))
+    assert(not APR.NavigationData:CanTrainAt(21, all, character))
+    assert(not APR.NavigationData:CanTrainAt(22, APR.NavigationData:GetTrainingServiceQuery(nil, false, true), character))
 
+    learning({LearnSkill = {spellIDs = {900201, 900202}}})
+    local unreachable = trainer(24, 1, {900202}, "class", "MAGE")
+    unreachable.mapID = 2
+    local hostile = trainer(25, 2, {900202}, "class", "MAGE")
+    hostile.faction = "H"
+    APR.NavigationData.serviceLocations = {unreachable, hostile, trainer(26, 4, {900202}, "class", "MAGE")}
+    APR.IsSpellKnown = function(_, id) return id == 900201 end
+    local activeRefresh, listRefresh = 0, 0
+    APR.event.QueueStepRefresh = function() activeRefresh = activeRefresh + 1 end
+    QuestOrderListFrame_StepHolder = {}
+    APR.questOrderList = {UpdateFrameContents = function() listRefresh = listRefresh + 1 end}
+    nav:GetDestination(authored)
+    assert(not services:PeekTraining(authored))
+    drain()
+    assert(services.training.record.npcID == 26 and activeRefresh > 0 and listRefresh == 1,
+        "An accessible teacher of the outstanding lesson publishes both display updates")
+    APR.IsSpellKnown, APR.questOrderList, QuestOrderListFrame_StepHolder = nil, nil, nil
+    APR.event.QueueStepRefresh = noop
     learning({LearnProfession = 900301})
     APR.NavigationData.serviceLocations = {trainer(31, 1)}
     nav:GetDestination(authored); drain()
@@ -574,12 +596,33 @@ for _, profile in ipairs({"forever", "retail"}) do
     assert(explicit.x == 70 and not services.training and not services.request,
         "Authored coordinates have priority over service discovery")
     learning({LearnSkill = {allAvailable = true}, Coords = {}})
-    nav:GetDestination(authored)
-    assert(not services.training, "Even unresolved explicit Coords must not select another trainer")
+    APR.NavigationData.serviceLocations = {trainer(51, 2, nil, "class", "MAGE")}
+    nav:GetDestination(authored); drain()
+    assert(services.training.record.npcID == 51 and services.training.coord.y == 20,
+        "An old coordinate cannot override the selected instructor")
+    local active = services:PeekTraining(authored)
+    assert(active and not services:PeekTraining({LearnSkill = {allAvailable = true}}))
+    assert(services.training == active and not services.request, "Previewing another row preserves the active search")
+    character.class = "HUNTER"
+    APR.NavigationData.serviceLocations = {
+        trainer(52, 1, nil, "class", "HUNTER"),
+        trainer(53, 2, nil, "pet", "HUNTER"),
+    }
+    learning({LearnSkill = {allAvailable = true}})
+    nav:GetDestination(authored); drain()
+    assert(services.training.record.npcID == 52,
+        "An unflagged all-available Hunter step selects the class trainer")
+
+    learning({LearnSkill = {allAvailable = true, pet = true}})
+    nav:GetDestination(authored); drain()
+    assert(services.training.record.npcID == 53,
+        "An all-available pet lesson selects the reachable pet trainer even when the Hunter class trainer is closer")
+    character.class = "MAGE"
 end
 print("Trainer objectives: Retail/Forever, exact spells/ranks/NPC/class, missing data, arrival and cancellation passed")
 
 -- The selected waypoint must reach the arrow and map before any path work.
+learning({Note = "Separate guide objective"})
 services:CancelTraining()
 services:Cancel()
 local baseServiceSearch=APR.NavigationData.CreateServiceSearch

@@ -98,7 +98,6 @@ APR.RouteQuestStepList["Forever-Alliance-Badlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.48, y = -4614.62 },
             Class = "MAGE",
             IsQuestUncompleted = 707,
             Race = { "Gnome", "Human", "Skyborne" },
@@ -107,7 +106,6 @@ APR.RouteQuestStepList["Forever-Alliance-Badlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1120.72, y = -4650.12 },
             Class = "ROGUE",
             IsQuestUncompleted = 707,
             Zone = 1455,
@@ -115,7 +113,6 @@ APR.RouteQuestStepList["Forever-Alliance-Badlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -912.88, y = -4625.99 },
             Class = "PRIEST",
             IsQuestUncompleted = 707,
             Race = { "Dwarf", "Gnome", "Human", "NightElf" },
@@ -132,7 +129,6 @@ APR.RouteQuestStepList["Forever-Alliance-Badlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1111.62, y = -4599.09 },
             Class = "WARLOCK",
             IsQuestUncompleted = 707,
             Race = { "Gnome", "Human" },
@@ -141,7 +137,6 @@ APR.RouteQuestStepList["Forever-Alliance-Badlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -896.55, y = -4601.68 },
             Class = "PALADIN",
             IsQuestUncompleted = 707,
             Race = { "Dwarf", "Human" },
@@ -193,7 +188,6 @@ APR.RouteQuestStepList["Forever-Alliance-Badlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1234.65, y = -5035.67 },
             Class = "WARRIOR",
             IsQuestUncompleted = 707,
             Zone = 1455,
@@ -201,7 +195,6 @@ APR.RouteQuestStepList["Forever-Alliance-Badlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1266.02, y = -5006.57 },
             Class = "HUNTER",
             IsQuestUncompleted = 707,
             Race = { "Dwarf", "Human", "NightElf", "Skyborne" },
@@ -210,7 +203,6 @@ APR.RouteQuestStepList["Forever-Alliance-Badlands"] = {
         },
         {
             LearnSkill = { spellID = 14925 },
-            Coord = { x = -1273.8, y = -5022.13 },
             Class = "HUNTER",
             IsQuestUncompleted = 707,
             Race = { "Dwarf", "Human", "NightElf", "Skyborne" },
@@ -881,7 +873,6 @@ APR.RouteQuestStepList["Forever-Alliance-Badlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -2593.82, y = 7867.21 },
             Class = "DRUID",
             HasSpell = 18960,
             IsQuestUncompleted = 2500,

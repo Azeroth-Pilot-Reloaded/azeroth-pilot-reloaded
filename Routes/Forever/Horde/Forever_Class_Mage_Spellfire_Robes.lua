@@ -33,8 +33,7 @@ APR.RouteQuestStepList["Forever-Horde-Class-Mage-Spellfire-Robes"] = {
             Zone = 1458, _index = 3,
         },
         {
-            LearnSkill = { spellID = 1449, npcID = 4568 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.14, 10.06), RaidIcon = { { npcID = 4568 } },
+            LearnSkill = { spellID = 1449 },
             AllOf = { { IsQuestOnQuest = 1960 }, { Not = { IsQuestReadyForTurnIn = 1960 } }, { DontHaveSpell = 1449 } }, Class = "MAGE",
             Faction = "Horde", MinLevel = 15, Race = { "Scourge", "Troll" },
             Zone = 1458, _index = 4,

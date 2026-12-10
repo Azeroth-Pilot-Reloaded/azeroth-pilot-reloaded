@@ -141,7 +141,6 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 885.34, y = -9006.15 },
             Class = "MAGE",
             Race = { "Gnome", "Human", "Skyborne" },
             Zone = 1453,
@@ -169,7 +168,6 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 1029.98, y = -8971.01 },
             Class = "WARLOCK",
             Race = { "Gnome", "Human" },
             Zone = 1453,
@@ -232,7 +230,6 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 861.14, y = -8573.03 },
             AnyOf = { { Race = "Human" }, { Race = "Dwarf" } },
             Class = "PALADIN",
             Race = { "Dwarf", "Human" },
@@ -265,7 +262,6 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 862.89, y = -8519.61 },
             Class = "PRIEST",
             Race = { "Dwarf", "Gnome", "Human", "NightElf" },
             Zone = 1453,
@@ -314,7 +310,6 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 377.61, y = -8752.3 },
             Class = "ROGUE",
             Zone = 1453,
             _index = 27,
@@ -372,21 +367,18 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 323.3, y = -8689.29 },
             Class = "WARRIOR",
             Zone = 1453,
             _index = 34,
         },
         {
             LearnSkill = { spellID = 202 },
-            Coord = { x = 613.12, y = -8795.96 },
             Class = { "PALADIN", "WARRIOR" },
             Zone = 1453,
             _index = 35,
         },
         {
             LearnSkill = { spellIDs = { 201, 1180 } },
-            Coord = { x = 613.12, y = -8795.96 },
             Class = "MAGE",
             Race = { "Gnome", "Human", "Skyborne" },
             Zone = 1453,
@@ -394,14 +386,12 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 201 },
-            Coord = { x = 613.12, y = -8795.96 },
             Class = { "ROGUE", "WARLOCK" },
             Zone = 1453,
             _index = 37,
         },
         {
             LearnSkill = { spellID = 1180 },
-            Coord = { x = 613.12, y = -8795.96 },
             Class = "DRUID",
             Race = { "NightElf", "Skyborne" },
             Zone = 1453,
@@ -1564,7 +1554,6 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 1029.98, y = -8971.01 },
             Class = "WARLOCK",
             Race = { "Gnome", "Human" },
             Zone = 1453,
@@ -1590,7 +1579,6 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 885.34, y = -9006.15 },
             Class = "MAGE",
             Race = { "Gnome", "Human", "Skyborne" },
             Zone = 1453,
@@ -1598,7 +1586,6 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { spellID = 3561 },
-            Coord = { x = 847.56, y = -8991.9 },
             Class = "MAGE",
             MinLevel = 20,
             Race = { "Gnome", "Human", "Skyborne" },
@@ -1676,7 +1663,6 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 861.14, y = -8573.03 },
             Class = "PALADIN",
             Race = { "Dwarf", "Human" },
             Zone = 1453,
@@ -1684,7 +1670,6 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 862.89, y = -8519.61 },
             Class = "PRIEST",
             Race = { "Dwarf", "Gnome", "Human", "NightElf" },
             Zone = 1453,
@@ -1692,7 +1677,6 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 377.61, y = -8752.3 },
             Class = "ROGUE",
             Zone = 1453,
             _index = 186,
@@ -1750,7 +1734,6 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 323.3, y = -8689.29 },
             Class = "WARRIOR",
             Zone = 1453,
             _index = 193,
@@ -1971,7 +1954,6 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         {
             LearnProfession = 7934,
             Note = { "ASK_PALADIN_DRUID_REMOVE_POISON_POSSIBLE" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 43.07, 26.155),
             Class = "ROGUE",
             HasAura = 9991,
             IsQuestUncompleted = 2359,

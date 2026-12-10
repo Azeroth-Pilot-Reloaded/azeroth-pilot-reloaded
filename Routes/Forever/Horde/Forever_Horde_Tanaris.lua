@@ -2222,7 +2222,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10197 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.36, 85.54),
             Class = "MAGE",
             IsQuestUncompleted = 32,
             MinLevel = 46,
@@ -2233,7 +2232,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10215 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.36, 85.54),
             Class = "MAGE",
             IsQuestUncompleted = 32,
             MinLevel = 48,
@@ -2244,7 +2242,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10160 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.36, 85.54),
             Class = "MAGE",
             IsQuestUncompleted = 32,
             MinLevel = 50,
@@ -2254,7 +2251,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10945 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             IsQuestUncompleted = 32,
             MinLevel = 46,
@@ -2265,7 +2261,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10899 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             IsQuestUncompleted = 32,
             MinLevel = 48,
@@ -2276,7 +2271,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10951 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             IsQuestUncompleted = 32,
             MinLevel = 50,
@@ -2286,7 +2280,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10586 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
             Class = "SHAMAN",
             IsQuestUncompleted = 32,
             MinLevel = 46,
@@ -2297,7 +2290,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 10431 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
             Class = "SHAMAN",
             IsQuestUncompleted = 32,
             MinLevel = 48,
@@ -2308,7 +2300,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 15207 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
             Class = "SHAMAN",
             IsQuestUncompleted = 32,
             MinLevel = 50,
@@ -2318,7 +2309,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11293 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             IsQuestUncompleted = 32,
             MinLevel = 46,
@@ -2329,7 +2319,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11299 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             IsQuestUncompleted = 32,
             MinLevel = 48,
@@ -2352,7 +2341,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11699 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             IsQuestUncompleted = 32,
             MinLevel = 46,
@@ -2363,7 +2351,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11712 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             IsQuestUncompleted = 32,
             MinLevel = 48,
@@ -2531,7 +2518,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14304 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.05, 18.52),
             Class = "HUNTER",
             IsQuestUncompleted = 864,
             MinLevel = 46,
@@ -2542,7 +2528,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14321 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.05, 18.52),
             Class = "HUNTER",
             IsQuestUncompleted = 864,
             MinLevel = 48,
@@ -2553,7 +2538,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 13554 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.05, 18.52),
             Class = "HUNTER",
             IsQuestUncompleted = 864,
             MinLevel = 50,
@@ -2563,7 +2547,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 24562 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.33, 14.83),
             Class = "HUNTER",
             IsQuestUncompleted = 864,
             MinLevel = 48,
@@ -2573,7 +2556,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 11578 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 79.91, 31.36),
             Class = "WARRIOR",
             IsQuestUncompleted = 864,
             MinLevel = 46,
@@ -2583,7 +2565,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 20661 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 79.91, 31.36),
             Class = "WARRIOR",
             IsQuestUncompleted = 864,
             MinLevel = 48,
@@ -2593,7 +2574,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 1719 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 79.91, 31.36),
             Class = "WARRIOR",
             IsQuestUncompleted = 864,
             MinLevel = 50,
@@ -2603,7 +2583,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         {
             LearnSkill = { spellID = 825 },
             Note = { "CHOOSE_RACIAL_MOUNT_COLOUR" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 69.4, 13.14),
             Class = { "HUNTER", "MAGE", "ROGUE", "SHAMAN", "WARRIOR" },
             IsQuestUncompleted = 864,
             MinLevel = 40,
@@ -2617,7 +2596,6 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         {
             LearnSkill = { spellID = 10861 },
             Note = { "CHOOSE_RACIAL_MOUNT_COLOUR" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1411, 55.28, 75.49),
             IsQuestUncompleted = 864,
             MinLevel = 40,
             Money = { operator = ">=", copper = 1000000 },

@@ -139,7 +139,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         {
             LearnProfession = 3276,
             Note = { "SKIP_STEP_NOT_LINEN_CLOTH_REACH_40_SKILL" },
-            Coord = { x = -4160.01, y = 1483.17 },
             HasSpell = 3273,
             MinLevel = 5,
             Zone = 1454,
@@ -159,7 +158,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         {
             LearnProfession = 3274,
             Note = { "SKIP_STEP_NOT_LINEN_CLOTH_REACH_50_SKILL" },
-            Coord = { x = -4160.01, y = 1483.17 },
             MinLevel = 1,
             Skill = { skill = "firstaid", rank = 40, operator = ">=" },
             Zone = 1454,
@@ -167,7 +165,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 8102 },
-            Coord = { x = -4179.79, y = 1452.58 },
             Class = "PRIEST",
             MinLevel = 16,
             SkipForLvl = 18,
@@ -176,7 +173,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 970 },
-            Coord = { x = -4179.79, y = 1452.58 },
             Class = "PRIEST",
             MinLevel = 18,
             Zone = 1454,
@@ -184,7 +180,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 2120 },
-            Coord = { x = -4218.64, y = 1473.72 },
             Class = "MAGE",
             MinLevel = 16,
             SkipForLvl = 18,
@@ -193,7 +188,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 3140 },
-            Coord = { x = -4218.64, y = 1473.72 },
             Class = "MAGE",
             MinLevel = 18,
             Zone = 1454,
@@ -250,7 +244,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 285 },
-            Coord = { x = -4801.42, y = 1980.53 },
             Class = "WARRIOR",
             MinLevel = 16,
             SkipForLvl = 18,
@@ -259,7 +252,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 8198 },
-            Coord = { x = -4801.42, y = 1980.53 },
             Class = "WARRIOR",
             MinLevel = 18,
             Zone = 1454,
@@ -351,7 +343,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 13795 },
-            Coord = { x = -4607.02, y = 2100.64 },
             Class = "HUNTER",
             MinLevel = 16,
             SkipForLvl = 18,
@@ -360,7 +351,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 2643 },
-            Coord = { x = -4607.02, y = 2100.64 },
             Class = "HUNTER",
             MinLevel = 18,
             Zone = 1454,
@@ -368,7 +358,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 24557 },
-            Coord = { x = -4611.09, y = 2135.15 },
             Class = "HUNTER",
             MinLevel = 18,
             Zone = 1454,
@@ -376,7 +365,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 227 },
-            Coord = { x = -4824.0, y = 2090.54 },
             Class = { "HUNTER", "PRIEST", "WARLOCK" },
             MinLevel = 1,
             Money = { operator = ">=", copper = 1000 },
@@ -386,7 +374,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 264 },
-            Coord = { x = -4824.0, y = 2090.54 },
             Class = "HUNTER",
             MinLevel = 1,
             Race = "Tauren",
@@ -395,7 +382,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellIDs = { 197, 227 } },
-            Coord = { x = -4824.0, y = 2090.54 },
             Class = "WARRIOR",
             MinLevel = 1,
             Money = { operator = ">=", copper = 200 },
@@ -405,7 +391,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 197 },
-            Coord = { x = -4824.0, y = 2090.54 },
             AnyOf = {
                 { Class = { "SHAMAN", "WARRIOR" }, Race = { "Orc", "Tauren", "Troll" } },
                 { Class = { "PALADIN", "WARRIOR" } },
@@ -459,7 +444,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 8019 },
-            Coord = { x = -4225.09, y = 1933.29 },
             Class = "SHAMAN",
             MinLevel = 16,
             SkipForLvl = 18,
@@ -468,7 +452,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 913 },
-            Coord = { x = -4225.09, y = 1933.29 },
             Class = "SHAMAN",
             MinLevel = 18,
             Zone = 1454,
@@ -578,7 +561,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 1804 },
-            Coord = { x = -4284.42, y = 1771.28 },
             Class = "ROGUE",
             MinLevel = 16,
             Zone = 1454,
@@ -586,7 +568,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 921 },
-            Coord = { x = -4284.42, y = 1771.28 },
             Class = "ROGUE",
             MinLevel = 4,
             Zone = 1454,
@@ -687,7 +668,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 1455 },
-            Coord = { x = -4362.55, y = 1834.7 },
             Class = "WARLOCK",
             MinLevel = 16,
             SkipForLvl = 18,
@@ -696,7 +676,6 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
         },
         {
             LearnSkill = { spellID = 1014 },
-            Coord = { x = -4362.55, y = 1834.7 },
             Class = "WARLOCK",
             MinLevel = 18,
             Zone = 1454,

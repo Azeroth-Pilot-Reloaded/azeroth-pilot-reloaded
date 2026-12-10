@@ -3301,7 +3301,6 @@ APR.RouteQuestStepList["Forever-Alliance-Desolace-Second-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -2593.82, y = 7867.21 },
             Class = "DRUID",
             HasSpell = 18960,
             IsQuestUncompleted = 261,
@@ -3604,7 +3603,6 @@ APR.RouteQuestStepList["Forever-Alliance-Desolace-Second-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.4, y = -4614.5 },
             Class = "MAGE",
             IsQuestUncompleted = 1467,
             Race = { "Gnome", "Human", "Skyborne" },

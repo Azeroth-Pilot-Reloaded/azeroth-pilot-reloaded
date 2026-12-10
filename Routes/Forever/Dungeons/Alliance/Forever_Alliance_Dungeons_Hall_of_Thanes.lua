@@ -453,8 +453,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Hall-of-Thanes"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1086.5, y = -4642.4 },
-            RaidIcon = { { npcID = 258098 } },
             Class = "SHAMAN",
             MinLevel = 1,
             Zone = 1455,
@@ -462,7 +460,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Hall-of-Thanes"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.48, y = -4614.62 },
             Class = "MAGE",
             MinLevel = 1,
             Zone = 1455,
@@ -470,7 +467,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Hall-of-Thanes"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -912.88, y = -4625.99 },
             Class = "PRIEST",
             MinLevel = 1,
             Zone = 1455,
@@ -478,7 +474,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Hall-of-Thanes"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -896.55, y = -4601.68 },
             Class = "PALADIN",
             MinLevel = 1,
             Zone = 1455,
@@ -486,7 +481,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Hall-of-Thanes"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1120.72, y = -4650.12 },
             Class = "ROGUE",
             MinLevel = 1,
             Zone = 1455,
@@ -502,7 +496,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Hall-of-Thanes"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1111.62, y = -4599.09 },
             Class = "WARLOCK",
             MinLevel = 1,
             Zone = 1455,
@@ -530,7 +523,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Hall-of-Thanes"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1234.65, y = -5035.67 },
             Class = "WARRIOR",
             MinLevel = 1,
             Zone = 1455,
@@ -538,7 +530,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Hall-of-Thanes"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1266.02, y = -5006.57 },
             Class = "HUNTER",
             MinLevel = 1,
             Zone = 1455,
@@ -546,7 +537,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Hall-of-Thanes"] = {
         },
         {
             LearnSkill = { spellID = 266 },
-            Coord = { x = -1197.27, y = -5041.49 },
             Class = "HUNTER",
             MinLevel = 1,
             Zone = 1455,
@@ -554,7 +544,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Hall-of-Thanes"] = {
         },
         {
             LearnSkill = { spellID = 199 },
-            Coord = { x = -1197.27, y = -5041.49 },
             Class = "DRUID",
             MinLevel = 1,
             Zone = 1455,

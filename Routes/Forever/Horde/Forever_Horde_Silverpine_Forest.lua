@@ -3553,7 +3553,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnProfession = 3273,
-            Coord = { x = 171.03, y = 1524.8 },
             AnyOf = { { Class = "WARRIOR", Race = "Scourge" }, { Class = { "ROGUE", "WARRIOR" }, Race = { "Orc", "Troll" } } },
             IsQuestUncompleted = 97891,
             MinLevel = 5,
@@ -3563,7 +3562,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         {
             LearnProfession = 3273,
             Fillers = { [1886] = { 1 } },
-            Coord = { x = 171.03, y = 1524.8 },
             Class = "ROGUE",
             IsQuestUncompleted = 1886,
             MinLevel = 5,
@@ -3573,7 +3571,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnProfession = 3273,
-            Coord = { x = 171.03, y = 1524.8 },
             Class = { "ROGUE", "WARRIOR" },
             IsQuestUncompleted = 97891,
             MinLevel = 5,
@@ -3619,7 +3616,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnProfession = 3276,
-            Coord = { x = 171.03, y = 1524.8 },
             AnyOf = { { Class = "WARRIOR", Race = "Scourge" }, { Class = { "ROGUE", "WARRIOR" }, Race = { "Orc", "Troll" } } },
             IsQuestUncompleted = 97891,
             MinLevel = 5,
@@ -3630,7 +3626,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         {
             LearnProfession = 3276,
             Fillers = { [1886] = { 1 } },
-            Coord = { x = 171.03, y = 1524.8 },
             Class = "ROGUE",
             IsQuestUncompleted = 1886,
             MinLevel = 5,
@@ -3641,7 +3636,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnProfession = 3276,
-            Coord = { x = 171.03, y = 1524.8 },
             Class = { "ROGUE", "WARRIOR" },
             IsQuestUncompleted = 97891,
             MinLevel = 5,
@@ -3688,7 +3682,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnProfession = 3274,
-            Coord = { x = 171.03, y = 1524.8 },
             AnyOf = { { Class = "WARRIOR", Race = "Scourge" }, { Class = { "ROGUE", "WARRIOR" }, Race = { "Orc", "Troll" } } },
             IsQuestUncompleted = 97891,
             MinLevel = 1,
@@ -3699,7 +3692,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         {
             LearnProfession = 3274,
             Fillers = { [1886] = { 1 } },
-            Coord = { x = 171.03, y = 1524.8 },
             Class = "ROGUE",
             IsQuestUncompleted = 1886,
             MinLevel = 1,
@@ -3710,7 +3702,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnProfession = 3274,
-            Coord = { x = 171.03, y = 1524.8 },
             Class = { "ROGUE", "WARRIOR" },
             IsQuestUncompleted = 97891,
             MinLevel = 1,
@@ -3741,7 +3732,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 68.66, y = 1416.69 },
             Class = "ROGUE",
             IsQuestUncompleted = 1898,
             Race = "Scourge",
@@ -4181,7 +4171,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnProfession = 3276,
-            Coord = { x = 171.03, y = 1524.8 },
             Class = { "MAGE", "PALADIN", "PRIEST", "WARLOCK" },
             IsQuestUncompleted = 840,
             MinLevel = 5,
@@ -4191,7 +4180,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnProfession = 3276,
-            Coord = { x = 171.03, y = 1524.8 },
             Class = "DRUID",
             IsQuestUncompleted = 94913,
             MinLevel = 5,
@@ -4225,7 +4213,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnProfession = 3274,
-            Coord = { x = 171.03, y = 1524.8 },
             Class = { "MAGE", "PALADIN", "PRIEST", "WARLOCK" },
             IsQuestUncompleted = 840,
             MinLevel = 1,
@@ -4235,7 +4222,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnProfession = 3274,
-            Coord = { x = 171.03, y = 1524.8 },
             Class = "DRUID",
             IsQuestUncompleted = 94913,
             MinLevel = 1,
@@ -4246,7 +4232,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 56.38, y = 1813.81 },
             Class = "MAGE",
             IsQuestUncompleted = 840,
             Race = { "Orc", "Scourge", "Troll" },
@@ -4255,7 +4240,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 20.02, y = 1776.42 },
             Class = "WARLOCK",
             IsQuestUncompleted = 840,
             Race = "Scourge",
@@ -4264,7 +4248,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnSkill = { spellID = 647 },
-            Coord = { x = 418.5, y = 1782.6 },
             Class = "PALADIN",
             IsQuestUncompleted = 840,
             MinLevel = 14,
@@ -4275,7 +4258,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnSkill = { spellID = 7294 },
-            Coord = { x = 418.5, y = 1782.6 },
             Class = "PALADIN",
             IsQuestUncompleted = 840,
             MinLevel = 16,
@@ -4339,7 +4321,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnSkill = { spellID = 5178 },
-            Coord = { x = -2593.82, y = 7866.9 },
             Class = "DRUID",
             IsQuestUncompleted = 840,
             MinLevel = 14,
@@ -4349,7 +4330,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -2593.82, y = 7866.9 },
             Class = "DRUID",
             IsQuestUncompleted = 840,
             Race = "Skyborne",
@@ -4511,7 +4491,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4710.94, y = 268.26 },
             Class = "ROGUE",
             IsQuestUncompleted = 840,
             Race = { "Orc", "Skyborne", "Troll" },
@@ -4520,7 +4499,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4710.94, y = 268.26 },
             Class = "ROGUE",
             IsQuestUncompleted = 840,
             Race = "Scourge",
@@ -4529,7 +4507,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4831.5, y = 295.05 },
             Class = "PRIEST",
             IsQuestUncompleted = 840,
             Race = { "Scourge", "Troll" },
@@ -4538,7 +4515,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4827.27, y = 311.62 },
             Class = "WARRIOR",
             IsQuestUncompleted = 840,
             Zone = 1411,
@@ -4546,7 +4522,6 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -4837.31, y = 356.03 },
             Class = "WARLOCK",
             IsQuestUncompleted = 840,
             Race = { "Orc", "Scourge", "Troll" },

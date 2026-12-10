@@ -116,7 +116,6 @@ APR.RouteQuestStepList["2393-Eversong-Woods"] = {
         {
             LearnProfession = 471012,
             _comment = "Leather",
-            Coord = { x = -4545.9, y = 8729.9 },
             HasSpell = 264577,
             Zone = 2395,
             _index = 14,
@@ -124,7 +123,6 @@ APR.RouteQuestStepList["2393-Eversong-Woods"] = {
         {
             LearnProfession = 471014,
             _comment = "Skinning",
-            Coord = { x = -4548.1, y = 8733.2 },
             HasSpell = 194174,
             Zone = 2395,
             _index = 15,
@@ -149,7 +147,6 @@ APR.RouteQuestStepList["2393-Eversong-Woods"] = {
         {
             LearnProfession = 471007,
             _comment = "Inge",
-            Coord = { x = -4557.1, y = 8761 },
             HasSpell = 264475,
             Zone = 2395,
             _index = 18,
@@ -157,7 +154,6 @@ APR.RouteQuestStepList["2393-Eversong-Woods"] = {
         {
             LearnProfession = 471013,
             _comment = "Minage",
-            Coord = { x = -4531.1, y = 8784.1 },
             HasSpell = 2575,
             Zone = 2395,
             _index = 19,
@@ -182,7 +178,6 @@ APR.RouteQuestStepList["2393-Eversong-Woods"] = {
         {
             LearnProfession = 471004,
             _comment = "Blacksmithing",
-            Coord = { x = -4560.4, y = 8804.3 },
             HasSpell = 264434,
             Zone = 2395,
             _index = 22,
@@ -207,7 +202,6 @@ APR.RouteQuestStepList["2393-Eversong-Woods"] = {
         {
             LearnProfession = 471010,
             _comment = "Inscription",
-            Coord = { x = -4652, y = 8807.3 },
             HasSpell = 264494,
             Zone = 2395,
             _index = 25,
@@ -232,7 +226,6 @@ APR.RouteQuestStepList["2393-Eversong-Woods"] = {
         {
             LearnProfession = 471003,
             _comment = "Alchemy",
-            Coord = { x = -4655.5, y = 8800.6 },
             HasSpell = 264211,
             Zone = 2395,
             _index = 28,
@@ -240,7 +233,6 @@ APR.RouteQuestStepList["2393-Eversong-Woods"] = {
         {
             LearnProfession = 471009,
             _comment = "Herbo",
-            Coord = { x = -4690.8, y = 8811.1 },
             HasSpell = 265819,
             Zone = 2395,
             _index = 29,
@@ -248,7 +240,6 @@ APR.RouteQuestStepList["2393-Eversong-Woods"] = {
         {
             LearnProfession = 471006,
             _comment = "enchant",
-            Coord = { x = -4682.3, y = 8765.4 },
             HasSpell = 264455,
             Zone = 2395,
             _index = 30,
@@ -273,7 +264,6 @@ APR.RouteQuestStepList["2393-Eversong-Woods"] = {
         {
             LearnProfession = 471011,
             _comment = "Jewelcrafting",
-            Coord = { x = -4687.4, y = 8742 },
             HasSpell = 264532,
             Zone = 2395,
             _index = 33,
@@ -298,7 +288,6 @@ APR.RouteQuestStepList["2393-Eversong-Woods"] = {
         {
             LearnProfession = 471015,
             _comment = "tailoring",
-            Coord = { x = -4687.8, y = 8762.7 },
             HasSpell = 264616,
             Zone = 2395,
             _index = 36,
@@ -306,7 +295,6 @@ APR.RouteQuestStepList["2393-Eversong-Woods"] = {
         {
             LearnProfession = 471008,
             _comment = "Fishing",
-            Coord = { x = -4593.4, y = 8643.6 },
             HasSpell = 131474,
             Zone = 2395,
             _index = 37,
@@ -480,7 +468,6 @@ APR.RouteQuestStepList["2393-Eversong-Woods"] = {
         {
             LearnProfession = 471005,
             _comment = "Cooking",
-            Coord = { x = -4917.2, y = 8466.5 },
             HasSpell = 264632,
             Zone = 2395,
             _index = 58,
@@ -2180,7 +2167,6 @@ APR.RouteQuestStepList["2393-Eversong-Woods"] = {
         },
         {
             LearnProfession = 471008,
-            Coord = { x = -4439, y = 5388.4 },
             Zone = 2395,
             _index = 283,
         },

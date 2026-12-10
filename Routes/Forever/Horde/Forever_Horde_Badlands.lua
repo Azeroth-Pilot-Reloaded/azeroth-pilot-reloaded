@@ -689,7 +689,6 @@ APR.RouteQuestStepList["Forever-Horde-Badlands"] = {
         },
         {
             LearnSkill = { spellID = 9634 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 52.53, 40.58),
             Class = "DRUID",
             MinLevel = 40,
             OnlyInZones = { 1450 },
@@ -700,7 +699,6 @@ APR.RouteQuestStepList["Forever-Horde-Badlands"] = {
         },
         {
             LearnSkill = { spellID = 9750 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 52.53, 40.58),
             Class = "DRUID",
             MinLevel = 42,
             OnlyInZones = { 1450 },

@@ -460,7 +460,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             LearnSkill = { spellID = 5201 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 52.53, 40.58),
             Class = "DRUID",
             MinLevel = 38,
             OnlyInZones = { 1450 },
@@ -471,7 +470,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             LearnSkill = { spellID = 9634 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 52.53, 40.58),
             Class = "DRUID",
             MinLevel = 40,
             OnlyInZones = { 1450 },
@@ -584,7 +582,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             LearnSkill = { spellID = 10391 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
             Class = "SHAMAN",
             MinLevel = 38,
             OnlyInZones = { 1454 },
@@ -595,7 +592,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             LearnSkill = { spellID = 8134 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
             Class = "SHAMAN",
             MinLevel = 40,
             OnlyInZones = { 1454 },
@@ -605,7 +601,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             LearnSkill = { spellID = 8621 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             MinLevel = 38,
             OnlyInZones = { 1454 },
@@ -616,7 +611,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             LearnSkill = { spellID = 8624 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             MinLevel = 40,
             OnlyInZones = { 1454 },
@@ -626,7 +620,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             LearnSkill = { spellID = 8820 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 79.91, 31.36),
             Class = "WARRIOR",
             MinLevel = 38,
             OnlyInZones = { 1454 },
@@ -636,7 +629,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             LearnSkill = { spellID = 20660 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 79.91, 31.36),
             Class = "WARRIOR",
             MinLevel = 40,
             OnlyInZones = { 1454 },
@@ -729,7 +721,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             LearnSkill = { spellID = 14320 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.05, 18.52),
             Class = "HUNTER",
             MinLevel = 38,
             OnlyInZones = { 1454 },
@@ -740,7 +731,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             LearnSkill = { spellID = 14324 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.05, 18.52),
             Class = "HUNTER",
             MinLevel = 40,
             OnlyInZones = { 1454 },
@@ -750,7 +740,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             LearnSkill = { spellID = 14925 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.34, 14.83),
             Class = "HUNTER",
             MinLevel = 40,
             OnlyInZones = { 1454 },
@@ -760,7 +749,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             LearnSkill = { spellID = 6078 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             MinLevel = 38,
             OnlyInZones = { 1454 },
@@ -771,7 +759,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             LearnSkill = { spellID = 8106 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             MinLevel = 40,
             OnlyInZones = { 1454 },
@@ -874,7 +861,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             MinLevel = 40,
             OnlyInZones = { 1454 },
@@ -941,7 +927,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         {
             LearnSkill = { spellID = 825 },
             Note = { "CHOOSE_RACIAL_MOUNT_COLOUR" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 69.4, 13.14),
             Class = { "HUNTER", "MAGE", "ROGUE", "SHAMAN", "WARRIOR" },
             DontHaveSpell = 825,
             MinLevel = 40,
@@ -1044,7 +1029,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         {
             LearnSkill = { spellID = 10861 },
             Note = { "CHOOSE_RACIAL_MOUNT_COLOUR" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1411, 55.28, 75.49),
             AnyOf = { { ClassNot = "WARLOCK" }, { Class = "WARLOCK", DontHaveSpell = 5784 } },
             DontHaveSpell = 10861,
             MinLevel = 40,
@@ -1141,7 +1125,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         {
             LearnSkill = { spellID = 18995 },
             Note = { "CHOOSE_RACIAL_MOUNT_COLOUR" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1412, 47.64, 58.47),
             DontHaveSpell = 18995,
             MinLevel = 40,
             Money = { copper = 900000, operator = ">=" },
@@ -1284,7 +1267,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         {
             LearnSkill = { spellID = 10906 },
             Note = { "CHOOSE_RACIAL_MOUNT_COLOUR" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 60.09, 52.54),
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARRIOR" },
             DontHaveSpell = { 10906, 13819 },
             MinLevel = 40,
@@ -1378,7 +1360,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             LearnSkill = { spellID = 8413 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.13, 10.04),
             Class = "MAGE",
             MinLevel = 38,
             OnlyInZones = { 1458 },
@@ -1389,7 +1370,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             LearnSkill = { spellID = 8423 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.13, 10.04),
             Class = "MAGE",
             MinLevel = 40,
             OnlyInZones = { 1458 },
@@ -1399,7 +1379,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             LearnSkill = { spellID = 11418 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 84.2, 15.56),
             Class = "MAGE",
             MinLevel = 40,
             OnlyInZones = { 1458 },
@@ -1556,7 +1535,6 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         {
             LearnSkill = { spellID = 10906 },
             Note = { "CHOOSE_RACIAL_MOUNT_COLOUR" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 60.09, 52.54),
             Class = "MAGE",
             DontHaveSpell = { 10906, 13819 },
             HasSpell = 3563,

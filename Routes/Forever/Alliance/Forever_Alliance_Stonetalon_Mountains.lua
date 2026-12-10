@@ -497,7 +497,6 @@ APR.RouteQuestStepList["Forever-Alliance-Stonetalon-Ashenvale"] = {
         },
         {
             LearnSkill = { spellID = 2567 },
-            Coord = { x = 2329.19, y = 9908.6 },
             Class = "WARRIOR",
             IsQuestUncompleted = 741,
             MinLevel = 1,
@@ -517,7 +516,6 @@ APR.RouteQuestStepList["Forever-Alliance-Stonetalon-Ashenvale"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 2563.98, y = 10179 },
             Class = "DRUID",
             Race = { "NightElf", "Skyborne" },
             Zone = 1457,
@@ -525,7 +523,6 @@ APR.RouteQuestStepList["Forever-Alliance-Stonetalon-Ashenvale"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 2316.91, y = 9991.88 },
             Class = "WARRIOR",
             Zone = 1457,
             _index = 56,
@@ -540,7 +537,6 @@ APR.RouteQuestStepList["Forever-Alliance-Stonetalon-Ashenvale"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1457, 37, 21.92),
             Class = "ROGUE",
             Zone = 1457,
             _index = 58,
@@ -565,7 +561,6 @@ APR.RouteQuestStepList["Forever-Alliance-Stonetalon-Ashenvale"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1457, 37.9, 82.74),
             Class = "PRIEST",
             Race = { "Dwarf", "Gnome", "Human", "NightElf" },
             Zone = 1457,

@@ -397,7 +397,6 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad"] = {
         },
         {
             LearnSkill = { spellID = 3563 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 84.18, 15.59),
             Class = "MAGE",
             MinLevel = 20,
             Race = { "Orc", "Scourge", "Troll" },
@@ -3043,7 +3042,6 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             LearnSkill = { spellIDs = { 5011, 202 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 57.31, 32.77),
             Class = "HUNTER",
             MinLevel = 1,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -4380,7 +4378,6 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             LearnSkill = { spellID = 11564 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 48.32, 15.98),
             Class = "WARRIOR",
             MinLevel = 32,
             SkipForLvl = 34,
@@ -4389,7 +4386,6 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             LearnSkill = { spellID = 8380 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 48.32, 15.98),
             Class = "WARRIOR",
             MinLevel = 34,
             Zone = 1458,
@@ -4397,7 +4393,6 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             LearnSkill = { spellID = 8623 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 83.86, 72.06),
             Class = "ROGUE",
             MinLevel = 32,
             Race = { "Orc", "Scourge", "Skyborne", "Troll" },
@@ -4407,7 +4402,6 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             LearnSkill = { spellID = 8696 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 83.86, 72.06),
             Class = "ROGUE",
             MinLevel = 34,
             Race = { "Orc", "Scourge", "Skyborne", "Troll" },
@@ -4416,7 +4410,6 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             LearnSkill = { spellID = 6229 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 88.93, 15.86),
             Class = "WARLOCK",
             MinLevel = 32,
             Race = { "Orc", "Scourge", "Troll" },
@@ -4426,7 +4419,6 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             LearnSkill = { spellID = 7648 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 88.93, 15.86),
             Class = "WARLOCK",
             MinLevel = 34,
             Race = { "Orc", "Scourge", "Troll" },
@@ -4435,7 +4427,6 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             LearnSkill = { spellID = 8407 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.15, 10.05),
             Class = "MAGE",
             MinLevel = 32,
             Race = { "Orc", "Scourge", "Troll" },
@@ -4445,7 +4436,6 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             LearnSkill = { spellID = 8492 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 85.15, 10.05),
             Class = "MAGE",
             MinLevel = 34,
             Race = { "Orc", "Scourge", "Troll" },
@@ -4468,7 +4458,6 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             LearnSkill = { spellID = 9473 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 47.55, 18.91),
             Class = "PRIEST",
             MinLevel = 32,
             Race = { "Scourge", "Troll" },
@@ -4478,7 +4467,6 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             LearnSkill = { spellID = 8105 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 47.55, 18.91),
             Class = "PRIEST",
             MinLevel = 34,
             Race = { "Scourge", "Troll" },
@@ -4553,7 +4541,6 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             LearnSkill = { spellID = 22568 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 52.53, 40.58),
             Class = "DRUID",
             MinLevel = 32,
             Race = { "Skyborne", "Tauren" },
@@ -4563,7 +4550,6 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             LearnSkill = { spellID = 1823 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 52.53, 40.58),
             Class = "DRUID",
             MinLevel = 34,
             Race = { "Skyborne", "Tauren" },
@@ -5003,7 +4989,6 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.48, 27.25),
             Class = "DRUID",
             MinLevel = 1,
             Race = { "Skyborne", "Tauren" },

@@ -87,7 +87,6 @@ APR.RouteQuestStepList["Forever-Alliance-Western-Plaguelands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1124.57, y = -4647.6 },
             Class = "ROGUE",
             Zone = 1455,
             _index = 6,
@@ -112,7 +111,6 @@ APR.RouteQuestStepList["Forever-Alliance-Western-Plaguelands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1111.62, y = -4599.09 },
             Class = "WARLOCK",
             Race = { "Gnome", "Human" },
             Zone = 1455,
@@ -142,7 +140,6 @@ APR.RouteQuestStepList["Forever-Alliance-Western-Plaguelands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -896.43, y = -4601.7 },
             Class = "PALADIN",
             Race = { "Dwarf", "Human" },
             Zone = 1455,
@@ -166,7 +163,6 @@ APR.RouteQuestStepList["Forever-Alliance-Western-Plaguelands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -906.01, y = -4624.29 },
             Range = 5,
             Class = "PRIEST",
             Race = { "Dwarf", "Gnome", "Human", "NightElf" },
@@ -354,14 +350,12 @@ APR.RouteQuestStepList["Forever-Alliance-Western-Plaguelands"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1234.65, y = -5035.67 },
             Class = "WARRIOR",
             Zone = 1455,
             _index = 37,
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1274.06, y = -5010.43 },
             Class = "HUNTER",
             Race = { "Dwarf", "Human", "NightElf", "Skyborne" },
             Zone = 1455,

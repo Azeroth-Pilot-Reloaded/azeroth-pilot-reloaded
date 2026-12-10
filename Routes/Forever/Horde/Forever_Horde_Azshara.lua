@@ -69,7 +69,6 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
         },
         {
             LearnSkill = { spellID = 10467 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
             Class = "SHAMAN",
             MinLevel = 52,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -79,7 +78,6 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
         },
         {
             LearnSkill = { spellID = 10408 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.82, 36.41),
             Class = "SHAMAN",
             MinLevel = 54,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -88,7 +86,6 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
         },
         {
             LearnSkill = { spellID = 11342 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             MinLevel = 52,
             Race = { "Orc", "Scourge", "Skyborne", "Troll" },
@@ -98,7 +95,6 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
         },
         {
             LearnSkill = { spellID = 11294 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             MinLevel = 54,
             Race = { "Orc", "Scourge", "Skyborne", "Troll" },
@@ -120,7 +116,6 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             Race = { "Orc", "Scourge", "Troll" },
             Zone = 1454,
@@ -146,7 +141,6 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
         },
         {
             LearnSkill = { spellID = 10186 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.36, 85.54),
             Class = "MAGE",
             MinLevel = 52,
             Race = { "Orc", "Scourge", "Troll" },
@@ -156,7 +150,6 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
         },
         {
             LearnSkill = { spellID = 10199 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.36, 85.54),
             Class = "MAGE",
             MinLevel = 54,
             Race = { "Orc", "Scourge", "Troll" },
@@ -172,7 +165,6 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
         },
         {
             LearnSkill = { spellID = 10946 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             MinLevel = 52,
             Race = { "Scourge", "Troll" },
@@ -327,7 +319,6 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
         },
         {
             LearnSkill = { spellID = 13543 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.05, 18.52),
             Class = "HUNTER",
             MinLevel = 52,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -336,8 +327,7 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
             _index = 29,
         },
         {
-            LearnSkill = { spellID = 14290 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.05, 18.52),
+            LearnSkill = { spellID = 2643 },
             Class = "HUNTER",
             MinLevel = 54,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -353,7 +343,6 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
         },
         {
             LearnSkill = { spellID = 24631 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.33, 14.83),
             Class = "HUNTER",
             MinLevel = 54,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
@@ -362,7 +351,6 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
         },
         {
             LearnSkill = { spellID = 11551 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 79.91, 31.36),
             Class = "WARRIOR",
             MinLevel = 52,
             SkipForLvl = 54,
@@ -371,7 +359,6 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
         },
         {
             LearnSkill = { spellID = 11605 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 79.91, 31.36),
             Class = "WARRIOR",
             MinLevel = 54,
             Zone = 1454,

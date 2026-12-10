@@ -93,8 +93,6 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         {
             LearnProfession = 8617,
             Note = { "FOREVER_PROF_SKINNING_JOURNEYMAN" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 72.14, 62.21),
-            RaidIcon = 1292,
             Faction = "Alliance",
             Zone = 1453,
             _index = 11,
@@ -102,26 +100,20 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         {
             LearnProfession = 8617,
             Note = { "FOREVER_PROF_SKINNING_JOURNEYMAN" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 63.36, 45.42),
-            RaidIcon = 7088,
             Faction = "Horde",
             Zone = 1454,
             _index = 12,
         },
         {
-            LearnSkill = { spellID = 1229517, npcID = 1292 },
+            LearnSkill = { spellID = 1229517 },
             Note = { "FOREVER_PROF_SKINNING_JOURNEYMAN" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 72.14, 62.21),
-            RaidIcon = 1292,
             Faction = "Alliance",
             Zone = 1453,
             _index = 13,
         },
         {
-            LearnSkill = { spellID = 1229517, npcID = 7088 },
+            LearnSkill = { spellID = 1229517 },
             Note = { "FOREVER_PROF_SKINNING_JOURNEYMAN" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 63.36, 45.42),
-            RaidIcon = 7088,
             Faction = "Horde",
             Zone = 1454,
             _index = 14,
@@ -205,8 +197,6 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         {
             LearnProfession = 8618,
             Note = { "FOREVER_PROF_SKINNING_EXPERT" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 72.14, 62.21),
-            RaidIcon = 1292,
             Faction = "Alliance",
             Zone = 1453,
             _index = 24,
@@ -214,8 +204,6 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         {
             LearnProfession = 8618,
             Note = { "FOREVER_PROF_SKINNING_EXPERT" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 63.36, 45.42),
-            RaidIcon = 7088,
             Faction = "Horde",
             Zone = 1454,
             _index = 25,
@@ -271,8 +259,6 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         {
             LearnProfession = 10768,
             Note = { "FOREVER_PROF_SKINNING_ARTISAN" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 72.14, 62.21),
-            RaidIcon = 1292,
             Faction = "Alliance",
             Zone = 1453,
             _index = 32,
@@ -280,8 +266,6 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         {
             LearnProfession = 10768,
             Note = { "FOREVER_PROF_SKINNING_ARTISAN" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 63.36, 45.42),
-            RaidIcon = 7088,
             Faction = "Horde",
             Zone = 1454,
             _index = 33,

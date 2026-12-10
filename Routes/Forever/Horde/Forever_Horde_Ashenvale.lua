@@ -827,7 +827,6 @@ APR.RouteQuestStepList["Forever-Horde-Ashenvale"] = {
         },
         {
             LearnSkill = { spellID = 1833 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             MinLevel = 26,
             Race = { "Orc", "Scourge", "Skyborne", "Troll" },
@@ -836,7 +835,6 @@ APR.RouteQuestStepList["Forever-Horde-Ashenvale"] = {
         },
         {
             LearnSkill = { spellID = 8687 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             MinLevel = 28,
             Race = { "Orc", "Scourge", "Skyborne", "Troll" },
@@ -845,7 +843,6 @@ APR.RouteQuestStepList["Forever-Horde-Ashenvale"] = {
         },
         {
             LearnSkill = { spellID = 1456 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             MinLevel = 26,
             Race = { "Orc", "Scourge", "Troll" },
@@ -854,7 +851,6 @@ APR.RouteQuestStepList["Forever-Horde-Ashenvale"] = {
         },
         {
             LearnSkill = { spellID = 6217 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             MinLevel = 28,
             Race = { "Orc", "Scourge", "Troll" },
@@ -950,7 +946,6 @@ APR.RouteQuestStepList["Forever-Horde-Ashenvale"] = {
         },
         {
             LearnSkill = { spellID = 1850 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.79, 31.81),
             Class = "DRUID",
             MinLevel = 26,
             Race = { "Skyborne", "Tauren" },
@@ -959,7 +954,6 @@ APR.RouteQuestStepList["Forever-Horde-Ashenvale"] = {
         },
         {
             LearnSkill = { spellID = 3029 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.79, 31.81),
             Class = "DRUID",
             MinLevel = 28,
             Race = { "Skyborne", "Tauren" },

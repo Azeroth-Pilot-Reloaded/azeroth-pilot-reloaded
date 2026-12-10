@@ -1,6 +1,6 @@
 -- Reusable service discovery. All client observations and taxi data are injected.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("services", 14) then return end
+if not Lib:BeginModule("services", 15) then return end
 local Instance = Lib.Instance
 Lib.serviceLocations = Lib.serviceLocations or {}
 local PROFESSIONS = {
@@ -289,25 +289,110 @@ function Instance:GetServiceChoices(query)
     return choices
 end
 
--- Reuse the library's profession/weapon definitions for initial learning.
--- Higher profession ranks and recipes need exact capability evidence; their
--- spell names are not stable identifiers and must never be guessed by the host.
-function Instance:GetTrainingServiceQuery(spellID, professionOnly)
-    for _, skill in ipairs(PROFESSIONS) do
-        if skill[2] == spellID then return {service = "trainer", skill = skill[1]} end
+-- Initial expansion training is a different lesson from the base profession.
+local MIDNIGHT_PROFESSIONS = {
+    [471003] = 171, [471004] = 164, [471005] = 185, [471006] = 333, [471007] = 202,
+    [471008] = 356, [471009] = 182, [471010] = 773, [471011] = 755, [471012] = 165,
+    [471013] = 186, [471014] = 393, [471015] = 197,
+}
+local TRAINING_SERVICES = {class = true, trainer = true, weapon = true, pet = true}
+
+-- Weapon proficiency class masks from the Forever 1.60.1 SkillLineAbility table.
+local WEAPON_CLASSES = {
+    WARRIOR = {196, 197, 198, 199, 200, 201, 202, 227, 264, 266, 1180, 2567, 5011, 15590},
+    HUNTER = {196, 197, 200, 201, 202, 227, 264, 266, 1180, 2567, 5011, 15590},
+    ROGUE = {196, 198, 201, 264, 266, 1180, 2567, 5011, 15590},
+    PALADIN = {196, 197, 198, 199, 200, 201, 202},
+    SHAMAN = {196, 197, 198, 199, 227, 1180, 15590},
+    DRUID = {198, 199, 200, 227, 1180, 15590},
+    PRIEST = {198, 227, 1180}, MAGE = {201, 227, 1180}, WARLOCK = {201, 227, 1180},
+}
+local function Includes(ids, wanted)
+    for _, id in ipairs(ids or EMPTY) do
+        if id == wanted then return true end
     end
-    if not professionOnly then
-        for _, skill in ipairs(WEAPONS) do
-            if skill[2] == spellID then return {service = "weapon", skill = skill[1]} end
+    return false
+end
+
+function Instance:GetTrainingServiceQuery(spellID, professionOnly, pet)
+    if not spellID then return {service = pet and "pet" or "class", allAvailable = true} end
+    local ids = type(spellID) == "table" and spellID or {spellID}
+    local query = {service = professionOnly and "trainer" or "training", spellIDs = ids, requireSpellEvidence = true}
+    if #ids ~= 1 then return query end
+    local id = ids[1]
+    local skill = self.profile == "retail" and MIDNIGHT_PROFESSIONS[id]
+    if skill then
+        query.service, query.skill, query.expansion = "trainer", skill, 11
+        query.requirements = {skill = {id = skill, min = 1}}
+        if skill == 356 then
+            query.requirements.minLevel = 78
+        elseif skill ~= 182 and skill ~= 186 and skill ~= 393 then
+            query.requirements.minLevel = 80
+        end
+        return query
+    end
+    if not professionOnly and self.profile == "forever" then
+        for _, weapon in ipairs(WEAPONS) do
+            if weapon[2] == id then
+                query.service, query.skill = "weapon", weapon[1]
+                if id == 200 then query.requirements = {minLevel = 20} end
+                return query
+            end
         end
     end
-    return {service = professionOnly and "trainer" or "class", spellIDs = spellID and {spellID} or nil,
-        requireSpellEvidence = professionOnly == true}
+    for _, profession in ipairs(PROFESSIONS) do
+        if profession[2] == id then
+            query.service, query.skill = "trainer", profession[1]
+            return query
+        end
+    end
+    return query
 end
 
 local FACTION_SIDE = {Alliance = "A", Horde = "H"}
-function Instance:ServiceMatches(record, query, character)
-    if record.service ~= query.service then return false end
+local function TrainingMatches(self, record, query, character, ranks)
+    local curriculum = self.profile == "forever" and Lib.foreverTraining and Lib.foreverTraining[record.npcID]
+    if query.allAvailable and record.service == "class" and self.profile == "forever"
+        and self:GetServiceLocations() == Lib.serviceLocations.forever and not curriculum then return false end
+    if query.allAvailable and curriculum and curriculum.maxLevel then
+        if not character.level then return nil end
+        if character.level > curriculum.maxLevel then return false end
+    end
+    for _, wanted in ipairs(query.spellIDs or EMPTY) do
+        if record.service == "weapon" and self.profile == "forever" then
+            if not character.class then return nil end
+            if not Includes(WEAPON_CLASSES[character.class], wanted) then return false end
+        end
+        if record.spellIDs then
+            if not Includes(record.spellIDs, wanted) then return false end
+        elseif curriculum then
+            local minimum = curriculum[wanted]
+            if not minimum then return false end
+            if type(minimum) == "number" then
+                local actual = character.level
+                if record.service == "trainer" then
+                    actual = ranks and ranks[record.skill]
+                    if actual == nil and self.env.getSkillLevel then
+                        actual = self.env.getSkillLevel(record.skill)
+                        if ranks then ranks[record.skill] = actual or false end
+                    end
+                end
+                if type(actual) ~= "number" then return nil end
+                if actual < minimum then return false end
+            end
+        elseif query.requireSpellEvidence then
+            -- Registered catalogs are complete snapshots. Injected providers can publish late data.
+            if self:GetServiceLocations() == Lib.serviceLocations[self.profile] then return false end
+            return nil
+        end
+    end
+    return true
+end
+
+function Instance:ServiceMatches(record, query, character, ranks)
+    if record.service ~= query.service and not (query.service == "training" and TRAINING_SERVICES[record.service]) then
+        return false
+    end
     if query.npcID and record.npcID ~= query.npcID then return false end
     if query.skill and record.skill ~= query.skill then return false end
     if query.expansion ~= nil and record.expansion ~= query.expansion then return false end
@@ -315,7 +400,7 @@ function Instance:ServiceMatches(record, query, character)
         if not character.faction then return nil end
         if record.faction ~= FACTION_SIDE[character.faction] then return false end
     end
-    if record.service == "class" then
+    if record.service == "class" or record.service == "pet" then
         if not record.class then return false end
         if not character.class then return nil end
         if record.class ~= character.class then return false end
@@ -325,22 +410,34 @@ function Instance:ServiceMatches(record, query, character)
         local available = self:CheckRequirements(record.requirements, character)
         if available ~= true then return available end
     end
-    -- Exact spell IDs also identify profession ranks and recipes. A profession
-    -- category alone cannot certify that a trainer teaches the requested rank.
-    if query.spellIDs then
-        if type(record.spellIDs) ~= "table" then
-            if query.requireSpellEvidence then return nil end
-        else
-            for _, wanted in ipairs(query.spellIDs) do
-                local found = false
-                for _, taught in ipairs(record.spellIDs) do
-                    if wanted == taught then found = true; break end
-                end
-                if not found then return false end
+    if query.requirements then
+        if not self.CheckRequirements then return nil end
+        local available = self:CheckRequirements(query.requirements, character)
+        if available ~= true then return available end
+    end
+    if query.spellIDs or query.allAvailable then return TrainingMatches(self, record, query, character, ranks) end
+    return true
+end
+
+-- Opening a trainer window can precede route resolution or happen with navigation disabled.
+function Instance:CanTrainAt(npcID, query, character)
+    if not npcID then return false end
+    local source = self:GetServiceLocations()
+    local contact = self.trainingContact
+    if not contact or contact.npcID ~= npcID or contact.source ~= source then
+        contact = {npcID = npcID, source = source, records = {}}
+        local groups = self.serviceIndex and self.serviceIndex.source == source and self.serviceIndex.groups
+        for _, record in ipairs(groups and groups.training or source) do
+            if record.npcID == npcID and TRAINING_SERVICES[record.service] then
+                contact.records[#contact.records + 1] = record
             end
         end
+        self.trainingContact = contact
     end
-    return true
+    for _, record in ipairs(contact.records) do
+        if self:ServiceMatches(record, query, character) == true then return true end
+    end
+    return false
 end
 
 function Instance:IsServiceArrival(position, target, radius, heightTolerance)
@@ -478,6 +575,11 @@ function Job:Advance(operations, milliseconds)
                     local group = self.index.groups[record.service]
                     if not group then group = {}; self.index.groups[record.service] = group end
                     group[#group + 1] = record
+                    if TRAINING_SERVICES[record.service] then
+                        local trainers = self.index.groups.training
+                        if not trainers then trainers = {}; self.index.groups.training = trainers end
+                        trainers[#trainers + 1] = record
+                    end
                 end
             end
             return count
@@ -520,7 +622,8 @@ function Job:Advance(operations, milliseconds)
                 if not target then self.waitingData = true end
             end
         else
-            local matches = nav:ServiceMatches(record, self.query, self.character)
+            if self.query.spellIDs and not self.trainingRanks then self.trainingRanks = {} end
+            local matches = nav:ServiceMatches(record, self.query, self.character, self.trainingRanks)
             if matches == nil then self.waitingData = true end
             if matches then
                 target = self.positionCache and self.positionCache[record]

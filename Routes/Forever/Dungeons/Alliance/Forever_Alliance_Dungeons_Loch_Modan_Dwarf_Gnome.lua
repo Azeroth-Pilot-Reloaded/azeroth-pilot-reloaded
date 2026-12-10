@@ -1974,7 +1974,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { spellID = 196 },
-            Coord = { x = -1197.27, y = -5041.49 },
             Class = "ROGUE",
             MinLevel = 1,
             Zone = 1455,
@@ -1982,7 +1981,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -907.69, y = -4592.93 },
             Class = "PALADIN",
             MinLevel = 1,
             Zone = 1455,
@@ -2029,8 +2027,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1086.5, y = -4642.4 },
-            RaidIcon = { { npcID = 258098 } },
             Class = "SHAMAN",
             MinLevel = 1,
             Zone = 1455,
@@ -2038,7 +2034,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.48, y = -4614.62 },
             Class = "MAGE",
             MinLevel = 1,
             Zone = 1455,
@@ -2046,7 +2041,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -912.88, y = -4625.99 },
             Class = "PRIEST",
             MinLevel = 1,
             Zone = 1455,
@@ -2062,7 +2056,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1120.72, y = -4650.12 },
             Class = "ROGUE",
             MinLevel = 1,
             Zone = 1455,
@@ -2078,7 +2071,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1111.62, y = -4599.09 },
             Class = "WARLOCK",
             MinLevel = 1,
             Zone = 1455,
@@ -2121,7 +2113,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1234.65, y = -5035.67 },
             Class = "WARRIOR",
             MinLevel = 1,
             Zone = 1455,

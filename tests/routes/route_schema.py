@@ -247,7 +247,7 @@ class RouteSchema:
             "EquipItem": obj({"itemID": ID, "slot": SLOT}, required=("itemID", "slot")),
             "TameBeast": obj({"npcID": ID, "spellID": ID, "text": TEXT, "Text": TEXT}),
             "Repair": obj({"npcID": ID, "minDurability": number(0, 100)}, required=("npcID",)),
-            "LearnSkill": obj({"spellID": ID, "spellIDs": IDS, "allAvailable": BOOL, "npcID": ID,
+            "LearnSkill": obj({"spellID": ID, "spellIDs": IDS, "allAvailable": BOOL, "npcID": ID, "pet": BOOL,
                                "text": TEXT, "Text": TEXT}, choices=(("spellID", "spellIDs", "allAvailable"),)),
         })
         for name in "TakePortal EnterInstance LeaveInstance EnterScenario DoScenario LeaveScenario".split():

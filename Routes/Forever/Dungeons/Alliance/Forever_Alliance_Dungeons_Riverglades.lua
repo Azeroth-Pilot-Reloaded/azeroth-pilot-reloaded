@@ -2022,7 +2022,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 861.14, y = -8573.03 },
             Class = "PALADIN",
             MinLevel = 1,
             Zone = 1453,
@@ -2030,7 +2029,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 862.89, y = -8519.61 },
             Class = "PRIEST",
             MinLevel = 1,
             Zone = 1453,
@@ -2054,7 +2052,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 323.3, y = -8689.29 },
             Class = "WARRIOR",
             MinLevel = 1,
             Zone = 1453,
@@ -2096,15 +2093,13 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = 552.78, y = -8415.71 },
             Class = "HUNTER",
             MinLevel = 1,
             Zone = 1453,
             _index = 248,
         },
         {
-            LearnSkill = { allAvailable = true, npcID = 2879 },
-            Coord = { x = 553.22, y = -8422.23 },
+            LearnSkill = { allAvailable = true, pet = true },
             Class = "HUNTER",
             MinLevel = 1,
             Zone = 1453,
@@ -2187,8 +2182,6 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -1086.5, y = -4642.4 },
-            RaidIcon = 258098,
             Class = "SHAMAN",
             MinLevel = 1,
             Zone = 1455,

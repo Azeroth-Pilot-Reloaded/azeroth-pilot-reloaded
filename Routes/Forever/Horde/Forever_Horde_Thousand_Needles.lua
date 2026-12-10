@@ -192,7 +192,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 1850 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.79, 31.81),
             Class = "DRUID",
             IsQuestUncompleted = 1086,
             MinLevel = 26,
@@ -203,7 +202,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 3029 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.79, 31.81),
             Class = "DRUID",
             IsQuestUncompleted = 1086,
             MinLevel = 28,
@@ -214,7 +212,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 783 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.79, 31.81),
             Class = "DRUID",
             IsQuestUncompleted = 1086,
             MinLevel = 30,
@@ -250,7 +247,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 3045 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 59.13, 86.91),
             Class = "HUNTER",
             IsQuestUncompleted = 1086,
             MinLevel = 26,
@@ -261,7 +257,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14319 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 59.13, 86.91),
             Class = "HUNTER",
             IsQuestUncompleted = 1086,
             MinLevel = 28,
@@ -272,7 +267,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 5384 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 59.13, 86.91),
             Class = "HUNTER",
             IsQuestUncompleted = 1086,
             MinLevel = 30,
@@ -282,7 +276,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 24559 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 54.07, 84.02),
             Class = "HUNTER",
             IsQuestUncompleted = 1086,
             MinLevel = 30,
@@ -292,7 +285,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 6178 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 57.59, 85.5),
             Class = "WARRIOR",
             IsQuestUncompleted = 1086,
             MinLevel = 26,
@@ -302,7 +294,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 7887 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 57.59, 85.5),
             Class = "WARRIOR",
             IsQuestUncompleted = 1086,
             MinLevel = 28,
@@ -312,7 +303,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 7369 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 57.27, 87.34),
             Class = "WARRIOR",
             IsQuestUncompleted = 1086,
             MinLevel = 30,
@@ -359,7 +349,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 992 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 25.31, 15.24),
             Class = "PRIEST",
             IsQuestUncompleted = 857,
             MinLevel = 26,
@@ -370,7 +359,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8104 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 25.31, 15.24),
             Class = "PRIEST",
             IsQuestUncompleted = 857,
             MinLevel = 28,
@@ -381,7 +369,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 602 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 25.31, 15.24),
             Class = "PRIEST",
             IsQuestUncompleted = 857,
             MinLevel = 30,
@@ -391,7 +378,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 120 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.74, 14.48),
             Class = "MAGE",
             IsQuestUncompleted = 857,
             MinLevel = 26,
@@ -402,7 +388,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 759 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.74, 14.48),
             Class = "MAGE",
             IsQuestUncompleted = 857,
             MinLevel = 28,
@@ -413,7 +398,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8412 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.74, 14.48),
             Class = "MAGE",
             IsQuestUncompleted = 857,
             MinLevel = 30,
@@ -423,7 +407,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 3566 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.48, 16.91),
             Class = "MAGE",
             IsQuestUncompleted = 857,
             MinLevel = 30,
@@ -432,8 +415,7 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
             _index = 33,
         },
         {
-            LearnSkill = { spellID = 408443 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 23.64, 18.74),
+            LearnSkill = { spellID = 943 },
             Class = "SHAMAN",
             IsQuestUncompleted = 1534,
             MinLevel = 26,
@@ -444,7 +426,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8053 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 23.64, 18.74),
             Class = "SHAMAN",
             IsQuestUncompleted = 1534,
             MinLevel = 28,
@@ -455,7 +436,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 556 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 23.64, 18.74),
             Class = "SHAMAN",
             IsQuestUncompleted = 1534,
             MinLevel = 30,
@@ -472,9 +452,7 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnProfession = 3278,
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 29.68, 21.19),
             Range = 5,
-            RaidIcon = { { npcID = 2798 } },
             AnyOf = { { Race = { "Orc", "Skyborne", "Tauren", "Troll" }, Class = "SHAMAN", IsQuestUncompleted = 1534 }, { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" }, IsQuestUncompleted = 857 } },
             HasSpell = 3273,
             Money = { operator = ">=", copper = 1000 },
@@ -491,9 +469,7 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnProfession = 7928,
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 29.68, 21.19),
             Range = 5,
-            RaidIcon = { { npcID = 2798 } },
             AnyOf = { { Race = { "Orc", "Skyborne", "Tauren", "Troll" }, Class = "SHAMAN", IsQuestUncompleted = 1534 }, { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" }, IsQuestUncompleted = 857 } },
             HasSpell = 3273,
             Money = { operator = ">=", copper = 5000 },
@@ -1704,7 +1680,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8412 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.74, 14.48),
             Class = "MAGE",
             HasSpell = 3566,
             IsQuestUncompleted = 1131,
@@ -1716,7 +1691,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8422 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.74, 14.48),
             Class = "MAGE",
             HasSpell = 3566,
             IsQuestUncompleted = 1131,
@@ -1793,7 +1767,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 14319 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 59.13, 86.91),
             Class = "HUNTER",
             IsQuestUncompleted = 5062,
             MinLevel = 28,
@@ -1804,7 +1777,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 5384 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 59.13, 86.91),
             Class = "HUNTER",
             IsQuestUncompleted = 5062,
             MinLevel = 30,
@@ -1814,7 +1786,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 24559 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 54.07, 84.02),
             Class = "HUNTER",
             IsQuestUncompleted = 5062,
             MinLevel = 30,
@@ -1824,7 +1795,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 7887 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 57.59, 85.5),
             Class = "WARRIOR",
             IsQuestUncompleted = 5062,
             MinLevel = 28,
@@ -1834,7 +1804,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 7369 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 57.27, 87.34),
             Class = "WARRIOR",
             IsQuestUncompleted = 5062,
             MinLevel = 30,
@@ -1902,7 +1871,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 3029 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.79, 31.81),
             Class = "DRUID",
             IsQuestUncompleted = 1153,
             MinLevel = 28,
@@ -1913,7 +1881,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 783 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 76.79, 31.81),
             Class = "DRUID",
             IsQuestUncompleted = 1153,
             MinLevel = 30,
@@ -1923,7 +1890,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8104 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 25.31, 15.24),
             Class = "PRIEST",
             IsQuestUncompleted = 1153,
             MinLevel = 28,
@@ -1934,7 +1900,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 602 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 25.31, 15.24),
             Class = "PRIEST",
             IsQuestUncompleted = 1153,
             MinLevel = 30,
@@ -1944,7 +1909,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 759 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.74, 14.48),
             Class = "MAGE",
             IsQuestUncompleted = 1153,
             MinLevel = 28,
@@ -1955,7 +1919,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8412 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.74, 14.48),
             Class = "MAGE",
             IsQuestUncompleted = 1153,
             MinLevel = 30,
@@ -1965,7 +1928,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 3566 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 22.48, 16.91),
             Class = "MAGE",
             IsQuestUncompleted = 1153,
             MinLevel = 30,
@@ -1975,7 +1937,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8053 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 23.64, 18.74),
             Class = "SHAMAN",
             IsQuestUncompleted = 1153,
             MinLevel = 28,
@@ -1986,7 +1947,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 556 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 23.64, 18.74),
             Class = "SHAMAN",
             IsQuestUncompleted = 1153,
             MinLevel = 30,
@@ -2003,9 +1963,7 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnProfession = 7928,
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 29.68, 21.19),
             Range = 5,
-            RaidIcon = { { npcID = 2798 } },
             HasSpell = 3273,
             IsQuestUncompleted = 1153,
             Money = { operator = ">=", copper = 5000 },
@@ -2893,7 +2851,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8412 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.36, 85.54),
             Class = "MAGE",
             IsQuestUncompleted = 1145,
             MinLevel = 30,
@@ -2904,7 +2861,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8422 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 38.36, 85.54),
             Class = "MAGE",
             IsQuestUncompleted = 1145,
             MinLevel = 32,
@@ -2927,7 +2883,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 1760 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             IsQuestUncompleted = 1145,
             MinLevel = 30,
@@ -2938,7 +2893,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8623 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 43.9, 54.65),
             Class = "ROGUE",
             IsQuestUncompleted = 1145,
             MinLevel = 32,
@@ -2948,7 +2902,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 37.95, 37.75),
             Class = "SHAMAN",
             IsQuestUncompleted = 1145,
             MinLevel = 1,
@@ -2972,7 +2925,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 2941 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             IsQuestUncompleted = 1145,
             MinLevel = 30,
@@ -2983,7 +2935,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 6213 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 48.62, 46.95),
             Class = "WARLOCK",
             IsQuestUncompleted = 1145,
             MinLevel = 32,
@@ -3053,7 +3004,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 7369 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 79.91, 31.36),
             Class = "WARRIOR",
             IsQuestUncompleted = 1431,
             MinLevel = 30,
@@ -3063,7 +3013,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 20658 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 79.91, 31.36),
             Class = "WARRIOR",
             IsQuestUncompleted = 1431,
             MinLevel = 32,
@@ -3073,7 +3022,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         {
             LearnSkill = { spellID = 5384 },
             Note = { "SAVE_MONEY_UPCOMING_PURCHASES" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.05, 18.52),
             Class = "HUNTER",
             IsQuestUncompleted = 1431,
             MinLevel = 30,
@@ -3085,7 +3033,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         {
             LearnSkill = { spellID = 14263 },
             Note = { "SAVE_MONEY_UPCOMING_PURCHASES" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.05, 18.52),
             Class = "HUNTER",
             IsQuestUncompleted = 1431,
             MinLevel = 32,
@@ -3095,7 +3042,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 24559 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 66.34, 14.83),
             Class = "HUNTER",
             IsQuestUncompleted = 1431,
             MinLevel = 30,
@@ -3117,7 +3063,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 197 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 81.52, 19.6),
             Class = "HUNTER",
             IsQuestUncompleted = 1431,
             MinLevel = 1,
@@ -3127,7 +3072,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 602 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             IsQuestUncompleted = 1431,
             MinLevel = 30,
@@ -3138,7 +3082,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         },
         {
             LearnSkill = { spellID = 6077 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 35.59, 87.8),
             Class = "PRIEST",
             IsQuestUncompleted = 1431,
             MinLevel = 32,
@@ -3869,7 +3812,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8696 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 26.82, 77.15),
             Class = "ROGUE",
             IsQuestUncompleted = 1115,
             MinLevel = 34,
@@ -3880,7 +3822,6 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-Second-Visit"] = {
         },
         {
             LearnSkill = { spellID = 8691 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 26.82, 77.15),
             Class = "ROGUE",
             IsQuestUncompleted = 1115,
             MinLevel = 36,

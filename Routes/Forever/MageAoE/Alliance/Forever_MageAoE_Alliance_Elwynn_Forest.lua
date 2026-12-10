@@ -241,8 +241,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Note = { "UPSTAIRS" },
-            Coord = { x = -188.23, y = -8851.58 },
             IsQuestUncompleted = 18,
             MinLevel = 1,
             Zone = 1429,
@@ -450,7 +448,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             ExtraLineText = "UPSTAIRS",
-            Coord = { x = 36.02, y = -9471.84 },
             IsQuestUncompleted = 85,
             MinLevel = 1,
             Zone = 1429,
@@ -776,7 +773,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Human"] = {
         {
             LearnSkill = { allAvailable = true },
             ExtraLineText = "UPSTAIRS",
-            Coord = { x = 36.02, y = -9471.84 },
             IsQuestUncompleted = 35,
             MinLevel = 1,
             Zone = 1429,
@@ -1177,7 +1173,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { spellID = 201 },
-            Coord = { x = 613.39, y = -8796.05 },
             IsQuestUncompleted = 6281,
             MinLevel = 1,
             Zone = 1453,
@@ -1219,7 +1214,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Human"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            Coord = { x = -928.4, y = -4614.46 },
             IsQuestUncompleted = 314,
             MinLevel = 1,
             Zone = 1455,
@@ -1374,7 +1368,6 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Human"] = {
         {
             LearnProfession = 2550,
             ExtraLineText = "NEED_PICK_2_EXTRA_QUESTS",
-            Coord = { x = -1576.47, y = -5673.07 },
             IsQuestUncompleted = 419,
             MinLevel = 1,
             Zone = 1426,
