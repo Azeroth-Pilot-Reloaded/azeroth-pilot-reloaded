@@ -603,11 +603,20 @@ for _, profile in ipairs({"forever", "retail"}) do
     local active = services:PeekTraining(authored)
     assert(active and not services:PeekTraining({LearnSkill = {allAvailable = true}}))
     assert(services.training == active and not services.request, "Previewing another row preserves the active search")
-    learning({LearnSkill = {allAvailable = true, pet = true}})
-    APR.NavigationData.serviceLocations = {trainer(52, 1, nil, "class", "MAGE"), trainer(53, 2, nil, "pet", "HUNTER")}
     character.class = "HUNTER"
+    APR.NavigationData.serviceLocations = {
+        trainer(52, 1, nil, "class", "HUNTER"),
+        trainer(53, 2, nil, "pet", "HUNTER"),
+    }
+    learning({LearnSkill = {allAvailable = true}})
     nav:GetDestination(authored); drain()
-    assert(services.training.record.npcID == 53)
+    assert(services.training.record.npcID == 52,
+        "An unflagged all-available Hunter step selects the class trainer")
+
+    learning({LearnSkill = {allAvailable = true, pet = true}})
+    nav:GetDestination(authored); drain()
+    assert(services.training.record.npcID == 53,
+        "An all-available pet lesson selects the reachable pet trainer even when the Hunter class trainer is closer")
     character.class = "MAGE"
 end
 print("Trainer objectives: Retail/Forever, exact spells/ranks/NPC/class, missing data, arrival and cancellation passed")
