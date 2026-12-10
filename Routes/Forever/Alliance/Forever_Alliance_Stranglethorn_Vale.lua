@@ -2443,7 +2443,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Swamp-of-Sorrows"] =
             _index = 12,
         },
         {
-            LearnSkill = { allAvailable = true },
+            LearnSkill = { allAvailable = true, pet = true },
             ExtraLineText = "ENSURE_PETS_FROST_RESISTANCE_MAXED",
             Class = "HUNTER",
             Race = { "Dwarf", "Human", "NightElf", "Skyborne" },
@@ -4570,7 +4570,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Third-Visit"] = {
             _index = 72,
         },
         {
-            LearnSkill = { allAvailable = true },
+            LearnSkill = { allAvailable = true, pet = true },
             ExtraLineText = "RETRAIN_PET_LEARN_FIRE_RESISTANCE_RANK_4_SHADOW",
             Class = "HUNTER",
             Race = { "Dwarf", "Human", "NightElf", "Skyborne" },
