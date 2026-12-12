@@ -27,6 +27,21 @@ class LocalizationNotificationTests(unittest.TestCase):
         ).isoformat()
         self.assertTrue(notification.should_ping(previous, 7, 1))
 
+    def test_missing_only_reminder_keeps_three_day_cooldown(self):
+        previous = {
+            "missing": 7,
+            "review": 2,
+            "last_ping": "2020-01-01T00:00:00+00:00",
+            "last_missing_ping": (datetime.now(timezone.utc) - timedelta(days=2)).isoformat(),
+        }
+        self.assertFalse(notification.should_ping(previous, 7, None))
+        self.assertTrue(notification.should_ping(previous, 8, None))
+
+        previous["last_missing_ping"] = (
+            datetime.now(timezone.utc) - timedelta(days=3, minutes=1)
+        ).isoformat()
+        self.assertTrue(notification.should_ping(previous, 7, None))
+
     def test_summary_keeps_both_counts(self):
         self.assertEqual(notification.build_summary_counts(7, 2), "7M/2R")
 
@@ -68,18 +83,87 @@ class LocalizationPreparationTests(unittest.TestCase):
         self.assertFalse(self.message_file.exists())
         self.post.assert_not_called()
 
-    def test_missing_review_counts_fail_without_changing_state(self):
-        for states in ({}, {"frFR": {"review": 2}, "deDE": {"state": "needs_review"}}):
-            with self.subTest(states=states):
-                self.scrape.return_value = states
-                with self.assertRaisesRegex(RuntimeError, "could not be fetched.*deDE"):
-                    notification.main(str(self.message_file))
-                self.assert_nothing_prepared()
-
-    def test_scraper_failure_preserves_state(self):
-        self.scrape.side_effect = RuntimeError("Cloudflare challenge detected")
-        with self.assertRaisesRegex(RuntimeError, "Cloudflare challenge"):
+    def test_partial_review_data_does_not_hide_known_counts(self):
+        self.scrape.return_value = {"frFR": {"review": 2}}
+        with patch.object(notification, "fetch_localization_stats", return_value={
+            "frFR": {"missing": 7}, "deDE": {"missing": 3},
+        }):
             notification.main(str(self.message_file))
+
+        message = self.message_file.read_text(encoding="utf-8")
+        self.assertIn("FR: 7M/2R", message)
+        self.assertIn("DE: 3M/R n/a", message)
+        self.assertIn("Prüfstatus nicht verfügbar", message)
+        state = json.loads(self.state_file.read_text(encoding="utf-8"))
+        self.assertEqual(state["frFR"]["review"], 2)
+        self.assertNotIn("review", state["deDE"])
+        self.post.assert_not_called()
+
+    def test_blocked_scraper_still_announces_missing_without_resetting_known_review(self):
+        self.scrape.side_effect = RuntimeError("Cloudflare challenge detected")
+        notification.main(str(self.message_file))
+
+        message = self.message_file.read_text(encoding="utf-8")
+        self.assertIn("FR: 7M/R n/a", message)
+        self.assertIn("**7** traductions manquantes", message)
+        self.assertIn("relecture indisponible", message)
+        self.assertNotIn("0R", message)
+        self.assertNotIn("**1** en relecture", message)
+        self.assertNotIn("DE:", message)
+        state = json.loads(self.state_file.read_text(encoding="utf-8"))
+        self.assertEqual(state["frFR"]["missing"], 7)
+        self.assertEqual(state["frFR"]["review"], 1)
+        self.assertEqual(state["frFR"]["last_ping"], "2020-01-01T00:00:00+00:00")
+        self.assertEqual(notification.days_since(state["frFR"]["last_missing_ping"]), 0)
+        self.assertNotIn("deDE", state)
+        self.post.assert_not_called()
+
+        self.message_file.unlink()
+        notification.main(str(self.message_file))
+        self.assertFalse(self.message_file.exists())
+        self.assertEqual(json.loads(self.state_file.read_text(encoding="utf-8")), state)
+
+        # The missing-only ping did not cool down the overdue review notice.
+        self.scrape.side_effect = None
+        self.scrape.return_value = {"frFR": {"review": 1}, "deDE": {"review": 0}}
+        notification.main(str(self.message_file))
+        self.assertIn("FR: 7M/1R", self.message_file.read_text(encoding="utf-8"))
+        self.message_file.unlink()
+        notification.main(str(self.message_file))
+        self.assertFalse(self.message_file.exists())
+
+    def test_unknown_review_alone_cannot_trigger_an_overdue_ping(self):
+        self.scrape.side_effect = RuntimeError("Cloudflare challenge detected")
+        with patch.object(notification, "fetch_localization_stats", return_value={
+            "frFR": {"missing": 0}, "deDE": {"missing": 0},
+        }):
+            notification.main(str(self.message_file))
+        self.assertEqual(
+            json.loads(self.state_file.read_text(encoding="utf-8")),
+            json.loads(self.initial_state),
+        )
+        self.assertFalse(self.message_file.exists())
+        self.post.assert_not_called()
+
+    def test_restoring_known_zero_does_not_duplicate_a_missing_only_ping(self):
+        self.state_file.write_text("{}", encoding="utf-8")
+        self.scrape.return_value = {}
+        notification.main(str(self.message_file))
+        self.message_file.unlink()
+
+        self.scrape.return_value = {"frFR": {"review": 0}, "deDE": {"review": 0}}
+        notification.main(str(self.message_file))
+        self.assertFalse(self.message_file.exists())
+        state = json.loads(self.state_file.read_text(encoding="utf-8"))
+        self.assertEqual(state["frFR"]["review"], 0)
+
+    def test_missing_official_count_fails_before_scraping_or_writing(self):
+        with patch.object(notification, "fetch_localization_stats", return_value={
+            "frFR": {"missing": 7}, "deDE": {},
+        }):
+            with self.assertRaisesRegex(RuntimeError, "missing counts.*deDE"):
+                notification.main(str(self.message_file))
+        self.scrape.assert_not_called()
         self.assert_nothing_prepared()
 
     def test_export_timeout_preserves_state(self):
