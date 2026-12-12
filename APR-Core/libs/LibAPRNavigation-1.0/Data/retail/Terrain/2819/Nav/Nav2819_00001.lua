@@ -1,5 +1,5 @@
 local terrain=LibStub("LibAPRNavigation-1.0")
-if not terrain:MatchesGeneratedTerrain("retail","12.1.5.70961") then return end
+if not terrain:MatchesGeneratedTerrain("retail","12.1.7.71368") then return end
 local L=LibStub("LibAPRNavigation-1.0")
 local D=assert(L._TerrainPackStages[2819])
 D.packed.graph[16]={"eNpzdAQAAMUAgw=="}
@@ -19,15 +19,17 @@ D.packed.grid[15]={"eNpz1B8Fo2AUjFSgDQB8Vbw+"}
 D.packed.height[15]={}
 D.packed.area[11]={"eNrzDSrWd3R01AcDS190njacp+0bVGwJ5+ljyJk6Ojr6BhWXI5SU+wYVm0BEEYKVvkHFxuiCVRCeb1CxAbqUAVS9/igYBaNgqAFDUJ4GAAIM2yI="}
 D.packed.floor[11]={"eNo9xkEKgDAMRcGz/acQkra2xUN07cL7i0LcDCOZbMA6YrtU6rf9Viu5HrnJP8/J5APUKqgX0AzQyYvDA3HMHD4="}
-D.packed.graph[11]={"eNo9jDEKADAIxN4W60E79h3S/69FkIOAQ3KSsIGECywOfUTAG55YUENFxxqk7l2GhZ132V/sPgygIeQ="}
+D.packed.graph[11]={"eNpVzFsGADEQRNG1nU43M5+zjsj+f0cTIVxKqYfkQfJheLWUYG1WGczNjHa1qer+aUYf3dnZ5bX7AQw0IeI="}
 D.packed.grid[11]={"eNoLTbZMdNQHA8vQZIvIEATHPDIJytEOTTZPhbL1Q5ONI1NCI4NCEJJGkWmOcL5+eWiyYWSaI5xfGZgSmlyJLFIV7hiaXJmKEDAICgkygPNGwSgYBUMHGAIA4FjTuw=="}
 D.packed.height[11]={"eNorS3fPjtCHggoAH6YD2A=="}
 D.packed.area[7]={"eNrtkzsOwCAIho/kZuvIXpdexTSCp28oxEe1Jt1l0Hzw84oRAMyyZcuMPa4A+Tu4htCfTPUZRaBXp44iRACgD4kqxJ+aMPkzJMnhCtjlJvXSqDDpXPEdTJrJzWSAVz/S7KoYypi6reqq+F6Qo65gRyaTY4oZ9wFixm2Av8RzLPvaAc7F86madflBnse5AXtYOw0="}
 D.packed.class[7]={"eNrtjlEKgDAMQ480h1PwMyR3arfTy2TOHsGPpf14DSEUaWlpKZ3EoGuSC33sWX2uQY4aLUJGoU2nEkYDZfAQcxCuGsu8J0NXUws9/Rp4yKH5W1F+cdeG9E8V5RvSj9vM"}
-D.packed.floor[7]={"eNotyzsKgDAURNElCeIGZhwTDGqQ+Okt1EoR9w/ygt3hwgWCPMhjeAH5xnQB6lvTCShmbabOlACN+dixaFVudaE7mUL9qJx+AU4RoCIdNTeOehKpaiI/hVcjiA=="}
-D.packed.graph[7]={"eNpVjkEKgDAMBB/k3fukWVE8efUFgvTo/yU1SAsDYcMmuyy+AWZ+A8jnGO7T2tR0NBW7PZEo8CSPcKx8WBHCzg87HQMlUqjhjiu5PH4Ozv5n6ZyRQE3q2koPd396S+icfZcX8JNEyw=="}
-D.packed.grid[7]={"eNrtjzsSwyAMRA9EQQem1BWMlBlKR+EMAp8+Y08Qcs6AaN4uu3zAr1mzxocMP0pKDeFagiAZcLoCOwp0tB5gh1N1z8RyADZoM/MiLhkadtNjOa4LZFon3d6J+oxOXD4ZOl5HjiJxhbvKrRozaEKIowriWCen4SdiN3gjdnWyH34kduVthAk9NmzjwdWw/iAQe22Hv1TBueFUROKkYtvdwPQFQx0Cmw=="}
+D.packed.clearance[7]={"eNolz9ENwyAMRdGRMkOa0JQSShBCiP0XqXLyc2X5XWyzb/lalj3gsV7LEtZVvWHQeak/mJAfmVEadwzIiZzESaYlTuKkN543Myebk5mZmZn5QNtzdM/jmF+8LczypN6WL7qknPqP81PbXplVv5pfI3rVTG6cxmlP381d2t3cOZ3T7e3MzhzMIR32DlsGc+pMf5xumHf6BzfiZ7g="}
+D.packed.floor[7]={"eNotyzsKgDAURNE9iWA9k4nB4AdJxN5CrRRx/yAv2B0uXCAqgDzGF1DwpgvQ0JlOQFPRZupNCdBcjh3QqtJcozuZontU5V+AtPiWehKpOpMfLS0gxQ=="}
+D.packed.graph[7]={"eNpljTEKwDAMAx/kvbtcCbJ2yxOyZOj/l+LUUIfCgRHIOogTAMQjDmltJbsiCQ7cyS2cgCUmEN5fvHONJFKk/W8kg7G5N8uml2YYMJPZfobPvgylWQ0PUAg+QQ=="}
+D.packed.grid[7]={"eNrtjzsOAyEMRA9EQaplKX2FYEei3LU4A5/TR6yCDTkDhuLNMGMJsHv27LEHwo98GFQQ+snPRXUzYIG6WIAVmuga8Karp4pmPsQxQME69Yivvjyr1fDxGmZZhhTvABU5X7qME4Re5ZKmbTUhvySViZ0IYpeU/fA9sRl8EpukbIfviE28JzGFloe5sXCaWH5xEFtpH3+piPpgRDhiL+J8m4H+C04hA3g="}
 D.packed.height[7]={"eNptxzsSQEAQBuEjIXEFgcSjdqb/yQQKmYRdt1dyXfUFfW/dbmeke+s+lyuSApFCCc+o2DjhiP7QvBoKX7VQNMooGihGNiaeb92c2njkmcapfmpfbGcmAw=="}
+D.packed.subclearance[7]={"eNqVVm2OhCAMPdKcodqqDLKOMcbM/S+y0R13+ChtIf4g0tK+10cB+wAAr8fj74vn7AcASIG1Z+dwDRwhHvFSLTTVV8tN7ih9/McCCkeyJJMm1qku2RzHCbRRJObjpZpZ6hLYepWEfxlzSrmzrc4orhMM2OKiQ3uUD2OOjJb/gdB5IW2eMRfsKX2ieGCZFFSNvrewlGDxyOYvSBQ92dV1uwwlk6XeklL6uakuJ/xgbS/fKKFjd5PEH3p7lDsxNFpGLlQaKOIPo2DG5oxhsgg+nhP0giUvmKCIn2lKCwg5sMLDhSyCT7FgrefXjhsuvtbi6veLlBivseWntcMQDDLJTOtbUWU4bxcrqWZ5XdbJot5EyasD2/gytnoBKR9lU046w9jWxtjlQsKG/P2yzbGBSTB7O5a9az5iezv8vQH+jeVpgZzC9yre/EGyzxnz6sDD9AZL2sVBckrMETsGYbW89y8X11T9y+UpF4Vh7D00vZPPKO/RqMYoymS0jFxclpVayl8t8AGQ"}
 D.packed.graph[3]={"eNpzdAQAAMUAgw=="}
 D.packed.grid[3]={"eNpz1B8Fo2AUjFSgDQB8Vbw+"}
 D.packed.height[3]={}
@@ -36,15 +38,19 @@ D.packed.grid[14]={"eNpz1B8Fo2AUjFSgDQB8Vbw+"}
 D.packed.height[14]={}
 D.packed.area[10]={"eNqVxyESgDAQA8AnBQ5osScRMeEpMS2vxzBzGrebmei8r8hMADgp988Axp9Oyq26UN6rQTmqG+W1elB+qo3yfAHSESaZ"}
 D.packed.class[10]={"eNpz1Dd3NQIAA2cBHw=="}
-D.packed.graph[10]={"eNpNysEJgDAQRNGSPFnA280GtJHYfwWihBB4l+GPxkOGOJHuwz8b19RLMqYRylIltta/52ovlVQZQw=="}
-D.packed.grid[10]={"eNrtyjEOgCAQRNEDWQxBUVuuMGHpzR6CxdMbTdzO3oJfzUsmY2Mr7CUDwC6ajmcBsG9QdHF1VtHoDGyiwRkperrm+2vOVEWba6WVd49Go/83XRHL0xE="}
+D.packed.clearance[10]={"eNpzdEwJ0Nd3dEwFk2lgMh1MZoDJ7AB9fQCx+AmK"}
+D.packed.graph[10]={"eNpNisEJACAMxEby5QC5WkEXqftPIIUiQiAcOQYckFAHjN1SwmAV03NFEWKAF+7oazOfr12UkhlA"}
+D.packed.grid[10]={"eNrtyjEOgCAQRNEDWQxBUVuuMNmlN3sIwNMbTdzO3oJfzUsmYxMKu2QA2NXS8SwA7RtUW1ydRS06A6tacEaqna75/jZnKmrVtbLJu0ej0f+bLn1n0u4="}
 D.packed.height[10]={"eNorS/cMDI8oD4+oKEt3z47QBwMAUzgGxg=="}
+D.packed.subclearance[10]={"eNpzdExxBIMAff0AfX04AxcbrDYVxiAMYLrSCKpBQ46O6YTMRNfr6JhBipMgIJt4xRA2AHh0S/Y="}
 D.packed.area[6]={"eNrtk00OhCAMhQ/EQtHhb9klid3AUYhBPf2kAqMwmngAu+r7ni0tRADo3njjjbsw6AL8/hI+zaR4BftpDhEAkpehTCpWXvxrtgLAWtEhVyyppPaSynUZjujCdtW/RxeWTO/8oT1iQxfEIWk2ecgFXVAkGXpbZtDogqbcoLfbvpC32aOJDeUavS2NeIEKvdUZ9gVK9Na0UKC3rIUf9LZ79OUZ0oZ7PjblrPRkj6A4Dc8LpOHV1e5jhqJcljpBSZBeFV2IXyDXOjo="}
 D.packed.class[6]={"eNrtkEsOhSAMRRfkAH9PYXjT2zUBrv7FxJYYoyvgDsg5BVoCQk9Pz1uS4KJJMNFkpMBlI7IQ5+qHeVaq+8yMQrivrIZRkG+tXHa2GZEZj8cN6l1+eqCq2aGbYdFoqAl2b7goaXjUGsXP3dA6F93b6MU/yXBl/QO/49sa"}
-D.packed.floor[6]={"eNpzdHR38TFyckr3C3B0dAkwAbFKHF1dQsCscEdHlzBTECvMMcglAszyctZ3iTCDsCwdHR0BddESuw=="}
-D.packed.graph[6]={"eNpVjTsKgEAMRA9ksZVYv5iEVY9hY2G795e4YUV4MAzMB9e9gIjeBVBdukwXrKJlDucAR2LGCi1phiHSEXEELDEL90tyJqfHykjWeNgSj963+f6NXv09PFugM/8="}
-D.packed.grid[6]={"eNrtj02OgzAMhQ80C8Jfki59hKY2ErMzLmcwcPpR6xBopbkBb+X39D7LhurSpUv/6YaQp/oBdTEOFYrxCPr2+ihlXGEthQYVFjyAhgE1FdvSOCVU0GM9yQzK542OxDHwbjeStpiVpCtmEc9Q/aCwsVECQ3WThXE/qaF3Fkm2WVHU2NrSgNJn1FniUfxn0pOEGc9JhySRvzvj9JFIZIM2K7fDGXpN3UDiDyrmzZ7xHPXD/UnS5F6d9jOVxI2/qPbka1X+cpyM7y0KmFxu+RTwD8h4FLw="}
+D.packed.clearance[6]={"eNolz81qg0AAReEHcmGwE2uXaW0pJRQJIuKuv6m11koIwbcv87k5XM69MzrlY1qlafl0hfI+q9L0freT+f028jnDNedYoFOVZRWcvZUtK8vK5hCQP9wgX6+n7mT72s21TbPVlrK2uUabJtU+xNzyLd+6uZM793TM8Yhf2ON3ZP+J2n41U+TwgdrBftAOA/7giL+4nvqLHN/RDaPlaDnOkdMb2kzM/Ir8zM/86QW1J+Ysn+WLfJGXDu0XfvEnG2YjZ3Kmzfxtxgcm+Hrw9aDNmZzJvSX30lxbMIXXFV6XWCZ8Ev0/QuWkig=="}
+D.packed.floor[6]={"eNpzdHR38TFyckr3C3B0dAkwAbFKHF1dQsCscEdHlzBTECvM0dElAszyctZ3iTCDsEwdHR0BdCkSpg=="}
+D.packed.graph[6]={"eNpVjbEJwDAMBAdK4SrE7RlJOHO4SRXw/k2QIwSGA/H8H0LlLYDI9Z/jgdaknJ4UgRpUpcEMpgFooOopu+WNYJh7uey+vANb3v4hvb55H0uFLgc="}
+D.packed.grid[6]={"eNrtj0GShCAMRQ/UCxEV7GWOMJhY5eww4xnS9Om7AIVmMTcwG/iv/v+VQHfPPff8N0+E89cj9EUoFCjCIEjSslRzgFAMGgVeWAPaA4orcqBtdyggtZ74SJ0NUh78Jd/EQxGBeCzixcZD90DxOTuz9dA9d47g3ElTgjNyODBwzvYZWmR98JVWGRoknvzyjSYUNkfjGpF49o1pZbvtDYlPTr2ze2hS8TeuxKbGEsKVTd1pTgv8/BHr09e7a1MhVtsvSr40VsVTV+Kw7blgysyiU6fNOIsfKzkXgA=="}
 D.packed.height[6]={"eNpFjr0OwjAMhB+IIbSInz4AVFlIBVV8x4YARWoHxBI3PD2qO7BY393JPufUTs+b/1yG05saMPRyvQdoHI98oQx9h+kRUTH2qKkRrs7JB1BzakfsTSixyENO/oxCTIQzro0b4+1iBsGOWOXkO9EZnfynnWksw2Kr2GIRbAj3FVSzSYhiTbW8UK26E6jM3zQ/sxhKCA=="}
+D.packed.subclearance[6]={"eNqVV9+PojAQ/oN88KLA4mPvhstlYwwxhhjfRFkWkUViNhv/+8sKd9BppzNt+lDNfJ355meBP3OlVDqf93t6pja8Lv8LU1h0D7xqN0yB5rlfsF5YtVh3L5MocpFc1kuWLzIP1qHcXb0AbDy4DIZtQuVc5oWwiaY+RGerdtjEXlY9IaQK6gzpUujhUUsaUAlD7UT9lPuq/wlp6BYwMxPSSOioiRbGS5ZQbkPTfqbEtiuWMnby1lWJVkWwCxz2WAs5Ub8oMdJjO38n72KqLZAe260k9DVIFppcUFjRSr7jL+0wA5csYsVwXLIXJVhaH8tis0W4expk3rWfqN+SJJku2L9IjNE6zD6Wd7CBy54ZQxYnH2I3xMLlsJLYr0Pm7jI0UVCW7ohb6JfvQskxLctKIq9xKS8I4s63b0j15lWVT0hJeYaMS3VhQ4+jX7XstYgd1IXJnWmw9ZvDKjuXurI2JRf9+iIJnw6pJQ1ch1zZ6OO0rBu3S22QD7nwP0jLziCD/o0tXky/OVNEqJSDpnDUu732m6vvSIKmcUxwAtI5erj1DO2JzUPcxtszVeOUW6Dt3PPF4uQu986x7iTJKy0u3VlYjBNIJ/TtyOV+lEMGJ99zKpeoTwa4+xv2mZt/ul+M8OmhZeDylQtn5cjlqzP5MvPlcZA8wjX6j6OkqWoJ88jdwpaEedzYa3FT+nH0mnpPiIeWgf7i6PWZ8ITk7OU4lAt+IhtabsJv9lFLwGcyHuIB3/pw9IOzEDLGJWjNq5iqjE5s9DGX6Mwag7tlVCAxa/g0J0cfiluGYa2bhcWwuPBO/vjKGoaMhLihbCaf1jPmqWDJ5FlB2YzOY47NruZt7ub5Fw9X6aw="}
 D.packed.graph[2]={"eNpzdAQAAMUAgw=="}
 D.packed.grid[2]={"eNpz1B8Fo2AUjFSgDQB8Vbw+"}
 D.packed.height[2]={}
@@ -60,6 +66,6 @@ D.packed.height[5]={}
 D.packed.graph[1]={"eNpzdAQAAMUAgw=="}
 D.packed.grid[1]={"eNpz1B8Fo2AUjFSgDQB8Vbw+"}
 D.packed.height[1]={}
-L:RegisterTerrainData("retail",2819,D,20261123,true)
+L:RegisterTerrainData("retail",2819,D,1,true)
 L._TerrainPackStages[2819]=nil
 if not next(L._TerrainPackStages) then L._TerrainPackStages=nil end
