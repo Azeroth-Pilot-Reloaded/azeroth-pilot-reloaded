@@ -169,4 +169,8 @@ nav.queue, nav.cursor = {{kind="walk", from=mixed[1], to=mixed[3], path=mixed, s
 local _, _, _, speedFor = nav:GetWalkingSpeedModel(mixed[1], 2000)
 assert(math.abs(nav:GetRemainingSeconds(speedFor)-4) < 1e-8, "ETA must keep the actual swim speed")
 assert(math.abs(nav:GetRemainingSeconds()-4) < 1e-8, "A live ETA also prices swimming without a search speed model")
+-- A Retail corridor may cross water halfway through a simplified segment.
+local shore = {x=16,y=0,z=0,instanceID=0,swimFraction=0.5}
+nav.queue[1] = {kind="walk", from=mixed[1], to=shore, path={mixed[1], shore}}
+assert(math.abs(nav:GetRemainingSeconds(function() return 7 end) - 8/7 - 8/nav:GetSwimmingSpeed()) < 1e-8)
 print("Terrain guidance: provider dispatch, local bypass prevention, polyline cursor/ETA/preview, unchanged guide and Retail passed")

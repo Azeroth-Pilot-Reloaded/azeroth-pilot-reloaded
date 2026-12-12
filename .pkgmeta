@@ -39,6 +39,7 @@ ignore:
   - readme
   - APR-Core/README.md
   - APR-Core/libs/LibAPRNavigation-1.0/README.md
+  - APR-Core/libs/LibAPRNavigation-1.0/Data/retail/Terrain
   - "APR-Core/libs/LibAPRNavigation-1.0/Data/forever/Terrain/*.json"
   - "APR-Core/libs/LibAPRNavigation-1.0/Data/*/Terrain/**/PACK.json"
   - "APR-Core/libs/LibAPRNavigation-1.0/Data/*/Terrain/**/Generation.json"

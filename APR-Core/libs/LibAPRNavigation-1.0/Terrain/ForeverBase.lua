@@ -1,5 +1,6 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
-local Engine = LibStub("LibAPRNavigation-1.0").ForeverNavigation
+local Lib = LibStub("LibAPRNavigation-1.0")
+local Engine = Lib.ForeverNavigation
 local Data, Detail = Engine.Data, Engine.Detail
 local floor, abs, sqrt = math.floor, math.abs, math.sqrt
 local huge, min, max = math.huge, math.min, math.max
@@ -12,13 +13,6 @@ for d = 0, 7 do
     for mask = 0, 255 do flags[d][mask] = floor(mask / 2 ^ d) % 2 == 1 end
 end
 
-local STYLES = {
-    balanced = { [0] = 1, 0.8, 1.3, 2.5, 2, 1 },
-    fastest = { [0] = 1, 1, 1, 1.2, 2, 1 },
-    roads = { [0] = 1, 0.5, 1.6, 4, 2, 1 },
-}
-local HOSTILE = { Alliance = 16, Horde = 8 }
-local pricesByStyle = {}
 local diagonal = sqrt(2)
 local function noWork() end
 
@@ -51,9 +45,9 @@ local function levelWeights(st, level, from, to)
 end
 
 local function hostileHub(st, point, faction)
-    if not point or not HOSTILE[faction] then return false end
+    if not point or (faction ~= "Alliance" and faction ~= "Horde") then return false end
     for _, hub in ipairs(st.data.hubs or {}) do
-        if HOSTILE[hub.side] and hub.side ~= faction then
+        if (hub.side == "Alliance" or hub.side == "Horde") and hub.side ~= faction then
             for _, disk in ipairs(hub.disks or {}) do
                 if (point.x - disk[1]) ^ 2 + (point.y - disk[2]) ^ 2 <= disk[3] ^ 2 then return true end
             end
@@ -84,26 +78,12 @@ end
 
 local function context(st, options, work)
     options = options or {}
-    local style = STYLES[options.style] or STYLES.balanced
     local profile = not options.homeHub and options.profile or nil
-    local enemy = HOSTILE[profile]
-    local profiles = pricesByStyle[style]
-    if not profiles then
-        profiles = {}
-        pricesByStyle[style] = profiles
-    end
-    local prices = profiles[enemy or 0]
-    if not prices then
-        prices = {}
-        for class = 0, 47 do
-            prices[class] = (style[class % 8] or 1) * (enemy and floor(class / enemy) % 2 == 1 and 20 or 1)
-        end
-        profiles[enemy or 0] = prices
-    end
+    local prices, enemy = Lib.GetTerrainLandPrices(options.style, profile)
     return {
         st = st, work = work, prices = prices, enemy = enemy,
         profileIndex = profile == "Alliance" and 3 or profile == "Horde" and 6 or 9,
-        minimum = min(1, style[1]),
+        minimum = min(1, prices[1]),
         swim = options.waterWalking and 1 or st.data.swim, waterWalking = options.waterWalking,
         danger = options.danger, allowLifts = options.allowLifts ~= false,
         style = options.style, batch = options.batch,

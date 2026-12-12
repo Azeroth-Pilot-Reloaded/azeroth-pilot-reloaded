@@ -902,7 +902,8 @@ Eastern Kingdoms (0), Kalimdor (1) and Zephras Isle (2991) are covered. The
 declarations stay compressed until a walking job needs a regional page or Trail
 tile. Source provenance and licensing are in [CREDITS.md](../../../CREDITS.md).
 
-Standard uses the generated Retail and PTR maps when installed. The Retail
+Standard loads its terrain reader at startup. The optional continent addons
+register the maps for the matching Retail build. The Retail
 generator verifies the maps before writing them under `Data/retail/Terrain/<mapID>`.
 Test products use `Data/retail/Terrain/<product>/<mapID>`. The map's
 `Terrain.xml` includes its `Nav/` declarations, whose load guards check the

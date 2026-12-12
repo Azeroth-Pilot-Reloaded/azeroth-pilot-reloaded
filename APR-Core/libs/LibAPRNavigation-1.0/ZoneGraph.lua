@@ -2,7 +2,7 @@
 -- region, not every coordinate in that region. Character flags are never cached
 -- in this shared geometry index; each request owns a fresh condition snapshot.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("zone_graph", 6) then return end
+if not Lib:BeginModule("zone_graph", 7) then return end
 local Instance = Lib.Instance
 
 local function Encode(value)
@@ -174,12 +174,8 @@ function Instance:CreateZoneGraphRoute(context, makeWalk)
                 local definition, fare = link.definition, link.definition.copper or 0
                 if state.possible and (state.allowed == true or relaxed) and fare <= (context.budget or 0) then
                     local crossing = definition.seconds
-                    if definition.costMode == "ground" then
-                        crossing = link.from.instanceID == link.to.instanceID
-                                and math.max(1, makeWalk(context, link.from, link.to).seconds)
-                            or definition.seconds
-                            or self.config.passageSeconds
-                            or 30
+                    if definition.costMode == "ground" or definition.costMode == "flyable" then
+                        crossing = self:GetPassageDuration(definition, link.from, link.to, context)
                     elseif crossing == nil then
                         crossing = definition.kind == "portal" and (self.config.actionLoadingSeconds or 5) or 0
                     end

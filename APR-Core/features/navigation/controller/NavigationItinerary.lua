@@ -96,6 +96,7 @@ end--[[APR_DIAG]]; nav.IsItineraryValid = APRTrace("APR-Core/features/navigation
 function nav:GetRemainingSeconds(walkSpeedFor, flight)
     local position, seconds = Position(), 0
     local speed = self:GetMovementSpeed()
+    local swimSpeed
     local function walkSeconds(from, to, speedFor, base)
         speedFor = speedFor or walkSpeedFor
         local liveSpeed = speedFor and speedFor(from, to) or speed
@@ -106,6 +107,10 @@ function nav:GetRemainingSeconds(walkSpeedFor, flight)
         end
         if type(liveSpeed) ~= "number" or liveSpeed <= 0 or liveSpeed ~= liveSpeed or liveSpeed == math.huge then
             liveSpeed = speed
+        end
+        if to.swimFraction then
+            swimSpeed = swimSpeed or self:GetSwimmingSpeed()
+            return distance * ((1 - to.swimFraction) / liveSpeed + to.swimFraction / swimSpeed)
         end
         return distance / liveSpeed
     end--[[APR_DIAG]]; walkSeconds = APRTrace("APR-Core/features/navigation/controller/NavigationItinerary.lua:90:walkSeconds#3", walkSeconds)--[[/APR_DIAG]]

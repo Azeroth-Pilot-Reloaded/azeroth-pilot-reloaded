@@ -105,6 +105,40 @@ local function guideRecords(bytes, name, width)
     return table.concat(chunks)
 end
 
+-- Continent packs store collision records in byte planes. Restore the original
+-- wire records for this tile so the same validation and path code handles both layouts.
+local collisionWidths = { support = 7, clearance = 2, subclearance = 17 }
+local function collisionRecords(bytes, name)
+    local width = assert(collisionWidths[name], "unknown collision field")
+    local rows = #bytes / (3 * width)
+    assert(rows > 0 and rows % 1 == 0, "invalid collision columns")
+    local previous, out, chunks = {}, {}, {}
+    for row = 1, rows do
+        work()
+        local centre, lastMask
+        for col = 1, width do
+            local p = (col - 1) * 3 * rows + row
+            local value = bytes:byte(p) + 256 * bytes:byte(p + rows) + 65536 * bytes:byte(p + 2 * rows)
+            if col == 1 or (name == "support" and col >= 3) then
+                value = (value + (previous[col] or 0)) % 262144
+                previous[col] = value
+            end
+            if name == "support" and col == 3 then centre = value end
+            if name == "support" and col > 3 then value = (value + centre) % 262144 end
+            if name == "subclearance" and col > 2 then value = bit.bxor(value, lastMask) end
+            lastMask = value
+            out[#out + 1] = string.char(alphabet:byte(floor(value / 4096) + 1),
+                alphabet:byte(floor(value / 64) % 64 + 1), alphabet:byte(value % 64 + 1))
+        end
+        if #out >= 2048 then
+            chunks[#chunks + 1] = table.concat(out)
+            out = {}
+        end
+    end
+    chunks[#chunks + 1] = table.concat(out)
+    return table.concat(chunks)
+end
+
 local function field(st, name, k)
     local data = st.data
     if data.partitionSchema and not runtime.EnsureTerrainPage(data, k + 1) then return nil end
@@ -124,6 +158,7 @@ local function field(st, name, k)
         chunks[i] = chunk
     end
     local bytes = table.concat(chunks)
+    if blocks[0] == "columns" then return collisionRecords(bytes, name) end
     if blocks[0] then return guideRecords(bytes, name, data.heightDigits or 2) end
     return bytes
 end

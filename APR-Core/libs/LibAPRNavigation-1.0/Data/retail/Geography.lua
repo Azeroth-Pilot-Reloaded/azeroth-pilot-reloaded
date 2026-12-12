@@ -52,15 +52,49 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "geography", {
                 },
             },
         },
+        -- Permanent whole-map restrictions. Phased maps keep their own IDs.
+        -- IsolatedAreas separately describes entrances that still constrain flight.
         GroundOnlyAreas = {
             [90] = true,
+            [94] = true, -- Eversong Woods (Burning Crusade)
+            [95] = true, -- Ghostlands
+            [97] = true, -- Azuremyst Isle
+            [103] = true, -- The Exodar
+            [106] = true, -- Bloodmyst Isle
+            [110] = true, -- Silvermoon City (Burning Crusade)
+            [122] = true, -- Isle of Quel'Danas (Burning Crusade)
+            [244] = true, -- Tol Barad
+            [245] = true, -- Tol Barad Peninsula
+            [338] = true, -- Molten Front
             [407] = true,
+            [504] = true, -- Isle of Thunder
+            [507] = true, -- Isle of Giants
+            [554] = true, -- Timeless Isle
+            [695] = true, -- Skyhold
+            [709] = true, -- The Wandering Isle (monk order hall)
+            [717] = true, -- Dreadscar Rift
+            [718] = true, -- Dreadscar Rift
+            [725] = true, -- The Maelstrom (shaman order hall)
+            [734] = true, -- Hall of the Guardian
+            [735] = true, -- Hall of the Guardian
+            [773] = true, -- Tol Barad (battle)
+            [905] = true, -- Argus
+            [1543] = true, -- The Maw (including Korthia)
+            [1648] = true, -- The Maw
             [1670] = true,
             [1671] = true,
+            [1672] = true, -- Oribos
+            [1673] = true, -- Oribos
+            [1960] = true, -- The Maw
+            [1971] = true, -- Skyhold
             [2266] = true,
             [2346] = true,
             [2509] = true,
             [2541] = true,
+            [2599] = true, -- Val
+            [2600] = true, -- Naigtal
+            [2622] = true, -- Val
+            [2623] = true, -- Naigtal
         },
         IsolatedAreas = {
             [2] = "floor:2",
@@ -271,4 +305,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "geography", {
         skyridingThreshold = 10000,
         threshold = 2000,
     },
-}, 40)
+}, 41)

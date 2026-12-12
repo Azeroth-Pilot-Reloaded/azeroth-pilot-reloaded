@@ -2,9 +2,10 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
 local Runtime = Lib._TerrainNamespace
 Lib._TerrainNamespace = nil
-if not Runtime or not Lib:BeginModule("Terrain", 39) then return end
+if not Runtime or not Lib:BeginModule("Terrain", 41) then return end
 if Runtime.VisitBuildings then Lib.buildingCollision = {worlds={}, meshes={}} end
 Lib.guideTerrainVersion = 1
+Lib.terrainPackVersion = 1
 local Grid = Runtime.PathGrid
 local Work = Runtime.Work
 local Base = Runtime.Base
@@ -590,17 +591,45 @@ local function Measure(points, context, factionCosts)
                 if mode ~= "swim" or not Finite(speed) or speed <= 0 then speed = 4.722222 end
             end
         end
-        local duration = distance / (speed or Speed(context, a, b))
-        yards, seconds = yards + distance, seconds + duration
+        local groundSpeed = speed or Speed(context, a, b)
+        local duration = distance / groundSpeed
         if factionCosts then
-            local exposure = Runtime.HostileFraction(factionCosts, a, b)
+            local exposure, landRate, swimRate, wet = Runtime.SegmentRates(factionCosts, a, b)
             b.hostileDistance = exposure > 0 and math.sqrt((a.x - b.x)^2 + (a.y - b.y)^2) * exposure or nil
             if b.hostileDistance then points.lastHostileIndex = i end
             b.terrainFaction = context.faction
-            weightedSeconds = (weightedSeconds or 0) + Runtime.WithFactionCost(duration, exposure or 0)
+            local score
+            if factionCosts.land then
+                local swimSpeed = groundSpeed
+                b.swimFraction = wet > 0 and wet or nil
+                if wet > 0 then
+                    local swimPoint = Copy(b)
+                    swimPoint.mode = "swim"
+                    local observed, mode
+                    if context.walkSpeedFor then observed, mode = context.walkSpeedFor(a, swimPoint) end
+                    swimSpeed = mode == "swim" and Finite(observed) and observed > 0 and observed or 4.722222
+                    duration = distance * ((1 - wet) / groundSpeed + wet / swimSpeed)
+                end
+                score = distance * (landRate / groundSpeed + swimRate / swimSpeed)
+            else
+                score = Runtime.WithFactionCost(duration, exposure)
+            end
+            weightedSeconds = (weightedSeconds or 0) + score
         end
+        yards, seconds = yards + distance, seconds + duration
     end
-    return yards, seconds, weightedSeconds
+    return yards, seconds, weightedSeconds and math.max(seconds, weightedSeconds)
+end
+
+local function MeasureGround(job, points, st)
+    local context = job.context
+    local costs = Runtime.FactionCostContext(st, context.faction, true)
+    if job.owner.profile == "retail" then
+        costs = costs or { st = st, load = true, tiles = {} }
+        costs.land, costs.enemy = Lib.GetTerrainLandPrices(context.style, context.faction)
+        costs.waterWalking = context.waterWalking
+    end
+    return Measure(points, context, costs)
 end
 
 local function Corridor(job, from, to)
@@ -782,8 +811,7 @@ local function ExactRoute(job, from, target, refusedApproachAnchors)
     if geometryVerified then
         for _,point in ipairs(path) do Work(); point.geometryVerified=true end
     end
-    local costs = Runtime.FactionCostContext(st, job.context.faction, true)
-    local yards, seconds, weightedSeconds = Measure(path, job.context, costs)
+    local yards, seconds, weightedSeconds = MeasureGround(job, path, st)
     return "ready", { path = path, yards = yards, seconds = seconds, weightedSeconds = weightedSeconds,
         geometryVerified = geometryVerified }
 end
@@ -1462,6 +1490,10 @@ local function CrossPhase(job, from, target, firstMap, lastMap)
                 AppendWalkingPath(path, last.path)
                 local yards, seconds = Measure({exit, entry}, job.context)
                 last.path, last.yards = path, first.yards + yards + last.yards
+                if first.weightedSeconds or last.weightedSeconds then
+                    last.weightedSeconds = (first.weightedSeconds or first.seconds) + seconds
+                        + (last.weightedSeconds or last.seconds)
+                end
                 last.seconds = first.seconds + seconds + last.seconds
                 last.geometryVerified = false
                 if status == "ready" then
@@ -1760,11 +1792,11 @@ local function FlyToCoveredEntrance(job, from, target, st)
         Work()
         suffix[#suffix + 1] = path[i]
     end
-    local yards, seconds = Measure(suffix, job.context)
-    if airborne or air.seconds + seconds < ground.seconds then
+    local yards, seconds, score = MeasureGround(job, suffix, st)
+    if airborne or air.seconds + score < (ground.weightedSeconds or ground.seconds) then
         air.path.flight.groundPath = suffix
         air.path.flight.groundSeconds = seconds
-        air.seconds, air.yards = air.seconds + seconds, air.yards + yards
+        air.weightedSeconds, air.seconds, air.yards = air.seconds + score, air.seconds + seconds, air.yards + yards
         return "ready", air
     end
     return status, ground
@@ -1795,11 +1827,11 @@ local function FlyFromInterior(job, target, ground)
                     local air = FlightRoute(job, takeoff, target)
                     if air then
                         prefix[#prefix + 1] = takeoff
-                        local yards, seconds = Measure(prefix, job.context)
-                        if seconds + air.seconds < ground.seconds then
+                        local yards, seconds, score = MeasureGround(job, prefix, st)
+                        if score + air.seconds < (ground.weightedSeconds or ground.seconds) then
                             air.path.flight.groundBefore = prefix
                             air.path.flight.groundBeforeSeconds = seconds
-                            air.seconds, air.yards = air.seconds + seconds, air.yards + yards
+                            air.weightedSeconds, air.seconds, air.yards = air.seconds + score, air.seconds + seconds, air.yards + yards
                             return air
                         end
                         return
@@ -1833,7 +1865,7 @@ local function Route(job, from, target)
     local distance = math.sqrt((target.x - from.x) ^ 2 + (target.y - from.y) ^ 2)
     if flight.seconds <= distance / Speed(job.context, from, target) then return "ready", flight end
     local status, ground = GroundRoute(job, from, target)
-    if status == "ready" and not ground.partial and ground.seconds <= flight.seconds then return status, ground end
+    if status == "ready" and not ground.partial and (ground.weightedSeconds or ground.seconds) <= flight.seconds then return status, ground end
     return "ready", flight
 end
 
@@ -2114,7 +2146,8 @@ local function RunExit(job)
             local status, result = ExactRoute(job, source, finish)
             if status == "ready" then return result end
         end)
-        if candidate and (not route or candidate.seconds < route.seconds) then route = candidate end
+        if candidate and (not route or (candidate.weightedSeconds or candidate.seconds)
+            < (route.weightedSeconds or route.seconds)) then route = candidate end
     end
     if not route then return "no_path" end
     -- Intermediate vertices belong to the observed side of the crossing.

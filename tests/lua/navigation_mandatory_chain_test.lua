@@ -99,6 +99,14 @@ for _, profile in ipairs({ "retail", "forever" }) do
     assert(data:CanWalkJourney(elsewhere, request.goal), "An interior without a recorded door keeps direct guidance")
     data.GetWalkingProvider = function() return {} end
     assert(data:CanWalkJourney(request.start, request.goal), "With a terrain pack the provider resolves the corridor")
+    if profile == "retail" then
+        data.GetWalkingProvider = function()
+            return { HasWalkingCoverage = function(_, point) return point.x >= 500 end }
+        end
+        assert(not data:CanWalkJourney(request.start, request.goal),
+            "An unrelated terrain page cannot bypass the local doorway")
+        assert(not data:UsesIndoorPassageFallback(101, 0, elsewhere))
+    end
     local base = { UsesBase = function(_, world) return world == nil or world == 0 end }
     data.GetWalkingProvider = function() return base end
     assert(not data:UsesIndoorPassageFallback(101, 0) and data:UsesIndoorPassageFallback(101, 900),

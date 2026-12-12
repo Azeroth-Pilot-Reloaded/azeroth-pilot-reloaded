@@ -142,7 +142,7 @@ function nav:GetWalkingSpeedModel(start, threshold)
     threshold = threshold or self:GetThreshold()
     local walkSpeed = self:GetMovementSpeed(threshold)
     local provider = data.profile == "forever" and data.GetWalkingProvider and data:GetWalkingProvider()
-    local swimSpeed = provider and provider.UsesBase and provider:UsesBase() and self:GetSwimmingSpeed()
+    local swimSpeed = (data.profile == "retail" or provider and provider.UsesBase and provider:UsesBase()) and self:GetSwimmingSpeed()
     -- Current airborne speed is not a ground-mount capability. Ground-only
     -- interiors cannot inherit a 60-yard/s flight estimate from the departure.
     -- Ground plans have already sampled this same synchronous observation.

@@ -1,10 +1,31 @@
 -- Turn declarative connections into usable edges for one character snapshot.
 -- Each build owns its API cache and yields between connection directions.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("catalog", 27) then return end
+if not Lib:BeginModule("catalog", 28) then return end
 local Instance = Lib.Instance
 local EdgeBuild = {}
 EdgeBuild.__index = EdgeBuild
+
+-- A flyable tunnel still requires its physical endpoints in both directions.
+function Instance:GetPassageDuration(definition, from, to, context)
+    if from.instanceID ~= to.instanceID then
+        return definition.seconds or self.config.passageSeconds or 30, "estimated-world-transition"
+    end
+    local dx, dy = to.x - from.x, to.y - from.y
+    local dz = type(from.z) == "number" and type(to.z) == "number" and to.z - from.z or 0
+    local flight = context.flight
+    if definition.costMode == "flyable" and flight and flight.canFly and flight.canFly(from, to)
+        and type(flight.speed) == "number" and flight.speed > 0
+        and type(flight.climbSpeed) == "number" and flight.climbSpeed > 0 then
+        local climb = math.max(0, dz) / flight.climbSpeed
+        local descent = math.max(0, -dz) / (flight.descentSpeed or flight.speed)
+        return math.max(1, climb + math.max(math.sqrt(dx * dx + dy * dy) / flight.speed, descent)), "catalog-estimate"
+    end
+    local speedFor = flight and flight.groundSpeedFor or context.walkSpeedFor
+    local speed = speedFor and speedFor(from, to) or context.walkSpeed or 7
+    if type(speed) ~= "number" or not (speed > 0 and speed < math.huge) then speed = 7 end
+    return math.max(1, math.sqrt(dx * dx + dy * dy + dz * dz) / speed), "catalog-estimate"
+end
 
 local instructionKeys = {
     portal = "USE_PORTAL_TO",
@@ -378,20 +399,8 @@ function EdgeBuild:AddDirection(definition, prepared, source, destination, suffi
     end
 
     local seconds, durationSource
-    if definition.costMode == "ground" then
-        local dx, dy = to.x - from.x, to.y - from.y
-        local flight = self.context.flight
-        local speedFor = flight and flight.groundSpeedFor or self.context.walkSpeedFor
-        local speed = speedFor and speedFor(from, to) or self.context.walkSpeed or 7
-        local dz = type(from.z) == "number" and type(to.z) == "number" and to.z - from.z or 0
-        if from.instanceID ~= to.instanceID then
-            -- Coordinates in different world instances cannot be subtracted.
-            seconds = definition.seconds or self.snapshot.config.passageSeconds or 30
-            durationSource = "estimated-world-transition"
-        else
-            seconds = math.max(1, math.sqrt(dx * dx + dy * dy + dz * dz) / speed)
-        end
-        durationSource = durationSource or "catalog-estimate"
+    if definition.costMode == "ground" or definition.costMode == "flyable" then
+        seconds, durationSource = self.snapshot:GetPassageDuration(definition, from, to, self.context)
     else
         -- Resolve endpoints before requesting cast information. An unavailable
         -- bind or house does not need a duration, and both directions share it.

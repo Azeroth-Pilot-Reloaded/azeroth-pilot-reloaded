@@ -33,6 +33,41 @@ local function path(a, b)
     return result
 end
 
+-- Ground preferences affect the whole-journey score, while ETA stays physical.
+do
+    local slope = F.map({class = "D"})
+    lib:RegisterTerrainData("retail", 902, slope, 1)
+    local a, b = F.point(1, 3, 0), F.point(5, 3, 0)
+    a.instanceID, b.instanceID = 902, 902
+    for style, multiplier in pairs({balanced = 2.5, fastest = 1.2, roads = 4}) do
+        local settings = {style = style, walkSpeed = 10}
+        local state, result = F.finish(provider:CreatePathJob(a, b, settings))
+        assert(state == "ready")
+        F.near(result.seconds, 4 * F.cellSize / 10)
+        F.near(result.weightedSeconds, result.seconds * multiplier)
+        local costState, prices = F.finish(provider:CreateCostJob(a, {b}, settings))
+        assert(costState == "ready")
+        F.near(prices.costs[1].weightedSeconds, result.weightedSeconds)
+    end
+    -- Flying takes longer in real seconds than walking, but avoids the steep ground.
+    local slowFlight = {origin = a, speed = 9, climbSpeed = 9, canFly = function() return true end,
+        groundSpeedFor = function() return 10 end}
+    local flyState, chosen = F.finish(provider:CreatePathJob(a, b, {flight = slowFlight, walkSpeed = 10}))
+    assert(flyState == "ready" and chosen.path.flight and chosen.seconds > 4 * F.cellSize / 10)
+    local water = F.map()
+    water.grid[1] = string.rep("g", 64)
+    lib:RegisterTerrainData("retail", 902, water, 2)
+    for _, onWater in ipairs({false, true}) do
+        local settings = {walkSpeed = 10, waterWalking = onWater, walkSpeedFor = function(_, point)
+            if point.mode == "swim" then return 5, "swim" end
+            return 10
+        end}
+        local state, result = F.finish(provider:CreatePathJob(a, b, settings))
+        assert(state == "ready")
+        F.near(result.seconds, 4 * F.cellSize / (onWater and 10 or 5))
+    end
+end
+
 local detour = path()
 assert(#detour.path == 3 and detour.path.flight.climb == 12)
 assert(math.abs(detour.path[2].y - start.y) >= 50)

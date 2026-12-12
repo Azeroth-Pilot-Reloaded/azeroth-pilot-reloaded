@@ -204,7 +204,7 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
                 x = 2678.580078125, y = -2291, z = 362.71798706055, indoors = false },
             to = { space = "world", uiMapID = 2215, instanceID = 2601,
                 x = 2606.2800292969, y = -2152.8601074219, z = 345.61999511719, indoors = false },
-            costMode = "ground",
+            costMode = "flyable",
         },
         {
             id = "passage-hallowfall-azj-kahet-east",
@@ -214,7 +214,7 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
                 x = 1612.5, y = -1762.5, z = -382, indoors = false },
             to = { space = "world", uiMapID = 2255, instanceID = 2601,
                 x = 1612.5, y = -1770.833333333, z = -386, indoors = false },
-            costMode = "ground",
+            costMode = "flyable",
         },
         {
             id = "passage-ringing-deeps-azj-kahet",
@@ -222,7 +222,7 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
             bidirectional = true,
             from = { space = "map", uiMapID = 2214, x = 0.3858, y = 0.67 },
             to = { space = "map", uiMapID = 2255, x = 0.68, y = 0.28 },
-            costMode = "ground",
+            costMode = "flyable",
         },
         {
             id = "passage-hallowfall-azj-kahet-west",
@@ -232,13 +232,13 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
                 x = 353.59698486328, y = 886.375, z = -462.62399291992, indoors = false },
             to = { space = "world", uiMapID = 2255, instanceID = 2601,
                 x = -358.9289855957, y = 554.74401855469, z = -995.48699951172, indoors = false },
-            costMode = "ground",
+            costMode = "flyable",
         },
         {
             id = "passage-azj-kahet-twitching-gorge",
             kind = "passage",
             bidirectional = true,
-            costMode = "ground",
+            costMode = "flyable",
             -- Native Area 14765 switches to map 2256 below -1360.
             -- These points follow the same walkable slope across that boundary.
             from = { space = "world", uiMapID = 2255, instanceID = 2601,
@@ -2744,4 +2744,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
             costMode = "ground",
         },
     },
-}, 39)
+}, 40)
