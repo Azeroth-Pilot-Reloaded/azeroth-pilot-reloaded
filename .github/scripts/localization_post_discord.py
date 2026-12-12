@@ -42,6 +42,7 @@ LOCALE_CONFIG = {
         "singular": "fehlende Übersetzung",
         "plural": "fehlende Übersetzungen",
         "review": "in Prüfung",
+        "review_unavailable": "Prüfstatus nicht verfügbar",
     },
     # "esES": {
     #     "role_id": "1453078040325263520",
@@ -63,6 +64,7 @@ LOCALE_CONFIG = {
         "singular": "traduction manquante",
         "plural": "traductions manquantes",
         "review": "en relecture",
+        "review_unavailable": "relecture indisponible",
     },
     # "itIT": {
     #     "role_id": "1453078205216063670",
@@ -92,6 +94,7 @@ LOCALE_CONFIG = {
         "form_2": "отсутствующих перевода",
         "form_5": "отсутствующих переводов",
         "review": "на проверке",
+        "review_unavailable": "статус проверки недоступен",
     },
     # "zhCN": {
     #     "role_id": "1453078364767129621",
@@ -135,23 +138,23 @@ def days_since(date_str: str | None) -> int:
 # Business rules
 #############################################################################
 
-def should_ping(previous: Dict | None, missing: int, review: int) -> bool:
-    """
-    Ping rules:
-    - No ping if missing == 0 AND review == 0
-    - Ping if missing or review count changed
-    - Ping if unchanged for >= REPING_DELAY_DAYS
-    """
-    if missing == 0 and review == 0:
+def should_ping(previous: Dict | None, missing: int, review: int | None) -> bool:
+    """Only known work can trigger a ping; keep the three-day cooldown."""
+    if missing == 0 and not review:
         return False
 
-    if not previous:
+    if not previous or previous.get("missing") != missing:
         return True
 
-    if previous.get("missing") != missing or previous.get("review") != review:
+    if review is not None and previous.get("review", 0) != review:
         return True
 
-    return days_since(previous.get("last_ping")) >= REPING_DELAY_DAYS
+    last_ping = previous.get("last_ping")
+    if not review:
+        # A missing-only ping cools down missing work, not pending review.
+        last_ping = previous.get("last_missing_ping") or last_ping
+
+    return days_since(last_ping) >= REPING_DELAY_DAYS
 
 #############################################################################
 # Pluralization
@@ -187,19 +190,21 @@ def review_phrase(locale: str, count: int) -> str:
 # Message building
 #############################################################################
 
-def build_need_text(locale: str, missing: int, review: int) -> str:
+def build_need_text(locale: str, missing: int, review: int | None) -> str:
     parts = []
 
     if missing > 0:
         parts.append(f"**{missing}** {pluralize(locale, missing)}")
 
-    if review > 0:
+    if review is None:
+        parts.append(LOCALE_CONFIG[locale].get("review_unavailable", "review status unavailable"))
+    elif review > 0:
         parts.append(f"**{review}** {review_phrase(locale, review)}")
 
     return " and ".join(parts)
 
 
-def build_detail_message(locale: str, missing: int, review: int) -> str:
+def build_detail_message(locale: str, missing: int, review: int | None) -> str:
     cfg = LOCALE_CONFIG[locale]
     role = f"<@&{cfg['role_id']}>"
     emoji = cfg["emoji"]
@@ -216,12 +221,14 @@ def build_summary_line(summary: Dict[str, str]) -> str:
     return f"📊 Localization status: {count} {plural} attention ({details})"
 
 
-def build_summary_counts(missing: int, review: int) -> str:
+def build_summary_counts(missing: int, review: int | None) -> str:
     """Build the compact summary without dropping either non-zero count."""
     counts = []
     if missing > 0:
         counts.append(f"{missing}M")
-    if review > 0:
+    if review is None:
+        counts.append("R n/a")
+    elif review > 0:
         counts.append(f"{review}R")
     return "/".join(counts)
 
@@ -286,18 +293,28 @@ def main(message_file: str | None = None):
         reference_locale=REFERENCE_LOCALE,
     )
 
-    review_states = asyncio.run(fetch_localization_states(watched_locales))
-
     unavailable_locales = [
         locale for locale in watched_locales
-        if locale in LOCALE_CONFIG
-        and (locale not in stats or "review" not in review_states.get(locale, {}))
+        if locale in LOCALE_CONFIG and "missing" not in stats.get(locale, {})
     ]
     if unavailable_locales:
         raise RuntimeError(
-            "Localization counts could not be fetched for: "
+            "Localization missing counts could not be fetched for: "
             + ", ".join(unavailable_locales)
         )
+
+    try:
+        review_states = asyncio.run(fetch_localization_states(watched_locales))
+    except RuntimeError as error:
+        safe_print(f"Warning: review counts unavailable ({error})")
+        review_states = {}
+
+    unknown_review = [
+        locale for locale in watched_locales
+        if locale in LOCALE_CONFIG and review_states.get(locale, {}).get("review") is None
+    ]
+    if unknown_review:
+        safe_print("Warning: review status unknown for " + ", ".join(unknown_review))
 
     summary_data: Dict[str, str] = {}
     detail_lines: list[str] = []
@@ -307,7 +324,7 @@ def main(message_file: str | None = None):
             continue
 
         missing = stats[locale]["missing"]
-        review = review_states[locale]["review"]
+        review = review_states.get(locale, {}).get("review")
 
         previous = state.get(locale)
 
@@ -318,16 +335,22 @@ def main(message_file: str | None = None):
                 build_detail_message(locale, missing, review)
             )
 
+            now = datetime.now(timezone.utc).isoformat()
+            if review is None:
+                # Preserve the last known review count and its notification time.
+                state[locale] = {
+                    **(previous or {}),
+                    "missing": missing,
+                    "last_missing_ping": now,
+                }
+            else:
+                state[locale] = {"missing": missing, "review": review, "last_ping": now}
+        elif review is not None and (not previous or "review" not in previous):
             state[locale] = {
-                "missing": missing,
-                "review": review,
-                "last_ping": datetime.now(timezone.utc).isoformat(),
-            }
-        else:
-            state[locale] = previous or {
-                "missing": missing,
-                "review": review,
                 "last_ping": None,
+                **(previous or {}),
+                "missing": missing,
+                "review": review,
             }
 
     if detail_lines:
