@@ -108,7 +108,11 @@ class TerrainCatalogTests(unittest.TestCase):
             and relative.endswith("/Terrain/Terrain.xml")
         }
         self.assertTrue(declared, "At least one client manifest must load a terrain catalogue")
-        self.assertEqual(catalogue_xml, {path for path in declared if path.is_file()})
+        retail = LIBRARY / "Data/retail/Terrain/Terrain.xml"
+        self.assertNotIn(retail, declared, "Retail maps load from continent addons")
+        if not retail.is_file():
+            self.assertFalse(any(retail.parent.glob("*/PACK.json")), "Retail packs require a source index")
+        self.assertEqual(catalogue_xml - {retail}, {path for path in declared if path.is_file()})
         for missing in declared - catalogue_xml:
             self.assertFalse(any(path.is_file() for path in missing.parent.rglob("*")),
                              f"Terrain files without a catalogue: {missing.parent}")

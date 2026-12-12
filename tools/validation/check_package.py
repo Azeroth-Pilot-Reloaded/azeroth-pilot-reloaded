@@ -61,18 +61,20 @@ def validate_terrain_loading(root, files, game):
     forever_base = library / FOREVER_BASE
     if game == 'Standard':
         has_retail_terrain = retail_terrain / 'Terrain.xml' in files
+        has_reader = library / 'Terrain/Runtime.xml' in files
         for path in files:
             if not path.is_relative_to(library):
                 continue
             relative = path.relative_to(library)
             assert relative.name not in FOREVER_WALKING_RUNTIME and not path.is_relative_to(forever_base), \
                 f'Retail must not load Forever terrain: {relative}'
-            if has_retail_terrain and (relative == Path('Terrain.lua') or relative.parts[0] == 'Terrain'
-                                       or path.is_relative_to(retail_terrain)):
+            if (has_reader or has_retail_terrain) and (relative == Path('Terrain.lua') or relative.parts[0] == 'Terrain'):
+                continue
+            if has_retail_terrain and path.is_relative_to(retail_terrain):
                 continue
             assert relative.name != 'Terrain.lua' and 'Terrain' not in relative.parts, \
                 f'Retail must not load Forever terrain: {relative}'
-        if has_retail_terrain:
+        if has_reader or has_retail_terrain:
             assert library / 'Terrain.lua' in files, 'Retail must load its terrain provider'
     elif (library / 'Terrain_Camelot.xml').is_file():
         assert library / 'Terrain.lua' in files, 'Forever must load its terrain provider'

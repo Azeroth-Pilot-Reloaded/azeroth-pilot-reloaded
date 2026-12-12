@@ -127,6 +127,16 @@ class PackageValidationTests(unittest.TestCase):
         self.terrain_manifests()
         validate(self.root)
 
+    def test_retail_can_load_the_reader_for_external_continent_data(self):
+        library = self.terrain_manifests()
+        self.write(f"{library}/Terrain/Runtime.xml", '<Ui/>')
+        self.write(f"{library}/Terrain_Standard.xml",
+                   '<Ui><Include file="Terrain/Runtime.xml"/><Script file="Terrain.lua"/></Ui>')
+        validate(self.root)
+        self.write(f"{library}/Terrain_Standard.xml", '<Ui><Include file="Terrain/Runtime.xml"/></Ui>')
+        with self.assertRaisesRegex(AssertionError, "Retail must load its terrain provider"):
+            validate(self.root)
+
     def test_rejects_retired_terrain_and_companions(self):
         library = self.terrain_manifests()
         retired = f"{library}/Data/forever/Terrain"

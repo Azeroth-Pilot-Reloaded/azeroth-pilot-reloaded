@@ -1,0 +1,107 @@
+name: Retail terrain addons
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+    secrets:
+      CF_API_KEY:
+        required: false
+      WAGO_API_TOKEN:
+        required: false
+      WOWI_API_TOKEN:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+      publish: ${{ steps.plan.outputs.publish }}
+      configured: ${{ steps.plan.outputs.configured }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /APR.toc
+            /.github/packager/
+            /APR-Core/libs/LibAPRNavigation-1.0/Data/retail/Terrain/Terrain.xml
+      # A manually repackaged older APR tag may predate the optional addons.
+      - id: plan
+        if: hashFiles('.github/packager/terrain/continents.json') != ''
+        run: python3 .github/packager/terrain.py matrix >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.jobs != ''
+    name: Build ${{ matrix.addon }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github/packager
+            ${{ matrix.directories }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Build and verify ZIP
+        env:
+          ADDON: ${{ matrix.addon }}
+        run: python3 .github/packager/terrain.py build --addon "$ADDON"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.addon }}
+          path: target/retail-terrain/*.zip
+          compression-level: 0
+          if-no-files-found: error
+
+  publish:
+    needs: [plan, build]
+    if: inputs.tag != '' && needs.plan.outputs.configured == 'true'
+    name: Publish ${{ matrix.addon }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.publish) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+          sparse-checkout: .github/packager
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ matrix.addon }}
+          path: target/retail-terrain
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: BigWigsMods/packager
+          ref: e50a250f8705041e40f2fa1ddcb280a686d65aa0
+          path: .wow-packager
+          persist-credentials: false
+      - name: Use the verified continent archive
+        run: git -C .wow-packager apply "$GITHUB_WORKSPACE/.github/packager/terrain-upload.patch"
+      - name: Upload to configured projects
+        env:
+          ADDON: ${{ matrix.addon }}
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+          WOWI_API_TOKEN: ${{ secrets.WOWI_API_TOKEN }}
+        run: python3 .github/packager/publish_terrain.py "$ADDON" target/retail-terrain .wow-packager/release.sh
