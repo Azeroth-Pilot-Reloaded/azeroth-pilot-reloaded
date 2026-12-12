@@ -1,4 +1,6 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
   <Script file="Nav/Nav1678.lua"/>
   <Script file="Nav/Nav1678_00001.lua"/>
+  <Script file="Nav/Nav1678_00002.lua"/>
+  <Script file="Nav/Nav1678_00003.lua"/>
 </Ui>
