@@ -71,7 +71,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
         {
             UseFlightPath = 4809,
             NodeID = 11,
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 80.22, 57.01),
+            Coord = { x = -5290.72, y = 2328.48 },
             ZoneStepTrigger = { mapID = 1458 },
             SkipInZones = { 1452, 1454, 1411 },
             Zone = 1423,
