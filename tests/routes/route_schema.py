@@ -267,6 +267,7 @@ class RouteSchema:
                                                    required=("rank",), choices=(("skill", "skillID"),))
             if name == "BuyMerchant":
                 fields.update(targetStock=BOOL, optional=BOOL, isSupply=BOOL, reserveCopper=COUNT, conditions=condition,
+                              Achievement=self.step_fields["Achievement"],
                               supplyType=enum({"food", "drink", "foodAndDrink"}),
                               quantityFromItemID=ID, bagSlots=number(1, 40, integer=True))
             self.step_fields[name] = array(obj(fields,

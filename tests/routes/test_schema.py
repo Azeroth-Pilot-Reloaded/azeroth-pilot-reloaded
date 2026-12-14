@@ -213,7 +213,10 @@ class RouteSchemaTests(unittest.TestCase):
             "conditions": {"Skill": {"skill": "cooking", "rank": 50, "operator": "<"}}})}, "step")
         self.schema.step({"BuyMerchant": seq({"itemID": 1, "quantity": 1,
                                               "isSupply": True, "supplyType": "drink"})}, "step")
+        self.schema.step({"BuyMerchant": seq({"itemID": 1, "quantity": 1,
+                                              "Achievement": {"achievementID": 20, "criteriaID": 42}})}, "step")
         for entry in ({"itemID": 1}, {"itemID": 1, "quantity": 1, "optional": "yes"},
+                      {"itemID": 1, "quantity": 1, "Achievement": {"criteriaID": 42}},
                       {"itemID": 1, "quantity": 1, "isSupply": "yes"},
                       {"itemID": 1, "quantity": 1, "supplyType": "ammo"},
                       {"itemID": 1, "quantity": 1, "reserveCopper": -1},

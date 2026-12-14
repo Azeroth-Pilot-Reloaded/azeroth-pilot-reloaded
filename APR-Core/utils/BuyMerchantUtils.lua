@@ -69,6 +69,7 @@ end--[[APR_DIAG]]; APR.CanSkipConjuredMerchantVisit = APRTrace("APR-Core/utils/B
 -- classes. Stock targets describe what to carry, not an additional purchase.
 function APR:GetMerchantPurchaseQuantity(item)
     if item.questID and C_QuestLog.IsQuestFlaggedCompleted(item.questID) then return 0 end
+    if type(item.Achievement) == "table" and self:IsAchievementStepComplete(item) then return 0 end
     local conditions = item.conditions
     local supplyType = self.ClassName == "MAGE" and GetMageSupplyType(item)
     if supplyType then
