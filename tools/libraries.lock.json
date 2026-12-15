@@ -5,9 +5,9 @@
       "source": "github",
       "repository": "WoWUIDev/Ace3",
       "ref": "master",
-      "commit": "8767719942600158bd696f759391a6e0af8ad2b6",
-      "date_created": "2026-12-04T21:44:24Z",
-      "archive_sha256": "e6b5e383c2f5b49275f4334d16d6749c4c6464fea84d164586e31db464c12f4f"
+      "commit": "10daff5768c546e95b19fbfad8e966ce02fd96b2",
+      "date_created": "2026-12-14T04:25:26Z",
+      "archive_sha256": "9010a04f2b9e27830b87cc536ba61a98705c0ea64d5ebc7a75cda92564f055fd"
     },
     "HereBeDragons": {
       "source": "github",
@@ -46,11 +46,11 @@
     "LibSharedMedia-3.0": {
       "source": "curseforge",
       "project_id": 14320,
-      "file_id": 9277931,
-      "version": "v12.1.3",
-      "file_name": "LibSharedMedia-3.0-v12.1.3.zip",
-      "date_created": "2026-10-21T15:02:10.553Z",
-      "archive_sha256": "cb9ddb72a651e2455c8804fdea74e01c44e9fc17c6aaed73ccea1f2208dee8f9"
+      "file_id": 10140978,
+      "version": "v12.1.4",
+      "file_name": "LibSharedMedia-3.0-v12.1.4.zip",
+      "date_created": "2026-12-08T17:29:24.35Z",
+      "archive_sha256": "23b0242dc033acb4c646cfc407db877f2cd57cf90b46956d7c5dbe3ec3c174c6"
     }
   }
 }
