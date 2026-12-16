@@ -7,16 +7,15 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-import zipfile
 
-from terrain import CONFIG, PLATFORMS, check_size
+from terrain import CONFIG, LAYOUT_FILE, check_size, verify_archive
 
 
 TOKENS = {"curseforge": "CF_API_KEY", "wago": "WAGO_API_TOKEN", "wowinterface": "WOWI_API_TOKEN"}
 
 
 def publish(addon, directory, packager, dry_run):
-    build = json.loads((CONFIG / "continents.json").read_bytes())["build"]
+    build = json.loads((CONFIG / LAYOUT_FILE).read_bytes())["build"]
     projects = json.loads((CONFIG / "projects.json").read_bytes())[addon]
     archive = (directory / f"{addon}-{build}.zip").resolve()
     check_size(archive)
@@ -28,14 +27,7 @@ def publish(addon, directory, packager, dry_run):
                 raise ValueError(f"Missing {token} for {addon}")
 
     toc_name = addon + "_Mainline.toc"
-    with zipfile.ZipFile(archive) as z:
-        toc = z.read(f"{addon}/{toc_name}").decode()
-        if bad := z.testzip():
-            raise ValueError(f"Bad ZIP checksum in {bad}")
-    for platform, tag in PLATFORMS.items():
-        ids = [line.split(": ", 1)[1] for line in toc.splitlines() if line.startswith(f"## {tag}: ")]
-        if ids != ([str(projects[platform])] if projects[platform] else []):
-            raise ValueError(f"{platform} project differs between the archive and the tag")
+    toc = verify_archive(archive, addon, build, projects)
 
     # The packager reads the root TOC and Git tag to derive the upload metadata.
     # Only the companion TOC and pkgmeta are relevant to this invocation.
@@ -44,8 +36,8 @@ def publish(addon, directory, packager, dry_run):
         meta = work / "pkgmeta.yaml"
         meta.write_text(f"package-as: {addon}\nrequired-dependencies:\n  - azeroth-pilot-reloaded\n",
                         encoding="utf-8")
-        command = [shutil.which("bash") or "bash", packager.resolve().as_posix(), "-c", "-e", "-l", "-m", meta.as_posix(),
-                   "-r", "./" + (work / "release").as_posix()]
+        command = [shutil.which("bash") or "bash", packager.resolve().as_posix(), "-c", "-e", "-l",
+                   "-g", "retail", "-m", meta.as_posix(), "-r", "./" + (work / "release").as_posix()]
         if dry_run:
             command.append("-d")
         with Path(toc_name).open("x", encoding="utf-8") as file:

@@ -37,7 +37,7 @@ jobs:
             /APR-Core/libs/LibAPRNavigation-1.0/Data/retail/Terrain/Terrain.xml
       # A manually repackaged older APR tag may predate the optional addons.
       - id: plan
-        if: hashFiles('.github/packager/terrain/continents.json') != ''
+        if: hashFiles('.github/packager/terrain/layout.json', '.github/packager/terrain/continents.json') != ''
         run: python3 .github/packager/terrain.py matrix >> "$GITHUB_OUTPUT"
 
   build:
@@ -96,7 +96,7 @@ jobs:
           ref: e50a250f8705041e40f2fa1ddcb280a686d65aa0
           path: .wow-packager
           persist-credentials: false
-      - name: Use the verified continent archive
+      - name: Use the verified terrain archive
         run: git -C .wow-packager apply "$GITHUB_WORKSPACE/.github/packager/terrain-upload.patch"
       - name: Upload to configured projects
         env:

@@ -1,4 +1,4 @@
-"""Round-trip synthetic collision records through a continent ZIP and the Lua reader."""
+"""Round-trip synthetic collision records through a terrain ZIP and the Lua reader."""
 
 import base64
 import hashlib
@@ -6,6 +6,7 @@ import importlib.util
 import json
 import operator
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -19,6 +20,10 @@ ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("terrain", ROOT / ".github/packager/terrain.py")
 terrain = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(terrain)
+layout_spec = importlib.util.spec_from_file_location("terrain_layout", spec.origin.replace("terrain.py", "terrain_layout.py"))
+terrain_layout = importlib.util.module_from_spec(layout_spec)
+with patch.dict(sys.modules, {"terrain": terrain}):
+    layout_spec.loader.exec_module(terrain_layout)
 
 
 def record(*values):
@@ -27,16 +32,46 @@ def record(*values):
 
 
 class TerrainReleaseTests(unittest.TestCase):
+    def test_expansion_membership_groups_geography_and_retains_shared_base_zones(self):
+        client = {
+            "Map": [
+                {"ID": world, "ExpansionID": expansion}
+                for world, expansion in enumerate((0, 0, 1, 1, 6, 6, 0, 0, 0), 101)
+            ],
+            "UiMapAssignment": [
+                {"MapID": 103, "UiMapID": 101, "OrderIndex": 0},
+                {"MapID": 104, "UiMapID": 101, "OrderIndex": 1},
+            ],
+            "continentNames": {"12": "West", "13": "East"},
+        }
+        geography = {
+            12: [101, 103, 104],
+            13: [102, 103, 104],
+            101: [103, 104],
+            619: [105, 107, 108],
+            905: [106, 107],
+            876: [108],
+            0: [109],
+        }
+        packs = terrain_layout.expansion_packs(client, geography, {12: "Ouest", 13: "Est"})
+        self.assertEqual({name: row["worlds"] for name, row in packs.items()}, {
+            "APR_Terrain_C12": [101, 103],
+            "APR_Terrain_C13": [102, 103],
+            "APR_Terrain_E1": [103, 104],
+            "APR_Terrain_E6": [105, 106, 107],
+            "APR_Terrain_OtherWorlds": [108, 109],
+        })
+
     def test_pending_shared_world_enters_both_addons_after_installation(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             source = root / terrain.SOURCE.relative_to(terrain.ROOT)
             source.mkdir(parents=True)
             (root / "APR.toc").write_text("## X-Curse-Project-ID: 77\n")
-            first, second = "APR_Terrain_C91", "APR_Terrain_C92"
+            first, second = "APR_Terrain_C91", "APR_Terrain_E92"
             layout = {"build": "12.3.4.56789", "pendingWorlds": [8],
-                      "continents": {first: {"worlds": [7, 8]}, second: {"worlds": [8]}}}
-            (root / "continents.json").write_text(json.dumps(layout))
+                      "packs": {first: {"worlds": [7, 8]}, second: {"worlds": [8]}}}
+            (root / terrain.LAYOUT_FILE).write_text(json.dumps(layout))
             ids = dict.fromkeys(terrain.PLATFORMS)
             (root / "projects.json").write_text(json.dumps({first: ids, second: {**ids, "wago": "abcd"}}))
             def index(*worlds):
@@ -44,17 +79,39 @@ class TerrainReleaseTests(unittest.TestCase):
                     "<Ui>" + "".join(f'<Include file="{w}/Terrain.xml"/>' for w in worlds) + "</Ui>")
             with patch.multiple(terrain, ROOT=root, CONFIG=root, SOURCE=source):
                 index(7)
-                _, continents, projects = terrain.catalogue()
-                self.assertEqual(continents, {first: {"worlds": [7]}})
-                self.assertEqual(terrain.matrix(continents, projects)[1], {"include": []})
+                _, packs, projects = terrain.catalogue()
+                self.assertEqual(packs, {first: {"worlds": [7]}})
+                self.assertEqual(terrain.matrix(packs, projects)[1], {"include": []})
                 index(7, 8)
-                _, continents, projects = terrain.catalogue()
-                self.assertEqual(continents, layout["continents"])
-                self.assertEqual(terrain.matrix(continents, projects)[1], {"include": [{"addon": second}]})
+                _, packs, projects = terrain.catalogue()
+                self.assertEqual(packs, layout["packs"])
+                self.assertEqual(terrain.matrix(packs, projects)[1], {"include": [{"addon": second}]})
                 for worlds in ((8,), (7, 8, 9)):
                     index(*worlds)
                     with self.assertRaisesRegex(ValueError, "world IDs"):
                         terrain.catalogue()
+
+    def test_archive_rejects_non_retail_tocs_and_mismatched_projects(self):
+        addon = "APR_Terrain_E91"
+        build = "12.3.4.56789"
+        projects = {"curseforge": 123, "wago": "Aa12", "wowinterface": None}
+        toc = "## Interface: 120304\n## X-Curse-Project-ID: 123\n## X-Wago-ID: Aa12\n"
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "terrain.zip"
+            for body, extra_toc, error in (
+                (toc.replace("120304", "120304, 16001"), False, "Retail interface"),
+                (toc + "## Interface-Camelot: 16001\n", False, "Retail interface"),
+                (toc, True, "single Retail TOC"),
+                (toc.replace("123", "456"), False, "curseforge"),
+                (toc.replace("Aa12", "aa12"), False, "wago"),
+            ):
+                with self.subTest(body=body, extra_toc=extra_toc):
+                    with zipfile.ZipFile(path, "w") as z:
+                        z.writestr(f"{addon}/{addon}_Mainline.toc", body)
+                        if extra_toc:
+                            z.writestr(f"{addon}/{addon}_Camelot.toc", "## Interface: 16001\n")
+                    with self.assertRaisesRegex(ValueError, error):
+                        terrain.verify_archive(path, addon, build, projects)
 
     def test_packed_collision_pages_retain_every_record_and_require_the_matching_build(self):
         support, clearance, sub = bytearray(), bytearray(), bytearray()
@@ -94,11 +151,17 @@ class TerrainReleaseTests(unittest.TestCase):
             with patch.object(terrain, "SOURCE", root):
                 terrain.encode_worlds([7], build, root / "encoded")
                 terrain.archive(addon, {"worlds": [7], "name": "Sample", "fr": "Exemple"},
-                                dict.fromkeys(terrain.PLATFORMS), build, root / "encoded", root)
+                                {"curseforge": 123, "wago": "Aa12", "wowinterface": None},
+                                build, root / "encoded", root)
             with zipfile.ZipFile(next(root.glob("*.zip"))) as z:
+                self.assertEqual([n for n in z.namelist() if n.endswith(".toc")], [f"{addon}/{addon}_Mainline.toc"])
                 toc = z.read(f"{addon}/{addon}_Mainline.toc").decode()
                 self.assertIn("## Dependencies: APR", toc)
-                self.assertIn("## Interface: 120304", toc)
+                self.assertEqual([line for line in toc.splitlines() if line.startswith("## Interface")],
+                                 ["## Interface: 120304"])
+                self.assertIn("## X-Curse-Project-ID: 123", toc.splitlines())
+                self.assertIn("## X-Wago-ID: Aa12", toc.splitlines())
+                self.assertNotIn("## X-WoWI-ID", toc)
                 self.assertEqual(z.read(f"{addon}/7/{name}").count(b'[0]="columns"'), 3)
                 lua = LuaRuntime(encoding=None)
                 lua.globals().decode = base64.b64decode

@@ -18,17 +18,18 @@ ROOT = TOOLS.parents[1]
 LIB = ROOT / "APR-Core/libs/LibAPRNavigation-1.0"
 SOURCE = LIB / "Data/retail/Terrain"
 CONFIG = TOOLS / "terrain"
+LAYOUT_FILE = "layout.json"
 LIMIT = 250_000_000
 PLATFORMS = {"curseforge": "X-Curse-Project-ID", "wago": "X-Wago-ID", "wowinterface": "X-WoWI-ID"}
 BLOCK = re.compile(rb'"([A-Za-z0-9+/=]+)"')
 
 
 def catalogue():
-    layout = json.loads((CONFIG / "continents.json").read_bytes())
+    layout = json.loads((CONFIG / LAYOUT_FILE).read_bytes())
     projects = json.loads((CONFIG / "projects.json").read_bytes())
-    continents = layout["continents"]
-    if not re.fullmatch(r"\d+\.\d+\.\d+\.\d+", layout["build"]) or not continents.keys() <= projects.keys():
-        raise ValueError("Invalid build or mismatched continent and project lists")
+    packs = layout["packs"]
+    if not re.fullmatch(r"\d+\.\d+\.\d+\.\d+", layout["build"]) or not packs.keys() <= projects.keys():
+        raise ValueError("Invalid build or mismatched terrain addon and project lists")
     declared = set()
     for entry in ElementTree.parse(SOURCE / "Terrain.xml").getroot():
         name = entry.attrib["file"]
@@ -41,10 +42,10 @@ def catalogue():
     assigned = set()
     main_toc = (ROOT / "APR.toc").read_text(encoding="utf-8")
     used = {key: set(re.findall(rf"^## {tag}:\s*(\S+)", main_toc, re.M)) for key, tag in PLATFORMS.items()}
-    for addon, continent in continents.items():
-        if not re.fullmatch(r"APR_Terrain_(?:C\d+|OtherWorlds)", addon):
+    for addon, pack in packs.items():
+        if not re.fullmatch(r"APR_Terrain_(?:[CE]\d+|OtherWorlds)", addon):
             raise ValueError(f"Invalid addon folder {addon}")
-        worlds = continent["worlds"]
+        worlds = pack["worlds"]
         if not worlds or len(worlds) != len(set(worlds)) or any(type(w) is not int or w < 0 for w in worlds):
             raise ValueError(f"Invalid world list for {addon}")
         assigned.update(worlds)
@@ -60,24 +61,24 @@ def catalogue():
     pending = set(layout.get("pendingWorlds", []))
     unexpected = (assigned - declared - pending) | (declared - assigned) | (pending - assigned)
     if unexpected:
-        raise ValueError(f"Continent layout and Retail index differ on world IDs {sorted(unexpected)}")
+        raise ValueError(f"Terrain addon layout and Retail index differ on world IDs {sorted(unexpected)}")
     available = {}
-    for addon, continent in continents.items():
-        worlds = [w for w in continent["worlds"] if w in declared]
+    for addon, pack in packs.items():
+        worlds = [w for w in pack["worlds"] if w in declared]
         if worlds:
-            available[addon] = {**continent, "worlds": worlds}
+            available[addon] = {**pack, "worlds": worlds}
     if not available:
         raise ValueError("No generated Retail maps to package")
     return layout["build"], available, projects
 
 
-def matrix(continents, projects):
+def matrix(packs, projects):
     rows = []
-    for addon, continent in continents.items():
-        directories = [(SOURCE / str(w)).relative_to(ROOT).as_posix() for w in continent["worlds"]]
+    for addon, pack in packs.items():
+        directories = [(SOURCE / str(w)).relative_to(ROOT).as_posix() for w in pack["worlds"]]
         rows.append({"addon": addon, "directories": "\n".join(directories)})
     return {"include": rows}, {"include": [
-        {"addon": addon} for addon in continents if any(projects[addon].values())
+        {"addon": addon} for addon in packs if any(projects[addon].values())
     ]}
 
 
@@ -126,10 +127,33 @@ def check_size(path):
     return size
 
 
-def archive(addon, continent, projects, build, stage, out):
-    version = list(map(int, build.split(".")))
-    toc = [f"## Interface: {version[0] * 10000 + version[1] * 100 + version[2]}",
-           f"## Title: APR Terrain - {continent['name']}", f"## Title-frFR: APR Terrain - {continent['fr']}",
+def retail_interface(build):
+    major, minor, patch, _ = map(int, build.split("."))
+    return major * 10000 + minor * 100 + patch
+
+
+def verify_archive(path, addon, build, projects):
+    toc_path = f"{addon}/{addon}_Mainline.toc"
+    with zipfile.ZipFile(path) as z:
+        if [name for name in z.namelist() if name.lower().endswith(".toc")] != [toc_path]:
+            raise ValueError(f"Expected a single Retail TOC at {toc_path}")
+        toc = z.read(toc_path).decode()
+        lines = toc.splitlines()
+        interfaces = [line for line in lines if re.match(r"##\s*(?:X-)?Interface\b", line, re.I)]
+        if interfaces != [f"## Interface: {retail_interface(build)}"]:
+            raise ValueError(f"Expected only the Retail interface for {build} in {toc_path}")
+        for platform, tag in PLATFORMS.items():
+            ids = [line.split(": ", 1)[1] for line in lines if line.startswith(f"## {tag}: ")]
+            if ids != ([str(projects[platform])] if projects[platform] else []):
+                raise ValueError(f"{platform} project in {toc_path} differs from projects.json")
+        if bad := z.testzip():
+            raise ValueError(f"Bad ZIP checksum in {bad}")
+    return toc
+
+
+def archive(addon, pack, projects, build, stage, out):
+    toc = [f"## Interface: {retail_interface(build)}",
+           f"## Title: APR Terrain - {pack['name']}", f"## Title-frFR: APR Terrain - {pack['fr']}",
            "## Dependencies: APR", f"## Version: {build}"]
     toc.extend(f"## {tag}: {projects[key]}" for key, tag in PLATFORMS.items() if projects[key])
     toc.append("")
@@ -145,7 +169,7 @@ def archive(addon, continent, projects, build, stage, out):
             write("LICENSE-GPL3", (LIB / "LICENSE-GPL3").read_bytes())
             write("Init.lua", b"local _, addon = ...\naddon.blocks = {}\n")
             toc.append("Init.lua")
-            for w in continent["worlds"]:
+            for w in pack["worlds"]:
                 order = json.loads((SOURCE / str(w) / "PACK.json").read_bytes())["loadOrder"]
                 for relative in order:
                     name = f"{w}/{relative}"
@@ -156,11 +180,9 @@ def archive(addon, continent, projects, build, stage, out):
             toc.append("Finish.lua")
             write(addon + "_Mainline.toc", ("\n".join(toc) + "\n").encode())
         size = check_size(candidate)
-        with zipfile.ZipFile(candidate) as z:
-            if bad := z.testzip():
-                raise ValueError(f"Bad ZIP checksum in {bad}")
+        verify_archive(candidate, addon, build, projects)
         os.replace(candidate, out / filename)
-    print(f"{filename}  {size:,} bytes  ({len(continent['worlds'])} worlds)", flush=True)
+    print(f"{filename}  {size:,} bytes  ({len(pack['worlds'])} worlds)", flush=True)
 
 
 def main():
@@ -171,22 +193,22 @@ def main():
     pack.add_argument("--addon")
     pack.add_argument("--output", type=Path, default=ROOT / "target/retail-terrain")
     args = parser.parse_args()
-    build, continents, projects = catalogue()
+    build, packs, projects = catalogue()
     if args.command == "matrix":
-        jobs, publish = matrix(continents, projects)
+        jobs, publish = matrix(packs, projects)
         print("jobs=" + json.dumps(jobs))
         print("publish=" + json.dumps(publish))
         print("configured=" + ("true" if publish["include"] else "false"))
         return
     if args.addon:
-        continents = {args.addon: continents[args.addon]}
-    worlds = sorted({w for continent in continents.values() for w in continent["worlds"]})
+        packs = {args.addon: packs[args.addon]}
+    worlds = sorted({w for pack in packs.values() for w in pack["worlds"]})
     args.output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.output) as temporary:
         stage = Path(temporary)
         encode_worlds(worlds, build, stage)
-        for addon, continent in continents.items():
-            archive(addon, continent, projects[addon], build, stage, args.output)
+        for addon, pack in packs.items():
+            archive(addon, pack, projects[addon], build, stage, args.output)
 
 
 if __name__ == "__main__":
