@@ -11,17 +11,18 @@ LE_PARTY_CATEGORY_INSTANCE = 2
 function IsInGroup(category) return category == 2 and instance or category == nil and group end
 function IsInRaid() return raid end
 local sent = {}
+local function nativeSend(message, channel) sent[#sent + 1] = { message, channel } end
 C_ChatInfo = {
     InChatMessagingLockdown = function() return lockdown end,
-    SendChatMessage = function(message, channel) sent[#sent + 1] = { message, channel } end,
+    SendChatMessage = nativeSend,
 }
 local options = { enabled = true, group = true, solo = true, level = true, quest = true,
     objective = true, collect = true, flight = true, hearthstone = true, route = true }
 APR = { settings = { profile = { enableAddon = true, announcements = options } },
     QUEST_STATUS = { COMPLETE = "done", PROGRESS = "progress" }, ActiveQuests = {} }
 APR.GAME_VERSIONS = { Retail = 1, Forever = 2 }
-local gameVersion = APR.GAME_VERSIONS.Retail
-function APR:GetGameVersion() return gameVersion end
+APR.interfaceVersion = 120105 -- Retail before the outdoor EMOTE restriction.
+dofile("APR-Core/utils/PlayerUtils.lua")
 function IsInInstance() return instance end
 function APR:GetRouteDisplayName(key) return "Label " .. key end
 dofile("APR-Core/features/player/Announcements.lua")
@@ -108,7 +109,7 @@ APR.settings.profile.enableAddon = true
 -- Native send failures stay contained; modern and legacy send entry points both work.
 C_ChatInfo.SendChatMessage = function() error("native refusal") end
 a:Send("level", "ANNOUNCE_LEVEL", nil, 20)
-SendChatMessage = function(message, channel) sent[#sent + 1] = { message, channel } end
+SendChatMessage = nativeSend
 C_ChatInfo = nil
 a:Send("level", "ANNOUNCE_LEVEL", nil, 21)
 assert(sent[9][1] == "[APR] Level 21.")
@@ -132,30 +133,30 @@ group = false
 a:Send("route", "ANNOUNCE_ROUTE", "ANNOUNCE_ROUTE_EMOTE", string.rep("界", 150))
 assert(#sent[13][1] <= 255 and sent[13][1]:sub(-6) == " [APR]" and sent[13][2] == "EMOTE")
 
--- A blocked native call may emit ADDON_ACTION_BLOCKED even when pcall returns normally.
--- Prevent the call itself for automatic outdoor EMOTEs on Forever, on both API paths.
-local blocked = 0
-local function nativeSend(message, channel)
-    if gameVersion == APR.GAME_VERSIONS.Forever and channel == "EMOTE" and not instance then
-        blocked = blocked + 1
-        return
-    end
-    sent[#sent + 1] = { message, channel }
-end
-gameVersion = APR.GAME_VERSIONS.Forever
-SendChatMessage = nativeSend
-for _, modern in ipairs({ false, true }) do
+-- Count every call into native chat. A blocked send can return normally from pcall.
+function CreateFrame() return { RegisterEvent = function() end, SetScript = function() end } end
+function APR:NewModule() return {} end
+APR.routeconfig = { CheckRouteResetOnLvlUp = function() end }
+local updates = 0
+function APR:UpdateStep() updates = updates + 1 end
+dofile("APR-Core/core/Event.lua")
+
+local function checkRestrictedAnnouncements(interface, modern)
+    APR.interfaceVersion = interface
+    SendChatMessage = not modern and nativeSend or nil
     C_ChatInfo = modern and { SendChatMessage = nativeSend,
         InChatMessagingLockdown = function() return lockdown end } or nil
     local baseline = #sent
-    group, instance = false, false
-    a:Send("level", "ANNOUNCE_LEVEL", "ANNOUNCE_LEVEL_EMOTE", 22)
+    group, raid, instance = false, false, false
+    APR.Level, updates = 21, 0
+    APR.event.functions.lvlUp("PLAYER_LEVEL_UP", 22)
+    assert(APR.Level == 22 and updates == 1, "Suppressing an announcement must preserve level progression")
+    assert(#sent == baseline, "Outdoor level EMOTE reached native chat on interface " .. interface)
     a:Send("route", "ANNOUNCE_ROUTE", "ANNOUNCE_ROUTE_EMOTE", "Invented journey")
     count(baseline)
-    assert(blocked == 0, "Outdoor Forever EMOTEs must never reach the protected API")
     instance = true
-    a:Send("level", "ANNOUNCE_LEVEL", "ANNOUNCE_LEVEL_EMOTE", 23)
-    assert(sent[baseline + 1][2] == "EMOTE")
+    APR.event.functions.lvlUp("PLAYER_LEVEL_UP", 23)
+    assert(sent[baseline + 1][1] == "reaches 23. [APR]" and sent[baseline + 1][2] == "EMOTE")
     group, instance = true, false
     a:Send("level", "ANNOUNCE_LEVEL", "ANNOUNCE_LEVEL_EMOTE", 24)
     assert(sent[baseline + 2][2] == "PARTY")
@@ -168,14 +169,26 @@ for _, modern in ipairs({ false, true }) do
     if modern then
         lockdown = true
         a:Send("level", "ANNOUNCE_LEVEL", "ANNOUNCE_LEVEL_EMOTE", 27)
-        count(baseline + 4)
         lockdown = false
     end
-    group, raid, instance = false, false, false
-    gameVersion = APR.GAME_VERSIONS.Retail
-    a:Send("level", "ANNOUNCE_LEVEL", "ANNOUNCE_LEVEL_EMOTE", 28)
-    assert(sent[baseline + 5][2] == "EMOTE", "Retail retains automatic solo announcements")
-    gameVersion = APR.GAME_VERSIONS.Forever
+    count(baseline + 4)
 end
-assert(blocked == 0)
+
+for _, modern in ipairs({ false, true }) do
+    checkRestrictedAnnouncements(16001, modern)
+    checkRestrictedAnnouncements(120107, modern)
+    group, raid, instance = false, false, false
+    APR.interfaceVersion = 120105
+    local baseline = #sent
+    a:Send("level", "ANNOUNCE_LEVEL", "ANNOUNCE_LEVEL_EMOTE", 28)
+    assert(sent[baseline + 1][2] == "EMOTE", "Earlier Retail clients retain outdoor solo announcements")
+end
+
+-- Missing client data must not authorize outdoor chat.
+local baseline = #sent
+APR.interfaceVersion = nil
+APR.event.functions.lvlUp("PLAYER_LEVEL_UP", 29)
+APR.interfaceVersion, IsInInstance = 120107, nil
+APR.event.functions.lvlUp("PLAYER_LEVEL_UP", 30)
+count(baseline)
 print("announcements tests passed")

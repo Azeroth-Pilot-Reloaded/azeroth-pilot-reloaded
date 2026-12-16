@@ -42,7 +42,9 @@ the seven event types; all default to enabled through AceDB. Quest-cache snapsho
 announce only observed completion transitions, with whole-quest completion taking
 priority over its objectives. Flight announcements require confirmed boarding;
 route announcements require automatic progression rather than a manual skip.
-Solo emotes cover levels and route completion. Chat lockdown suppresses sending.
+Solo emotes cover levels and route completion. On Forever and Retail 12.1.7 or
+later, APR sends them only inside instances because outdoor emotes require
+player input. Chat lockdown suppresses all announcements.
 Announcement strings and option labels are maintained on CurseForge for all eleven
 supported locales; `tools/localization/announcement-translations.json` records the import.
 
