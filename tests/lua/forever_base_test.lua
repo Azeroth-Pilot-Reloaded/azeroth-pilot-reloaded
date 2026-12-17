@@ -3,7 +3,7 @@ local Lib = Fixture.load()
 local root = "APR-Core/libs/LibAPRNavigation-1.0/Terrain/"
 dofile(root .. "ForeverBaseData.lua")
 dofile(root .. "ForeverBaseDetail.lua")
-dofile(root .. "ForeverBase.lua")
+dofile(root .. "WalkingBase.lua")
 local Engine = Lib.ForeverNavigation
 local number, near = Fixture.number, Fixture.near
 local world, cells, unit = 900, 8, Fixture.cellSize
@@ -45,12 +45,24 @@ local storeys = data.floor[1]
 data = make()
 data.floor[1] = storeys
 data.class[1] = string.rep("A", cells * cells) .. "EE"
+local upper = Fixture.point(2, 1, 20)
+data.spawn = { table.concat({ upper.x, upper.y, upper.z }, " ") }
 local inside = Fixture.point(1, 1)
 inside.indoors = true
-local upper = Fixture.point(2, 1, 20)
 assert(Engine.Route(world, inside, upper).state == "ready")
 assert(Engine.Height(world, inside) == 20)
 assert(Engine.Route(world, inside, Fixture.point(2, 1, 0)).state == "no_path")
+local outside = Fixture.point(1, 1)
+outside.indoors = false
+assert(Engine.Height(world, outside) == 0)
+assert(Engine.Route(world, outside, upper).state == "no_path",
+    "An outdoor start cannot use the indoor storey to reach an otherwise disconnected objective")
+local terrace = Fixture.point(2, 1)
+assert(Engine.Route(world, inside, terrace).goalSurface.z == 20)
+terrace.indoors = false
+assert(Engine.Route(world, inside, terrace).state == "no_path",
+    "An indoor spawn at the same XY cannot override an explicit exterior objective")
+assert(Engine.Sight(world, Fixture.point(1, 1, 20), terrace) == false)
 inside.z = 0
 assert(Engine.Height(world, inside) == 0 and Engine.Route(world, inside, upper).state == "no_path")
 
@@ -61,7 +73,29 @@ data.class[1] = string.rep("E", cells * cells + 2)
 inside.z = nil
 assert(Engine.Route(world, inside, upper).startSurface.z == 20)
 assert(Engine.Height(world, inside) == nil)
+assert(Engine.Height(world, inside, Fixture.point(1, 1)) == nil, "Previous XY alone carries no altitude evidence")
 assert(Engine.Height(world, inside, Fixture.point(1, 1, 0)) == 0)
+assert(Engine.Height(world, inside, 10) == nil, "An equidistant hint cannot identify the occupied floor")
+assert(Engine.Route(world, outside, upper).state == "ready",
+    "Unreliable indoor tags cannot block both layers of an outdoor passage")
+
+-- City cells can have no indoor classification at all.
+data = make()
+data.floor[1] = storeys
+data.class[1] = string.rep("F", cells * cells + 2)
+assert(Engine.Route(world, inside, upper).state == "ready")
+assert(Engine.Sight(world, inside, terrace) == true)
+
+-- A roof can be the additional layer rather than the primary grid surface.
+data = make()
+data.floor[1] = storeys
+data.class[1] = string.rep("E", cells * cells) .. "FF"
+assert(Engine.Route(world, outside, upper).state == "ready")
+assert(Engine.Height(world, outside) == 20 and Engine.Height(world, inside) == 0)
+assert(Engine.Sight(world, outside, terrace) == true)
+assert(Engine.Height(world, outside, Fixture.point(1, 1, 0)) == nil,
+    "An incompatible previous floor cannot teleport through a ceiling")
+assert(Engine.Route(world, inside, upper).state == "no_path")
 
 -- A recorded floor hint resolves an unobserved height without connecting floors.
 data = make()
@@ -94,6 +128,15 @@ end
 assert(Engine.Height(world, onBridge, nil, hintWork) == 20)
 assert(Engine.Height(world, onBridge, nil, hintWork) == 20 and hintInflations == 1)
 assert(Engine.Height(world, Fixture.point(1, 1, 0)) == 0)
+
+data = make()
+data.floor[1] = storeys
+data.class[1] = string.rep("E", cells * cells) .. "FF"
+APRForeverNavigationRecordedFloorHints = { [world] = { [key] = tile } }
+assert(Engine.Height(world, onBridge, nil, hintWork) == 20)
+assert(Engine.Height(world, inside) == 0, "A nearby roof hint cannot override an indoor observation")
+assert(Engine.Route(world, inside, upper).state == "no_path")
+assert(Engine.Height(world, outside) == 20)
 
 -- Only callers that delegate rides to this engine can use an explicit lift.
 data = make()

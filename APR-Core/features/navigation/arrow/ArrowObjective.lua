@@ -172,7 +172,7 @@ function APR.Arrow:SetCoord()
         local guidance = APR.navigation:GetActiveStep()
         local target = APR.navigation.GetGuidanceTarget and APR.navigation:GetGuidanceTarget()
         local coord = guidance and guidance.Coord
-        if guidance and guidance.path and APR.navigation.GetGuidanceTarget then
+        if guidance and (guidance.path or guidance.elevatorPath) and APR.navigation.GetGuidanceTarget then
             coord = target and { x = target.y, y = target.x }
         end
         local action = guidance and guidance.sourceFree and guidance.action

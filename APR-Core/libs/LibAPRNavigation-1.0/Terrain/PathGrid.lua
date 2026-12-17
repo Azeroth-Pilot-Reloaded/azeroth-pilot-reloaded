@@ -19,6 +19,8 @@ local function integer(s, p, width)
     if width == 2 then return pair end
     return pair * 64 + digits[c]
 end
+G.number = integer
+G.digit = function(byte) return digits[byte] end
 
 -- Guide packs group the digits of the existing wire records into columns.
 -- Expand only a requested page. The ordinary graph and floor readers remain

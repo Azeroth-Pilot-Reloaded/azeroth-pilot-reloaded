@@ -41,4 +41,13 @@ assert(
 )
 assert(edges[1].source == nil and edges[2].source == nil)
 
+data.connections = {{
+    id = "lift-with-landings", kind = "elevator", bidirectional = true,
+    from = upper, to = lower, seconds = 12,
+    elevatorPath = {{90, 92, 100}, {91, 94, 0}},
+}}
+local both = data:BuildEdges({playerPosition = upper, walkSpeed = 10})
+assert(#both == 2 and both[1].elevatorPath[2].x == 90 and both[2].elevatorPath[2].x == 91)
+assert(both[1].elevatorPath[4] == both[1].to and both[2].elevatorPath[4] == both[2].to)
+
 print("Vertical access: distinct Z/floors, 3D costs, world transitions and review gates passed")

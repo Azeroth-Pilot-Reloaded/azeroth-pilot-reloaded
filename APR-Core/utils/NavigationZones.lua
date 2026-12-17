@@ -24,7 +24,7 @@ local function HasMapChildrenApi()
 end--[[APR_DIAG]]; HasMapChildrenApi = APRTrace("APR-Core/utils/NavigationZones.lua:22:HasMapChildrenApi#2", HasMapChildrenApi)--[[/APR_DIAG]]
 
 local function GetNavigationConfig()
-    return APR.NavigationData and APR.NavigationData:GetConfig() or nil
+    return APR.NavigationData and APR.NavigationData.GetConfig and APR.NavigationData:GetConfig() or nil
 end--[[APR_DIAG]]; GetNavigationConfig = APRTrace("APR-Core/utils/NavigationZones.lua:26:GetNavigationConfig#3", GetNavigationConfig)--[[/APR_DIAG]]
 
 -- A verified world interior may have no native UI map (for example the
@@ -36,11 +36,8 @@ local function PublicPositionNumber(value)
     if type(value) == "number" and value == value and math.abs(value) < math.huge then return value end
 end--[[APR_DIAG]]; PublicPositionNumber = APRTrace("APR-Core/utils/NavigationZones.lua:32:PublicPositionNumber#4", PublicPositionNumber)--[[/APR_DIAG]]
 
-local function DelveMapPosition(data, mapID, world)
-    if not data or data.profile ~= "retail" or not data.GetEntranceDefinitionForMap
-        or not data.env or not data.env.mapToWorld or not C_Map or not C_Map.GetPlayerMapPosition then return end
-    local delve = data:GetEntranceDefinitionForMap(mapID)
-    if not delve or delve.kind ~= "delve" or delve.reviewStatus ~= "confirmed" or delve.instanceID ~= world then return end
+local function PlayerOnMap(data, mapID, world)
+    if not data.env or not data.env.mapToWorld or not C_Map or not C_Map.GetPlayerMapPosition then return end
     local ok, point = --[[APR_DIAG]]APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](C_Map.GetPlayerMapPosition, mapID, "player")
     if not ok or (issecretvalue and issecretvalue(point)) or type(point) ~= "table"
         or (APR.CanAccessTable and not APR:CanAccessTable(point)) then return end
@@ -50,7 +47,153 @@ local function DelveMapPosition(data, mapID, world)
     if PublicPositionNumber(projected) and data:GetWorldInstanceID(projected) == world then
         return PublicPositionNumber(x), PublicPositionNumber(y)
     end
-end--[[APR_DIAG]]; DelveMapPosition = APRTrace("APR-Core/utils/NavigationZones.lua:39:DelveMapPosition#5", DelveMapPosition)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; PlayerOnMap = APRTrace("APR-Core/utils/NavigationZones.lua:39:PlayerOnMap#5", PlayerOnMap)--[[/APR_DIAG]]
+
+local function DelveMapPosition(data, mapID, world)
+    if not data or data.profile ~= "retail" or not data.GetEntranceDefinitionForMap then return end
+    local delve = data:GetEntranceDefinitionForMap(mapID)
+    if not delve or delve.kind ~= "delve" or delve.reviewStatus ~= "confirmed" or delve.instanceID ~= world then return end
+    return PlayerOnMap(data, mapID, world)
+end--[[APR_DIAG]]; DelveMapPosition = APRTrace("APR-Core/utils/NavigationZones.lua:52:DelveMapPosition#6", DelveMapPosition)--[[/APR_DIAG]]
+
+local function MinimapID()
+    local id = C_Minimap and C_Minimap.GetUiMapID and PublicPositionNumber(C_Minimap.GetUiMapID())
+    if id and id > 0 and id % 1 == 0 then return id end
+end--[[APR_DIAG]]; MinimapID = APRTrace("APR-Core/utils/NavigationZones.lua:59:MinimapID#7", MinimapID)--[[/APR_DIAG]]
+
+local function PublicName(name)
+    if (issecretvalue and issecretvalue(name)) or (APR.CanAccessValue and not APR:CanAccessValue(name)) then return end
+    if type(name) == "string" and name ~= "" then return name end
+end--[[APR_DIAG]]; PublicName = APRTrace("APR-Core/utils/NavigationZones.lua:64:PublicName#8", PublicName)--[[/APR_DIAG]]
+
+local function ZoneName(read)
+    if read then return PublicName(read()) end
+end--[[APR_DIAG]]; ZoneName = APRTrace("APR-Core/utils/NavigationZones.lua:69:ZoneName#9", ZoneName)--[[/APR_DIAG]]
+
+local function PlayerIndoors()
+    local value = IsIndoors and IsIndoors()
+    if (issecretvalue and issecretvalue(value)) or (APR.CanAccessValue and not APR:CanAccessValue(value)) then return end
+    if type(value) == "boolean" then return value end
+end--[[APR_DIAG]]; PlayerIndoors = APRTrace("APR-Core/utils/NavigationZones.lua:73:PlayerIndoors#10", PlayerIndoors)--[[/APR_DIAG]]
+
+local function MatchAreaMap(areas, zone, subzone, minimap)
+    if not areas then return end
+    local match
+    for id, mapID in pairs(areas) do
+        local name = PublicName(C_Map.GetAreaInfo(id))
+        if name and (subzone == name or minimap == name or zone == name) then
+            if match and match ~= mapID then return false end
+            match = mapID
+        end
+    end
+    return match
+end--[[APR_DIAG]]; MatchAreaMap = APRTrace("APR-Core/utils/NavigationZones.lua:79:MatchAreaMap#11", MatchAreaMap)--[[/APR_DIAG]]
+
+local function MatchesPlayer(data, position, id)
+    local x, y = PlayerOnMap(data, id, position.instanceID)
+    return x and y and (x - position.x)^2 + (y - position.y)^2 <= 5^2
+end--[[APR_DIAG]]; MatchesPlayer = APRTrace("APR-Core/utils/NavigationZones.lua:92:MatchesPlayer#12", MatchesPlayer)--[[/APR_DIAG]]
+
+local function PublicTable(value)
+    return (not issecretvalue or not issecretvalue(value)) and type(value) == "table"
+        and (not APR.CanAccessTable or APR:CanAccessTable(value))
+end--[[APR_DIAG]]; PublicTable = APRTrace("APR-Core/utils/NavigationZones.lua:97:PublicTable#13", PublicTable)--[[/APR_DIAG]]
+
+local function IndexName(names, parentName, name, id)
+    if not name or name == parentName then return end
+    if names[name] == nil then names[name] = id
+    elseif names[name] ~= id then names[name] = false end
+end--[[APR_DIAG]]; IndexName = APRTrace("APR-Core/utils/NavigationZones.lua:102:IndexName#14", IndexName)--[[/APR_DIAG]]
+
+local function MemberName(id, group)
+    if not C_Map.GetMapGroupID or not C_Map.GetMapGroupMembersInfo
+        or PublicPositionNumber(C_Map.GetMapGroupID(id)) ~= group then return end
+    local members = C_Map.GetMapGroupMembersInfo(group)
+    if not PublicTable(members) then return end
+    local name
+    for _, member in ipairs(members) do
+        if not PublicTable(member) then return end
+        if PublicPositionNumber(member.mapID) == id then name = PublicName(member.name) end
+    end
+    return name
+end--[[APR_DIAG]]; MemberName = APRTrace("APR-Core/utils/NavigationZones.lua:108:MemberName#15", MemberName)--[[/APR_DIAG]]
+
+-- Only index the immediate children of the observed map. A localized name
+-- shared by two floors is ambiguous even if both projections contain us.
+local childNames = {}
+local floorSample
+local function ChildNames(data, parent, kind, parentName)
+    local cache = childNames[parent]
+    if cache and cache[kind] then return cache[kind] end
+    if not HasMapChildrenApi() then return end
+    if not parentName then return end
+    local children = C_Map.GetMapChildrenInfo(parent, kind, false)
+    if not PublicTable(children) then return end
+    local config = data.GetConfig and data:GetConfig()
+    local groups = config and config.SubmapGroups and config.SubmapGroups[parent]
+    local areas = config and config.SubmapAreaIDs and config.SubmapAreaIDs[parent]
+    local shared = config and config.SharedSubmapNames
+    local names, ids = {}, {}
+    for _, child in ipairs(children) do
+        if not PublicTable(child) then return end
+        local parentID, mapType = PublicPositionNumber(child.parentMapID), PublicPositionNumber(child.mapType)
+        if not parentID or not mapType then return end
+        if parentID == parent and mapType == kind then
+            local id, name = PublicPositionNumber(child.mapID), PublicName(child.name)
+            if not id or id <= 0 or id % 1 ~= 0 or id == parent or not name then return end
+            ids[id] = true
+            if shared and shared[id] then
+                names[name] = false
+            else
+                IndexName(names, parentName, name, id)
+            end
+            if groups and groups[id] then
+                IndexName(names, parentName, MemberName(id, groups[id]), id)
+            end
+        end
+    end
+    if areas and C_Map.GetAreaInfo then
+        for area, id in pairs(areas) do
+            if ids[id] then IndexName(names, parentName, PublicName(C_Map.GetAreaInfo(area)), id) end
+        end
+    end
+    cache = cache or {}
+    cache[kind], childNames[parent] = names, cache
+    return names
+end--[[APR_DIAG]]; ChildNames = APRTrace("APR-Core/utils/NavigationZones.lua:125:ChildNames#16", ChildNames)--[[/APR_DIAG]]
+
+-- A dedicated minimap can identify a floor even if the world map names
+-- its parent. When it has no ID, a unique local name plus a live projection
+-- can still identify a submap. Neither observation supplies a Z coordinate.
+local function MinimapFloor(data, position, subzone, minimap)
+    if not data or not data.GetMapAncestryInfo or not position.uiMapID then return end
+    local parent, id = position.uiMapID, MinimapID()
+    if id and id ~= parent then
+        local info = data:GetMapAncestryInfo(id)
+        if info and info.parentMapID == parent and (info.mapType == 5 or position.isInstance and info.mapType == 4)
+            and MatchesPlayer(data, position, id) then return id, "minimap" end
+        return
+    end
+    if (not subzone and not minimap) or not HasMapChildrenApi() then return end
+    local info = data:GetMapAncestryInfo(parent)
+    if not info then return end
+    local name = PublicName(info.name)
+    if subzone == name then subzone = nil end
+    if minimap == name then minimap = nil end
+    if (not subzone and not minimap) or (subzone and minimap and subzone ~= minimap) then return end
+    local kind
+    if position.isInstance then
+        kind = 4
+    elseif (info.mapType == 2 or info.mapType == 3 or info.mapType == 5 or info.mapType == 6)
+        and PlayerIndoors() then
+        kind = 5
+    elseif info.mapType == 2 then
+        kind = 3
+    end
+    local names = kind and ChildNames(data, parent, kind, name)
+    local child = names and names[subzone or minimap]
+    if child and MatchesPlayer(data, position, child) then return child, "subzone" end
+end--[[APR_DIAG]]; MinimapFloor = APRTrace("APR-Core/utils/NavigationZones.lua:168:MinimapFloor#17", MinimapFloor)--[[/APR_DIAG]]
 
 -- Instance identity remains public when the client withholds coordinates.
 -- It proves where we are, never where inside the instance we are standing.
@@ -128,7 +271,7 @@ function APR:GetNavigationPlayerContext()
         y = coordinatesAvailable and y or nil,
         z = z,
     }
-end--[[APR_DIAG]]; APR.GetNavigationPlayerContext = APRTrace("APR-Core/utils/NavigationZones.lua:57:APR:GetNavigationPlayerContext#6", APR.GetNavigationPlayerContext)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetNavigationPlayerContext = APRTrace("APR-Core/utils/NavigationZones.lua:200:APR:GetNavigationPlayerContext#18", APR.GetNavigationPlayerContext)--[[/APR_DIAG]]
 
 function APR:GetPlayerMapID()
     local mapID = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
@@ -136,7 +279,7 @@ function APR:GetPlayerMapID()
     if type(mapID) == "number" and mapID > 0 and mapID < math.huge and mapID % 1 == 0 then return mapID end
     local context = self:GetNavigationPlayerContext()
     return context and context.uiMapID
-end--[[APR_DIAG]]; APR.GetPlayerMapID = APRTrace("APR-Core/utils/NavigationZones.lua:133:APR:GetPlayerMapID#7", APR.GetPlayerMapID)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetPlayerMapID = APRTrace("APR-Core/utils/NavigationZones.lua:276:APR:GetPlayerMapID#19", APR.GetPlayerMapID)--[[/APR_DIAG]]
 
 --- Initialize zone detector module
 function APR:InitZoneDetectionCache()
@@ -158,7 +301,7 @@ function APR:InitZoneDetectionCache()
         -- Debug flag (synchronized with settings)
         debug = (self.settings and self.settings.profile and self.settings.profile.zoneDetectionDebug) or false,
     }
-end--[[APR_DIAG]]; APR.InitZoneDetectionCache = APRTrace("APR-Core/utils/NavigationZones.lua:142:APR:InitZoneDetectionCache#8", APR.InitZoneDetectionCache)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.InitZoneDetectionCache = APRTrace("APR-Core/utils/NavigationZones.lua:285:APR:InitZoneDetectionCache#20", APR.InitZoneDetectionCache)--[[/APR_DIAG]]
 
 ---=============================================================================
 -- CONTINENT & MAP INFO FUNCTIONS
@@ -190,7 +333,7 @@ function APR:GetContinent(mapId)
     end
 
     return 0
-end--[[APR_DIAG]]; APR.GetContinent = APRTrace("APR-Core/utils/NavigationZones.lua:171:APR:GetContinent#9", APR.GetContinent)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetContinent = APRTrace("APR-Core/utils/NavigationZones.lua:314:APR:GetContinent#21", APR.GetContinent)--[[/APR_DIAG]]
 
 --- Return the parent map for the player (zone by default) at a given hierarchy level
 --- Uses zone detection system for reliable results
@@ -225,7 +368,7 @@ function APR:GetPlayerParentMapID(mapType)
 
     -- Fallback to current map if no parent of requested type found
     return currentMapId
-end--[[APR_DIAG]]; APR.GetPlayerParentMapID = APRTrace("APR-Core/utils/NavigationZones.lua:199:APR:GetPlayerParentMapID#10", APR.GetPlayerParentMapID)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetPlayerParentMapID = APRTrace("APR-Core/utils/NavigationZones.lua:342:APR:GetPlayerParentMapID#22", APR.GetPlayerParentMapID)--[[/APR_DIAG]]
 
 --- Get map info with caching to reduce API calls
 ---@param mapID number Zone MapID
@@ -246,14 +389,14 @@ function APR:GetMapInfoCached(mapID)
     end
 
     return cache[mapID]
-end--[[APR_DIAG]]; APR.GetMapInfoCached = APRTrace("APR-Core/utils/NavigationZones.lua:233:APR:GetMapInfoCached#11", APR.GetMapInfoCached)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetMapInfoCached = APRTrace("APR-Core/utils/NavigationZones.lua:376:APR:GetMapInfoCached#23", APR.GetMapInfoCached)--[[/APR_DIAG]]
 
 --- Invalidate map info cache (call on significant map changes)
 function APR:InvalidateMapInfoCache()
     if self.ZoneDetection and self.ZoneDetection.mapInfoCache then
         wipe(self.ZoneDetection.mapInfoCache)
     end
-end--[[APR_DIAG]]; APR.InvalidateMapInfoCache = APRTrace("APR-Core/utils/NavigationZones.lua:252:APR:InvalidateMapInfoCache#12", APR.InvalidateMapInfoCache)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.InvalidateMapInfoCache = APRTrace("APR-Core/utils/NavigationZones.lua:395:APR:InvalidateMapInfoCache#24", APR.InvalidateMapInfoCache)--[[/APR_DIAG]]
 
 ---=============================================================================
 -- CACHE MANAGEMENT
@@ -262,7 +405,9 @@ end--[[APR_DIAG]]; APR.InvalidateMapInfoCache = APRTrace("APR-Core/utils/Navigat
 -- Named subzones change player context, not the world's coordinate transforms.
 -- Explicit callers still clear geometry unless they pass false.
 function APR:InvalidatePlayerZoneCache(mapGeometryChanged)
+    floorSample = nil
     if mapGeometryChanged ~= false then
+        childNames = {}
         self.navigationGeometryRevision = (self.navigationGeometryRevision or 0) + 1
         if self.NavigationData and self.NavigationData.InvalidatePositionCache then
             self.NavigationData:InvalidatePositionCache()
@@ -275,7 +420,7 @@ function APR:InvalidatePlayerZoneCache(mapGeometryChanged)
     -- Also invalidate route zone check throttle
     self._lastRouteZoneCheck = nil
     self._lastRouteZoneResult = nil
-end--[[APR_DIAG]]; APR.InvalidatePlayerZoneCache = APRTrace("APR-Core/utils/NavigationZones.lua:264:APR:InvalidatePlayerZoneCache#13", APR.InvalidatePlayerZoneCache)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.InvalidatePlayerZoneCache = APRTrace("APR-Core/utils/NavigationZones.lua:407:APR:InvalidatePlayerZoneCache#25", APR.InvalidatePlayerZoneCache)--[[/APR_DIAG]]
 
 --- Check if cache is still valid
 local function IsCacheValid(cache)
@@ -288,7 +433,7 @@ local function IsCacheValid(cache)
     end
     local elapsed = now - cache.timestamp
     return elapsed >= 0 and elapsed < cache.ttl
-end--[[APR_DIAG]]; IsCacheValid = APRTrace("APR-Core/utils/NavigationZones.lua:281:IsCacheValid#14", IsCacheValid)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; IsCacheValid = APRTrace("APR-Core/utils/NavigationZones.lua:426:IsCacheValid#26", IsCacheValid)--[[/APR_DIAG]]
 
 ---=============================================================================
 -- CORE HIERARCHY FUNCTIONS
@@ -319,7 +464,7 @@ function APR:GetMapParentChain(mapID)
     end
 
     return chain
-end--[[APR_DIAG]]; APR.GetMapParentChain = APRTrace("APR-Core/utils/NavigationZones.lua:301:APR:GetMapParentChain#15", APR.GetMapParentChain)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetMapParentChain = APRTrace("APR-Core/utils/NavigationZones.lua:446:APR:GetMapParentChain#27", APR.GetMapParentChain)--[[/APR_DIAG]]
 
 --- Get all descendants of a map recursively
 --- Returns: flat list of all child mapIDs at any depth
@@ -359,7 +504,7 @@ function APR:GetAllMapDescendants(parentMapID, maxDepth)
                 recurse(childInfo.mapID, depth + 1)
             end
         end
-    end--[[APR_DIAG]]; recurse = APRTrace("APR-Core/utils/NavigationZones.lua:345:recurse#17", recurse)--[[/APR_DIAG]]
+    end--[[APR_DIAG]]; recurse = APRTrace("APR-Core/utils/NavigationZones.lua:490:recurse#29", recurse)--[[/APR_DIAG]]
 
     recurse(parentMapID, 0)
 
@@ -367,7 +512,7 @@ function APR:GetAllMapDescendants(parentMapID, maxDepth)
     self.ZoneDetection.descendantsCache[parentMapID] = descendants
 
     return descendants
-end--[[APR_DIAG]]; APR.GetAllMapDescendants = APRTrace("APR-Core/utils/NavigationZones.lua:329:APR:GetAllMapDescendants#16", APR.GetAllMapDescendants)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetAllMapDescendants = APRTrace("APR-Core/utils/NavigationZones.lua:474:APR:GetAllMapDescendants#28", APR.GetAllMapDescendants)--[[/APR_DIAG]]
 
 ---=============================================================================
 -- PLAYER CONTEXT RESOLUTION
@@ -425,7 +570,7 @@ function APR:ResolvePlayerZoneContext()
     self.ZoneDetection.playerContextCache.timestamp = GetTime and GetTime() or 0
 
     return context
-end--[[APR_DIAG]]; APR.ResolvePlayerZoneContext = APRTrace("APR-Core/utils/NavigationZones.lua:379:APR:ResolvePlayerZoneContext#18", APR.ResolvePlayerZoneContext)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.ResolvePlayerZoneContext = APRTrace("APR-Core/utils/NavigationZones.lua:524:APR:ResolvePlayerZoneContext#30", APR.ResolvePlayerZoneContext)--[[/APR_DIAG]]
 
 ---=============================================================================
 -- ZONE MATCHING FUNCTIONS
@@ -447,7 +592,7 @@ function APR:CheckDirectMatch(playerContext, stepZones)
     end
 
     return false
-end--[[APR_DIAG]]; APR.CheckDirectMatch = APRTrace("APR-Core/utils/NavigationZones.lua:438:APR:CheckDirectMatch#19", APR.CheckDirectMatch)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.CheckDirectMatch = APRTrace("APR-Core/utils/NavigationZones.lua:583:APR:CheckDirectMatch#31", APR.CheckDirectMatch)--[[/APR_DIAG]]
 
 --- Check if player ancestry matches step zones (hierarchy climbing)
 ---@param playerContext table Player zone context
@@ -465,7 +610,7 @@ function APR:CheckHierarchyMatch(playerContext, stepZones)
     end
 
     return false
-end--[[APR_DIAG]]; APR.CheckHierarchyMatch = APRTrace("APR-Core/utils/NavigationZones.lua:456:APR:CheckHierarchyMatch#20", APR.CheckHierarchyMatch)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.CheckHierarchyMatch = APRTrace("APR-Core/utils/NavigationZones.lua:601:APR:CheckHierarchyMatch#32", APR.CheckHierarchyMatch)--[[/APR_DIAG]]
 
 --- Check if any player map is child of step zones (hierarchy descending)
 ---@param playerContext table Player zone context
@@ -484,7 +629,7 @@ function APR:CheckDescendantMatch(playerContext, stepZones)
     end
 
     return false
-end--[[APR_DIAG]]; APR.CheckDescendantMatch = APRTrace("APR-Core/utils/NavigationZones.lua:474:APR:CheckDescendantMatch#21", APR.CheckDescendantMatch)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.CheckDescendantMatch = APRTrace("APR-Core/utils/NavigationZones.lua:619:APR:CheckDescendantMatch#33", APR.CheckDescendantMatch)--[[/APR_DIAG]]
 
 --- Check if player is on same continent as step zones
 ---@param playerContext table Player zone context
@@ -508,7 +653,7 @@ function APR:CheckContinentMatch(playerContext, stepZones)
     end
 
     return false
-end--[[APR_DIAG]]; APR.CheckContinentMatch = APRTrace("APR-Core/utils/NavigationZones.lua:493:APR:CheckContinentMatch#22", APR.CheckContinentMatch)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.CheckContinentMatch = APRTrace("APR-Core/utils/NavigationZones.lua:638:APR:CheckContinentMatch#34", APR.CheckContinentMatch)--[[/APR_DIAG]]
 
 -- Follow outdoor ancestry symmetrically, including a city's parent zone.
 -- Do not cross dungeon maps, unknown hierarchy, or explicit access regions.
@@ -543,7 +688,7 @@ local function GetOutdoorMapContext(self, mapID)
         outerZone = mapID
         mapID = info.parentMapID
     end
-end--[[APR_DIAG]]; GetOutdoorMapContext = APRTrace("APR-Core/utils/NavigationZones.lua:515:GetOutdoorMapContext#23", GetOutdoorMapContext)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; GetOutdoorMapContext = APRTrace("APR-Core/utils/NavigationZones.lua:660:GetOutdoorMapContext#35", GetOutdoorMapContext)--[[/APR_DIAG]]
 
 --- Accept a nearby step across connected outdoor maps, including nested cities.
 -- Shared world coordinates establish proximity; the solver still checks whether
@@ -577,7 +722,7 @@ function APR:IsNearbyStepInConnectedZone(step, playerContext, fallbackMapID)
         return source.outerZone == target.outerZone
     end
     return true
-end--[[APR_DIAG]]; APR.IsNearbyStepInConnectedZone = APRTrace("APR-Core/utils/NavigationZones.lua:551:APR:IsNearbyStepInConnectedZone#24", APR.IsNearbyStepInConnectedZone)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.IsNearbyStepInConnectedZone = APRTrace("APR-Core/utils/NavigationZones.lua:696:APR:IsNearbyStepInConnectedZone#36", APR.IsNearbyStepInConnectedZone)--[[/APR_DIAG]]
 
 --- Check if player is in special instance content
 ---@return boolean
@@ -590,7 +735,7 @@ function APR:IsInSpecialContent()
     end
 
     return false
-end--[[APR_DIAG]]; APR.IsInSpecialContent = APRTrace("APR-Core/utils/NavigationZones.lua:584:APR:IsInSpecialContent#25", APR.IsInSpecialContent)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.IsInSpecialContent = APRTrace("APR-Core/utils/NavigationZones.lua:729:APR:IsInSpecialContent#37", APR.IsInSpecialContent)--[[/APR_DIAG]]
 
 ---=============================================================================
 -- DEBUGGING & DIAGNOSTICS
@@ -619,15 +764,14 @@ function APR:DebugZoneDetection(context, playerContext, stepZones, result)
     )
 
     self:PrintZoneDebug(msg)
-end--[[APR_DIAG]]; APR.DebugZoneDetection = APRTrace("APR-Core/utils/NavigationZones.lua:604:APR:DebugZoneDetection#26", APR.DebugZoneDetection)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.DebugZoneDetection = APRTrace("APR-Core/utils/NavigationZones.lua:749:APR:DebugZoneDetection#38", APR.DebugZoneDetection)--[[/APR_DIAG]]
 
 --- Get complete zone detection report
 ---@return table report Detailed diagnostic info
 function APR:GetZoneDetectionReport()
     local playerContext = self:ResolvePlayerZoneContext()
     local world = self:GetNavigationPlayerContext()
-
-    return {
+    local report = {
         playerCurrent = playerContext.current,
         playerParent = playerContext.parent,
         playerContinent = playerContext.continent,
@@ -639,27 +783,84 @@ function APR:GetZoneDetectionReport()
         instanceName = world and world.instanceName,
         instanceType = world and world.instanceType,
         mapSource = world and world.mapSource,
+        minimapMapID = MinimapID(),
+        minimapZone = ZoneName(GetMinimapZoneText),
+        subZone = ZoneName(GetSubZoneText),
         coordinatesAvailable = world and world.coordinatesAvailable,
         timestamp = GetTime(),
     }
-end--[[APR_DIAG]]; APR.GetZoneDetectionReport = APRTrace("APR-Core/utils/NavigationZones.lua:626:APR:GetZoneDetectionReport#27", APR.GetZoneDetectionReport)--[[/APR_DIAG]]
+    local position = self:GetNavigationPlayerPosition(report)
+    if position then
+        report.navigationMapID = position.uiMapID
+        report.navigationHeight = position.z
+    end
+    return report
+end--[[APR_DIAG]]; APR.GetZoneDetectionReport = APRTrace("APR-Core/utils/NavigationZones.lua:771:APR:GetZoneDetectionReport#39", APR.GetZoneDetectionReport)--[[/APR_DIAG]]
 
 ---=============================================================================
 -- INITIALIZATION
 ---=============================================================================
+
+-- A waypoint can be selected after the player walked downstairs. Sample
+-- only inside a named room with a measured continuation, even with no route.
+local floorTicker
+local function StopFloorTracking()
+    if floorTicker then floorTicker:Cancel() end
+    floorTicker, floorSample = nil, nil
+end--[[APR_DIAG]]; StopFloorTracking = APRTrace("APR-Core/utils/NavigationZones.lua:807:StopFloorTracking#40", StopFloorTracking)--[[/APR_DIAG]]
+
+local function StartFloorTracking(mapID)
+    if not mapID or not C_Timer or not C_Timer.NewTicker or not C_Map.GetAreaInfo then return end
+    local config = GetNavigationConfig()
+    local floors = config and config.ObservedAreaFloors and config.ObservedAreaFloors[mapID]
+    local limits = APR.NavigationConstants and APR.NavigationConstants.Navigation
+    if not floors or not limits then return end
+    for _, floor in ipairs(floors) do
+        if floor.continuation and floor.useMinimap then
+            local name = PublicName(C_Map.GetAreaInfo(floor.areaID))
+            if name and (ZoneName(GetMinimapZoneText) or ZoneName(GetSubZoneText)) == name
+                and PlayerIndoors() == floor.indoors then
+                local ticker
+                ticker = C_Timer.NewTicker(limits.WALK_GUIDANCE_POLL_SECONDS, --[[APR_DIAG]]APRTrace("APR-Core/utils/NavigationZones.lua:824:callback#42", --[[/APR_DIAG]]function()
+                    if floorTicker ~= ticker then return end
+                    if (ZoneName(GetMinimapZoneText) or ZoneName(GetSubZoneText)) ~= name
+                        or PlayerIndoors() ~= floor.indoors
+                        or not HasMapApi() or PublicPositionNumber(C_Map.GetBestMapForUnit("player")) ~= mapID then
+                        StopFloorTracking()
+                        return
+                    end
+                    APR:GetNavigationPlayerPosition()
+                end--[[APR_DIAG]])--[[/APR_DIAG]])
+                floorTicker = ticker
+                APR:GetNavigationPlayerPosition()
+                return
+            end
+        end
+    end
+end--[[APR_DIAG]]; StartFloorTracking = APRTrace("APR-Core/utils/NavigationZones.lua:812:StartFloorTracking#41", StartFloorTracking)--[[/APR_DIAG]]
 
 -- Hook into zone change event to invalidate cache
 local zoneChangeFrame = CreateFrame("Frame")
 zoneChangeFrame:RegisterEvent("ZONE_CHANGED")
 zoneChangeFrame:RegisterEvent("ZONE_CHANGED_INDOORS")
 zoneChangeFrame:RegisterEvent("ZONE_CHANGED_NEW_AREA")
+zoneChangeFrame:RegisterEvent("LOADING_SCREEN_ENABLED")
+zoneChangeFrame:RegisterEvent("PLAYER_LEAVING_WORLD")
+zoneChangeFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
+zoneChangeFrame:RegisterEvent("LOADING_SCREEN_DISABLED")
 local observedMapArt = {}
 zoneChangeFrame:SetScript(
     "OnEvent",
-     --[[APR_DIAG]]APRTrace("APR-Core/utils/NavigationZones.lua:659:callback#28", --[[/APR_DIAG]]function(self, event)
+     --[[APR_DIAG]]APRTrace("APR-Core/utils/NavigationZones.lua:854:callback#43", --[[/APR_DIAG]]function(self, event)
+        StopFloorTracking()
+        if event == "LOADING_SCREEN_ENABLED" or event == "PLAYER_LEAVING_WORLD" then return end
         if APR and APR.InvalidatePlayerZoneCache then
             local geometryChanged = event == "ZONE_CHANGED_NEW_AREA"
-            local mapID = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+            local mapID = C_Map and C_Map.GetBestMapForUnit and PublicPositionNumber(C_Map.GetBestMapForUnit("player"))
+            if event == "PLAYER_ENTERING_WORLD" or event == "LOADING_SCREEN_DISABLED" then
+                StartFloorTracking(mapID)
+                return
+            end
             if mapID and C_Map.GetMapArtID then
                 local artID = C_Map.GetMapArtID(mapID)
                 if type(artID) == "number" and (not issecretvalue or not issecretvalue(artID)) then
@@ -672,13 +873,38 @@ zoneChangeFrame:SetScript(
                 end
             end
             APR:InvalidatePlayerZoneCache(geometryChanged)
+            StartFloorTracking(mapID)
         end
     end--[[APR_DIAG]])--[[/APR_DIAG]]
 )
 
+-- Only an observed floor can start a trace. Keep it through a surveyed
+-- level passage while successive samples stay on that passage. The current
+-- route, destination and minimap artwork supply no altitude evidence.
+local function OnFloorSegment(point, segment)
+    local dx, dy = segment.x2 - segment.x1, segment.y2 - segment.y1
+    local x, y = point.x - segment.x1, point.y - segment.y1
+    local length = dx * dx + dy * dy
+    if length == 0 then return false end
+    local t = math.max(0, math.min(1, (x * dx + y * dy) / length))
+    return (x - t * dx)^2 + (y - t * dy)^2 <= segment.radius^2
+end--[[APR_DIAG]]; OnFloorSegment = APRTrace("APR-Core/utils/NavigationZones.lua:884:OnFloorSegment#44", OnFloorSegment)--[[/APR_DIAG]]
+
+local function ContinueFloor(previous, floor, position)
+    if previous.floor ~= floor or previous.map ~= position.uiMapID
+        or previous.phase ~= position.terrainPhase then return false end
+    local limits = APR.NavigationConstants.Navigation
+    local elapsed = GetTime() - previous.time
+    return elapsed >= 0 and elapsed <= limits.WALK_OBSERVATION_GAP
+        and (position.x - previous.x)^2 + (position.y - previous.y)^2 <= limits.WALK_OBSERVATION_DISTANCE^2
+        and OnFloorSegment(position, floor.continuation)
+end--[[APR_DIAG]]; ContinueFloor = APRTrace("APR-Core/utils/NavigationZones.lua:893:ContinueFloor#45", ContinueFloor)--[[/APR_DIAG]]
+
 -- A map relationship describes geography; only the data provider can establish
 -- whether it is reachable without a mandatory crossing.
-function APR:GetNavigationPlayerPosition()
+function APR:GetNavigationPlayerPosition(report)
+    local previousFloor = floorSample
+    floorSample = nil
     local context = self:GetNavigationPlayerContext()
     if not context or not context.coordinatesAvailable then return nil end
     local position = {
@@ -698,43 +924,60 @@ function APR:GetNavigationPlayerPosition()
         if terrain and terrain.HasWalkingCoverage and terrain:HasWalkingCoverage(position) then position.z = nil end
     end
     local areaName = C_Map and C_Map.GetAreaInfo
-    local sanctum = areaName and areaName(10523)
-    local config = self.NavigationData and self.NavigationData.GetConfig and self.NavigationData:GetConfig()
-    local maps = position.z == nil and config and config.ObservedAreaMaps
+    local sanctum = areaName and PublicName(areaName(10523))
+    local config = data and data.GetConfig and data:GetConfig()
+    local unknown = position.z == nil and data and (data.profile == "retail" or data.profile == "forever")
+    local subzone = (sanctum or unknown) and ZoneName(GetSubZoneText)
+    local minimap = unknown and ZoneName(GetMinimapZoneText)
+    local source = context.mapSource
+    if unknown then
+        local child, method = MinimapFloor(data, position, subzone, minimap)
+        if child then position.uiMapID, source = child, method end
+    end
+    local maps = unknown and config and config.ObservedAreaMaps
         and config.ObservedAreaMaps[position.uiMapID]
-    local areaFloors = position.z == nil and config and config.ObservedAreaFloors
-    local subzone = (sanctum or maps or areaFloors and areaFloors[position.uiMapID])
-        and GetSubZoneText and GetSubZoneText()
-    if self.CanAccessValue and not self:CanAccessValue(subzone) then subzone = nil end
-    local zone = (maps or areaFloors and areaFloors[position.uiMapID]) and GetZoneText and GetZoneText()
-    if self.CanAccessValue and not self:CanAccessValue(zone) then zone = nil end
+    local cities = unknown and config and config.ProjectedAreaMaps and config.ProjectedAreaMaps[position.uiMapID]
+    local areaFloors = unknown and config and config.ObservedAreaFloors
+    subzone = subzone or minimap or nil
+    local zone = (maps or cities or areaFloors and areaFloors[position.uiMapID]) and ZoneName(GetZoneText)
     if sanctum and subzone == sanctum then position.accessKey = "wizards-sanctum" end
-    if areaName and maps then
-        for id, mapID in pairs(maps) do
-            local name = areaName(id)
-            if name and name ~= "" and (subzone == name or zone == name) then
-                position.uiMapID = mapID
-                break
-            end
+    if areaName and (maps or cities) then
+        local match = MatchAreaMap(maps, zone, subzone, minimap)
+        if match == nil and cities then
+            match = MatchAreaMap(cities, zone, subzone, minimap)
+            if match and not MatchesPlayer(data, position, match) then match = nil end
         end
+        if match then position.uiMapID, source = match, "area" end
+    end
+    if report then
+        report.navigationMapSource = source
+        report.navigationHeightSource = position.z and "native" or nil
     end
     -- An observed subzone and a surveyed footprint can identify a floor on
     -- clients that omit Z. Do not derive this from the map artwork alone.
-    if areaName and areaFloors then
-        for _, floor in ipairs(areaFloors[position.uiMapID] or {}) do
-            if
-                position.instanceID == floor.instanceID
-                and position.x >= floor.minX and position.x <= floor.maxX
+    local floors = areaFloors and areaFloors[position.uiMapID]
+    if areaName and floors then
+        for _, floor in ipairs(floors) do
+            local inside = position.x >= floor.minX and position.x <= floor.maxX
                 and position.y >= floor.minY and position.y <= floor.maxY
-            then
+            if position.instanceID == floor.instanceID
+                and (inside or previousFloor and ContinueFloor(previousFloor, floor, position)) then
                 local observed = subzone
                 if floor.useZone then observed = zone end
-                local name = areaName(floor.areaID)
-                if
-                    (not self.CanAccessValue or self:CanAccessValue(name))
-                    and type(observed) == "string" and observed ~= "" and observed == name
-                then
+                if floor.useMinimap then observed = minimap or subzone end
+                if (data.profile == "retail" or floor.checkIndoors) and floor.indoors ~= nil then
+                    observed = PlayerIndoors() == floor.indoors and observed
+                end
+                local name = PublicName(areaName(floor.areaID))
+                if name and observed == name then
                     position.z, position.indoors = floor.z, floor.indoors
+                    if report then report.navigationHeightSource = inside and "area" or "continuity" end
+                    if floor.continuation and APR.NavigationConstants and APR.NavigationConstants.Navigation
+                        and (not inside or OnFloorSegment(position, floor.continuation)) then
+                        floorSample = previousFloor or {}
+                        floorSample.floor, floorSample.map, floorSample.phase = floor, position.uiMapID, position.terrainPhase
+                        floorSample.time, floorSample.x, floorSample.y = GetTime(), position.x, position.y
+                    end
                     break
                 end
             end
@@ -746,22 +989,14 @@ function APR:GetNavigationPlayerPosition()
             local indoorAreas = config and config.IndoorMapAreas
             local indoorArea = position and position.z == nil and indoorAreas and indoorAreas[position.uiMapID]
             if indoorArea and areaName and GetRealZoneText then
-                local name, realZone = areaName(indoorArea), GetRealZoneText()
-                if
-                    (not self.CanAccessValue or (self:CanAccessValue(name) and self:CanAccessValue(realZone)))
-                    and type(name) == "string"
-                    and name ~= ""
-                    and realZone == name
-                then
+                local name, realZone = PublicName(areaName(indoorArea)), ZoneName(GetRealZoneText)
+                if name and realZone == name then
                     position.indoors = true
                 end
             end
             if position and position.indoors == nil and self.NavigationData.UsesIndoorPassageFallback
                 and self.NavigationData:UsesIndoorPassageFallback(position.uiMapID, position.instanceID, position) and IsIndoors then
-                local indoors = IsIndoors()
-                if (not self.CanAccessValue or self:CanAccessValue(indoors)) and indoors == true then
-                    position.indoors = true
-                end
+                if PlayerIndoors() then position.indoors = true end
             end
             return position
         end
@@ -773,7 +1008,7 @@ function APR:GetNavigationPlayerPosition()
     end
     if not position.uiMapID and not position.region then return nil end
     return position
-end--[[APR_DIAG]]; APR.GetNavigationPlayerPosition = APRTrace("APR-Core/utils/NavigationZones.lua:681:APR:GetNavigationPlayerPosition#29", APR.GetNavigationPlayerPosition)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetNavigationPlayerPosition = APRTrace("APR-Core/utils/NavigationZones.lua:905:APR:GetNavigationPlayerPosition#46", APR.GetNavigationPlayerPosition)--[[/APR_DIAG]]
 
 function APR:CheckNavigationZoneReady(target, options)
     options = options or {}
@@ -801,4 +1036,4 @@ function APR:CheckNavigationZoneReady(target, options)
     local limit = options.threshold or 2000
     if dx * dx + dy * dy < limit * limit then return true, "nearby_connected" end
     return false, "too_far"
-end--[[APR_DIAG]]; APR.CheckNavigationZoneReady = APRTrace("APR-Core/utils/NavigationZones.lua:771:APR:CheckNavigationZoneReady#30", APR.CheckNavigationZoneReady)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.CheckNavigationZoneReady = APRTrace("APR-Core/utils/NavigationZones.lua:1013:APR:CheckNavigationZoneReady#47", APR.CheckNavigationZoneReady)--[[/APR_DIAG]]

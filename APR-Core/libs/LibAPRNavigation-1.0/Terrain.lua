@@ -2,7 +2,7 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
 local Runtime = Lib._TerrainNamespace
 Lib._TerrainNamespace = nil
-if not Runtime or not Lib:BeginModule("Terrain", 42) then return end
+if not Runtime or not Lib:BeginModule("Terrain", 44) then return end
 if Runtime.VisitBuildings then Lib.buildingCollision = {worlds={}, meshes={}} end
 Lib.guideTerrainVersion = 1
 Lib.terrainPackVersion = 1
@@ -233,6 +233,8 @@ function Provider:IsSameWalkingCell(a, b)
     return tileA == tileB and cellA == cellB
 end
 
+-- The terrain generator uses class 4 for interiors and 5 for city
+-- surfaces. An outdoor terrace can be in a city, including on a tower.
 local function ObservedFloors(st, point, load)
     local key, cell = Grid.locate(st, point.x, point.y)
     local tile = key and (load and Grid.grid(st, key) or st.grid[key])
@@ -243,7 +245,8 @@ local function ObservedFloors(st, point, load)
             Work()
             local node = i == 0 and cell or layers[i]
             local class = (tile.class[node] or 0) % 8
-            if tile.z[node] and class ~= 5 and (point.indoors == nil or (class == 4) == point.indoors) then
+            if tile.z[node] and (class ~= 5 or st.data.format == 3)
+                and (point.indoors == nil or (class == 4) == point.indoors) then
                 heights[#heights + 1] = Grid.surfaceHeight(st, tile, node, point.x, point.y)
             end
         end
@@ -251,7 +254,29 @@ local function ObservedFloors(st, point, load)
     return Runtime.MatchSurfaceHeights(st, point, heights, load)
 end
 
-local function GuidanceHeight(map, point)
+-- When map and minimap identify a bounded floor, intersect its vertical
+-- limits with the actual walkable surfaces. Keep ambiguity at a boundary.
+local function MapSurface(owner, st, point, load)
+    if not st or st.data.format ~= 3 or point.z ~= nil then return end
+    local bounds = owner.config and owner.config.MapHeightBounds
+    local limits = bounds and bounds[point.uiMapID]
+    if not limits or limits[1] ~= point.instanceID then return end
+    local height
+    for _, z in ipairs(ObservedFloors(st, point, load)) do
+        if z >= limits[2] - st.data.zstep and z <= limits[3] + st.data.zstep then
+            if height then return end
+            height = z
+        end
+    end
+    return height
+end
+
+local function GuidanceHeight(map, point, owner)
+    local bounds = owner and owner.config and owner.config.MapHeightBounds
+    if bounds and bounds[point.uiMapID] and point.z == nil then
+        local surface = MapSurface(owner, Grid.State(map), point, false)
+        if surface then return surface end
+    end
     local height = Runtime.GuidanceHeight(map, point.x, point.y)
     local st = height == nil and type(point.indoors) == "boolean" and Grid.State(map)
     if st then
@@ -264,7 +289,7 @@ end
 function Provider:GetGuidanceHeight(point)
     if not Position(point) then return nil end
     if self.base then return Base.engine.Height(point.instanceID, point) end
-    return GuidanceHeight(TerrainMap(point, SelectPhase(self.owner, point)), point)
+    return GuidanceHeight(TerrainMap(point, SelectPhase(self.owner, point)), point, self.owner)
 end
 
 function Provider:GetWalkingObservationHeight(point, previous)
@@ -272,7 +297,7 @@ function Provider:GetWalkingObservationHeight(point, previous)
     if self.base then return Base.engine.Height(point.instanceID, point, previous) end
     local phase = SelectPhase(self.owner, point)
     local map = TerrainMap(point, phase)
-    local height = GuidanceHeight(map, point)
+    local height = GuidanceHeight(map, point, self.owner)
     if height ~= nil then return height end
     if Position(previous) and Finite(previous.z) and previous.instanceID == point.instanceID
         and TerrainMap(previous, phase) == map then
@@ -354,6 +379,39 @@ local function SharedFloorChord(map, from, to, faction, load)
     return math.sqrt(distance + rise ^ 2)
 end
 
+-- A surveyed stair can be narrower than a grid cell. Only its consecutive
+-- chords are certified. Never extend the proof to a shortcut or another Z.
+local function SurveyHeight(point, to, following)
+    local a = to and to.surveyFrom
+    if not a or point.instanceID ~= to.instanceID or point.floor ~= to.floor
+        or point.accessKey ~= to.accessKey and point.accessKey ~= a.accessKey
+            and not (following and not point.accessKey and point.z == nil) then return end
+    local dx, dy = to.x - a.x, to.y - a.y
+    local length = dx * dx + dy * dy
+    if length == 0 then return end
+    local t = math.max(0, math.min(1, ((point.x - a.x) * dx + (point.y - a.y) * dy) / length))
+    local offset = (point.x - a.x - t * dx)^2 + (point.y - a.y - t * dy)^2
+    if offset > 2.5^2 then return end
+    local z = a.z + t * (to.z - a.z)
+    if not point.z or math.abs(point.z - z) <= 3 then return z, offset end
+end
+
+-- During an explicit staircase crossing the player can lose the lower
+-- room's access key as soon as the client stops reporting a height. Only
+-- use the adjacent measured segments of that active stair to bridge the gap.
+function Provider:GetStairHeight(point, step)
+    if not Position(point) or not step or not step.path or not step.from or not step.to
+        or step.from.accessKey == step.to.accessKey
+        or step.from.uiMapID ~= point.uiMapID or step.to.uiMapID ~= point.uiMapID then return end
+    local cursor = step.pathCursor or 2
+    local height, best
+    for i = math.max(2, cursor - 1), math.min(cursor + 1, #step.path) do
+        local z, distance = SurveyHeight(point, step.path[i], true)
+        if z and (not best or distance < best) then height, best = z, distance end
+    end
+    return height
+end
+
 function Provider:CanFollowWalkingSegment(from, to, joining)
     if not Position(from) or not Position(to) or from.instanceID ~= to.instanceID then return nil end
     if self.base then
@@ -363,6 +421,11 @@ function Provider:CanFollowWalkingSegment(from, to, joining)
     end
     if to.sharedFloorChord then
         return SharedFloorChord(ChordMap(self.owner, from, to), from, to, WalkingFaction(self.owner), false) ~= nil
+    end
+    if to.surveyFrom then
+        local _, offset = SurveyHeight(from, to)
+        if joining then return offset ~= nil end
+        return offset == 0 and from.x == to.surveyFrom.x and from.y == to.surveyFrom.y
     end
     if not Finite(from.z) or not Finite(to.z) then return nil end
     -- Live steering may merge across open terrain. The line still goes through
@@ -388,6 +451,13 @@ end
 local function CorridorHeight(provider, point, step, loadPages)
     if not Position(point) or point.z ~= nil or not step or step.kind ~= "walk"
         or type(step.path) ~= "table" then return end
+    local cursor = step.pathCursor or 2
+    if step.path[cursor] and step.path[cursor].surveyFrom then
+        local z, distance = SurveyHeight(point, step.path[cursor])
+        local nextZ, nextDistance = SurveyHeight(point, step.path[cursor + 1])
+        if nextZ and (not distance or nextDistance < distance) then return nextZ end
+        return z
+    end
     local phase = SelectPhase(provider.owner, point)
     local map = TerrainMap(point, phase)
     local st = Grid.State(map)
@@ -395,8 +465,23 @@ local function CorridorHeight(provider, point, step, loadPages)
     local key, cell = Grid.locate(st, point.x, point.y)
     if not key then return end
     local tile = loadPages and Grid.grid(st, key) or st.grid[key]
-    local cursor = step.pathCursor or 2
     local pages = loadPages and {} or nil
+    -- A planned surface can steer this corridor without becoming a new
+    -- observation for other journeys. Never snap to an unrelated storey.
+    if step.path.baseGrid and tile then
+        local height
+        for i = cursor - 1, cursor + 1 do
+            local anchor = step.path[i]
+            if anchor and anchor.instanceID == point.instanceID and anchor.region == point.region
+                and anchor.accessKey == point.accessKey and anchor.floor == point.floor
+                and (point.x - anchor.x)^2 + (point.y - anchor.y)^2 <= 20^2 then
+                local z = Runtime.RetailBase.Height(map, point, anchor, loadPages and Work or nil)
+                if height and z and math.abs(height - z) > .1 then return end
+                height = z or height
+            end
+        end
+        if height then return height end
+    end
     local function sight(a, b, unbranched)
         return Runtime.Sight(map, a.x, a.y, a.z, b.x, b.y, b.z, pages, nil, unbranched)
     end
@@ -673,6 +758,118 @@ local function ClearsBuildings(map,points)
     return true
 end
 
+local function SameTerminal(point, terminal)
+    return point.instanceID == terminal.instanceID and point.uiMapID == terminal.uiMapID
+        and point.x == terminal.x and point.y == terminal.y and point.z == terminal.z
+end
+
+-- The cheap transport estimate otherwise walks straight through an indoor
+-- wall or up to the top of a lift. Prefer surveyed access in this first
+-- candidate only. The full search may still prove any other approach.
+function Provider:EstimateAccess(canWalk, flight, start, goal)
+    local index = self.owner.surveyedPassages
+    if not index or not index[start.uiMapID] or not canWalk then return end
+    return function(from, to)
+        if not canWalk(from, to) then return false end
+        if from.instanceID ~= start.instanceID and from.instanceID ~= goal.instanceID then return false end
+        if from.indoors and from.z and to.z and math.abs(from.z - to.z) > 8 then return false end
+        if (from.x - to.x)^2 + (from.y - to.y)^2 <= 30^2
+            and (not from.z or not to.z or math.abs(from.z - to.z) <= 8) then return true end
+        if flight and flight.canFly(from, to) then return true end
+        local paths = index[from.uiMapID]
+        if paths and from.indoors and not to.indoors then
+            for _, link in ipairs(paths) do
+                local a = link.from
+                if a.indoors and not link.to.indoors and (a.x - from.x)^2 + (a.y - from.y)^2 <= 100^2 then
+                    return false
+                end
+            end
+        end
+        paths = index[to.uiMapID]
+        if paths then
+            for _, link in ipairs(paths) do
+                if link.from.noAutoconnect and SameTerminal(to, link.to) then return false end
+            end
+        end
+        return true
+    end
+end
+
+local function SurveyedRoute(job, st, from, to)
+    local index = job.owner.surveyedPassages
+    if not index or not index[from.uiMapID] then return end
+    for _, link in ipairs(index[from.uiMapID]) do
+        Work()
+        local bends = link.groundPath
+        if bends and link.kind == "walk" then
+            local reverse = link.bidirectional and SameTerminal(from, link.to) and SameTerminal(to, link.from)
+            if reverse or SameTerminal(from, link.from) and SameTerminal(to, link.to) then
+                local path, shared = {Copy(from)}, Corridor(job, from, to)
+                for i = 1, #bends do
+                    Work()
+                    local coords = bends[reverse and #bends + 1 - i or i]
+                    local p = Copy(shared)
+                    p.instanceID, p.x, p.y, p.z = from.instanceID, coords[1], coords[2], coords[3]
+                    if from.accessKey ~= to.accessKey and job.owner.GetLocationAccessKey then
+                        p.accessKey = job.owner:GetLocationAccessKey(p)
+                    end
+                    path[#path + 1] = p
+                end
+                path[#path + 1] = Copy(to)
+                path[#path].mandatory = true
+                for i = 2, #path do
+                    Work()
+                    local a = path[i - 1]
+                    path[i].surveyFrom = {x = a.x, y = a.y, z = a.z, accessKey = a.accessKey}
+                end
+                local yards, seconds, weightedSeconds = MeasureGround(job, path, st)
+                return {path = path, yards = yards, seconds = seconds, weightedSeconds = weightedSeconds}
+            end
+        end
+    end
+end
+
+-- The same directed floor and portal search as Forever, with Retail's
+-- additional collision masks. Detailed windows and off-centre attachments
+-- still have their native solver when a centre-line path cannot be proved.
+local function GridRoute(job, st, request)
+    if not Runtime.RetailBase or st.data.format ~= 3 or job.owner.profile ~= "retail"
+        or request.serviceTarget or request.refusedApproachAnchors then return end
+    local from, to = request.from, request.to
+    if not HasPage(st.id, from) or not HasPage(st.id, to) then return end
+    local options = { profile = request.profile, style = request.style, waterWalking = request.waterWalking,
+        quick = true, allowLifts = false }
+    if job.targets and #job.targets > 1 then
+        job.baseBatch = job.baseBatch or {}
+        options.batch = job.baseBatch
+    end
+    local function verified(result)
+        local path = result.path
+        if not path or #path < 2 then return end
+        for i = 2, #path do
+            Work()
+            local a, b = path[i - 1], path[i]
+            if not Runtime.Sight(st.id, a.x, a.y, a.z, b.x, b.y, b.z, {}) then return end
+        end
+        path.baseGrid = true
+        return path
+    end
+    if request.preview then
+        options.preview = function(result)
+            local path = verified(result)
+            if not path then return end
+            for _, p in ipairs(path) do
+                Work()
+                p.instanceID, p.region, p.uiMapID = from.instanceID, from.region, from.uiMapID
+                p.accessKey, p.floor = from.accessKey, from.floor
+            end
+            request.preview.walkingPreview = { { path = path } }
+        end
+    end
+    local result = Runtime.RetailBase.Route(st.id, from, to, options, Work)
+    if result.state == "ready" then return verified(result) end
+end
+
 local function ExactRoute(job, from, target, refusedApproachAnchors)
     local destinations = job.context.serviceTargets
     local serviceTarget = job.context.serviceWalking and (not destinations or destinations[target])
@@ -688,6 +885,18 @@ local function ExactRoute(job, from, target, refusedApproachAnchors)
     end
     local st = Grid.State(map)
     if not st then return "unavailable" end
+    if job.owner.profile == "retail" and st.data.format == 3 then
+        local z = MapSurface(job.owner, st, from, true)
+        if z then
+            from = Copy(from)
+            from.z = z
+        end
+        to.z = to.z or MapSurface(job.owner, st, to, true)
+        if from.z and to.z then
+            local surveyed = SurveyedRoute(job, st, from, to)
+            if surveyed then return "ready", surveyed end
+        end
+    end
     if to.z == nil and type(to.indoors) == "boolean" then
         local floors = ObservedFloors(st, to, true)
         if #floors ~= 1 then return "unavailable", { unresolvedSurface = true, unresolvedTo = true } end
@@ -714,7 +923,7 @@ local function ExactRoute(job, from, target, refusedApproachAnchors)
         local previous = cache[i]
         local a, b = previous.from, previous.to
         if a.x == start.x and a.y == start.y and previous.observedFromZ == start.z and a.indoors == start.indoors
-            and b.x == goal.x and b.y == goal.y and previous.observedToZ == goal.z
+            and b.x == goal.x and b.y == goal.y and previous.observedToZ == goal.z and b.indoors == goal.indoors
             and previous.serviceTarget == request.serviceTarget and previous.resolveGoalXY == request.resolveGoalXY
             and previous.profile == request.profile and previous.style == request.style
             and previous.waterWalking == request.waterWalking and previous.quick == request.quick then
@@ -745,6 +954,10 @@ local function ExactRoute(job, from, target, refusedApproachAnchors)
                 geometryVerified = true
             end
         else
+            points = GridRoute(job, st, request)
+            if points then start.z, goal.z = points[1].z, points[#points].z end
+        end
+        if not fine and not points then
             local fromZ, unresolvedFrom = Endpoint(st, from)
             if from.z == nil then
                 -- A fine window can identify the actual departure surface
@@ -801,7 +1014,7 @@ local function ExactRoute(job, from, target, refusedApproachAnchors)
         return reason == "unreachable" and "no_path" or "unavailable"
     end
     local corridor = Corridor(job, from, to)
-    local path = {}
+    local path = { baseGrid = points.baseGrid }
     local phase = map == job.phase and job.phase or nil
     for index, point in ipairs(points) do
         Work()
@@ -1293,6 +1506,11 @@ local function GroundRouteOnMap(job, from, target)
                 return GroundRouteOnMap(job, observed, target)
             end
             result.ambiguousFrom = #floors > 1
+            -- A failed attempt from a stacked cell says nothing about a
+            -- different terminal reachable on one of its other floors.
+            if result.ambiguousFrom and Runtime.RetailBase and st.data.format == 3 then
+                result.independentFrom = nil
+            end
         end
         if from.z == nil and (not floors or #floors == 0)
             and not Endpoint(st, from) and not Runtime.UniqueSurfaceHeight(st, from) then
@@ -1564,7 +1782,7 @@ local function FlightHeight(st, x, y, outdoorOnly, phase)
         if z and (not height or z > height) then height, highest = z, node end
     end
     local class = (tile.class[highest] or 0) % 8
-    local exposed = class ~= 4 and class ~= 5
+    local exposed = class ~= 4 and (class ~= 5 or st.data.format == 3)
     if outdoorOnly and not exposed then return end
     return height, lowest, exposed
 end
@@ -1756,7 +1974,14 @@ local function FlightRoute(job, from, to)
     end
     if best then return best end
     -- Incomplete coverage still permits the authorized direct flight estimate.
-    return EstimatedFlight(from, to, flight, distance, airborne, { start, goal })
+    local estimate = EstimatedFlight(from, to, flight, distance, airborne, { start, goal })
+    -- Uncovered samples along an airborne leg need not invalidate a known
+    -- outdoor landing. An estimate from the catalogue alone has no proof.
+    if landing and landingExposed then
+        estimate.path.flight.landingHeight = landing
+        estimate.path.flight.landingVerified = true
+    end
+    return estimate
 end
 
 local function FlyToCoveredEntrance(job, from, target, st)
@@ -1771,7 +1996,9 @@ local function FlyToCoveredEntrance(job, from, target, st)
     job.context.previewWalking = nil
     local status, ground = GroundRoute(job, groundStart, target)
     job.context.previewWalking = preview
-    if status ~= "ready" or ground.partial then return status, ground end
+    if status ~= "ready" or ground.partial or ground.path[2] and ground.path[2].surveyFrom then
+        return status, ground
+    end
 
     local path, landing, nextIndex = ground.path
     local spacing = math.min(st.unit / 2, FLIGHT_SAMPLE_SPACING)
@@ -1819,7 +2046,7 @@ end
 local function FlyFromInterior(job, target, ground)
     local path = ground.path
     local st = Grid.State(target.instanceID)
-    if not st or not path then return end
+    if not st or not path or path[2] and path[2].surveyFrom then return end
     local spacing = math.min(st.unit / 2, FLIGHT_SAMPLE_SPACING)
     local prefix = { path[1] }
     for index = 2, #path do
@@ -1966,7 +2193,7 @@ end
 local function SnapshotCorridor(walk)
     local cursor = walk.pathCursor or 2
     local step = {kind = walk.kind, pathCursor = 2,
-        path = { foreverBase = walk.path and walk.path.foreverBase }}
+        path = { foreverBase = walk.path and walk.path.foreverBase, baseGrid = walk.path and walk.path.baseGrid }}
     for i = 1, 3 do
         local p = walk.path and walk.path[cursor + i - 2]
         if p then step.path[i] = Lib.Copy(p) end
@@ -2115,6 +2342,70 @@ local function SharedExitApproach(job, st, map, from, route)
         seconds = target.yards / Speed(job.context, from, finish) }
 end
 
+-- On reload inside a passage, look for a single stretch of the survey.
+-- Reject overlapping runs of a switchback unless the observed Z resolves it.
+local function ResumeSurvey(job, st, from, path)
+    local best, height, distance, previous
+    for i = 2, #path do
+        Work()
+        local z, offset = SurveyHeight(from, path[i])
+        if z then
+            if previous and i > previous + 1 then return end
+            previous = i
+            if not best or offset <= distance then
+                best, height, distance = i, z, offset
+            end
+        end
+    end
+    if not best or best == 2 and (from.x - path[1].x)^2 + (from.y - path[1].y)^2 <= 4^2 then return end
+    local points = {Copy(from)}
+    points[1].z = from.z or height
+    for i = best, #path do
+        Work()
+        points[#points + 1] = path[i]
+    end
+    points[2].surveyFrom = {x = from.x, y = from.y, z = points[1].z, accessKey = from.accessKey}
+    local yards, seconds = MeasureGround(job, points, st)
+    return {path = points, yards = yards, seconds = seconds, exterior = true, resumeExit = true}
+end
+
+-- Prefer a measured exit to a nearby outdoor cell on the wrong side of
+-- a wall. The approach must be reachable on the player's own access map.
+local function SurveyedExit(job, st, from)
+    local owner = job.owner
+    local links = owner.surveyedPassages and owner.surveyedPassages[from.uiMapID]
+    if not links or not owner.ResolvePosition then return end
+    for _, link in ipairs(links) do
+        Work()
+        local a, b = link.from, link.to
+        if not a.indoors and link.bidirectional then a, b = b, a end
+        if a.indoors and b.indoors == false then
+            local inside, outside = owner:ResolvePosition(a, {}), owner:ResolvePosition(b, {})
+            if inside and outside and owner:CanWalk(from, inside) and not owner:RequiresJourneyCrossing(from, inside) then
+                local exit = SurveyedRoute(job, st, inside, outside)
+                local continuation = exit and ResumeSurvey(job, st, from, exit.path)
+                if continuation then return continuation end
+                local approach
+                if SameTerminal(from, inside) then
+                    approach = {path = {from}, seconds = 0, yards = 0}
+                elseif exit and (from.x - a.x)^2 + (from.y - a.y)^2 <= 100^2 then
+                    local state, path = ExactRoute(job, from, inside)
+                    if state == "ready" then approach = path end
+                end
+                if approach and exit then
+                    approach.path.surveyIndex = #approach.path
+                    for i = 2, #exit.path do
+                        Work()
+                        approach.path[#approach.path + 1] = exit.path[i]
+                    end
+                    return {path = approach.path, seconds = approach.seconds + exit.seconds,
+                        yards = approach.yards + exit.yards, exterior = true}
+                end
+            end
+        end
+    end
+end
+
 local function RunExit(job)
     local from, goal = job.from, job.to
     local owner = job.owner
@@ -2139,6 +2430,11 @@ local function RunExit(job)
         end
     end
 
+    local retail = Runtime.RetailBase and st.data.format == 3 and owner.profile == "retail"
+    local surveyed = retail and SurveyedExit(job, st, from)
+    if surveyed then return "ready", surveyed end
+    -- Access-controlled rooms may only leave through their own crossing.
+    if from.accessKey then return "no_path" end
     local floors = from.z and { from.z } or ObservedFloors(st, from, true)
     if #floors == 0 then return "unavailable" end
     local route
@@ -2155,7 +2451,7 @@ local function RunExit(job)
             })
             if not finish or not finish.region or finish.accessKey or not owner:CanWalk(finish, finish) then return end
             if owner:RequiresJourneyCrossing(from, finish) then return end
-            local status, result = ExactRoute(job, source, finish)
+            local status, result = ExactRoute(job, retail and from or source, finish)
             if status == "ready" then return result end
         end)
         if candidate and (not route or (candidate.weightedSeconds or candidate.seconds)
@@ -2169,7 +2465,7 @@ local function RunExit(job)
         local point = route.path[i]
         point.uiMapID, point.region, point.indoors = from.uiMapID, from.region, true
     end
-    if #floors > 1 then
+    if #floors > 1 and not route.path.baseGrid then
         local approach = SharedExitApproach(job, st, map, from, route)
         if approach then
             approach.exitPreview = route.path
@@ -2183,7 +2479,8 @@ end
 
 function Provider:CreateExitJob(from, goal, context)
     if self.base or not self.owner.GetExteriorWalkingMap or not Position(from) or not Position(goal) or from.indoors ~= true
-        or from.isInstance or from.accessKey or from.floor or from.noAutoconnect or not self:HasWalkingCoverage(from)
+        or from.isInstance or from.floor or from.noAutoconnect or not self:HasWalkingCoverage(from)
+        or from.accessKey and not (self.owner.surveyedPassages and self.owner.surveyedPassages[from.uiMapID])
     then return end
     local job = NewJob(self.owner, from, goal, nil, context)
     job.co = coroutine.create(RunExit)
@@ -2217,6 +2514,10 @@ function Provider:CreatePassageJob(from, to, context)
         if not entry.validated and not Whole(entry.data) then return "unavailable" end
         entry.validated = true
         local st = Grid.State(map)
+        if st and st.data.format == 3 and self.owner.profile == "retail" then
+            local surveyed = SurveyedRoute(job, st, from, to)
+            if surveyed then return "ready", surveyed end
+        end
         local a,b = Copy(from),Copy(to)
         local function height(point)
             if Grid.surfacePage(st,point.x,point.y,true) then

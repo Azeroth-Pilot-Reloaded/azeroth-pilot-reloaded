@@ -1,7 +1,7 @@
 -- Turn declarative connections into usable edges for one character snapshot.
 -- Each build owns its API cache and yields between connection directions.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("catalog", 28) then return end
+if not Lib:BeginModule("catalog", 29) then return end
 local Instance = Lib.Instance
 local EdgeBuild = {}
 EdgeBuild.__index = EdgeBuild
@@ -429,6 +429,17 @@ function EdgeBuild:AddDirection(definition, prepared, source, destination, suffi
         verifiedBuild = definition.verifiedBuild,
         canStart = canStart,
     }
+    local bends = definition.elevatorPath
+    if bends then
+        local path = {from}
+        for i = 1, #bends do
+            local p = bends[source == definition.from and i or #bends + 1 - i]
+            path[#path + 1] = {instanceID = from.instanceID, uiMapID = from.uiMapID,
+                x = p[1], y = p[2], z = p[3]}
+        end
+        path[#path + 1] = to
+        edge.elevatorPath = path
+    end
     edge.instructionKey = definition.instructionKey
     if self.context.deferInstructions then
         -- Search uses costs and access, not names. APR resolves only selected

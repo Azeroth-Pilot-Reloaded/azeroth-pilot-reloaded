@@ -231,6 +231,53 @@ do
     APR.ActiveRoute, APR.Services = route, nil
 end
 
+-- The first turn can arrive before an expensive crossing is ready. Both
+-- preview and queue must follow the same measured exit without rewinding.
+do
+    local origin, inside, outside = point(7, 701, 0), point(7, 701, 2), point(7, 701, 140)
+    origin.indoors, inside.indoors, outside.indoors = true, true, false
+    local bend, dock, remote = point(7, 701, 40), point(7, 701, 600), point(8, 801, 10)
+    local path = {origin, inside, bend, outside, surveyIndex = 2}
+    local door = {id = "exit", kind = "walk", from = inside, to = outside, mandatory = true,
+        measureWalkingCost = true, seconds = 20}
+    local arrival = point(8, 801, 0)
+    local crossing = {id = "crossing", kind = "portal", from = dock, to = arrival, mandatory = true, seconds = 4}
+    local terrain = {proveCandidatePaths = true}
+    function terrain:RequiresWalkingProof() return true end
+    function terrain:CreateExitJob()
+        return {Step = function() return "ready", {path = path, seconds = 21, exterior = true} end}
+    end
+    function terrain:CreatePathJob(from, to)
+        local delay = from == outside and 5 or 0
+        return {Step = function()
+            if delay > 0 then delay = delay - 1; return "planning" end
+            return "ready", {path = {from, to}, seconds = from == origin and 1 or from == inside and 20 or 50}
+        end}
+    end
+    terrain.CreatePassageJob = terrain.CreatePathJob
+    local job = APR.NavigationPlanner:Create({
+        start = origin, goal = remote, engine = APR.NavigationEngine, walkingProvider = terrain,
+        data = {profile = "retail", BuildEdges = function() return {door, crossing} end},
+        taxiData = APR.taxiData, previewBuildingExit = true, previewAccess = true, compareTravelPreview = true,
+        walkSpeed = 7, batchTerrainWork = true, walkingSpeedCeiling = 7, allowIncumbent = true,
+        prepareSegment = function(segment) return segment end,
+        canWalk = function(a,b)
+            return a == origin and b == inside or a == outside and b == dock or a == arrival and b == remote
+        end,
+    })
+    local sawPreview, state, result
+    repeat
+        state, result = job:Step(32, 1)
+        assert(job.slices < 200)
+        if job.entryWalkPreview and not job.completePreview then
+            assert(job.entryWalkPreview[1].path == path and path[3] == bend)
+            sawPreview = true
+        end
+    until state ~= "planning"
+    assert(sawPreview and state == "ready" and #result.queue == 4)
+    assert(result.queue[1].path == path and result.queue[1].seconds == 21 and result.queue[2].from == outside)
+end
+
 -- The first timed candidate has a declared exit beside its indoor landing.
 -- Terrain proof should follow that exit before testing an optimistic direct leg.
 do
@@ -263,6 +310,7 @@ do
         start = origin, goal = destination, engine = APR.NavigationEngine, walkingProvider = terrain,
         data = { profile = "retail", BuildEdges = function() return { passage, portal, exit } end },
         taxiData = APR.taxiData, previewAccess = true, compareTravelPreview = true,
+        allowIncumbent = true, prepareSegment = function(segment) return segment end,
         batchTerrainWork = true, walkingSpeedCeiling = 100, walkSpeed = 100,
         walkSpeedAt = function(location) return location.indoors and 5 or 100 end,
         canWalk = function(from, to) return from.instanceID == to.instanceID end,
@@ -280,7 +328,23 @@ do
     assert(directProofs == 0 and preview.totalSeconds == 15 and #preview.segments == 4)
     assert(preview.segments[2].id == portal.id and preview.segments[3].id == exit.id)
     assert(preview.segments[3].path[2] == outdoors and preview.segments[4].path[2] == destination)
-    job:Cancel()
+    -- A slow optional comparison must release the complete candidate. The
+    -- early departure alone would have lost the remaining ground corridor.
+    while job.phase ~= "search" do
+        assert(job:Step(32, 1) == "planning" and job.slices < 60)
+    end
+    local cancelled, polls = false, 0
+    job.active = {
+        Step = function() polls = polls + 1; return "planning" end,
+        Cancel = function() cancelled = true end,
+    }
+    local state, completed
+    repeat
+        state, completed = job:Step(32, 1)
+        assert(job.slices < 250, "A complete itinerary must bound optional comparisons")
+    until state ~= "planning"
+    assert(cancelled and polls > 0 and state == "ready" and completed.totalSeconds == 15)
+    assert(#completed.queue == 4 and completed.queue[2].id == portal.id and completed.queue[4].to == destination)
 
     -- A client with no matching terrain pack can publish the catalogue route
     -- while the optional provider prepares a faster trip.

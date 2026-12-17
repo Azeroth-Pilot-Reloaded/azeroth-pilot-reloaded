@@ -1,4 +1,12 @@
 -- Declarative travel data. Names are resolved through the game client.
+-- The two halls overlap along this flat stretch. Its lower floor can only
+-- be followed from the independently identifiable foot of the stairs.
+local lowerGallery = {x1 = 1477, y1 = -4477, x2 = 1466.6, y2 = -4481.3, radius = 1.5}
+local function PortalRoomFloor(x1, y1, x2, y2, z, continuation)
+    return {areaID = 11386, instanceID = 1, indoors = true, useMinimap = true,
+        minX = x1, minY = y1, maxX = x2, maxY = y2, z = z, continuation = continuation}
+end
+
 LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "geography", {
     config = {
         TransportDestinations = {
@@ -26,6 +34,97 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "geography", {
             Horde = { mapID = 590, levels = { 1152, 1330, 1153 } },
         },
         HousingMaps = { [2351] = true, [2352] = true },
+        -- Client 12.1.7.71423. UiMapAssignment and WMOAreaTable distinguish
+        -- some rooms by AreaTable ID or by the name of their map group member.
+        -- Resolve all labels on the live client. The rows are keyed by parent.
+        SubmapAreaIDs = {
+            [7] = { [818] = 8 },
+            [18] = { [5511] = 19 },
+            [27] = { [135] = 470, [5495] = 30 },
+            [37] = { [34] = 426, [54] = 40 },
+            [52] = { [113] = 53 },
+            [388] = { [6311] = 389 },
+            [390] = { [6495] = 395, [6496] = 395, [6497] = 395, [6503] = 395, [8620] = 392 },
+            [525] = { [6939] = 527, [7209] = 526 },
+            [550] = { [7203] = 553, [7204] = 553, [7267] = 552 },
+            [650] = { [7806] = 657, [8096] = 658 },
+            [864] = { [9585] = 1009, [9586] = 1009 },
+            [1543] = { [13439] = 1823 },
+            [2024] = { [13933] = 2132 },
+            [2118] = { [13806] = 2109, [13809] = 2110 },
+            [2151] = { [14535] = 2101, [14586] = 2101 },
+            [2424] = { [17068] = 2649 },
+        },
+        SubmapGroups = {
+            [36] = { [34] = 140 },
+            [390] = { [392] = 192, [394] = 193 },
+            [525] = { [528] = 217, [529] = 217, [532] = 221 },
+            [619] = { [647] = 228, [648] = 228 },
+            [1165] = { [1164] = 386 },
+        },
+        -- These map titles also occur in another room in the same area.
+        -- They need independent evidence even when sibling map titles differ.
+        SharedSubmapNames = {
+            [2] = true, [5] = true, [381] = true, [536] = true, [537] = true,
+            [540] = true, [541] = true, [660] = true, [682] = true, [686] = true,
+            [687] = true, [688] = true, [689] = true, [690] = true, [1651] = true,
+            [1652] = true, [1713] = true, [1714] = true, [1816] = true, [1819] = true,
+            [1829] = true, [2006] = true, [2007] = true, [2028] = true, [2066] = true,
+            [2100] = true, [2101] = true, [2110] = true, [2154] = true, [2253] = true,
+            [2254] = true, [2583] = true, [2637] = true, [2638] = true, [2642] = true,
+            [2643] = true, [2644] = true,
+        },
+        -- Both halls share the same area name. Only these portions of the
+        -- stairs and corridor have one indoor floor in the client geometry.
+        ObservedAreaFloors = {
+            [85] = {
+                PortalRoomFloor(1476.5, -4480.75, 1478.75, -4477, -2.95, lowerGallery),
+                PortalRoomFloor(1477, -4482, 1482, -4477, -2.95, lowerGallery),
+                PortalRoomFloor(1476, -4473.75, 1478.75, -4470.25, -2),
+                PortalRoomFloor(1475.75, -4470.5, 1478.75, -4467.5, 0),
+                PortalRoomFloor(1475.5, -4469, 1480.75, -4466.25, 1),
+                PortalRoomFloor(1475, -4466.25, 1480, -4463.5, 3),
+                PortalRoomFloor(1475, -4465, 1480, -4462.25, 4),
+                PortalRoomFloor(1473.25, -4459, 1479.75, -4454.75, 5.84),
+                PortalRoomFloor(1461.5, -4522.75, 1470, -4516.75, 19.5),
+                PortalRoomFloor(1435.5, -4443.25, 1437.5, -4441.25, 23),
+                -- The corridor beyond the hall belongs to the city itself.
+                {areaID = 1637, instanceID = 1, indoors = true, useZone = true,
+                    minX = 1443.5, minY = -4428, maxX = 1453, maxY = -4425.5, z = 25.5},
+            },
+        },
+        -- UiMapAssignment.Region Z bounds, client 12.1.7.71423. Keep the
+        -- outer bounds of all assignments on a single world. A limit can
+        -- exclude a floor, never supply the player's exact standing height.
+        -- { world, minimum, maximum }
+        MapHeightBounds = {
+            [150] = {603, 250, 1000000}, [152] = {603, 0, 1000000}, [171] = {650, 200, 1000000},
+            [173] = {649, 0, 1000000}, [182] = {654, 138, 1000000}, [183] = {632, 0, 1000000},
+            [186] = {631, 0, 1000000}, [188] = {631, 525, 1000000}, [189] = {631, 202, 1000000},
+            [190] = {631, 325, 1000000}, [191] = {631, 375, 1000000}, [192] = {631, 0, 1000000},
+            [193] = {631, 0, 1000000}, [263] = {545, -28, 1000000}, [283] = {645, 0, 1000000},
+            [293] = {670, 0, 1000000}, [322] = {643, 0, 1000000}, [323] = {643, 0, 1000000},
+            [324] = {725, 0, 1000000}, [354] = {532, 105, 1000000}, [357] = {532, 140, 1000000},
+            [372] = {870, 198, 1000000}, [383] = {870, 628, 1000000}, [438] = {962, 410, 1000000},
+            [546] = {1116, -20, 1000000}, [548] = {1116, 190, 1000000}, [559] = {1136, -50, 1000000},
+            [560] = {1136, 10, 1000000}, [607] = {1208, 26, 1000000}, [637] = {1220, 475, 1000000},
+            [644] = {1220, 2, 1000000}, [675] = {1481, 116, 1000000}, [740] = {1607, 74, 1000000},
+            [742] = {1600, 0, 1000000}, [792] = {1625, 187, 1000000}, [813] = {1651, 105, 1000000},
+            [816] = {1651, 140, 1000000}, [831] = {1669, 750, 1000000}, [883] = {1669, 45, 1000000},
+            [886] = {1669, -90, 1000000}, [893] = {1750, 140, 1000000}, [919] = {1712, 55, 1000000},
+            [934] = {1763, 0, 1000000}, [940] = {1860, 750, 1000000}, [998] = {1760, -1000000, 10},
+            [1018] = {1862, -1000000, 208}, [1031] = {0, 138, 1000000}, [1172] = {1643, 33, 1000000},
+            [1179] = {1643, 7, 1000000}, [1185] = {1643, 63, 1000000}, [2074] = {2515, 470, 1000000},
+            [2094] = {2521, 300, 1000000}, [2095] = {2521, -1000000, 300}, [2121] = {2522, 484, 1000000},
+            [2123] = {2522, 408, 1000000}, [2213] = {2601, -1252, 5000}, [2216] = {2601, -3000, -1252},
+            [2256] = {2601, -1000000, -1360}, [2270] = {2601, -1252, 5000}, [2291] = {2657, -1000000, -1284},
+            [2296] = {2657, -982, 1000000}, [2433] = {2813, -25, 50}, [2434] = {2813, 51, 1000000},
+            [2465] = {2810, -329, 1000000}, [2466] = {2810, -1000000, -330}, [2468] = {2810, 2625, 1000000},
+            [2469] = {2810, 2525, 1000000}, [2493] = {2805, 120, 1000000}, [2496] = {2805, 120, 1000000},
+            [2518] = {2811, 125, 1000000}, [2529] = {2912, -1000000, 499}, [2530] = {2912, 1100, 1215},
+            [2557] = {1220, 336, 816.349975586}, [2558] = {1220, 311.940002441, 336}, [2589] = {2993, -67, -38.5},
+            [2599] = {3047, -1000000, 150}, [2622] = {3047, -1000000, 150},
+        },
         -- Alternate map art/ancestry for the same physical areas in the client.
         -- Keep their own projections, but share the canonical access rules.
         AccessMapAliases = {
@@ -305,4 +404,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "geography", {
         skyridingThreshold = 10000,
         threshold = 2000,
     },
-}, 41)
+}, 43)

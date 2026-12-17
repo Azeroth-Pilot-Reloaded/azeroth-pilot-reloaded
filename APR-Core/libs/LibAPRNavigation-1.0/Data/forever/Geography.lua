@@ -1,6 +1,16 @@
 -- Declarative travel data. Names are resolved through the game client.
 local elwynn, duskwood = 1429, 1431
 
+-- Forever 1.60.1.71427. Only use a flat WMO footprint where one elevation
+-- matches the city, indoor state and walkable terrain. WMO areas that force
+-- outdoors share the city's terrain class with enclosed rooms.
+local function cityFloor(world, area, indoors, minX, maxX, minY, maxY, z)
+    return {
+        instanceID = world, areaID = area, useZone = true, checkIndoors = true, indoors = indoors,
+        minX = minX, maxX = maxX, minY = minY, maxY = maxY, z = z,
+    }
+end
+
 LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "geography", {
     -- Zone information used by the walking preview and its danger model.
     walkingZones = {
@@ -116,21 +126,90 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "geography", {
             [1456] = { [215] = 1412 },
             [1458] = { [153] = 1420 },
         },
-        -- The tunnel junction and the terrain above it share world XY.
+        -- Forever's city maps are siblings of the surrounding zones. Require
+        -- a localized city or district name and matching world coordinates.
+        ProjectedAreaMaps = {
+            [1411] = { [1637] = 1454 },
+            [1412] = { [1639] = 1456, [1640] = 1456, [1641] = 1456, [2197] = 1456 },
+            [1426] = { [1537] = 1455 },
+            [1429] = { [1519] = 1453, [1617] = 1453, [17203] = 1453 },
+            [1438] = {
+                [1657] = 1457, [1658] = 1457, [1659] = 1457,
+                [1660] = 1457, [1661] = 1457, [1662] = 1457,
+            },
+        },
         ObservedAreaFloors = {
+            -- The tunnel junction and the terrain above it share world XY.
             [1448] = {
                 {
                     areaID = 1769, instanceID = 1, indoors = true, z = 586.4,
                     minX = 6964, maxX = 6970, minY = -2261, maxY = -2255,
                 },
             },
-            -- Use the occupied city's name and the bank footprint to exclude
-            -- the surface ruins and the slime channel beside the bank.
+            [1453] = {
+                cityFloor(0, 1519, false, -8949, -8926, 942, 970, 117.37),
+                cityFloor(0, 1519, false, -8724, -8717, 421, 454, 97.67),
+                cityFloor(0, 1519, false, -8620, -8596, 846, 858, 96.99),
+                cityFloor(0, 1519, true, -8562, -8538, 363, 383, 108.89),
+                cityFloor(0, 1519, false, -8508, -8484, 538, 554, 97.71),
+                cityFloor(0, 1519, false, -8495, -8476, 555, 566, 97.3),
+                cityFloor(0, 1519, false, -8454, -8438, 580, 604, 94.39),
+                cityFloor(0, 1519, false, -8433, -8380, 613, 629, 95.11),
+                cityFloor(0, 1519, false, -8395, -8388, 630, 670, 95.14),
+                cityFloor(0, 1519, false, -8379, -8355, 621, 645, 95.24),
+                cityFloor(0, 1519, true, -8333, -8305, 551, 579, 100.37),
+            },
+            [1454] = {
+                cityFloor(1, 1637, true, 1617, 1620, -4379, -4367, 12.2),
+                cityFloor(1, 1637, true, 1663, 1687, -4458, -4442, 19.12),
+                cityFloor(1, 1637, true, 1667, 1683, -4441, -4438, 19.24),
+                cityFloor(1, 1637, true, 1688, 1691, -4454, -4442, 19.12),
+            },
+            [1455] = {
+                cityFloor(0, 1537, false, -5012, -4976, -1212, -1163, 501.47),
+                cityFloor(0, 1537, false, -4966, -4934, -1266, -1213, 501.47),
+                cityFloor(0, 1537, false, -4933, -4921, -1262, -1226, 501.65),
+                cityFloor(0, 1537, false, -4916, -4896, -1129, -1109, 501.93),
+                cityFloor(0, 1537, false, -4874, -4863, -1133, -1096, 502.34),
+                cityFloor(0, 1537, false, -4862, -4817, -1279, -1267, 502.17),
+                cityFloor(0, 1537, false, -4837, -4780, -1170, -1163, 502.15),
+                cityFloor(0, 1537, false, -4766, -4742, -1162, -1138, 501.34),
+                cityFloor(0, 1537, false, -4754, -4692, -987, -980, 501.58),
+                cityFloor(0, 1537, false, -4745, -4726, -1191, -1167, 501.95),
+                cityFloor(0, 1537, false, -4741, -4717, -1299, -1251, 502.52),
+                cityFloor(0, 1537, false, -4741, -4730, -1133, -1071, 502.31),
+                cityFloor(0, 1537, false, -4724, -4692, -1229, -1196, 501.67),
+                cityFloor(0, 1537, false, -4691, -4676, -949, -892, 501.26),
+                cityFloor(0, 1537, false, -4674, -4655, -937, -917, 502.2),
+                cityFloor(0, 1537, false, -4670, -4621, -1216, -1196, 502.51),
+                cityFloor(0, 1537, false, -4658, -4613, -1008, -971, 501.85),
+                cityFloor(0, 1537, false, -4645, -4626, -1108, -1067, 500.82),
+                cityFloor(0, 1537, true, -4637, -4617, -1324, -1305, 502.69),
+            },
+            -- The Pools of Vision have an outdoor flag below the mesa.
+            -- Require their own minimap area to distinguish the two levels.
+            [1456] = {
+                {
+                    instanceID = 1, areaID = 2197, useMinimap = true, checkIndoors = true, indoors = false,
+                    minX = -1024, maxX = -1021, minY = 230, maxY = 245, z = 107.18,
+                },
+                {
+                    instanceID = 1, areaID = 2197, useMinimap = true, checkIndoors = true, indoors = false,
+                    minX = -1024, maxX = -1017, minY = 209, maxY = 212, z = 109.17,
+                },
+            },
+            [1457] = {
+                cityFloor(1, 1657, true, 10055, 10058, 2567, 2579, 1283.1),
+            },
             [1458] = {
+                -- Exclude the surface ruins and the slime channel beside the bank.
                 {
                     areaID = 1497, instanceID = 0, useZone = true, indoors = false, z = -48.113,
                     minX = 1608.6, maxX = 1610, minY = 419.5, maxY = 420,
                 },
+                cityFloor(0, 1497, false, 1413, 1420, 221, 262, -62.18),
+                cityFloor(0, 1497, false, 1459, 1462, 217, 270, -62.18),
+                cityFloor(0, 1497, false, 1588, 1604, 101, 108, -62.18),
             },
         },
         -- The city lies inside the mountain. Its real area distinguishes the
@@ -381,4 +460,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("forever", "geography", {
             },
         },
     },
-}, 42)
+}, 43)

@@ -110,10 +110,10 @@ class PackageValidationTests(unittest.TestCase):
         self.write(f"{library}/Catalogue.xml", '<Ui><Include file="Terrain_[Game].xml"/></Ui>')
         self.write(f"{library}/Terrain_Standard.xml", '<Ui/>')
         self.write(f"{library}/Terrain_Camelot.xml",
-                   '<Ui><Script file="Terrain.lua"/><Script file="Terrain/ForeverBase.lua"/>'
+                   '<Ui><Script file="Terrain.lua"/><Script file="Terrain/WalkingBase.lua"/>'
                    '<Include file="Data/forever/Terrain/Terrain.xml"/></Ui>')
         self.write(f"{library}/Terrain.lua", "-- synthetic terrain provider\n")
-        self.write(f"{library}/Terrain/ForeverBase.lua", "-- synthetic Base engine\n")
+        self.write(f"{library}/Terrain/WalkingBase.lua", "-- synthetic Base engine\n")
         base = f"{library}/Data/forever/Terrain"
         index = '<Ui><Script file="Nav/Nav7/Nav7.lua"/></Ui>' if pack else '<Ui/>'
         self.write(f"{base}/Terrain.xml", index)
@@ -130,9 +130,15 @@ class PackageValidationTests(unittest.TestCase):
     def test_retail_can_load_the_reader_for_external_continent_data(self):
         library = self.terrain_manifests()
         self.write(f"{library}/Terrain/Runtime.xml", '<Ui/>')
-        self.write(f"{library}/Terrain_Standard.xml",
-                   '<Ui><Include file="Terrain/Runtime.xml"/><Script file="Terrain.lua"/></Ui>')
+        self.write(f"{library}/Terrain/RetailBaseData.lua", "-- synthetic terrain adapter")
+        loader = ('<Ui><Include file="Terrain/Runtime.xml"/><Script file="Terrain/RetailBaseData.lua"/>'
+                  '<Script file="Terrain/WalkingBase.lua"/><Script file="Terrain.lua"/></Ui>')
+        self.write(f"{library}/Terrain_Standard.xml", loader)
         validate(self.root)
+        for module, error in (("RetailBaseData", "terrain adapter"), ("WalkingBase", "shared walking engine")):
+            self.write(f"{library}/Terrain_Standard.xml", loader.replace(f'<Script file="Terrain/{module}.lua"/>', ''))
+            with self.assertRaisesRegex(AssertionError, error):
+                validate(self.root)
         self.write(f"{library}/Terrain_Standard.xml", '<Ui><Include file="Terrain/Runtime.xml"/></Ui>')
         with self.assertRaisesRegex(AssertionError, "Retail must load its terrain provider"):
             validate(self.root)

@@ -1343,6 +1343,32 @@ t.position.x = 107
 t.nav:PollArrival()
 assert(not t.nav:GetActiveStep(), "A nearby, independently observed destination region proves lift arrival")
 
+-- A lift can have a winding approach between its unambiguous entry and
+-- exit. Steering through a platform never counts as arrival on its own.
+t = fixture()
+from = { x = 100, y = 0, z = 10, instanceID = 0, uiMapID = 2 }
+to = { x = 140, y = 0, z = 60, instanceID = 0, uiMapID = 2 }
+local boarding = {x = 112, y = 9, z = 10, instanceID = 0, uiMapID = 2}
+local leaving = {x = 121, y = 9, z = 60, instanceID = 0, uiMapID = 2}
+lift = t.nav:PrepareGuidanceStep({
+    kind = "elevator", from = from, to = to, arrivalRadius = 4, arrivalZTolerance = 3,
+    elevatorPath = {from, boarding, leaving, to},
+}, 1, 1, from)
+t.nav.queue, t.nav.cursor, t.nav.state, t.nav.context = {lift}, 1, "guiding", APR:CaptureStepContext()
+assert(t.nav:GetGuidanceTarget() == boarding)
+t.position = boarding
+t.nav:PollArrival()
+assert(t.nav:GetGuidanceTarget() == leaving)
+t.position = leaving
+t.nav:PollArrival()
+assert(t.nav:GetGuidanceTarget() == to and t.nav:GetActiveStep() == lift)
+t.position = {x = 140, y = 0, z = 10, instanceID = 0, uiMapID = 2}
+t.nav:PollArrival()
+assert(t.nav:GetActiveStep() == lift)
+t.position = to
+t.nav:PollArrival()
+assert(not t.nav:GetActiveStep())
+
 -- The player can leave the platform's access region during a tram ride
 -- before the destination platform becomes available to the position API.
 t = fixture()

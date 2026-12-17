@@ -35,52 +35,91 @@ function nav:IsAirborne()
     return ReadableMountValue(gliding) and gliding == true
 end--[[APR_DIAG]]; nav.IsAirborne = APRTrace("APR-Core/features/navigation/controller/NavigationObjective.lua:31:nav:IsAirborne#3", nav.IsAirborne)--[[/APR_DIAG]]
 
-function nav:CanFlyHere()
+-- Return skyriding eligibility, or the observed speed of a steady flyer.
+local function FlightCapability(nav, checkIndoors, threshold)
+    -- A flying mount can still be usable as a ground mount. Check the
+    -- area's flight rules before consulting any journal candidate.
     local flyable = IsFlyableArea and IsFlyableArea()
-    local indoors = IsIndoors and IsIndoors()
-    return ReadableMountValue(flyable) and flyable == true
-        and ReadableMountValue(indoors) and indoors ~= true
-end--[[APR_DIAG]]; nav.CanFlyHere = APRTrace("APR-Core/features/navigation/controller/NavigationObjective.lua:38:nav:CanFlyHere#4", nav.CanFlyHere)--[[/APR_DIAG]]
-
-local function CanSkyriding(nav, checkIndoors)
-    local sky = false
+    local steady = ReadableMountValue(flyable) and flyable == true
+    local area = IsAdvancedFlyableArea and IsAdvancedFlyableArea()
+    local advanced = (not IsAdvancedFlyableArea and steady) or (ReadableMountValue(area) and area == true)
+    if not advanced and not steady then return false end
     if C_PlayerInfo and C_PlayerInfo.GetGlidingInfo then
-        local _, canGlide = C_PlayerInfo.GetGlidingInfo()
-        sky = ReadableMountValue(canGlide) and canGlide == true
+        local gliding, canGlide = C_PlayerInfo.GetGlidingInfo()
+        if ReadableMountValue(gliding) and gliding == true or ReadableMountValue(canGlide) and canGlide == true then
+            return advanced
+        end
     end
-    -- GetGlidingInfo describes the current mount. An unmounted player may
-    -- still have a usable skyriding mount and must not be treated as grounded.
-    if
-        not sky
-        and C_MountJournal
-        and C_MountJournal.IsDragonridingUnlocked
-        and C_MountJournal.IsDragonridingUnlocked()
-        and C_MountJournal.GetCollectedDragonridingMounts
-        and C_MountJournal.GetMountUsabilityByID
-    then
-        -- Remember a candidate, not its usability. Inventory, spell and quest
-        -- events can request several plans without changing the mount journal.
-        -- Revalidate ownership and current restrictions before avoiding a scan.
-        sky = UsableCollectedMount(C_MountJournal, nav._skyridingMountID, checkIndoors) == true
-        if not sky then
-            nav._skyridingMountID = nil
-            for _, mountID in ipairs(C_MountJournal.GetCollectedDragonridingMounts() or {}) do
-                local usable = C_MountJournal.GetMountUsabilityByID(mountID, checkIndoors)
-                if ReadableMountValue(usable) and usable == true then
-                    sky, nav._skyridingMountID = true, mountID
-                    break
-                end
+    if checkIndoors and steady then
+        -- Steady flight on the active mount takes priority over an unused
+        -- skyriding mount in the journal. Run speed alone proves neither.
+        local flying, mounted = IsFlying and IsFlying(), IsMounted and IsMounted()
+        local airborne = ReadableMountValue(flying) and flying == true
+        if GetUnitSpeed and (airborne or ReadableMountValue(mounted) and mounted == true) then
+            local _, _, speed = GetUnitSpeed("player")
+            if ReadableLocationValue(speed) and type(speed) == "number" and speed > Constants.JOURNEYMAN_RIDE_SPEED then
+                return false, speed
+            end
+        end
+        if airborne then return false, Constants.STEADY_FLIGHT_SPEED end
+    end
+    -- GetThreshold already checked the journal for a grounded outdoor
+    -- departure. Avoid a second full negative scan on the same request.
+    local journal = C_MountJournal
+    if not advanced or threshold == Constants.GROUND_THRESHOLD_YARDS or not journal
+        or not journal.IsDragonridingUnlocked or not journal.GetCollectedDragonridingMounts
+        or not journal.GetMountUsabilityByID then return false end
+    local unlocked = journal.IsDragonridingUnlocked()
+    if not ReadableMountValue(unlocked) or unlocked ~= true then return false end
+    -- Cache only the ID. Recheck ownership and usability on each plan.
+    if UsableCollectedMount(journal, nav._skyridingMountID, checkIndoors) then return true end
+    nav._skyridingMountID = nil
+    local mounts = journal.GetCollectedDragonridingMounts()
+    if not ReadableMountValue(mounts) or type(mounts) ~= "table"
+        or APR.CanAccessTable and not APR:CanAccessTable(mounts) then return false end
+    for _, mountID in ipairs(mounts) do
+        if ReadableLocationValue(mountID) and type(mountID) == "number" then
+            local usable = journal.GetMountUsabilityByID(mountID, checkIndoors)
+            if ReadableMountValue(usable) and usable == true then
+                nav._skyridingMountID = mountID
+                return true
             end
         end
     end
-    return sky
-end--[[APR_DIAG]]; CanSkyriding = APRTrace("APR-Core/features/navigation/controller/NavigationObjective.lua:45:CanSkyriding#5", CanSkyriding)--[[/APR_DIAG]]
+    return false
+end--[[APR_DIAG]]; FlightCapability = APRTrace("APR-Core/features/navigation/controller/NavigationObjective.lua:39:FlightCapability#4", FlightCapability)--[[/APR_DIAG]]
+
+local function CanFlyAt(data, point, indoorOrigin)
+    if point.indoors or point.isInstance or point.floor or point.accessKey or point.noAutoconnect then return false end
+    -- Terrain workers copy the position and can resolve a missing Z. That
+    -- copy cannot take off through the observed roof either.
+    if indoorOrigin and point.instanceID == indoorOrigin.instanceID and point.x == indoorOrigin.x
+        and point.y == indoorOrigin.y and (point.z == nil or indoorOrigin.z == nil or point.z == indoorOrigin.z) then
+        return false
+    end
+    return not data.GetWalkingSpeed or data:GetWalkingSpeed(point, 2, 1) == 2
+end--[[APR_DIAG]]; CanFlyAt = APRTrace("APR-Core/features/navigation/controller/NavigationObjective.lua:90:CanFlyAt#14", CanFlyAt)--[[/APR_DIAG]]
+
+function nav:CanFlyHere(checkCapability, position)
+    if APR:GetGameVersion() == APR.GAME_VERSIONS.Forever then return false end
+    if position and not CanFlyAt(APR.NavigationData, position) then return false end
+    local indoors = IsIndoors and IsIndoors()
+    if not ReadableMountValue(indoors) or indoors == true then return false end
+    if checkCapability then
+        local sky, steadySpeed = FlightCapability(self, true)
+        return sky or steadySpeed ~= nil, sky
+    end
+    -- Movement polling only needs current area eligibility. Never scan the
+    -- journal from this path.
+    local flyable = IsFlyableArea and IsFlyableArea()
+    if ReadableMountValue(flyable) and flyable == true then return true end
+    local area = IsAdvancedFlyableArea and IsAdvancedFlyableArea()
+    return ReadableMountValue(area) and area == true
+end--[[APR_DIAG]]; nav.CanFlyHere = APRTrace("APR-Core/features/navigation/controller/NavigationObjective.lua:85:nav:CanFlyHere#5", nav.CanFlyHere)--[[/APR_DIAG]]
 
 function nav:GetThreshold()
-    if APR:GetGameVersion() ~= APR.GAME_VERSIONS.Forever and self:CanFlyHere() and CanSkyriding(self, true) then
-        return Constants.SKYRIDING_THRESHOLD_YARDS
-    end
-    return Constants.GROUND_THRESHOLD_YARDS
+    local _, sky = self:CanFlyHere(true)
+    return sky and Constants.SKYRIDING_THRESHOLD_YARDS or Constants.GROUND_THRESHOLD_YARDS
 end--[[APR_DIAG]]; nav.GetThreshold = APRTrace("APR-Core/features/navigation/controller/NavigationObjective.lua:79:nav:GetThreshold#6", nav.GetThreshold)--[[/APR_DIAG]]
 
 function nav:HasUsableMount()
@@ -118,8 +157,10 @@ function nav:GetMovementSpeed(threshold)
     if threshold == Constants.SKYRIDING_THRESHOLD_YARDS then
         return math.max(flying, current, Constants.SKYRIDING_SPEED)
     end
-    if IsMounted and IsMounted() then return math.max(current, running, Constants.BASE_RUN_SPEED) end
-    if not (IsIndoors and IsIndoors()) and APR.IsSpellKnown then
+    local mounted = IsMounted and IsMounted()
+    if ReadableMountValue(mounted) and mounted == true then return math.max(current, running, Constants.BASE_RUN_SPEED) end
+    local indoors = IsIndoors and IsIndoors()
+    if ReadableMountValue(indoors) and indoors ~= true and APR.IsSpellKnown then
         local mountSpeed = APR:IsSpellKnown(Constants.JOURNEYMAN_RIDING_SPELL_ID) and Constants.JOURNEYMAN_RIDE_SPEED
             or (APR:IsSpellKnown(Constants.APPRENTICE_RIDING_SPELL_ID) and Constants.APPRENTICE_RIDE_SPEED)
         if mountSpeed and self:HasUsableMount() then return math.max(current, running, mountSpeed) end
@@ -151,11 +192,14 @@ function nav:GetWalkingSpeedModel(start, threshold)
     -- The movement lookup already checked mount availability when needed.
     -- Repeating a journal scan here is especially expensive while indoors.
     local groundSpeed = math.min(currentGroundSpeed, Constants.JOURNEYMAN_RIDE_SPEED)
-    local airborne = self:IsAirborne()
+    local retail = data.profile == "retail"
+    local airborne = retail and self:IsAirborne()
+    local nativeIndoors = retail and IsIndoors and IsIndoors()
+    local indoorStart = start.indoors == true or ReadableMountValue(nativeIndoors) and nativeIndoors == true
     local flying = IsFlying and IsFlying()
     local confirmedGround = ReadableMountValue(flying) and flying == false and not airborne
     local function groundSpeedAt(point)
-        if point.indoors == true then return Constants.BASE_RUN_SPEED end
+        if point.indoors == true or point == start and indoorStart then return Constants.BASE_RUN_SPEED end
         -- A live ground vehicle can exceed mount speed in its own zone. Do not
         -- transfer that speed to an unrelated destination or to an interior.
         if
@@ -172,53 +216,30 @@ function nav:GetWalkingSpeedModel(start, threshold)
     local function groundSpeedFor(from, to)
         return math.min(groundSpeedAt(from), groundSpeedAt(to))
     end--[[APR_DIAG]]; groundSpeedFor = APRTrace("APR-Core/features/navigation/controller/NavigationObjective.lua:172:groundSpeedFor#13", groundSpeedFor)--[[/APR_DIAG]]
-    local flight
-    local sky = threshold == Constants.SKYRIDING_THRESHOLD_YARDS
-    local flyable = data.profile == "retail" and IsFlyableArea and IsFlyableArea()
-    local steadySpeed
-    if ReadableMountValue(flyable) and flyable == true then
-        local indoors = start.indoors
-        if indoors == nil and IsIndoors then indoors = IsIndoors() end
-        if ReadableMountValue(indoors) and indoors == true and not start.isInstance then
-            sky = sky or CanSkyriding(self, false)
-        end
-        local mounted = IsMounted and IsMounted()
-        if airborne or ReadableMountValue(mounted) and mounted == true then
-            local canGlide
-            if C_PlayerInfo and C_PlayerInfo.GetGlidingInfo then
-                local gliding, available = C_PlayerInfo.GetGlidingInfo()
-                if ReadableMountValue(gliding) and gliding == true then
-                    canGlide = true
-                elseif ReadableMountValue(available) and type(available) == "boolean" then
-                    canGlide = available
-                end
-            end
-            if canGlide ~= nil then sky = canGlide end
-            if not sky and GetUnitSpeed then
-                local _, _, flightSpeed = GetUnitSpeed("player")
-                if ReadableLocationValue(flightSpeed) and type(flightSpeed) == "number"
-                    and flightSpeed > Constants.JOURNEYMAN_RIDE_SPEED and flightSpeed < math.huge then
-                    steadySpeed = flightSpeed
-                end
-            end
+    local flight, sky, steadySpeed
+    if retail and not start.isInstance and ReadableMountValue(nativeIndoors) then
+        if indoorStart then
+            -- IsFlyableArea can be false under a roof even when the surrounding
+            -- zone permits skyriding. Only price flight after a proved exit.
+            sky = FlightCapability(self, false)
+        else
+            sky, steadySpeed = FlightCapability(self, true, threshold)
         end
     end
-    if ReadableMountValue(flyable) and flyable == true and (sky or airborne or steadySpeed) then
-        local speed = sky and math.max(walkSpeed, Constants.SKYRIDING_SPEED)
-            or steadySpeed or Constants.STEADY_FLIGHT_SPEED
-        local function canFlyAt(point)
-            return not (point.indoors or point.isInstance or point.floor or point.accessKey or point.noAutoconnect)
-                and (not data.GetWalkingSpeed or data:GetWalkingSpeed(point, 2, 1) == 2)
-        end--[[APR_DIAG]]; canFlyAt = APRTrace("APR-Core/features/navigation/controller/NavigationObjective.lua:209:canFlyAt#14", canFlyAt)--[[/APR_DIAG]]
+    if sky or steadySpeed then
+        local speed = sky and math.max(walkSpeed, Constants.SKYRIDING_SPEED) or steadySpeed
+        local indoorOrigin = indoorStart and start
         flight = {
             speed = speed,
             climbSpeed = speed * (sky and 0.30 or 0.60),
             descentSpeed = speed * 0.70,
-            airborne = airborne,
+            airborne = airborne and not indoorStart,
             origin = start,
             groundSpeedFor = groundSpeedFor,
             groundSpeedCeiling = confirmedGround and currentGroundSpeed or groundSpeed,
-            canFly = --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/controller/NavigationObjective.lua:221:callback#15", --[[/APR_DIAG]]function(from, to) return canFlyAt(from) and canFlyAt(to) end--[[APR_DIAG]])--[[/APR_DIAG]],
+            canFly = --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/controller/NavigationObjective.lua:221:callback#15", --[[/APR_DIAG]]function(from, to)
+                return CanFlyAt(data, from, indoorOrigin) and CanFlyAt(data, to, indoorOrigin)
+            end--[[APR_DIAG]])--[[/APR_DIAG]],
         }
         walkSpeed = math.max(speed, groundSpeed)
     elseif data.profile == "retail" then
@@ -226,7 +247,7 @@ function nav:GetWalkingSpeedModel(start, threshold)
     end
     local function walkSpeedAt(point)
         local ground = groundSpeedAt(point)
-        if point.indoors == true then return ground end
+        if point.indoors == true or point == start and indoorStart then return ground end
         if flight then return flight.canFly(point, point) and flight.speed or ground end
         return data.GetWalkingSpeed and data:GetWalkingSpeed(point, walkSpeed, ground) or walkSpeed
     end--[[APR_DIAG]]; walkSpeedAt = APRTrace("APR-Core/features/navigation/controller/NavigationObjective.lua:227:walkSpeedAt#16", walkSpeedAt)--[[/APR_DIAG]]
@@ -234,7 +255,8 @@ function nav:GetWalkingSpeedModel(start, threshold)
         if swimSpeed and to.mode == "swim" then return swimSpeed, "swim" end
         return math.min(walkSpeedAt(from), walkSpeedAt(to))
     end--[[APR_DIAG]]; walkSpeedFor = APRTrace("APR-Core/features/navigation/controller/NavigationObjective.lua:233:walkSpeedFor#17", walkSpeedFor)--[[/APR_DIAG]]
-    return walkSpeed, math.max(walkSpeed, currentGroundSpeed, swimSpeed or 0), walkSpeedAt, walkSpeedFor, flight
+    local ceiling = math.max(walkSpeed, flight and flight.groundSpeedCeiling or 0, swimSpeed or 0)
+    return walkSpeed, ceiling, walkSpeedAt, walkSpeedFor, flight
 end--[[APR_DIAG]]; nav.GetWalkingSpeedModel = APRTrace("APR-Core/features/navigation/controller/NavigationObjective.lua:140:nav:GetWalkingSpeedModel#11", nav.GetWalkingSpeedModel)--[[/APR_DIAG]]
 
 function nav:GetDestination(step, start)

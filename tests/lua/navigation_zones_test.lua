@@ -61,6 +61,51 @@ assert(APR:GetNavigationPlayerPosition().uiMapID == 2395)
 fixture.player.z = 20
 assert(APR:GetNavigationPlayerPosition().uiMapID == 8002)
 
+-- A dedicated minimap must be a child of the observed map, project into
+-- the same world, and agree with the live position during a transition.
+fixture.player.z, zone, subzone = nil, nil, nil
+local mini, title = 8003, nil
+fixture.maps[8003] = {mapID = 8003, parentMapID = 8002, mapType = 5}
+C_Minimap = {GetUiMapID = function() return mini end}
+function GetMinimapZoneText() return title end
+local projected = {x = .01, y = .02}
+function C_Map.GetPlayerMapPosition() return projected end
+local child = APR:GetNavigationPlayerPosition()
+assert(child.uiMapID == 8003 and child.z == nil, "A minimap ID alone is not an altitude")
+projected.x = .011
+assert(APR:GetNavigationPlayerPosition().uiMapID == 8002)
+projected.x = .01
+fixture.player.instanceID = 1
+assert(APR:GetNavigationPlayerPosition().uiMapID == 8002)
+fixture.player.instanceID = 0
+mini = 8001
+assert(APR:GetNavigationPlayerPosition().uiMapID == 8002)
+mini = 8002
+title = C_Map.GetAreaInfo(70001)
+assert(APR:GetNavigationPlayerPosition().uiMapID == 2395)
+local report = APR:GetZoneDetectionReport()
+assert(report.minimapMapID == 8002 and report.minimapZone == title)
+subzone, title = "Other room", C_Map.GetAreaInfo(70002)
+config.ObservedAreaFloors = { [8002] = { {
+    instanceID = 0, areaID = 70002, useMinimap = true, z = -12, indoors = true,
+    minX = 95, maxX = 105, minY = 195, maxY = 205,
+} } }
+assert(APR:GetNavigationPlayerPosition().z == nil, "The same location on the roof is outdoors")
+function IsIndoors() return true end
+assert(APR:GetNavigationPlayerPosition().z == -12)
+fixture.player.x = 106
+assert(APR:GetNavigationPlayerPosition().z == nil)
+fixture.player.x, fixture.player.z = 100, 25
+assert(APR:GetNavigationPlayerPosition().z == 25)
+fixture.player.z = nil
+local access = APR.CanAccessValue
+mini = 8003
+function APR:CanAccessValue(value) return value ~= title and value ~= mini end
+assert(APR:GetNavigationPlayerPosition().z == nil)
+report = APR:GetZoneDetectionReport()
+assert(report.minimapZone == nil and report.minimapMapID == nil)
+APR.CanAccessValue = access
+
 print(
     "Navigation zones: hierarchy, exact thresholds, world identity, restrictions-first semantics, cycles and geographic compatibility passed"
 )

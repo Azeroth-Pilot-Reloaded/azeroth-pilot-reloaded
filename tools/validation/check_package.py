@@ -76,10 +76,14 @@ def validate_terrain_loading(root, files, game):
                 f'Retail must not load Forever terrain: {relative}'
         if has_reader or has_retail_terrain:
             assert library / 'Terrain.lua' in files, 'Retail must load its terrain provider'
+        if has_reader:
+            assert library / 'Terrain/RetailBaseData.lua' in files, 'Retail must load its terrain adapter'
+            assert library / 'Terrain/WalkingBase.lua' in files, 'Retail must load the shared walking engine'
     elif (library / 'Terrain_Camelot.xml').is_file():
         assert library / 'Terrain.lua' in files, 'Forever must load its terrain provider'
         assert not any(path.is_relative_to(retail_terrain) for path in files), 'Forever must not load Retail terrain'
-        assert library / 'Terrain/ForeverBase.lua' in files, 'Forever must load its Base terrain engine'
+        assert library / 'Terrain/WalkingBase.lua' in files, 'Forever must load its Base terrain engine'
+        assert library / 'Terrain/RetailBaseData.lua' not in files, 'Forever must not load the Retail tile reader'
         index = forever_base / 'Terrain.xml'
         assert index in files, 'Forever must load the embedded Base manifest'
         declared = [(forever_base / reference).resolve() for reference in manifest_references(index, game)]

@@ -41,7 +41,7 @@ function F.load()
     dofile("APR-Core/libs/LibAPRNavigation-1.0/Core.lua")
     local root = "APR-Core/libs/LibAPRNavigation-1.0/"
     for _, file in ipairs({ "Terrain/Namespace.lua", "Terrain/Costs.lua", "Terrain/PathGrid.lua",
-        "Terrain/Path.lua", "Terrain.lua" }) do
+        "Terrain/Path.lua", "Terrain/RetailBaseData.lua", "Terrain/WalkingBase.lua", "Terrain.lua" }) do
         dofile(root .. file)
     end
     return LibStub("LibAPRNavigation-1.0")

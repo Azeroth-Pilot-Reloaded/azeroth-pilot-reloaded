@@ -46,7 +46,10 @@ function nav:IsItineraryValid()
             departure = Position()
         end
         if step.kind == "walk" and departure and data then
-            if index == self.cursor and step.path and step.path.flight and not self:CanFlyHere() then return false end
+            -- A retained flight must still be usable after a mount, spell or zone change.
+            if index == self.cursor and step.path and step.path.flight and not self:CanFlyHere(true, departure) then
+                return false
+            end
             -- Explicit crossings can join two access regions. An observed
             -- player can follow their proved corridor from either side.
             if (step.connectionID or step.indoorExit) and HasWalkingPath(step) and data.IsSameAccessRegion then
@@ -199,6 +202,7 @@ function nav:PrepareGuidanceStep(segment, index, generation, position)
         copper = segment.copper or 0,
         arrivalZTolerance = segment.arrivalZTolerance,
         arrivalRadius = segment.arrivalRadius,
+        elevatorPath = segment.elevatorPath,
         exitPrefix = segment.exitPrefix,
         exitPreview = segment.exitPreview,
         indoorExit = segment.indoorExit,

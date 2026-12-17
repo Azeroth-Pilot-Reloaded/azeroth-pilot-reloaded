@@ -68,8 +68,10 @@ function nav:PublishTravelPrefix(segments, job)
     if not segments then return end
     local complete = job.completePreview and job.completePreview.segments == segments
     local current = self:GetActiveStep()
+    local sameExit = current and current.indoorExit and current.path and segments[1]
+        and current.path == segments[1].path
     local upgrade = complete and self.travelPrefix and self.cursor == 1 and not self.waypointPendingLeg
-        and current and not ActionPending(current) and not current.departureSeen and not current.boarded
+        and current and not ActionPending(current) and (sameExit or not current.departureSeen) and not current.boarded
     if self.travelPrefix and not upgrade
         or (self:IsNavigating() and not self.walkingPrefix and not upgrade) then return end
     local generation, context, inputs = self.generation, self.context, self._routeInputs

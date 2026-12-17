@@ -12,6 +12,7 @@ local ResolveInstruction = Shared.ResolveInstruction
 local MAX_TRAVEL_PREVIEW_SEGMENTS = 17
 local MAX_INTERCONTINENTAL_ESTIMATE_SLICES = 120
 local MAX_INTERCONTINENTAL_PROOF_SLICES = 512
+local MAX_RETAIL_COMPARISON_SLICES = 120
 local MAX_EXACT_ACCESS_SLICES = 12000
 local MAX_INDOOR_ACCESS_SLICES = 512
 local MAX_INDOOR_TRANSFER_SLICES = 1024
@@ -187,7 +188,8 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
                 seconds = result.seconds, exitPrefix = true, indoorExit = result.exterior, arrivalRadius = 2,
                 exitPreview = preview,
             } } }
-            if result.exterior and (request.start.instanceID ~= request.goal.instanceID or request.compareTravelPreview) then
+            if result.exterior and not result.resumeExit
+                and (request.start.instanceID ~= request.goal.instanceID or request.compareTravelPreview) then
                 -- A portal in this building may already reach the destination.
                 -- Keep the proved exit for journeys with no usable connection.
                 self.buildingExitFallback = exit
@@ -506,9 +508,28 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
     end
 
     local status, result, metadata
+    -- Once a complete terrain route is proved, extra taxi and action
+    -- comparisons are optional. Charge only the slices spent comparing.
+    if self.phase == "search" and self.completePreview and request.allowIncumbent
+        and request.data and request.data.profile == "retail" then
+        self.comparisonDeadline = self.comparisonDeadline or self.slices + MAX_RETAIL_COMPARISON_SLICES
+    end
+    if self.phase == "search" and self.buildingExitFallback and not self.travelPreview
+        and not self.completePreview and request.allowIncumbent and request.data.profile == "retail" then
+        self.exitDeadline = self.exitDeadline or self.slices + MAX_INTERCONTINENTAL_PROOF_SLICES
+        if self.slices >= self.exitDeadline then
+            self.active:Cancel()
+            self.status, self.active, self.result = "ready", nil, self.buildingExitFallback
+            self.buildingExitFallback = nil
+            return
+        end
+    end
     if self.phase == "access_proof" and self.accessFallback and self.slices >= self.accessFallback.deadline then
         self.active:Cancel()
         status = "no_path"
+    elseif self.phase == "search" and self.comparisonDeadline and self.slices >= self.comparisonDeadline then
+        self.active:Cancel()
+        status, result = "ready", self.completePreview
     else
         status, result, metadata = self.active:Step(maxOperations, remainingMilliseconds)
     end
@@ -520,6 +541,12 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
             ResolveInstruction(request, connection)
             if self.status ~= "planning" then return end
             entryWalk.instruction = connection.instruction
+        end
+        -- A doorway can be only a couple of yards from the player. Keep
+        -- steering through the measured exit while the onward leg loads.
+        local exit = self.surveyedDeparture
+        if exit and self.phase == "access_proof" and entryWalk[1] then
+            entryWalk[1] = {path = exit.path, departure = true}
         end
         self.entryWalkPreview = entryWalk
     end
@@ -602,6 +629,13 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
         elseif #connections > 0 and #segments <= MAX_TRAVEL_PREVIEW_SEGMENTS then
             local goal = connections[#connections].to
             if request.compareTravelPreview then
+                local exit = self.buildingExitFallback and self.buildingExitFallback.segments[1]
+                local join = exit and exit.path[exit.path.surveyIndex]
+                local first = connections[1]
+                if join and first.kind == "walk" and SamePreviewPoint(first.from, join)
+                    and SamePreviewPoint(first.to, exit.to) then
+                    self.surveyedDeparture = exit
+                end
                 -- Prove the selected departure first, then verify the rest of
                 -- the same candidate without replacing its declared exits.
                 local canWalk =
@@ -716,6 +750,18 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
             if usable and not departure and result.scoredSeconds then self.completePreview = result end
         end
         if departure then usable = usable and segments[#segments].id == departure.crossing.id end
+        if usable and self.surveyedDeparture and #segments >= 2 then
+            local exit, first, second = self.surveyedDeparture, segments[1], segments[2]
+            if first.kind == "walk" and first.mandatory == false and second.kind == "walk" and second.mandatory
+                and SamePreviewPoint(first.to, exit.path[exit.path.surveyIndex])
+                and SamePreviewPoint(second.to, exit.to) then
+                -- Preserve the same ordered bends and cursor when promoting
+                -- the preview to the final queue. Transport costs are unchanged.
+                segments[1] = {kind = "walk", from = first.from, to = second.to, path = exit.path,
+                    seconds = first.seconds + second.seconds, indoorExit = true, arrivalRadius = 2}
+                table.remove(segments, 2)
+            end
+        end
         if usable and (departure or not request.compareTravelPreview or self.completePreview == result) then
             for _, segment in ipairs(segments) do
                 ResolveInstruction(request, segment)
@@ -749,13 +795,16 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
             -- prefer a boat over a much shorter chain through a capital.
             self.accessEstimateDeadline = self.slices + MAX_INTERCONTINENTAL_ESTIMATE_SLICES
             self.phase = "access"
+            local provider = request.walkingProvider
+            local estimate = provider and provider.EstimateAccess
+                and provider:EstimateAccess(request.canWalk, request.flight, request.start, request.goal)
             self.active = request.engine:CreateSearch({
                 start = request.start, goal = request.goal, clock = request.clock,
                 walkSpeed = request.walkSpeed, walkSpeedFor = request.walkSpeedFor,
                 walkSpeedAt = request.walkSpeedAt, flight = request.flight,
                 budget = request.budget, resources = catalogueMetadata.resources, edges = self.catalogueEdges,
-                canWalk = request.canWalk, walkingRegionFor = request.walkingRegionFor,
-                walkingIsTransitive = request.walkingIsTransitive, directWalkingLegs = true,
+                canWalk = estimate or request.canWalk, walkingRegionFor = request.walkingRegionFor,
+                walkingIsTransitive = not estimate and request.walkingIsTransitive, directWalkingLegs = true,
             })
         elseif not request.waypointResume and request.previewAccess and request.data.CreateZoneRoute then
             -- The access graph is a proposed itinerary. The selected links

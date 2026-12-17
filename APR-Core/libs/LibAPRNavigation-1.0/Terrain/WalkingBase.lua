@@ -1,6 +1,8 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 local Lib = LibStub("LibAPRNavigation-1.0")
-local Engine = Lib.ForeverNavigation
+-- Both clients use the same multi-source floor search, entrance graph,
+-- refinement and guidance. Only the tile reader and collision proofs differ.
+local Engine = Lib._TerrainNamespace and Lib._TerrainNamespace.RetailBase or Lib.ForeverNavigation
 local Data, Detail = Engine.Data, Engine.Detail
 local floor, abs, sqrt = math.floor, math.abs, math.sqrt
 local huge, min, max = math.huge, math.min, math.max
@@ -187,6 +189,7 @@ end
 -- Cross-grid floor links and directed arcs retain their encoded direction.
 local function stepOpen(ctx, tile, a, other, b, x, y, d, dry)
     if dry and (wet(tile, a) or wet(other, b)) then return false end
+    if Data.Step and tile == other then return Data.Step(tile, a, b, d + 1, ctx.st.cells) end
     if not tile.base[a] and not other.base[b] then
         if tile == other and not dry then
             if flags[d][tile.moves[a] or Data.BaseMoves(ctx.st, tile, a)] then return true end
@@ -200,7 +203,7 @@ end
 local function point(st, tile, node, mode)
     local x, y = Data.Position(st, tile.key, base(tile, node))
     return {
-        x = x, y = y, z = tile.z[node], class = tile.class[node] or 0,
+        x = x, y = y, z = Data.CenterHeight and Data.CenterHeight(tile, node) or tile.z[node], class = tile.class[node] or 0,
         mode = mode or (wet(tile, node) and "swim" or "walk"),
         key = tile.key, node = node, world = st.world,
     }
@@ -216,31 +219,49 @@ local function selectSurface(ctx, p, previous, goal, snap)
     local key, cell = Data.Locate(st, x, y)
     local tile = key and tileAt(ctx, key)
     if not tile then return end
+    if Data.Surfaces then return Data.Surfaces(st, tile, cell, p, previous, goal, snap) end
     local height = p.z
     if height == nil then
-        local oldHeight = type(previous) == "table" and previous.z or previous
-        if oldHeight then
+        local oldHeight = previous
+        if type(previous) == "table" then oldHeight = previous.z end
+        if type(oldHeight) == "number" then
             local exact, gap = Data.Nearest(tile, cell, oldHeight)
             if exact and gap <= 10 then height = oldHeight end
         end
         if not height then height = Data.RecordedFloorHint(st, p.x, p.y, nil, ctx.work) end
     end
-    -- A roof and several indoor storeys can share one XY. Without height
-    -- evidence, only the indoor surfaces are candidates for an indoor player.
-    if not goal and height == nil and p.indoors == true and tile.layers[cell] then
-        local indoor = {}
-        for i = 0, #tile.layers[cell] do
-            local node = i == 0 and cell or tile.layers[cell][i]
-            if tile.z[node] and (tile.class[node] or 0) % 8 == 4 then indoor[#indoor + 1] = node end
+    -- A recorded height can come from the room underneath the player.
+    -- Constrain both the observation and the search seeds to the live side
+    -- of the roof. Old tiles with no matching classification still use
+    -- their regular floor and attachment rules.
+    local layers = tile.layers[cell]
+    if p.z == nil and type(p.indoors) == "boolean" and layers and not p.floors then
+        local candidates, preferred, gap, hasIndoor = {}, nil, nil, false
+        for i = 0, #layers do
+            local node = i == 0 and cell or layers[i]
+            local indoor = (tile.class[node] or 0) % 8 == 4
+            if tile.z[node] then
+                if indoor then hasIndoor = true end
+                local matches = indoor == p.indoors
+                if matches then candidates[#candidates + 1] = node end
+                if height then
+                    local delta = abs(tile.z[node] - height)
+                    if delta <= 10 and (not gap or delta < gap) then
+                        preferred, gap = matches and node or nil, delta
+                    elseif delta == gap then
+                        preferred = nil
+                    end
+                end
+            end
         end
-        if #indoor > 0 then
-            if snap or #indoor == 1 then return tile, indoor[1], indoor end
-            return tile, nil, indoor
+        if hasIndoor and #candidates > 0 then
+            if preferred then return tile, preferred, { preferred } end
+            if snap or #candidates == 1 then return tile, candidates[1], candidates end
+            return tile, nil, candidates
         end
     end
     local best, gap = Data.Nearest(tile, cell, height)
     if height == nil and not best then
-        local layers = tile.layers[cell]
         if layers and #layers == 1 then best, gap = layers[1], 0 end
     end
     if not snap or (best and gap == 0) then
@@ -664,6 +685,7 @@ end
 
 local function trace(ctx, a, b, costCeiling, mode, hostileAllowed)
     local st = ctx.st
+    if Data.Trace then return Data.Trace(ctx, a, b, costCeiling, mode, hostileAllowed) end
     local x, y = at(st, a)
     local endX, endY = at(st, b)
     local tile, node = tileAt(ctx, a.key), a.node
@@ -1025,7 +1047,7 @@ local function abstract(ctx, startTile, startNodes, endTile, finishNodes, reject
             local graph = graphAt(ctx, key)
             if graph then
                 local cell, _, _, degree = Data.Entrance(graph, index)
-                assert(cell, "Invalid Forever navigation entrance")
+                assert(cell, "Invalid navigation entrance")
                 if key == endTile.key and ends[index] and (not bestCost or score + ends[index] < bestCost) then
                     best, bestCost = id, score + ends[index]
                 end
@@ -1105,13 +1127,13 @@ end
 local function search(st, from, to, options, work, deferPreview)
     local ctx = context(st, options, work)
     local first, start, starts = selectSurface(ctx, from, options.previousSurface, false, true)
-    local last, finish = selectSurface(ctx, to, nil, true, true)
+    local last, finish, goals = selectSurface(ctx, to, nil, true, true)
     if not first or not last or not start or not finish then
         return { state = "unavailable", reason = ctx.unavailable and "data" or "surface" }
     end
     local startSurface, goalSurface = point(st, first, start), point(st, last, finish)
     starts = starts or searchSurfaces(ctx, first, start, from, options.previousSurface)
-    local goals = searchSurfaces(ctx, last, finish, to)
+    goals = goals or searchSurfaces(ctx, last, finish, to)
     if first.key == last.key then
         local tree = localTree(ctx, first, starts, goals)
         local best, score
@@ -1158,7 +1180,9 @@ function Engine.Route(world, from, to, options, work)
         options.plannedPassages = planPassages(st, from, to, options, work)
         if options.plannedPassages then options.previewPassages(options.plannedPassages) end
     end
-    if to.z == nil then
+    -- A nearby spawn can be on the other side of a roof. Only supply its
+    -- altitude when the objective gives no explicit surface constraint.
+    if to.z == nil and to.indoors == nil and not to.floors and Data.Spawn then
         local objectiveHeight = Data.Spawn(st, to.x, to.y, work)
         if objectiveHeight then
             local known = { x = to.x, y = to.y, z = objectiveHeight }

@@ -306,6 +306,7 @@ function nav:Update(context)
         -- Movement, loading and geometry changes only affect the active leg.
         if
             not keepTakeoffGuidance
+            and not (self.dirty and self.lastInvalidation == "outdoor_flight")
             and (
                 not self.dirty
                 or not Constants.serviceAccessChanges[self.lastInvalidation]
@@ -394,7 +395,7 @@ function nav:Update(context)
     end
     self._routeInputs.keepTakeoffGuidance = keepTakeoffGuidance or nil
     self.showOutOfZoneStepContent = self.zoneReady == true
-    self.plannedWalkSpeed = walkSpeed
+    self.plannedWalkSpeed = walkSpeedAt and walkSpeedAt(start) or walkSpeed
     local generation = self.generation
     local areaObjective = step.Qpart ~= nil and goal.accessKey == nil
     local goalRange = walkingProvider
@@ -507,7 +508,7 @@ function nav:Update(context)
         previewAccess = (intercontinental or compareIndoorTravel or separatedTravel and walkingProvider ~= nil)
             and not compareFlightRoutes and not keepPath and not keepDirect,
         compareTravelPreview = compareTravelPreview,
-        directWalkingLegs = compareFlightRoutes,
+        directWalkingLegs = compareFlightRoutes or coveredRetail and compareTravelPreview,
         previewBuildingExit = start.indoors == true and not keepPath and not keepDirect
             and not waypointLeg and not waypointResume and not step._navigationUnlock,
         previewLocalDeparture = data.profile == "forever" and distantMapWaypoint and borderedJourney

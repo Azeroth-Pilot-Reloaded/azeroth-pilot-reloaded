@@ -123,6 +123,22 @@ assert(
 state.gliding, state.secretUsability, state.opaque = false, true, {}
 assert(nav:GetThreshold() == 2000, "Opaque usability never becomes evidence of a usable mount")
 state.secretUsability = false
+do
+    local priorUnlock = C_MountJournal.IsDragonridingUnlocked
+    local priorMounts = C_MountJournal.GetCollectedDragonridingMounts
+    local probes = counts.usable
+    function IsAdvancedFlyableArea() return state.opaque end
+    assert(nav:GetThreshold() == 2000, "Unknown area eligibility cannot grant skyriding")
+    function IsAdvancedFlyableArea() return true end
+    C_MountJournal.IsDragonridingUnlocked = function() return state.opaque end
+    assert(nav:GetThreshold() == 2000, "An opaque skill observation is not proof of an unlock")
+    C_MountJournal.IsDragonridingUnlocked = priorUnlock
+    C_MountJournal.GetCollectedDragonridingMounts = function() return {state.opaque} end
+    assert(nav:GetThreshold() == 2000 and counts.usable == probes, "Never pass an opaque mount ID back to the client")
+    C_MountJournal.GetCollectedDragonridingMounts = priorMounts
+    assert(nav:GetThreshold() == 10000, "Restored observations restore the matching mount")
+    IsAdvancedFlyableArea = nil
+end
 
 state.allCollected, state.ownership, state.usableID = false, { [1000] = true }, 1000
 nav._mountCapability, nav._usableMountID = nil, nil
@@ -170,6 +186,7 @@ assert(
 )
 
 state = fixture("forever")
+function IsAdvancedFlyableArea() error("Forever must not inspect advanced flight areas") end
 assert(
     state.nav:GetThreshold() == 2000 and state.counts.dragonIDs == 0 and state.counts.usable == 0,
     "Forever never queries skyriding capabilities"

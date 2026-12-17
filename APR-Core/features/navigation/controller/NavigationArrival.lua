@@ -49,6 +49,7 @@ function nav:PollArrival()
     end
     if not position then return end
     if step.indoorExit and step == self.travelPrefix and position.instanceID == step.from.instanceID
+        and not (step.path and step.path[#step.path] and step.path[#step.path].surveyFrom)
         and (position.indoors == false or IsIndoors and IsIndoors() == false) then
         self:Cancel("building_exit_complete")
         self:ForceRefresh("building_exit_complete")
@@ -85,6 +86,16 @@ function nav:PollArrival()
     end
     if step.kind ~= "walk" and (step.sourceFree or Distance(position, step.from) <= 30) then
         step.departureSeen = true
+    end
+    if step.elevatorPath and step.departureSeen and position.instanceID == step.from.instanceID then
+        local cursor = step.elevatorCursor or 2
+        while cursor < #step.elevatorPath and Distance(position, step.elevatorPath[cursor]) <= 4 do
+            cursor = cursor + 1
+        end
+        if step.elevatorCursor ~= cursor then
+            step.elevatorCursor = cursor
+            self:Notify()
+        end
     end
     local inputs = self._routeInputs
     if
@@ -136,7 +147,9 @@ function nav:PollArrival()
         end
         local observed = self:ObserveWalkingPosition(position, walkingProvider)
         position = WalkingPosition(observed, walkingProvider, step)
-        if observed.z == nil and position.z ~= nil then
+        local target = step.path[step.pathCursor or 2]
+        if observed.z == nil and position.z ~= nil and not step.path.baseGrid
+            and not (target and target.surveyFrom) then
             -- A corridor attached to a confirmed landing can resolve this
             -- floor even when the previous free-standing sample was lost.
             self:ObserveWalkingPosition(position, walkingProvider)
@@ -144,7 +157,10 @@ function nav:PollArrival()
     end
     local pathReached = self:AdvanceWalkingPath(step, position, walkingProvider)
         or (not flight and WalkingDestinationReached(step, position, walkingProvider))
-    if flight and self:IsAirborne() then return end
+    if flight and self:IsAirborne() then
+        step.airborneApproach = pathReached and Distance(position, step.to) <= 30
+        return
+    end
     local arrived = pathReached
         and Distance(position, step.to)
             <= (step.arrivalRange or step.arrivalRadius or (step.kind == "taxi" and 100 or 20))
@@ -176,6 +192,17 @@ function nav:PollArrival()
         arrivalZTolerance = arrivalZTolerance or 5
     end
     if arrived and flight and arrivalZ ~= nil and position.z == nil then
+        position = WalkingPosition(position, WalkingProvider(), step)
+        -- With no native Z, an observed touchdown can identify the exposed
+        -- surface of a stacked column. Never infer it from ground XY alone.
+        if position.z == nil and step.airborneApproach and (not flight.estimated or flight.landingVerified)
+            and flight.landingHeight and position.indoors == false and Distance(position, step.to) <= 8
+            and math.abs(flight.landingHeight - arrivalZ) <= arrivalZTolerance then
+            arrivalZTolerance = nil
+        end
+    end
+    if flight then step.airborneApproach = nil end
+    if arrived and step.kind == "elevator" and arrivalZTolerance and not position.z then
         position = WalkingPosition(position, WalkingProvider(), step)
     end
     local data = APR.NavigationData
@@ -295,6 +322,15 @@ function nav:PollArrival()
                 nextStep.walkingLanding = true
             end
             self:Notify()
+            -- A roof may have hidden both flight modes during planning.
+            -- Recheck once at the exit while keeping the ground arrow live.
+            if inputs and inputs.flightAirborne == nil and step.kind == "walk"
+                and step.from.indoors == true and step.to.indoors == false
+                and HasWalkingPath(nextStep) and not nextStep.path.flight
+                and data and data.profile == "retail" and self:CanFlyHere(true, position) then
+                self:ForceRefresh("outdoor_flight")
+                self:RequestUpdate()
+            end
         end
         if step.kind ~= "walk" then
             -- Keep this short-lived receipt after advancing too: the arrival

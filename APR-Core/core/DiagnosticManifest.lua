@@ -153,7 +153,7 @@ APRInstrumentation.coverage = {
     ["APR-Core/utils/InstanceUtils.lua"] = {instrumented = 8, diagnosticHelpers = 0},
     ["APR-Core/utils/LootUtils.lua"] = {instrumented = 10, diagnosticHelpers = 0},
     ["APR-Core/utils/NavigationUtils.lua"] = {instrumented = 4, diagnosticHelpers = 0},
-    ["APR-Core/utils/NavigationZones.lua"] = {instrumented = 30, diagnosticHelpers = 0},
+    ["APR-Core/utils/NavigationZones.lua"] = {instrumented = 47, diagnosticHelpers = 0},
     ["APR-Core/utils/OutdoorKillUtils.lua"] = {instrumented = 8, diagnosticHelpers = 0},
     ["APR-Core/utils/PlayerPositionUtils.lua"] = {instrumented = 1, diagnosticHelpers = 0},
     ["APR-Core/utils/PlayerUtils.lua"] = {instrumented = 37, diagnosticHelpers = 0},
