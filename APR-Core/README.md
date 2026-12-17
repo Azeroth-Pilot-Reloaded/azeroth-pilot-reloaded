@@ -228,7 +228,7 @@ gamepad input and quest tracking.
 | [ui/route/QuestOrderListSupport.lua](ui/route/QuestOrderListSupport.lua)     | Shared template measurement, reusable rows, coroutine, reputation, and scrolling.                                 |
 | [ui/route/QuestionPopUp.lua](ui/route/QuestionPopUp.lua)                     | Confirmations, text inputs, and selections with refreshed callbacks.                                              |
 | [ui/route/RouteSelection.lua](ui/route/RouteSelection.lua)                   | Invitation to choose a route when the path is unusable.                                                           |
-| [ui/route/RouteBrowser.lua](ui/route/RouteBrowser.lua)                       | Prefabs first, expansions/community, filters, favorites and ordered path.                                         |
+| [ui/route/RouteBrowser.lua](ui/route/RouteBrowser.lua)                       | Prefabs, route types, expansions, community, filters, favorites and ordered path.                                  |
 | [ui/route/RouteBrowserRows.lua](ui/route/RouteBrowserRows.lua)               | Compact catalog/path rows, metadata tooltips and recycled actions.                                                |
 | [ui/panels/Coordinates.lua](ui/panels/Coordinates.lua)                       | Coordinates for authors and saved window position.                                                                |
 | [ui/panels/Workspace.lua](ui/panels/Workspace.lua)                           | Shared lazy window, top-level navigation and optional Perf tab; owns geometry and Escape handling.                |
@@ -307,7 +307,7 @@ group messages, and route imports. `RegisterCustomRoute`, legacy flat lists, and
 | Access                                   | Common usage                                                                    |
 | ---------------------------------------- | ------------------------------------------------------------------------------- |
 | `/apr`                                   | Options in the shared APR workspace; Blizzard settings contain only a launcher. |
-| `/apr route`                             | Predefined paths, expansion/community browsing, filters and favorites.          |
+| `/apr route`                             | Predefined paths, type and expansion browsing, filters and favorites.          |
 | `/apr status` or `?` button on the guide | Compact status and copyable Lua report including current-step data.             |
 | `/apr rollback` / `/apr rb`              | Return to the last unfinished visible step; undo a manual skip only while its step remains unfinished. |
 | `/apr perf`                              | Open the dashboard; start/stop, sort, search, and export.                       |
@@ -422,11 +422,14 @@ client-side lag.
 ### Library and authors
 
 The catalog separates route consultation, availability, and modification.
-Three prefab actions sit above expansion navigation, a compact route table and
-an always-visible custom path. Community has its own navigation entry; type and
-favorites are combinable filters. Search also matches authors across expansions
-and returns to the selected expansion when cleared. Catalog and path rows are
-26 pixels high; narrow windows move author/progress detail into tooltips.
+Preset actions sit above the navigation, route table and custom path. Retail
+lists populated types first, followed by expansions in reverse release order.
+Selecting a type turns the dropdown and sortable column into expansion controls.
+All, Community and individual expansions use the type dropdown and column.
+Favorites combine with either filter. Search stays within a selected type and
+its expansion filter. When browsing by expansion, search spans expansions and
+clearing it restores the previous selection. Forever keeps type-only navigation.
+Narrow windows move author and progress details into tooltips.
 Selecting or filtering never starts a route. Right-click adds/resumes; Shift-right-click
 resets and adds. The + action, prerequisite insertion and path reorder/remove
 controls use the existing route engine.

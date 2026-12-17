@@ -8185,7 +8185,7 @@ APR.RouteQuestStepList["2393-Midnight-Crimson-Rogue"] = {
 APR.RouteQuestStepList["2395-Midnight-Prey"] = {
     label = L["Midnight - Prey"],
     expansion = APR.EXPANSIONS.Midnight,
-    category = APR.CATEGORIES.Daily,
+    category = APR.CATEGORIES.Miscellaneous,
     mapID = 2395,
     conditions = { Level = 90 },
     requiredRoute = { "2432-Midnight-Intro" },

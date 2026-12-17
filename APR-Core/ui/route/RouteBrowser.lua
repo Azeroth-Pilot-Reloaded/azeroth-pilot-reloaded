@@ -3,11 +3,11 @@ local APRTrace = APRInstrumentation and APRInstrumentation.Wrap or function(_, f
 local APRYield = APRInstrumentation and APRInstrumentation.Yield or coroutine.yield
 local APRResume = APRInstrumentation and APRInstrumentation.Resume or coroutine.resume
 local APRPCall = APRInstrumentation and APRInstrumentation.PCall or pcall
--- Prefabs first, then a dense expansion catalog beside the ordered custom path.
+-- Prefabs first, then a catalog by type or expansion beside the ordered custom path.
 -- Search/filter/sort only read metadata; virtual lists allocate controls for the viewport, not the catalog.
 local L = LibStub("AceLocale-3.0"):GetLocale("APR")
 local UI = APR.UI
-APR.RouteBrowser = { filters = { sort = "label" } }
+APR.RouteBrowser = { filters = { sort = "label" }, filterKey = "category" }
 local Browser = APR.RouteBrowser
 
 function Browser:RefreshShareButton()
@@ -24,11 +24,17 @@ local function Place(region, x, y, width, height)
 end--[[APR_DIAG]]
 Place = APRTrace("APR-Core/ui/route/RouteBrowser.lua:13:Place#1", Place)--[[/APR_DIAG]]
 
-function Browser:SetScope(value)
-    self.filters.expansion = value ~= "all" and value ~= "community" and value or nil
-    self.filters.community = value == "community"
-    if APR:GetGameVersion() == APR.GAME_VERSIONS.Forever then self.filters.category = nil end
-    self.filters.query, self.searchExpansion = "", nil
+function Browser:SetScope(value, byCategory)
+    local filters = self.filters
+    if byCategory then
+        filters.category, filters.expansion, filters.community = value, nil, nil
+    else
+        if filters.byCategory or APR:GetGameVersion() == APR.GAME_VERSIONS.Forever then filters.category = nil end
+        filters.expansion = value ~= "all" and value ~= "community" and value or nil
+        filters.community = value == "community"
+    end
+    filters.byCategory = byCategory or nil
+    filters.query, self.searchExpansion = "", nil
     self.settingSearch = true
     self.search:SetText("")
     self.search.placeholder:Show()
@@ -48,32 +54,63 @@ function Browser:Refresh(rebuild, resetScroll)
     self.refreshSerial = (self.refreshSerial or 0) + 1
     if rebuild or self.dirty or not self.records then
         self.records = APR.RouteCatalog:Build()
+        self.navigationItems = APR.RouteCatalog:GetNavigation(self.records)
         self.dirty = false
         self:RefreshPrefabs()
     end
-    local navigation = APR.RouteCatalog:GetNavigation(self.records)
+    local navigation, filters = self.navigationItems, self.filters
     if not self.initialized then
         local route = APR.ActiveRoute and APR:GetRouteData(APR.ActiveRoute)
-        self.filters.expansion = route and APR:GetRouteSelectionScope(APR.ActiveRoute, route)
+        filters.expansion = route and APR:GetRouteSelectionScope(APR.ActiveRoute, route)
         if route and APR:GetGameVersion() == APR.GAME_VERSIONS.Forever then
-            self.filters.expansion = route.category or APR.CATEGORIES.Leveling
+            filters.expansion = route.category or APR.CATEGORIES.Leveling
         end
-        if not self.filters.expansion then
+        if not filters.expansion then
             for _, item in ipairs(navigation) do
-                if item.value ~= "all" and item.value ~= "community" and (item.count or 0) > 0 then
-                    self.filters.expansion = item.value
+                if not item.byCategory and item.value ~= "all" and item.value ~= "community" and (item.count or 0) > 0 then
+                    filters.expansion = item.value
                     break
                 end
             end
         end
         self.initialized = true
     end
-    local options, categories = APR.RouteCatalog:GetCategories(self.records, self.filters)
+    local scopeValue = filters.byCategory and filters.category
+        or filters.community and "community" or filters.expansion or "all"
+    self.selectedScope = nil
+    for _, item in ipairs(navigation) do
+        if item.value == scopeValue and item.byCategory == filters.byCategory then
+            self.selectedScope = item
+            break
+        end
+    end
+    -- A rebuild can remove the last visible route in the selected scope.
+    if not self.selectedScope then
+        self.selectedScope = navigation[1]
+        if filters.byCategory then filters.category = nil end
+        filters.byCategory, filters.expansion, filters.community = nil, nil, nil
+    end
+    local field = filters.byCategory and "expansion" or "category"
+    if self.filterKey ~= field then
+        if filters.sort == self.filterKey then filters.sort = field end
+        self.filterKey = field
+        local label = filters.byCategory and EXPANSION_FILTER_TEXT or TYPE
+        self.typeLabel:SetText(label)
+        self.headerLabels.category = label
+        self.headers.category:GetFontString():SetText(label)
+        self:Layout()
+    end
+    local options, available
+    if filters.byCategory then
+        options, available = APR.RouteCatalog:GetExpansions(self.records, filters.category)
+    else
+        options, available = APR.RouteCatalog:GetCategories(self.records, filters)
+    end
     if self.category.menu then self.category.menu:Hide() end
-    if self.filters.category and not categories[self.filters.category] then self.filters.category = nil end
-    self.category:SetOptions(options, self.filters.category or false)
-    UI:SetButtonActive(self.favorites, self.filters.favorites)
-    UI:SetIcon(self.favorites.icon, self.filters.favorites and "favorite" or "favorite-outline")
+    if not available[filters[field]] then filters[field] = nil end
+    self.category:SetOptions(options, filters[field] or false)
+    UI:SetButtonActive(self.favorites, filters.favorites)
+    UI:SetIcon(self.favorites.icon, filters.favorites and "favorite" or "favorite-outline")
     local queued = {}
     for _, label in ipairs(APR.RouteCatalog:GetPath()) do
         queued[label] = true
@@ -81,18 +118,11 @@ function Browser:Refresh(rebuild, resetScroll)
     for _, record in ipairs(self.records) do
         record.queued = queued[record.label]
     end
-    local records = APR.RouteCatalog:Filter(self.records, self.filters)
+    local records = APR.RouteCatalog:Filter(self.records, filters)
     self.list:SetItems(records, not resetScroll)
     self.navigation:SetItems(navigation, true)
     self.pathList:SetItems(APR.RouteCatalog:GetPathRecords(self.records), true)
-    local scope = self.filters.community and CLUB_FINDER_COMMUNITY_TYPE
-        or (self.filters.expansion and APR:GetRouteSelectionScopeLabel(self.filters.expansion))
-        or ALL
-    local scopeValue = self.filters.community and "community" or self.filters.expansion or "all"
-    local scopeCount = navigation[1].count
-    for _, item in ipairs(navigation) do
-        if item.value == scopeValue then scopeCount = item.count end
-    end
+    local scope, scopeCount = self.selectedScope.label, self.selectedScope.count
     self.count:SetText(scope .. " (" .. #records .. (#records ~= scopeCount and " / " .. scopeCount or "") .. ")")
     self.pathTitle:SetText(L["CUSTOM_PATH"] .. " (" .. #APR.RouteCatalog:GetPath() .. ")")
     self.clearPath:SetEnabled(#APR.RouteCatalog:GetPath() > 0)
@@ -100,9 +130,10 @@ function Browser:Refresh(rebuild, resetScroll)
     self.empty:SetShown(#records == 0)
     self.pathEmpty:SetShown(#APR.RouteCatalog:GetPath() == 0)
     for key, header in pairs(self.headers) do
-        UI:SetIcon(header.icon, self.filters.descending and "down" or "up")
-        header.icon:SetShown(self.filters.sort == key)
-        APR:SetFontStringRole(header:GetFontString(), self.filters.sort == key and "accent" or "base")
+        local sorted = filters.sort == (key == "category" and field or key)
+        UI:SetIcon(header.icon, filters.descending and "down" or "up")
+        header.icon:SetShown(sorted)
+        APR:SetFontStringRole(header:GetFontString(), sorted and "accent" or "base")
     end
 end--[[APR_DIAG]]
 Browser.Refresh = APRTrace("APR-Core/ui/route/RouteBrowser.lua:31:Browser:Refresh#3", Browser.Refresh)--[[/APR_DIAG]]
@@ -124,7 +155,7 @@ function Browser:CreateNavigation(root)
             row:SetScript(
                 "OnClick", --[[APR_DIAG]]
                 APRTrace("APR-Core/ui/route/RouteBrowser.lua:97:callback#6", --[[/APR_DIAG]] function()
-                    if row.item.value then self:SetScope(row.item.value) end
+                    if row.item.value then self:SetScope(row.item.value, row.item.byCategory) end
                 end--[[APR_DIAG]]) --[[/APR_DIAG]]
             )
             UI:Tooltip(
@@ -140,13 +171,12 @@ function Browser:CreateNavigation(root)
             row.text:SetText(item.label)
             row.count:SetText(item.count and tostring(item.count) or "")
             row:SetEnabled(not item.heading)
-            local selected = not item.heading
-                and item.value == (self.filters.community and "community" or self.filters.expansion or "all")
+            local selected = item == self.selectedScope
             APR:SetFontStringRole(
                 row.text,
-                item.heading and "muted" or (selected or item.value == "community") and "accent" or "base"
+                item.heading and "muted" or (selected or item.value == "community" and not item.byCategory) and "accent" or "base"
             )
-            UI:SetListRowState(row, selected, nil, not item.heading, item.heading)
+            UI:SetListRowState(row, selected, nil, not item.heading, item.heading == true)
         end--[[APR_DIAG]]) --[[/APR_DIAG]],
         40
     )
@@ -243,22 +273,31 @@ function Browser:Create(parent)
         SEARCH, --[[APR_DIAG]]
         APRTrace("APR-Core/ui/route/RouteBrowser.lua:149:callback#14", --[[/APR_DIAG]] function(query)
             if self.settingSearch then return end
-            if query ~= "" and (not self.filters.query or self.filters.query == "") then
-                self.searchExpansion, self.filters.expansion = self.filters.expansion, nil
-            elseif query == "" then
-                self.filters.expansion, self.searchExpansion = self.searchExpansion, nil
+            -- Searching across expansion scopes must never clear a dropdown selection.
+            if not self.filters.byCategory then
+                if query ~= "" and (not self.filters.query or self.filters.query == "") then
+                    self.searchExpansion, self.filters.expansion = self.filters.expansion, nil
+                elseif query == "" and self.searchExpansion then
+                    self.filters.expansion, self.searchExpansion = self.searchExpansion, nil
+                end
             end
             self.filters.query = query
             self:Refresh(false, true)
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
     )
-    UI:Tooltip(self.search, SEARCH, L["UI_ROUTE_SEARCH_HELP"])
+    UI:Tooltip(self.search, SEARCH, --[[APR_DIAG]]
+        APRTrace("APR-Core/ui/route/RouteBrowser.lua:288:callback#102", --[[/APR_DIAG]] function()
+            local filters = self.filters
+            if not filters.byCategory then return L["UI_ROUTE_SEARCH_HELP"] end
+            return filters.category .. (filters.expansion and " · " .. filters.expansion or "")
+        end--[[APR_DIAG]]) --[[/APR_DIAG]]
+    )
     self.typeLabel = UI:Label(self.filterPanel, TYPE, 11, "muted")
     self.category = UI:Select(
         self.filterPanel,
         195, --[[APR_DIAG]]
         APRTrace("APR-Core/ui/route/RouteBrowser.lua:161:callback#15", --[[/APR_DIAG]] function(value)
-            self.filters.category = value or nil
+            self.filters[self.filterKey] = value or nil
             self:Refresh(false, true)
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
     )
@@ -316,8 +355,9 @@ function Browser:Create(parent)
             self.catalogPanel,
             self.headerLabels[field], --[[APR_DIAG]]
             APRTrace("APR-Core/ui/route/RouteBrowser.lua:181:callback#20", --[[/APR_DIAG]] function()
-                self.filters.descending = self.filters.sort == field and not self.filters.descending or false
-                self.filters.sort = field
+                local sort = field == "category" and self.filterKey or field
+                self.filters.descending = self.filters.sort == sort and not self.filters.descending or false
+                self.filters.sort = sort
                 self:Refresh(false, true)
             end--[[APR_DIAG]]) --[[/APR_DIAG]]
         )
@@ -455,9 +495,12 @@ function Browser:Layout()
         Place(button, 12 + (index - 1) * (prefabWidth + 10), 34, prefabWidth, 30)
     end
     Place(self.filterPanel, 0, prefabHeight, width, 46)
-    Place(self.search, 10, 8, width - 508, 30)
-    Place(self.typeLabel, width - 490, 8, 32, 30)
-    Place(self.category, width - 450, 8, 180, 30)
+    local labelWidth = math.max(self.filters.byCategory and 78 or 32, math.min(112, self.typeLabel:GetStringWidth() + 4))
+    local selectWidth = math.min(self.filters.byCategory and 202 or 180, math.max(110, width - 398 - labelWidth))
+    local selectLeft = width - 270 - selectWidth
+    Place(self.search, 10, 8, math.max(1, selectLeft - labelWidth - 26), 30)
+    Place(self.typeLabel, selectLeft - labelWidth - 8, 8, labelWidth, 30)
+    Place(self.category, selectLeft, 8, selectWidth, 30)
     Place(self.favorites, width - 262, 8, 132, 30)
     Place(self.reset, width - 122, 8, 112, 30)
     Place(self.navigationPanel, 0, tableTop, navWidth, panelHeight)
@@ -467,9 +510,10 @@ function Browser:Layout()
     Place(self.scroll, 10, 64, tableWidth - 36, panelHeight - 74)
     local columnWidth = tableWidth - 36
     local columns = self.headerColumns
-    if not columns or self.headerColumnWidth ~= columnWidth then
-        columns = APR.RouteBrowserRows:Columns(columnWidth)
+    if not columns or self.headerColumnWidth ~= columnWidth or self.headerColumnField ~= self.filterKey then
+        columns = APR.RouteBrowserRows:Columns(columnWidth, self.filterKey)
         self.headerColumns, self.headerColumnWidth = columns, columnWidth
+        self.headerColumnField = self.filterKey
     end
     for key, header in pairs(self.headers) do
         local column = columns[key == "label" and "name" or key == "level" and "levels" or key]

@@ -97,6 +97,10 @@ end--[[APR_DIAG]]
 Catalog.FormatLevelRange =
     APRTrace("APR-Core/features/questing/RouteCatalog.lua:78:Catalog:FormatLevelRange#4", Catalog.FormatLevelRange)--[[/APR_DIAG]]
 
+-- Custom copies stored the old localized leveling label. Normalize only the
+-- browser record so saved definitions and shared route fingerprints stay intact.
+local legacyLeveling = { Quest = true, Quests = true, ["Quête"] = true, ["Quêtes"] = true }
+
 function Catalog:Build()
     local records, known, queued = {}, {}, {}
     local maps = {}
@@ -104,6 +108,8 @@ function Catalog:Build()
     local progress = APRData[APR.PlayerID] or {}
     local completed = APRZoneCompleted[APR.PlayerID] or {}
     local favorites = APR:GetSettingsProfile().routeFavorites or {}
+    local version = APR:GetGameVersion()
+    local custom = APRData.CustomRoute or {}
     for _, label in ipairs(self:GetPath()) do
         queued[label] = true
     end
@@ -112,13 +118,16 @@ function Catalog:Build()
             local visibility = APR:GetRouteVisibility(key)
             if visibility ~= "hidden" or queued[data.label] then
                 local author, community, description = APR:GetRouteAttribution(key)
+                local category = data.category or APR.CATEGORIES.Leveling
+                if version == APR.GAME_VERSIONS.Retail and custom[key] and legacyLeveling[category] then
+                    category = APR.CATEGORIES.Leveling
+                end
                 local record = {
                     key = key,
                     label = data.label,
                     expansion = data.expansion or APR.EXPANSIONS.Custom,
-                    scope = APR:GetGameVersion() == APR.GAME_VERSIONS.Forever
-                        and (data.category or APR.CATEGORIES.Leveling) or APR:GetRouteSelectionScope(key, data),
-                    category = data.category or APR.CATEGORIES.Leveling,
+                    scope = version == APR.GAME_VERSIONS.Forever and category or APR:GetRouteSelectionScope(key, data),
+                    category = category,
                     author = author,
                     community = community,
                     description = description,
@@ -280,9 +289,12 @@ function Catalog:GetCategories(records, filters)
     local scope = { expansion = filters.expansion, community = filters.community }
     local words = {}
     for _, record in ipairs(records) do
-        if self:Matches(record, scope, true, words) and not seen[record.category] then
-            seen[record.category] = true
-            options[#options + 1] = { value = record.category, label = record.category }
+        if self:Matches(record, scope, true, words) then
+            local category = record.category
+            if not seen[category] then
+                options[#options + 1] = { value = category, label = category }
+            end
+            seen[category] = (seen[category] or 0) + 1
         end
     end
     table.sort(
@@ -305,45 +317,20 @@ end--[[APR_DIAG]]
 Catalog.GetCategories =
     APRTrace("APR-Core/features/questing/RouteCatalog.lua:212:Catalog:GetCategories#10", Catalog.GetCategories)--[[/APR_DIAG]]
 
-function Catalog:GetNavigation(records)
-    local counts, total, community = {}, 0, 0
+-- The sidebar and the type view's dropdown use the same release order.
+function Catalog:GetExpansions(records, category)
+    local counts = {}
     for _, record in ipairs(records) do
-        if record.visibility ~= "hidden" then
-            total = total + 1
-            if record.community then community = community + 1 end
-            local scope = record.scope or record.expansion
-            counts[scope] = (counts[scope] or 0) + 1
+        if record.visibility ~= "hidden" and (not category or record.category == category) then
+            local expansion = record.expansion
+            counts[expansion] = (counts[expansion] or 0) + 1
         end
     end
-    local result = { { value = "all", label = ALL, count = total } }
-    if community > 0 then
-        result[#result + 1] = { value = "community", label = CLUB_FINDER_COMMUNITY_TYPE, count = community }
-    end
-    local headingIndex = #result + 1
-    if APR:GetGameVersion() == APR.GAME_VERSIONS.Forever then
-        local categories = self:GetCategories(records, {})
-        for _, category in ipairs(categories) do
-            if category.value and counts[category.value] then
-                result[#result + 1] = { value = category.value, label = category.label, count = counts[category.value] }
-            end
-        end
-        if #result >= headingIndex then
-            table.insert(result, headingIndex, { heading = true, label = TYPE })
-        end
-        return result
-    end
+    local result = { { value = false, label = ALL } }
     local expansions = APR:GetRouteSelectionExpansions()
-    -- The most recent expansion is nearest to the primary actions; Custom remains last.
     for index = #expansions, 1, -1 do
         local expansion = expansions[index]
-        if expansion == APR.EXPANSIONS.Forever then
-            for _, scope in ipairs({ expansion, "forever_dungeons", "forever_mage_aoe" }) do
-                if counts[scope] and (scope ~= "forever_mage_aoe" or APR.ClassName == "MAGE") then
-                    result[#result + 1] =
-                        { value = scope, label = APR:GetRouteSelectionScopeLabel(scope), count = counts[scope] }
-                end
-            end
-        elseif expansion ~= APR.EXPANSIONS.Custom and counts[expansion] then
+        if expansion ~= APR.EXPANSIONS.Custom and counts[expansion] then
             result[#result + 1] = { value = expansion, label = expansion, count = counts[expansion] }
         end
     end
@@ -351,8 +338,41 @@ function Catalog:GetNavigation(records)
         result[#result + 1] =
             { value = APR.EXPANSIONS.Custom, label = APR.EXPANSIONS.Custom, count = counts[APR.EXPANSIONS.Custom] }
     end
-    if #result >= headingIndex then
-        table.insert(result, headingIndex, { heading = true, label = EXPANSION_FILTER_TEXT })
+    return result, counts
+end--[[APR_DIAG]]
+Catalog.GetExpansions =
+    APRTrace("APR-Core/features/questing/RouteCatalog.lua:313:Catalog:GetExpansions#19", Catalog.GetExpansions)--[[/APR_DIAG]]
+
+function Catalog:GetNavigation(records)
+    local total, community = 0, 0
+    for _, record in ipairs(records) do
+        if record.visibility ~= "hidden" then
+            total = total + 1
+            if record.community then community = community + 1 end
+        end
+    end
+    local result = { { value = "all", label = ALL, count = total } }
+    if community > 0 then
+        result[#result + 1] = { value = "community", label = CLUB_FINDER_COMMUNITY_TYPE, count = community }
+    end
+    local version = APR:GetGameVersion()
+    if version == APR.GAME_VERSIONS.Retail or version == APR.GAME_VERSIONS.Forever then
+        local categories, counts = self:GetCategories(records, {})
+        if #categories > 1 then result[#result + 1] = { heading = true, label = TYPE } end
+        for index = 2, #categories do
+            local item = categories[index]
+            item.count = counts[item.value]
+            -- Forever already uses the category as its sole navigation scope.
+            if version == APR.GAME_VERSIONS.Retail then item.byCategory = true end
+            result[#result + 1] = item
+        end
+    end
+    if version ~= APR.GAME_VERSIONS.Forever then
+        local expansions = self:GetExpansions(records)
+        if #expansions > 1 then
+            result[#result + 1] = { heading = true, label = EXPANSION_FILTER_TEXT }
+            for index = 2, #expansions do result[#result + 1] = expansions[index] end
+        end
     end
     return result
 end--[[APR_DIAG]]

@@ -8763,7 +8763,7 @@ APR.RouteQuestStepList["Order Hall Death Knight Part 2"] = {
 APR.RouteQuestStepList["Artifact Weapon - Death Knight - Blood"] = {
     label = L["Artifact Weapon - Death Knight - Blood"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes["Death Knight"], ClassSpec = APR.Specs["Death Knight - Blood"] },
     nextRoute = {},
@@ -8786,7 +8786,7 @@ APR.RouteQuestStepList["Artifact Weapon - Death Knight - Blood"] = {
 APR.RouteQuestStepList["Artifact Weapon - Death Knight - Frost"] = {
     label = L["Artifact Weapon - Death Knight - Frost"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes["Death Knight"], ClassSpec = APR.Specs["Death Knight - Frost"] },
     nextRoute = {},
@@ -8809,7 +8809,7 @@ APR.RouteQuestStepList["Artifact Weapon - Death Knight - Frost"] = {
 APR.RouteQuestStepList["Artifact Weapon - Death Knight - Unholy"] = {
     label = L["Artifact Weapon - Death Knight - Unholy"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes["Death Knight"], ClassSpec = APR.Specs["Death Knight - Unholy"] },
     nextRoute = {},
@@ -9291,7 +9291,7 @@ APR.RouteQuestStepList["Order Hall Demon Hunter Part 2"] = {
 APR.RouteQuestStepList["Artifact Weapon - Demon Hunter - Havoc"] = {
     label = L["Artifact Weapon - Demon Hunter - Havoc"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes["Demon Hunter"], ClassSpec = APR.Specs["Demon Hunter - Havoc"] },
     nextRoute = {},
@@ -9562,7 +9562,7 @@ APR.RouteQuestStepList["Artifact Weapon - Demon Hunter - Havoc"] = {
 APR.RouteQuestStepList["Artifact Weapon - Demon Hunter - Vengeance"] = {
     label = L["Artifact Weapon - Demon Hunter - Vengeance"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes["Demon Hunter"], ClassSpec = APR.Specs["Demon Hunter - Vengeance"] },
     nextRoute = {},
@@ -9860,7 +9860,7 @@ APR.RouteQuestStepList["Order Hall Druid Part 2"] = {
 APR.RouteQuestStepList["Artifact Weapon - Druid - Balance"] = {
     label = L["Artifact Weapon - Druid - Balance"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Druid, ClassSpec = APR.Specs["Druid - Balance"] },
     nextRoute = {},
@@ -9883,7 +9883,7 @@ APR.RouteQuestStepList["Artifact Weapon - Druid - Balance"] = {
 APR.RouteQuestStepList["Artifact Weapon - Druid - Feral"] = {
     label = L["Artifact Weapon - Druid - Feral"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Druid, ClassSpec = APR.Specs["Druid - Feral"] },
     nextRoute = {},
@@ -9906,7 +9906,7 @@ APR.RouteQuestStepList["Artifact Weapon - Druid - Feral"] = {
 APR.RouteQuestStepList["Artifact Weapon - Druid - Guardian"] = {
     label = L["Artifact Weapon - Druid - Guardian"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Druid, ClassSpec = APR.Specs["Druid - Guardian"] },
     nextRoute = {},
@@ -9929,7 +9929,7 @@ APR.RouteQuestStepList["Artifact Weapon - Druid - Guardian"] = {
 APR.RouteQuestStepList["Artifact Weapon - Druid - Restoration"] = {
     label = L["Artifact Weapon - Druid - Restoration"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Druid, ClassSpec = APR.Specs["Druid - Restoration"] },
     nextRoute = {},
@@ -9999,7 +9999,7 @@ APR.RouteQuestStepList["Order Hall Hunter Part 2"] = {
 APR.RouteQuestStepList["Artifact Weapon - Hunter - Beast Mastery"] = {
     label = L["Artifact Weapon - Hunter - Beast Mastery"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Hunter, ClassSpec = APR.Specs["Hunter - Beast Mastery"] },
     nextRoute = {},
@@ -10022,7 +10022,7 @@ APR.RouteQuestStepList["Artifact Weapon - Hunter - Beast Mastery"] = {
 APR.RouteQuestStepList["Artifact Weapon - Hunter - Marksmanship"] = {
     label = L["Artifact Weapon - Hunter - Marksmanship"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Hunter, ClassSpec = APR.Specs["Hunter - Marksmanship"] },
     nextRoute = {},
@@ -10045,7 +10045,7 @@ APR.RouteQuestStepList["Artifact Weapon - Hunter - Marksmanship"] = {
 APR.RouteQuestStepList["Artifact Weapon - Hunter - Survival"] = {
     label = L["Artifact Weapon - Hunter - Survival"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Hunter, ClassSpec = APR.Specs["Hunter - Survival"] },
     nextRoute = {},
@@ -10507,7 +10507,7 @@ APR.RouteQuestStepList["Order Hall Mage Part 2"] = {
 APR.RouteQuestStepList["Artifact Weapon - Mage - Arcane"] = {
     label = L["Artifact Weapon - Mage - Arcane"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Mage, ClassSpec = APR.Specs["Mage - Arcane"] },
     nextRoute = {},
@@ -10981,7 +10981,7 @@ APR.RouteQuestStepList["Artifact Weapon - Mage - Arcane"] = {
 APR.RouteQuestStepList["Artifact Weapon - Mage - Fire"] = {
     label = L["Artifact Weapon - Mage - Fire"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Mage, ClassSpec = APR.Specs["Mage - Fire"] },
     nextRoute = {},
@@ -11223,7 +11223,7 @@ APR.RouteQuestStepList["Artifact Weapon - Mage - Fire"] = {
 APR.RouteQuestStepList["Artifact Weapon - Mage - Frost"] = {
     label = L["Artifact Weapon - Mage - Frost"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Mage, ClassSpec = APR.Specs["Mage - Frost"] },
     nextRoute = {},
@@ -11675,7 +11675,7 @@ APR.RouteQuestStepList["Order Hall Monk Part 2"] = {
 APR.RouteQuestStepList["Artifact Weapon - Monk - Brewmaster"] = {
     label = L["Artifact Weapon - Monk - Brewmaster"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Monk, ClassSpec = APR.Specs["Monk - Brewmaster"] },
     nextRoute = {},
@@ -11698,7 +11698,7 @@ APR.RouteQuestStepList["Artifact Weapon - Monk - Brewmaster"] = {
 APR.RouteQuestStepList["Artifact Weapon - Monk - Mistweaver"] = {
     label = L["Artifact Weapon - Monk - Mistweaver"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Monk, ClassSpec = APR.Specs["Monk - Mistweaver"] },
     nextRoute = {},
@@ -11721,7 +11721,7 @@ APR.RouteQuestStepList["Artifact Weapon - Monk - Mistweaver"] = {
 APR.RouteQuestStepList["Artifact Weapon - Monk - Windwalker"] = {
     label = L["Artifact Weapon - Monk - Windwalker"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Monk, ClassSpec = APR.Specs["Monk - Windwalker"] },
     nextRoute = {},
@@ -12051,7 +12051,7 @@ APR.RouteQuestStepList["Order Hall Paladin Part 2"] = {
 APR.RouteQuestStepList["Artifact Weapon - Paladin - Holy"] = {
     label = L["Artifact Weapon - Paladin - Holy"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Paladin, ClassSpec = APR.Specs["Paladin - Holy"] },
     nextRoute = {},
@@ -12436,7 +12436,7 @@ APR.RouteQuestStepList["Artifact Weapon - Paladin - Holy"] = {
 APR.RouteQuestStepList["Artifact Weapon - Paladin - Protection"] = {
     label = L["Artifact Weapon - Paladin - Protection"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Paladin, ClassSpec = APR.Specs["Paladin - Protection"] },
     nextRoute = {},
@@ -12750,7 +12750,7 @@ APR.RouteQuestStepList["Artifact Weapon - Paladin - Protection"] = {
 APR.RouteQuestStepList["Artifact Weapon - Paladin - Retribution"] = {
     label = L["Artifact Weapon - Paladin - Retribution"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Paladin, ClassSpec = APR.Specs["Paladin - Retribution"] },
     nextRoute = {},
@@ -13145,7 +13145,7 @@ APR.RouteQuestStepList["Order Hall Priest Part 2"] = {
 APR.RouteQuestStepList["Artifact Weapon - Priest - Discipline"] = {
     label = L["Artifact Weapon - Priest - Discipline"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Priest, ClassSpec = APR.Specs["Priest - Discipline"] },
     nextRoute = {},
@@ -13168,7 +13168,7 @@ APR.RouteQuestStepList["Artifact Weapon - Priest - Discipline"] = {
 APR.RouteQuestStepList["Artifact Weapon - Priest - Holy"] = {
     label = L["Artifact Weapon - Priest - Holy"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Priest, ClassSpec = APR.Specs["Priest - Holy"] },
     nextRoute = {},
@@ -13191,7 +13191,7 @@ APR.RouteQuestStepList["Artifact Weapon - Priest - Holy"] = {
 APR.RouteQuestStepList["Artifact Weapon - Priest - Shadow"] = {
     label = L["Artifact Weapon - Priest - Shadow"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Priest, ClassSpec = APR.Specs["Priest - Shadow"] },
     nextRoute = {},
@@ -13261,7 +13261,7 @@ APR.RouteQuestStepList["Order Hall Rogue Part 2"] = {
 APR.RouteQuestStepList["Artifact Weapon - Rogue - Assassination"] = {
     label = L["Artifact Weapon - Rogue - Assassination"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Rogue, ClassSpec = APR.Specs["Rogue - Assassination"] },
     nextRoute = {},
@@ -13284,7 +13284,7 @@ APR.RouteQuestStepList["Artifact Weapon - Rogue - Assassination"] = {
 APR.RouteQuestStepList["Artifact Weapon - Rogue - Outlaw"] = {
     label = L["Artifact Weapon - Rogue - Outlaw"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Rogue, ClassSpec = APR.Specs["Rogue - Outlaw"] },
     nextRoute = {},
@@ -13307,7 +13307,7 @@ APR.RouteQuestStepList["Artifact Weapon - Rogue - Outlaw"] = {
 APR.RouteQuestStepList["Artifact Weapon - Rogue - Subtlety"] = {
     label = L["Artifact Weapon - Rogue - Subtlety"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Rogue, ClassSpec = APR.Specs["Rogue - Subtlety"] },
     nextRoute = {},
@@ -13376,7 +13376,7 @@ APR.RouteQuestStepList["Order Hall Shaman Part 2"] = {
 APR.RouteQuestStepList["Artifact Weapon - Shaman - Elemental"] = {
     label = L["Artifact Weapon - Shaman - Elemental"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Shaman, ClassSpec = APR.Specs["Shaman - Elemental"] },
     nextRoute = {},
@@ -13399,7 +13399,7 @@ APR.RouteQuestStepList["Artifact Weapon - Shaman - Elemental"] = {
 APR.RouteQuestStepList["Artifact Weapon - Shaman - Enhancement"] = {
     label = L["Artifact Weapon - Shaman - Enhancement"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Shaman, ClassSpec = APR.Specs["Shaman - Enhancement"] },
     nextRoute = {},
@@ -13422,7 +13422,7 @@ APR.RouteQuestStepList["Artifact Weapon - Shaman - Enhancement"] = {
 APR.RouteQuestStepList["Artifact Weapon - Shaman - Restoration"] = {
     label = L["Artifact Weapon - Shaman - Restoration"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Shaman, ClassSpec = APR.Specs["Shaman - Restoration"] },
     nextRoute = {},
@@ -13492,7 +13492,7 @@ APR.RouteQuestStepList["Order Hall Warlock Part 2"] = {
 APR.RouteQuestStepList["Artifact Weapon - Warlock - Affliction"] = {
     label = L["Artifact Weapon - Warlock - Affliction"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Warlock, ClassSpec = APR.Specs["Warlock - Affliction"] },
     nextRoute = {},
@@ -13515,7 +13515,7 @@ APR.RouteQuestStepList["Artifact Weapon - Warlock - Affliction"] = {
 APR.RouteQuestStepList["Artifact Weapon - Warlock - Demonology"] = {
     label = L["Artifact Weapon - Warlock - Demonology"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Warlock, ClassSpec = APR.Specs["Warlock - Demonology"] },
     nextRoute = {},
@@ -13538,7 +13538,7 @@ APR.RouteQuestStepList["Artifact Weapon - Warlock - Demonology"] = {
 APR.RouteQuestStepList["Artifact Weapon - Warlock - Destruction"] = {
     label = L["Artifact Weapon - Warlock - Destruction"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Warlock, ClassSpec = APR.Specs["Warlock - Destruction"] },
     nextRoute = {},
@@ -14039,7 +14039,7 @@ APR.RouteQuestStepList["Order Hall Warrior Part 2"] = {
 APR.RouteQuestStepList["Artifact Weapon - Warrior - Arms"] = {
     label = L["Artifact Weapon - Warrior - Arms"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Warrior, ClassSpec = APR.Specs["Warrior - Arms"] },
     nextRoute = {},
@@ -14328,7 +14328,7 @@ APR.RouteQuestStepList["Artifact Weapon - Warrior - Arms"] = {
 APR.RouteQuestStepList["Artifact Weapon - Warrior - Fury"] = {
     label = L["Artifact Weapon - Warrior - Fury"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Warrior, ClassSpec = APR.Specs["Warrior - Fury"] },
     nextRoute = {},
@@ -14534,7 +14534,7 @@ APR.RouteQuestStepList["Artifact Weapon - Warrior - Fury"] = {
 APR.RouteQuestStepList["Artifact Weapon - Warrior - Protection"] = {
     label = L["Artifact Weapon - Warrior - Protection"],
     expansion = APR.EXPANSIONS.Legion,
-    category = APR.CATEGORIES.Leveling,
+    category = APR.CATEGORIES.Class,
     mapID = 627,
     conditions = { Class = APR.Classes.Warrior, ClassSpec = APR.Specs["Warrior - Protection"] },
     nextRoute = {},
