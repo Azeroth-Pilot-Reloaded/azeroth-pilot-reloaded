@@ -557,6 +557,7 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
             LootItems = { { quantity = 10, itemID = 4589, questID = 7842 } },
             Fillers = { [3520] = { 1 } },
             Note = { "BUY_ITEMS_AUCTION_HOUSE", "LONG_ELEGANT_FEATHERS_DROPPED_HIPPOGRYPHS_ONLY_STAGWINGS" },
+            SelfFoundNote = { "LONG_ELEGANT_FEATHERS_DROPPED_HIPPOGRYPHS_ONLY_STAGWINGS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 55.6, 63.275),
             Range = 30,
             Button = { ["3520-1"] = 10699 },
@@ -1151,6 +1152,7 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             Note = { "CHECK_BANK_MISSING_GREEN_HILLS_STRANGLETHORN_PAGES", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27", "BANKDEPOSIT" },
+            SelfFoundNote = { "BANK", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27", "BANKDEPOSIT" },
             IsQuestUncompleted = 197,
             _index = 123,
         },
@@ -1162,6 +1164,7 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
             IsQuestUncompleted = 349,
             ItemCount = { itemID = 2799, count = 10, operator = "<" },
             OnlyInZones = { 1454 },
+            SelfFound = false,
             Zone = 1454,
             _index = 124,
         },

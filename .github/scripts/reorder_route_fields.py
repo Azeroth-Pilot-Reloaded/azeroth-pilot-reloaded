@@ -31,7 +31,7 @@ ZoneStepTrigger Buffs ReputationLevel SkipForReputation SkipForPrimaryProfession
 """.split()
 PRIORITY_INDEX = {key: index for index, key in enumerate(PRIORITY)}
 CONDITIONS = set("""
-VendorMoney Money ItemCount EquippedItemStat Hardcore AllOf Not Skill SkipForPrimaryProfessions
+VendorMoney Money ItemCount EquippedItemStat Hardcore SelfFound AllOf Not Skill SkipForPrimaryProfessions
 EquippedItem Collection Faction OnlyInZones SkipInZones Race Gender Class ClassNot ClassSpec
 Level MinLevel MaxLevel BeLvl SkipForLvl AlliedRace Event HasAchievement DontHaveAchievement
 HasAura DontHaveAura HasSpell DontHaveSpell IsQuestReadyForTurnIn IsQuestOnQuest IsQuestNotOnQuest
@@ -42,7 +42,7 @@ QuestLineSkip PickedLoa IsCampaignQuest InterfaceVersion
 """.split())
 COMPANIONS = {"NonSkippableWaypoint", "NodeID", "Boat"}
 GROUPS = {
-    "DroppableQuest": 2, "Fillers": 3, "Note": 4, "ExtraLine": 4, "_comment": 4,
+    "DroppableQuest": 2, "Fillers": 3, "Note": 4, "SelfFoundNote": 4, "ExtraLine": 4, "_comment": 4,
     "Coord": 5, "Coords": 5, "Range": 6,
     "Gossip": 7, "GossipOptionIDs": 7, "GossipETA": 7,
     "Button": 8, "SpellButton": 8, "ItemTarget": 8, "ExtraActionB": 8,

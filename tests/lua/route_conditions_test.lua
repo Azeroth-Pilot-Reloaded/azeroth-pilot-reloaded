@@ -140,6 +140,46 @@ end
 do
     dofile("APR-Core/utils/RouteConditions.lua")
     dofile("APR-Core/utils/QuestUtils.lua")
+    do
+        local oldInfo, oldAccess = C_PlayerInfo, APR.CanAccessValue
+        local solo, trading = { SelfFound = true }, { SelfFound = false }
+        local nested = { AllOf = { { Faction = "Horde" }, { Not = { AnyOf = { solo } } } } }
+        C_PlayerInfo = nil
+        assert(APR:IsSelfFoundCharacter() == nil)
+        assert(not APR:AreConditionalFiltersMet(solo) and not APR:AreConditionalFiltersMet(trading))
+        assert(not APR:AreConditionalFiltersMet(nested), "Not must not turn an unknown status into trade eligibility")
+        assert(APR:StepFilterQuestHandler(trading), "An unavailable optional branch never stalls progress")
+        assert(APR:AreConditionalFiltersMet({ AnyOf = { solo, { Class = "WARRIOR" } } }))
+
+        local status, legacyReads = true, 0
+        C_PlayerInfo = { IsSelfFoundActive = function(...)
+            assert(select("#", ...) == 0)
+            legacyReads = legacyReads + 1
+            return status
+        end }
+        assert(APR:AreConditionalFiltersMet(solo) and not APR:AreConditionalFiltersMet(nested))
+        assert(APR:EvaluateRouteConditions(solo) and not APR:EvaluateRouteConditions(trading))
+        status = false
+        assert(not APR:AreConditionalFiltersMet(solo) and APR:AreConditionalFiltersMet(nested))
+        assert(APR:EvaluateRouteConditions(trading) and not APR:EvaluateRouteConditions(solo))
+
+        local unitStatus, previousReads = false, legacyReads
+        status = true
+        C_PlayerInfo.IsUnitSelfFound = function(unit)
+            assert(unit == "player")
+            return unitStatus
+        end
+        assert(APR:IsSelfFoundCharacter() == false and legacyReads == previousReads)
+        unitStatus = nil
+        assert(APR:IsSelfFoundCharacter() == true and legacyReads == previousReads + 1)
+        local opaque = {}
+        APR.CanAccessValue = function(_, value) return value ~= opaque end
+        unitStatus = opaque
+        assert(APR:IsSelfFoundCharacter() == nil and legacyReads == previousReads + 1)
+        unitStatus = true
+        assert(APR:IsSelfFoundCharacter() == true, "A later successful query must replace unknown status")
+        C_PlayerInfo, APR.CanAccessValue = oldInfo, oldAccess
+    end
     local known, petAbilities, active, completed, ready, warband = {}, {}, {}, {}, {}, {}
     local previousEnum = Enum
     local function isSpellKnown(id, isPetSpell)
@@ -512,6 +552,21 @@ do
     assert(APR:CheckWaypointText() == "[Waypoint] - Learn 10001", "Eligible training remains visible across travel")
     APR.ClassName = "WARRIOR"
     assert(APR:CheckWaypointText() == "[Waypoint] - Descend", "Use the eligible note when no action applies")
+    local oldPlayerInfo = C_PlayerInfo
+    local status
+    C_PlayerInfo = { IsSelfFoundActive = function() return status end }
+    steps[1].SelfFoundNote = { "Gather", "Craft" }
+    assert(APR:GetStepString(steps[1]) == "Descend", "Unknown status keeps default advice")
+    status = true
+    assert(APR:GetStepString(steps[1]) == "Gather")
+    assert(APR:GetStepNote(steps[1])[2] == "Craft")
+    assert(APR:CheckWaypointText() == "[Waypoint] - Gather")
+    steps[1].SelfFoundNote = false
+    assert(APR:GetStepNote(steps[1]) == nil and APR:CheckWaypointText() == "Travel - Waypoint")
+    assert(APR:AreConditionalFiltersMet(steps[1]), "Changing advice must keep the underlying action")
+    status = false
+    assert(APR:GetStepString(steps[1]) == "Descend" and steps[1].Note[1] == "Descend")
+    C_PlayerInfo = oldPlayerInfo
     steps[1].Note = nil
     assert(APR:CheckWaypointText() == "Travel - Waypoint", "Excluded notes cannot become a fallback")
     assert(steps[3].AllOf[2].OnlyInZones[1] == 99999 and APRData.player.route == 1, "Preview is read-only")

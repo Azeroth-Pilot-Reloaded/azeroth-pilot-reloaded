@@ -14,6 +14,8 @@ local function widget(parent)
         anchors = 0,
     }, {
         __index = function(_, key)
+            -- Older clients lack this optional setter. Tests can opt into the native behavior.
+            if key == "SetReadOnly" then return methods[key] end
             return methods[key]
                 or (
                     (
@@ -310,6 +312,7 @@ APR = {
     FindRaidIconUnitToken = noop,
     BuildRaidIconMacro = function() return "/target NPC" end,
     GetRouteActionUsability = function() return true end,
+    GetRouteItemCooldown = function() return "ready", 0, 0, 1 end,
 }
 function APR:NewModule() return {} end
 

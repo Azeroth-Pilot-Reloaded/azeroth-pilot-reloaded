@@ -46,6 +46,7 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
     steps = {
         {
             Note = { "OPTIONAL_BUY_MISSING_QUEST_SUPPLIES_AUCTION_HOUSE", "FIVE_QUESTS_14_VULTURE_GIZZARDS_11_BASILISK", "KEEP_IMPERFECT_DRAENETHYST_FRAGMENTS_FLAWLESS_DRAENETHYST" },
+            SelfFoundNote = { "FIVE_QUESTS_14_VULTURE_GIZZARDS_11_BASILISK", "KEEP_IMPERFECT_DRAENETHYST_FRAGMENTS_FLAWLESS_DRAENETHYST" },
             Coord = { x = 660.28, y = -8814.55 },
             OnlyInZones = { 1453 },
             SkipForLvl = 52,

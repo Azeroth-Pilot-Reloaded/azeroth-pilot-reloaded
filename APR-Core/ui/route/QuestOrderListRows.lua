@@ -885,18 +885,19 @@ function APR.questOrderList:CreateRouteRenderer(layout, activeRouteSteps, curren
                         colorByCompletion(false, currentStepIndex, rawIndex),
                         isCurrentStep
                     )
-                elseif step.Note then
+                elseif step.Note or step.SelfFoundNote then
+                    local note = APR:GetStepNote(step)
                     local previewText = nil
-                    if type(step.Note) == "table" then
-                        local firstMessage = APR:ResolveStepText(step.Note[1])
+                    if type(note) == "table" then
+                        local firstMessage = APR:ResolveStepText(note[1])
                         if firstMessage and firstMessage ~= "" then
                             previewText = firstMessage
-                            if #step.Note > 1 then
+                            if #note > 1 then
                                 previewText = previewText .. " ..."
                             end
                         end
                     else
-                        previewText = APR:ResolveStepText(step.Note)
+                        previewText = APR:ResolveStepText(note)
                     end
 
                     if previewText and previewText ~= "" then

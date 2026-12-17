@@ -674,6 +674,17 @@ function APR:HandleSkillTrainer(step)
     local rule = step.LearnSkill
     local npcID = CurrentNPC()
     if rule.npcID and npcID ~= rule.npcID then return end
+    if InCombatLockdown and InCombatLockdown() then return end
+    -- Check the open service even for an explicit NPC. An empty list at the
+    -- wrong trainer would otherwise complete an all-available lesson.
+    local types = Enum and Enum.TrainerType
+    if C_Trainer and C_Trainer.GetTrainerType and types and types.Pet then
+        local trainerType = C_Trainer.GetTrainerType()
+        if not APRSecret:CanAccessValue(trainerType) or type(trainerType) ~= "number" then return end
+        if (trainerType == types.Pet) ~= (rule.pet == true) then return end
+        -- Named spells can include professions. Bulk lessons are class or pet only.
+        if rule.allAvailable and not rule.pet and types.General and trainerType ~= types.General then return end
+    end
     if rule.allAvailable and not rule.npcID and self.NavigationData and self.NavigationData.CanTrainAt then
         local data = self.NavigationData
         local query = data:GetTrainingServiceQuery(nil, false, rule.pet)
@@ -681,10 +692,12 @@ function APR:HandleSkillTrainer(step)
         if not character or not data:CanTrainAt(npcID, query, character) then return end
     end
     if not GetNumTrainerServices or not GetTrainerServiceInfo or not BuyTrainerService then return end
-    if InCombatLockdown and InCombatLockdown() then return end
+    local count = GetNumTrainerServices()
+    if not APRSecret:CanAccessValue(count) or type(count) ~= "number" or count < 0 then return end
     local anyAvailable = false
-    for index = 1, GetNumTrainerServices() do
+    for index = 1, count do
         local name, rank, status = GetTrainerServiceInfo(index)
+        if not name or not status then return end
         local wanted = rule.allAvailable == true
         if rule.spellID then wanted = TrainerMatchesSpell(index, name, rank, rule.spellID) end
         for _, id in ipairs(rule.spellIDs or {}) do
@@ -692,7 +705,10 @@ function APR:HandleSkillTrainer(step)
         end
         if wanted and status == "available" then
             anyAvailable = true
-            if (GetTrainerServiceCost(index) or 0) <= GetMoney() then
+            local cost = GetTrainerServiceCost and GetTrainerServiceCost(index)
+            local money = GetMoney and GetMoney()
+            if APRSecret:CanAccessValue(cost) and APRSecret:CanAccessValue(money)
+                and type(cost) == "number" and type(money) == "number" and cost <= money then
                 BuyTrainerService(index)
                 break
             end

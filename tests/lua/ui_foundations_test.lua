@@ -81,6 +81,21 @@ assert(
     "The display preserves raw packet delimiters and literal markup without changing report data"
 )
 
+-- A newer client locks only the copy surface. Programmatic text changes must still resize it.
+function env.methods:SetReadOnly(value) self.readOnly = value end
+local copyScroll, copyEdit = APR.UI:CopyBox(window)
+assert(copyEdit.readOnly == true, "Reports use native read-only mode when available")
+copyScroll:SetSize(600, 200)
+copyEdit:SetText(string.rep("Long report\n", 200))
+copyEdit.scripts.OnTextChanged(copyEdit, false)
+assert(copyEdit:GetHeight() > copyScroll:GetHeight())
+copyEdit:SetText("Replacement")
+copyEdit.scripts.OnTextChanged(copyEdit, false)
+copyEdit:HighlightText()
+assert(copyEdit:GetHeight() == 200 and copyEdit:GetText() == "Replacement" and copyEdit.selection[2] == 11)
+local search = APR.UI:SearchBox(window, 250, "Search", function() end)
+assert(not search.readOnly, "A search field remains editable")
+
 env.setCombat(true)
 local deferred = APR.UI:Panel(window)
 assert(deferred:GetBackdrop() == nil)

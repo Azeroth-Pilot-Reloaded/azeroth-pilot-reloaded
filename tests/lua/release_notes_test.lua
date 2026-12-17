@@ -359,3 +359,16 @@ assert(not window.frame:IsShown(), "Migration displays the current release only 
 print(
     "Startup release notes: login/UI readiness, unread version persistence, reconnect, pet battle and appearance priority passed"
 )
+
+-- Clients with native read-only support still allow programmatic updates and selection.
+function env.methods:SetReadOnly(value) self.readOnly = value end
+local modern = APR.ReleaseNotesPanel:Create(UIParent)
+modern:Show("Notes")
+assert(modern.link.readOnly == true and not modern.link.scripts.OnTextChanged,
+    "A native read-only link needs no text restoration handler")
+assert(modern.link:GetText() == "https://github.com/example/apr/releases")
+modern.link:ClearFocus()
+modern.link.highlighted = false
+modern.copy.scripts.OnClick()
+assert(modern.link:HasFocus() and modern.link.highlighted, "A read-only URL can still be selected for copying")
+modern:Hide()

@@ -131,7 +131,7 @@ class RouteSchema:
         equipped_item = obj({"slot": SLOT, "itemID": ID, "invert": BOOL}, required=("slot",))
         self.condition_fields = {
             "Faction": enum(("Alliance", "Horde", "Neutral")),
-            "Hardcore": BOOL, "AlliedRace": BOOL,
+            "Hardcore": BOOL, "SelfFound": BOOL, "AlliedRace": BOOL,
             "SkipForPrimaryProfessions": ID,
             "Race": union(race, array(race, 1)),
             "Class": union(class_value, array(class_value, 1)),
@@ -216,6 +216,7 @@ class RouteSchema:
             "Dungeon": enum(DUNGEON_KEYS),
             "KillNPC": obj({"npcID": ID, "name": TEXT, "dungeonKey": enum(DUNGEON_KEYS)}, required=("npcID", "name")),
             "Name": TEXT, "Note": union(TEXT, array(TEXT, 1)), "PreviewImages": array(TEXT, 1),
+            "SelfFoundNote": union(TEXT, array(TEXT, 1), enum([False])),
             "FillerPreviewImages": mapping(ID, array(TEXT, 1)),
             "_index": ID, "_comment": TEXT, "Grind": level,
             "Coord": union(navigation_point, multi_coord), "Coords": multi_coord, "MapMarkers": array(xy, 1),
@@ -303,7 +304,7 @@ class RouteSchema:
             self.step(value, path)
             # Predicates select an instruction; they cannot advance or render
             # anything on their own. Keep raw field checks usable independently.
-            if not value.keys() - self.condition_fields.keys() - {"_index", "_comment"}:
+            if not value.keys() - self.condition_fields.keys() - {"_index", "_comment", "SelfFoundNote"}:
                 fail(path, "standalone step requires content beyond conditions and metadata")
 
         steps = array(declared_step)

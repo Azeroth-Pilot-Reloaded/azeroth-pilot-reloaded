@@ -565,6 +565,7 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
             IsQuestUncompleted = 1203,
             ItemCount = { itemID = 3853, count = 1, operator = "<" },
             OnlyInZones = { 1454 },
+            SelfFound = false,
             Zone = 1454,
         },
         {

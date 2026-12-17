@@ -3494,6 +3494,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         {
             BuyMerchant = { { isSupply = true, quantity = 1, itemID = 2027, questID = 840 } },
             Note = { "CHECK_AUCTION_HOUSE_GEAR_UPGRADE" },
+            SelfFoundNote = false,
             Coord = { x = 286.53, y = 1616.21 },
             RaidIcon = { { npcID = 4557 } },
             Class = "ROGUE",
@@ -3509,6 +3510,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
             BuyMerchant = { { isSupply = true, quantity = 1, itemID = 2027, questID = 840 } },
             Fillers = { [1886] = { 1 } },
             Note = { "CHECK_AUCTION_HOUSE_GEAR_UPGRADE" },
+            SelfFoundNote = false,
             Coord = { x = 286.53, y = 1616.21 },
             RaidIcon = { { npcID = 4557, questID = 1886, objectiveIndex = 1 } },
             Class = "ROGUE",
@@ -3523,6 +3525,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         {
             BuyMerchant = { { isSupply = true, quantity = 1, itemID = 2027, questID = 840 } },
             Note = { "CHECK_AUCTION_HOUSE_GEAR_UPGRADE" },
+            SelfFoundNote = false,
             Coord = { x = 286.53, y = 1616.21 },
             RaidIcon = { { npcID = 4557 } },
             Class = "ROGUE",
@@ -4286,6 +4289,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         {
             BuyMerchant = { { isSupply = true, itemID = 5208, quantity = 1 } },
             Note = { "CHECK_AUCTION_HOUSE_GEAR_UPGRADE" },
+            SelfFoundNote = false,
             Coord = { x = 206.04, y = 1705.57 },
             RaidIcon = { { npcID = 5754 } },
             Class = { "MAGE", "PRIEST", "WARLOCK" },

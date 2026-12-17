@@ -3047,6 +3047,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         {
             Note = { "CHEAPER_BUY_GREEN_WEAPON_AUCTION_HOUSE" },
             Class = { "SHAMAN", "WARRIOR" },
+            SelfFound = false,
             _index = 287,
         },
         {

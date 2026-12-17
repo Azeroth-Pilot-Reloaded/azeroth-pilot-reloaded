@@ -466,6 +466,7 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands"] = {
         {
             LootItems = { { quantity = 4, itemID = 2455, questID = 1073 }, { quantity = 2, itemID = 2458, questID = 1073 } },
             Note = { "BUY_ITEMS_AUCTION_HOUSE" },
+            SelfFoundNote = { "ALCHEMY" },
             Coord = { x = -910.77, y = -4957.87 },
             IsQuestOnQuest = 1072,
             Zone = 1455,
@@ -4107,6 +4108,7 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hunter"] = {
         {
             LootItems = { { quantity = 4, itemID = 2455, questID = 1073 }, { quantity = 2, itemID = 2458, questID = 1073 } },
             Note = { "BUY_AUCTION_HOUSE_TRADE_PLAYERS_CRAFT_ALCHEMY" },
+            SelfFoundNote = { "ALCHEMY" },
             Coord = { x = -910.77, y = -4957.87 },
             HasSpell = 2259,
             IsQuestOnQuest = 1072,

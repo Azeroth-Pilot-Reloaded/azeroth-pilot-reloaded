@@ -2116,12 +2116,14 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
         {
             Qpart = { [94974] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_KEY_MATERIALS_AUCTION_HOUSE" },
+            SelfFoundNote = { "FOREVER_RIVERGLADES_KEY_MATERIALS_PREPARATION" },
             IsQuestOnQuest = 94974,
             _index = 78,
         },
         {
             Qpart = { [94974] = { 2 } },
             Note = { "FOREVER_RIVERGLADES_KEY_MATERIALS_AUCTION_HOUSE" },
+            SelfFoundNote = { "FOREVER_RIVERGLADES_KEY_MATERIALS_PREPARATION" },
             IsQuestOnQuest = 94974,
             _index = 79,
         },

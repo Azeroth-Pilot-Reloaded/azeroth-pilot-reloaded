@@ -374,6 +374,7 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
             IsQuestUncompleted = 192,
             ItemCount = { itemID = 10592, count = 3, operator = "<" },
             OnlyInZones = { 1454 },
+            SelfFound = false,
             Zone = 1454,
             _index = 32,
         },
@@ -616,6 +617,7 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-First-Visit"] = {
         {
             LootItems = { { quantity = 8, itemID = 3357, questID = 1712, includeBank = false } },
             Note = { "BUY_ITEMS_AUCTION_HOUSE", "JUNGLE_REMEDY_USED_DISPELL_LONG_LASTING_POISON", "COLLECT_MUCH_CONSUMABLE_WANT", "JUNGLE_FIGHTERS_MEDICINE_MEN_SHARE_SPAWNS_KILL" },
+            SelfFoundNote = { "JUNGLE_REMEDY_USED_DISPELL_LONG_LASTING_POISON", "COLLECT_MUCH_CONSUMABLE_WANT", "JUNGLE_FIGHTERS_MEDICINE_MEN_SHARE_SPAWNS_KILL" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 44.76, 11.21),
             Range = 30,
             RaidIcon = { { npcID = 940 } },

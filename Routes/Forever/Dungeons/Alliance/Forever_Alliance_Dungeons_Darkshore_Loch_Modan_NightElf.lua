@@ -277,6 +277,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
                 "LEVEL_HERBALISM_15_ABLE_HERB_EARTHROOT_IMPORTANT",
                 "RATHER_PURCHASE_5_EARTHROOT_AUCTION_HOUSE_LATER",
             },
+            SelfFoundNote = { "LEVEL_HERBALISM_15_ABLE_HERB_EARTHROOT_IMPORTANT" },
             Class = "DRUID",
             _index = 19,
         },
@@ -2380,6 +2381,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
                 "QUICKLY_ANOTHER_PLAYER_PURCHASE",
                 "NOT_WISH_RATHER_TRY_BUY_CHEAPER_BETTER",
             },
+            SelfFoundNote = { "CANNOT_AFFORD_GRIND_MONEY_NEARBY_TUNNEL_RATS", "QUICKLY_ANOTHER_PLAYER_PURCHASE" },
             Coord = { x = -3176.16, y = -4669.34 },
             AllOf = {
                 { ItemCount = { operator = "<", count = 1, itemID = 4778 } },

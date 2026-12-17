@@ -188,7 +188,9 @@ local function fixture(interface)
         local retained = self.retainedArrow
         if retained and (not retained.context or APR:IsStepContextCurrent(retained.context)) then return retained end
     end
+    dofile("APR-Core/utils/PlayerUtils.lua")
     dofile("APR-Core/features/navigation/NavigationAdapter.lua")
+    dofile("APR-Core/data/models/Enums.lua")
     t.integration = {}
     function t.integration:Refresh() APR.NavigationAdapter:RefreshWaypoints() end
     function t.integration:Release(suppress) APR.NavigationData:ReleaseWaypoints(suppress) end

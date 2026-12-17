@@ -195,6 +195,7 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
             IsQuestUncompleted = 5386,
             ItemCount = { count = 10, itemID = 13545, operator = "<" },
             OnlyInZones = { 1456 },
+            SelfFound = false,
             Zone = 1456,
             _index = 17,
         },

@@ -7,6 +7,7 @@ APR = { stepHandlers = {}, PlayerID = "p", ActiveRoute = "r", settings = { profi
 APRData = { p = { r = 1 } }
 dofile("APR-Core/utils/SecretUtils.lua")
 APRSecret:Attach(APR)
+dofile("APR-Core/utils/PlayerUtils.lua")
 function APR:CaptureStepContext() return token end
 function APR:IsStepContextCurrent(value) return value == token end
 function APR:GetCurrentStepToken() return token end
@@ -66,7 +67,29 @@ assert(completed == 4 and APR.cooldownSkipTimer)
 hidden = false
 APR.cooldownSkipTimer.callback()
 assert(completed == 5, "A live rule resumes when its timing becomes public")
+
+-- A known active cooldown can have unknown timing. Only a public elapsed-time
+-- sample can consume the once-only branch, including with a modified rate.
+local itemStep = { SkipIfCooldown = { { itemID = 23, operator = "<", seconds = 15, once = true } } }
+local item = { startTime = now, duration = 30, modRate = 2, isActive = true, isEnabled = true }
+C_Spell.GetItemCooldown = function(id) assert(id == 23) return item end
+C_Item.GetItemCooldown = function() error("A hidden or suspended timer cannot fall through to a legacy API") end
+for _, secret in ipairs({ item, now, 30, 2 }) do
+    hidden = secret
+    assert(not handler(itemStep) and not APR.cooldownSkipEvaluated[1] and completed == 5)
+end
+hidden = nil
 canaccesstable, canaccessvalue = nil, nil
+item.isActive, item.isEnabled = false, false
+assert(not handler(itemStep) and not APR.cooldownSkipEvaluated[1], "An item on hold has no usable timer")
+item.isActive, item.isEnabled = true, true
+assert(not handler(itemStep) and APR.cooldownSkipEvaluated[1], "Equality does not pass a strict threshold")
+now = now + 1
+assert(not handler(itemStep) and completed == 5, "A consumed rule must not change after entry")
+token = token + 1
+assert(handler(itemStep) and completed == 6, "Fourteen seconds remain on a double-speed cooldown")
+item.isActive, item.startTime, item.duration = false, 0, 0
+assert(handler(itemStep) and completed == 7, "An explicitly ready item passes the threshold")
 
 local level = 59
 function UnitLevel() return level end

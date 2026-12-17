@@ -1324,6 +1324,7 @@ APR.RouteQuestStepList["Forever-Alliance-Burning-Steppes"] = {
         },
         {
             Note = { "OPTIONAL_BUY_MISSING_QUEST_SUPPLIES_AUCTION_HOUSE", "QUEST_6026_2_THORIUM_BARS_12359_1", "AVAILABLE_PHASE_30_ITEMS_22529_22526_22525" },
+            SelfFoundNote = { "QUEST_6026_2_THORIUM_BARS_12359_1", "AVAILABLE_PHASE_30_ITEMS_22529_22526_22525" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 25.8, 75.5),
             Zone = 1455,
             _index = 148,

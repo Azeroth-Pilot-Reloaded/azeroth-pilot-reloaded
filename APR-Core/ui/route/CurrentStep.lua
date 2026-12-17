@@ -342,8 +342,8 @@ nearestButton:SetScript("OnEnter", --[[APR_DIAG]]APRTrace("APR-Core/ui/route/Cur
     GameTooltip:Show()
 end--[[APR_DIAG]])--[[/APR_DIAG]])
 nearestButton:SetScript("OnLeave", --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:334:callback#26", --[[/APR_DIAG]]function() APR:HideGameTooltip() end--[[APR_DIAG]])--[[/APR_DIAG]])
-if APR.Gamepad and APR.Gamepad.PrepareButton then
-    APR.Gamepad:PrepareButton(nearestButton, APR.Services and APR.Services:GetText("FIND_NEAREST") or L["FIND_NEAREST"])
+if APR.Gamepad and APR.Gamepad.PrepareButton and APR.Services then
+    APR.Gamepad:PrepareButton(nearestButton, APR.Services:GetText("FIND_NEAREST"))
 end
 nearestButton:Hide()
 APR.currentStep.nearestButton = nearestButton
@@ -1500,23 +1500,9 @@ local function UpdateSpellButtonCooldown(IconButton)
 end--[[APR_DIAG]]; UpdateSpellButtonCooldown = APRTrace("APR-Core/ui/route/CurrentStep.lua:1443:UpdateSpellButtonCooldown#81", UpdateSpellButtonCooldown)--[[/APR_DIAG]]
 
 local function UpdateItemButtonCooldown(IconButton)
-    local itemID = tonumber(IconButton.itemID)
-    local startTime, duration, enabled
-    if itemID and C_Item and C_Item.GetItemCooldown then
-        startTime, duration, enabled = C_Item.GetItemCooldown(itemID)
-    elseif itemID and C_Container and C_Container.GetItemCooldown then
-        startTime, duration, enabled = C_Container.GetItemCooldown(itemID)
-    end
-
-    local cooldownEnabled = enabled == true or enabled == 1
-    if
-        cooldownEnabled
-        and type(startTime) == "number"
-        and startTime > 0
-        and type(duration) == "number"
-        and duration > 0
-    then
-        IconButton.cooldown:SetCooldown(startTime, duration)
+    local state, startTime, duration, rate = APR:GetRouteItemCooldown(IconButton.itemID)
+    if state == "cooldown" and startTime then
+        IconButton.cooldown:SetCooldown(startTime, duration, rate)
         IconButton.cooldown:Show()
     else
         ClearStepButtonCooldown(IconButton)

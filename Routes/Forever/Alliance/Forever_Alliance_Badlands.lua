@@ -226,6 +226,7 @@ APR.RouteQuestStepList["Forever-Alliance-Badlands"] = {
         },
         {
             Note = { "OPTIONAL_BUY_MISSING_QUEST_SUPPLIES_AUCTION_HOUSE", "9_BLUE_PEARLS_1_FROST_OIL_GYROCHRONATOM" },
+            SelfFoundNote = { "9_BLUE_PEARLS_1_FROST_OIL_GYROCHRONATOM" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 24.2, 74.6),
             Zone = 1455,
             _index = 22,

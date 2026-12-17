@@ -218,9 +218,19 @@ function APR:RenderCurrentStep()
             end
         end
 
-        if showStepDetails and step.Note then
+        local stepNote = showStepDetails and (step.Note or step.SelfFoundNote) and APR:GetStepNote(step)
+        if stepNote then
             ActionTextScope("primary")
-            local noteLines = APR:ResolveStepTextList(step.Note)
+            -- Profession notes combine harvesting locations, quantities and optional purchases.
+            -- Retain the full instructions and clarify the restriction beside the materials.
+            local guide = APR.RouteQuestStepList[APR.ActiveRoute]
+            if (step.LootItems or step.SkillGoal) and step.SelfFoundNote == nil
+                and guide and APR.CATEGORIES and APR.CATEGORIES.Professions
+                and guide.category == APR.CATEGORIES.Professions and guide.expansion == APR.EXPANSIONS.Forever
+                and ERR_PLAYER_IS_SELF_FOUND_CANNOT_USE_AUCTION_HOUSE and APR:IsSelfFoundCharacter() == true then
+                APR.currentStep:AddExtraLineText("SELF_FOUND", ERR_PLAYER_IS_SELF_FOUND_CANNOT_USE_AUCTION_HOUSE, nil, false)
+            end
+            local noteLines = APR:ResolveStepTextList(stepNote)
             for index, note in ipairs(noteLines) do
                 APR.currentStep:AddExtraLineText("NOTE_" .. tostring(index), note.text, note.color, false)
             end

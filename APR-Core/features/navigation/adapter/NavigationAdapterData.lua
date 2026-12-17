@@ -7,16 +7,10 @@ local APRPCall = APRInstrumentation and APRInstrumentation.PCall or pcall
 
 local Adapter = APR.NavigationAdapter
 local Shared = APR.NavigationAdapter._helpers
-local Call = Shared.Call
 local Lib = Shared.Lib
 local environment = Shared.environment
 
--- Capture the interface version before conversion. Passing select's results
--- directly would also pass later build fields as tonumber's base argument.
-local _, _, _, interfaceVersion = Call(GetBuildInfo)
-local interface = tonumber(interfaceVersion) or 0
-local profile = interface >= 16000 and interface < 17000 and "forever"
-    or (interface >= 100000 and "retail" or "unsupported")
+local profile = APR:GetGameVersion({ Forever = "forever", Retail = "retail", Classic = "unsupported" })
 local Data = Lib:New({
     profile = profile,
     environment = environment,

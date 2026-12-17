@@ -338,6 +338,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-First-Visit"] = {
         {
             Qpart = { [203] = { 1 }, [204] = { 1 } },
             Note = { "KURZEN_MEDICINE_MEN_DROP_LIFEROOT_SAVE_WHIRLWIND", "HOLD_GREEN_HILLS_STRANGLETHORN_PAGES_FIND_TRADE" },
+            SelfFoundNote = { "KURZEN_MEDICINE_MEN_DROP_LIFEROOT_SAVE_WHIRLWIND", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27" },
             Coord = { x = -646.26, y = -11604.8 },
             Range = 30,
             RaidIcon = { { npcID = 940, questID = 204, objectiveIndex = 1 }, { npcID = 937, questID = 203, objectiveIndex = 1 } },
@@ -348,6 +349,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-First-Visit"] = {
         {
             Qpart = { [203] = { 1 }, [204] = { 1 } },
             Note = { "HOLD_GREEN_HILLS_STRANGLETHORN_PAGES_FIND_TRADE" },
+            SelfFoundNote = { "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27" },
             Coord = { x = -646.26, y = -11604.8 },
             Range = 30,
             RaidIcon = { { npcID = 940, questID = 204, objectiveIndex = 1 }, { npcID = 937, questID = 203, objectiveIndex = 1 } },
@@ -925,6 +927,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-First-Visit"] = {
             Range = 5,
             Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARRIOR" },
             ItemCount = { count = 1, itemID = 5996, operator = "<" },
+            SelfFound = false,
             Zone = 1453,
             _index = 114,
         },
@@ -1639,6 +1642,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Second-Visit"] = {
         {
             Qpart = { [1712] = { 1 } },
             Note = { "BUY_ITEMS_AUCTION_HOUSE", "PLANNING_RUNNING_SCARLET_MONASTERY_BONEBITER_SKIP_STEP" },
+            SelfFoundNote = { "PLANNING_RUNNING_SCARLET_MONASTERY_BONEBITER_SKIP_STEP" },
             Coord = { x = -618.82, y = -11577.15 },
             Range = 30,
             RaidIcon = { { npcID = 940, questID = 1712, objectiveIndex = 1 } },
@@ -1850,6 +1854,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Second-Visit"] = {
         {
             Waypoint = 195,
             Note = { "BUY_ITEMS_AUCTION_HOUSE", "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
+            SelfFoundNote = { "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
             Coord = { x = 631.9, y = -12406.71 },
             Range = 20,
             ClassNot = { "DRUID", "HUNTER", "WARLOCK" },
@@ -1859,6 +1864,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Second-Visit"] = {
         {
             Waypoint = 195,
             Note = { "BUY_ITEMS_AUCTION_HOUSE", "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
+            SelfFoundNote = { "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
             Coord = { x = 459.61, y = -12410.97 },
             Range = 20,
             ClassNot = { "DRUID", "HUNTER", "WARLOCK" },
@@ -1868,6 +1874,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Second-Visit"] = {
         {
             Waypoint = 195,
             Note = { "BUY_ITEMS_AUCTION_HOUSE", "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
+            SelfFoundNote = { "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
             Coord = { x = 600.0, y = -12194.0 },
             Range = 20,
             ClassNot = { "DRUID", "HUNTER", "WARLOCK" },
@@ -1877,6 +1884,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Second-Visit"] = {
         {
             LootItems = { { itemID = 4611, quantity = 9, questID = 705 } },
             Note = { "BUY_ITEMS_AUCTION_HOUSE", "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
+            SelfFoundNote = { "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
             Coord = { x = 465.99, y = -12198.26 },
             Button = { ["705"] = 5996 },
             ClassNot = { "DRUID", "HUNTER", "WARLOCK" },
@@ -1887,6 +1895,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Second-Visit"] = {
             Waypoint = 195,
             Fillers = { [1107] = { 1 } },
             Note = { "BUY_ITEMS_AUCTION_HOUSE", "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
+            SelfFoundNote = { "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
             Coord = { x = 631.9, y = -12406.71 },
             Range = 20,
             Button = { ["1107-1"] = 5996 },
@@ -1898,6 +1907,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Second-Visit"] = {
             BuyMerchant = { { isSupply = true, itemID = 3030, quantity = 2600, targetStock = true, optional = true, conditions = { MinLevel = 25, AnyOf = { { EquippedItemStat = { slot = 18, stat = "SUBCLASS", value = 2, operator = "==" } }, { EquippedItemStat = { slot = 18, stat = "SUBCLASS", value = 18, operator = "==" } } }, EquippedItemStat = { slot = 0, stat = "LEVEL", value = 30, operator = "<=", allowMissing = true } } }, { isSupply = true, itemID = 3033, quantity = 2600, targetStock = true, optional = true, conditions = { MinLevel = 25, EquippedItemStat = { slot = 18, stat = "SUBCLASS", value = 3, operator = "==" }, AllOf = { { EquippedItemStat = { slot = 0, stat = "LEVEL", value = 30, operator = "<=", allowMissing = true } } } } } },
             Fillers = { [1107] = { 1 } },
             Note = { "BUY_ITEMS_AUCTION_HOUSE", "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
+            SelfFoundNote = { "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
             Coord = { x = 459.61, y = -12410.97 },
             Range = 20,
             Button = { ["1107-1"] = 5996 },
@@ -1909,6 +1919,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Second-Visit"] = {
             Waypoint = 195,
             Fillers = { [1107] = { 1 } },
             Note = { "BUY_ITEMS_AUCTION_HOUSE", "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
+            SelfFoundNote = { "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
             Coord = { x = 600.0, y = -12194.0 },
             Range = 20,
             Button = { ["1107-1"] = 5996 },
@@ -1920,6 +1931,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Second-Visit"] = {
             LootItems = { { itemID = 4611, quantity = 9, questID = 705 } },
             Fillers = { [1107] = { 1 } },
             Note = { "BUY_ITEMS_AUCTION_HOUSE", "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
+            SelfFoundNote = { "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
             Coord = { x = 465.99, y = -12198.26 },
             Button = { ["705"] = 5996 },
             Class = "HUNTER",
@@ -1953,6 +1965,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Second-Visit"] = {
         {
             LootItems = { { itemID = 4611, quantity = 9, questID = 705 } },
             Note = { "BUY_ITEMS_AUCTION_HOUSE" },
+            SelfFoundNote = { "LOOT" },
             Coord = { x = 465.99, y = -12198.26 },
             Button = { ["705"] = 5996 },
             Class = { "DRUID", "WARLOCK" },
@@ -2558,6 +2571,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Swamp-of-Sorrows"] =
         {
             Waypoint = 1116,
             Note = { "CHECK_BANK_MISSING_GREEN_HILLS_STRANGLETHORN_PAGES", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27", "BANKDEPOSIT" },
+            SelfFoundNote = { "BANK", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27", "BANKDEPOSIT" },
             Coord = { x = 613.93, y = -8933.64 },
             Range = 5,
             Zone = 1453,
@@ -2566,6 +2580,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Swamp-of-Sorrows"] =
         {
             Waypoint = 1116,
             Note = { "CHECK_BANK_MISSING_GREEN_HILLS_STRANGLETHORN_PAGES", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27", "BANKDEPOSIT" },
+            SelfFoundNote = { "BANK", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27", "BANKDEPOSIT" },
             Coord = { x = 660.28, y = -8814.55 },
             Range = 5,
             Zone = 1453,
@@ -3241,6 +3256,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Swamp-of-Sorrows"] =
         {
             Waypoint = 606,
             Note = { "BUY_GREEN_HILLS_STRANGLETHORN_PAGES_MISSING", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27", "SKIP_REQUIRED_SUPPLIES_MISSING" },
+            SelfFoundNote = { "BANK", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27", "SKIP_REQUIRED_SUPPLIES_MISSING" },
             Coord = { x = 524.19, y = -14416.72 },
             Range = 5,
             Zone = 1434,
@@ -4464,6 +4480,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Third-Visit"] = {
             Coord = { x = 660.28, y = -8814.55 },
             Range = 5,
             ItemCount = { count = 15, itemID = 4306, operator = "<" },
+            SelfFound = false,
             Zone = 1453,
             _index = 58,
         },

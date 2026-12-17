@@ -48,6 +48,8 @@ class ProgressionAuditTests(unittest.TestCase):
             1: {"Faction": "Alliance"}, 2: {"MinLevel": 4}}}))
 
     def test_class_alias_race_and_quest_logic(self):
+        self.assertEqual("unsatisfiable", self.status({"SelfFound": True, "AllOf": {1: {"SelfFound": False}}}))
+        self.assertEqual("satisfiable", self.status({"Hardcore": True, "SelfFound": False}))
         self.assertEqual("satisfiable", self.status({"Class": "WARRIOR", "AllOf": {1: {"Class": 1}}}))
         self.assertEqual("unsatisfiable", self.status({"Class": 1, "ClassNot": "WARRIOR"}))
         self.assertEqual("unsatisfiable", self.status({"Race": "Human", "AllOf": {1: {"Race": "Orc"}}}))

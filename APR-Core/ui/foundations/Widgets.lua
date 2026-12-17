@@ -948,6 +948,7 @@ end--[[APR_DIAG]]; UI.Scroll = APRTrace("APR-Core/ui/foundations/Widgets.lua:6:U
 function UI:CopyBox(parent)
     local scroll = self:Scroll(parent)
     local edit = CreateFrame("EditBox", nil, scroll)
+    if edit.SetReadOnly then edit:SetReadOnly(true) end
     edit:SetMultiLine(true)
     edit:EnableMouse(true)
     edit:SetAutoFocus(false)

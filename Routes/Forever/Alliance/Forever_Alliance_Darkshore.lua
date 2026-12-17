@@ -358,6 +358,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Note = { "LEVEL_HERBALISM_15_ABLE_HERB_EARTHROOT_IMPORTANT", "RATHER_PURCHASE_5_EARTHROOT_AUCTION_HOUSE_LATER" },
             Fillers = { [2178] = { 1 }, [983] = { 1 } },
+            SelfFoundNote = { "LEVEL_HERBALISM_15_ABLE_HERB_EARTHROOT_IMPORTANT" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 36.371, 50.92),
             Class = "DRUID",
             IsQuestUncompleted = 983,
@@ -2574,6 +2575,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
             BuyMerchant = { { isSupply = true, quantity = 1, itemID = 4778, questID = 307, targetStock = true, optional = true } },
             Fillers = { [963] = { 1 }, [958] = { 1 }, [418] = { 1 }, [416] = { 1 } },
             Note = { "NOT_WISH_RATHER_TRY_BUY_CHEAPER_BETTER" },
+            SelfFoundNote = false,
             Coord = { x = -3176.16, y = -4669.34 },
             AllOf = { { ItemCount = { itemID = 4778, count = 1, operator = "<" } } },
             Class = "WARRIOR",
@@ -2587,6 +2589,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
             BuyMerchant = { { isSupply = true, quantity = 1, itemID = 4777, questID = 307, targetStock = true, optional = true } },
             Fillers = { [963] = { 1 }, [958] = { 1 }, [418] = { 1 }, [416] = { 1 } },
             Note = { "NOT_WISH_RATHER_TRY_BUY_CHEAPER_BETTER" },
+            SelfFoundNote = false,
             Coord = { x = -3176.16, y = -4669.34 },
             AllOf = { { ItemCount = { operator = "<", count = 1, itemID = 4778 } } },
             Class = "WARRIOR",

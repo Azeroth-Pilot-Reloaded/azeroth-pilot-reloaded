@@ -385,6 +385,7 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
             ItemCount = { count = 1, itemID = 14256, operator = "<" },
             OnlyInZones = { 1454 },
             Race = { "Orc", "Scourge", "Troll" },
+            SelfFound = false,
             Zone = 1454,
             _index = 36,
         },

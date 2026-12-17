@@ -120,6 +120,7 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         {
             BuyMerchant = { { isSupply = true, itemID = 2526, quantity = 1 } },
             Note = { "CHECK_AUCTION_HOUSE_GEAR_UPGRADE" },
+            SelfFoundNote = false,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 53, 56.63),
             Range = 5,
             RaidIcon = { { npcID = 3021 } },

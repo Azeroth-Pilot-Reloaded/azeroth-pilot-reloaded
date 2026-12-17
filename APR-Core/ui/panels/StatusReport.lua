@@ -51,9 +51,11 @@ function APR:getStatusReportInfos()
     local currentStep = GetCurrentStepInfo()
     local continentID = self:GetContinent()
     local continent = continentID and self:GetMapInfoCached(continentID)
+    local version = GetBuildInfo and GetBuildInfo() or UNKNOWN
+    if self.nativeGameType then version = version .. " (" .. self.nativeGameType .. ")" end
     local infoTable = {
         aprVersion = { L["UI_STATUS_ADDON_VERSION"], APR.version or UNKNOWN },
-        wowVersion = { L["UI_STATUS_CLIENT_VERSION"], select(1, GetBuildInfo()) },
+        wowVersion = { L["UI_STATUS_CLIENT_VERSION"], version },
         clientLanguage = { LANGUAGE, GetLocale() },
         currentTime = { L["UI_STATUS_DATE"], date() },
         serverType = { L["UI_STATUS_SERVER_TYPE"], GetCVar("portal") or UNKNOWN },

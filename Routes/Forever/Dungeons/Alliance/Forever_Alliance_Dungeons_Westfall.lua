@@ -1381,6 +1381,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Westfall"] = {
         {
             Waypoint = 399,
             Note = { "BUY_SCIMITAR_SOMETHING_BETTER_AUCTION_HOUSE_EQUIP" },
+            SelfFoundNote = { "MERCHANT", "INVTYPE_WEAPONOFFHAND" },
             Coord = { x = 609.63, y = -8787.71 },
             Range = 5,
             RaidIcon = { { npcID = 1287 } },
@@ -1595,6 +1596,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Westfall"] = {
                 "NOT_WANT_CANNOT_SKIP_STEP",
                 "BUY_COOKING_MEAT_AUCTION_HOUSE",
             },
+            SelfFoundNote = { "COOKING_SKILL_10_TURN_DARKSHORE_STRIDER_MEAT", "NOT_WANT_CANNOT_SKIP_STEP", "KEEP_BOAR_MEAT_COOKING" },
             Coord = { x = 660.28, y = -8814.55 },
             AnyOf = {
                 {

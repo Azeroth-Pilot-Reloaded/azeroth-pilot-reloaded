@@ -2218,6 +2218,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         {
             Waypoint = 79974,
             Note = { "LEVEL_UP_FIRST_AID_225_POSSIBLE_HEAD", "BUY_MAGEWEAVE_CLOTH_AUCTION_HOUSE_REQUIRED" },
+            SelfFoundNote = { "LEVEL_UP_FIRST_AID_225_POSSIBLE_HEAD" },
             Coord = { x = -917.5727, y = -4967.5826 },
             Range = 5,
             Skill = { skill = "firstaid", rank = 225, operator = "<" },
@@ -2227,6 +2228,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         {
             Waypoint = 79974,
             Note = { "LEVEL_UP_FIRST_AID_225_POSSIBLE_HEAD", "BUY_MAGEWEAVE_CLOTH_AUCTION_HOUSE_REQUIRED" },
+            SelfFoundNote = { "LEVEL_UP_FIRST_AID_225_POSSIBLE_HEAD" },
             Coord = { x = -904.9227, y = -4962.8342 },
             Range = 5,
             Skill = { skill = "firstaid", rank = 225, operator = "<" },
@@ -2236,6 +2238,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Riverglades"] = {
         {
             Waypoint = 79974,
             Note = { "LEVEL_UP_FIRST_AID_225_POSSIBLE_HEAD", "BUY_MAGEWEAVE_CLOTH_AUCTION_HOUSE_REQUIRED" },
+            SelfFoundNote = { "LEVEL_UP_FIRST_AID_225_POSSIBLE_HEAD" },
             Coord = { x = -901.7602, y = -4948.0612 },
             Range = 5,
             Skill = { skill = "firstaid", rank = 225, operator = "<" },

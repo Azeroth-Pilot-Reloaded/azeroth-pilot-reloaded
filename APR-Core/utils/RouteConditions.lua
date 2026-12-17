@@ -110,6 +110,8 @@ function APR:GetPrimaryProfessionCount()
     return count
 end--[[APR_DIAG]]; APR.GetPrimaryProfessionCount = APRTrace("APR-Core/utils/RouteConditions.lua:99:APR:GetPrimaryProfessionCount#3", APR.GetPrimaryProfessionCount)--[[/APR_DIAG]]
 
+local SELF_FOUND_CONDITION = { "SelfFound" }
+
 -- Nested conditions use the full predicate set, exactly like top-level step filters.
 function APR:MeetsExtendedRouteConditions(conditions, levelPolicy)
     local allOf = conditions.AllOf
@@ -121,7 +123,13 @@ function APR:MeetsExtendedRouteConditions(conditions, levelPolicy)
     -- A negation cannot safely erase level predicates before inverting them.
     -- Keep its authored levels strict even for manually selected leveling routes.
     local negatedPolicy = levelPolicy ~= "route-all-levels" and levelPolicy or nil
-    if conditions.Not and self:AreConditionalFiltersMet(conditions.Not, negatedPolicy) then return false end
+    if conditions.Not then
+        -- Unknown status must not authorize a trade-only branch through negation.
+        if self:StepUsesAnyOption(conditions.Not, SELF_FOUND_CONDITION) and self:IsSelfFoundCharacter() == nil then
+            return false
+        end
+        if self:AreConditionalFiltersMet(conditions.Not, negatedPolicy) then return false end
+    end
 
     local skill = conditions.Skill
     if skill and not self:CompareRouteNumber(self:GetRouteSkill(skill), skill.operator or ">=", skill.rank or 1) then

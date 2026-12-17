@@ -345,6 +345,7 @@ APR.RouteQuestStepList["Forever-Alliance-Western-Plaguelands"] = {
             Range = 5,
             IsQuestUncompleted = 4244,
             ItemCount = { count = 1, itemID = 10561, operator = "<" },
+            SelfFound = false,
             Zone = 1455,
             _index = 36,
         },

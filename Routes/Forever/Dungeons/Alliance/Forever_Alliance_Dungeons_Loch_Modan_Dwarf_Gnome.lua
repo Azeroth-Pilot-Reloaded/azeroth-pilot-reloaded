@@ -805,6 +805,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Dwarf-Gnome"] = {
                 "QUICKLY_ANOTHER_PLAYER_PURCHASE",
                 "NOT_WISH_RATHER_TRY_BUY_CHEAPER_BETTER",
             },
+            SelfFoundNote = { "CANNOT_AFFORD_GRIND_MONEY_NEARBY_TUNNEL_RATS", "QUICKLY_ANOTHER_PLAYER_PURCHASE" },
             Coord = { x = -3176.16, y = -4669.34 },
             AnyOf = {
                 {

@@ -4415,6 +4415,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             BuyMerchant = { { isSupply = true, quantity = 1, itemID = 1198, questID = 371 } },
             Note = { "CHECK_AUCTION_HOUSE_GEAR_UPGRADE" },
+            SelfFoundNote = false,
             Coord = { x = 133.71, y = 1561.73 },
             RaidIcon = { { npcID = 4569 } },
             Class = "WARRIOR",
@@ -4428,6 +4429,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             BuyMerchant = { { isSupply = true, quantity = 1, itemID = 851, questID = 371 } },
             Note = { "CHECK_AUCTION_HOUSE_GEAR_UPGRADE" },
+            SelfFoundNote = false,
             Coord = { x = 133.71, y = 1561.73 },
             RaidIcon = { { npcID = 4569 } },
             Class = "ROGUE",
@@ -6006,6 +6008,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             BuyMerchant = { { isSupply = true, quantity = 1, itemID = 851, questID = 372 } },
             Note = { "CHECK_AUCTION_HOUSE_GEAR_UPGRADE" },
+            SelfFoundNote = false,
             Coord = { x = 133.71, y = 1561.73 },
             RaidIcon = { { npcID = 4569 } },
             Class = "ROGUE",
@@ -6020,6 +6023,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             BuyMerchant = { { isSupply = true, quantity = 1, itemID = 1198, questID = 372 } },
             Note = { "CHECK_AUCTION_HOUSE_GEAR_UPGRADE" },
+            SelfFoundNote = false,
             Coord = { x = 133.71, y = 1561.73 },
             RaidIcon = { { npcID = 4569 } },
             Class = "WARRIOR",
@@ -6034,6 +6038,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Note = { "OPTIONAL_BUY_MISSING_QUEST_SUPPLIES_AUCTION_HOUSE" },
             Coord = { x = 224.3, y = 1648.2 },
             ItemCount = { count = 3, itemID = 730, operator = "<" },
+            SelfFound = false,
             Zone = 1458,
             _index = 686,
         },
@@ -6150,6 +6155,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             Class = "PRIEST",
             EquippedItemStat = { { allowMissing = true, slot = 18, value = 7, precision = 1, stat = "QUALITY", operator = "<" }, { allowMissing = true, slot = 18, value = 11.3, precision = 1, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = "<" } },
             ItemCount = { count = 1, itemID = 11287, operator = "<" },
+            SelfFound = false,
             Zone = 1458,
             _index = 699,
         },
@@ -7543,6 +7549,7 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
         {
             BuyMerchant = { { isSupply = true, itemID = 851, quantity = 1 } },
             Note = { "CHECK_AUCTION_HOUSE_GEAR_UPGRADE" },
+            SelfFoundNote = false,
             Coord = { x = 286.53, y = 1616.21 },
             RaidIcon = { { npcID = 4557 } },
             Class = "ROGUE",
@@ -7575,6 +7582,7 @@ APR.RouteQuestStepList["Forever-Horde-Tirisfal-Glades"] = {
             Coord = { x = 224.3, y = 1648.2 },
             ItemCount = { count = 3, itemID = 730, operator = "<" },
             OnlyInZones = { 1458 },
+            SelfFound = false,
             Zone = 1458,
             _index = 92,
         },

@@ -809,6 +809,7 @@ APR.RouteQuestStepList["Forever-Horde-Felwood"] = {
             IsQuestUncompleted = 4244,
             ItemCount = { count = 1, itemID = 10561, operator = "<" },
             OnlyInZones = { 1454 },
+            SelfFound = false,
             Zone = 1454,
             _index = 89,
         },

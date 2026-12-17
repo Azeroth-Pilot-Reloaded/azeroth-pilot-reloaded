@@ -2504,6 +2504,7 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
             Note = { "CHECK_AUCTION_HOUSE_GEAR_UPGRADE" },
             Class = { "SHAMAN", "WARRIOR" },
             IsQuestUncompleted = 852,
+            SelfFound = false,
             _index = 250,
         },
         {

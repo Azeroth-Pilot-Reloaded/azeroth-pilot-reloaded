@@ -49,15 +49,19 @@ function Panel:Create(parent)
             function() edit:HighlightText() end --[[APR_DIAG]]
         ) --[[/APR_DIAG]]
     )
-    edit:SetScript(
-        "OnTextChanged", --[[APR_DIAG]]
-        APRTrace("APR-Core/ui/panels/ReleaseNotesPanel.lua:39:callback#4", --[[/APR_DIAG]] function(_, userInput)
-            if userInput then
-                edit:SetText(page.url)
-                edit:HighlightText()
-            end
-        end--[[APR_DIAG]]) --[[/APR_DIAG]]
-    )
+    if edit.SetReadOnly then
+        edit:SetReadOnly(true)
+    else
+        edit:SetScript(
+            "OnTextChanged", --[[APR_DIAG]]
+            APRTrace("APR-Core/ui/panels/ReleaseNotesPanel.lua:39:callback#4", --[[/APR_DIAG]] function(_, userInput)
+                if userInput then
+                    edit:SetText(page.url)
+                    edit:HighlightText()
+                end
+            end--[[APR_DIAG]]) --[[/APR_DIAG]]
+        )
+    end
     page.copy = UI:Button(
         page.preferences,
         "GitHub · Ctrl+C",

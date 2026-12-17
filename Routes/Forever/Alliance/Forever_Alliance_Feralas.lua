@@ -1435,6 +1435,7 @@ APR.RouteQuestStepList["Forever-Alliance-Feralas-First-Visit"] = {
             Note = { "OPTIONAL_BUY_MISSING_QUEST_SUPPLIES_AUCTION_HOUSE" },
             Coord = { x = 2342.42, y = 9864.78 },
             IsQuestUncompleted = 2982,
+            SelfFound = false,
             Zone = 1457,
             _index = 167,
         },

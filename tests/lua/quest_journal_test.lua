@@ -305,6 +305,63 @@ assert(table.concat(lines, "|") == "APR Guides| |Active route|Active guide|divid
 hudLogo:OnLeave()
 assert(select(1, journal:GetStatus(503)), "The active declaration includes parallel steps and item starters")
 
+-- A fresh snapshot belongs to the hovered quest. The native journal supplies its own tags.
+do
+    local normal = "Native quest title| |APR Guides| |Active route|Active guide|divider|Source Unknown"
+    local secret = setmetatable({}, { __index = function() error("Inspected a restricted timer") end })
+    local entries, elite, nativeTime, reads = {}, true, false, 0
+    TIME_REMAINING, ELITE = "Remaining:", "Elite"
+    function canaccessvalue(value) return not rawequal(value, secret) end
+    function SecondsToTime(seconds)
+        assert(seconds == 68 or seconds == 5, "Only format the matching, readable, live timer")
+        return seconds .. "s"
+    end
+    function C_QuestLog.GetQuestTimers()
+        reads = reads + 1
+        return entries
+    end
+    function C_QuestLog.ShouldDisplayTimeRemaining(id)
+        assert(id == 501)
+        return nativeTime
+    end
+    function C_QuestLog.IsEliteQuest(id)
+        assert(id == 501)
+        return elite
+    end
+    local match = { questID = 501, questTimer = 68 }
+    entries = { secret, { questID = secret, questTimer = 30 }, { questID = 502, questTimer = 20 }, match }
+    assert(Hover(row) == "Native quest title| |APR Guides|Remaining: 68s| |Active route|Active guide|divider|Source Unknown")
+    nativeTime = true
+    assert(Hover(row) == normal and reads == 1, "The native timer takes precedence")
+    nativeTime = secret
+    assert(Hover(row) == normal and reads == 1, "Skip the timer if the native display flag is restricted")
+    match.questTimer = 5
+    hudLogo:OnEnter()
+    assert(table.concat(lines, "|") == "APR Guides|Elite|Remaining: 5s| |Active route|Active guide|divider|Source Unknown")
+    hudLogo:OnLeave()
+    nativeTime, elite, match.questTimer = false, secret, secret
+    hudLogo:OnEnter()
+    assert(table.concat(lines, "|") == "APR Guides| |Active route|Active guide|divider|Source Unknown")
+    hudLogo:OnLeave()
+    for _, seconds in ipairs({ 0, -1, "68", secret }) do
+        match.questTimer = seconds
+        assert(Hover(row) == normal)
+    end
+    entries = { { questID = 502, questTimer = 20 } }
+    assert(Hover(row) == normal, "Timers for other quests never appear")
+    entries = secret
+    assert(Hover(row) == normal)
+    entries = nil
+    assert(Hover(row) == normal)
+    local before = reads
+    GameTooltip.IsProtected = function() return true end
+    inCombat = true
+    assert(Hover(row) == "Native quest title" and reads == before, "Leave protected tooltips alone")
+    inCombat, GameTooltip.IsProtected = false, nil
+    C_QuestLog.GetQuestTimers, C_QuestLog.IsEliteQuest, C_QuestLog.ShouldDisplayTimeRemaining = nil, nil, nil
+    canaccessvalue, TIME_REMAINING, ELITE, SecondsToTime = nil, nil, nil, nil
+end
+
 current, immediate = 502, true
 APR:AcceptQuest()
 QuestLogQuests_Update(502)

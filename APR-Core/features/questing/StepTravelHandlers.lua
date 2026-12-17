@@ -28,12 +28,10 @@ function handlers.CheckCooldownSkips(step)
         local live = false
         for index, rule in ipairs(step.SkipIfCooldown) do
             if not rule.once or not APR.cooldownSkipEvaluated[index] then
-                local start, duration
+                local start, duration, rate
                 if rule.itemID then
-                    local getCooldown = C_Item and C_Item.GetItemCooldown or C_Container and C_Container.GetItemCooldown
-                    if getCooldown then
-                        start, duration = getCooldown(rule.itemID)
-                    end
+                    local _
+                    _, start, duration, rate = APR:GetRouteItemCooldown(rule.itemID)
                 elseif C_Spell and C_Spell.GetSpellCooldown then
                     local info = C_Spell.GetSpellCooldown(rule.spellID)
                     if APR:CanAccessTable(info) then
@@ -43,7 +41,7 @@ function handlers.CheckCooldownSkips(step)
                 if APR:CanAccessValue(start) and APR:CanAccessValue(duration)
                     and type(start) == "number" and type(duration) == "number" then
                     APR.cooldownSkipEvaluated[index] = true
-                    local remaining = math.max(0, start + duration - GetTime())
+                    local remaining = math.max(0, start + duration / (rate or 1) - GetTime())
                     if
                         (rule.operator == "<" and remaining < rule.seconds)
                         or (rule.operator == ">" and remaining > rule.seconds)

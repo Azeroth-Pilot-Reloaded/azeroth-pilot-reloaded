@@ -28,7 +28,7 @@ def examples():
          "InVehicle PickedLoa _index SkipForPrimaryProfessions", 1),
         ("Bloodlust Boat Tram Zeppelin DeathSkip Dontskipvid ExtraActionB InstanceQuest IsAdventureMap IsCampaignQuest "
          "MountVehicle NoArrow NoAutoFlightMap NoAutoAccept NoAutoTurnIn NonSkippableWaypoint ResetRoute "
-         "RouteCompleted SingleWaypointDisplayDistance SpecialETAHide UseGlider UseHSIfAvailable VehicleExit Hardcore AlliedRace", True),
+         "RouteCompleted SingleWaypointDisplayDistance SpecialETAHide UseGlider UseHSIfAvailable VehicleExit Hardcore SelfFound AlliedRace", True),
         ("Done DoneDB PickUp PickUpDB QpartDB WaypointDB LeaveQuests GossipOptionIDs Zones OnlyInZones "
          "SkipInZones DontHaveSpell IsQuestReadyForTurnIn IsOneOfQuestsCompleted IsOneOfQuestsUncompleted "
          "IsOneOfQuestsCompletedOnAccount IsOneOfQuestsUncompletedOnAccount IsQuestsCompleted "
@@ -61,6 +61,7 @@ def examples():
         "AllOf": seq({"IsQuestCompleted": 1}, {"AnyOf": seq({"MinLevel": 5}, {"Hardcore": True})}),
         "Not": {"AllOf": seq({"HasAura": 1}, {"Money": {"copper": 10}})},
         "Note": seq("First instruction", "Second instruction"), "PreviewImages": seq("image.jpg"),
+        "SelfFoundNote": seq("Gather", "Craft"),
         "FillerPreviewImages": {1: seq("optional-image.jpg")},
         "Coord": {"x": -42.5, "y": 123.5}, "Coords": seq({"Zone": 1, "x": 1, "y": 2}),
         "MapMarkers": seq({"x": 15, "y": 30}),
@@ -130,7 +131,7 @@ class RouteSchemaTests(unittest.TestCase):
                     self.schema.condition({"Not": {name: None}}, "condition")
 
     def test_standalone_steps_cannot_contain_only_conditions_and_metadata(self):
-        stubs = [{}, {"_index": 1, "_comment": "No instruction"}]
+        stubs = [{}, {"_index": 1, "_comment": "No instruction"}, {"SelfFoundNote": "No default instruction"}]
         stubs.extend({name: examples()[name], "_index": 1} for name in self.schema.condition_fields)
         for step in stubs:
             for content in (

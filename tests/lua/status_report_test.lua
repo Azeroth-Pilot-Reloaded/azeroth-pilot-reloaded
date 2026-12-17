@@ -54,6 +54,9 @@ local report = APR:getStatusReportInfos()
 assert(not report.charName and not report.charRealm)
 assert(report.currentRoute[2] == "route" and report.currentStep[2] == "1, Qpart")
 assert(report.wowVersion[2] == "12.1.5" and report.currentTime[2] == date())
+APR.nativeGameType = "standard"
+assert(APR:getStatusReportInfos().wowVersion[2] == "12.1.5 (standard)")
+APR.nativeGameType = nil
 assert(report.currentCoords[2] == "25.00, 75.00" and report.currentWorldCoords[2] == "240.00, 130.00")
 assert(report.currentContinent[2] == "Test continent" and report.charClass[2] == "Mage")
 assert(not report.reasons and not report.transitions)

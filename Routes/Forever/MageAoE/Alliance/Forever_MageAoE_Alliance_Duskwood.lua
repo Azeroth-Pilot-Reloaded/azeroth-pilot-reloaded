@@ -2093,6 +2093,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Duskwood-Second-Visit"] = {
             LootItems = { { itemID = 17056, quantity = 1 } },
             Fillers = { [337] = { 1 } },
             Note = { "BANK_CLOTH_TAKE_LEAST_1_LIGHT_FEATHER", "EVENTUALLY_NEED_12_STACKS_WOOL_SILK_MAGEWEAVE" },
+            SelfFoundNote = { "BANK", "EVENTUALLY_NEED_12_STACKS_WOOL_SILK_MAGEWEAVE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 56.47, 73.41),
             IsQuestUncompleted = 1245,
             Zone = 1453,
