@@ -113,6 +113,7 @@ local function loadShared(config)
         NewTicker = function() error("Shared versions must never start periodic work") end,
     }
     dofile("APR-Core/features/group/PartyProtocol.lua")
+    dofile("APR-Core/utils/ClientUtils.lua")
     dofile("APR-Core/core/VersionCheck.lua")
     APR.versionCheck:OnInit()
     return APR.versionCheck

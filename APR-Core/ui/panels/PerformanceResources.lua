@@ -24,7 +24,7 @@ end--[[APR_DIAG]]
 TooltipLine = APRTrace("APR-Core/ui/panels/PerformanceResources.lua:18:TooltipLine#4", TooltipLine)--[[/APR_DIAG]]
 
 function View:Tooltip(frame, point, key)
-    GameTooltip:SetOwner(frame, "ANCHOR_CURSOR")
+    if not APR:BeginGameTooltip(frame, "ANCHOR_CURSOR") then return end
     APR:SetTooltipText(
         GameTooltip,
         key == "cpuPercent" and "CPU · APR" or L["UI_RESOURCE_MEMORY"],

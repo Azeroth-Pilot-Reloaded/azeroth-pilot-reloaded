@@ -16,6 +16,7 @@ APR = { Color = { defaultBackdrop = { 0, 0, 0, 1 }, blue = { 0, 0.5, 1 } }, Debu
 function APR:NewModule() return {} end
 
 dofile("APR-Core/data/models/Enums.lua")
+dofile("APR-Core/utils/ClientUtils.lua")
 dofile("APR-Core/utils/PlayerUtils.lua")
 local faction = {
     name = "Faction",

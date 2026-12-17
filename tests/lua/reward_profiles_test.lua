@@ -24,6 +24,24 @@ assert(scoring:GetDefaultScale() == nil, "Unavailable level must abstain")
 level, interface = 25, 99999
 assert(scoring:GetDefaultScale() == nil, "Unknown client patch must abstain")
 
+for _, client in ipairs({
+    { family="forever", versions={16001, 16002}, cap=60 },
+    { family="retail", versions={120107, 120200}, cap=90 },
+}) do
+    for _, version in ipairs(client.versions) do
+        context.client, level, interface = client.family, client.cap - 1, version
+        local leveling = assert(scoring:GetDefaultScale())
+        assert(leveling.score("physical") > leveling.score("caster"))
+        interface = tostring(version)
+        assert(scoring:GetDefaultScale().identity == leveling.identity)
+        level = client.cap
+        assert(scoring:GetDefaultScale() == nil, "At the cap, leave optimization to the player")
+        level, context.client = 20, client.family == "forever" and "retail" or "forever"
+        assert(scoring:GetDefaultScale() == nil, "A mismatched family must not select a profile")
+    end
+end
+context.client = "forever"
+
 -- Discover declarations; all entries obey the same integrity and level boundaries.
 for patchID, patch in pairs(scoring.profilePatches) do
     for classID, builds in pairs(scoring.profiles[patch.client]) do

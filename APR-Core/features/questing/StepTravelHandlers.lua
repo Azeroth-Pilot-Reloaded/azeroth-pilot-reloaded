@@ -36,11 +36,12 @@ function handlers.CheckCooldownSkips(step)
                     end
                 elseif C_Spell and C_Spell.GetSpellCooldown then
                     local info = C_Spell.GetSpellCooldown(rule.spellID)
-                    if info then
+                    if APR:CanAccessTable(info) then
                         start, duration = info.startTime, info.duration
                     end
                 end
-                if type(start) == "number" and type(duration) == "number" then
+                if APR:CanAccessValue(start) and APR:CanAccessValue(duration)
+                    and type(start) == "number" and type(duration) == "number" then
                     APR.cooldownSkipEvaluated[index] = true
                     local remaining = math.max(0, start + duration - GetTime())
                     if

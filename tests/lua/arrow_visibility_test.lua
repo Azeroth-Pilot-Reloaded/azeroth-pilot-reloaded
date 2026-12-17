@@ -385,6 +385,12 @@ playerX = playerX + 5
 tick()
 assert(mapReads == before + 1 and textWrites == 1, "Movement updates distance on the very next tick")
 local oldCoords = table.concat(frame.arrow.coords, ",")
+local originalSecret = issecretvalue
+facing = {}
+function issecretvalue(value) return value == facing end
+tick()
+assert(table.concat(frame.arrow.coords, ",") == oldCoords, "Restricted facing must not enter arrow geometry")
+issecretvalue = originalSecret
 facing = math.pi / 2
 tick()
 assert(table.concat(frame.arrow.coords, ",") ~= oldCoords, "Turning updates the heading immediately")

@@ -111,7 +111,7 @@ local function SetDismissTooltip(button, message)
     button:SetScript(
         "OnEnter", --[[APR_DIAG]]
         APRTrace("APR-Core/features/player/XPBuffOverlay.lua:88:callback#8", --[[/APR_DIAG]] function(self)
-            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            if not APR:BeginGameTooltip(self, "ANCHOR_RIGHT") then return end
             GameTooltip:SetText(L[message], nil, nil, nil, nil, true)
             GameTooltip:Show()
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
@@ -120,7 +120,7 @@ local function SetDismissTooltip(button, message)
         "OnLeave", --[[APR_DIAG]]
         APRTrace(
             "APR-Core/features/player/XPBuffOverlay.lua:93:callback#9", --[[/APR_DIAG]]
-            function() GameTooltip:Hide() end --[[APR_DIAG]]
+            function() APR:HideGameTooltip() end --[[APR_DIAG]]
         ) --[[/APR_DIAG]]
     )
 end--[[APR_DIAG]]
@@ -143,7 +143,7 @@ local function CreateRow(itemID)
     button:SetScript(
         "OnEnter", --[[APR_DIAG]]
         APRTrace("APR-Core/features/player/XPBuffOverlay.lua:110:callback#11", --[[/APR_DIAG]] function(self)
-            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            if not APR:BeginGameTooltip(self, "ANCHOR_RIGHT") then return end
             if itemID then
                 GameTooltip:SetItemByID(itemID)
             else
@@ -156,7 +156,7 @@ local function CreateRow(itemID)
         "OnLeave", --[[APR_DIAG]]
         APRTrace(
             "APR-Core/features/player/XPBuffOverlay.lua:119:callback#12", --[[/APR_DIAG]]
-            function() GameTooltip:Hide() end --[[APR_DIAG]]
+            function() APR:HideGameTooltip() end --[[APR_DIAG]]
         ) --[[/APR_DIAG]]
     )
     local label = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")

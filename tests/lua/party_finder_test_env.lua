@@ -314,6 +314,7 @@ function Fixture.New(options)
     end
     dofile("APR-Core/features/group/PartyFinderProtocol.lua")
     dofile("APR-Core/features/group/PartyProtocol.lua")
+    dofile("APR-Core/utils/ClientUtils.lua")
     dofile("APR-Core/core/CommunicationChannel.lua")
     dofile("APR-Core/features/group/PartyFinder.lua")
     dofile("APR-Core/features/group/PartyFinderDirect.lua")

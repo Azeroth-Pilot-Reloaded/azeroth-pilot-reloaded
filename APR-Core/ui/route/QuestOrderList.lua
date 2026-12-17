@@ -641,8 +641,8 @@ function APR.questOrderList:AddStepFromRoute(forceRendering)
                 stepList = self.stepList,
                 rawStepContainers = self.rawStepContainers,
             }
-            local tooltipOwner = GameTooltip:GetOwner()
-            if tooltipOwner and tooltipOwner:GetParent() == QuestOrderListFrame_ScrollChild then GameTooltip:Hide() end
+            local tooltipOwner = APR:CanUseGameTooltip() and GameTooltip:GetOwner()
+            if tooltipOwner and tooltipOwner:GetParent() == QuestOrderListFrame_ScrollChild then APR:HideGameTooltip() end
             self.stepList, self.rawStepContainers = target.stepList, target.rawStepContainers
             self.renderBuffer = previous
             self.currentStepIndex, self.currentRouteKey = currentStepIndex, routeKey

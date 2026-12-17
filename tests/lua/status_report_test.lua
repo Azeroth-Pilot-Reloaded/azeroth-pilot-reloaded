@@ -163,6 +163,10 @@ assert(export.edit:GetText() == text and export.edit:HasFocus(), "Status refresh
 frame.IdentityButton.scripts.OnClick()
 assert(panel.fields.charName.value:GetText() == APR.Username)
 assert(panel.fields.charRealm.value:GetText() == GetRealmName())
+local originalRealm = GetRealmName
+function GetRealmName() return "" end
+assert(APR:getStatusReportInfos().charRealm[2] == UNKNOWN, "An undisclosed realm needs a visible fallback")
+GetRealmName = originalRealm
 assert(export.edit:GetText():find("Private name", 1, true) and export.edit:GetText():find("Private realm", 1, true))
 frame.IdentityButton.scripts.OnClick()
 assert(not export.edit:GetText():find("Private name", 1, true), "Hiding identity also redacts an open status export")

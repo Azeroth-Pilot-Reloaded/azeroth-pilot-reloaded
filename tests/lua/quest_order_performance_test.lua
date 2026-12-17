@@ -35,6 +35,7 @@ function APR:RegisterFontString() registrations = registrations + 1 end
 function APR:SetFontStringRole(font, role) font.role = role end
 
 GameTooltip = { GetOwner = noop, Hide = noop }
+dofile("APR-Core/utils/ClientUtils.lua")
 dofile("APR-Core/ui/route/QuestOrderListSupport.lua")
 local utils = APR.questOrderListSupport
 local rows = {}

@@ -10,14 +10,14 @@ local Rail = APR.RaidIconButtons
 APR.currentStep.raidIconButtons = Rail.buttons
 
 local function ShowTargetTooltip(button)
-    GameTooltip:SetOwner(button, "ANCHOR_BOTTOM")
+    if not APR:BeginGameTooltip(button, "ANCHOR_BOTTOM") then return end
     APR:AddTooltipLine(GameTooltip, TARGET, "currentStep", "accent")
     APR:AddTooltipLine(GameTooltip, APR:GetRaidIconNpcName(button.npcID) or tostring(button.npcID),
         "currentStep", "base", true)
     GameTooltip:Show()
 end--[[APR_DIAG]]; ShowTargetTooltip = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:12:ShowTargetTooltip#1", ShowTargetTooltip)--[[/APR_DIAG]]
 
-local function HideTargetTooltip() GameTooltip:Hide() end--[[APR_DIAG]]; HideTargetTooltip = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:20:HideTargetTooltip#2", HideTargetTooltip)--[[/APR_DIAG]]
+local function HideTargetTooltip() APR:HideGameTooltip() end--[[APR_DIAG]]; HideTargetTooltip = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:20:HideTargetTooltip#2", HideTargetTooltip)--[[/APR_DIAG]]
 
 local function SetAttribute(button, key, value)
     if button:GetAttribute(key) ~= value then button:SetAttribute(key, value) end

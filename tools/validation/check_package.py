@@ -137,8 +137,11 @@ def validate(root):
     for toc in (retail, forever, root / 'APR.toc'):
         assert route_entries(toc) == ['Routes/RouteList_[Game].xml'], f'{toc.name} must select routes by client'
     forever_toc = forever.read_text(encoding='utf-8-sig')
-    assert '## Interface: 16001' in forever_toc
-    assert '120105' not in forever_toc.splitlines()[0]
+    headers = re.findall(r'^## Interface:[ \t]*([^\r\n]+)', forever_toc, re.MULTILINE)
+    assert len(headers) == 1, 'Expected one Forever interface declaration'
+    versions = {value.strip() for value in headers[0].split(',')}
+    assert all(re.fullmatch(r'16[0-9]{3}', value) for value in versions), 'Invalid Forever interface'
+    assert {'16001', '16002'} <= versions, 'Missing supported Forever interface'
     validate_navigation(root, retail, 'Standard')
     validate_navigation(root, forever, 'Camelot')
     validate_navigation(root, root / 'APR.toc', 'Standard')

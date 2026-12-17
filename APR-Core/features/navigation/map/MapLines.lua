@@ -345,7 +345,7 @@ function APR.map:UpdateMinimapLine()
     minimapWidth, minimapHeight = Minimap:GetWidth() / 2, Minimap:GetHeight() / 2
     local facing = 0
     if rotateMinimap then facing = GetPlayerFacing() end
-    if facing == nil then
+    if (issecretvalue and issecretvalue(facing)) or facing == nil then
         self:RemoveMinimapLine()
         return
     end

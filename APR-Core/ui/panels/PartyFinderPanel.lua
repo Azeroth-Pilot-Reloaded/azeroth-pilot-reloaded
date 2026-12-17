@@ -69,8 +69,8 @@ IsRequest = APRTrace("APR-Core/ui/panels/PartyFinderPanel.lua:51:IsRequest#6", I
 
 local function ShowCandidateTooltip(row)
     local candidate = row.item
-    if not candidate or not GameTooltip then return end
-    GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
+    if not candidate then return end
+    if not APR:BeginGameTooltip(row, "ANCHOR_RIGHT") then return end
     APR:SetTooltipText(GameTooltip, PlainName(candidate.name or candidate.key), "party", "base")
     APR:AddTooltipLine(GameTooltip, LANGUAGES_LABEL .. ": " .. LanguageNames(candidate), "party", "base", true)
     APR:AddTooltipLine(
@@ -148,7 +148,7 @@ local function CreateCandidateRow(parent)
         "OnLeave",
         --[[APR_DIAG]]
         APRTrace("APR-Core/ui/panels/PartyFinderPanel.lua:105:callback#11", --[[/APR_DIAG]] function()
-            if GameTooltip then GameTooltip:Hide() end
+            APR:HideGameTooltip()
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
     )
     return row
@@ -669,7 +669,7 @@ function Panel:Create()
         --[[APR_DIAG]]
         APRTrace("APR-Core/ui/panels/PartyFinderPanel.lua:450:callback#36", --[[/APR_DIAG]] function()
             if UI.activeMenu then UI.activeMenu:Hide() end
-            if GameTooltip then GameTooltip:Hide() end
+            APR:HideGameTooltip()
             self.spinner.animation:Stop()
             if self.searchRefreshTimer then
                 self.searchRefreshTimer:Cancel()

@@ -153,6 +153,7 @@ local function Current(entry)
         or not self:IsEnabled()
         or APR.CommunicationChannel and APR.CommunicationChannel.departing
         or self:IsRestricted()
+        or not APR:CanSendAddonMessage("WHISPER")
     then
         return false
     end
@@ -331,6 +332,7 @@ function Finder:SendDirect(kind, wire, target, guard, ttl, onComplete)
         or recordCount >= Constants.PartyFinderDirect.LIMIT
         or not self:IsEnabled()
         or self:IsRestricted()
+        or not APR:CanSendAddonMessage("WHISPER")
         or not self:InitializeDirectTransport()
     then
         if self.TraceTraffic then self:TraceTraffic("TX", kind, "WHISPER", target, "unavailable", wire) end

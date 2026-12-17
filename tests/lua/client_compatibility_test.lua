@@ -21,6 +21,7 @@ function tContains(values, value)
 end
 
 C_Map = { GetBestMapForUnit = function() return 1411 end }
+dofile("APR-Core/utils/ClientUtils.lua")
 dofile("APR-Core/utils/PlayerUtils.lua")
 dofile("APR-Core/data/models/Enums.lua")
 dofile("APR-Core/data/models/Classes.lua")
@@ -28,6 +29,28 @@ dofile("APR-Core/utils/Utils.lua")
 dofile("APR-Core/features/questing/StepTransitions.lua")
 dofile("APR-Core/utils/RouteUtils.lua")
 dofile("APR-Core/features/questing/RouteManager.lua")
+
+-- A packaged client may only expose Interface. Never use a Retail ceiling on Forever.
+local metadata = {
+    ["Interface-Camelot"] = "16002, 16001",
+    ["Interface"] = "16001, 16002, 120107, 120200",
+    ["X-Interface"] = "120200",
+}
+local function lookup(addon, key)
+    assert(addon == "APR")
+    return metadata[key]
+end
+assert(APR:GetClientTOCVersion(lookup) == 16002)
+APR.interfaceVersion = "16002"
+assert(APR:GetGameVersion() == "forever")
+metadata["Interface-Camelot"] = nil
+assert(APR:GetClientTOCVersion(lookup) == 16002)
+metadata.Interface = "16001"
+assert(APR:GetClientTOCVersion(lookup) == 16001)
+metadata.Interface = "invalid, 120200"
+assert(APR:GetClientTOCVersion(lookup) == nil)
+APR.interfaceVersion = 120107
+assert(APR:GetClientTOCVersion(lookup) == 120200)
 
 -- GetBuildInfo returns fields after the interface number as well. The fallback
 -- must pass only that number to tonumber, including during file loading.

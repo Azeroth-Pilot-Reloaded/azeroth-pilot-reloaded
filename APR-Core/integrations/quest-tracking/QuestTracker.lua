@@ -732,17 +732,28 @@ end--[[APR_DIAG]]; Tracker.Style = APRTrace("APR-Core/integrations/quest-trackin
 
 local function textureSnapshot(texture)
     if not texture or not texture.GetTexture then return end
+    -- External headers may expose restricted texture properties. Keep those
+    -- values out of the style signature and the destination texture setters.
+    local coords = { texture:GetTexCoord() }
+    for _, value in ipairs(coords) do
+        if not APR:CanAccessValue(value) then
+            coords = {}
+            break
+        end
+    end
+    local desaturated = texture.IsDesaturated and texture:IsDesaturated()
+    if not APR:CanAccessValue(desaturated) then desaturated = nil end
     return {
         path = texture:GetTexture(),
         atlas = texture:GetAtlas(),
-        coords = { texture:GetTexCoord() },
+        coords = coords,
         color = { texture:GetVertexColor() },
         alpha = texture:GetAlpha(),
         height = texture:GetHeight(),
         width = texture.GetWidth and texture:GetWidth(),
         points = points(texture),
         shown = texture:IsShown(),
-        desaturated = texture.IsDesaturated and texture:IsDesaturated(),
+        desaturated = desaturated,
     }
 end--[[APR_DIAG]]; textureSnapshot = APRTrace("APR-Core/integrations/quest-tracking/QuestTracker.lua:733:textureSnapshot#33", textureSnapshot)--[[/APR_DIAG]]
 
@@ -1047,6 +1058,7 @@ function Tracker:RefreshAppearance()
             if background then
                 parts[#parts + 1] = tostring(background.path)
                 parts[#parts + 1] = tostring(background.shown)
+                parts[#parts + 1] = tostring(background.desaturated)
                 for _, value in ipairs(background.coords) do
                     parts[#parts + 1] = tostring(value)
                 end

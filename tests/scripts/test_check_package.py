@@ -17,7 +17,7 @@ class PackageValidationTests(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         self.root = Path(self.directory.name) / "APR"
-        for name, interface in (("APR.toc", 120105), ("APR_Mainline.toc", 120105), ("APR_Camelot.toc", 16001)):
+        for name, interface in (("APR.toc", 120105), ("APR_Mainline.toc", 120105), ("APR_Camelot.toc", "16001, 16002")):
             self.write(name, f"## Interface: {interface}\nAPR-Core/libs/LibAPRNavigation-1.0/LibAPRNavigation.xml\nRoutes/RouteList_[Game].xml\n")
         for game, flavor in (("Standard", "Standard"), ("Camelot", "Vanilla")):
             self.write(f"Routes/{game}.lua", "-- route fixture\n")
@@ -32,6 +32,15 @@ class PackageValidationTests(unittest.TestCase):
 
     def test_accepts_client_selected_manifests(self):
         validate(self.root)
+
+    def test_forever_package_preserves_both_interfaces_and_rejects_retail(self):
+        path = self.root / "APR_Camelot.toc"
+        original = path.read_text(encoding="utf-8")
+        for versions in ("16001", "16002", "16001, 16002, 120200", "16001, 16002, invalid"):
+            with self.subTest(versions=versions):
+                self.write(path.name, original.replace("16001, 16002", versions))
+                with self.assertRaisesRegex(AssertionError, "Forever interface"):
+                    validate(self.root)
 
     def test_rejects_missing_route(self):
         (self.root / "Routes/Camelot.lua").unlink()

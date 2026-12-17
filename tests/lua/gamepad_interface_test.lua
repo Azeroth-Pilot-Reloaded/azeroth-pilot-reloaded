@@ -468,6 +468,12 @@ assert(
         and capturedReport:find("Selected rectangle: 100, 100, 145, 30", 1, true)
 )
 local originalNavigation, originalMode = SmartNavigation, GamepadMode
+SmartNavigation.navigationBindings = {}
+GamepadMode.IsBindingGroupActive = function(group) return group == SmartNavigation.navigationBindings end
+assert(pad:GetDiagnosticReport():find("Native binding group active: true", 1, true))
+GamepadMode = nil
+assert(pad:GetDiagnosticReport():find("Native gamepad UI: false", 1, true))
+SmartNavigation.navigationBindings, originalMode.IsBindingGroupActive = nil, nil
 SmartNavigation, GamepadMode = nil, nil
 assert(
     pad:GetDiagnosticReport():find("Native gamepad UI: false", 1, true),
@@ -487,7 +493,12 @@ issecurevariable = function(object, key)
 end
 pad:RecordBlockedAction("ForeignAddon", "SetPreferredGamepadInteractTarget()")
 assert(checked == 0 and not APRData.GamepadTaint)
+local originalUtility, originalAccess = GamepadSharedUtility, canaccesstable
+local private = setmetatable({}, { __index = function() error("Private bindings must not be read") end })
+GamepadSharedUtility = { InputBindingManager = private }
+function canaccesstable(object) return object ~= private end
 pad:RecordBlockedAction("APR", "SetPreferredGamepadInteractTarget()")
+GamepadSharedUtility, canaccesstable = originalUtility, originalAccess
 assert(APRData.GamepadTaint.report:find("focus.isUIFocused: SyntheticAddon", 1, true))
 local reads = checked
 pad:RecordBlockedAction("APR", "SetPreferredGamepadInteractTarget()")

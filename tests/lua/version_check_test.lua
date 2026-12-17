@@ -54,9 +54,28 @@ local function loadVersion(version, saved, notifications)
             error("Version checks must not start a periodic ticker")
         end,
     }
+    dofile("APR-Core/utils/ClientUtils.lua")
     dofile("APR-Core/core/VersionCheck.lua")
     APR.versionCheck:OnInit()
     return APR.versionCheck
+end
+
+do
+    local check = loadVersion("1.2.3")
+    grouped = true
+    local enabled = false
+    C_ChatInfo.IsSendableAddonMessageType = function(channel)
+        assert(channel == "PARTY")
+        return enabled
+    end
+    check:BroadcastVersion()
+    enabled = true
+    function IsTrialAccount() return true end
+    check:BroadcastVersion()
+    assert(#sent == 0, "A blocked distribution or a trial account must not send")
+    IsTrialAccount = nil
+    check:BroadcastVersion()
+    assert(#sent == 1 and sent[1].channel == "PARTY", "A refused attempt must not consume the throttle")
 end
 
 -- Public message handling exercises parsing and ordering, including real

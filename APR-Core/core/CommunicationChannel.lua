@@ -206,6 +206,7 @@ function Channel:Supported()
         and C_ChatInfo
         and type(C_ChatInfo.SendAddonMessage) == "function"
         and APR:GetGameVersion() ~= "classic"
+        and APR:CanSendAddonMessage("CHANNEL")
 end--[[APR_DIAG]]
 Channel.Supported = APRTrace("APR-Core/core/CommunicationChannel.lua:168:Channel:Supported#16", Channel.Supported)--[[/APR_DIAG]]
 
@@ -674,6 +675,7 @@ Channel.CancelDeparture =
 function Channel:Probe(distribution, target, logged)
     if self.departing or Restricted() or not C_ChatInfo then return false end
     if distribution ~= "CHANNEL" and distribution ~= "WHISPER" then return false end
+    if not APR:CanSendAddonMessage(distribution) then return false end
     if self.probeAt and GetTime() - self.probeAt < 5 then return false end
     local send = logged and C_ChatInfo.SendAddonMessageLogged or not logged and C_ChatInfo.SendAddonMessage
     if type(send) ~= "function" or type(C_ChatInfo.RegisterAddonMessagePrefix) ~= "function" then return false end
@@ -726,6 +728,7 @@ function Channel:ObserveProbe(event, prefix, wire, distribution, sender, _, _, i
         and finder:IsEnabled()
         and finder:PlayerKey(sender) ~= finder.playerKey
         and not Restricted()
+        and APR:CanSendAddonMessage("WHISPER")
         and (not self.probeReplyAt or GetTime() - self.probeReplyAt >= 5)
     then
         self.probeReplyAt = GetTime()

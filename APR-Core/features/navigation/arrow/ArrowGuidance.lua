@@ -304,7 +304,7 @@ function APR.Arrow:UpdatePosition()
     instanceID = WorldInstanceID(instanceID)
     if self.rangeTarget and KeepRangeArrowHidden(self, self.rangeTarget, playerX, playerY, instanceID) then return end
     local facing = GetPlayerFacing()
-    if not facing then return end
+    if (issecretvalue and issecretvalue(facing)) or not facing then return end
     local progress = APRData[APR.PlayerID]
     local index = progress and progress[APR.ActiveRoute]
     local pathStep = APR.navigation and APR.navigation:GetActiveStep()

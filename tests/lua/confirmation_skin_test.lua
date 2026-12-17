@@ -101,6 +101,20 @@ local function click(index)
 end
 popup.button1:SetScript("OnClick", accept)
 popup.button2:SetScript("OnClick", cancel)
+local secret = {}
+local originalSecret = issecretvalue
+function issecretvalue(value) return value == secret end
+popup.strata = secret
+APR:StyleStaticPopup(popup)
+assert(popup.strata == secret and not popup._aprOriginalPopupStrata and not popup.aprPopupChrome)
+local sibling = CreateFrame("Frame", nil, UIParent)
+sibling:SetFrameStrata("LOW")
+APR:CopyFrameStrata(sibling, popup)
+assert(sibling:GetFrameStrata() == "LOW", "A secret stratum must not reach a sibling")
+popup:SetFrameStrata("DIALOG")
+APR:CopyFrameStrata(sibling, popup)
+assert(sibling:GetFrameStrata() == "DIALOG")
+issecretvalue = originalSecret
 showShared("Disable APR?", "Disable", "Cancel")
 assert(popup:GetFrameStrata() == "FULLSCREEN_DIALOG", "Skinned settings confirmations stay above the workspace")
 assert(

@@ -70,7 +70,8 @@ function APR:getStatusReportInfos()
 
     if not hideIdentity then
         infoTable.charName = { NAME, self.Username or UNKNOWN }
-        infoTable.charRealm = { REALM_LABEL, GetRealmName() or UNKNOWN }
+        local realm = GetRealmName()
+        infoTable.charRealm = { REALM_LABEL, realm and realm ~= "" and realm or UNKNOWN }
     end
     return infoTable
 end--[[APR_DIAG]]

@@ -142,6 +142,7 @@ Scoring.profiles = {
 }
 Scoring.profilePatches = {
     [16001] = {client="forever", maximum=60, revision="2026-11-10"},
+    [16002] = {client="forever", maximum=60, revision="1.60.2"},
     [110207] = {client="retail", maximum=80, revision="11.2.7"},
     [120000] = {client="retail", maximum=90, revision="12.0"},
     [120001] = {client="retail", maximum=90, revision="12.0.1"},
@@ -149,6 +150,8 @@ Scoring.profilePatches = {
     [120007] = {client="retail", maximum=90, revision="12.0.7"},
     [120100] = {client="retail", maximum=90, revision="12.1"},
     [120105] = {client="retail", maximum=90, revision="12.1.5"},
+    [120107] = {client="retail", maximum=90, revision="12.1.7"},
+    [120200] = {client="retail", maximum=90, revision="12.2.0"},
 }
 
 function Scoring:ResolveProfile(context, level, race, interface)
@@ -196,7 +199,7 @@ function Scoring:GetDefaultScale()
     local context = APR:GetRewardBuildContext()
     local race, interface
     if UnitRace then race = select(2, UnitRace("player")) end
-    if GetBuildInfo then interface = select(4, GetBuildInfo()) end
+    if GetBuildInfo then interface = tonumber((select(4, GetBuildInfo()))) end
     local scale = self:ResolveProfile(context, UnitLevel and UnitLevel("player"), race, interface)
     if not scale then return nil end
     local identity = { tostring(scale.profileKey), scale.revision, scale.levelBand }
@@ -217,7 +220,7 @@ end--[[APR_DIAG]]; Scoring.GetDefaultScale = APRTrace("APR-Core/features/questin
 function Scoring:GetEmptyArmorScale()
     local context = APR:GetRewardBuildContext()
     local interface
-    if GetBuildInfo then interface = select(4, GetBuildInfo()) end
+    if GetBuildInfo then interface = tonumber((select(4, GetBuildInfo()))) end
     local patch, level = self.profilePatches[interface], UnitLevel and UnitLevel("player")
     if context.client ~= "forever" or context.pawnSpec or not self.profiles.forever[context.classID]
         or not patch or patch.client ~= context.client or not number(level) or level < 1 or level >= patch.maximum then return end

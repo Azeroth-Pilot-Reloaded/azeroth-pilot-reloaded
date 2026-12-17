@@ -314,6 +314,7 @@ APR = {
 function APR:NewModule() return {} end
 
 function APR:GetSettingsProfile() return self.settings.profile end
+dofile("APR-Core/utils/ClientUtils.lua")
 dofile("APR-Core/ui/foundations/ReloadConfirmation.lua")
 
 function APR:SetupMinimizeButton(header, parent, collapse, expand)

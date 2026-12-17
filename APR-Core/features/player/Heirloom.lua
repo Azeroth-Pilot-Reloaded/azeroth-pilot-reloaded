@@ -276,7 +276,7 @@ local function CreateHeirloomButton(parentFrame, iconTexture)
     button:SetScript(
         "OnEnter", --[[APR_DIAG]]
         APRTrace("APR-Core/features/player/Heirloom.lua:220:callback#17", --[[/APR_DIAG]] function(self)
-            GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+            if not APR:BeginGameTooltip(self, "ANCHOR_BOTTOM") then return end
             APR:SetTooltipText(GameTooltip, L["HEIRLOOM"], "heirloom", "base")
             GameTooltip:Show()
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
@@ -285,7 +285,7 @@ local function CreateHeirloomButton(parentFrame, iconTexture)
         "OnLeave", --[[APR_DIAG]]
         APRTrace(
             "APR-Core/features/player/Heirloom.lua:225:callback#18", --[[/APR_DIAG]]
-            function(self) GameTooltip:Hide() end --[[APR_DIAG]]
+            function(self) APR:HideGameTooltip() end --[[APR_DIAG]]
         ) --[[/APR_DIAG]]
     )
     return button
@@ -307,7 +307,7 @@ local function CreateMapButton(parentFrame, itemID)
     button:SetScript(
         "OnEnter", --[[APR_DIAG]]
         APRTrace("APR-Core/features/player/Heirloom.lua:242:callback#20", --[[/APR_DIAG]] function(self)
-            GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+            if not APR:BeginGameTooltip(self, "ANCHOR_BOTTOM") then return end
             GameTooltip:SetItemByID(itemID)
             GameTooltip:Show()
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
@@ -316,7 +316,7 @@ local function CreateMapButton(parentFrame, itemID)
         "OnLeave", --[[APR_DIAG]]
         APRTrace(
             "APR-Core/features/player/Heirloom.lua:247:callback#21", --[[/APR_DIAG]]
-            function(self) GameTooltip:Hide() end --[[APR_DIAG]]
+            function(self) APR:HideGameTooltip() end --[[APR_DIAG]]
         ) --[[/APR_DIAG]]
     )
 
@@ -336,7 +336,7 @@ local function CreateSpellMapButton(parentFrame, spellID)
     button:SetScript(
         "OnEnter", --[[APR_DIAG]]
         APRTrace("APR-Core/features/player/Heirloom.lua:261:callback#23", --[[/APR_DIAG]] function(self)
-            GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+            if not APR:BeginGameTooltip(self, "ANCHOR_BOTTOM") then return end
             GameTooltip:SetSpellByID(spellID)
             GameTooltip:Show()
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
@@ -345,7 +345,7 @@ local function CreateSpellMapButton(parentFrame, spellID)
         "OnLeave", --[[APR_DIAG]]
         APRTrace(
             "APR-Core/features/player/Heirloom.lua:266:callback#24", --[[/APR_DIAG]]
-            function() GameTooltip:Hide() end --[[APR_DIAG]]
+            function() APR:HideGameTooltip() end --[[APR_DIAG]]
         ) --[[/APR_DIAG]]
     )
     return button

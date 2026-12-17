@@ -294,7 +294,7 @@ function Journal:CanLayout(frame)
 end--[[APR_DIAG]]; Journal.CanLayout = APRTrace("APR-Core/features/questing/QuestJournal.lua:287:Journal:CanLayout#22", Journal.CanLayout)--[[/APR_DIAG]]
 
 local function HideOwnedTooltip(owner)
-    if GameTooltip and GameTooltip:IsOwned(owner) then GameTooltip:Hide() end
+    APR:HideGameTooltip(owner)
 end--[[APR_DIAG]]; HideOwnedTooltip = APRTrace("APR-Core/features/questing/QuestJournal.lua:296:HideOwnedTooltip#23", HideOwnedTooltip)--[[/APR_DIAG]]
 
 function Journal:CreateTrackerLogo(row)
@@ -369,7 +369,7 @@ function Journal:RefreshDetails(details)
             local settings = APR:GetSettingsProfile()
             local questID = details.questID
             if button:IsVisible() and settings and settings.enableAddon and IsQuestID(questID) then
-                if GameTooltip and GameTooltip:IsOwned(button) then GameTooltip:Hide() end
+                APR:HideGameTooltip(button)
                 APR.QuestLogSuggestions:Run(questID)
             end
         end--[[APR_DIAG]])--[[/APR_DIAG]])
@@ -434,7 +434,7 @@ function Journal:RefreshTrackerLogo(row, title, questID)
         self.trackerLogos[row] = logo
         if logo then
             logo.questID = questID
-            if GameTooltip and GameTooltip:IsShown() and GameTooltip:IsOwned(logo) then
+            if APR:CanUseGameTooltip() and GameTooltip:IsShown() and GameTooltip:IsOwned(logo) then
                 self:AppendTooltip(logo, questID, true)
             end
         end
@@ -523,7 +523,7 @@ end--[[APR_DIAG]]; AddTooltipDivider = APRTrace("APR-Core/features/questing/Ques
 function Journal:AppendTooltip(owner, questID, standalone)
     local tooltip = GameTooltip
     local profile = APR:GetSettingsProfile()
-    if not tooltip or not IsQuestID(questID) or not profile or not profile.enableAddon then return end
+    if not APR:CanUseGameTooltip() or not IsQuestID(questID) or not profile or not profile.enableAddon then return end
     if standalone then
         if profile.currentStepShowQuestTrackerLogo == false or not owner:IsVisible() then return end
     elseif not tooltip:IsOwned(owner) then

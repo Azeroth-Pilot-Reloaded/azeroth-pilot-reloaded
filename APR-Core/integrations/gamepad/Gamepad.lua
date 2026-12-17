@@ -637,7 +637,10 @@ function Pad:GetTaintReport()
         "UnitIsInteractable",
     })
     local manager = GamepadMode and GamepadMode.FrameControlsManager
-    local input = GamepadSharedUtility and GamepadSharedUtility.InputBindingManager
+    -- New clients keep the input stack private. Inspect the legacy manager only when exposed.
+    local input = GamepadSharedUtility and (not canaccesstable or canaccesstable(GamepadSharedUtility))
+        and GamepadSharedUtility.InputBindingManager
+    if input and canaccesstable and not canaccesstable(input) then input = nil end
     inspect("focus", manager, { "shownFrames", "focusedFrame", "isUIFocused", "fallThroughCatcherActive" })
     inspect("input", input, {
         "bindingSetStack",
@@ -671,7 +674,8 @@ function Pad:GetTaintReport()
             )
         end
     end
-    if input and type(input.bindingSetStack) == "table" then
+    if input and type(input.bindingSetStack) == "table"
+        and (not canaccesstable or canaccesstable(input.bindingSetStack)) then
         for index = 1, math.min(#input.bindingSetStack, 12) do
             inspect(
                 "binding[" .. index .. "]",
@@ -709,7 +713,8 @@ function Pad:GetDiagnosticReport()
     local button = navigation and navigation:GetCurrentButton()
     local entry = frame and self.windows[frame]
     local bindings = navigation and navigation.navigationBindings
-    local bindingActive = bindings and GamepadMode.IsBindingGroupActive and GamepadMode.IsBindingGroupActive(bindings)
+    local bindingActive = bindings and GamepadMode and GamepadMode.IsBindingGroupActive
+        and GamepadMode.IsBindingGroupActive(bindings)
     local lines = {
         "Native gamepad UI: " .. tostring(self:IsEnabled() == true),
         "Native UI focus: " .. tostring(manager and manager.isUIFocused),

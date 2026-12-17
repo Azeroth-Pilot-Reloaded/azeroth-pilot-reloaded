@@ -13,7 +13,7 @@ local columnKeys = { "name", "levels", "category", "author", "status", "add" }
 function Rows:Tooltip(row, path)
     local record = row.item
     if not record then return end
-    GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
+    if not APR:BeginGameTooltip(row, "ANCHOR_RIGHT") then return end
     APR:SetTooltipText(GameTooltip, record.label, "general", "accent")
     if record.level and record.level ~= "" then
         APR:AddTooltipLine(GameTooltip, LEVEL .. " " .. record.level, "general", "base", true)
@@ -81,7 +81,7 @@ function Rows:Create(parent, browser, path)
         "OnLeave", --[[APR_DIAG]]
         APRTrace(
             "APR-Core/ui/route/RouteBrowserRows.lua:63:callback#4", --[[/APR_DIAG]]
-            function() GameTooltip:Hide() end --[[APR_DIAG]]
+            function() APR:HideGameTooltip() end --[[APR_DIAG]]
         ) --[[/APR_DIAG]]
     )
     row:SetScript(

@@ -34,6 +34,7 @@ local function New()
     }
     LibStub, ChatThrottleLib = nil, nil
     APR = { partyFinder = { context = "12345678", worldContext = "87654321", status = "ready" } }
+    dofile("APR-Core/utils/ClientUtils.lua")
     dofile("APR-Core/features/group/PartyFinderProtocol.lua")
     DirectEnv.Install(env)
     dofile("APR-Core/features/group/PartyFinderDirect.lua")
@@ -80,6 +81,21 @@ local function New()
     end
     function env:Reply(id) return self.protocol.Encode("R", { id = id or "invite-a", status = "declined" }) end
     return env, finder
+end
+
+do
+    local env, finder = New()
+    local allowed = false
+    C_ChatInfo.IsSendableAddonMessageType = function(channel)
+        assert(channel == "WHISPER")
+        return allowed
+    end
+    assert(not finder:SendDirect("R", env:Reply(), "Peer-Other"))
+    allowed, env.directCTL.avail = true, 0
+    assert(finder:SendDirect("R", env:Reply(), "Peer-Other"))
+    allowed = false
+    env:Pump()
+    assert(#env.calls == 0, "A queued whisper must respect a later restriction")
 end
 
 -- Real AceComm and CTL preserve the small wire format and native success variants.

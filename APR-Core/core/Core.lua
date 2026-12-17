@@ -12,7 +12,7 @@ APR = {}
 APR = _G.LibStub("AceAddon-3.0"):NewAddon(APR, "APR", "AceEvent-3.0")
 
 -- Character
-APR.Realm = string.gsub(GetRealmName(), " ", "")
+APR.Realm = string.gsub(GetRealmName() or "", " ", "")
 APR.Faction = UnitFactionGroup("player") -- "Alliance", "Horde", "Neutral" or nil
 APR.Level = UnitLevel("player")
 APR.RaceLocale, APR.Race, APR.RaceID = UnitRace("player")
@@ -65,13 +65,8 @@ function APR:OnInitialize()
     self.version = GetAddOnMetadata("APR", "Version")
     self.github = GetAddOnMetadata("APR", "X-Github")
     self.discord = GetAddOnMetadata("APR", "X-Discord")
-    self.tocVersion = tonumber(GetAddOnMetadata("APR", "X-Interface"))
-    self.interfaceVersion = select(4, GetBuildInfo())
-    if self:GetGameVersion() == APR.GAME_VERSIONS.Forever then
-        self.tocVersion = tonumber(GetAddOnMetadata("APR", "Interface-Camelot"))
-            or tonumber(GetAddOnMetadata("APR", "Interface"))
-            or self.tocVersion
-    end
+    self.interfaceVersion = tonumber((select(4, GetBuildInfo())))
+    self.tocVersion = self:GetClientTOCVersion(GetAddOnMetadata)
     self.isBetaServer = GetCVar("portal") == "test"
 
     self.ActiveQuests = {}

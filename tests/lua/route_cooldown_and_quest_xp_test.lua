@@ -5,6 +5,8 @@ local now, cooldown, token, completed = 100, 600, 1, 0
 local timers = {}
 APR = { stepHandlers = {}, PlayerID = "p", ActiveRoute = "r", settings = { profile = { enableAddon = true } } }
 APRData = { p = { r = 1 } }
+dofile("APR-Core/utils/SecretUtils.lua")
+APRSecret:Attach(APR)
 function APR:CaptureStepContext() return token end
 function APR:IsStepContextCurrent(value) return value == token end
 function APR:GetCurrentStepToken() return token end
@@ -43,6 +45,28 @@ token = token + 1
 cooldown = 600
 handler({ SkipIfCooldown = { { itemID = 6948, operator = ">", seconds = 2, once = true } } })
 assert(completed == 3, "An unavailable hearthstone selects the walking branch")
+
+-- Numeric secrets can still report type number. Wait for a public sample before
+-- consuming an entry-only rule or doing arithmetic.
+local spellStep = { SkipIfCooldown = { { spellID = 101, operator = ">", seconds = 20, once = true } } }
+local info = { startTime = now, duration = 30 }
+C_Spell = { GetSpellCooldown = function() return info end }
+local hidden = info
+function canaccesstable(value) return value ~= hidden end
+function canaccessvalue(value) return value ~= hidden end
+for _, secret in ipairs({ info, now, 30 }) do
+    hidden = secret
+    assert(not handler(spellStep) and completed == 3 and not APR.cooldownSkipEvaluated[1])
+end
+hidden = false
+assert(handler(spellStep) and completed == 4)
+hidden = cooldown
+handler({ SkipIfCooldown = { { itemID = 23, operator = ">", seconds = 10 } } })
+assert(completed == 4 and APR.cooldownSkipTimer)
+hidden = false
+APR.cooldownSkipTimer.callback()
+assert(completed == 5, "A live rule resumes when its timing becomes public")
+canaccesstable, canaccessvalue = nil, nil
 
 local level = 59
 function UnitLevel() return level end

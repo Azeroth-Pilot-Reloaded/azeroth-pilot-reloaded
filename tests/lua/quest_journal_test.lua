@@ -263,6 +263,7 @@ dofile("APR-Core/utils/QuestUtils.lua")
 dofile("APR-Core/features/questing/RouteManager.lua")
 dofile("APR-Core/features/questing/DelveRoutes.lua")
 dofile("APR-Core/features/questing/StepTransitions.lua")
+dofile("APR-Core/utils/ClientUtils.lua")
 dofile("APR-Core/features/questing/QuestJournal.lua")
 APR.GetStep = function() return { NoAutoAccept = noAutoAccept } end
 APR.CanStartRoute = function() return true end
