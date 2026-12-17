@@ -6,6 +6,7 @@ import importlib.util
 import json
 import operator
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -31,7 +32,37 @@ def record(*values):
     return bytes(alphabet[(v >> shift) & 63] for v in values for shift in (12, 6, 0))
 
 
+def load_reader_runtime(lua):
+    lua.execute(b"strmatch = string.match")
+    for file in ("../HereBeDragons/LibStub/LibStub.lua", "Core.lua", "Terrain/Namespace.lua",
+                 "Terrain/Costs.lua", "Terrain/PathGrid.lua", "Terrain/Path.lua"):
+        lua.execute((terrain.LIB / file).read_bytes())
+
+
 class TerrainReleaseTests(unittest.TestCase):
+    def test_only_unpacked_apr_accepts_older_retail_terrain_on_the_same_patch(self):
+        source = (terrain.LIB / "Terrain.lua").read_bytes()
+        # Apply the packager's Lua do-not-package filter before simulating a release.
+        release = re.sub(rb"(?ms)^--@do-not-package@.*?^--@end-do-not-package@[^\n]*", b"", source)
+        for script, addon, allow_hotfix in ((source, b"APR", True), (release, b"APR", False),
+                                            (source, b"Fixture", False)):
+            with self.subTest(addon=addon, allow_hotfix=allow_hotfix):
+                lua = LuaRuntime(encoding=None)
+                load_reader_runtime(lua)
+                lua.execute(script, addon, lua.table())
+                lua.execute(b'function GetBuildInfo() return version, revision, nil, interface end')
+                matches = lua.eval(b'function(...) return LibStub("LibAPRNavigation-1.0"):MatchesGeneratedTerrain(...) end')
+                env = lua.globals()
+                env.version, env.revision, env.interface = b"1.60.1", b"10002", 16001
+                self.assertFalse(matches(b"forever", b"1.60.1.10001"))
+                env.version, env.revision = b"12.3.4", b"10002"
+                self.assertFalse(matches(b"retail", b"12.3.4.10001"))
+                env.interface = 120304
+                for build in (None, b"12.3.4", b"12.3.4.bad", b"12.3.3.10001", b"12.3.4.10003"):
+                    self.assertFalse(matches(b"retail", build))
+                self.assertEqual(matches(b"retail", b"12.3.4.10001"), allow_hotfix)
+                self.assertTrue(matches(b"retail", b"12.3.4.10002"))
+
     def test_expansion_membership_groups_geography_and_retains_shared_base_zones(self):
         client = {
             "Map": [
@@ -167,15 +198,12 @@ class TerrainReleaseTests(unittest.TestCase):
                 lua.globals().decode = base64.b64decode
                 lua.globals().inflate = zlib.decompress
                 lua.globals().bxor = operator.xor
-                lua.execute(b'''strmatch=string.match
-                    bit={bxor=function(a,b) return bxor(a,b) end}
+                lua.execute(b'''bit={bxor=function(a,b) return bxor(a,b) end}
                     C_EncodingUtil={DecodeBase64=function(s) return decode(s) end,
                         DecompressString=function(s) return inflate(s) end}
                     Enum={CompressionMethod={Zlib=1}}
                     function GetBuildInfo() return "12.3.4", revision, nil, 120304 end''')
-                for file in ("../HereBeDragons/LibStub/LibStub.lua", "Core.lua", "Terrain/Namespace.lua",
-                             "Terrain/Costs.lua", "Terrain/PathGrid.lua", "Terrain/Path.lua"):
-                    lua.execute((terrain.LIB / file).read_bytes())
+                load_reader_runtime(lua)
                 grid = lua.eval(b'LibStub("LibAPRNavigation-1.0")._TerrainNamespace.PathGrid')
                 lua.execute((terrain.LIB / "Terrain.lua").read_bytes())
                 for revision in (56788, 56789):

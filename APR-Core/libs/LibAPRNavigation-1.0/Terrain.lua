@@ -2,7 +2,7 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
 local Runtime = Lib._TerrainNamespace
 Lib._TerrainNamespace = nil
-if not Runtime or not Lib:BeginModule("Terrain", 41) then return end
+if not Runtime or not Lib:BeginModule("Terrain", 42) then return end
 if Runtime.VisitBuildings then Lib.buildingCollision = {worlds={}, meshes={}} end
 Lib.guideTerrainVersion = 1
 Lib.terrainPackVersion = 1
@@ -34,14 +34,26 @@ function Runtime.Data(mapID)
     return maps[mapID] and maps[mapID].data
 end
 
+--@do-not-package@
+local addonName = ...
+--@end-do-not-package@
+
 function Lib:MatchesGeneratedTerrain(profile, build)
     if profile ~= "retail" and profile ~= "forever" then return false end
     if profile == "forever" and Base then return false end
     local getBuildInfo = rawget(_G, "GetBuildInfo")
     if type(getBuildInfo) ~= "function" then return false end
     local version, number, _, interface = getBuildInfo()
-    if type(version) ~= "string" or (type(number) ~= "string" and type(number) ~= "number")
-        or version .. "." .. tostring(number) ~= build then return false end
+    if type(version) ~= "string" or (type(number) ~= "string" and type(number) ~= "number") then return false end
+    local matches = version .. "." .. tostring(number) == build
+--@do-not-package@
+    -- A local APR checkout can keep using its Retail packs after a client hotfix.
+    if not matches and addonName == "APR" and profile == "retail" and type(build) == "string" then
+        local patch, revision = build:match("^(%d+%.%d+%.%d+)%.([1-9]%d*)$")
+        matches = patch == version and tonumber(revision) < (tonumber(number) or 0)
+    end
+--@end-do-not-package@
+    if not matches then return false end
     interface = tonumber(interface) or 0
     if profile == "forever" and (interface < 16000 or interface >= 17000) then return false end
     if profile == "retail" and interface < 100000 then return false end

@@ -378,8 +378,8 @@ loads the pack directly from LibAPRNavigation. Forever navigation uses the
 landmarks, crossing approaches and zone data from the APR catalogues.
 The release includes the data credits and GPL license.
 APR loads the Retail terrain reader. Players install the terrain addons
-they want alongside APR. Each registers its maps on the exact Retail build in
-its TOC. Kalimdor and Eastern Kingdoms have separate addons. The other gameplay
+they want alongside APR. Published builds require the exact Retail build in
+each terrain addon's TOC. Kalimdor and Eastern Kingdoms have separate addons. The other gameplay
 maps are grouped by expansion using the client map catalogue. Main expansion
 worlds that also cover base continent zones are included in the applicable base
 addons. Other Worlds covers maps with no confirmed expansion or base continent.
@@ -388,6 +388,12 @@ Run `python .github/packager/terrain.py build` with Node.js 24 on PATH to create
 the ZIPs under `target/retail-terrain/`. Add `--addon APR_Terrain_C12` to build
 one addon. Each download must fit in **250,000,000 bytes**. The build checks
 the world manifests, script hashes, load order and final ZIP checksums.
+
+For local development, extract the desired ZIPs into `_retail_/Interface/AddOns`
+so each `APR_Terrain_*` folder sits beside `APR`. Restart the client after
+adding folders. Copying `APR` alone leaves the raw map sources unused. An
+unpackaged APR checkout can reuse older packs across hotfixes of the same
+Retail patch. Install matching packs again when the patch changes.
 
 The **Retail terrain addons** workflow can be run manually to build downloadable
 Actions artifacts. A tagged APR release invokes it after the main addon publishes.

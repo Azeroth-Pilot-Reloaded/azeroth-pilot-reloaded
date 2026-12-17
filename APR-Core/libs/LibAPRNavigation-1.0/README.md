@@ -198,7 +198,7 @@ the actual departure of a personal action.
 In worlds outside terrain coverage, walking legs follow the navigator's default
 rules for zone borders, access regions and declared passages. An observed indoor
 position within 100 yards of a matching indoor doorway uses its recorded crossing.
-Packages without the optional Retail maps receive an empty Retail terrain index.
+Without an enabled Retail terrain addon, the reader has no maps.
 
 `CreateEdgeBuild({ deferInstructions = true, ... })` opts out of resolving names
 for every candidate. These edges carry `instructionDeferred = true` and an
@@ -906,8 +906,11 @@ Standard loads its terrain reader at startup. Optional terrain addons cover
 Kalimdor, Eastern Kingdoms and the expansions for the matching Retail build. The Retail
 generator verifies the maps before writing them under `Data/retail/Terrain/<mapID>`.
 Test products use `Data/retail/Terrain/<product>/<mapID>`. The map's
-`Terrain.xml` includes its `Nav/` declarations, whose load guards check the
-exact client build. Raw geometry and build caches remain in the generator
+`Terrain.xml` includes its `Nav/` declarations. Published addons require
+the exact client build. An unpackaged APR checkout also accepts older Retail
+builds of the same patch for local testing after a hotfix. Geometry can change
+between builds, so verify any affected paths with freshly generated maps.
+Raw geometry and build caches remain in the generator
 workspace. See the [terrain generation interface](https://github.com/Azeroth-Pilot-Reloaded/Route-generator/blob/HEAD/tools/terrain_ui/README.md).
 
 `library:RegisterTerrainData("retail", worldMapID, data, revision)` registers a
