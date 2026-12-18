@@ -3332,6 +3332,14 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
             _index = 347,
         },
         {
+            Done = { 1092 },
+            Coord = { x = 365.16, y = 878.25 },
+            RaidIcon = { { npcID = 4201, questID = 1092 } },
+            IsQuestOnQuest = 1092,
+            IsQuestReadyForTurnIn = 1092,
+            Zone = 1442,
+        },
+        {
             Done = { 1095 },
             Coord = { x = 365.16, y = 878.25 },
             IsQuestOnQuest = 1095,

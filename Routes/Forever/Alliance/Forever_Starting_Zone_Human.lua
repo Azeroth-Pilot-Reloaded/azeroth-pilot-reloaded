@@ -2439,61 +2439,15 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Done = { 95998 },
             Coord = { x = -22.99, y = -9404.71 },
             RaidIcon = { { npcID = 263399, questID = 95998 } },
-            HasSpell = 8613,
             Zone = 1429,
             _index = 151,
-        },
-        {
-            PickUp = { 96626, 97924 },
-            Coord = { x = -22.99, y = -9404.71 },
-            RaidIcon = { { npcID = 263399 } },
-            HasSpell = 8613,
-            Zone = 1429,
-            _index = 152,
-        },
-        {
-            Done = { 95998 },
-            Coord = { x = -22.99, y = -9404.71 },
-            RaidIcon = { { npcID = 263399, questID = 95998 } },
-            HasSpell = 2366,
-            Zone = 1429,
-            _index = 153,
-        },
-        {
-            PickUp = { 96626, 97921 },
-            Coord = { x = -22.99, y = -9404.71 },
-            HasSpell = 2366,
-            Zone = 1429,
-            _index = 154,
-        },
-        {
-            Done = { 95998 },
-            Coord = { x = -22.99, y = -9404.71 },
-            RaidIcon = { { npcID = 263399, questID = 95998 } },
-            HasSpell = 2575,
-            Zone = 1429,
-            _index = 155,
-        },
-        {
-            PickUp = { 96626, 97923 },
-            Coord = { x = -22.99, y = -9404.71 },
-            HasSpell = 2575,
-            Zone = 1429,
-            _index = 156,
-        },
-        {
-            Done = { 95998 },
-            Coord = { x = -22.99, y = -9404.71 },
-            RaidIcon = { { npcID = 263399, questID = 95998 } },
-            Zone = 1429,
-            _index = 157,
         },
         {
             PickUp = { 96626 },
             Coord = { x = -22.99, y = -9404.71 },
             RaidIcon = { { npcID = 263399, questID = 96626 } },
             Zone = 1429,
-            _index = 158,
+            _index = 152,
         },
         {
             Qpart = { [91772] = { 1 } },
@@ -2502,7 +2456,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             Button = { ["91772-1"] = 247970 },
             Zone = 1429,
-            _index = 159,
+            _index = 153,
         },
         {
             LearnProfession = 2018,
@@ -2512,7 +2466,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 54,
             MinLevel = 5,
             Zone = 1429,
-            _index = 160,
+            _index = 154,
         },
         {
             LearnProfession = 2018,
@@ -2522,7 +2476,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 54,
             MinLevel = 5,
             Zone = 1429,
-            _index = 161,
+            _index = 155,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2488, quantity = 1, targetStock = true } },
@@ -2538,7 +2492,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 4,
             Money = { copper = 564, operator = ">=" },
             Zone = 1429,
-            _index = 162,
+            _index = 156,
         },
         {
             Waypoint = 54,
@@ -2548,7 +2502,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "ROGUE",
             EquippedItemStat = { slot = 16, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = "<", value = 3.8, precision = 1, allowMissing = true },
             Zone = 1429,
-            _index = 163,
+            _index = 157,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2490, quantity = 1, targetStock = true } },
@@ -2564,7 +2518,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 4,
             Money = { copper = 568, operator = ">=" },
             Zone = 1429,
-            _index = 164,
+            _index = 158,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2494, quantity = 1, targetStock = true } },
@@ -2580,7 +2534,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 3,
             Money = { copper = 401, operator = ">=" },
             Zone = 1429,
-            _index = 165,
+            _index = 159,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2493, quantity = 1 } },
@@ -2592,47 +2546,47 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 54,
             ItemCount = { itemID = 2493, count = 1, operator = "<" },
             Zone = 1429,
-            _index = 166,
+            _index = 160,
         },
         {
             SellItems = { junk = true, questID = 54 },
             Coord = { x = 87.87, y = -9462.26 },
             Class = { "MAGE", "PRIEST", "WARLOCK" },
             Zone = 1429,
-            _index = 167,
+            _index = 161,
         },
         {
             Done = { 54, 91772 },
             Coord = { x = 74.02, y = -9465.52 },
             RaidIcon = { { npcID = 240 } },
             Zone = 1429,
-            _index = 168,
+            _index = 162,
         },
         {
             PickUp = { 62, 91775 },
             Coord = { x = 74.02, y = -9465.52 },
             Zone = 1429,
-            _index = 169,
+            _index = 163,
         },
         {
             PickUp = { 60 },
             Coord = { x = 31.92, y = -9460.38 },
             RaidIcon = { { npcID = 253, questID = 60 } },
             Zone = 1429,
-            _index = 170,
+            _index = 164,
         },
         {
             Done = { 2158 },
             Coord = { x = 16.2, y = -9462.65 },
             RaidIcon = { { npcID = 295, questID = 2158 } },
             Zone = 1429,
-            _index = 171,
+            _index = 165,
         },
         {
             SetHS = 2158,
             Coord = { x = 16.2, y = -9462.65 },
             Zone = 1429,
-            _index = 172,
+            _index = 166,
         },
         {
             LearnProfession = 2550,
@@ -2641,14 +2595,14 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 5,
             Money = { copper = 100, operator = ">=" },
             Zone = 1429,
-            _index = 173,
+            _index = 167,
         },
         {
             Done = { 96626 },
             Coord = { x = -5.63, y = -9467.21 },
             RaidIcon = { { npcID = 1430, questID = 96626 } },
             Zone = 1429,
-            _index = 174,
+            _index = 168,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2946, quantity = 1 } },
@@ -2660,14 +2614,14 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 85,
             ItemCount = { itemID = 2946, count = 1, operator = "<" },
             Zone = 1429,
-            _index = 175,
+            _index = 169,
         },
         {
             DestroyItems = { items = { 2947 } },
             Class = "ROGUE",
             IsQuestUncompleted = 85,
             ItemCount = { operator = ">=", count = 1, itemID = 2946 },
-            _index = 176,
+            _index = 170,
         },
         {
             Waypoint = 85,
@@ -2676,7 +2630,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 5.0,
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 177,
+            _index = 171,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -2684,7 +2638,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 85,
             MinLevel = 1,
             Zone = 1429,
-            _index = 178,
+            _index = 172,
         },
         {
             Waypoint = 85,
@@ -2696,7 +2650,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             ItemCount = { itemID = 16321, count = 1, operator = "<" },
             Money = { copper = 105, operator = ">=" },
             Zone = 1429,
-            _index = 179,
+            _index = 173,
         },
         {
             BuyMerchant = { { itemID = 16321, quantity = 1, targetStock = true } },
@@ -2710,7 +2664,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 4,
             Money = { copper = 105, operator = ">=" },
             Zone = 1429,
-            _index = 180,
+            _index = 174,
         },
         {
             Waypoint = 85,
@@ -2719,7 +2673,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 9.0,
             Class = { "MAGE", "ROGUE" },
             Zone = 1429,
-            _index = 181,
+            _index = 175,
         },
         {
             Waypoint = 5623,
@@ -2729,7 +2683,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "PRIEST",
             Race = "Human",
             Zone = 1429,
-            _index = 182,
+            _index = 176,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -2737,7 +2691,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 85,
             MinLevel = 1,
             Zone = 1429,
-            _index = 183,
+            _index = 177,
         },
         {
             Done = { 5623 },
@@ -2746,7 +2700,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "PRIEST",
             Race = "Human",
             Zone = 1429,
-            _index = 184,
+            _index = 178,
         },
         {
             PickUp = { 5624 },
@@ -2755,7 +2709,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "PRIEST",
             Race = "Human",
             Zone = 1429,
-            _index = 185,
+            _index = 179,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -2763,7 +2717,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 85,
             MinLevel = 1,
             Zone = 1429,
-            _index = 186,
+            _index = 180,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -2772,7 +2726,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 1,
             Money = { operator = ">=", copper = 100 },
             Zone = 1429,
-            _index = 187,
+            _index = 181,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 414, quantity = 20 } },
@@ -2783,7 +2737,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 85,
             ItemCount = { operator = "<", count = 7, itemID = 414 },
             Zone = 1429,
-            _index = 188,
+            _index = 182,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -2791,7 +2745,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 85,
             MinLevel = 1,
             Zone = 1429,
-            _index = 189,
+            _index = 183,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -2799,14 +2753,14 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 85,
             MinLevel = 1,
             Zone = 1429,
-            _index = 190,
+            _index = 184,
         },
         {
             PickUp = { 47 },
             Coord = { x = 72.81, y = -9496.23 },
             RaidIcon = { { npcID = 241, questID = 47 } },
             Zone = 1429,
-            _index = 191,
+            _index = 185,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2506, quantity = 1, targetStock = true } },
@@ -2821,7 +2775,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 3,
             Money = { copper = 300, operator = ">=" },
             Zone = 1429,
-            _index = 192,
+            _index = 186,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2512, quantity = 200, targetStock = true } },
@@ -2834,7 +2788,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             ItemCount = { itemID = 2512, count = 200, operator = "<" },
             Money = { copper = 10, operator = ">=" },
             Zone = 1429,
-            _index = 193,
+            _index = 187,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -2842,7 +2796,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 85,
             MinLevel = 1,
             Zone = 1429,
-            _index = 194,
+            _index = 188,
         },
         {
             Qpart = { [5624] = { 1 } },
@@ -2851,14 +2805,14 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "PRIEST",
             Race = "Human",
             Zone = 1429,
-            _index = 195,
+            _index = 189,
         },
         {
             LootItems = { { itemID = 769, quantity = 4, questID = 86 } },
             Coord = { x = 271.79, y = -9759.98 },
             Range = 30,
             Zone = 1429,
-            _index = 196,
+            _index = 190,
         },
         {
             Waypoint = 85,
@@ -2866,7 +2820,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 338.47, y = -9889.69 },
             Range = 5,
             Zone = 1429,
-            _index = 197,
+            _index = 191,
         },
         {
             Grind = 6,
@@ -2874,14 +2828,14 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             AllOf = { { AnyOf = { { IsQuestNotOnQuest = 88, IsQuestUncompleted = 88 } } } },
             Zone = 1429,
-            _index = 198,
+            _index = 192,
         },
         {
             PickUp = { 85, 88 },
             Fillers = { [86] = { 1 } },
             Coord = { x = 332.43, y = -9894.99 },
             Zone = 1429,
-            _index = 199,
+            _index = 193,
         },
         {
             UseSpell = { spellID = 2018, questID = 85 },
@@ -2893,7 +2847,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             HasSpell = 2018,
             ItemCount = { count = 1, itemID = 2835, operator = ">=" },
             Zone = 1429,
-            _index = 200,
+            _index = 194,
         },
         {
             UseSpell = { spellID = 2018, questID = 85 },
@@ -2906,7 +2860,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             HasSpell = 2018,
             ItemCount = { count = 1, itemID = 2589, operator = ">=" },
             Zone = 1429,
-            _index = 201,
+            _index = 195,
         },
         {
             Fillers = { [86] = { 1 } },
@@ -2919,7 +2873,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 85,
             ItemCount = { count = 1, itemID = 2862, operator = ">=" },
             Zone = 1429,
-            _index = 202,
+            _index = 196,
         },
         {
             Fillers = { [86] = { 1 } },
@@ -2932,7 +2886,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 85,
             ItemCount = { count = 1, itemID = 3239, operator = ">=" },
             Zone = 1429,
-            _index = 203,
+            _index = 197,
         },
         {
             Done = { 85 },
@@ -2940,7 +2894,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 38.41, y = -9923.69 },
             RaidIcon = { { npcID = 247, questID = 85 } },
             Zone = 1429,
-            _index = 204,
+            _index = 198,
         },
         {
             PickUp = { 86 },
@@ -2948,7 +2902,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 38.41, y = -9923.69 },
             RaidIcon = { { npcID = 247, questID = 86 } },
             Zone = 1429,
-            _index = 205,
+            _index = 199,
         },
         {
             PickUp = { 106 },
@@ -2956,7 +2910,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 37.61, y = -10014.03 },
             RaidIcon = { { npcID = 251, questID = 106 } },
             Zone = 1429,
-            _index = 206,
+            _index = 200,
         },
         {
             SellItems = { junk = true, questID = 106 },
@@ -2964,7 +2918,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 65.28, y = -10008.2 },
             Class = { "HUNTER", "PALADIN", "ROGUE", "WARRIOR" },
             Zone = 1429,
-            _index = 207,
+            _index = 201,
         },
         {
             Waypoint = 106,
@@ -2973,7 +2927,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 5,
             Class = { "MAGE", "PRIEST", "WARLOCK" },
             Zone = 1429,
-            _index = 208,
+            _index = 202,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 1179, quantity = 1 } },
@@ -2984,7 +2938,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 106,
             ItemCount = { itemID = 1179, count = 1, operator = "<" },
             Zone = 1429,
-            _index = 209,
+            _index = 203,
         },
         {
             UseSpell = { spellID = 2018, questID = 106 },
@@ -2996,7 +2950,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             HasSpell = 2018,
             ItemCount = { count = 1, itemID = 2835, operator = ">=" },
             Zone = 1429,
-            _index = 210,
+            _index = 204,
         },
         {
             UseSpell = { spellID = 2018, questID = 106 },
@@ -3009,7 +2963,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             HasSpell = 2018,
             ItemCount = { count = 1, itemID = 2589, operator = ">=" },
             Zone = 1429,
-            _index = 211,
+            _index = 205,
         },
         {
             Fillers = { [86] = { 1 } },
@@ -3022,7 +2976,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 106,
             ItemCount = { count = 1, itemID = 2862, operator = ">=" },
             Zone = 1429,
-            _index = 212,
+            _index = 206,
         },
         {
             Fillers = { [86] = { 1 } },
@@ -3035,7 +2989,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 106,
             ItemCount = { count = 1, itemID = 3239, operator = ">=" },
             Zone = 1429,
-            _index = 213,
+            _index = 207,
         },
         {
             Done = { 106 },
@@ -3043,7 +2997,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 499.72, y = -9930.05 },
             RaidIcon = { { npcID = 252, questID = 106 } },
             Zone = 1429,
-            _index = 214,
+            _index = 208,
         },
         {
             PickUp = { 111 },
@@ -3051,42 +3005,42 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 499.72, y = -9930.05 },
             RaidIcon = { { npcID = 252, questID = 111 } },
             Zone = 1429,
-            _index = 215,
+            _index = 209,
         },
         {
             Qpart = { [86] = { 1 } },
             Coord = { x = 271.79, y = -9759.98 },
             Range = 30,
             Zone = 1429,
-            _index = 216,
+            _index = 210,
         },
         {
             Done = { 86 },
             Coord = { x = 338.47, y = -9889.69 },
             RaidIcon = { { npcID = 246, questID = 86 } },
             Zone = 1429,
-            _index = 217,
+            _index = 211,
         },
         {
             PickUp = { 84 },
             Coord = { x = 338.47, y = -9889.69 },
             RaidIcon = { { npcID = 246, questID = 84 } },
             Zone = 1429,
-            _index = 218,
+            _index = 212,
         },
         {
             Done = { 111 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 34.945, 83.855),
             RaidIcon = { { npcID = 248, questID = 111 } },
             Zone = 1429,
-            _index = 219,
+            _index = 213,
         },
         {
             PickUp = { 107 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 34.945, 83.855),
             RaidIcon = { { npcID = 248, questID = 107 } },
             Zone = 1429,
-            _index = 220,
+            _index = 214,
         },
         {
             UseSpell = { spellID = 2018, questID = 84 },
@@ -3094,7 +3048,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = { "ROGUE", "WARRIOR" },
             HasSpell = 2018,
             ItemCount = { operator = ">=", count = 1, itemID = 2835 },
-            _index = 221,
+            _index = 215,
         },
         {
             UseSpell = { spellID = 2018, questID = 84 },
@@ -3103,7 +3057,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "PALADIN",
             HasSpell = 2018,
             ItemCount = { operator = ">=", count = 1, itemID = 2589 },
-            _index = 222,
+            _index = 216,
         },
         {
             UseItem = { itemID = 2862, itemSpellID = 2828 },
@@ -3112,7 +3066,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             HasSpell = 2018,
             IsQuestUncompleted = 84,
             ItemCount = { operator = ">=", count = 1, itemID = 2862 },
-            _index = 223,
+            _index = 217,
         },
         {
             UseItem = { itemID = 3239, itemSpellID = 3112 },
@@ -3121,7 +3075,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             HasSpell = 2018,
             IsQuestUncompleted = 84,
             ItemCount = { operator = ">=", count = 1, itemID = 3239 },
-            _index = 224,
+            _index = 218,
         },
         {
             Done = { 84 },
@@ -3129,7 +3083,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 38.41, y = -9923.69 },
             RaidIcon = { { npcID = 247, questID = 84 } },
             Zone = 1429,
-            _index = 225,
+            _index = 219,
         },
         {
             PickUp = { 87 },
@@ -3137,7 +3091,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 38.41, y = -9923.69 },
             RaidIcon = { { npcID = 247, questID = 87 } },
             Zone = 1429,
-            _index = 226,
+            _index = 220,
         },
         {
             Waypoint = 62,
@@ -3145,7 +3099,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 15,
             AnyOf = { { IsQuestOnQuest = 62, Not = { IsQuestReadyForTurnIn = 62 } }, { IsQuestOnQuest = 87, Not = { IsQuestReadyForTurnIn = 87 } } },
             Zone = 1429,
-            _index = 227,
+            _index = 221,
         },
         {
             Qpart = { [62] = { 1 } },
@@ -3154,7 +3108,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 165.65, y = -9817.985 },
             Range = 30,
             Zone = 1429,
-            _index = 228,
+            _index = 222,
         },
         {
             Qpart = { [87] = { 1 } },
@@ -3164,7 +3118,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 10,
             RaidIcon = { { npcID = 327, questID = 87, objectiveIndex = 1 } },
             Zone = 1429,
-            _index = 229,
+            _index = 223,
         },
         {
             Qpart = { [91775] = { 1 } },
@@ -3172,7 +3126,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 91.2, y = -9788.5 },
             Range = 30,
             Zone = 1429,
-            _index = 230,
+            _index = 224,
         },
         {
             Note = { "SAVE_ONE_MINOR_HEALING_POTION_LATER_ENCOUNTER" },
@@ -3182,7 +3136,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARRIOR",
             IsQuestUncompleted = 87,
             Zone = 1429,
-            _index = 231,
+            _index = 225,
         },
         {
             Waypoint = 87,
@@ -3190,7 +3144,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 15,
             IsQuestOnQuest = 87,
             Zone = 1429,
-            _index = 232,
+            _index = 226,
         },
         {
             Qpart = { [60] = { 1 }, [47] = { 1 } },
@@ -3200,7 +3154,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 475 }, { npcID = 40 } },
             IsQuestNotOnQuest = 91775,
             Zone = 1429,
-            _index = 233,
+            _index = 227,
         },
         {
             Qpart = { [60] = { 1 }, [47] = { 1 } },
@@ -3209,14 +3163,14 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             RaidIcon = { { npcID = 475 }, { npcID = 40 } },
             Zone = 1429,
-            _index = 234,
+            _index = 228,
         },
         {
             Qpart = { [91775] = { 2 } },
             Coord = { x = 217.89, y = -9873.42 },
             Range = 30,
             Zone = 1429,
-            _index = 235,
+            _index = 229,
         },
         {
             Done = { 87 },
@@ -3224,7 +3178,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 338.47, y = -9889.69 },
             RaidIcon = { { npcID = 246, questID = 87 } },
             Zone = 1429,
-            _index = 236,
+            _index = 230,
         },
         {
             Waypoint = 47,
@@ -3233,7 +3187,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20,
             AllOf = { { AnyOf = { { Hardcore = true }, { MinLevel = 10 } } } },
             Zone = 1429,
-            _index = 237,
+            _index = 231,
         },
         {
             DeathSkip = true,
@@ -3245,7 +3199,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 47,
             SkipForLvl = 10,
             Zone = 1429,
-            _index = 238,
+            _index = 232,
         },
         {
             Qpart = { [47] = { 1 } },
@@ -3254,7 +3208,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             RaidIcon = { { npcID = 475 }, { npcID = 40 } },
             Zone = 1429,
-            _index = 239,
+            _index = 233,
         },
         {
             Done = { 47 },
@@ -3263,7 +3217,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 72.81, y = -9496.23 },
             RaidIcon = { { npcID = 241, questID = 47 } },
             Zone = 1429,
-            _index = 240,
+            _index = 234,
         },
         {
             Done = { 62 },
@@ -3271,7 +3225,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 74.02, y = -9465.52 },
             RaidIcon = { { npcID = 240, questID = 62 } },
             Zone = 1429,
-            _index = 241,
+            _index = 235,
         },
         {
             Done = { 60 },
@@ -3279,7 +3233,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 31.92, y = -9460.38 },
             RaidIcon = { { npcID = 253, questID = 60 } },
             Zone = 1429,
-            _index = 242,
+            _index = 236,
         },
         {
             Done = { 107 },
@@ -3287,7 +3241,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 31.92, y = -9460.38 },
             RaidIcon = { { npcID = 253, questID = 107 } },
             Zone = 1429,
-            _index = 243,
+            _index = 237,
         },
         {
             Grind = 7,
@@ -3295,7 +3249,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             AllOf = { { AnyOf = { { IsQuestNotOnQuest = 40, IsQuestUncompleted = 40 } } } },
             Zone = 1429,
-            _index = 244,
+            _index = 238,
         },
         {
             PickUp = { 40 },
@@ -3303,6 +3257,53 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Note = { "NOT_VENDOR_BAG_MARBLES_REWARD_INCREDIBLY_VALUABLE" },
             Coord = { x = 72.81, y = -9496.23 },
             RaidIcon = { { npcID = 241, questID = 40 } },
+            Zone = 1429,
+            _index = 239,
+        },
+        {
+            PickUp = { 76 },
+            Fillers = { [91775] = { 2 } },
+            Coord = { x = 74.02, y = -9465.52 },
+            RaidIcon = { { npcID = 240, questID = 76 } },
+            Zone = 1429,
+            _index = 240,
+        },
+        {
+            Done = { 40 },
+            Fillers = { [91775] = { 2 } },
+            Coord = { x = 74.02, y = -9465.52 },
+            RaidIcon = { { npcID = 240, questID = 40 } },
+            Zone = 1429,
+            _index = 241,
+        },
+        {
+            PickUp = { 35 },
+            Fillers = { [91775] = { 2 } },
+            Coord = { x = 74.02, y = -9465.52 },
+            RaidIcon = { { npcID = 240, questID = 35 } },
+            Zone = 1429,
+            _index = 242,
+        },
+        {
+            Done = { 91775 },
+            Coord = { x = 74.02, y = -9465.52 },
+            IsQuestReadyForTurnIn = 91775,
+            Zone = 1429,
+            _index = 243,
+        },
+        {
+            PickUp = { 91777 },
+            Fillers = { [91775] = { 2 } },
+            Coord = { x = 74.02, y = -9465.52 },
+            IsQuestCompleted = 91775,
+            Zone = 1429,
+            _index = 244,
+        },
+        {
+            Done = { 62 },
+            Fillers = { [91775] = { 2 } },
+            Coord = { x = 74.02, y = -9465.52 },
+            RaidIcon = { { npcID = 240, questID = 62 } },
             Zone = 1429,
             _index = 245,
         },
@@ -3331,60 +3332,13 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             _index = 248,
         },
         {
-            Done = { 91775 },
-            Coord = { x = 74.02, y = -9465.52 },
-            IsQuestReadyForTurnIn = 91775,
-            Zone = 1429,
-            _index = 249,
-        },
-        {
-            PickUp = { 91777 },
-            Fillers = { [91775] = { 2 } },
-            Coord = { x = 74.02, y = -9465.52 },
-            IsQuestCompleted = 91775,
-            Zone = 1429,
-            _index = 250,
-        },
-        {
-            Done = { 62 },
-            Fillers = { [91775] = { 2 } },
-            Coord = { x = 74.02, y = -9465.52 },
-            RaidIcon = { { npcID = 240, questID = 62 } },
-            Zone = 1429,
-            _index = 251,
-        },
-        {
-            PickUp = { 76 },
-            Fillers = { [91775] = { 2 } },
-            Coord = { x = 74.02, y = -9465.52 },
-            RaidIcon = { { npcID = 240, questID = 76 } },
-            Zone = 1429,
-            _index = 252,
-        },
-        {
-            Done = { 40 },
-            Fillers = { [91775] = { 2 } },
-            Coord = { x = 74.02, y = -9465.52 },
-            RaidIcon = { { npcID = 240, questID = 40 } },
-            Zone = 1429,
-            _index = 253,
-        },
-        {
-            PickUp = { 35 },
-            Fillers = { [91775] = { 2 } },
-            Coord = { x = 74.02, y = -9465.52 },
-            RaidIcon = { { npcID = 240, questID = 35 } },
-            Zone = 1429,
-            _index = 254,
-        },
-        {
             SellItems = { junk = true, questID = 60 },
             Fillers = { [91775] = { 2 } },
             Coord = { x = 94.01, y = -9464.89 },
             Class = "WARRIOR",
             EquippedItemStat = { slot = 16, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = ">", value = 3.8, precision = 1, allowMissing = true },
             Zone = 1429,
-            _index = 255,
+            _index = 249,
         },
         {
             SellItems = { junk = true, questID = 60 },
@@ -3392,7 +3346,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 94.01, y = -9464.89 },
             Class = { "HUNTER", "MAGE", "PRIEST", "WARLOCK" },
             Zone = 1429,
-            _index = 256,
+            _index = 250,
         },
         {
             SellItems = { junk = true, questID = 60 },
@@ -3401,7 +3355,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "ROGUE",
             EquippedItemStat = { slot = 16, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = ">", value = 3.3, precision = 1, allowMissing = true },
             Zone = 1429,
-            _index = 257,
+            _index = 251,
         },
         {
             SellItems = { junk = true, questID = 60 },
@@ -3410,7 +3364,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "PALADIN",
             EquippedItemStat = { slot = 16, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = ">", value = 5.0, precision = 1, allowMissing = true },
             Zone = 1429,
-            _index = 258,
+            _index = 252,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2488, quantity = 1, targetStock = true } },
@@ -3427,7 +3381,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 4,
             Money = { operator = ">=", copper = 564 },
             Zone = 1429,
-            _index = 259,
+            _index = 253,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2490, quantity = 1, targetStock = true } },
@@ -3445,7 +3399,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 4,
             Money = { operator = ">=", copper = 568 },
             Zone = 1429,
-            _index = 260,
+            _index = 254,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2494, quantity = 1, targetStock = true } },
@@ -3463,7 +3417,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 3,
             Money = { operator = ">=", copper = 401 },
             Zone = 1429,
-            _index = 261,
+            _index = 255,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2493, quantity = 1 } },
@@ -3476,7 +3430,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 60,
             ItemCount = { itemID = 2493, count = 1, operator = "<" },
             Zone = 1429,
-            _index = 262,
+            _index = 256,
         },
         {
             Qpart = { [60] = { 1 } },
@@ -3485,7 +3439,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             RaidIcon = { { npcID = 475 }, { npcID = 40 } },
             Zone = 1429,
-            _index = 263,
+            _index = 257,
         },
         {
             PickUp = { 61 },
@@ -3493,7 +3447,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 31.92, y = -9460.38 },
             RaidIcon = { { npcID = 253, questID = 61 } },
             Zone = 1429,
-            _index = 264,
+            _index = 258,
         },
         {
             PickUp = { 112 },
@@ -3501,7 +3455,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 31.92, y = -9460.38 },
             RaidIcon = { { npcID = 253, questID = 112 } },
             Zone = 1429,
-            _index = 265,
+            _index = 259,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -3510,7 +3464,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 99127,
             MinLevel = 1,
             Zone = 1429,
-            _index = 266,
+            _index = 260,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -3519,7 +3473,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 99127,
             MinLevel = 1,
             Zone = 1429,
-            _index = 267,
+            _index = 261,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -3528,7 +3482,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 99127,
             MinLevel = 1,
             Zone = 1429,
-            _index = 268,
+            _index = 262,
         },
         {
             Waypoint = 99127,
@@ -3538,7 +3492,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 10.0,
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 269,
+            _index = 263,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -3547,7 +3501,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 99127,
             MinLevel = 1,
             Zone = 1429,
-            _index = 270,
+            _index = 264,
         },
         {
             Waypoint = 99127,
@@ -3559,7 +3513,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             ItemCount = { itemID = 16302, count = 1, operator = "<" },
             Money = { copper = 105, operator = ">=" },
             Zone = 1429,
-            _index = 271,
+            _index = 265,
         },
         {
             BuyMerchant = { { itemID = 16302, quantity = 1, targetStock = true } },
@@ -3574,7 +3528,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 8,
             Money = { copper = 105, operator = ">=" },
             Zone = 1429,
-            _index = 272,
+            _index = 266,
         },
         {
             Waypoint = 99127,
@@ -3584,7 +3538,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 9.0,
             Class = { "MAGE", "PALADIN", "ROGUE", "WARRIOR" },
             Zone = 1429,
-            _index = 273,
+            _index = 267,
         },
         {
             Waypoint = 5624,
@@ -3595,7 +3549,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "PRIEST",
             Race = "Human",
             Zone = 1429,
-            _index = 274,
+            _index = 268,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -3604,7 +3558,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 99127,
             MinLevel = 1,
             Zone = 1429,
-            _index = 275,
+            _index = 269,
         },
         {
             Done = { 5624 },
@@ -3614,7 +3568,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "PRIEST",
             Race = "Human",
             Zone = 1429,
-            _index = 276,
+            _index = 270,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -3623,7 +3577,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 99127,
             MinLevel = 1,
             Zone = 1429,
-            _index = 277,
+            _index = 271,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -3632,7 +3586,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 99127,
             MinLevel = 1,
             Zone = 1429,
-            _index = 278,
+            _index = 272,
         },
         {
             LearnProfession = 3273,
@@ -3642,7 +3596,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 5,
             Money = { operator = ">=", copper = 100 },
             Zone = 1429,
-            _index = 279,
+            _index = 273,
         },
         {
             BuyMerchant = { { itemID = 4496, quantity = 4, targetStock = true, optional = true, bagSlots = 6 } },
@@ -3653,78 +3607,78 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 151, questID = 91775, objectiveIndex = 2 } },
             Money = { copper = 1250, operator = ">=" },
             Zone = 1429,
+            _index = 274,
+        },
+        {
+            Waypoint = 99127,
+            Fillers = { [91775] = { 2 } },
+            Coord = { x = 16.2, y = -9462.65 },
+            Range = 5,
+            Class = { "ROGUE", "WARRIOR" },
+            Zone = 1429,
+            _index = 275,
+        },
+        {
+            BuyMerchant = { { isSupply = true, itemID = 414, quantity = 1 } },
+            Fillers = { [91775] = { 2 } },
+            Coord = { x = 16.2, y = -9462.65 },
+            Range = 5,
+            Class = { "ROGUE", "WARRIOR" },
+            IsQuestUncompleted = 99127,
+            ItemCount = { itemID = 414, count = 1, operator = "<" },
+            Zone = 1429,
+            _index = 276,
+        },
+        {
+            Waypoint = 99127,
+            Fillers = { [91775] = { 2 } },
+            Coord = { x = 16.2, y = -9462.65 },
+            Range = 5,
+            Class = { "HUNTER", "PALADIN" },
+            Zone = 1429,
+            _index = 277,
+        },
+        {
+            BuyMerchant = { { isSupply = true, itemID = 414, quantity = 1 } },
+            Fillers = { [91775] = { 2 } },
+            Coord = { x = 16.2, y = -9462.65 },
+            Range = 5,
+            Class = { "HUNTER", "PALADIN" },
+            IsQuestUncompleted = 99127,
+            ItemCount = { itemID = 414, count = 1, operator = "<" },
+            Zone = 1429,
+            _index = 278,
+        },
+        {
+            BuyMerchant = { { isSupply = true, itemID = 1179, quantity = 1 } },
+            Fillers = { [91775] = { 2 } },
+            Coord = { x = 16.2, y = -9462.65 },
+            Range = 5,
+            Class = { "HUNTER", "PALADIN" },
+            IsQuestUncompleted = 99127,
+            ItemCount = { itemID = 1179, count = 1, operator = "<" },
+            Zone = 1429,
+            _index = 279,
+        },
+        {
+            Waypoint = 99127,
+            Fillers = { [91775] = { 2 } },
+            Coord = { x = 16.2, y = -9462.65 },
+            Range = 5,
+            Class = { "MAGE", "PRIEST", "WARLOCK" },
+            Zone = 1429,
             _index = 280,
         },
         {
-            Waypoint = 99127,
+            BuyMerchant = { { isSupply = true, itemID = 1179, quantity = 1 } },
             Fillers = { [91775] = { 2 } },
             Coord = { x = 16.2, y = -9462.65 },
             Range = 5,
-            Class = { "ROGUE", "WARRIOR" },
+            Class = { "MAGE", "PRIEST", "WARLOCK" },
+            IsQuestUncompleted = 99127,
+            ItemCount = { itemID = 1179, count = 1, operator = "<" },
             Zone = 1429,
             _index = 281,
-        },
-        {
-            BuyMerchant = { { isSupply = true, itemID = 414, quantity = 1 } },
-            Fillers = { [91775] = { 2 } },
-            Coord = { x = 16.2, y = -9462.65 },
-            Range = 5,
-            Class = { "ROGUE", "WARRIOR" },
-            IsQuestUncompleted = 99127,
-            ItemCount = { itemID = 414, count = 1, operator = "<" },
-            Zone = 1429,
-            _index = 282,
-        },
-        {
-            Waypoint = 99127,
-            Fillers = { [91775] = { 2 } },
-            Coord = { x = 16.2, y = -9462.65 },
-            Range = 5,
-            Class = { "HUNTER", "PALADIN" },
-            Zone = 1429,
-            _index = 283,
-        },
-        {
-            BuyMerchant = { { isSupply = true, itemID = 414, quantity = 1 } },
-            Fillers = { [91775] = { 2 } },
-            Coord = { x = 16.2, y = -9462.65 },
-            Range = 5,
-            Class = { "HUNTER", "PALADIN" },
-            IsQuestUncompleted = 99127,
-            ItemCount = { itemID = 414, count = 1, operator = "<" },
-            Zone = 1429,
-            _index = 284,
-        },
-        {
-            BuyMerchant = { { isSupply = true, itemID = 1179, quantity = 1 } },
-            Fillers = { [91775] = { 2 } },
-            Coord = { x = 16.2, y = -9462.65 },
-            Range = 5,
-            Class = { "HUNTER", "PALADIN" },
-            IsQuestUncompleted = 99127,
-            ItemCount = { itemID = 1179, count = 1, operator = "<" },
-            Zone = 1429,
-            _index = 285,
-        },
-        {
-            Waypoint = 99127,
-            Fillers = { [91775] = { 2 } },
-            Coord = { x = 16.2, y = -9462.65 },
-            Range = 5,
-            Class = { "MAGE", "PRIEST", "WARLOCK" },
-            Zone = 1429,
-            _index = 286,
-        },
-        {
-            BuyMerchant = { { isSupply = true, itemID = 1179, quantity = 1 } },
-            Fillers = { [91775] = { 2 } },
-            Coord = { x = 16.2, y = -9462.65 },
-            Range = 5,
-            Class = { "MAGE", "PRIEST", "WARLOCK" },
-            IsQuestUncompleted = 99127,
-            ItemCount = { itemID = 1179, count = 1, operator = "<" },
-            Zone = 1429,
-            _index = 287,
         },
         {
             PickUp = { 99127 },
@@ -3732,7 +3686,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 47.5, 62.2),
             RaidIcon = { { npcID = 383, questID = 99127 } },
             Zone = 1429,
-            _index = 288,
+            _index = 282,
         },
         {
             PickUp = { 99143 },
@@ -3741,7 +3695,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 1651, questID = 99143 } },
             Hardcore = false,
             Zone = 1429,
-            _index = 289,
+            _index = 283,
         },
         {
             Qpart = { [99127] = { 1 } },
@@ -3750,7 +3704,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 48.8, 62.4),
             Range = 30,
             Zone = 1429,
-            _index = 290,
+            _index = 284,
         },
         {
             Done = { 99127 },
@@ -3758,7 +3712,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 47.5, 62.2),
             RaidIcon = { { npcID = 383, questID = 99127 } },
             Zone = 1429,
-            _index = 291,
+            _index = 285,
         },
         {
             PickUp = { 99128 },
@@ -3766,28 +3720,28 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 47.5, 62.2),
             RaidIcon = { { npcID = 383, questID = 99128 } },
             Zone = 1429,
-            _index = 292,
+            _index = 286,
         },
         {
-            Qpart = { [99128] = { 2, 1 }, [112] = { 1 } },
+            Qpart = { [99128] = { 1, 2 }, [112] = { 1 } },
             Fillers = { [99143] = { 1 }, [91775] = { 2 } },
             Note = { "LOOT_JUNK_PILES_GROUND_SHINY_JUNK_UNABLE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 54.535, 64.587),
             Range = 30,
-            RaidIcon = { { npcID = 735 }, { npcID = 285 } },
+            RaidIcon = { { npcID = 285 }, { npcID = 735 } },
             Hardcore = false,
             Zone = 1429,
-            _index = 293,
+            _index = 287,
         },
         {
-            Qpart = { [99128] = { 2, 1 }, [112] = { 1 } },
+            Qpart = { [99128] = { 1, 2 }, [112] = { 1 } },
             Fillers = { [91775] = { 2 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 54.535, 64.587),
             Range = 30,
-            RaidIcon = { { npcID = 735 }, { npcID = 285 } },
+            RaidIcon = { { npcID = 285 }, { npcID = 735 } },
             Hardcore = true,
             Zone = 1429,
-            _index = 294,
+            _index = 288,
         },
         {
             Qpart = { [99143] = { 1 } },
@@ -3797,7 +3751,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             Hardcore = false,
             Zone = 1429,
-            _index = 295,
+            _index = 289,
         },
         {
             Done = { 99143 },
@@ -3807,13 +3761,13 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestOnQuest = 99143,
             IsQuestReadyForTurnIn = 99143,
             Zone = 1429,
-            _index = 296,
+            _index = 290,
         },
         {
             Qpart = { [99128] = { 1, 2 } },
             NoArrow = true,
-            RaidIcon = { { npcID = 285, questID = 99128, objectiveIndex = 2 }, { npcID = 735, questID = 99128, objectiveIndex = 1 } },
-            _index = 297,
+            RaidIcon = { { npcID = 285, questID = 99128, objectiveIndex = 1 }, { npcID = 735, questID = 99128, objectiveIndex = 2 } },
+            _index = 291,
         },
         {
             Done = { 99128 },
@@ -3821,7 +3775,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 47.5, 62.2),
             RaidIcon = { { npcID = 383, questID = 99128 } },
             Zone = 1429,
-            _index = 298,
+            _index = 292,
         },
         {
             PickUp = { 99129 },
@@ -3829,7 +3783,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 47.5, 62.2),
             RaidIcon = { { npcID = 383, questID = 99129 } },
             Zone = 1429,
-            _index = 299,
+            _index = 293,
         },
         {
             UseSpell = { spellID = 2018, questID = 76 },
@@ -3841,7 +3795,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             HasSpell = 2018,
             ItemCount = { count = 1, itemID = 2835, operator = ">=" },
             Zone = 1429,
-            _index = 300,
+            _index = 294,
         },
         {
             UseSpell = { spellID = 2018, questID = 76 },
@@ -3854,7 +3808,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             HasSpell = 2018,
             ItemCount = { count = 1, itemID = 2589, operator = ">=" },
             Zone = 1429,
-            _index = 301,
+            _index = 295,
         },
         {
             Fillers = { [91775] = { 2 } },
@@ -3867,7 +3821,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestOnQuest = 91777,
             ItemCount = { itemID = 2862, count = 1, operator = ">=" },
             Zone = 1429,
-            _index = 302,
+            _index = 296,
         },
         {
             Fillers = { [91775] = { 2 } },
@@ -3880,7 +3834,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestOnQuest = 91777,
             ItemCount = { itemID = 3239, count = 1, operator = ">=" },
             Zone = 1429,
-            _index = 303,
+            _index = 297,
         },
         {
             Waypoint = 76,
@@ -3889,7 +3843,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestOnQuest = 76,
             Not = { IsQuestReadyForTurnIn = 76 },
             Zone = 1429,
-            _index = 304,
+            _index = 298,
         },
         {
             Waypoint = 91777,
@@ -3899,7 +3853,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 15,
             IsQuestOnQuest = 91777,
             Zone = 1429,
-            _index = 305,
+            _index = 299,
         },
         {
             Waypoint = 76,
@@ -3908,7 +3862,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestOnQuest = 76,
             Not = { IsQuestReadyForTurnIn = 76 },
             Zone = 1429,
-            _index = 306,
+            _index = 300,
         },
         {
             Qpart = { [76] = { 1 } },
@@ -3916,7 +3870,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -574.675, y = -9115.625 },
             Range = 30,
             Zone = 1429,
-            _index = 307,
+            _index = 301,
         },
         {
             Qpart = { [91777] = { 1 } },
@@ -3926,7 +3880,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             IsQuestOnQuest = 91777,
             Zone = 1429,
-            _index = 308,
+            _index = 302,
         },
         {
             Qpart = { [91777] = { 2 } },
@@ -3936,7 +3890,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             IsQuestOnQuest = 91777,
             Zone = 1429,
-            _index = 309,
+            _index = 303,
         },
         {
             Waypoint = 91777,
@@ -3945,7 +3899,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 10,
             IsQuestOnQuest = 91777,
             Zone = 1429,
-            _index = 310,
+            _index = 304,
         },
         {
             Waypoint = 91777,
@@ -3954,7 +3908,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 10,
             IsQuestOnQuest = 91777,
             Zone = 1429,
-            _index = 311,
+            _index = 305,
         },
         {
             Waypoint = 91777,
@@ -3963,7 +3917,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 10,
             IsQuestOnQuest = 91777,
             Zone = 1429,
-            _index = 312,
+            _index = 306,
         },
         {
             Waypoint = 91777,
@@ -3972,7 +3926,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 18,
             IsQuestOnQuest = 91777,
             Zone = 1429,
-            _index = 313,
+            _index = 307,
         },
         {
             Waypoint = 91777,
@@ -3982,7 +3936,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 951, questID = 91775, objectiveIndex = 2 } },
             IsQuestOnQuest = 91777,
             Zone = 1429,
-            _index = 314,
+            _index = 308,
         },
         {
             Done = { 91777 },
@@ -3991,7 +3945,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 951, questID = 91777 } },
             IsQuestOnQuest = 91777,
             Zone = 1429,
-            _index = 315,
+            _index = 309,
         },
         {
             Waypoint = 35,
@@ -3999,7 +3953,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -439.5, y = -9118.5 },
             Range = 20,
             Zone = 1429,
-            _index = 316,
+            _index = 310,
         },
         {
             Waypoint = 35,
@@ -4007,7 +3961,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -468.4, y = -9147.2 },
             Range = 10.0,
             Zone = 1429,
-            _index = 317,
+            _index = 311,
         },
         {
             Waypoint = 35,
@@ -4015,7 +3969,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -497.1, y = -9173.0 },
             Range = 20.0,
             Zone = 1429,
-            _index = 318,
+            _index = 312,
         },
         {
             UseSpell = { spellID = 2018, questID = 2178 },
@@ -4027,7 +3981,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             HasSpell = 2018,
             ItemCount = { count = 1, itemID = 2835, operator = ">=" },
             Zone = 1429,
-            _index = 319,
+            _index = 313,
         },
         {
             UseSpell = { spellID = 2018, questID = 2178 },
@@ -4040,7 +3994,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             HasSpell = 2018,
             ItemCount = { count = 1, itemID = 2589, operator = ">=" },
             Zone = 1429,
-            _index = 320,
+            _index = 314,
         },
         {
             Fillers = { [91775] = { 2 } },
@@ -4053,7 +4007,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 35,
             ItemCount = { count = 1, itemID = 2862, operator = ">=" },
             Zone = 1429,
-            _index = 321,
+            _index = 315,
         },
         {
             Fillers = { [91775] = { 2 } },
@@ -4066,7 +4020,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 35,
             ItemCount = { count = 1, itemID = 3239, operator = ">=" },
             Zone = 1429,
-            _index = 322,
+            _index = 316,
         },
         {
             Waypoint = 35,
@@ -4075,7 +4029,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 61.82, 53.871),
             Range = 15.0,
             Zone = 1429,
-            _index = 323,
+            _index = 317,
         },
         {
             Note = { "KITE_YOUNG_FOREST_BEAR_GUARD_THOMAS", "ACCEPT_QUEST_BEAST_DIES_RECEIVE_CREDIT", "DEAL_MORE_50_DAMAGE_YOURSELF_GET_CREDIT" },
@@ -4084,7 +4038,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             IsQuestUncompleted = 35,
             Zone = 1429,
-            _index = 324,
+            _index = 318,
         },
         {
             Done = { 35 },
@@ -4092,7 +4046,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1032.06, y = -9610.23 },
             RaidIcon = { { npcID = 261, questID = 35 } },
             Zone = 1429,
-            _index = 325,
+            _index = 319,
         },
         {
             PickUp = { 37, 52 },
@@ -4100,21 +4054,21 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1032.06, y = -9610.23 },
             RaidIcon = { { npcID = 261 } },
             Zone = 1429,
-            _index = 326,
+            _index = 320,
         },
         {
             Done = { 37 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 } },
             Coord = { x = -986.35, y = -9336.06 },
             Zone = 1429,
-            _index = 327,
+            _index = 321,
         },
         {
             PickUp = { 45 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 } },
             Coord = { x = -986.35, y = -9336.06 },
             Zone = 1429,
-            _index = 328,
+            _index = 322,
         },
         {
             PickUp = { 5545 },
@@ -4122,14 +4076,14 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1289.22, y = -9469.8 },
             RaidIcon = { { npcID = 10616, questID = 5545 } },
             Zone = 1429,
-            _index = 329,
+            _index = 323,
         },
         {
             SellItems = { junk = true, questID = 45 },
             Fillers = { [91775] = { 2 } },
             Coord = { x = -1355.2, y = -9469.27 },
             Zone = 1429,
-            _index = 330,
+            _index = 324,
         },
         {
             Done = { 45 },
@@ -4138,146 +4092,146 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1234.31, y = -9224.18 },
             Class = "PALADIN",
             Hardcore = false,
+            Zone = 1429,
+            _index = 325,
+        },
+        {
+            PickUp = { 71 },
+            Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
+            Note = { "RUN_TOP_ROLF_CORPSE_CAST_DIVINE_PROTECTION", "FLEE_RESET_UNWANTED_ENEMIES" },
+            Coord = { x = -1234.31, y = -9224.18 },
+            Class = "PALADIN",
+            Hardcore = false,
+            Zone = 1429,
+            _index = 326,
+        },
+        {
+            Done = { 45 },
+            Fillers = { [91775] = { 2 }, [52] = { 1, 2 } },
+            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_NUKE", "REMEMBER_DURING_DIVINE_PROTECTION_UNABLE_ATTACK" },
+            Coord = { x = -1234.31, y = -9224.18 },
+            Class = "PALADIN",
+            Hardcore = true,
+            Zone = 1429,
+            _index = 327,
+        },
+        {
+            PickUp = { 71 },
+            Fillers = { [91775] = { 2 }, [52] = { 1, 2 } },
+            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_NUKE", "REMEMBER_DURING_DIVINE_PROTECTION_UNABLE_ATTACK" },
+            Coord = { x = -1234.31, y = -9224.18 },
+            Class = "PALADIN",
+            Hardcore = true,
+            Zone = 1429,
+            _index = 328,
+        },
+        {
+            Done = { 45 },
+            Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
+            Note = { "ENEMIES_CAN_HEAL", "POOL_100_RAGE_PULL_2_MURLOCS_FRONT" },
+            Coord = { x = -1234.31, y = -9224.18 },
+            Class = "WARRIOR",
+            Zone = 1429,
+            _index = 329,
+        },
+        {
+            PickUp = { 71 },
+            Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
+            Note = { "ENEMIES_CAN_HEAL", "POOL_100_RAGE_PULL_2_MURLOCS_FRONT" },
+            Coord = { x = -1234.31, y = -9224.18 },
+            Class = "WARRIOR",
+            Zone = 1429,
+            _index = 330,
+        },
+        {
+            Done = { 45 },
+            Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
+            Note = { "ENEMIES_CAN_HEAL" },
+            Coord = { x = -1234.31, y = -9224.18 },
+            Class = "HUNTER",
             Zone = 1429,
             _index = 331,
         },
         {
             PickUp = { 71 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "RUN_TOP_ROLF_CORPSE_CAST_DIVINE_PROTECTION", "FLEE_RESET_UNWANTED_ENEMIES" },
+            Note = { "ENEMIES_CAN_HEAL" },
             Coord = { x = -1234.31, y = -9224.18 },
-            Class = "PALADIN",
-            Hardcore = false,
+            Class = "HUNTER",
             Zone = 1429,
             _index = 332,
         },
         {
             Done = { 45 },
-            Fillers = { [91775] = { 2 }, [52] = { 1, 2 } },
-            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_NUKE", "REMEMBER_DURING_DIVINE_PROTECTION_UNABLE_ATTACK" },
+            Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
+            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_POLYMORPH" },
             Coord = { x = -1234.31, y = -9224.18 },
-            Class = "PALADIN",
-            Hardcore = true,
+            Class = "MAGE",
             Zone = 1429,
             _index = 333,
         },
         {
             PickUp = { 71 },
-            Fillers = { [91775] = { 2 }, [52] = { 1, 2 } },
-            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_NUKE", "REMEMBER_DURING_DIVINE_PROTECTION_UNABLE_ATTACK" },
+            Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
+            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_POLYMORPH" },
             Coord = { x = -1234.31, y = -9224.18 },
-            Class = "PALADIN",
-            Hardcore = true,
+            Class = "MAGE",
             Zone = 1429,
             _index = 334,
         },
         {
             Done = { 45 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "POOL_100_RAGE_PULL_2_MURLOCS_FRONT" },
+            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_FOCUS" },
             Coord = { x = -1234.31, y = -9224.18 },
-            Class = "WARRIOR",
+            Class = "ROGUE",
             Zone = 1429,
             _index = 335,
         },
         {
             PickUp = { 71 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "POOL_100_RAGE_PULL_2_MURLOCS_FRONT" },
+            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_FOCUS" },
             Coord = { x = -1234.31, y = -9224.18 },
-            Class = "WARRIOR",
+            Class = "ROGUE",
             Zone = 1429,
             _index = 336,
         },
         {
             Done = { 45 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL" },
+            Note = { "ENEMIES_CAN_HEAL", "CAST_RENEW_POWER_WORD_SHIELD_GET_FULL" },
             Coord = { x = -1234.31, y = -9224.18 },
-            Class = "HUNTER",
+            Class = "PRIEST",
             Zone = 1429,
             _index = 337,
         },
         {
             PickUp = { 71 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL" },
+            Note = { "ENEMIES_CAN_HEAL", "CAST_RENEW_POWER_WORD_SHIELD_GET_FULL" },
             Coord = { x = -1234.31, y = -9224.18 },
-            Class = "HUNTER",
+            Class = "PRIEST",
             Zone = 1429,
             _index = 338,
         },
         {
             Done = { 45 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_POLYMORPH" },
+            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY" },
             Coord = { x = -1234.31, y = -9224.18 },
-            Class = "MAGE",
+            Class = "WARLOCK",
             Zone = 1429,
             _index = 339,
         },
         {
             PickUp = { 71 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_POLYMORPH" },
+            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY" },
             Coord = { x = -1234.31, y = -9224.18 },
-            Class = "MAGE",
+            Class = "WARLOCK",
             Zone = 1429,
             _index = 340,
-        },
-        {
-            Done = { 45 },
-            Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_FOCUS" },
-            Coord = { x = -1234.31, y = -9224.18 },
-            Class = "ROGUE",
-            Zone = 1429,
-            _index = 341,
-        },
-        {
-            PickUp = { 71 },
-            Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_FOCUS" },
-            Coord = { x = -1234.31, y = -9224.18 },
-            Class = "ROGUE",
-            Zone = 1429,
-            _index = 342,
-        },
-        {
-            Done = { 45 },
-            Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "CAST_RENEW_POWER_WORD_SHIELD_GET_FULL" },
-            Coord = { x = -1234.31, y = -9224.18 },
-            Class = "PRIEST",
-            Zone = 1429,
-            _index = 343,
-        },
-        {
-            PickUp = { 71 },
-            Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "CAST_RENEW_POWER_WORD_SHIELD_GET_FULL" },
-            Coord = { x = -1234.31, y = -9224.18 },
-            Class = "PRIEST",
-            Zone = 1429,
-            _index = 344,
-        },
-        {
-            Done = { 45 },
-            Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY" },
-            Coord = { x = -1234.31, y = -9224.18 },
-            Class = "WARLOCK",
-            Zone = 1429,
-            _index = 345,
-        },
-        {
-            PickUp = { 71 },
-            Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY" },
-            Coord = { x = -1234.31, y = -9224.18 },
-            Class = "WARLOCK",
-            Zone = 1429,
-            _index = 346,
         },
         {
             Qpart = { [5545] = { 1 } },
@@ -4285,7 +4239,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1296.085, y = -9268.27 },
             Range = 30,
             Zone = 1429,
-            _index = 347,
+            _index = 341,
         },
         {
             Done = { 5545 },
@@ -4293,7 +4247,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1289.22, y = -9469.8 },
             RaidIcon = { { npcID = 10616, questID = 5545 } },
             Zone = 1429,
-            _index = 348,
+            _index = 342,
         },
         {
             PickUp = { 83 },
@@ -4301,7 +4255,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1222.4, y = -9531.76 },
             RaidIcon = { { npcID = 278, questID = 83 } },
             Zone = 1429,
-            _index = 349,
+            _index = 343,
         },
         {
             PickUp = { 91733 },
@@ -4309,28 +4263,28 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1119.7708, y = -9603.7687 },
             RaidIcon = { { npcID = 248265, questID = 91733 } },
             Zone = 1429,
-            _index = 350,
+            _index = 344,
         },
         {
             Qpart = { [91733] = { 2 } },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 74.3, 76.4),
             Zone = 1429,
-            _index = 351,
+            _index = 345,
         },
         {
             Qpart = { [91733] = { 1 } },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 76.7, 82.5),
             Zone = 1429,
-            _index = 352,
+            _index = 346,
         },
         {
             Qpart = { [91733] = { 3 } },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 77.3, 86.8),
             Zone = 1429,
-            _index = 353,
+            _index = 347,
         },
         {
             Qpart = { [52] = { 1, 2 } },
@@ -4339,7 +4293,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             RaidIcon = { { npcID = 118, questID = 52, objectiveIndex = 1 }, { npcID = 822, questID = 52, objectiveIndex = 2 } },
             Zone = 1429,
-            _index = 354,
+            _index = 348,
         },
         {
             DropQuest = 184,
@@ -4349,7 +4303,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 82.282, 71.543),
             Range = 30,
             Zone = 1429,
-            _index = 355,
+            _index = 349,
         },
         {
             Qpart = { [88] = { 1 } },
@@ -4359,7 +4313,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 10,
             Class = "WARRIOR",
             Zone = 1429,
-            _index = 356,
+            _index = 350,
         },
         {
             Qpart = { [88] = { 1 } },
@@ -4369,7 +4323,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 10,
             Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "WARLOCK" },
             Zone = 1429,
-            _index = 357,
+            _index = 351,
         },
         {
             Qpart = { [88] = { 1 } },
@@ -4379,7 +4333,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 10,
             Class = "ROGUE",
             Zone = 1429,
-            _index = 358,
+            _index = 352,
         },
         {
             Qpart = { [83] = { 1 } },
@@ -4388,7 +4342,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             RaidIcon = { { npcID = 116, questID = 83, objectiveIndex = 1 }, { npcID = 474, questID = 83, objectiveIndex = 1 } },
             Zone = 1429,
-            _index = 359,
+            _index = 353,
         },
         {
             Done = { 52 },
@@ -4396,7 +4350,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1032.06, y = -9610.23 },
             RaidIcon = { { npcID = 261 } },
             Zone = 1429,
-            _index = 360,
+            _index = 354,
         },
         {
             Done = { 71 },
@@ -4405,7 +4359,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 261 } },
             AnyOf = { { Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" } }, { IsQuestOnQuest = 71 }, { IsQuestCompleted = 71 } },
             Zone = 1429,
-            _index = 361,
+            _index = 355,
         },
         {
             Done = { 52 },
@@ -4413,7 +4367,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1032.06, y = -9610.23 },
             RaidIcon = { { npcID = 261 } },
             Zone = 1429,
-            _index = 362,
+            _index = 356,
         },
         {
             Done = { 71 },
@@ -4422,7 +4376,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 261 } },
             AnyOf = { { Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" } }, { IsQuestOnQuest = 71 }, { IsQuestCompleted = 71 } },
             Zone = 1429,
-            _index = 363,
+            _index = 357,
         },
         {
             PickUp = { 39 },
@@ -4430,7 +4384,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1032.06, y = -9610.23 },
             RaidIcon = { { npcID = 261, questID = 39 } },
             Zone = 1429,
-            _index = 364,
+            _index = 358,
         },
         {
             Done = { 91733 },
@@ -4438,7 +4392,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1119.7708, y = -9603.7687 },
             RaidIcon = { { npcID = 248265, questID = 91733 } },
             Zone = 1429,
-            _index = 365,
+            _index = 359,
         },
         {
             DeathSkip = true,
@@ -4452,7 +4406,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             SkipForLvl = 10,
             SkipInZones = { 1433 },
             Zone = 1429,
-            _index = 366,
+            _index = 360,
         },
         {
             Done = { 83 },
@@ -4460,7 +4414,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1222.4, y = -9531.76 },
             RaidIcon = { { npcID = 278, questID = 83 } },
             Zone = 1429,
-            _index = 367,
+            _index = 361,
         },
         {
             Grind = 9,
@@ -4468,7 +4422,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             AllOf = { { AnyOf = { { IsQuestNotOnQuest = 109, IsQuestUncompleted = 109 } } } },
             Zone = 1429,
-            _index = 368,
+            _index = 362,
         },
         {
             PickUp = { 109 },
@@ -4477,7 +4431,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 261, questID = 109 } },
             MinLevel = 9,
             Zone = 1429,
-            _index = 369,
+            _index = 363,
         },
         {
             Waypoint = 91740,
@@ -4486,7 +4440,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 10,
             IsQuestOnQuest = 91740,
             Zone = 1429,
-            _index = 370,
+            _index = 364,
         },
         {
             Done = { 91740 },
@@ -4496,7 +4450,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestOnQuest = 91740,
             IsQuestReadyForTurnIn = 91740,
             Zone = 1429,
-            _index = 371,
+            _index = 365,
         },
         {
             Waypoint = 244,
@@ -4505,7 +4459,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 5,
             Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARRIOR" },
             Zone = 1433,
-            _index = 372,
+            _index = 366,
         },
         {
             PickUp = { 244 },
@@ -4515,7 +4469,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARRIOR" },
             MinLevel = 11,
             Zone = 1433,
-            _index = 373,
+            _index = 367,
         },
         {
             DeathSkip = true,
@@ -4528,7 +4482,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 244,
             SkipForLvl = 10,
             Zone = 1433,
-            _index = 374,
+            _index = 368,
         },
         {
             Waypoint = 244,
@@ -4539,7 +4493,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             AllOf = { { AnyOf = { { Hardcore = true }, { MinLevel = 10 } } } },
             Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARRIOR" },
             Zone = 1433,
-            _index = 375,
+            _index = 369,
         },
         {
             Waypoint = 244,
@@ -4550,7 +4504,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             AllOf = { { AnyOf = { { Hardcore = true }, { MinLevel = 10 } } } },
             Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARRIOR" },
             Zone = 1433,
-            _index = 376,
+            _index = 370,
         },
         {
             Waypoint = 244,
@@ -4561,7 +4515,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             AllOf = { { AnyOf = { { Hardcore = true }, { MinLevel = 10 } } } },
             Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARRIOR" },
             Zone = 1433,
-            _index = 377,
+            _index = 371,
         },
         {
             Done = { 244 },
@@ -4572,7 +4526,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestOnQuest = 244,
             MinLevel = 11,
             Zone = 1433,
-            _index = 378,
+            _index = 372,
         },
         {
             GetFP = 5,
@@ -4580,19 +4534,19 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -2234.9, y = -9435.3 },
             Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARRIOR" },
             Zone = 1433,
-            _index = 379,
+            _index = 373,
         },
         {
             UseHS = 112,
             UseHSIfAvailable = true,
-            _index = 380,
+            _index = 374,
         },
         {
             Waypoint = 112,
             Coord = { x = 16.2, y = -9462.65 },
             Range = 10,
             Zone = 1429,
-            _index = 381,
+            _index = 375,
         },
         {
             Note = { "CAREFUL_MONEY_NEED_SAVE_31S_85C_STORMWIND" },
@@ -4603,7 +4557,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 112,
             Money = { copper = 5000, operator = "<" },
             Zone = 1429,
-            _index = 382,
+            _index = 376,
         },
         {
             Note = { "CAREFUL_MONEY_TRY_SAVE_32S_8C_STORMWIND" },
@@ -4614,13 +4568,13 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 112,
             Money = { copper = 5000, operator = "<" },
             Zone = 1429,
-            _index = 383,
+            _index = 377,
         },
         {
             Qpart = { [112] = { 1 } },
             NoArrow = true,
             RaidIcon = { { npcID = 285, questID = 112, objectiveIndex = 1 }, { npcID = 735, questID = 112, objectiveIndex = 1 } },
-            _index = 384,
+            _index = 378,
         },
         {
             Done = { 112 },
@@ -4628,7 +4582,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 31.92, y = -9460.38 },
             RaidIcon = { { npcID = 253, questID = 112 } },
             Zone = 1429,
-            _index = 385,
+            _index = 379,
         },
         {
             PickUp = { 114 },
@@ -4637,7 +4591,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             ETA = 9.0,
             RaidIcon = { { npcID = 253, questID = 114 } },
             Zone = 1429,
-            _index = 386,
+            _index = 380,
         },
         {
             Waypoint = 39,
@@ -4647,7 +4601,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 9.0,
             Class = { "ROGUE", "WARRIOR" },
             Zone = 1429,
-            _index = 387,
+            _index = 381,
         },
         {
             LearnProfession = 3273,
@@ -4656,7 +4610,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 39,
             MinLevel = 5,
             Zone = 1429,
-            _index = 388,
+            _index = 382,
         },
         {
             LearnSkill = { spellID = 921 },
@@ -4664,7 +4618,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 39,
             MinLevel = 4,
             Zone = 1429,
-            _index = 389,
+            _index = 383,
         },
         {
             LearnSkill = { spellIDs = { 674, 2983 } },
@@ -4673,7 +4627,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 39,
             MinLevel = 10,
             Zone = 1429,
-            _index = 390,
+            _index = 384,
         },
         {
             Done = { 39, 76 },
@@ -4681,7 +4635,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 74.02, y = -9465.52 },
             RaidIcon = { { npcID = 240 } },
             Zone = 1429,
-            _index = 391,
+            _index = 385,
         },
         {
             PickUp = { 239, 109 },
@@ -4689,7 +4643,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 74.02, y = -9465.52 },
             Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARRIOR" },
             Zone = 1429,
-            _index = 392,
+            _index = 386,
         },
         {
             PickUp = { 239, 59, 109 },
@@ -4697,7 +4651,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 74.02, y = -9465.52 },
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 393,
+            _index = 387,
         },
         {
             SellItems = { junk = true, questID = 91746 },
@@ -4705,7 +4659,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 94.01, y = -9464.89 },
             Money = { operator = "<", copper = 7500 },
             Zone = 1429,
-            _index = 394,
+            _index = 388,
         },
         {
             PickUp = { 1097 },
@@ -4713,7 +4667,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 87.87, y = -9456.65 },
             RaidIcon = { { npcID = 514, questID = 1097 } },
             Zone = 1429,
-            _index = 395,
+            _index = 389,
         },
         {
             Waypoint = 91746,
@@ -4721,7 +4675,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -81.9, y = -9381.8 },
             Range = 5.0,
             Zone = 1429,
-            _index = 396,
+            _index = 390,
         },
         {
             Done = { 91746 },
@@ -4730,7 +4684,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestOnQuest = 91746,
             IsQuestReadyForTurnIn = 91746,
             Zone = 1429,
-            _index = 397,
+            _index = 391,
         },
         {
             Done = { 97924 },
@@ -4740,7 +4694,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestOnQuest = 97924,
             IsQuestReadyForTurnIn = 97924,
             Zone = 1429,
-            _index = 398,
+            _index = 392,
         },
         {
             Done = { 91751 },
@@ -4750,7 +4704,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestOnQuest = 91751,
             IsQuestReadyForTurnIn = 91751,
             Zone = 1429,
-            _index = 399,
+            _index = 393,
         },
         {
             Grind = 10,
@@ -4759,7 +4713,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             AllOf = { { AnyOf = { { IsQuestNotOnQuest = 94792, IsQuestUncompleted = 94792 } } } },
             Class = "HUNTER",
             Zone = 1429,
-            _index = 400,
+            _index = 394,
         },
         {
             PickUp = { 94792 },
@@ -4768,7 +4722,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 251507, questID = 94792 } },
             Class = "HUNTER",
             Zone = 1429,
-            _index = 401,
+            _index = 395,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -4778,7 +4732,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 94792,
             MinLevel = 1,
             Zone = 1429,
-            _index = 402,
+            _index = 396,
         },
         {
             Qpart = { [94792] = { 1 } },
@@ -4788,7 +4742,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Button = { ["94792-1"] = 266158 },
             Class = "HUNTER",
             Zone = 1429,
-            _index = 403,
+            _index = 397,
         },
         {
             Done = { 94792 },
@@ -4797,7 +4751,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 251507, questID = 94792 } },
             Class = "HUNTER",
             Zone = 1429,
-            _index = 404,
+            _index = 398,
         },
         {
             PickUp = { 94863 },
@@ -4806,7 +4760,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 251507, questID = 94863 } },
             Class = "HUNTER",
             Zone = 1429,
-            _index = 405,
+            _index = 399,
         },
         {
             Qpart = { [94863] = { 1 } },
@@ -4817,7 +4771,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Button = { ["94863-1"] = 266253 },
             Class = "HUNTER",
             Zone = 1429,
-            _index = 406,
+            _index = 400,
         },
         {
             Done = { 94863 },
@@ -4826,7 +4780,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 251507, questID = 94863 } },
             Class = "HUNTER",
             Zone = 1429,
-            _index = 407,
+            _index = 401,
         },
         {
             PickUp = { 94864 },
@@ -4835,7 +4789,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 251507, questID = 94864 } },
             Class = "HUNTER",
             Zone = 1429,
-            _index = 408,
+            _index = 402,
         },
         {
             Qpart = { [94864] = { 1 } },
@@ -4846,7 +4800,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Button = { ["94864-1"] = 266254 },
             Class = "HUNTER",
             Zone = 1429,
-            _index = 409,
+            _index = 403,
         },
         {
             Done = { 94864 },
@@ -4855,7 +4809,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 251507, questID = 94864 } },
             Class = "HUNTER",
             Zone = 1429,
-            _index = 410,
+            _index = 404,
         },
         {
             PickUp = { 94793 },
@@ -4864,7 +4818,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 251507, questID = 94793 } },
             Class = "HUNTER",
             Zone = 1429,
-            _index = 411,
+            _index = 405,
         },
         {
             Done = { 94793 },
@@ -4873,7 +4827,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 258930, questID = 94793 } },
             Class = "HUNTER",
             Zone = 1429,
-            _index = 412,
+            _index = 406,
         },
         {
             LearnSkill = { allAvailable = true, pet = true },
@@ -4883,7 +4837,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 99129,
             MinLevel = 1,
             Zone = 1429,
-            _index = 413,
+            _index = 407,
         },
         {
             Grind = 10,
@@ -4893,7 +4847,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARRIOR",
             Money = { copper = 5000, operator = ">=" },
             Zone = 1429,
-            _index = 414,
+            _index = 408,
         },
         {
             PickUp = { 1638 },
@@ -4902,7 +4856,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARRIOR",
             Money = { operator = ">=", copper = 5000 },
             Zone = 1429,
-            _index = 415,
+            _index = 409,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -4912,7 +4866,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 1,
             Money = { operator = ">=", copper = 5000 },
             Zone = 1429,
-            _index = 416,
+            _index = 410,
         },
         {
             Done = { 99129 },
@@ -4925,7 +4879,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Money = { copper = 5000, operator = "<" },
             SkipForLvl = 10,
             Zone = 1429,
-            _index = 417,
+            _index = 411,
         },
         {
             Grind = 10,
@@ -4934,7 +4888,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             AllOf = { { AnyOf = { { IsQuestNotOnQuest = 1638, IsQuestUncompleted = 1638 } } } },
             Class = "WARRIOR",
             Zone = 1429,
-            _index = 418,
+            _index = 412,
         },
         {
             PickUp = { 1638 },
@@ -4943,7 +4897,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 109.36, y = -9461.84 },
             Class = "WARRIOR",
             Zone = 1429,
-            _index = 419,
+            _index = 413,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -4953,7 +4907,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 10,
             SkipForLvl = 12,
             Zone = 1429,
-            _index = 420,
+            _index = 414,
         },
         {
             PickUp = { 2998 },
@@ -4963,7 +4917,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 12,
             Race = "Human",
             Zone = 1429,
-            _index = 421,
+            _index = 415,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -4972,7 +4926,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 99129,
             MinLevel = 12,
             Zone = 1429,
-            _index = 422,
+            _index = 416,
         },
         {
             Waypoint = 99129,
@@ -4982,7 +4936,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 10.0,
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 423,
+            _index = 417,
         },
         {
             Waypoint = 1685,
@@ -4991,7 +4945,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 5,
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 424,
+            _index = 418,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -5000,7 +4954,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 99129,
             MinLevel = 1,
             Zone = 1429,
-            _index = 425,
+            _index = 419,
         },
         {
             Done = { 99129 },
@@ -5012,7 +4966,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestReadyForTurnIn = 99129,
             SkipForLvl = 10,
             Zone = 1429,
-            _index = 426,
+            _index = 420,
         },
         {
             Grind = 10,
@@ -5021,7 +4975,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             AllOf = { { AnyOf = { { IsQuestNotOnQuest = 1685, IsQuestUncompleted = 1685 } } } },
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 427,
+            _index = 421,
         },
         {
             Waypoint = 1685,
@@ -5035,7 +4989,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 1685,
             MinLevel = 10,
             Zone = 1429,
-            _index = 428,
+            _index = 422,
         },
         {
             PickUp = { 1685 },
@@ -5044,7 +4998,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 6121, questID = 1685 } },
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 429,
+            _index = 423,
         },
         {
             Done = { 99129 },
@@ -5056,7 +5010,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestReadyForTurnIn = 99129,
             SkipForLvl = 10,
             Zone = 1429,
-            _index = 430,
+            _index = 424,
         },
         {
             Waypoint = 99129,
@@ -5068,7 +5022,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             ClassNot = "PRIEST",
             MinLevel = 10,
             Zone = 1429,
-            _index = 431,
+            _index = 425,
         },
         {
             Grind = 10,
@@ -5079,7 +5033,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestNotOnQuest = 94774,
             IsQuestUncompleted = 94774,
             Zone = 1429,
-            _index = 432,
+            _index = 426,
         },
         {
             Waypoint = 99129,
@@ -5092,7 +5046,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "PRIEST",
             MinLevel = 10,
             Zone = 1429,
-            _index = 433,
+            _index = 427,
         },
         {
             PickUp = { 94774 },
@@ -5104,7 +5058,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 10,
             Race = "Human",
             Zone = 1429,
-            _index = 434,
+            _index = 428,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -5112,7 +5066,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "PRIEST",
             MinLevel = 10,
             Zone = 1429,
-            _index = 435,
+            _index = 429,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -5121,7 +5075,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 99129,
             MinLevel = 10,
             Zone = 1429,
-            _index = 436,
+            _index = 430,
         },
         {
             LeaveQuests = { 59 },
@@ -5130,7 +5084,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARRIOR" },
             Zone = 1429,
-            _index = 437,
+            _index = 431,
         },
         {
             Done = { 99129 },
@@ -5138,7 +5092,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 72.81, y = -9496.23 },
             RaidIcon = { { npcID = 241, questID = 99129 } },
             Zone = 1429,
-            _index = 438,
+            _index = 432,
         },
         {
             Waypoint = 114,
@@ -5146,7 +5100,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 37.61, y = -10014.03 },
             Range = 20,
             Zone = 1429,
-            _index = 439,
+            _index = 433,
         },
         {
             Done = { 114 },
@@ -5154,14 +5108,14 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 37.61, y = -10014.03 },
             RaidIcon = { { npcID = 251, questID = 114 } },
             Zone = 1429,
-            _index = 440,
+            _index = 434,
         },
         {
             Done = { 88 },
             Fillers = { [91775] = { 2 } },
             Coord = { x = 332.43, y = -9894.99 },
             Zone = 1429,
-            _index = 441,
+            _index = 435,
         },
         {
             Waypoint = 239,
@@ -5169,7 +5123,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 673.96, y = -9704.45 },
             Range = 20,
             Zone = 1429,
-            _index = 442,
+            _index = 436,
         },
         {
             Done = { 239 },
@@ -5178,7 +5132,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 963, questID = 239 } },
             Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARRIOR" },
             Zone = 1429,
-            _index = 443,
+            _index = 437,
         },
         {
             Waypoint = 239,
@@ -5187,7 +5141,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 5,
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 444,
+            _index = 438,
         },
         {
             Done = { 239 },
@@ -5196,7 +5150,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 963, questID = 239 } },
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 445,
+            _index = 439,
         },
         {
             PickUp = { 11 },
@@ -5205,7 +5159,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 963, questID = 11 } },
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 446,
+            _index = 440,
         },
         {
             PickUp = { 176 },
@@ -5213,7 +5167,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 683.4, y = -9667.93 },
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 447,
+            _index = 441,
         },
         {
             DropQuest = 123,
@@ -5224,7 +5178,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 448,
+            _index = 442,
         },
         {
             Qpart = { [176] = { 1 } },
@@ -5234,7 +5188,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 449,
+            _index = 443,
         },
         {
             Qpart = { [11] = { 1 } },
@@ -5244,7 +5198,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 97, questID = 11, objectiveIndex = 1 }, { npcID = 478, questID = 11, objectiveIndex = 1 } },
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 450,
+            _index = 444,
         },
         {
             Done = { 11 },
@@ -5253,7 +5207,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 963, questID = 11 } },
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 451,
+            _index = 445,
         },
         {
             LeaveQuests = { 123 },
@@ -5262,7 +5216,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARRIOR" },
             Zone = 1429,
-            _index = 452,
+            _index = 446,
         },
         {
             Waypoint = 184,
@@ -5271,7 +5225,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 5,
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" },
             Zone = 1436,
-            _index = 453,
+            _index = 447,
         },
         {
             Waypoint = 64,
@@ -5281,7 +5235,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" },
             IsQuestOnQuest = 184,
             Zone = 1436,
-            _index = 454,
+            _index = 448,
         },
         {
             PickUp = { 64 },
@@ -5291,7 +5245,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" },
             IsQuestOnQuest = 184,
             Zone = 1436,
-            _index = 455,
+            _index = 449,
         },
         {
             Done = { 184 },
@@ -5301,7 +5255,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" },
             IsQuestOnQuest = 184,
             Zone = 1436,
-            _index = 456,
+            _index = 450,
         },
         {
             PickUp = { 151, 36 },
@@ -5310,7 +5264,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 238 } },
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" },
             Zone = 1436,
-            _index = 457,
+            _index = 451,
         },
         {
             Waypoint = 64,
@@ -5319,7 +5273,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 5,
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" },
             Zone = 1436,
-            _index = 458,
+            _index = 452,
         },
         {
             PickUp = { 64, 151, 36 },
@@ -5327,7 +5281,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 919.47, y = -9853.13 },
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" },
             Zone = 1436,
-            _index = 459,
+            _index = 453,
         },
         {
             Note = { "NOT_LOOT_SACKS_OATS_YET_SENT_YOURSELF" },
@@ -5337,7 +5291,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" },
             IsQuestUncompleted = 36,
             Zone = 1436,
-            _index = 460,
+            _index = 454,
         },
         {
             PickUp = { 9 },
@@ -5346,7 +5300,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 233, questID = 9 } },
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" },
             Zone = 1436,
-            _index = 461,
+            _index = 455,
         },
         {
             Done = { 36 },
@@ -5355,7 +5309,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 235, questID = 36 } },
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" },
             Zone = 1436,
-            _index = 462,
+            _index = 456,
         },
         {
             PickUp = { 38, 22 },
@@ -5364,7 +5318,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 235 } },
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" },
             Zone = 1436,
-            _index = 463,
+            _index = 457,
         },
         {
             Waypoint = 109,
@@ -5373,7 +5327,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 5,
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" },
             Zone = 1436,
-            _index = 464,
+            _index = 458,
         },
         {
             Done = { 109 },
@@ -5382,7 +5336,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 234, questID = 109 } },
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" },
             Zone = 1436,
-            _index = 465,
+            _index = 459,
         },
         {
             PickUp = { 12, 102 },
@@ -5390,7 +5344,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 1041.93, y = -10511.2 },
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" },
             Zone = 1436,
-            _index = 466,
+            _index = 460,
         },
         {
             Done = { 109 },
@@ -5399,7 +5353,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 234, questID = 109 } },
             Class = "HUNTER",
             Zone = 1436,
-            _index = 467,
+            _index = 461,
         },
         {
             Grind = 10,
@@ -5408,7 +5362,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             AllOf = { { AnyOf = { { IsQuestNotOnQuest = 6181, IsQuestUncompleted = 6181 } } } },
             IsQuestUncompleted = 6181,
             Zone = 1436,
-            _index = 468,
+            _index = 462,
         },
         {
             PickUp = { 6181 },
@@ -5418,7 +5372,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 6181,
             Race = "Human",
             Zone = 1436,
-            _index = 469,
+            _index = 463,
         },
         {
             Done = { 6181 },
@@ -5427,7 +5381,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 523, questID = 6181 } },
             Race = "Human",
             Zone = 1436,
-            _index = 470,
+            _index = 464,
         },
         {
             PickUp = { 6281 },
@@ -5436,7 +5390,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 523, questID = 6281 } },
             Race = "Human",
             Zone = 1436,
-            _index = 471,
+            _index = 465,
         },
         {
             UseFlightPath = 61,
@@ -5445,7 +5399,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 1037.42, y = -10628.27 },
             ZoneStepTrigger = { mapID = 1453 },
             Zone = 1436,
-            _index = 472,
+            _index = 466,
         },
         {
             Done = { 61 },
@@ -5454,7 +5408,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 625.48, y = -8857.76 },
             RaidIcon = { { npcID = 279, questID = 61 } },
             Zone = 1453,
-            _index = 473,
+            _index = 467,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 3107, quantity = 1 } },
@@ -5466,7 +5420,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             ItemCount = { itemID = 3107, count = 1, operator = "<" },
             MinLevel = { level = 10, xp = 5890 },
             Zone = 1453,
-            _index = 474,
+            _index = 468,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2946, quantity = 1 } },
@@ -5479,7 +5433,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             ItemCount = { itemID = 3107, count = 0, operator = "==" },
             SkipForLvl = { level = 10, xp = 5890 },
             Zone = 1453,
-            _index = 475,
+            _index = 469,
         },
         {
             LearnSkill = { spellID = 202 },
@@ -5489,7 +5443,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 1,
             Money = { operator = ">=", copper = 3000 },
             Zone = 1453,
-            _index = 476,
+            _index = 470,
         },
         {
             Waypoint = 6281,
@@ -5499,7 +5453,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "HUNTER",
             Race = "Human",
             Zone = 1453,
-            _index = 477,
+            _index = 471,
         },
         {
             LearnSkill = { spellIDs = { 201, 227 } },
@@ -5509,7 +5463,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 1,
             Money = { operator = ">=", copper = 2000 },
             Zone = 1453,
-            _index = 478,
+            _index = 472,
         },
         {
             LearnSkill = { spellID = 201 },
@@ -5519,7 +5473,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 1,
             Money = { operator = ">=", copper = 5500 },
             Zone = 1453,
-            _index = 479,
+            _index = 473,
         },
         {
             LearnSkill = { spellID = 227 },
@@ -5528,7 +5482,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = { "PRIEST", "MAGE", "WARLOCK" },
             MinLevel = 1,
             Zone = 1453,
-            _index = 480,
+            _index = 474,
         },
         {
             LearnSkill = { spellID = 202 },
@@ -5537,7 +5491,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 6281,
             MinLevel = 1,
             Zone = 1453,
-            _index = 481,
+            _index = 475,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 853, quantity = 1 } },
@@ -5551,7 +5505,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             ItemCount = { itemID = 853, count = 1, operator = "<" },
             SkipForLvl = 11,
             Zone = 1453,
-            _index = 482,
+            _index = 476,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 853, quantity = 1 } },
@@ -5565,7 +5519,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             ItemCount = { itemID = 853, count = 1, operator = "<" },
             MinLevel = 11,
             Zone = 1453,
-            _index = 483,
+            _index = 477,
         },
         {
             SetHS = 6281,
@@ -5573,7 +5527,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 673.58, y = -8867.76 },
             Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARRIOR" },
             Zone = 1453,
-            _index = 484,
+            _index = 478,
         },
         {
             SetHS = 1685,
@@ -5581,7 +5535,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 673.58, y = -8867.76 },
             Class = "WARLOCK",
             Zone = 1453,
-            _index = 485,
+            _index = 479,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2507, quantity = 1 } },
@@ -5593,7 +5547,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             ItemCount = { itemID = 2507, count = 1, operator = "<" },
             Money = { operator = ">=", copper = 1751 },
             Zone = 1453,
-            _index = 486,
+            _index = 480,
         },
         {
             Waypoint = 6281,
@@ -5603,7 +5557,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "HUNTER",
             Race = "Human",
             Zone = 1453,
-            _index = 487,
+            _index = 481,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2515, quantity = 1200, targetStock = true } },
@@ -5618,7 +5572,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 10,
             Money = { copper = 300, operator = ">=" },
             Zone = 1453,
-            _index = 488,
+            _index = 482,
         },
         {
             Waypoint = 1685,
@@ -5628,7 +5582,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20.0,
             Class = "WARLOCK",
             Zone = 1453,
-            _index = 489,
+            _index = 483,
         },
         {
             Waypoint = 1685,
@@ -5637,7 +5591,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARLOCK",
             IsQuestOnQuest = 1685,
             Zone = 1453,
-            _index = 490,
+            _index = 484,
         },
         {
             Waypoint = 1685,
@@ -5647,7 +5601,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 15.0,
             Class = "WARLOCK",
             Zone = 1453,
-            _index = 491,
+            _index = 485,
         },
         {
             Waypoint = 1685,
@@ -5656,7 +5610,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARLOCK",
             IsQuestOnQuest = 1685,
             Zone = 1453,
-            _index = 492,
+            _index = 486,
         },
         {
             Waypoint = 1685,
@@ -5665,7 +5619,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARLOCK",
             IsQuestOnQuest = 1685,
             Zone = 1453,
-            _index = 493,
+            _index = 487,
         },
         {
             Waypoint = 1685,
@@ -5674,7 +5628,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARLOCK",
             IsQuestOnQuest = 1685,
             Zone = 1453,
-            _index = 494,
+            _index = 488,
         },
         {
             Done = { 1685 },
@@ -5683,7 +5637,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 6122, questID = 1685 } },
             Class = "WARLOCK",
             Zone = 1453,
-            _index = 495,
+            _index = 489,
         },
         {
             PickUp = { 1688 },
@@ -5692,7 +5646,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 6122, questID = 1688 } },
             Class = "WARLOCK",
             Zone = 1453,
-            _index = 496,
+            _index = 490,
         },
         {
             Waypoint = 1688,
@@ -5701,7 +5655,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARLOCK",
             IsQuestOnQuest = 1688,
             Zone = 1453,
-            _index = 497,
+            _index = 491,
         },
         {
             Waypoint = 176,
@@ -5711,7 +5665,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             AllOf = { { AnyOf = { { Hardcore = true }, { MinLevel = 10 } } } },
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 498,
+            _index = 492,
         },
         {
             Waypoint = 176,
@@ -5720,7 +5674,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 5,
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 499,
+            _index = 493,
         },
         {
             Done = { 176 },
@@ -5729,7 +5683,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARLOCK",
             IsQuestOnQuest = 123,
             Zone = 1429,
-            _index = 500,
+            _index = 494,
         },
         {
             Done = { 123 },
@@ -5738,7 +5692,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARLOCK",
             IsQuestOnQuest = 123,
             Zone = 1429,
-            _index = 501,
+            _index = 495,
         },
         {
             Done = { 176 },
@@ -5746,7 +5700,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 74.02, y = -9465.52 },
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 502,
+            _index = 496,
         },
         {
             Fillers = { [91775] = { 2 } },
@@ -5755,7 +5709,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARLOCK",
             IsQuestUncompleted = 59,
             Zone = 1429,
-            _index = 503,
+            _index = 497,
         },
         {
             DropQuest = 184,
@@ -5766,7 +5720,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 504,
+            _index = 498,
         },
         {
             Qpart = { [1688] = { 1 } },
@@ -5777,7 +5731,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 881 } },
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 505,
+            _index = 499,
         },
         {
             Qpart = { [83] = { 1 } },
@@ -5787,7 +5741,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 116, questID = 83, objectiveIndex = 1 }, { npcID = 474, questID = 83, objectiveIndex = 1 } },
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 506,
+            _index = 500,
         },
         {
             Done = { 59, 83 },
@@ -5795,7 +5749,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1222.4, y = -9531.76 },
             Class = "WARLOCK",
             Zone = 1429,
-            _index = 507,
+            _index = 501,
         },
         {
             Waypoint = 244,
@@ -5804,7 +5758,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 5,
             Class = "WARLOCK",
             Zone = 1433,
-            _index = 508,
+            _index = 502,
         },
         {
             PickUp = { 244 },
@@ -5814,7 +5768,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARLOCK",
             MinLevel = 11,
             Zone = 1433,
-            _index = 509,
+            _index = 503,
         },
         {
             Waypoint = 244,
@@ -5824,7 +5778,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 15.0,
             Class = "WARLOCK",
             Zone = 1433,
-            _index = 510,
+            _index = 504,
         },
         {
             Waypoint = 244,
@@ -5834,7 +5788,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20,
             Class = "WARLOCK",
             Zone = 1433,
-            _index = 511,
+            _index = 505,
         },
         {
             Waypoint = 244,
@@ -5844,7 +5798,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20,
             Class = "WARLOCK",
             Zone = 1433,
-            _index = 512,
+            _index = 506,
         },
         {
             Waypoint = 244,
@@ -5854,7 +5808,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20,
             Class = "WARLOCK",
             Zone = 1433,
-            _index = 513,
+            _index = 507,
         },
         {
             Done = { 244 },
@@ -5864,7 +5818,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARLOCK",
             IsQuestOnQuest = 244,
             Zone = 1433,
-            _index = 514,
+            _index = 508,
         },
         {
             GetFP = 5,
@@ -5872,7 +5826,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -2234.9, y = -9435.3 },
             Class = "WARLOCK",
             Zone = 1433,
-            _index = 515,
+            _index = 509,
         },
         {
             UseFlightPath = 1688,
@@ -5882,7 +5836,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             ZoneStepTrigger = { mapID = 1453 },
             Class = "WARLOCK",
             Zone = 1433,
-            _index = 516,
+            _index = 510,
         },
         {
             Waypoint = 1688,
@@ -5892,7 +5846,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20.0,
             Class = "WARLOCK",
             Zone = 1453,
-            _index = 517,
+            _index = 511,
         },
         {
             Waypoint = 1688,
@@ -5901,7 +5855,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARLOCK",
             IsQuestOnQuest = 1688,
             Zone = 1453,
-            _index = 518,
+            _index = 512,
         },
         {
             Waypoint = 1688,
@@ -5911,7 +5865,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 15.0,
             Class = "WARLOCK",
             Zone = 1453,
-            _index = 519,
+            _index = 513,
         },
         {
             Waypoint = 1688,
@@ -5920,7 +5874,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARLOCK",
             IsQuestOnQuest = 1688,
             Zone = 1453,
-            _index = 520,
+            _index = 514,
         },
         {
             Waypoint = 1688,
@@ -5929,7 +5883,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARLOCK",
             IsQuestOnQuest = 1688,
             Zone = 1453,
-            _index = 521,
+            _index = 515,
         },
         {
             Waypoint = 1688,
@@ -5938,7 +5892,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARLOCK",
             IsQuestOnQuest = 1688,
             Zone = 1453,
-            _index = 522,
+            _index = 516,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -5947,7 +5901,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 1688,
             MinLevel = 12,
             Zone = 1453,
-            _index = 523,
+            _index = 517,
         },
         {
             Done = { 1688 },
@@ -5956,7 +5910,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 6122, questID = 1688 } },
             Class = "WARLOCK",
             Zone = 1453,
-            _index = 524,
+            _index = 518,
         },
         {
             PickUp = { 1689 },
@@ -5965,7 +5919,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 6122, questID = 1689 } },
             Class = "WARLOCK",
             Zone = 1453,
-            _index = 525,
+            _index = 519,
         },
         {
             Waypoint = 1689,
@@ -5974,7 +5928,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 18.0,
             Class = "WARLOCK",
             Zone = 1453,
-            _index = 526,
+            _index = 520,
         },
         {
             Waypoint = 1689,
@@ -5983,7 +5937,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 18.0,
             Class = "WARLOCK",
             Zone = 1453,
-            _index = 527,
+            _index = 521,
         },
         {
             Waypoint = 1689,
@@ -5992,7 +5946,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 18.0,
             Class = "WARLOCK",
             Zone = 1453,
-            _index = 528,
+            _index = 522,
         },
         {
             Note = { "DOWNSTAIRS" },
@@ -6002,7 +5956,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARLOCK",
             IsQuestUncompleted = 1689,
             Zone = 1453,
-            _index = 529,
+            _index = 523,
         },
         {
             Qpart = { [1689] = { 1 } },
@@ -6013,7 +5967,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 5676, questID = 1689, objectiveIndex = 1 } },
             Class = "WARLOCK",
             Zone = 1453,
-            _index = 530,
+            _index = 524,
         },
         {
             Done = { 1689 },
@@ -6022,7 +5976,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 6122, questID = 1689 } },
             Class = "WARLOCK",
             Zone = 1453,
-            _index = 531,
+            _index = 525,
         },
         {
             Waypoint = 6281,
@@ -6033,7 +5987,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestOnQuest = 6281,
             Race = "Human",
             Zone = 1453,
-            _index = 532,
+            _index = 526,
         },
         {
             LearnSkill = { spellID = 921 },
@@ -6041,7 +5995,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 6281,
             MinLevel = 4,
             Zone = 1453,
-            _index = 533,
+            _index = 527,
         },
         {
             LearnSkill = { spellIDs = { 674, 2983 } },
@@ -6050,7 +6004,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 6281,
             MinLevel = 10,
             Zone = 1453,
-            _index = 534,
+            _index = 528,
         },
         {
             Note = { "NOT_WORRY_NOT_DUAL_WIELDING_RIGHT_NOW" },
@@ -6062,7 +6016,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 6281,
             Race = "Human",
             Zone = 1453,
-            _index = 535,
+            _index = 529,
         },
         {
             Done = { 6281 },
@@ -6071,7 +6025,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 1323, questID = 6281 } },
             Race = "Human",
             Zone = 1453,
-            _index = 536,
+            _index = 530,
         },
         {
             PickUp = { 6261 },
@@ -6081,7 +6035,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" },
             Race = "Human",
             Zone = 1453,
-            _index = 537,
+            _index = 531,
         },
         {
             Done = { 1638 },
@@ -6090,7 +6044,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 6089, questID = 1638 } },
             Class = "WARRIOR",
             Zone = 1453,
-            _index = 538,
+            _index = 532,
         },
         {
             PickUp = { 1639 },
@@ -6099,7 +6053,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 6089, questID = 1639 } },
             Class = "WARRIOR",
             Zone = 1453,
-            _index = 539,
+            _index = 533,
         },
         {
             Done = { 1639 },
@@ -6108,7 +6062,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 6090, questID = 1639 } },
             Class = "WARRIOR",
             Zone = 1453,
-            _index = 540,
+            _index = 534,
         },
         {
             PickUp = { 1640 },
@@ -6117,7 +6071,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 6090, questID = 1640 } },
             Class = "WARRIOR",
             Zone = 1453,
-            _index = 541,
+            _index = 535,
         },
         {
             Qpart = { [1640] = { 1 } },
@@ -6126,7 +6080,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 6090, questID = 1640, objectiveIndex = 1 } },
             Class = "WARRIOR",
             Zone = 1453,
-            _index = 542,
+            _index = 536,
         },
         {
             Done = { 1640 },
@@ -6135,7 +6089,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 6090, questID = 1640 } },
             Class = "WARRIOR",
             Zone = 1453,
-            _index = 543,
+            _index = 537,
         },
         {
             PickUp = { 1665 },
@@ -6144,7 +6098,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 6090, questID = 1665 } },
             Class = "WARRIOR",
             Zone = 1453,
-            _index = 544,
+            _index = 538,
         },
         {
             Done = { 1665 },
@@ -6153,7 +6107,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             RaidIcon = { { npcID = 6089, questID = 1665 } },
             Class = "WARRIOR",
             Zone = 1453,
-            _index = 545,
+            _index = 539,
         },
         {
             Waypoint = 94774,
@@ -6164,7 +6118,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "PRIEST",
             Race = "Human",
             Zone = 1453,
-            _index = 546,
+            _index = 540,
         },
         {
             Done = { 94774 },
@@ -6175,7 +6129,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestOnQuest = 94774,
             Race = "Human",
             Zone = 1453,
-            _index = 547,
+            _index = 541,
         },
         {
             Done = { 5635 },
@@ -6190,7 +6144,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 94774,
             Race = "Dwarf",
             Zone = 1453,
-            _index = 548,
+            _index = 542,
         },
         {
             Done = { 5634 },
@@ -6204,7 +6158,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 94774,
             Race = "Dwarf",
             Zone = 1453,
-            _index = 549,
+            _index = 543,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -6214,7 +6168,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestCompleted = 94774,
             MinLevel = 10,
             Zone = 1453,
-            _index = 550,
+            _index = 544,
         },
         {
             LearnSkill = { allAvailable = true },
@@ -6224,7 +6178,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 94774,
             MinLevel = 10,
             Zone = 1453,
-            _index = 551,
+            _index = 545,
         },
         {
             Done = { 1097 },
@@ -6232,7 +6186,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 685.22, y = -8387.23 },
             RaidIcon = { { npcID = 1416, questID = 1097 } },
             Zone = 1453,
-            _index = 552,
+            _index = 546,
         },
         {
             PickUp = { 353 },
@@ -6240,7 +6194,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 685.22, y = -8387.23 },
             RaidIcon = { { npcID = 1416, questID = 353 } },
             Zone = 1453,
-            _index = 553,
+            _index = 547,
         },
         {
             Note = { "PUT_SUNDER_ARMOR_ACTION_BAR_ENSURE_USE" },
@@ -6250,7 +6204,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARRIOR",
             IsQuestUncompleted = 6661,
             Zone = 1453,
-            _index = 554,
+            _index = 548,
         },
         {
             BuyMerchant = { { itemID = 2901, quantity = 1, questID = 432 } },
@@ -6260,7 +6214,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             HasSpell = 2018,
             ItemCount = { itemID = 2901, count = 1, operator = "<" },
             Zone = 1453,
-            _index = 555,
+            _index = 549,
         },
         {
             Waypoint = 6661,
@@ -6269,7 +6223,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20.0,
             SkipInZones = { 1455 },
             Zone = 1453,
-            _index = 556,
+            _index = 550,
         },
         {
             Waypoint = 6661,
@@ -6278,7 +6232,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 5,
             SkipInZones = { 1455 },
             Zone = 1453,
-            _index = 557,
+            _index = 551,
         },
         {
             Tram = true,
@@ -6288,7 +6242,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = { "HUNTER", "MAGE", "PRIEST" },
             SkipInZones = { 1455, 1426, 1432 },
             Zone = 1453,
-            _index = 558,
+            _index = 552,
         },
         {
             Tram = true,
@@ -6299,7 +6253,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = { "PALADIN", "WARRIOR" },
             SkipInZones = { 1455, 1426, 1432 },
             Zone = 1453,
-            _index = 559,
+            _index = 553,
         },
         {
             Tram = true,
@@ -6310,7 +6264,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "ROGUE",
             SkipInZones = { 1455, 1426, 1432 },
             Zone = 1453,
-            _index = 560,
+            _index = 554,
         },
         {
             Tram = true,
@@ -6321,7 +6275,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = "WARLOCK",
             SkipInZones = { 1455, 1426, 1432 },
             Zone = 1453,
-            _index = 561,
+            _index = 555,
         },
         {
             PickUp = { 6661 },
@@ -6329,7 +6283,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = 40.0752, y = -19.6312 },
             RaidIcon = { { npcID = 12997, questID = 6661 } },
             Zone = 499,
-            _index = 562,
+            _index = 556,
         },
         {
             Qpart = { [6661] = { 1 } },
@@ -6340,7 +6294,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Button = { ["6661-1"] = 17117 },
             RaidIcon = { { npcID = 13016, questID = 6661, objectiveIndex = 1 } },
             Zone = 499,
-            _index = 563,
+            _index = 557,
         },
         {
             Done = { 6661 },
@@ -6349,7 +6303,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             RaidIcon = { { npcID = 12997, questID = 6661 } },
             Zone = 499,
-            _index = 564,
+            _index = 558,
         },
         {
             Waypoint = 353,
@@ -6357,7 +6311,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 15,
             SkipInZones = { 1455, 1426, 1432 },
             Zone = 1455,
-            _index = 565,
+            _index = 559,
         },
         {
             Waypoint = 314,
@@ -6366,7 +6320,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 15.0,
             Class = "WARRIOR",
             Zone = 1455,
-            _index = 566,
+            _index = 560,
         },
         {
             Waypoint = 314,
@@ -6375,7 +6329,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 12.0,
             Class = "WARRIOR",
             Zone = 1455,
-            _index = 567,
+            _index = 561,
         },
         {
             LearnSkill = { spellID = 2687 },
@@ -6386,7 +6340,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             MinLevel = 10,
             SkipForLvl = 12,
             Zone = 1455,
-            _index = 568,
+            _index = 562,
         },
         {
             Waypoint = 314,
@@ -6396,7 +6350,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 10.0,
             Class = "WARRIOR",
             Zone = 1455,
-            _index = 569,
+            _index = 563,
         },
         {
             Waypoint = 314,
@@ -6406,7 +6360,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 6.0,
             Class = "WARRIOR",
             Zone = 1455,
-            _index = 570,
+            _index = 564,
         },
         {
             Waypoint = 314,
@@ -6415,7 +6369,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 5,
             Class = "WARRIOR",
             Zone = 1455,
-            _index = 571,
+            _index = 565,
         },
         {
             LearnSkill = { spellID = 2567 },
@@ -6424,7 +6378,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 314,
             MinLevel = 1,
             Zone = 1455,
-            _index = 572,
+            _index = 566,
         },
         {
             LearnSkill = { spellID = 199 },
@@ -6433,7 +6387,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 314,
             MinLevel = 1,
             Zone = 1455,
-            _index = 573,
+            _index = 567,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 3107, quantity = 1 } },
@@ -6445,7 +6399,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             ItemCount = { itemID = 3107, count = 1, operator = "<" },
             MinLevel = { level = 10, xp = 7405 },
             Zone = 1455,
-            _index = 574,
+            _index = 568,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2946, quantity = 1 } },
@@ -6458,7 +6412,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             ItemCount = { itemID = 3107, count = 0, operator = "==" },
             SkipForLvl = { level = 10, xp = 7405 },
             Zone = 1455,
-            _index = 575,
+            _index = 569,
         },
         {
             Waypoint = 314,
@@ -6468,14 +6422,14 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 6.0,
             Class = "WARRIOR",
             Zone = 1455,
-            _index = 576,
+            _index = 570,
         },
         {
             GetFP = 6,
             Fillers = { [91775] = { 2 } },
             Coord = { x = -1152.4, y = -4821.13 },
             Zone = 1455,
-            _index = 577,
+            _index = 571,
         },
         {
             Waypoint = 314,
@@ -6484,7 +6438,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20,
             Class = "MAGE",
             Zone = 1455,
-            _index = 578,
+            _index = 572,
         },
         {
             Waypoint = 314,
@@ -6493,7 +6447,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20.0,
             Class = "MAGE",
             Zone = 1455,
-            _index = 579,
+            _index = 573,
         },
         {
             Waypoint = 314,
@@ -6502,7 +6456,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20.0,
             Class = "MAGE",
             Zone = 1455,
-            _index = 580,
+            _index = 574,
         },
         {
             Waypoint = 314,
@@ -6511,7 +6465,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20.0,
             Class = "MAGE",
             Zone = 1455,
-            _index = 581,
+            _index = 575,
         },
         {
             Waypoint = 314,
@@ -6520,7 +6474,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20.0,
             Class = "MAGE",
             Zone = 1455,
-            _index = 582,
+            _index = 576,
         },
         {
             Waypoint = 314,
@@ -6529,7 +6483,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 12.0,
             Class = "MAGE",
             Zone = 1455,
-            _index = 583,
+            _index = 577,
         },
         {
             Waypoint = 314,
@@ -6538,7 +6492,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20,
             Class = "PALADIN",
             Zone = 1455,
-            _index = 584,
+            _index = 578,
         },
         {
             Waypoint = 314,
@@ -6547,7 +6501,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20.0,
             Class = "PALADIN",
             Zone = 1455,
-            _index = 585,
+            _index = 579,
         },
         {
             Waypoint = 314,
@@ -6556,7 +6510,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20.0,
             Class = "PALADIN",
             Zone = 1455,
-            _index = 586,
+            _index = 580,
         },
         {
             Waypoint = 314,
@@ -6565,7 +6519,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20.0,
             Class = "PALADIN",
             Zone = 1455,
-            _index = 587,
+            _index = 581,
         },
         {
             Waypoint = 314,
@@ -6574,7 +6528,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20.0,
             Class = "PALADIN",
             Zone = 1455,
-            _index = 588,
+            _index = 582,
         },
         {
             Waypoint = 314,
@@ -6583,7 +6537,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 12.0,
             Class = "PALADIN",
             Zone = 1455,
-            _index = 589,
+            _index = 583,
         },
         {
             LearnSkill = { spellID = 122 },
@@ -6592,7 +6546,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 314,
             MinLevel = 10,
             Zone = 1455,
-            _index = 590,
+            _index = 584,
         },
         {
             LearnSkill = { spellID = 633 },
@@ -6601,7 +6555,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 314,
             MinLevel = 10,
             Zone = 1455,
-            _index = 591,
+            _index = 585,
         },
         {
             BuyMerchant = { { quantity = 3, itemID = 3172, questID = 418 } },
@@ -6614,7 +6568,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Skill = { operator = "<", skill = "cooking", rank = 50 },
             SkipInZones = { 1426 },
             Zone = 1455,
-            _index = 592,
+            _index = 586,
         },
         {
             BuyMerchant = { { quantity = 3, itemID = 3173, questID = 418 } },
@@ -6627,7 +6581,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Skill = { operator = "<", skill = "cooking", rank = 50 },
             SkipInZones = { 1426 },
             Zone = 1455,
-            _index = 593,
+            _index = 587,
         },
         {
             BuyMerchant = { { quantity = 3, itemID = 3174, questID = 418 } },
@@ -6640,7 +6594,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Skill = { operator = "<", skill = "cooking", rank = 50 },
             SkipInZones = { 1426 },
             Zone = 1455,
-            _index = 594,
+            _index = 588,
         },
         {
             BuyMerchant = { { itemID = 769, quantity = 50 }, { itemID = 2672, quantity = 50 } },
@@ -6652,7 +6606,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Skill = { operator = "<", skill = "cooking", rank = 50 },
             SkipInZones = { 1426 },
             Zone = 1455,
-            _index = 595,
+            _index = 589,
         },
         {
             BuyMerchant = { { itemID = 3172, quantity = 3, questID = 418 } },
@@ -6664,7 +6618,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Skill = { skill = "cooking", rank = 50, operator = ">=" },
             SkipInZones = { 1426 },
             Zone = 1455,
-            _index = 596,
+            _index = 590,
         },
         {
             BuyMerchant = { { itemID = 3173, quantity = 3, questID = 418 } },
@@ -6676,7 +6630,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Skill = { skill = "cooking", rank = 50, operator = ">=" },
             SkipInZones = { 1426 },
             Zone = 1455,
-            _index = 597,
+            _index = 591,
         },
         {
             BuyMerchant = { { itemID = 3174, quantity = 3, questID = 418 } },
@@ -6688,7 +6642,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Skill = { skill = "cooking", rank = 50, operator = ">=" },
             SkipInZones = { 1426 },
             Zone = 1455,
-            _index = 598,
+            _index = 592,
         },
         {
             Waypoint = 314,
@@ -6696,7 +6650,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1426, 53.47, 35.02),
             Range = 5,
             Zone = 1426,
-            _index = 599,
+            _index = 593,
         },
         {
             PickUp = { 96408 },
@@ -6704,7 +6658,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -682.3, y = -5489.0 },
             RaidIcon = { { npcID = 1376, questID = 96408 } },
             Zone = 1426,
-            _index = 600,
+            _index = 594,
         },
         {
             Waypoint = 314,
@@ -6713,7 +6667,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20,
             IsQuestUncompleted = 314,
             Zone = 1426,
-            _index = 601,
+            _index = 595,
         },
         {
             Waypoint = 314,
@@ -6722,7 +6676,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20,
             IsQuestUncompleted = 314,
             Zone = 1426,
-            _index = 602,
+            _index = 596,
         },
         {
             Note = { "KITE_ENEMY_BACK_QUEST_GIVER" },
@@ -6730,14 +6684,14 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1426, 62.538, 46.195),
             IsQuestUncompleted = 314,
             Zone = 1426,
-            _index = 603,
+            _index = 597,
         },
         {
             PickUp = { 314 },
             Fillers = { [91775] = { 2 } },
             Coord = { x = -1304.71, y = -5513.86 },
             Zone = 1426,
-            _index = 604,
+            _index = 598,
         },
         {
             Qpart = { [314] = { 1 } },
@@ -6746,14 +6700,14 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1426, 62.436, 50.393),
             Range = 30,
             Zone = 1426,
-            _index = 605,
+            _index = 599,
         },
         {
             Done = { 314 },
             Fillers = { [91775] = { 2 } },
             Coord = { x = -1304.71, y = -5513.86 },
             Zone = 1426,
-            _index = 606,
+            _index = 600,
         },
         {
             Done = { 96408 },
@@ -6761,7 +6715,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1394.24, y = -5797.83 },
             RaidIcon = { { npcID = 264936, questID = 96408 } },
             Zone = 1426,
-            _index = 607,
+            _index = 601,
         },
         {
             PickUp = { 96392 },
@@ -6769,7 +6723,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1394.24, y = -5797.83 },
             RaidIcon = { { npcID = 264936, questID = 96392 } },
             Zone = 1426,
-            _index = 608,
+            _index = 602,
         },
         {
             Waypoint = 96392,
@@ -6777,7 +6731,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1394.24, y = -5797.83 },
             Range = 5,
             Zone = 1426,
-            _index = 609,
+            _index = 603,
         },
         {
             Note = { "PRESS_ESCAPE_CANCEL_FARSIGHT" },
@@ -6787,12 +6741,12 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             HasAura = 1293681,
             IsQuestUncompleted = 96392,
             Zone = 1426,
-            _index = 610,
+            _index = 604,
         },
         {
             Qpart = { [96392] = { 1 } },
             NoArrow = true,
-            _index = 611,
+            _index = 605,
         },
         {
             Done = { 96392 },
@@ -6801,7 +6755,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1394.24, y = -5797.83 },
             RaidIcon = { { npcID = 264936, questID = 96392 } },
             Zone = 1426,
-            _index = 612,
+            _index = 606,
         },
         {
             PickUp = { 96390 },
@@ -6810,7 +6764,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1394.24, y = -5797.83 },
             RaidIcon = { { npcID = 264936, questID = 96390 } },
             Zone = 1426,
-            _index = 613,
+            _index = 607,
         },
         {
             LearnProfession = 2550,
@@ -6819,7 +6773,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 432,
             MinLevel = 5,
             Zone = 1426,
-            _index = 614,
+            _index = 608,
         },
         {
             Waypoint = 433,
@@ -6827,7 +6781,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1579.96, y = -5714.73 },
             Range = 5,
             Zone = 1426,
-            _index = 615,
+            _index = 609,
         },
         {
             PickUp = { 433 },
@@ -6835,7 +6789,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1579.96, y = -5714.73 },
             RaidIcon = { { npcID = 1977, questID = 433 } },
             Zone = 1426,
-            _index = 616,
+            _index = 610,
         },
         {
             PickUp = { 432 },
@@ -6843,7 +6797,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1600.3, y = -5726.59 },
             RaidIcon = { { npcID = 1254, questID = 432 } },
             Zone = 1426,
-            _index = 617,
+            _index = 611,
         },
         {
             LearnProfession = 2575,
@@ -6854,7 +6808,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestUncompleted = 432,
             MinLevel = 5,
             Zone = 1426,
-            _index = 618,
+            _index = 612,
         },
         {
             UseSpell = { spellID = 2580, questID = 432 },
@@ -6864,7 +6818,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Class = { "PALADIN", "ROGUE", "WARRIOR" },
             HasSpell = 2575,
             Zone = 1426,
-            _index = 619,
+            _index = 613,
         },
         {
             Waypoint = 433,
@@ -6873,7 +6827,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestOnQuest = 433,
             Not = { IsQuestReadyForTurnIn = 433 },
             Zone = 1426,
-            _index = 620,
+            _index = 614,
         },
         {
             Waypoint = 433,
@@ -6882,7 +6836,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             IsQuestOnQuest = 433,
             Not = { IsQuestReadyForTurnIn = 433 },
             Zone = 1426,
-            _index = 621,
+            _index = 615,
         },
         {
             Qpart = { [432] = { 1 }, [433] = { 1 } },
@@ -6892,7 +6846,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1677.92, y = -5663.05 },
             Range = 30,
             Zone = 1426,
-            _index = 622,
+            _index = 616,
         },
         {
             Waypoint = 433,
@@ -6900,7 +6854,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 5,
             IsQuestOnQuest = 433,
             Zone = 1426,
-            _index = 623,
+            _index = 617,
         },
         {
             Waypoint = 432,
@@ -6908,7 +6862,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1600.3, y = -5726.59 },
             Range = 5,
             Zone = 1426,
-            _index = 624,
+            _index = 618,
         },
         {
             Done = { 433 },
@@ -6916,13 +6870,72 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1579.96, y = -5714.73 },
             RaidIcon = { { npcID = 1977, questID = 433 } },
             Zone = 1426,
-            _index = 625,
+            _index = 619,
         },
         {
             Done = { 432 },
             Fillers = { [91775] = { 2 } },
             Coord = { x = -1600.3, y = -5726.59 },
             RaidIcon = { { npcID = 1254, questID = 432 } },
+            Zone = 1426,
+            _index = 620,
+        },
+        {
+            Done = { 95213 },
+            Fillers = { [91775] = { 2 } },
+            Coord = { x = -1606.02, y = -5676.35 },
+            IsQuestOnQuest = 95213,
+            Zone = 1426,
+            _index = 621,
+        },
+        {
+            PickUp = { 95214 },
+            Fillers = { [91775] = { 2 } },
+            Coord = { x = -1606.02, y = -5676.35 },
+            IsQuestCompleted = 95213,
+            Zone = 1426,
+            _index = 622,
+        },
+        {
+            Waypoint = 96390,
+            Fillers = { [91775] = { 2 } },
+            Coord = { x = -1577.16, y = -5671.2 },
+            Range = 5,
+            Class = { "MAGE", "PRIEST", "WARLOCK" },
+            SkipForLvl = 15,
+            Zone = 1426,
+            _index = 623,
+        },
+        {
+            BuyMerchant = { { isSupply = true, itemID = 1179, quantity = 1 } },
+            Fillers = { [91775] = { 2 } },
+            Coord = { x = -1577.16, y = -5671.2 },
+            Range = 5,
+            Class = { "MAGE", "PRIEST", "WARLOCK" },
+            IsQuestUncompleted = 96390,
+            ItemCount = { itemID = 1179, count = 1, operator = "<" },
+            SkipForLvl = 15,
+            Zone = 1426,
+            _index = 624,
+        },
+        {
+            DropQuest = 95213,
+            DroppableQuest = { MobId = 1116, Qid = 95213, Text = "Rockjaw Ambusher" },
+            Fillers = { [91775] = { 2 } },
+            Note = { "SKIP_LOW_DROP_OTHER_OBJECTIVES" },
+            Coord = { x = -1803.02, y = -5653.365 },
+            Range = 30,
+            IsQuestNotOnQuest = 95213,
+            IsQuestUncompleted = 95213,
+            ItemCount = { itemID = 268548, count = 1, operator = ">=" },
+            Zone = 1426,
+            _index = 625,
+        },
+        {
+            Waypoint = 96390,
+            Fillers = { [91775] = { 2 } },
+            Coord = { x = -2009.87, y = -5860.22 },
+            Range = 20,
             Zone = 1426,
             _index = 626,
         },
@@ -6943,72 +6956,13 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             _index = 628,
         },
         {
-            Waypoint = 96390,
-            Fillers = { [91775] = { 2 } },
-            Coord = { x = -1577.16, y = -5671.2 },
-            Range = 5,
-            Class = { "MAGE", "PRIEST", "WARLOCK" },
-            SkipForLvl = 15,
-            Zone = 1426,
-            _index = 629,
-        },
-        {
-            BuyMerchant = { { isSupply = true, itemID = 1179, quantity = 1 } },
-            Fillers = { [91775] = { 2 } },
-            Coord = { x = -1577.16, y = -5671.2 },
-            Range = 5,
-            Class = { "MAGE", "PRIEST", "WARLOCK" },
-            IsQuestUncompleted = 96390,
-            ItemCount = { itemID = 1179, count = 1, operator = "<" },
-            SkipForLvl = 15,
-            Zone = 1426,
-            _index = 630,
-        },
-        {
-            DropQuest = 95213,
-            DroppableQuest = { MobId = 1116, Qid = 95213, Text = "Rockjaw Ambusher" },
-            Fillers = { [91775] = { 2 } },
-            Note = { "SKIP_LOW_DROP_OTHER_OBJECTIVES" },
-            Coord = { x = -1803.02, y = -5653.365 },
-            Range = 30,
-            IsQuestNotOnQuest = 95213,
-            IsQuestUncompleted = 95213,
-            ItemCount = { itemID = 268548, count = 1, operator = ">=" },
-            Zone = 1426,
-            _index = 631,
-        },
-        {
-            Waypoint = 96390,
-            Fillers = { [91775] = { 2 } },
-            Coord = { x = -2009.87, y = -5860.22 },
-            Range = 20,
-            Zone = 1426,
-            _index = 632,
-        },
-        {
-            Done = { 95213 },
-            Fillers = { [91775] = { 2 } },
-            Coord = { x = -1606.02, y = -5676.35 },
-            IsQuestOnQuest = 95213,
-            Zone = 1426,
-            _index = 633,
-        },
-        {
-            PickUp = { 95214 },
-            Fillers = { [91775] = { 2 } },
-            Coord = { x = -1606.02, y = -5676.35 },
-            IsQuestCompleted = 95213,
-            Zone = 1426,
-            _index = 634,
-        },
-        {
             Qpart = { [96390] = { 1 } },
             Fillers = { [91775] = { 2 }, [95214] = { 1 } },
             Coord = { x = -2034.49, y = -5922.6 },
             Range = 30,
             RaidIcon = { { npcID = 6123, questID = 96390, objectiveIndex = 1 } },
             Zone = 1426,
-            _index = 635,
+            _index = 629,
         },
         {
             DropQuest = 96391,
@@ -7016,7 +6970,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Fillers = { [91775] = { 2 }, [95214] = { 1 } },
             Coord = { x = -2034.49, y = -5922.6 },
             Zone = 1426,
-            _index = 636,
+            _index = 630,
         },
         {
             Qpart = { [95214] = { 1 } },
@@ -7025,7 +6979,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             IsQuestOnQuest = 95214,
             Zone = 1426,
-            _index = 637,
+            _index = 631,
         },
         {
             Done = { 95214 },
@@ -7033,7 +6987,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1606.02, y = -5676.35 },
             IsQuestOnQuest = 95214,
             Zone = 1426,
-            _index = 638,
+            _index = 632,
         },
         {
             Done = { 96390, 96391 },
@@ -7041,7 +6995,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1394.24, y = -5797.83 },
             RaidIcon = { { npcID = 264936 } },
             Zone = 1426,
-            _index = 639,
+            _index = 633,
         },
         {
             PickUp = { 96393 },
@@ -7049,7 +7003,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -1394.24, y = -5797.83 },
             IsQuestCompleted = 96391,
             Zone = 1426,
-            _index = 640,
+            _index = 634,
         },
         {
             Waypoint = 419,
@@ -7057,7 +7011,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -2197.02, y = -5279.07 },
             Range = 20,
             Zone = 1426,
-            _index = 641,
+            _index = 635,
         },
         {
             PickUp = { 419 },
@@ -7065,21 +7019,21 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -2329.6, y = -5163.76 },
             RaidIcon = { { npcID = 1960, questID = 419 } },
             Zone = 1426,
-            _index = 642,
+            _index = 636,
         },
         {
             Done = { 419 },
             Fillers = { [91775] = { 2 } },
             Coord = { x = -2121.76, y = -5064.7 },
             Zone = 1426,
-            _index = 643,
+            _index = 637,
         },
         {
             PickUp = { 417 },
             Fillers = { [91775] = { 2 } },
             Coord = { x = -2121.76, y = -5064.7 },
             Zone = 1426,
-            _index = 644,
+            _index = 638,
         },
         {
             Qpart = { [417] = { 1 } },
@@ -7088,7 +7042,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 10,
             RaidIcon = { { npcID = 1961, questID = 417, objectiveIndex = 1 } },
             Zone = 1426,
-            _index = 645,
+            _index = 639,
         },
         {
             Done = { 417 },
@@ -7096,7 +7050,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Coord = { x = -2329.6, y = -5163.76 },
             RaidIcon = { { npcID = 1960, questID = 417 } },
             Zone = 1426,
-            _index = 646,
+            _index = 640,
         },
         {
             Grind = 10,
@@ -7104,7 +7058,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 30,
             AnyOf = { { IsQuestNotOnQuest = 416, IsQuestUncompleted = 416 }, { IsQuestNotOnQuest = 224, IsQuestUncompleted = 224 }, { IsQuestNotOnQuest = 267, IsQuestUncompleted = 267 } },
             Zone = 1426,
-            _index = 647,
+            _index = 641,
         },
         {
             Waypoint = 353,
@@ -7113,11 +7067,11 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             Range = 20,
             SkipInZones = { 1432 },
             Zone = 1426,
-            _index = 648,
+            _index = 642,
         },
         {
             RouteCompleted = true,
-            _index = 649,
+            _index = 643,
         },
     },
 }

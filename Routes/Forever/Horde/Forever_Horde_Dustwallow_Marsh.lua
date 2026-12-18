@@ -11,9 +11,13 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
     conditions = { MinLevel = 32, Faction = "Horde" },
     nextRoute = {
         "Forever-Horde-Arathi-Highlands",
-        { route = "Forever-Shared-Dungeons-Razorfen-Downs", conditions = { Faction = "Horde", MinLevel = 38, SkipForLvl = 46 } },
+        { route = "Forever-Shared-Dungeons-Razorfen-Downs", conditions = { Faction = "Horde", MinLevel = 39, SkipForLvl = 46 } },
     },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 14 }, [APR.PREFAB_TYPES.Speedrun] = { index = 14 } },
+    prefab = {
+        [APR.PREFAB_TYPES.Leveling] = { index = 14 },
+        [APR.PREFAB_TYPES.Speedrun] = { index = 14 },
+        [APR.PREFAB_TYPES.Dungeons] = { index = 14, conditions = { MinLevel = 38 } },
+    },
     parallelSteps = {
         {
             repeatable = true,
@@ -354,6 +358,15 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
             _index = 32,
         },
         {
+            PickUp = { 1202 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 35.21, 30.6),
+            RaidIcon = { { npcID = 4791, questID = 1202 } },
+            Hardcore = false,
+            IsQuestCompleted = 1201,
+            SkipForLvl = 40,
+            Zone = 1445,
+        },
+        {
             Done = { 1322 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 36.5, 30.8),
             Zone = 1445,
@@ -411,6 +424,8 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
             PickUp = { 1203 },
             Coord = { x = -3885.08, y = -2952.43 },
             IsQuestCompleted = 1206,
+            IsQuestNotOnQuest = 81570,
+            IsQuestUncompleted = 81570,
             ItemCount = { itemID = 3853, count = 1, operator = ">=" },
             Zone = 1445,
             _index = 41,
@@ -418,10 +433,31 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         {
             Done = { 1203 },
             Coord = { x = -3885.08, y = -2952.43 },
-            IsQuestCompleted = 1206,
-            ItemCount = { itemID = 3853, count = 1, operator = ">=" },
+            IsQuestOnQuest = 1203,
+            IsQuestReadyForTurnIn = 1203,
             Zone = 1445,
             _index = 42,
+        },
+        {
+            PickUp = { 81570 },
+            Coord = { x = -3885.5, y = -2953 },
+            NoAutoAccept = true,
+            RaidIcon = { { npcID = 4792, questID = 81570 } },
+            AllOf = {
+                { IsQuestNotOnQuest = 81570, IsQuestUncompleted = 81570 },
+                { IsQuestNotOnQuest = 1203, IsQuestUncompleted = 1203 },
+            },
+            IsQuestCompleted = 1206,
+            ItemCount = { itemID = 217281, count = 1, operator = ">=" },
+            Zone = 1445,
+        },
+        {
+            Done = { 81570 },
+            Coord = { x = -3885.5, y = -2953 },
+            RaidIcon = { { npcID = 4792, questID = 81570 } },
+            IsQuestOnQuest = 81570,
+            IsQuestReadyForTurnIn = 81570,
+            Zone = 1445,
         },
         {
             DestroyItems = { items = { 5884 } },
@@ -435,6 +471,22 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
             Range = 30,
             Zone = 1445,
             _index = 44,
+        },
+        {
+            Qpart = { [1202] = { 1 } },
+            Note = { "AVOID_HOSTILE_GUARDS", "CAREFUL_NOT_SWIM_CORAL_SHARK_PATROLS_WATERS" },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 71.53, 51.18),
+            Hardcore = false,
+            IsQuestOnQuest = 1202,
+            Zone = 1445,
+        },
+        {
+            Done = { 1202 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 35.21, 30.6),
+            RaidIcon = { { npcID = 4791, questID = 1202 } },
+            IsQuestOnQuest = 1202,
+            IsQuestReadyForTurnIn = 1202,
+            Zone = 1445,
         },
         {
             Done = { 1239 },

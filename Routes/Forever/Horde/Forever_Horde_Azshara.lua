@@ -10,7 +10,11 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
     mapID = 1447,
     conditions = { MinLevel = 50, Faction = "Horde" },
     nextRoute = { "Forever-Horde-Felwood" },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 29 }, [APR.PREFAB_TYPES.Speedrun] = { index = 29 } },
+    prefab = {
+        [APR.PREFAB_TYPES.Leveling] = { index = 29 },
+        [APR.PREFAB_TYPES.Speedrun] = { index = 29 },
+        [APR.PREFAB_TYPES.Dungeons] = { index = 29, conditions = { MinLevel = 53 } },
+    },
     parallelSteps = {
         {
             repeatable = true,
@@ -202,6 +206,12 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
             NoArrow = true,
             IsQuestOnQuest = 4300,
             _index = 20,
+        },
+        {
+            PickUp = { 91735 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 55.52, 34.1),
+            RaidIcon = { { npcID = 8659, questID = 91735 } },
+            Zone = 1454,
         },
         {
             Done = { 4300 },
@@ -524,6 +534,14 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
             RaidIcon = { { npcID = 8576, questID = 3505 } },
             Zone = 1447,
             _index = 53,
+        },
+        {
+            Done = { 91735 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 22.56, 51.42),
+            RaidIcon = { { npcID = 8587, questID = 91735 } },
+            IsQuestOnQuest = 91735,
+            IsQuestReadyForTurnIn = 91735,
+            Zone = 1447,
         },
         {
             PickUp = { 3517 },
@@ -1154,6 +1172,21 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
             _index = 125,
         },
         {
+            PickUp = { 3503 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 28.11, 50.09),
+            RaidIcon = { { npcID = 8395, questID = 3503 } },
+            IsQuestOnQuest = 3561,
+            IsQuestUncompleted = 3503,
+            Zone = 1447,
+        },
+        {
+            Done = { 3503 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 28.11, 50.09),
+            RaidIcon = { { npcID = 8395, questID = 3503 } },
+            IsQuestOnQuest = 3503,
+            Zone = 1447,
+        },
+        {
             Done = { 3561 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 29.7, 40.4),
             Zone = 1447,
@@ -1179,6 +1212,21 @@ APR.RouteQuestStepList["Forever-Horde-Azshara"] = {
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1447, 28.11, 50.09, 20),
             Zone = 1447,
             _index = 129,
+        },
+        {
+            PickUp = { 3421 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 26.47, 46.28),
+            RaidIcon = { { npcID = 8399, questID = 3421 } },
+            IsQuestOnQuest = 3565,
+            IsQuestUncompleted = 3421,
+            Zone = 1447,
+        },
+        {
+            Done = { 3421 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 26.47, 46.28),
+            RaidIcon = { { npcID = 8399, questID = 3421 } },
+            IsQuestOnQuest = 3421,
+            Zone = 1447,
         },
         {
             Done = { 3565 },

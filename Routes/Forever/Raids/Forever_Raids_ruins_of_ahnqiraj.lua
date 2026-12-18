@@ -14,14 +14,26 @@ APR.RouteQuestStepList["Forever-Raids-ruins-of-ahnqiraj"] = {
     },
     autoStartOnMap = false,
     steps = { {
+            PickUp = { 9023 },
+            Coord = { x = 721.5, y = -6867.5 },
+            InstanceQuest = true,
+            NoAutoAccept = true,
+            RaidIcon = { { npcID = 16091, questID = 9023 } },
+            IsQuestNotOnQuest = 9023,
+            IsQuestUncompleted = 9023,
+            OnlyInZones = { 1451 },
+            Zone = 1451,
+            _index = 1,
+        }, {
             EnterInstance = {
                 dungeonKey = "INSTANCE_509",
             },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1451,28.6,92.3),
+            -- Area trigger 4008 lies beyond the southern edge of the Silithus map.
+            Coord = { x = 1508.65, y = -8424.94 },
             Dungeon = "INSTANCE_509",
             InstanceQuest = true,
             Zone = 1451,
-            _index = 1,
+            _index = 2,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_509",
@@ -31,7 +43,15 @@ APR.RouteQuestStepList["Forever-Raids-ruins-of-ahnqiraj"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_509",
             InstanceQuest = true,
-            _index = 2,
+            _index = 3,
+        }, {
+            Qpart = { [9023] = { 2 } },
+            NoArrow = true,
+            Dungeon = "INSTANCE_509",
+            InstanceQuest = true,
+            IsQuestOnQuest = 9023,
+            ItemCount = { itemID = 22217, count = 1, operator = "<" },
+            _index = 4,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_509",
@@ -41,7 +61,7 @@ APR.RouteQuestStepList["Forever-Raids-ruins-of-ahnqiraj"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_509",
             InstanceQuest = true,
-            _index = 3,
+            _index = 5,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_509",
@@ -51,7 +71,7 @@ APR.RouteQuestStepList["Forever-Raids-ruins-of-ahnqiraj"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_509",
             InstanceQuest = true,
-            _index = 4,
+            _index = 6,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_509",
@@ -61,7 +81,7 @@ APR.RouteQuestStepList["Forever-Raids-ruins-of-ahnqiraj"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_509",
             InstanceQuest = true,
-            _index = 5,
+            _index = 7,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_509",
@@ -71,7 +91,7 @@ APR.RouteQuestStepList["Forever-Raids-ruins-of-ahnqiraj"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_509",
             InstanceQuest = true,
-            _index = 6,
+            _index = 8,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_509",
@@ -81,7 +101,17 @@ APR.RouteQuestStepList["Forever-Raids-ruins-of-ahnqiraj"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_509",
             InstanceQuest = true,
-            _index = 7,
+            _index = 9,
+        }, {
+            PickUp = { 8791 },
+            Button = { ["8791"] = 21220 },
+            NoArrow = true,
+            Dungeon = "INSTANCE_509",
+            InstanceQuest = true,
+            IsQuestNotOnQuest = 8791,
+            IsQuestUncompleted = 8791,
+            ItemCount = { itemID = 21220, count = 1, operator = ">=" },
+            _index = 10,
         }, {
             LeaveInstance = {
                 dungeonKey = "INSTANCE_509",
@@ -89,39 +119,6 @@ APR.RouteQuestStepList["Forever-Raids-ruins-of-ahnqiraj"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_509",
             InstanceQuest = true,
-            _index = 8,
-        }, {
-            Done = { 8764 },
-            Coord = {
-                x = -4724.4,
-                y = -8175.0,
-            },
-            InstanceQuest = true,
-            IsQuestOnQuest = 8764,
-            IsQuestReadyForTurnIn = 8764,
-            Zone = 1446,
-            _index = 9,
-        }, {
-            Done = { 8765 },
-            Coord = {
-                x = -4724.4,
-                y = -8175.0,
-            },
-            InstanceQuest = true,
-            IsQuestOnQuest = 8765,
-            IsQuestReadyForTurnIn = 8765,
-            Zone = 1446,
-            _index = 10,
-        }, {
-            Done = { 8766 },
-            Coord = {
-                x = -4724.4,
-                y = -8175.0,
-            },
-            InstanceQuest = true,
-            IsQuestOnQuest = 8766,
-            IsQuestReadyForTurnIn = 8766,
-            Zone = 1446,
             _index = 11,
         }, {
             Done = { 8791 },
@@ -146,7 +143,337 @@ APR.RouteQuestStepList["Forever-Raids-ruins-of-ahnqiraj"] = {
             Zone = 1451,
             _index = 13,
         }, {
-            RouteCompleted = true,
+            Done = { 8556 },
+            Coord = {
+                x = 722.7,
+                y = -6845.7,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8556,
+            IsQuestReadyForTurnIn = 8556,
+            Zone = 1451,
             _index = 14,
+        }, {
+            Done = { 8697 },
+            Coord = {
+                x = 722.7,
+                y = -6845.7,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8697,
+            IsQuestReadyForTurnIn = 8697,
+            Zone = 1451,
+            _index = 15,
+        }, {
+            Done = { 8698 },
+            Coord = {
+                x = 722.7,
+                y = -6845.7,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8698,
+            IsQuestReadyForTurnIn = 8698,
+            Zone = 1451,
+            _index = 16,
+        }, {
+            Done = { 8699 },
+            Coord = {
+                x = 722.7,
+                y = -6845.7,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8699,
+            IsQuestReadyForTurnIn = 8699,
+            Zone = 1451,
+            _index = 17,
+        }, {
+            Done = { 8700 },
+            Coord = {
+                x = 722.7,
+                y = -6845.7,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8700,
+            IsQuestReadyForTurnIn = 8700,
+            Zone = 1451,
+            _index = 18,
+        }, {
+            Done = { 8701 },
+            Coord = {
+                x = 722.7,
+                y = -6845.7,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8701,
+            IsQuestReadyForTurnIn = 8701,
+            Zone = 1451,
+            _index = 19,
+        }, {
+            Done = { 8702 },
+            Coord = {
+                x = 722.7,
+                y = -6845.7,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8702,
+            IsQuestReadyForTurnIn = 8702,
+            Zone = 1451,
+            _index = 20,
+        }, {
+            Done = { 8703 },
+            Coord = {
+                x = 722.7,
+                y = -6845.7,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8703,
+            IsQuestReadyForTurnIn = 8703,
+            Zone = 1451,
+            _index = 21,
+        }, {
+            Done = { 8704 },
+            Coord = {
+                x = 722.7,
+                y = -6845.7,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8704,
+            IsQuestReadyForTurnIn = 8704,
+            Zone = 1451,
+            _index = 22,
+        }, {
+            Done = { 8557 },
+            Coord = {
+                x = 733.1,
+                y = -6875.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8557,
+            IsQuestReadyForTurnIn = 8557,
+            Zone = 1451,
+            _index = 23,
+        }, {
+            Done = { 8689 },
+            Coord = {
+                x = 733.1,
+                y = -6875.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8689,
+            IsQuestReadyForTurnIn = 8689,
+            Zone = 1451,
+            _index = 24,
+        }, {
+            Done = { 8690 },
+            Coord = {
+                x = 733.1,
+                y = -6875.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8690,
+            IsQuestReadyForTurnIn = 8690,
+            Zone = 1451,
+            _index = 25,
+        }, {
+            Done = { 8691 },
+            Coord = {
+                x = 733.1,
+                y = -6875.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8691,
+            IsQuestReadyForTurnIn = 8691,
+            Zone = 1451,
+            _index = 26,
+        }, {
+            Done = { 8692 },
+            Coord = {
+                x = 733.1,
+                y = -6875.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8692,
+            IsQuestReadyForTurnIn = 8692,
+            Zone = 1451,
+            _index = 27,
+        }, {
+            Done = { 8693 },
+            Coord = {
+                x = 733.1,
+                y = -6875.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8693,
+            IsQuestReadyForTurnIn = 8693,
+            Zone = 1451,
+            _index = 28,
+        }, {
+            Done = { 8694 },
+            Coord = {
+                x = 733.1,
+                y = -6875.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8694,
+            IsQuestReadyForTurnIn = 8694,
+            Zone = 1451,
+            _index = 29,
+        }, {
+            Done = { 8695 },
+            Coord = {
+                x = 733.1,
+                y = -6875.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8695,
+            IsQuestReadyForTurnIn = 8695,
+            Zone = 1451,
+            _index = 30,
+        }, {
+            Done = { 8696 },
+            Coord = {
+                x = 733.1,
+                y = -6875.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8696,
+            IsQuestReadyForTurnIn = 8696,
+            Zone = 1451,
+            _index = 31,
+        }, {
+            Done = { 8558 },
+            Coord = {
+                x = 757.5,
+                y = -6861.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8558,
+            IsQuestReadyForTurnIn = 8558,
+            Zone = 1451,
+            _index = 32,
+        }, {
+            Done = { 8705 },
+            Coord = {
+                x = 757.5,
+                y = -6861.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8705,
+            IsQuestReadyForTurnIn = 8705,
+            Zone = 1451,
+            _index = 33,
+        }, {
+            Done = { 8706 },
+            Coord = {
+                x = 757.5,
+                y = -6861.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8706,
+            IsQuestReadyForTurnIn = 8706,
+            Zone = 1451,
+            _index = 34,
+        }, {
+            Done = { 8707 },
+            Coord = {
+                x = 757.5,
+                y = -6861.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8707,
+            IsQuestReadyForTurnIn = 8707,
+            Zone = 1451,
+            _index = 35,
+        }, {
+            Done = { 8708 },
+            Coord = {
+                x = 757.5,
+                y = -6861.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8708,
+            IsQuestReadyForTurnIn = 8708,
+            Zone = 1451,
+            _index = 36,
+        }, {
+            Done = { 8709 },
+            Coord = {
+                x = 757.5,
+                y = -6861.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8709,
+            IsQuestReadyForTurnIn = 8709,
+            Zone = 1451,
+            _index = 37,
+        }, {
+            Done = { 8710 },
+            Coord = {
+                x = 757.5,
+                y = -6861.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8710,
+            IsQuestReadyForTurnIn = 8710,
+            Zone = 1451,
+            _index = 38,
+        }, {
+            Done = { 8711 },
+            Coord = {
+                x = 757.5,
+                y = -6861.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8711,
+            IsQuestReadyForTurnIn = 8711,
+            Zone = 1451,
+            _index = 39,
+        }, {
+            Done = { 8712 },
+            Coord = {
+                x = 757.5,
+                y = -6861.9,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8712,
+            IsQuestReadyForTurnIn = 8712,
+            Zone = 1451,
+            _index = 40,
+        }, {
+            Done = { 8764 },
+            Coord = {
+                x = -4724.4,
+                y = -8175.0,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8764,
+            IsQuestReadyForTurnIn = 8764,
+            Zone = 1446,
+            _index = 41,
+        }, {
+            Done = { 8765 },
+            Coord = {
+                x = -4724.4,
+                y = -8175.0,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8765,
+            IsQuestReadyForTurnIn = 8765,
+            Zone = 1446,
+            _index = 42,
+        }, {
+            Done = { 8766 },
+            Coord = {
+                x = -4724.4,
+                y = -8175.0,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8766,
+            IsQuestReadyForTurnIn = 8766,
+            Zone = 1446,
+            _index = 43,
+        }, {
+            RouteCompleted = true,
+            _index = 44,
         } },
 }

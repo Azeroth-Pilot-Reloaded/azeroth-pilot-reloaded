@@ -46,7 +46,6 @@
     <Script file="Routes/Forever/Horde/Forever_Horde_Felwood.lua"/>
     <Script file="Routes/Forever/Horde/Forever_Horde_Searing_Gorge.lua"/>
     <Script file="Routes/Forever/Horde/Forever_Horde_The_Hinterlands.lua"/>
-    <Script file="Routes/Forever/Horde/Forever_Horde_Un_Goro_Crater.lua"/>
     <Script file="Routes/Forever/Horde/Forever_Horde_Western_Plaguelands.lua"/>
     <Script file="Routes/Forever/Horde/Forever_Horde_Winterspring.lua"/>
     <Script file="Routes/Forever/MageAoE/Alliance/Forever_MageAoE_Alliance_Darkshore.lua"/>
@@ -65,6 +64,7 @@
     <Script file="Routes/Forever/Dungeons/Alliance/Forever_Alliance_Dungeons_Riverglades.lua"/>
     <Script file="Routes/Forever/Horde/Forever_Horde_Desolace.lua"/>
     <Script file="Routes/Forever/Horde/Forever_Horde_Feralas.lua"/>
+    <Script file="Routes/Forever/Horde/Forever_Horde_Un_Goro_Crater.lua"/>
     <Script file="Routes/Forever/Horde/Forever_Horde_Hillsbrad_Foothills.lua"/>
     <Script file="Routes/Forever/Horde/Forever_Horde_Southern_Barrens.lua"/>
     <Script file="Routes/Forever/Horde/Forever_Horde_Stranglethorn_Vale.lua"/>
@@ -73,6 +73,7 @@
     <Script file="Routes/Forever/Horde/Forever_Horde_Riverglades.lua"/>
     <Script file="Routes/Forever/Dungeons/Horde/Forever_Horde_Dungeons_Riverglades.lua"/>
     <Script file="Routes/Forever/Horde/Forever_Horde_Thousand_Needles.lua"/>
+    <Script file="Routes/Forever/Horde/Forever_Horde_Variants.lua"/>
     <Script file="Routes/Forever/MageAoE/Alliance/Forever_MageAoE_Alliance_Arathi.lua"/>
     <Script file="Routes/Forever/MageAoE/Alliance/Forever_MageAoE_Alliance_Dun_Morogh.lua"/>
     <Script file="Routes/Forever/MageAoE/Alliance/Forever_MageAoE_Alliance_Duskwood.lua"/>
@@ -210,4 +211,20 @@
     <Script file="Routes/Forever/Professions/Forever_Profession_mining.lua"/>
     <Script file="Routes/Forever/Professions/Forever_Profession_skinning.lua"/>
     <Script file="Routes/Forever/Professions/Forever_Profession_tailoring.lua"/>
+    <Script file="Routes/Forever/Miscellaneous/Forever_Companion_Drops.lua"/>
+    <Script file="Routes/Forever/Shared/Forever_Dungeon_Set_2.lua"/>
+    <Script file="Routes/Forever/Special/Forever_Blackrock_Depths_Key.lua"/>
+    <Script file="Routes/Forever/Special/Forever_Blackrock_Spire_Key.lua"/>
+    <Script file="Routes/Forever/Special/Forever_Class_Paladin_Forsaken_Charger.lua"/>
+    <Script file="Routes/Forever/Special/Forever_Class_Rogue_Talisman_of_Kazdor.lua"/>
+    <Script file="Routes/Forever/Special/Forever_Dire_Maul_Key.lua"/>
+    <Script file="Routes/Forever/Special/Forever_Night_Watchmans_Torch.lua"/>
+    <Script file="Routes/Forever/Special/Forever_Scholomance_Key.lua"/>
+    <Script file="Routes/Forever/Special/Forever_Winter_Veil.lua"/>
+    <Script file="Routes/Forever/Special/Forever_Zul_Farrak_Mallet.lua"/>
+    <Script file="Routes/Forever/Special/Forever_Racial_Mounts.lua"/>
+    <Script file="Routes/Forever/Reputation/Forever_Zephras_Isle.lua"/>
+    <Script file="Routes/Forever/Professions/Forever_Profession_skinning_cooking.lua"/>
+    <Script file="Routes/Forever/Professions/Forever_Profession_fishing_cooking.lua"/>
+    <Script file="Routes/Forever/Dungeons/Alliance/Forever_Alliance_Dungeons_Expeditions.lua"/>
 </Ui>

@@ -9,8 +9,12 @@ APR.RouteQuestStepList["Forever-Horde-Felwood"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1448,
     conditions = { MinLevel = 50, Faction = "Horde" },
-    nextRoute = { "Forever-Horde-Un-Goro-Crater" },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 30 }, [APR.PREFAB_TYPES.Speedrun] = { index = 30 } },
+    nextRoute = { "Forever-Horde-Un-Goro-Crater", "Forever-Horde-Dungeons-Un-Goro-Crater" },
+    prefab = {
+        [APR.PREFAB_TYPES.Leveling] = { index = 30 },
+        [APR.PREFAB_TYPES.Speedrun] = { index = 30 },
+        [APR.PREFAB_TYPES.Dungeons] = { index = 30, conditions = { MinLevel = 54 } },
+    },
     parallelSteps = {
         {
             repeatable = true,
@@ -70,11 +74,25 @@ APR.RouteQuestStepList["Forever-Horde-Felwood"] = {
             _index = 4,
         },
         {
+            PickUp = { 86577 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 51.13, 81.75),
+            RaidIcon = { { npcID = 10920, questID = 86577 } },
+            Zone = 1448,
+        },
+        {
             PickUp = { 4102 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 46.7, 83.3),
             RaidIcon = { { npcID = 9529, questID = 4102 } },
             Zone = 1448,
             _index = 5,
+        },
+        {
+            Qpart = { [86577] = { 1, 2 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 42.6, 80.85),
+            Range = 170,
+            RaidIcon = { { npcID = 8956, questID = 86577, objectiveIndex = 1 }, { npcID = 8958, questID = 86577, objectiveIndex = 1 }, { npcID = 8959, questID = 86577, objectiveIndex = 2 }, { npcID = 8960, questID = 86577, objectiveIndex = 2 } },
+            IsQuestOnQuest = 86577,
+            Zone = 1448,
         },
         {
             Qpart = { [5155] = { 1, 2, 3, 4 } },
@@ -191,6 +209,14 @@ APR.RouteQuestStepList["Forever-Horde-Felwood"] = {
             Range = 30,
             Zone = 1448,
             _index = 20,
+        },
+        {
+            Done = { 86577 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 51.13, 81.75),
+            RaidIcon = { { npcID = 10920, questID = 86577 } },
+            IsQuestOnQuest = 86577,
+            IsQuestReadyForTurnIn = 86577,
+            Zone = 1448,
         },
         {
             Done = { 5155 },
@@ -443,6 +469,12 @@ APR.RouteQuestStepList["Forever-Horde-Felwood"] = {
             _index = 47,
         },
         {
+            GetFP = 69,
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 32.1, 66.6),
+            OnlyInZones = { 1448, 1450 },
+            Zone = 1450,
+        },
+        {
             Waypoint = 4494,
             Coord = { x = -2191, y = 6998 },
             Range = 7,
@@ -651,6 +683,20 @@ APR.RouteQuestStepList["Forever-Horde-Felwood"] = {
             _index = 70,
         },
         {
+            PickUp = { 6029, 6030 },
+            Coord = { x = -4672.37, y = 6688.61 },
+            MinLevel = 52,
+            OnlyInZones = { 1452 },
+            Zone = 1452,
+        },
+        {
+            PickUp = { 5601 },
+            Coord = { x = -4667.62, y = 6688.23 },
+            MinLevel = 52,
+            OnlyInZones = { 1452 },
+            Zone = 1452,
+        },
+        {
             GetFP = 53,
             Coord = { x = -4610.04, y = 6815.13 },
             SkipInZones = { 1448 },
@@ -696,6 +742,14 @@ APR.RouteQuestStepList["Forever-Horde-Felwood"] = {
             ItemCount = { itemID = 11511, count = 1, operator = "<" },
             Zone = 1448,
             _index = 76,
+        },
+        {
+            Done = { 5887 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 46.72, 83.07),
+            RaidIcon = { { npcID = 9529, questID = 5887 } },
+            IsQuestCompleted = 4102,
+            ItemCount = { itemID = 11515, count = 6, includeBank = false },
+            Zone = 1448,
         },
         {
             Done = { 5157 },
@@ -879,7 +933,7 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         "Forever-Horde-Western-Plaguelands",
         {
             route = "Forever-Shared-Dungeons-Blackrock-Depths",
-            conditions = { Faction = "Horde", MinLevel = 56, SkipForLvl = 58 },
+            conditions = { Faction = "Horde", MinLevel = 55, SkipForLvl = 57 },
         },
     },
     prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 32 }, [APR.PREFAB_TYPES.Speedrun] = { index = 32 } },

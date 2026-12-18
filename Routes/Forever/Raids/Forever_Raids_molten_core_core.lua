@@ -13,6 +13,7 @@ APR.RouteQuestStepList["Forever-Raids-molten-core-core"] = {
         min = 55,
     },
     autoStartOnMap = false,
+    nextRoute = { { route = "Forever-Raids-molten-core", conditions = { MinLevel = 60, IsQuestCompleted = 7848 } } },
     steps = { {
             PickUp = { 7848 },
             Coord = {
@@ -20,6 +21,8 @@ APR.RouteQuestStepList["Forever-Raids-molten-core-core"] = {
                 y = -7508.7,
             },
             InstanceQuest = true,
+            RaidIcon = 14387,
+            IsQuestNotOnQuest = 7848,
             IsQuestUncompleted = 7848,
             Zone = 1427,
             _index = 1,
@@ -27,10 +30,12 @@ APR.RouteQuestStepList["Forever-Raids-molten-core-core"] = {
             EnterInstance = {
                 dungeonKey = "INSTANCE_230",
             },
-            NoArrow = true,
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1427, 27.6, 72.4),
             Dungeon = "INSTANCE_230",
             InstanceQuest = true,
             IsQuestOnQuest = 7848,
+            Not = { IsQuestReadyForTurnIn = 7848 },
+            Zone = 1427,
             _index = 2,
         }, {
             Qpart = {
@@ -38,8 +43,10 @@ APR.RouteQuestStepList["Forever-Raids-molten-core-core"] = {
             },
             Note = { "FOREVER_RAID_NATIVE_QUEST" },
             NoArrow = true,
+            Dungeon = "INSTANCE_230",
             InstanceQuest = true,
             IsQuestOnQuest = 7848,
+            Not = { IsQuestReadyForTurnIn = 7848 },
             _index = 3,
         }, {
             LeaveInstance = {
@@ -57,7 +64,9 @@ APR.RouteQuestStepList["Forever-Raids-molten-core-core"] = {
                 y = -7508.7,
             },
             InstanceQuest = true,
+            RaidIcon = 14387,
             IsQuestOnQuest = 7848,
+            IsQuestReadyForTurnIn = 7848,
             Zone = 1427,
             _index = 5,
         }, {

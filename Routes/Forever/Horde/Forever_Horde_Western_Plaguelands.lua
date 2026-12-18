@@ -3,15 +3,14 @@ local L = LibStub("AceLocale-3.0"):GetLocale("APR")
 APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
     label = L["Forever - Horde - Western Plaguelands"],
     legacyLabels = { L["Forever - Horde - Western Plaguelands"] .. " (56-58)" },
-    levelRange = { min = 56, max = 58 },
+    levelRange = { min = 56, max = 57 },
     expansion = APR.EXPANSIONS.Forever,
     gameVersion = APR.GAME_VERSIONS.Forever,
     category = APR.CATEGORIES.Leveling,
     mapID = 1422,
-    conditions = { MinLevel = 50, Faction = "Horde" },
+    conditions = { MinLevel = 56, Faction = "Horde" },
     nextRoute = {
-        "Forever-Horde-Winterspring",
-        { route = "Forever-Shared-Mount-Hyjal", conditions = { MinLevel = 56, SkipForLvl = 60 } },
+        { route = "Forever-Shared-Mount-Hyjal", conditions = { MinLevel = 57, SkipForLvl = 60 } },
     },
     prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 33 }, [APR.PREFAB_TYPES.Speedrun] = { index = 33 } },
     parallelSteps = {
@@ -103,6 +102,15 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 83.19, 68.45),
             Zone = 1420,
             _index = 8,
+        },
+        {
+            PickUp = { 97319 },
+            Coord = { x = -725.81, y = 1775.44 },
+            RaidIcon = { { npcID = 10839, questID = 97319 } },
+            IsQuestNotOnQuest = 96830,
+            IsQuestUncompleted = 96830,
+            MinLevel = 55,
+            Zone = 1420,
         },
         {
             PickUp = { 5901 },
@@ -541,6 +549,11 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
             _index = 63,
         },
         {
+            -- Leave for Hyjal after the current turn-ins, before the next circuit.
+            RouteCompleted = true,
+            MinLevel = 57,
+        },
+        {
             PickUp = { 5233 },
             Coord = { x = -718.58, y = 1671.21 },
             Zone = 1420,
@@ -922,6 +935,10 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
             _index = 107,
         },
         {
+            RouteCompleted = true,
+            MinLevel = 57,
+        },
+        {
             Waypoint = 5542,
             Coord = { x = -2555.86, y = 2091.21 },
             Range = 15,
@@ -1087,6 +1104,10 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
             Coord = { x = -5340.53, y = 2257.19 },
             Zone = 1423,
             _index = 128,
+        },
+        {
+            RouteCompleted = true,
+            MinLevel = 57,
         },
         {
             PickUp = { 5211 },
@@ -1580,6 +1601,10 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
             _index = 183,
         },
         {
+            RouteCompleted = true,
+            MinLevel = 57,
+        },
+        {
             PickUp = { 5235 },
             Fillers = { [5211] = { 1 } },
             Coord = { x = -718.58, y = 1671.21 },
@@ -1651,7 +1676,7 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
             BuyMerchant = { { isSupply = true, itemID = 17031, quantity = 2, targetStock = true } },
             Fillers = { [5211] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 82.79, 15.82),
-            RaidIcon = { { npcID = 4575, questID = 5211, objectiveIndex = 1 } },
+            RaidIcon = { { npcID = 4575 } },
             Class = "MAGE",
             HasSpell = 3563,
             ItemCount = { count = 2, itemID = 17031, operator = "<" },
@@ -1981,6 +2006,10 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
             _index = 231,
         },
         {
+            RouteCompleted = true,
+            MinLevel = 57,
+        },
+        {
             PickUp = { 5961 },
             Fillers = { [5211] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 58.07, 91.79),
@@ -2006,17 +2035,18 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         },
         {
             Qpart = { [5211] = { 1 } },
-            Note = { "KILL_SHARED_SPAWN_ENEMIES" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 58.75, 32.99),
+            Note = { "KILLING_GHOUL_SPEAK_SPAWNED_DARROWSHIRE_SPIRIT_RECEIVE" },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 66.19, 43.77),
             Range = 30,
-            RaidIcon = { { npcID = 11064, questID = 5211, objectiveIndex = 1 } },
+            RaidIcon = { { npcID = 8530, questID = 5211, objectiveIndex = 1 }, { npcID = 8531, questID = 5211, objectiveIndex = 1 }, { npcID = 8532, questID = 5211, objectiveIndex = 1 }, { npcID = 11064, questID = 5211, objectiveIndex = 1 } },
+            IsQuestOnQuest = 5211,
             Zone = 1423,
             _index = 235,
         },
         {
             Done = { 5211, 5210 },
-            Fillers = { [5211] = { 1 } },
             Coord = { x = -5340.53, y = 2257.19 },
+            RaidIcon = { { npcID = 11063 } },
             Zone = 1423,
             _index = 236,
         },
@@ -2578,20 +2608,13 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
             _index = 305,
         },
         {
-            UseHS = 3564,
-            UseHSIfAvailable = true,
-            SkipInZones = { 1452 },
-            -- Reviewed Horde WPL travel and level continuity
-            _index = 306,
-        },
-        {
             UseSpell = { spellID = 3567 },
             Class = "MAGE",
             HasSpell = 3567,
             ItemCount = { itemID = 17031, count = 1 },
             SkipInZones = { 1452, 1454 },
             -- Reviewed Horde WPL travel and level continuity
-            _index = 307,
+            _index = 306,
         },
         {
             Zeppelin = true,
@@ -2602,7 +2625,7 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
             SkipInZones = { 1452, 1454 },
             Zone = 1420,
             -- Reviewed Horde WPL travel and level continuity
-            _index = 308,
+            _index = 307,
         },
         {
             Waypoint = 3564,
@@ -2612,7 +2635,7 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
             OnlyInZones = { 1411, 1454 },
             Zone = 1411,
             -- Reviewed Horde WPL travel and level continuity
-            _index = 309,
+            _index = 308,
         },
         {
             Waypoint = 3564,
@@ -2622,7 +2645,7 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
             OnlyInZones = { 1411, 1454 },
             Zone = 1454,
             -- Reviewed Horde WPL travel and level continuity
-            _index = 310,
+            _index = 309,
         },
         {
             Waypoint = 3564,
@@ -2632,7 +2655,7 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
             OnlyInZones = { 1411, 1454 },
             Zone = 1454,
             -- Reviewed Horde WPL travel and level continuity
-            _index = 311,
+            _index = 310,
         },
         {
             Waypoint = 3564,
@@ -2642,7 +2665,7 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
             OnlyInZones = { 1411, 1454 },
             Zone = 1454,
             -- Reviewed Horde WPL travel and level continuity
-            _index = 312,
+            _index = 311,
         },
         {
             UseFlightPath = 3564,
@@ -2651,11 +2674,11 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
             ZoneStepTrigger = { mapID = 1452 },
             Zone = 1454,
             -- Reviewed Horde WPL travel and level continuity
-            _index = 313,
+            _index = 312,
         },
         {
             RouteCompleted = true,
-            _index = 314,
+            _index = 313,
         },
     },
 }

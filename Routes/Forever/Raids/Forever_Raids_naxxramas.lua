@@ -20,7 +20,9 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             PickUp = { 9033 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
             InstanceQuest = true,
+            RaidIcon = 16115,
             IsOneOfQuestsCompleted = { 9121, 9122, 9123 },
+            IsQuestUncompleted = 9033,
             Zone = 1423,
             _index = 1,
         }, {
@@ -38,6 +40,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
                 npcID = 15956,
                 name = "Anub'Rekhan",
             },
+            Fillers = { [9033] = { 2 } },
             NoArrow = true,
             Dungeon = "INSTANCE_533",
             InstanceQuest = true,
@@ -68,6 +71,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
                 npcID = 15954,
                 name = "Noth the Plaguebringer",
             },
+            Fillers = { [9033] = { 4 } },
             NoArrow = true,
             Dungeon = "INSTANCE_533",
             InstanceQuest = true,
@@ -98,6 +102,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
                 npcID = 16061,
                 name = "Instructor Razuvious",
             },
+            Fillers = { [9033] = { 1 } },
             NoArrow = true,
             Dungeon = "INSTANCE_533",
             InstanceQuest = true,
@@ -158,6 +163,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
                 npcID = 16028,
                 name = "Patchwerk",
             },
+            Fillers = { [9033] = { 3 } },
             NoArrow = true,
             Dungeon = "INSTANCE_533",
             InstanceQuest = true,
@@ -213,6 +219,15 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             InstanceQuest = true,
             _index = 20,
         }, {
+            Qpart = { [9033] = { 1, 2, 3, 4 } },
+            NoArrow = true,
+            Dungeon = "INSTANCE_533",
+            InstanceQuest = true,
+            RaidIcon = { { npcID = 16145, questID = 9033, objectiveIndex = 1 }, { npcID = 15976, questID = 9033, objectiveIndex = 2 }, { npcID = 16021, questID = 9033, objectiveIndex = 3 }, { npcID = 16168, questID = 9033, objectiveIndex = 4 } },
+            IsQuestOnQuest = 9033,
+            Not = { IsQuestReadyForTurnIn = 9033 },
+            _index = 21,
+        }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_533",
                 npcID = 15989,
@@ -221,7 +236,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_533",
             InstanceQuest = true,
-            _index = 21,
+            _index = 22,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_533",
@@ -231,7 +246,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_533",
             InstanceQuest = true,
-            _index = 22,
+            _index = 23,
         }, {
             LeaveInstance = {
                 dungeonKey = "INSTANCE_533",
@@ -239,14 +254,16 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_533",
             InstanceQuest = true,
-            _index = 23,
+            _index = 24,
         }, {
             Done = { 9033 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
             InstanceQuest = true,
+            RaidIcon = 16115,
             IsQuestOnQuest = 9033,
+            IsQuestReadyForTurnIn = 9033,
             Zone = 1423,
-            _index = 24,
+            _index = 25,
         }, {
             PickUp = { 9120 },
             Button = {
@@ -254,19 +271,22 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             },
             NoArrow = true,
             InstanceQuest = true,
+            IsQuestNotOnQuest = 9120,
             IsQuestUncompleted = 9120,
             ItemCount = {
                 itemID = 22520,
                 count = 1,
+                includeBank = false,
             },
-            _index = 25,
+            _index = 26,
         }, {
             Done = { 9120 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
             InstanceQuest = true,
+            RaidIcon = 16113,
             IsQuestOnQuest = 9120,
             Zone = 1423,
-            _index = 26,
+            _index = 27,
         }, {
             Done = { 9034 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,72,48.5),
@@ -274,7 +294,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9034,
             IsQuestReadyForTurnIn = 9034,
             Zone = 1423,
-            _index = 27,
+            _index = 28,
         }, {
             Done = { 9036 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,72,48.5),
@@ -282,7 +302,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9036,
             IsQuestReadyForTurnIn = 9036,
             Zone = 1423,
-            _index = 28,
+            _index = 29,
         }, {
             Done = { 9037 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,72,48.5),
@@ -290,7 +310,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9037,
             IsQuestReadyForTurnIn = 9037,
             Zone = 1423,
-            _index = 29,
+            _index = 30,
         }, {
             Done = { 9038 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,72,48.5),
@@ -298,7 +318,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9038,
             IsQuestReadyForTurnIn = 9038,
             Zone = 1423,
-            _index = 30,
+            _index = 31,
         }, {
             Done = { 9039 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,72,48.5),
@@ -306,7 +326,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9039,
             IsQuestReadyForTurnIn = 9039,
             Zone = 1423,
-            _index = 31,
+            _index = 32,
         }, {
             Done = { 9040 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,72,48.5),
@@ -314,7 +334,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9040,
             IsQuestReadyForTurnIn = 9040,
             Zone = 1423,
-            _index = 32,
+            _index = 33,
         }, {
             Done = { 9041 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,72,48.5),
@@ -322,7 +342,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9041,
             IsQuestReadyForTurnIn = 9041,
             Zone = 1423,
-            _index = 33,
+            _index = 34,
         }, {
             Done = { 9042 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,72,48.5),
@@ -330,7 +350,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9042,
             IsQuestReadyForTurnIn = 9042,
             Zone = 1423,
-            _index = 34,
+            _index = 35,
         }, {
             Done = { 9043 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
@@ -338,7 +358,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9043,
             IsQuestReadyForTurnIn = 9043,
             Zone = 1423,
-            _index = 35,
+            _index = 36,
         }, {
             Done = { 9044 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
@@ -346,7 +366,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9044,
             IsQuestReadyForTurnIn = 9044,
             Zone = 1423,
-            _index = 36,
+            _index = 37,
         }, {
             Done = { 9045 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
@@ -354,7 +374,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9045,
             IsQuestReadyForTurnIn = 9045,
             Zone = 1423,
-            _index = 37,
+            _index = 38,
         }, {
             Done = { 9046 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
@@ -362,7 +382,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9046,
             IsQuestReadyForTurnIn = 9046,
             Zone = 1423,
-            _index = 38,
+            _index = 39,
         }, {
             Done = { 9047 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
@@ -370,7 +390,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9047,
             IsQuestReadyForTurnIn = 9047,
             Zone = 1423,
-            _index = 39,
+            _index = 40,
         }, {
             Done = { 9048 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
@@ -378,7 +398,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9048,
             IsQuestReadyForTurnIn = 9048,
             Zone = 1423,
-            _index = 40,
+            _index = 41,
         }, {
             Done = { 9049 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
@@ -386,7 +406,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9049,
             IsQuestReadyForTurnIn = 9049,
             Zone = 1423,
-            _index = 41,
+            _index = 42,
         }, {
             Done = { 9050 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
@@ -394,7 +414,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9050,
             IsQuestReadyForTurnIn = 9050,
             Zone = 1423,
-            _index = 42,
+            _index = 43,
         }, {
             Done = { 9054 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.9),
@@ -402,7 +422,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9054,
             IsQuestReadyForTurnIn = 9054,
             Zone = 1423,
-            _index = 43,
+            _index = 44,
         }, {
             Done = { 9055 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.9),
@@ -410,7 +430,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9055,
             IsQuestReadyForTurnIn = 9055,
             Zone = 1423,
-            _index = 44,
+            _index = 45,
         }, {
             Done = { 9056 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.9),
@@ -418,7 +438,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9056,
             IsQuestReadyForTurnIn = 9056,
             Zone = 1423,
-            _index = 45,
+            _index = 46,
         }, {
             Done = { 9057 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.9),
@@ -426,7 +446,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9057,
             IsQuestReadyForTurnIn = 9057,
             Zone = 1423,
-            _index = 46,
+            _index = 47,
         }, {
             Done = { 9058 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.9),
@@ -434,7 +454,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9058,
             IsQuestReadyForTurnIn = 9058,
             Zone = 1423,
-            _index = 47,
+            _index = 48,
         }, {
             Done = { 9059 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.9),
@@ -442,7 +462,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9059,
             IsQuestReadyForTurnIn = 9059,
             Zone = 1423,
-            _index = 48,
+            _index = 49,
         }, {
             Done = { 9060 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.9),
@@ -450,7 +470,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9060,
             IsQuestReadyForTurnIn = 9060,
             Zone = 1423,
-            _index = 49,
+            _index = 50,
         }, {
             Done = { 9061 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.9),
@@ -458,7 +478,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9061,
             IsQuestReadyForTurnIn = 9061,
             Zone = 1423,
-            _index = 50,
+            _index = 51,
         }, {
             Done = { 9068 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.3,49.4),
@@ -466,7 +486,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9068,
             IsQuestReadyForTurnIn = 9068,
             Zone = 1423,
-            _index = 51,
+            _index = 52,
         }, {
             Done = { 9069 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.3,49.4),
@@ -474,7 +494,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9069,
             IsQuestReadyForTurnIn = 9069,
             Zone = 1423,
-            _index = 52,
+            _index = 53,
         }, {
             Done = { 9070 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.3,49.4),
@@ -482,7 +502,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9070,
             IsQuestReadyForTurnIn = 9070,
             Zone = 1423,
-            _index = 53,
+            _index = 54,
         }, {
             Done = { 9071 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.3,49.4),
@@ -490,7 +510,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9071,
             IsQuestReadyForTurnIn = 9071,
             Zone = 1423,
-            _index = 54,
+            _index = 55,
         }, {
             Done = { 9072 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.3,49.4),
@@ -498,7 +518,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9072,
             IsQuestReadyForTurnIn = 9072,
             Zone = 1423,
-            _index = 55,
+            _index = 56,
         }, {
             Done = { 9073 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.3,49.4),
@@ -506,7 +526,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9073,
             IsQuestReadyForTurnIn = 9073,
             Zone = 1423,
-            _index = 56,
+            _index = 57,
         }, {
             Done = { 9074 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.3,49.4),
@@ -514,7 +534,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9074,
             IsQuestReadyForTurnIn = 9074,
             Zone = 1423,
-            _index = 57,
+            _index = 58,
         }, {
             Done = { 9075 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.3,49.4),
@@ -522,7 +542,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9075,
             IsQuestReadyForTurnIn = 9075,
             Zone = 1423,
-            _index = 58,
+            _index = 59,
         }, {
             Done = { 9077 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.6,48.9),
@@ -530,7 +550,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9077,
             IsQuestReadyForTurnIn = 9077,
             Zone = 1423,
-            _index = 59,
+            _index = 60,
         }, {
             Done = { 9078 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.6,48.9),
@@ -538,7 +558,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9078,
             IsQuestReadyForTurnIn = 9078,
             Zone = 1423,
-            _index = 60,
+            _index = 61,
         }, {
             Done = { 9079 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.6,48.9),
@@ -546,7 +566,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9079,
             IsQuestReadyForTurnIn = 9079,
             Zone = 1423,
-            _index = 61,
+            _index = 62,
         }, {
             Done = { 9080 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.6,48.9),
@@ -554,7 +574,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9080,
             IsQuestReadyForTurnIn = 9080,
             Zone = 1423,
-            _index = 62,
+            _index = 63,
         }, {
             Done = { 9081 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.6,48.9),
@@ -562,7 +582,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9081,
             IsQuestReadyForTurnIn = 9081,
             Zone = 1423,
-            _index = 63,
+            _index = 64,
         }, {
             Done = { 9082 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.6,48.9),
@@ -570,7 +590,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9082,
             IsQuestReadyForTurnIn = 9082,
             Zone = 1423,
-            _index = 64,
+            _index = 65,
         }, {
             Done = { 9083 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.6,48.9),
@@ -578,7 +598,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9083,
             IsQuestReadyForTurnIn = 9083,
             Zone = 1423,
-            _index = 65,
+            _index = 66,
         }, {
             Done = { 9084 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.6,48.9),
@@ -586,7 +606,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9084,
             IsQuestReadyForTurnIn = 9084,
             Zone = 1423,
-            _index = 66,
+            _index = 67,
         }, {
             Done = { 9086 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.4,49.4),
@@ -594,7 +614,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9086,
             IsQuestReadyForTurnIn = 9086,
             Zone = 1423,
-            _index = 67,
+            _index = 68,
         }, {
             Done = { 9087 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.4,49.4),
@@ -602,7 +622,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9087,
             IsQuestReadyForTurnIn = 9087,
             Zone = 1423,
-            _index = 68,
+            _index = 69,
         }, {
             Done = { 9088 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.4,49.4),
@@ -610,7 +630,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9088,
             IsQuestReadyForTurnIn = 9088,
             Zone = 1423,
-            _index = 69,
+            _index = 70,
         }, {
             Done = { 9089 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.4,49.4),
@@ -618,7 +638,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9089,
             IsQuestReadyForTurnIn = 9089,
             Zone = 1423,
-            _index = 70,
+            _index = 71,
         }, {
             Done = { 9090 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.4,49.4),
@@ -626,7 +646,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9090,
             IsQuestReadyForTurnIn = 9090,
             Zone = 1423,
-            _index = 71,
+            _index = 72,
         }, {
             Done = { 9091 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.4,49.4),
@@ -634,7 +654,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9091,
             IsQuestReadyForTurnIn = 9091,
             Zone = 1423,
-            _index = 72,
+            _index = 73,
         }, {
             Done = { 9092 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.4,49.4),
@@ -642,7 +662,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9092,
             IsQuestReadyForTurnIn = 9092,
             Zone = 1423,
-            _index = 73,
+            _index = 74,
         }, {
             Done = { 9093 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.4,49.4),
@@ -650,7 +670,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9093,
             IsQuestReadyForTurnIn = 9093,
             Zone = 1423,
-            _index = 74,
+            _index = 75,
         }, {
             Done = { 9095 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.7),
@@ -658,7 +678,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9095,
             IsQuestReadyForTurnIn = 9095,
             Zone = 1423,
-            _index = 75,
+            _index = 76,
         }, {
             Done = { 9096 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.7),
@@ -666,7 +686,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9096,
             IsQuestReadyForTurnIn = 9096,
             Zone = 1423,
-            _index = 76,
+            _index = 77,
         }, {
             Done = { 9097 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.7),
@@ -674,7 +694,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9097,
             IsQuestReadyForTurnIn = 9097,
             Zone = 1423,
-            _index = 77,
+            _index = 78,
         }, {
             Done = { 9098 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.7),
@@ -682,7 +702,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9098,
             IsQuestReadyForTurnIn = 9098,
             Zone = 1423,
-            _index = 78,
+            _index = 79,
         }, {
             Done = { 9099 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.7),
@@ -690,7 +710,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9099,
             IsQuestReadyForTurnIn = 9099,
             Zone = 1423,
-            _index = 79,
+            _index = 80,
         }, {
             Done = { 9100 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.7),
@@ -698,7 +718,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9100,
             IsQuestReadyForTurnIn = 9100,
             Zone = 1423,
-            _index = 80,
+            _index = 81,
         }, {
             Done = { 9101 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.7),
@@ -706,7 +726,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9101,
             IsQuestReadyForTurnIn = 9101,
             Zone = 1423,
-            _index = 81,
+            _index = 82,
         }, {
             Done = { 9102 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.7),
@@ -714,7 +734,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9102,
             IsQuestReadyForTurnIn = 9102,
             Zone = 1423,
-            _index = 82,
+            _index = 83,
         }, {
             Done = { 9103 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.6,48.7),
@@ -722,7 +742,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9103,
             IsQuestReadyForTurnIn = 9103,
             Zone = 1423,
-            _index = 83,
+            _index = 84,
         }, {
             Done = { 9104 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.6,48.7),
@@ -730,7 +750,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9104,
             IsQuestReadyForTurnIn = 9104,
             Zone = 1423,
-            _index = 84,
+            _index = 85,
         }, {
             Done = { 9105 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.6,48.7),
@@ -738,7 +758,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9105,
             IsQuestReadyForTurnIn = 9105,
             Zone = 1423,
-            _index = 85,
+            _index = 86,
         }, {
             Done = { 9106 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.6,48.7),
@@ -746,7 +766,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9106,
             IsQuestReadyForTurnIn = 9106,
             Zone = 1423,
-            _index = 86,
+            _index = 87,
         }, {
             Done = { 9107 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.6,48.7),
@@ -754,7 +774,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9107,
             IsQuestReadyForTurnIn = 9107,
             Zone = 1423,
-            _index = 87,
+            _index = 88,
         }, {
             Done = { 9108 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.6,48.7),
@@ -762,7 +782,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9108,
             IsQuestReadyForTurnIn = 9108,
             Zone = 1423,
-            _index = 88,
+            _index = 89,
         }, {
             Done = { 9109 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.6,48.7),
@@ -770,7 +790,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9109,
             IsQuestReadyForTurnIn = 9109,
             Zone = 1423,
-            _index = 89,
+            _index = 90,
         }, {
             Done = { 9110 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.6,48.7),
@@ -778,7 +798,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9110,
             IsQuestReadyForTurnIn = 9110,
             Zone = 1423,
-            _index = 90,
+            _index = 91,
         }, {
             Done = { 9111 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
@@ -786,7 +806,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9111,
             IsQuestReadyForTurnIn = 9111,
             Zone = 1423,
-            _index = 91,
+            _index = 92,
         }, {
             Done = { 9112 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
@@ -794,7 +814,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9112,
             IsQuestReadyForTurnIn = 9112,
             Zone = 1423,
-            _index = 92,
+            _index = 93,
         }, {
             Done = { 9113 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
@@ -802,7 +822,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9113,
             IsQuestReadyForTurnIn = 9113,
             Zone = 1423,
-            _index = 93,
+            _index = 94,
         }, {
             Done = { 9114 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
@@ -810,7 +830,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9114,
             IsQuestReadyForTurnIn = 9114,
             Zone = 1423,
-            _index = 94,
+            _index = 95,
         }, {
             Done = { 9115 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
@@ -818,7 +838,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9115,
             IsQuestReadyForTurnIn = 9115,
             Zone = 1423,
-            _index = 95,
+            _index = 96,
         }, {
             Done = { 9116 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
@@ -826,7 +846,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9116,
             IsQuestReadyForTurnIn = 9116,
             Zone = 1423,
-            _index = 96,
+            _index = 97,
         }, {
             Done = { 9117 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
@@ -834,7 +854,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9117,
             IsQuestReadyForTurnIn = 9117,
             Zone = 1423,
-            _index = 97,
+            _index = 98,
         }, {
             Done = { 9118 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.6),
@@ -842,7 +862,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9118,
             IsQuestReadyForTurnIn = 9118,
             Zone = 1423,
-            _index = 98,
+            _index = 99,
         }, {
             Done = { 9229 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,72,48.5),
@@ -850,7 +870,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9229,
             IsQuestReadyForTurnIn = 9229,
             Zone = 1423,
-            _index = 99,
+            _index = 100,
         }, {
             Done = { 9230 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,72,48.5),
@@ -858,7 +878,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9230,
             IsQuestReadyForTurnIn = 9230,
             Zone = 1423,
-            _index = 100,
+            _index = 101,
         }, {
             Done = { 9232 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.24,49.9),
@@ -866,7 +886,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9232,
             IsQuestReadyForTurnIn = 9232,
             Zone = 1423,
-            _index = 101,
+            _index = 102,
         }, {
             Done = { 9233 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.24,49.9),
@@ -874,7 +894,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9233,
             IsQuestReadyForTurnIn = 9233,
             Zone = 1423,
-            _index = 102,
+            _index = 103,
         }, {
             Done = { 9234 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.24,49.9),
@@ -882,7 +902,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9234,
             IsQuestReadyForTurnIn = 9234,
             Zone = 1423,
-            _index = 103,
+            _index = 104,
         }, {
             Done = { 9235 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.24,49.9),
@@ -890,7 +910,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9235,
             IsQuestReadyForTurnIn = 9235,
             Zone = 1423,
-            _index = 104,
+            _index = 105,
         }, {
             Done = { 9236 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.24,49.9),
@@ -898,7 +918,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9236,
             IsQuestReadyForTurnIn = 9236,
             Zone = 1423,
-            _index = 105,
+            _index = 106,
         }, {
             Done = { 9237 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.24,49.9),
@@ -906,7 +926,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9237,
             IsQuestReadyForTurnIn = 9237,
             Zone = 1423,
-            _index = 106,
+            _index = 107,
         }, {
             Done = { 9238 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.24,49.9),
@@ -914,7 +934,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9238,
             IsQuestReadyForTurnIn = 9238,
             Zone = 1423,
-            _index = 107,
+            _index = 108,
         }, {
             Done = { 9239 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.24,49.9),
@@ -922,7 +942,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9239,
             IsQuestReadyForTurnIn = 9239,
             Zone = 1423,
-            _index = 108,
+            _index = 109,
         }, {
             Done = { 9240 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.24,49.9),
@@ -930,7 +950,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9240,
             IsQuestReadyForTurnIn = 9240,
             Zone = 1423,
-            _index = 109,
+            _index = 110,
         }, {
             Done = { 9241 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.24,49.9),
@@ -938,7 +958,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9241,
             IsQuestReadyForTurnIn = 9241,
             Zone = 1423,
-            _index = 110,
+            _index = 111,
         }, {
             Done = { 9242 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.24,49.9),
@@ -946,7 +966,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9242,
             IsQuestReadyForTurnIn = 9242,
             Zone = 1423,
-            _index = 111,
+            _index = 112,
         }, {
             Done = { 9243 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.24,49.9),
@@ -954,7 +974,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9243,
             IsQuestReadyForTurnIn = 9243,
             Zone = 1423,
-            _index = 112,
+            _index = 113,
         }, {
             Done = { 9244 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.24,49.9),
@@ -962,7 +982,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9244,
             IsQuestReadyForTurnIn = 9244,
             Zone = 1423,
-            _index = 113,
+            _index = 114,
         }, {
             Done = { 9245 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.24,49.9),
@@ -970,7 +990,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9245,
             IsQuestReadyForTurnIn = 9245,
             Zone = 1423,
-            _index = 114,
+            _index = 115,
         }, {
             Done = { 9246 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.24,49.9),
@@ -978,7 +998,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9246,
             IsQuestReadyForTurnIn = 9246,
             Zone = 1423,
-            _index = 115,
+            _index = 116,
         }, {
             Done = { 9251 },
             Coord = {
@@ -989,9 +1009,9 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas"] = {
             IsQuestOnQuest = 9251,
             IsQuestReadyForTurnIn = 9251,
             Zone = 1446,
-            _index = 116,
+            _index = 117,
         }, {
             RouteCompleted = true,
-            _index = 117,
+            _index = 118,
         } },
 }

@@ -14,6 +14,15 @@ APR.RouteQuestStepList["Forever-Raids-hyjal-summit"] = {
     },
     autoStartOnMap = false,
     steps = { {
+            Qpart = { [96494] = { 1 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 84.97, 33.24),
+            Range = 14,
+            Faction = "Alliance",
+            IsQuestOnQuest = 96494,
+            Not = { IsQuestReadyForTurnIn = 96494 },
+            Zone = 2482,
+            _index = 1,
+        }, {
             EnterInstance = {
                 dungeonKey = "INSTANCE_2981",
             },
@@ -21,7 +30,7 @@ APR.RouteQuestStepList["Forever-Raids-hyjal-summit"] = {
             Dungeon = "INSTANCE_2981",
             InstanceQuest = true,
             Zone = 2482,
-            _index = 1,
+            _index = 2,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_2981",
@@ -31,7 +40,7 @@ APR.RouteQuestStepList["Forever-Raids-hyjal-summit"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_2981",
             InstanceQuest = true,
-            _index = 2,
+            _index = 3,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_2981",
@@ -41,7 +50,7 @@ APR.RouteQuestStepList["Forever-Raids-hyjal-summit"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_2981",
             InstanceQuest = true,
-            _index = 3,
+            _index = 4,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_2981",
@@ -52,7 +61,7 @@ APR.RouteQuestStepList["Forever-Raids-hyjal-summit"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_2981",
             InstanceQuest = true,
-            _index = 4,
+            _index = 5,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_2981",
@@ -62,7 +71,7 @@ APR.RouteQuestStepList["Forever-Raids-hyjal-summit"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_2981",
             InstanceQuest = true,
-            _index = 5,
+            _index = 6,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_2981",
@@ -72,7 +81,7 @@ APR.RouteQuestStepList["Forever-Raids-hyjal-summit"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_2981",
             InstanceQuest = true,
-            _index = 6,
+            _index = 7,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_2981",
@@ -82,7 +91,7 @@ APR.RouteQuestStepList["Forever-Raids-hyjal-summit"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_2981",
             InstanceQuest = true,
-            _index = 7,
+            _index = 8,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_2981",
@@ -92,7 +101,7 @@ APR.RouteQuestStepList["Forever-Raids-hyjal-summit"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_2981",
             InstanceQuest = true,
-            _index = 8,
+            _index = 9,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_2981",
@@ -102,7 +111,7 @@ APR.RouteQuestStepList["Forever-Raids-hyjal-summit"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_2981",
             InstanceQuest = true,
-            _index = 9,
+            _index = 10,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_2981",
@@ -112,7 +121,7 @@ APR.RouteQuestStepList["Forever-Raids-hyjal-summit"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_2981",
             InstanceQuest = true,
-            _index = 10,
+            _index = 11,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_2981",
@@ -122,7 +131,7 @@ APR.RouteQuestStepList["Forever-Raids-hyjal-summit"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_2981",
             InstanceQuest = true,
-            _index = 11,
+            _index = 12,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_2981",
@@ -132,7 +141,7 @@ APR.RouteQuestStepList["Forever-Raids-hyjal-summit"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_2981",
             InstanceQuest = true,
-            _index = 12,
+            _index = 13,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_2981",
@@ -142,7 +151,7 @@ APR.RouteQuestStepList["Forever-Raids-hyjal-summit"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_2981",
             InstanceQuest = true,
-            _index = 13,
+            _index = 14,
         }, {
             LeaveInstance = {
                 dungeonKey = "INSTANCE_2981",
@@ -150,9 +159,9 @@ APR.RouteQuestStepList["Forever-Raids-hyjal-summit"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_2981",
             InstanceQuest = true,
-            _index = 14,
+            _index = 15,
         }, {
             RouteCompleted = true,
-            _index = 15,
+            _index = 16,
         } },
 }

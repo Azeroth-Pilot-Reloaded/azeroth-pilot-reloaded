@@ -11,7 +11,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Hinterlands"] = {
     conditions = { MinLevel = 45, Faction = "Horde" },
     nextRoute = {
         "Forever-Horde-Feralas-Second-Visit",
-        { route = "Forever-Shared-Dungeons-Maraudon", conditions = { Faction = "Horde", MinLevel = 49, SkipForLvl = 55 } },
+        { route = "Forever-Shared-Dungeons-Maraudon", conditions = { Faction = "Horde", MinLevel = 50, SkipForLvl = 55 } },
     },
     prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 25 }, [APR.PREFAB_TYPES.Speedrun] = { index = 25 } },
     parallelSteps = {

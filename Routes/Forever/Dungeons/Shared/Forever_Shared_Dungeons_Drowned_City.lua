@@ -14,6 +14,12 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
         min = 35,
     },
     mapID = 1434,
+    nextRoute = {
+        { route = "Forever-Horde-Dungeons-Riverglades", conditions = { Faction = "Horde" } },
+    },
+    prefab = {
+        [APR.PREFAB_TYPES.Dungeons] = { index = 15, conditions = { Faction = "Horde", MinLevel = 39, SkipForLvl = 43 } },
+    },
     steps = {
         {
             PickUp = { 96774 },
@@ -461,6 +467,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             } },
             Faction = "Horde",
             IsQuestOnQuest = 96774,
+            OnlyInZones = { 1412 },
             Zone = 1412,
             _index = 45,
         },
@@ -476,6 +483,14 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             MinLevel = 30,
             Zone = 1434,
             _index = 46,
+        },
+        {
+            PickUp = { 96078 },
+            Coord = { x = 161.5, y = -12347.5 },
+            RaidIcon = { { npcID = 2519, questID = 96078 } },
+            Faction = "Horde",
+            IsQuestCompleted = 95775,
+            Zone = 1434,
         },
         {
             Done = { 95776 },
@@ -517,6 +532,22 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             _index = 49,
         },
         {
+            PickUp = { 95799 },
+            Coord = { x = -551.57, y = -817.98 },
+            RaidIcon = { { npcID = 2277, questID = 95799 } },
+            Faction = "Alliance",
+            IsQuestCompleted = 95787,
+            Zone = 1424,
+        },
+        {
+            PickUp = { 95798 },
+            Coord = { x = -551.57, y = -817.98 },
+            RaidIcon = { { npcID = 2277, questID = 95798 } },
+            Faction = "Alliance",
+            IsQuestCompleted = 95788,
+            Zone = 1424,
+        },
+        {
             Done = { 97130 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1416, 15.4, 74),
             RaidIcon = { {
@@ -528,6 +559,31 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Drowned-City"] = {
             MinLevel = 34,
             Zone = 1416,
             _index = 50,
+        },
+        {
+            Done = { 95798 },
+            Coord = { x = 446.7, y = 184.9 },
+            RaidIcon = { { npcID = 252019, questID = 95798 } },
+            Faction = "Alliance",
+            IsQuestOnQuest = 95798,
+            Zone = 1416,
+        },
+        {
+            Done = { 95799 },
+            Coord = { x = -1326.63, y = -4631.68 },
+            RaidIcon = { { npcID = 2916, questID = 95799 } },
+            Faction = "Alliance",
+            IsQuestOnQuest = 95799,
+            Zone = 1455,
+        },
+        {
+            Done = { 96078 },
+            Coord = { x = -4921, y = -825.5 },
+            RaidIcon = { { npcID = 3188, questID = 96078 } },
+            Faction = "Horde",
+            IsQuestOnQuest = 96078,
+            OnlyInZones = { 1411 },
+            Zone = 1411,
         },
         {
             RouteCompleted = true,

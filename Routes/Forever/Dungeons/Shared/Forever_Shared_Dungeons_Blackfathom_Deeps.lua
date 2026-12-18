@@ -15,7 +15,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
     },
     mapID = 1440,
     nextRoute = { { route = "Forever-Horde-Thousand-Needles-First-Visit", conditions = { Faction = "Horde" } } },
-    prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 8.75, conditions = { Faction = "Horde", MinLevel = 28, SkipForLvl = 33 } } },
+    prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 8.75, conditions = { Faction = "Horde", MinLevel = 27, SkipForLvl = 33 } } },
     steps = {
         {
             PickUp = { 971 },
@@ -275,9 +275,9 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Blackfathom-Deeps"] = {
                 npcID = 3649,
                 questID = 1442,
             } },
-            AnyOf = { { IsQuestCompleted = 1653 } },
             Class = { "PALADIN" },
             Faction = "Alliance",
+            IsQuestOnQuest = 1654,
             MinLevel = 20,
             Zone = 1439,
             _index = 21,

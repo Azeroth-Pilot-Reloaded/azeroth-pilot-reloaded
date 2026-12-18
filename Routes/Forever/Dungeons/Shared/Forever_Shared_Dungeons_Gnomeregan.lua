@@ -15,7 +15,6 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Gnomeregan"] = {
     },
     mapID = 1426,
     nextRoute = { { route = "Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands", conditions = { Faction = "Horde" } } },
-    prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 9.5, conditions = { Faction = "Horde", MinLevel = 31, SkipForLvl = 39 } } },
     steps = {
         {
             PickUp = { 2841 },
@@ -42,6 +41,60 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Gnomeregan"] = {
             _index = 2,
         },
         {
+            PickUp = { 2923 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 51.05, 48.39),
+            RaidIcon = { {
+                npcID = 7917,
+                questID = 2923,
+            } },
+            AllOf = { { IsQuestUncompleted = 2922 }, { IsQuestNotOnQuest = 2922 } },
+            Faction = "Alliance",
+            MinLevel = 20,
+            OnlyInZones = { 1453 },
+            Zone = 1453,
+            _index = 3,
+        },
+        {
+            PickUp = { 2928 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 62.63, 34.11),
+            RaidIcon = { {
+                npcID = 6579,
+                questID = 2928,
+            } },
+            Faction = "Alliance",
+            MinLevel = 20,
+            Zone = 1453,
+            _index = 4,
+        },
+        {
+            PickUp = { 2925 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1457, 59.51, 45.38),
+            RaidIcon = { {
+                npcID = 6142,
+                questID = 2925,
+            } },
+            AllOf = { { IsQuestUncompleted = 2924 }, { IsQuestNotOnQuest = 2924 } },
+            Faction = "Alliance",
+            MinLevel = 24,
+            OnlyInZones = { 1457 },
+            Zone = 1457,
+            _index = 5,
+        },
+        {
+            PickUp = { 2931 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1442, 59.52, 67.15),
+            RaidIcon = { {
+                npcID = 4077,
+                questID = 2931,
+            } },
+            AllOf = { { IsQuestUncompleted = 2930 }, { IsQuestNotOnQuest = 2930 } },
+            Faction = "Alliance",
+            MinLevel = 25,
+            OnlyInZones = { 1442 },
+            Zone = 1442,
+            _index = 6,
+        },
+        {
             Done = { 2923 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 69.55, 50.33),
             RaidIcon = { {
@@ -52,7 +105,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Gnomeregan"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 2923,
             Zone = 1455,
-            _index = 3,
+            _index = 7,
         },
         {
             PickUp = { 2922 },
@@ -64,20 +117,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Gnomeregan"] = {
             Faction = "Alliance",
             MinLevel = 20,
             Zone = 1455,
-            _index = 4,
-        },
-        {
-            PickUp = { 2923 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 51.05, 48.39),
-            RaidIcon = { {
-                npcID = 7917,
-                questID = 2923,
-            } },
-            AllOf = { { IsQuestUncompleted = 2922 }, { IsQuestNotOnQuest = 2922 } },
-            Faction = "Alliance",
-            MinLevel = 20,
-            Zone = 1453,
-            _index = 5,
+            _index = 8,
         },
         {
             Done = { 2925 },
@@ -90,7 +130,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Gnomeregan"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 2925,
             Zone = 1455,
-            _index = 6,
+            _index = 9,
         },
         {
             PickUp = { 2924 },
@@ -102,20 +142,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Gnomeregan"] = {
             Faction = "Alliance",
             MinLevel = 24,
             Zone = 1455,
-            _index = 7,
-        },
-        {
-            PickUp = { 2925 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1457, 59.51, 45.38),
-            RaidIcon = { {
-                npcID = 6142,
-                questID = 2925,
-            } },
-            AllOf = { { IsQuestUncompleted = 2924 }, { IsQuestNotOnQuest = 2924 } },
-            Faction = "Alliance",
-            MinLevel = 24,
-            Zone = 1457,
-            _index = 8,
+            _index = 10,
         },
         {
             PickUp = { 2927 },
@@ -127,19 +154,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Gnomeregan"] = {
             Faction = "Alliance",
             MinLevel = 20,
             Zone = 1455,
-            _index = 9,
-        },
-        {
-            PickUp = { 2928 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 62.63, 34.11),
-            RaidIcon = { {
-                npcID = 6579,
-                questID = 2928,
-            } },
-            Faction = "Alliance",
-            MinLevel = 20,
-            Zone = 1453,
-            _index = 10,
+            _index = 11,
         },
         {
             PickUp = { 2929 },
@@ -151,7 +166,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Gnomeregan"] = {
             Faction = "Alliance",
             MinLevel = 25,
             Zone = 1455,
-            _index = 11,
+            _index = 12,
         },
         {
             Done = { 2931 },
@@ -164,7 +179,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Gnomeregan"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 2931,
             Zone = 1455,
-            _index = 12,
+            _index = 13,
         },
         {
             PickUp = { 2930 },
@@ -176,19 +191,6 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Gnomeregan"] = {
             Faction = "Alliance",
             MinLevel = 25,
             Zone = 1455,
-            _index = 13,
-        },
-        {
-            PickUp = { 2931 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1442, 59.52, 67.15),
-            RaidIcon = { {
-                npcID = 4077,
-                questID = 2931,
-            } },
-            AllOf = { { IsQuestUncompleted = 2930 }, { IsQuestNotOnQuest = 2930 } },
-            Faction = "Alliance",
-            MinLevel = 25,
-            Zone = 1442,
             _index = 14,
         },
         {
@@ -293,6 +295,14 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Gnomeregan"] = {
             Dungeon = "INSTANCE_90",
             InstanceQuest = true,
             _index = 23,
+        },
+        {
+            LootItems = { { itemID = 6893, quantity = 1, includeBank = false } },
+            Note = { "NOT_WANT_CANNOT_SKIP_STEP" },
+            NoArrow = true,
+            Dungeon = "INSTANCE_90",
+            InstanceQuest = true,
+            Not = { ItemCount = { itemID = 6893, count = 1, includeBank = true } },
         },
         {
             KillNPC = {

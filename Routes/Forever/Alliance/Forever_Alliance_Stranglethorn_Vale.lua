@@ -2333,7 +2333,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Swamp-of-Sorrows"] =
     mapID = 1434,
     conditions = { MinLevel = 40, Faction = "Alliance" },
     nextRoute = { "Forever-Alliance-Riverglades-II", "Forever-Alliance-Dungeons-Riverglades-II" },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 24 }, [APR.PREFAB_TYPES.Speedrun] = { index = 24 } },
+    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 24 }, [APR.PREFAB_TYPES.Speedrun] = { index = 24, conditions = { MinLevel = 42 } } },
     parallelSteps = {
         {
             repeatable = true,
@@ -2717,6 +2717,22 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Swamp-of-Sorrows"] =
             _index = 40,
         },
         {
+            PickUp = { 95385 },
+            Button = { ["95385"] = 217161 },
+            NoArrow = true,
+            IsQuestNotOnQuest = 95385,
+            IsQuestUncompleted = 95385,
+            ItemCount = { itemID = 217161, count = 1, includeBank = false },
+            MinLevel = 30,
+        },
+        {
+            Done = { 95385 },
+            Coord = { x = 409.7, y = -14412.4 },
+            RaidIcon = { { npcID = 260873, questID = 95385 } },
+            IsQuestOnQuest = 95385,
+            Zone = 1434,
+        },
+        {
             PickUp = { 209 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 27, 77.124),
             RaidIcon = { { npcID = 737, questID = 209 } },
@@ -3067,6 +3083,13 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Swamp-of-Sorrows"] =
             IsQuestOnQuest = 622,
             Zone = 1434,
             _index = 82,
+        },
+        {
+            Done = { 78823 },
+            Coord = { x = -54.59, y = -11628.54 },
+            RaidIcon = { { npcID = 715, questID = 78823 } },
+            IsQuestOnQuest = 78823,
+            Zone = 1434,
         },
         {
             Done = { 193 },
@@ -3838,6 +3861,22 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Swamp-of-Sorrows"] =
             _index = 169,
         },
         {
+            PickUp = { 95385 },
+            Button = { ["95385"] = 217161 },
+            NoArrow = true,
+            IsQuestNotOnQuest = 95385,
+            IsQuestUncompleted = 95385,
+            ItemCount = { itemID = 217161, count = 1, includeBank = false },
+            MinLevel = 30,
+        },
+        {
+            Done = { 95385 },
+            Coord = { x = 409.7, y = -14412.4 },
+            RaidIcon = { { npcID = 260873, questID = 95385 } },
+            IsQuestOnQuest = 95385,
+            Zone = 1434,
+        },
+        {
             PickUp = { 623 },
             Coord = { x = 513.47, y = -14418.21 },
             RaidIcon = { { npcID = 2494, questID = 623 } },
@@ -3918,7 +3957,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Third-Visit"] = {
     mapID = 1434,
     conditions = { MinLevel = 48, Faction = "Alliance" },
     nextRoute = { "Forever-Alliance-Searing-Gorge" },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 28 }, [APR.PREFAB_TYPES.Speedrun] = { index = 28 } },
+    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 28 }, [APR.PREFAB_TYPES.Speedrun] = { index = 28, conditions = { MinLevel = 50 } } },
     parallelSteps = {
         {
             repeatable = true,

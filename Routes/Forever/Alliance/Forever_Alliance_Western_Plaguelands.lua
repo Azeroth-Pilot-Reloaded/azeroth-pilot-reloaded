@@ -10,7 +10,7 @@ APR.RouteQuestStepList["Forever-Alliance-Western-Plaguelands"] = {
     mapID = 1422,
     conditions = { MinLevel = 48, Faction = "Alliance" },
     nextRoute = { "Forever-Alliance-Felwood" },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 31 }, [APR.PREFAB_TYPES.Speedrun] = { index = 31 } },
+    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 31 }, [APR.PREFAB_TYPES.Speedrun] = { index = 31, conditions = { MinLevel = 51 } } },
     parallelSteps = {
         {
             repeatable = true,
@@ -77,6 +77,24 @@ APR.RouteQuestStepList["Forever-Alliance-Western-Plaguelands"] = {
             IsQuestOnQuest = 3368,
             Zone = 1455,
             _index = 4,
+        },
+        {
+            PickUp = { 8233 },
+            Coord = { x = -1124.5, y = -4647.5 },
+            NoAutoAccept = true,
+            RaidIcon = { { npcID = 5165, questID = 8233 } },
+            Class = "ROGUE",
+            MinLevel = 50,
+            Zone = 1455,
+        },
+        {
+            PickUp = { 8250 },
+            Coord = { x = -928.5, y = -4614.5 },
+            NoAutoAccept = true,
+            RaidIcon = { { npcID = 7312, questID = 8250 } },
+            Class = "MAGE",
+            MinLevel = 50,
+            Zone = 1455,
         },
         {
             PickUp = { 3448 },
@@ -561,6 +579,22 @@ APR.RouteQuestStepList["Forever-Alliance-Western-Plaguelands"] = {
             OnlyInZones = { 1425 },
             Zone = 1425,
             _index = 62,
+        },
+        {
+            Done = { 8233 },
+            Coord = { x = -1624.5, y = 26.5 },
+            RaidIcon = { { npcID = 6768, questID = 8233 } },
+            Class = "ROGUE",
+            IsQuestOnQuest = 8233,
+            Zone = 1416,
+        },
+        {
+            PickUp = { 8234 },
+            Coord = { x = -1624.5, y = 26.5 },
+            RaidIcon = { { npcID = 6768, questID = 8234 } },
+            Class = "ROGUE",
+            IsQuestCompleted = 8233,
+            Zone = 1416,
         },
         {
             PickUp = { 5092 },

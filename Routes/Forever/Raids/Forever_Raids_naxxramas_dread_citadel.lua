@@ -13,22 +13,18 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas-dread-citadel"] = {
         min = 60,
     },
     autoStartOnMap = false,
+    nextRoute = { { route = "Forever-Raids-naxxramas", conditions = { MinLevel = 60, AnyOf = { { IsOneOfQuestsCompleted = { 9121, 9122, 9123 } } } } } },
     steps = { {
             PickUp = { 9121 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.7),
             InstanceQuest = true,
+            RaidIcon = 16116,
             ReputationLevel = {
                 factionID = 529,
                 level = 6,
             },
-            AllOf = { {
-                    Not = {
-                        ReputationLevel = {
-                            factionID = 529,
-                            level = 7,
-                        },
-                    },
-                } },
+            AllOf = { { IsQuestNotOnQuest = 9122 }, { IsQuestNotOnQuest = 9123 }, { Not = { ReputationLevel = { factionID = 529, level = 7 } } } },
+            IsQuestNotOnQuest = 9121,
             IsQuestUncompleted = 9121,
             Not = {
                 IsOneOfQuestsCompleted = { 9121, 9122, 9123 },
@@ -48,6 +44,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas-dread-citadel"] = {
             Done = { 9121 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.7),
             InstanceQuest = true,
+            RaidIcon = 16116,
             IsQuestOnQuest = 9121,
             Zone = 1423,
             _index = 3,
@@ -55,18 +52,13 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas-dread-citadel"] = {
             PickUp = { 9122 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.7),
             InstanceQuest = true,
+            RaidIcon = 16116,
             ReputationLevel = {
                 factionID = 529,
                 level = 7,
             },
-            AllOf = { {
-                    Not = {
-                        ReputationLevel = {
-                            factionID = 529,
-                            level = 8,
-                        },
-                    },
-                } },
+            AllOf = { { IsQuestNotOnQuest = 9121 }, { IsQuestNotOnQuest = 9123 }, { Not = { ReputationLevel = { factionID = 529, level = 8 } } } },
+            IsQuestNotOnQuest = 9122,
             IsQuestUncompleted = 9122,
             Not = {
                 IsOneOfQuestsCompleted = { 9121, 9122, 9123 },
@@ -86,6 +78,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas-dread-citadel"] = {
             Done = { 9122 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.7),
             InstanceQuest = true,
+            RaidIcon = 16116,
             IsQuestOnQuest = 9122,
             Zone = 1423,
             _index = 6,
@@ -93,10 +86,13 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas-dread-citadel"] = {
             PickUp = { 9123 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.7),
             InstanceQuest = true,
+            RaidIcon = 16116,
             ReputationLevel = {
                 factionID = 529,
                 level = 8,
             },
+            AllOf = { { IsQuestNotOnQuest = 9121 }, { IsQuestNotOnQuest = 9122 } },
+            IsQuestNotOnQuest = 9123,
             IsQuestUncompleted = 9123,
             Not = {
                 IsOneOfQuestsCompleted = { 9121, 9122, 9123 },
@@ -107,6 +103,7 @@ APR.RouteQuestStepList["Forever-Raids-naxxramas-dread-citadel"] = {
             Done = { 9123 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423,71.7,48.7),
             InstanceQuest = true,
+            RaidIcon = 16116,
             IsQuestOnQuest = 9123,
             Zone = 1423,
             _index = 8,

@@ -10,7 +10,7 @@ APR.RouteQuestStepList["Forever-Alliance-Searing-Gorge"] = {
     mapID = 1427,
     conditions = { MinLevel = 48, Faction = "Alliance" },
     nextRoute = { "Forever-Alliance-Blasted-Lands" },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 29 }, [APR.PREFAB_TYPES.Speedrun] = { index = 29 } },
+    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 29 }, [APR.PREFAB_TYPES.Speedrun] = { index = 29, conditions = { MinLevel = 50 } } },
     parallelSteps = {
         {
             repeatable = true,
@@ -512,7 +512,7 @@ APR.RouteQuestStepList["Forever-Alliance-Searing-Gorge"] = {
             LootItems = { { quantity = 1, itemID = 10000, questID = 3181 } },
             Fillers = { [4449] = { 1 } },
             Coord = { x = -1943.7, y = -7286.13 },
-            RaidIcon = { { npcID = 5833, questID = 4449, objectiveIndex = 1 } },
+            RaidIcon = { { npcID = 5833, questID = 3181 } },
             Zone = 1427,
             _index = 57,
         },
@@ -520,7 +520,7 @@ APR.RouteQuestStepList["Forever-Alliance-Searing-Gorge"] = {
             Qpart = { [4449] = { 1, 2 } },
             Coord = { x = -1730.84, y = -7005.89 },
             Range = 30,
-            RaidIcon = { { npcID = 5839 } },
+            RaidIcon = { { npcID = 5839, questID = 4449, objectiveIndex = 1 } },
             Zone = 1427,
             _index = 58,
         },

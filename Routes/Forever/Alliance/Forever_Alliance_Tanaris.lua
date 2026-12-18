@@ -9,8 +9,8 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-First-Visit"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1446,
     conditions = { MinLevel = 40, AnyOf = { { Class = { APR.Classes.Druid, APR.Classes.Hunter, APR.Classes.Mage, APR.Classes.Paladin, APR.Classes.Priest, APR.Classes.Rogue, APR.Classes.Shaman, APR.Classes.Warrior } }, { Class = APR.Classes.Warlock, Race = APR.RACES.Skyborne } }, Faction = "Alliance" },
-    nextRoute = { "Forever-Alliance-Feralas-First-Visit" },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 25 }, [APR.PREFAB_TYPES.Speedrun] = { index = 25 } },
+    nextRoute = { "Forever-Alliance-Dungeons-Feralas", "Forever-Alliance-Feralas-First-Visit" },
+    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 25 }, [APR.PREFAB_TYPES.Speedrun] = { index = 25, conditions = { MinLevel = 43 } } },
     parallelSteps = {
         {
             conditions = { EquippedItemStat = { slot = 1, stat = "QUALITY", operator = ">", value = 1.0, precision = 1, allowMissing = true }, IsQuestOnQuest = 3161, Not = { IsQuestReadyForTurnIn = 3161 }, ItemCount = { itemID = 9978, count = 1 }, EquippedItem = { slot = 1, itemID = 9978, invert = true }, Race = { "Dwarf", "Human", "NightElf", "Skyborne" }, Class = "HUNTER" },
@@ -56,9 +56,26 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-First-Visit"] = {
     steps = {
         {
             UseFlightPath = 623,
+            NodeID = 7,
+            Coord = { x = -1152.33, y = -4821.06 },
+            ZoneStepTrigger = { mapID = 1437 },
+            OnlyInZones = { 1455 },
+            Zone = 1455,
+        },
+        {
+            Boat = true,
+            Coord = { x = -599.46, y = -3895.6 },
+            Range = 5,
+            ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1445, 71.54, 56.34, 20),
+            OnlyInZones = { 1437 },
+            Zone = 1437,
+        },
+        {
+            UseFlightPath = 623,
             NodeID = 32,
             Coord = { x = -3769.6, y = -898.33 },
             ZoneStepTrigger = { x = -4517.49, y = -3828.83, mapID = 1445, Range = 250 },
+            OnlyInZones = { 1413 },
             Zone = 1413,
             _index = 1,
         },
@@ -331,6 +348,13 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-First-Visit"] = {
             RaidIcon = { { npcID = 7408, questID = 1707 }, { npcID = 7407, questID = 1690 } },
             Zone = 1446,
             _index = 32,
+        },
+        {
+            PickUp = { 97536 },
+            Coord = { x = -3827.2, y = -7112.3 },
+            RaidIcon = { { npcID = 14743, questID = 97536 } },
+            MinLevel = 40,
+            Zone = 1446,
         },
         {
             Note = { "STABLE_USUAL_PET_TAMING_TEMPORARY_PET" },
@@ -717,6 +741,13 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-First-Visit"] = {
             _index = 76,
         },
         {
+            PickUp = { 97530 },
+            Coord = { x = -4845.75, y = -6973.99 },
+            RaidIcon = { { npcID = 7882, questID = 97530 } },
+            MinLevel = 40,
+            Zone = 1446,
+        },
+        {
             Done = { 2872 },
             Fillers = { [1452] = { 1 }, [1690] = { 1, 2 }, [1707] = { 1 } },
             Coord = { x = -4849.27, y = -6977.99 },
@@ -800,9 +831,10 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-First-Visit"] = {
 
         {
             Qpart = { [1690] = { 1, 2 }, [1707] = { 1 } },
-            Fillers = { [1452] = { 1 } },
+            Fillers = { [97536] = { 1 }, [1452] = { 1 } },
             Coord = { x = -4499.165, y = -7185.77 },
             Range = 30,
+            Button = { ["97536-1"] = 278194 },
             RaidIcon = { { npcID = 5618 }, { npcID = 5616 } },
             Zone = 1446,
             _index = 87,
@@ -823,11 +855,26 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-First-Visit"] = {
             _index = 89,
         },
         {
+            Qpart = { [97536] = { 1 } },
+            Coord = { x = -3838.63, y = -7186.64 },
+            Range = 5,
+            Button = { ["97536-1"] = 278194 },
+            IsQuestOnQuest = 97536,
+            Zone = 1446,
+        },
+        {
             Done = { 1690, 1707 },
             Coord = { x = -3840.28, y = -7183.47 },
             RaidIcon = { { npcID = 7407, questID = 1690 }, { npcID = 7408, questID = 1707 } },
             Zone = 1446,
             _index = 90,
+        },
+        {
+            Done = { 97536 },
+            Coord = { x = -3827.2, y = -7112.3 },
+            RaidIcon = { { npcID = 14743, questID = 97536 } },
+            IsQuestOnQuest = 97536,
+            Zone = 1446,
         },
         {
             Grind = 42,
@@ -900,7 +947,7 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Second-Visit"] = {
     mapID = 1446,
     conditions = { MinLevel = 42, Faction = "Alliance" },
     nextRoute = { "Forever-Alliance-Stranglethorn-Vale-Third-Visit" },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 27 }, [APR.PREFAB_TYPES.Speedrun] = { index = 27 } },
+    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 27 }, [APR.PREFAB_TYPES.Speedrun] = { index = 27, conditions = { MinLevel = 48 } } },
     parallelSteps = {
         {
             conditions = { EquippedItemStat = { slot = 1, stat = "QUALITY", operator = ">", value = 1.0, precision = 1, allowMissing = true }, IsQuestOnQuest = 3161, Not = { IsQuestReadyForTurnIn = 3161 }, ItemCount = { itemID = 9978, count = 1 }, EquippedItem = { slot = 1, itemID = 9978, invert = true } },
@@ -1115,6 +1162,25 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Second-Visit"] = {
             RaidIcon = { { npcID = 5455, questID = 82, objectiveIndex = 1 }, { npcID = 5456, questID = 82, objectiveIndex = 1 }, { npcID = 5457, questID = 82, objectiveIndex = 1 }, { npcID = 5458, questID = 82, objectiveIndex = 1 }, { npcID = 5460, questID = 82, objectiveIndex = 1 }, { npcID = 5459, questID = 82, objectiveIndex = 1 } },
             Zone = 1446,
             _index = 24,
+        },
+        {
+            PickUp = { 95753 },
+            Note = { "TIMED_QUEST_KEEP_MOVING" },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 43.01, 41.3),
+            NoAutoAccept = true,
+            RaidIcon = { { npcID = 222856, questID = 95753 } },
+            Class = "SHAMAN",
+            MinLevel = 37,
+            Zone = 1446,
+        },
+        {
+            Done = { 95753 },
+            Note = { "REACCEPT_FAILED_TIMED_QUEST" },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 45.74, 37.74),
+            RaidIcon = { { npcID = 222857, questID = 95753 } },
+            Class = "SHAMAN",
+            IsQuestOnQuest = 95753,
+            Zone = 1446,
         },
         {
             Qpart = { [1452] = { 1 } },
@@ -2115,7 +2181,7 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Second-Visit"] = {
         },
         {
             Qpart = { [5863] = { 3 } },
-            Fillers = { [5863] = { 1, 2 } },
+            Fillers = { [97530] = { 1 }, [5863] = { 1, 2 } },
             Note = { "CAUTIOUS_GOR_MAROK_RAVAGER_ENRAGE_DEAL_SIGNIFICANT" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 41.5, 57.81),
             Range = 10,
@@ -2130,6 +2196,14 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Second-Visit"] = {
             RaidIcon = { { npcID = 5474, questID = 5863, objectiveIndex = 1 }, { npcID = 5472, questID = 5863, objectiveIndex = 2 } },
             Zone = 1446,
             _index = 134,
+        },
+        {
+            Qpart = { [97530] = { 1 } },
+            Coord = { x = -3160.22, y = -8409.6 },
+            Range = 30,
+            RaidIcon = { { npcID = 5474, questID = 97530, objectiveIndex = 1 }, { npcID = 5472, questID = 97530, objectiveIndex = 1 } },
+            IsQuestOnQuest = 97530,
+            Zone = 1446,
         },
         {
             Qpart = { [3362] = { 1, 2 }, [2605] = { 1 } },
@@ -2167,6 +2241,13 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Second-Visit"] = {
             RaidIcon = { { npcID = 7876, questID = 3362 } },
             Zone = 1446,
             _index = 139,
+        },
+        {
+            Done = { 97530 },
+            Coord = { x = -4845.75, y = -6973.99 },
+            RaidIcon = { { npcID = 7882, questID = 97530 } },
+            IsQuestReadyForTurnIn = 97530,
+            Zone = 1446,
         },
         {
             Done = { 2606 },
@@ -2712,6 +2793,13 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Second-Visit"] = {
             _index = 206,
         },
         {
+            Done = { 97530 },
+            Coord = { x = -4845.75, y = -6973.99 },
+            RaidIcon = { { npcID = 7882, questID = 97530 } },
+            IsQuestReadyForTurnIn = 97530,
+            Zone = 1446,
+        },
+        {
             Done = { 2606 },
             Coord = { x = -3741.82, y = -7111.16 },
             RaidIcon = { { npcID = 7583, questID = 2606 } },
@@ -2850,8 +2938,8 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Warlock"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1446,
     conditions = { MinLevel = 40, Race = { APR.RACES.Gnome, APR.RACES.Human }, Class = APR.Classes.Warlock, Faction = "Alliance" },
-    nextRoute = { "Forever-Alliance-Feralas-First-Visit" },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 25 }, [APR.PREFAB_TYPES.Speedrun] = { index = 25 } },
+    nextRoute = { "Forever-Alliance-Dungeons-Feralas", "Forever-Alliance-Feralas-First-Visit" },
+    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 25 }, [APR.PREFAB_TYPES.Speedrun] = { index = 25, conditions = { MinLevel = 43 } } },
     parallelSteps = {
         {
             repeatable = true,
@@ -2887,9 +2975,26 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Warlock"] = {
     steps = {
         {
             UseFlightPath = 623,
+            NodeID = 7,
+            Coord = { x = -1152.33, y = -4821.06 },
+            ZoneStepTrigger = { mapID = 1437 },
+            OnlyInZones = { 1455 },
+            Zone = 1455,
+        },
+        {
+            Boat = true,
+            Coord = { x = -599.46, y = -3895.6 },
+            Range = 5,
+            ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1445, 71.54, 56.34, 20),
+            OnlyInZones = { 1437 },
+            Zone = 1437,
+        },
+        {
+            UseFlightPath = 623,
             NodeID = 32,
             Coord = { x = -3769.6, y = -898.33 },
             ZoneStepTrigger = { x = -4517.49, y = -3828.83, mapID = 1445, Range = 250 },
+            OnlyInZones = { 1413 },
             Zone = 1413,
             _index = 1,
         },
@@ -2897,6 +3002,7 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Warlock"] = {
             Waypoint = 623,
             Coord = { x = -4588.89, y = -3896.21 },
             Range = 20,
+            IsQuestOnQuest = 623,
             Zone = 1445,
             _index = 2,
         },
@@ -2905,6 +3011,7 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Warlock"] = {
             Note = { "PATROLS_AROUND_AREA" },
             Coord = { x = -4530.09, y = -3843.11 },
             RaidIcon = { { npcID = 2616, questID = 623 } },
+            IsQuestOnQuest = 623,
             Zone = 1445,
             _index = 3,
         },
@@ -2981,6 +3088,13 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Warlock"] = {
             _index = 12,
         },
         {
+            PickUp = { 97536 },
+            Coord = { x = -3827.2, y = -7112.3 },
+            RaidIcon = { { npcID = 14743, questID = 97536 } },
+            MinLevel = 40,
+            Zone = 1446,
+        },
+        {
             PickUp = { 3022 },
             Coord = { x = -3831.45, y = -7112.58 },
             MinLevel = 42,
@@ -3039,6 +3153,13 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Warlock"] = {
             RaidIcon = { { npcID = 7882, questID = 8366 } },
             Zone = 1446,
             _index = 20,
+        },
+        {
+            PickUp = { 97530 },
+            Coord = { x = -4845.75, y = -6973.99 },
+            RaidIcon = { { npcID = 7882, questID = 97530 } },
+            MinLevel = 40,
+            Zone = 1446,
         },
         {
             Done = { 2872 },
@@ -3124,9 +3245,10 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Warlock"] = {
 
         {
             Qpart = { [1690] = { 1, 2 }, [1707] = { 1 } },
-            Fillers = { [1452] = { 1 } },
+            Fillers = { [97536] = { 1 }, [1452] = { 1 } },
             Coord = { x = -4499.165, y = -7185.77 },
             Range = 30,
+            Button = { ["97536-1"] = 278194 },
             RaidIcon = { { npcID = 5618 }, { npcID = 5616 } },
             Zone = 1446,
             _index = 31,
@@ -3140,12 +3262,27 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Warlock"] = {
             _index = 32,
         },
         {
+            Qpart = { [97536] = { 1 } },
+            Coord = { x = -3838.63, y = -7186.64 },
+            Range = 5,
+            Button = { ["97536-1"] = 278194 },
+            IsQuestOnQuest = 97536,
+            Zone = 1446,
+        },
+        {
             Done = { 1690, 1707 },
             Fillers = { [1452] = { 1 } },
             Coord = { x = -3840.28, y = -7183.47 },
             RaidIcon = { { npcID = 7407, questID = 1690 }, { npcID = 7408, questID = 1707 } },
             Zone = 1446,
             _index = 33,
+        },
+        {
+            Done = { 97536 },
+            Coord = { x = -3827.2, y = -7112.3 },
+            RaidIcon = { { npcID = 14743, questID = 97536 } },
+            IsQuestOnQuest = 97536,
+            Zone = 1446,
         },
         {
             Waypoint = 1137,

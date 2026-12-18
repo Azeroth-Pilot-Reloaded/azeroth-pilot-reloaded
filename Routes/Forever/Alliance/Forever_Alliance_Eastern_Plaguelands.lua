@@ -9,11 +9,8 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1423,
     conditions = { MinLevel = 53, Faction = "Alliance" },
-    nextRoute = {
-        "Forever-Alliance-Winterspring-Silithus",
-        { route = "Forever-Shared-Mount-Hyjal", conditions = { MinLevel = 56, SkipForLvl = 60 } },
-    },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 38 }, [APR.PREFAB_TYPES.Speedrun] = { index = 38 } },
+    nextRoute = { "Forever-Shared-Mount-Hyjal" },
+    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 38 } },
     parallelSteps = {
         {
             repeatable = true,
@@ -70,6 +67,20 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
             OnlyInZones = { 1424 },
             Zone = 1424,
             _index = 3,
+        },
+        {
+            Done = { 96609 },
+            Coord = { x = 265, y = 274.4 },
+            RaidIcon = { { npcID = 29049, questID = 96609 } },
+            IsQuestReadyForTurnIn = 96609,
+            Zone = 1416,
+        },
+        {
+            Done = { 7261 },
+            Coord = { x = -321.57, y = -16.29 },
+            RaidIcon = { { npcID = 13841, questID = 7261 } },
+            IsQuestOnQuest = 7261,
+            Zone = 1416,
         },
         {
             UseFlightPath = 5066,

@@ -14,8 +14,12 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Razorfen-Downs"] = {
         min = 37,
     },
     mapID = 1413,
-    nextRoute = { { route = "Forever-Horde-Arathi-Highlands", conditions = { Faction = "Horde" } } },
-    prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 14.5, conditions = { Faction = "Horde", MinLevel = 38, SkipForLvl = 46 } } },
+    nextRoute = {
+        { route = "Forever-Shared-Dungeons-Drowned-City", conditions = { Faction = "Horde" } },
+    },
+    prefab = {
+        [APR.PREFAB_TYPES.Dungeons] = { index = 14.5, conditions = { Faction = "Horde", MinLevel = 39, SkipForLvl = 46 } },
+    },
     steps = {
         {
             PickUp = { 3341 },
@@ -31,7 +35,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Razorfen-Downs"] = {
         },
         {
             PickUp = { 6521 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 56.25, 92.2),
+            Coord = { x = 333.64, y = 1287.83 },
             RaidIcon = { {
                 npcID = 2425,
                 questID = 6521,
@@ -41,6 +45,17 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Razorfen-Downs"] = {
             MinLevel = 28,
             Zone = 1458,
             _index = 2,
+        },
+        {
+            LootItems = { { itemID = 274971, quantity = 10 } },
+            Note = { "OPTIONAL_BUY_MISSING_QUEST_SUPPLIES_AUCTION_HOUSE" },
+            Coord = { x = 188.01, y = 1579.08 },
+            Faction = "Horde",
+            IsQuestUncompleted = 95982,
+            ItemCount = { itemID = 274971, count = 10, operator = "<" },
+            OnlyInZones = { 1458 },
+            SelfFound = false,
+            Zone = 1458,
         },
         {
             PickUp = { 3636 },
@@ -68,6 +83,9 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Razorfen-Downs"] = {
         {
             Qpart = { [6521] = { 1 } },
             Coord = { x = -2261.35, y = -4647.84 },
+            Range = 50,
+            MapMarkers = { { x = -2068.82, y = -4486.37 }, { x = -2131.64, y = -4592.44 }, { x = -2298.84, y = -4852.56 } },
+            RaidIcon = { { npcID = 12865, questID = 6521, objectiveIndex = 1 } },
             IsQuestOnQuest = 6521,
             Zone = 1413,
             _index = 5,
@@ -348,7 +366,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Razorfen-Downs"] = {
         },
         {
             Done = { 6521 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 56.25, 92.2),
+            Coord = { x = 333.64, y = 1287.83 },
             RaidIcon = { {
                 npcID = 2425,
                 questID = 6521,
