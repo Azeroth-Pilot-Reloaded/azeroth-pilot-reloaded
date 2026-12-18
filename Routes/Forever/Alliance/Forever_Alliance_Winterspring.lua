@@ -9,7 +9,7 @@ APR.RouteQuestStepList["Forever-Alliance-Winterspring-Silithus"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1452,
     conditions = { MinLevel = 53, Faction = "Alliance" },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 39 }, [APR.PREFAB_TYPES.Speedrun] = { index = 39, endLevel = 60 } },
+    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 39 }, [APR.PREFAB_TYPES.Speedrun] = { index = 39, endLevel = 60, conditions = { MinLevel = 59 } } },
     parallelSteps = {
         {
             repeatable = true,
@@ -48,7 +48,7 @@ APR.RouteQuestStepList["Forever-Alliance-Winterspring-Silithus"] = {
             Coord = { x = 329.58, y = -8440.01 },
             IsQuestOnQuest = 6186,
             IsQuestReadyForTurnIn = 6186,
-            SkipInZones = { 1452 },
+            SkipInZones = { 2482, 1452 },
             Zone = 1453,
             _index = 1,
         },
@@ -125,7 +125,7 @@ APR.RouteQuestStepList["Forever-Alliance-Winterspring-Silithus"] = {
             Class = "MAGE",
             HasSpell = 3565,
             ItemCount = { itemID = 17031, count = 1, operator = ">=" },
-            SkipInZones = { 1452, 1457, 1438 },
+            SkipInZones = { 2482, 1452, 1457, 1438 },
             _index = 10,
         },
         {
@@ -156,7 +156,7 @@ APR.RouteQuestStepList["Forever-Alliance-Winterspring-Silithus"] = {
             UseSpell = { spellID = 18960 },
             Class = "DRUID",
             HasSpell = 18960,
-            SkipInZones = { 1452, 1450 },
+            SkipInZones = { 2482, 1452, 1450 },
             _index = 14,
         },
         {
@@ -195,7 +195,7 @@ APR.RouteQuestStepList["Forever-Alliance-Winterspring-Silithus"] = {
             Coord = { x = 574.47, y = -14278.55 },
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1413, 63.66, 38.65, 20),
-            SkipInZones = { 1452, 1450, 1457, 1438 },
+            SkipInZones = { 2482, 1452, 1450, 1457, 1438 },
             Zone = 1434,
             _index = 19,
         },
@@ -206,6 +206,11 @@ APR.RouteQuestStepList["Forever-Alliance-Winterspring-Silithus"] = {
             OnlyInZones = { 1413 },
             Zone = 1413,
             _index = 20,
+        },
+        {
+            GetFP = 52,
+            Coord = { x = -4742.38, y = 6800.51 },
+            Zone = 1452,
         },
         {
             Waypoint = 4808,

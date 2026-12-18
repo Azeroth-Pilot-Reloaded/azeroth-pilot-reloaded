@@ -17,7 +17,7 @@ local itemTextFrame, itemTextTimer
 local BindItemText
 
 local function HideItemTooltip(row)
-    if GameTooltip and GameTooltip.IsOwned and GameTooltip:IsOwned(row) then GameTooltip:Hide() end
+    APR:HideGameTooltip(row)
 end--[[APR_DIAG]]; HideItemTooltip = APRTrace("APR-Core/ui/route/CurrentStepRows.lua:19:HideItemTooltip#1", HideItemTooltip)--[[/APR_DIAG]]
 
 local function RetireItemText(row)
@@ -608,7 +608,7 @@ end--[[APR_DIAG]]
 AcquireRow = APRTrace("APR-Core/ui/route/CurrentStepRows.lua:388:AcquireRow#27", AcquireRow)--[[/APR_DIAG]]
 
 local function QuestTooltip(container)
-    GameTooltip:SetOwner(container, "ANCHOR_BOTTOM")
+    if not APR:BeginGameTooltip(container, "ANCHOR_BOTTOM") then return end
     APR:AddQuestTooltipDetails(GameTooltip, container.questID, {
         isScenario = container.isScenario,
         objectiveIndex = container.objectiveIndex,
@@ -620,7 +620,7 @@ local function QuestTooltip(container)
 end--[[APR_DIAG]]
 QuestTooltip = APRTrace("APR-Core/ui/route/CurrentStepRows.lua:421:QuestTooltip#29", QuestTooltip)--[[/APR_DIAG]]
 
-local function HideTooltip() GameTooltip:Hide() end--[[APR_DIAG]]
+local function HideTooltip() APR:HideGameTooltip() end--[[APR_DIAG]]
 HideTooltip = APRTrace("APR-Core/ui/route/CurrentStepRows.lua:433:HideTooltip#30", HideTooltip)--[[/APR_DIAG]]
 
 function CurrentStep:AddQuestSteps(questID, text, objectiveIndex, isScenario, noTooltip, dash, color)
@@ -749,7 +749,7 @@ end--[[APR_DIAG]]
 ResolveDetail = APRTrace("APR-Core/ui/route/CurrentStepRows.lua:497:ResolveDetail#34", ResolveDetail)--[[/APR_DIAG]]
 
 local function DetailTooltip(font)
-    GameTooltip:SetOwner(font, "ANCHOR_BOTTOM")
+    if not APR:BeginGameTooltip(font, "ANCHOR_BOTTOM") then return end
     if font.questID then
         APR:AddQuestTooltipDetails(GameTooltip, font.questID, { includeCampaign = true, includeStoryline = true })
     else
@@ -855,7 +855,7 @@ function CurrentStep:AddExtraLineText(key, text, color, dash)
         container:SetHyperlinksEnabled(true)
         container:SetScript("OnHyperlinkEnter", --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStepRows.lua:741:callback#46", --[[/APR_DIAG]]function(row, link)
             if not row.hiddenInCombat and not row.inRowPool and link and link:match("^item:%d+") then
-                GameTooltip:SetOwner(row, "ANCHOR_CURSOR")
+                if not APR:BeginGameTooltip(row, "ANCHOR_CURSOR") then return end
                 GameTooltip:SetHyperlink(link)
                 GameTooltip:Show()
             end

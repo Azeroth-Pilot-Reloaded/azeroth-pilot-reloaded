@@ -255,7 +255,7 @@ APR.party.HandleReceiveGroupDataToggle = APRTrace(
 )--[[/APR_DIAG]]
 
 local function TeamContainerOnEnter(self)
-    GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+    if not APR:BeginGameTooltip(self, "ANCHOR_BOTTOM") then return end
     local data = self.playerData
     GameTooltip:ClearLines()
 
@@ -375,7 +375,7 @@ local function AcquireTeamContainer()
             "OnLeave", --[[APR_DIAG]]
             APRTrace(
                 "APR-Core/features/group/Party.lua:326:callback#15", --[[/APR_DIAG]]
-                function(self) GameTooltip:Hide() end --[[APR_DIAG]]
+                function(self) APR:HideGameTooltip() end --[[APR_DIAG]]
             ) --[[/APR_DIAG]]
         )
     else
@@ -923,11 +923,12 @@ function APR.party:SendGroupMessageNow()
     if sameSnapshot and not resend then return end
     local serializedData = sameSnapshot and self.lastGroupPayload or SerializeGroupPayload(dataToSend)
     if not serializedData then return end
-    self.lastGroupSnapshot = dataToSend
     if not resend and serializedData == self.lastGroupPayload and channel == self.lastGroupChannel then return end
 
     -- Keep local cache in sync without round-tripping through CHAT_MSG_ADDON.
     if progressChanged or self.presentationDirty then UpdateGroupStep() end
+    if not APR:CanSendAddonMessage(channel) then return end
+    self.lastGroupSnapshot = dataToSend
     self.lastGroupSendTime = GetTime()
     self.lastGroupPayload, self.lastGroupChannel = serializedData, channel
     self.groupSendInFlight = true
@@ -977,13 +978,15 @@ APR.party.QueueGroupMessage =
 
 function APR.party:SendGroupMessageDelete()
     local username = APR.PartyProtocol.LocalName()
+    local channel = GetGroupChannel()
     if
         username
         and CanShareGroupProgress()
+        and APR:CanSendAddonMessage(channel)
         and (not self.lastGroupDeleteTime or GetTime() - self.lastGroupDeleteTime >= Constants.GROUP_SEND_THROTTLE)
     then
         self.lastGroupDeleteTime = GetTime()
-        C_ChatInfo.SendAddonMessage("APRPartyDelete", username, GetGroupChannel())
+        C_ChatInfo.SendAddonMessage("APRPartyDelete", username, channel)
     end
 end--[[APR_DIAG]]
 APR.party.SendGroupMessageDelete = APRTrace(
@@ -1280,8 +1283,10 @@ function APR.party:RequestData()
     end
     local now = GetTime()
     if self.lastGroupRequestTime and now - self.lastGroupRequestTime < Constants.GROUP_REQUEST_THROTTLE then return end
+    local channel = GetGroupChannel()
+    if not APR:CanSendAddonMessage(channel) then return end
     self.lastGroupRequestTime = now
-    C_ChatInfo.SendAddonMessage("APRPartyRequest", "APRPartyRequest", GetGroupChannel())
+    C_ChatInfo.SendAddonMessage("APRPartyRequest", "APRPartyRequest", channel)
 end--[[APR_DIAG]]
 APR.party.RequestData =
     APRTrace("APR-Core/features/group/Party.lua:1063:APR.party:RequestData#51", APR.party.RequestData)--[[/APR_DIAG]]

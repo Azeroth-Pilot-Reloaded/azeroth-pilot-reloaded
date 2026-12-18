@@ -100,6 +100,32 @@ for _, client in ipairs({ "retail", "forever" }) do
     row.scripts.OnHyperlinkEnter(row, "spell:94001")
     assert(not GameTooltip:IsShown(), "Only item links open item tooltips")
 
+    local allowed, other = false, {}
+    env.setCombat(true)
+    C_RestrictedActions = {
+        CheckAllowProtectedFunctions = function(tooltip, silent)
+            assert(tooltip == GameTooltip and silent == true)
+            return allowed
+        end,
+    }
+    GameTooltip.owner, GameTooltip.hyperlink = other, "unrelated"
+    row.scripts.OnHyperlinkEnter(row, "item:94001")
+    assert(GameTooltip.owner == other and GameTooltip.hyperlink == "unrelated" and not GameTooltip:IsShown())
+    allowed = true
+    row.scripts.OnHyperlinkEnter(row, "item:94001")
+    assert(GameTooltip:IsShown() and GameTooltip.owner == row, "Public tooltips still work during combat")
+    allowed = false
+    row.scripts.OnHyperlinkLeave(row)
+    assert(GameTooltip:IsShown(), "The client can restrict a tooltip after it is shown")
+    C_RestrictedActions = nil
+    GameTooltip.IsProtected = function() return true end
+    row.scripts.OnHyperlinkLeave(row)
+    assert(GameTooltip:IsShown(), "Legacy protected frames are also left alone")
+    env.setCombat(false)
+    row.scripts.OnHyperlinkLeave(row)
+    assert(not GameTooltip:IsShown())
+    GameTooltip.IsProtected = nil
+
     local variant = "item:94001:0:0:0:0:0:0:42:90"
     data[variant] = { name = "Variant", quality = 2 }
     ITEM_QUALITY_COLORS = { [2] = { hex = "|cff1eff00" } }

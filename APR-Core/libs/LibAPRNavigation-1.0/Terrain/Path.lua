@@ -108,6 +108,7 @@ local function pop(q)
 end
 
 runtime.PushTerrainNode, runtime.PopTerrainNode = push, pop
+runtime.CanStep = canStep
 
 -- With a destination this is A*. Without one, retain the shortest tree
 -- from the endpoint to all reachable entrances in its tile.
@@ -2347,7 +2348,8 @@ function runtime.FindOutdoorSurface(map, from, accept)
             local k, t, u = current.key, current.tile, current.node
             local x, y = G.position(st, k, t.cell[u] or u)
             checked = checked + 1
-            if cost > 0 and dryOutdoor(t, u) then
+            local street = st.data.format == 3 and t.bits[u] < 32 and (t.class[u] or 0) % 8 == 5
+            if cost > 0 and (dryOutdoor(t, u) or street) then
                 local result, done = accept({ x = x, y = y, z = G.centerHeight(t, u) })
                 if result or done then return result end
             end
@@ -2516,6 +2518,7 @@ function runtime.Sight(id, x, y, z, tx, ty, tz, ctx, ceiling, unbranched,nativeO
     local missingSurface
     local function clears(tile, node, ix, iy, first, last)
         if outdoorOnly and not dryOutdoor(tile, node) then return false end
+        if ctx and ctx.mode and (ctx.mode == "swim") ~= (tile.bits[node] >= 32) then return false end
         local pageKey=floor(ix/st.c)*st.data.ny+floor(iy/st.c)
         local raw=st.data.surface or st.data.packed and st.data.packed.surface
         if raw and raw[pageKey+1] then

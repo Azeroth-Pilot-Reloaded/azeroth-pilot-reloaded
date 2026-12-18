@@ -86,6 +86,7 @@ APR.RouteQuestStepList["Forever-Stalk-With-The-Earthmother"] = {
         {
             LootItems = { { itemID = 6291, quantity = 1, includeBank = false } },
             Note = { "FOREVER_MISC_SMALLFISH", "BUY_ITEMS_AUCTION_HOUSE" },
+            SelfFoundNote = { "FOREVER_MISC_SMALLFISH" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 40.4, 51.8),
             IsQuestOnQuest = 76240,
             Not = { IsQuestReadyForTurnIn = 76240 },

@@ -9,8 +9,8 @@ APR.RouteQuestStepList["Forever-Alliance-Un-Goro-Crater"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1449,
     conditions = { MinLevel = 50, Faction = "Alliance" },
-    nextRoute = { "Forever-Alliance-Felwood-Winterspring" },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 35 }, [APR.PREFAB_TYPES.Speedrun] = { index = 35 } },
+    nextRoute = { "Forever-Alliance-Azshara-II" },
+    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 35 }, [APR.PREFAB_TYPES.Speedrun] = { index = 35, conditions = { MinLevel = 53 } } },
     parallelSteps = {
         {
             repeatable = true,
@@ -1240,10 +1240,10 @@ APR.RouteQuestStepList["Forever-Alliance-Un-Goro-Crater"] = {
             _index = 148,
         },
         {
-            UseFlightPath = 4441,
-            NodeID = 65,
+            UseFlightPath = 88812,
+            NodeID = 64,
             Coord = { x = 841.1, y = 8640.58 },
-            ZoneStepTrigger = { mapID = 1448 },
+            ZoneStepTrigger = { mapID = 1447 },
             Zone = 1438,
             _index = 149,
         },

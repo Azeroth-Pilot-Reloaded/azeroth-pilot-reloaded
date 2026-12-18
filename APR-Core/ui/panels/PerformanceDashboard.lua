@@ -47,7 +47,7 @@ function Dashboard:UpdateGraphTooltip(force)
     self.hoverLine:SetPoint("TOPLEFT", self.plot, "TOPLEFT", 4 + (index - 0.5) * width / 120, -4)
     self.hoverLine:SetHeight(math.max(1, self.plot:GetHeight() - 8))
     self.hoverLine:Show()
-    GameTooltip:SetOwner(self.plot, "ANCHOR_CURSOR")
+    if not APR:BeginGameTooltip(self.plot, "ANCHOR_CURSOR") then return end
     APR:SetTooltipText(GameTooltip, string.format(L["UI_PERF_SECOND"], details.offset), "general", "accent")
     TooltipLine(L["UI_CALLS"], details.count)
     TooltipLine(totalLabel, string.format("%.3f", details.totalMs))
@@ -190,7 +190,7 @@ function Dashboard:SetPage(page)
         self.plot:SetScript("OnUpdate", nil)
         self.graphHovered, self.hoverIndex = nil, nil
         self.hoverLine:Hide()
-        GameTooltip:Hide()
+        APR:HideGameTooltip()
     end
     self.callsPanel:SetShown(page == "calls")
     self.resourcesPanel:SetShown(page == "resources")
@@ -313,7 +313,7 @@ function Dashboard:CreateGroupFinder(parent)
                  --[[APR_DIAG]]APRTrace("APR-Core/ui/panels/PerformanceDashboard.lua:293:callback#15", --[[/APR_DIAG]]function(control)
                     local record = control.item
                     if not record then return end
-                    GameTooltip:SetOwner(control, "ANCHOR_RIGHT")
+                    if not APR:BeginGameTooltip(control, "ANCHOR_RIGHT") then return end
                     APR:SetTooltipText(GameTooltip, record.direction .. " · " .. record.kind, "general", "accent")
                     APR:AddTooltipLine(
                         GameTooltip,
@@ -332,7 +332,7 @@ function Dashboard:CreateGroupFinder(parent)
 
 
 
-                    --[[APR_DIAG]]APRTrace("APR-Core/ui/panels/PerformanceDashboard.lua:315:callback#16", --[[/APR_DIAG]]function() GameTooltip:Hide() end--[[APR_DIAG]])--[[/APR_DIAG]]
+                    --[[APR_DIAG]]APRTrace("APR-Core/ui/panels/PerformanceDashboard.lua:315:callback#16", --[[/APR_DIAG]]function() APR:HideGameTooltip() end--[[APR_DIAG]])--[[/APR_DIAG]]
             )
             return row
         end--[[APR_DIAG]])--[[/APR_DIAG]],
@@ -534,7 +534,7 @@ function Dashboard:Create(parent)
             self.plot:SetScript("OnUpdate", nil)
             self.graphHovered, self.hoverIndex = nil, nil
             self.hoverLine:Hide()
-            GameTooltip:Hide()
+            APR:HideGameTooltip()
         end--[[APR_DIAG]])--[[/APR_DIAG]]
     )
     self.axis = UI:Label(root, "", 11, "muted")
@@ -636,7 +636,7 @@ function Dashboard:Create(parent)
                     --[[APR_DIAG]]APRTrace("APR-Core/ui/panels/PerformanceDashboard.lua:612:callback#35", --[[/APR_DIAG]]function(control)
                         local record = control.item
                         if not record then return end
-                        GameTooltip:SetOwner(control, "ANCHOR_RIGHT")
+                        if not APR:BeginGameTooltip(control, "ANCHOR_RIGHT") then return end
                         APR:SetTooltipText(GameTooltip, MetricName(record.name), "general", "accent")
                         if record.route then APR:AddTooltipLine(GameTooltip, record.route, "general", "base", true) end
                         if record.step then
@@ -688,7 +688,7 @@ function Dashboard:Create(parent)
 
 
 
-                    --[[APR_DIAG]]APRTrace("APR-Core/ui/panels/PerformanceDashboard.lua:667:callback#36", --[[/APR_DIAG]]function() GameTooltip:Hide() end--[[APR_DIAG]])--[[/APR_DIAG]]
+                    --[[APR_DIAG]]APRTrace("APR-Core/ui/panels/PerformanceDashboard.lua:667:callback#36", --[[/APR_DIAG]]function() APR:HideGameTooltip() end--[[APR_DIAG]])--[[/APR_DIAG]]
             )
             return row
         end--[[APR_DIAG]])--[[/APR_DIAG]],

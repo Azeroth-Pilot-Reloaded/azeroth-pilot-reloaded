@@ -385,6 +385,12 @@ playerX = playerX + 5
 tick()
 assert(mapReads == before + 1 and textWrites == 1, "Movement updates distance on the very next tick")
 local oldCoords = table.concat(frame.arrow.coords, ",")
+local originalSecret = issecretvalue
+facing = {}
+function issecretvalue(value) return value == facing end
+tick()
+assert(table.concat(frame.arrow.coords, ",") == oldCoords, "Restricted facing must not enter arrow geometry")
+issecretvalue = originalSecret
 facing = math.pi / 2
 tick()
 assert(table.concat(frame.arrow.coords, ",") ~= oldCoords, "Turning updates the heading immediately")
@@ -656,6 +662,26 @@ instanceID = 91
 refresh()
 tick()
 assert(not frame:IsShown(), "An unrelated world must still hide that guidance")
+
+-- A shared outdoor map can use a separate native world. An instance on
+-- that same world must not inherit the surface arrow.
+local outdoorWorld, contextReads = 0, 0
+function APR.NavigationData:GetSharedOutdoorWorld() return 0 end
+function APR:GetNavigationPlayerContext()
+    contextReads = contextReads + 1
+    return {instanceID = 91, outdoorWorld = outdoorWorld}
+end
+refresh()
+tick()
+assert(frame:IsShown() and arrow.x == guidance.Coord.x)
+local observed = contextReads
+for _ = 1, 5 do tick() end
+assert(contextReads == observed, "Active guidance must not resolve the shared map on every arrow tick")
+outdoorWorld = nil
+refresh()
+tick()
+assert(not frame:IsShown())
+APR.GetNavigationPlayerContext, APR.NavigationData.GetSharedOutdoorWorld = nil, nil
 
 APR.navigation.state = "instance"
 frame:Hide()

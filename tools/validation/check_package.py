@@ -61,23 +61,29 @@ def validate_terrain_loading(root, files, game):
     forever_base = library / FOREVER_BASE
     if game == 'Standard':
         has_retail_terrain = retail_terrain / 'Terrain.xml' in files
+        has_reader = library / 'Terrain/Runtime.xml' in files
         for path in files:
             if not path.is_relative_to(library):
                 continue
             relative = path.relative_to(library)
             assert relative.name not in FOREVER_WALKING_RUNTIME and not path.is_relative_to(forever_base), \
                 f'Retail must not load Forever terrain: {relative}'
-            if has_retail_terrain and (relative == Path('Terrain.lua') or relative.parts[0] == 'Terrain'
-                                       or path.is_relative_to(retail_terrain)):
+            if (has_reader or has_retail_terrain) and (relative == Path('Terrain.lua') or relative.parts[0] == 'Terrain'):
+                continue
+            if has_retail_terrain and path.is_relative_to(retail_terrain):
                 continue
             assert relative.name != 'Terrain.lua' and 'Terrain' not in relative.parts, \
                 f'Retail must not load Forever terrain: {relative}'
-        if has_retail_terrain:
+        if has_reader or has_retail_terrain:
             assert library / 'Terrain.lua' in files, 'Retail must load its terrain provider'
+        if has_reader:
+            assert library / 'Terrain/RetailBaseData.lua' in files, 'Retail must load its terrain adapter'
+            assert library / 'Terrain/WalkingBase.lua' in files, 'Retail must load the shared walking engine'
     elif (library / 'Terrain_Camelot.xml').is_file():
         assert library / 'Terrain.lua' in files, 'Forever must load its terrain provider'
         assert not any(path.is_relative_to(retail_terrain) for path in files), 'Forever must not load Retail terrain'
-        assert library / 'Terrain/ForeverBase.lua' in files, 'Forever must load its Base terrain engine'
+        assert library / 'Terrain/WalkingBase.lua' in files, 'Forever must load its Base terrain engine'
+        assert library / 'Terrain/RetailBaseData.lua' not in files, 'Forever must not load the Retail tile reader'
         index = forever_base / 'Terrain.xml'
         assert index in files, 'Forever must load the embedded Base manifest'
         declared = [(forever_base / reference).resolve() for reference in manifest_references(index, game)]
@@ -131,8 +137,11 @@ def validate(root):
     for toc in (retail, forever, root / 'APR.toc'):
         assert route_entries(toc) == ['Routes/RouteList_[Game].xml'], f'{toc.name} must select routes by client'
     forever_toc = forever.read_text(encoding='utf-8-sig')
-    assert '## Interface: 16001' in forever_toc
-    assert '120105' not in forever_toc.splitlines()[0]
+    headers = re.findall(r'^## Interface:[ \t]*([^\r\n]+)', forever_toc, re.MULTILINE)
+    assert len(headers) == 1, 'Expected one Forever interface declaration'
+    versions = {value.strip() for value in headers[0].split(',')}
+    assert all(re.fullmatch(r'16[0-9]{3}', value) for value in versions), 'Invalid Forever interface'
+    assert {'16001', '16002'} <= versions, 'Missing supported Forever interface'
     validate_navigation(root, retail, 'Standard')
     validate_navigation(root, forever, 'Camelot')
     validate_navigation(root, root / 'APR.toc', 'Standard')

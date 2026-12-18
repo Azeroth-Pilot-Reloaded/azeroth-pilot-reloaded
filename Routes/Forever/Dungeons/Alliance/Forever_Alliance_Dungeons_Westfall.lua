@@ -1381,6 +1381,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Westfall"] = {
         {
             Waypoint = 399,
             Note = { "BUY_SCIMITAR_SOMETHING_BETTER_AUCTION_HOUSE_EQUIP" },
+            SelfFoundNote = { "MERCHANT", "INVTYPE_WEAPONOFFHAND" },
             Coord = { x = 609.63, y = -8787.71 },
             Range = 5,
             RaidIcon = { { npcID = 1287 } },
@@ -1595,6 +1596,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Westfall"] = {
                 "NOT_WANT_CANNOT_SKIP_STEP",
                 "BUY_COOKING_MEAT_AUCTION_HOUSE",
             },
+            SelfFoundNote = { "COOKING_SKILL_10_TURN_DARKSHORE_STRIDER_MEAT", "NOT_WANT_CANNOT_SKIP_STEP", "KEEP_BOAR_MEAT_COOKING" },
             Coord = { x = 660.28, y = -8814.55 },
             AnyOf = {
                 {
@@ -1679,326 +1681,28 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Westfall"] = {
             _index = 136,
         },
         {
-            UseSpell = { spellID = 818, questID = 1141 },
-            Note = { "CREATE_BASIC_CAMPFIRE_PROFESSION_BOOK" },
-            AnyOf = {
-                {
-                    Race = "Human",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4471 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4470 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 769 } },
-                    },
-                    SkipInZones = { 1439 },
-                },
-                {
-                    Race = "Dwarf",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4471 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4470 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 769 } },
-                    },
-                    SkipInZones = { 1439 },
-                },
-                {
-                    Race = "Gnome",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4471 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4470 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 769 } },
-                    },
-                    SkipInZones = { 1439 },
-                },
-                {
-                    Race = "Skyborne",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4471 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4470 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 769 } },
-                    },
-                    SkipInZones = { 1439 },
-                },
-            },
-            _index = 137,
-        },
-        {
-            UseSpell = { spellID = 818, questID = 1141 },
-            Note = { "CREATE_BASIC_CAMPFIRE_PROFESSION_BOOK" },
-            AnyOf = {
-                {
-                    Race = "Human",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4471 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4470 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = "<", count = 1, itemID = 769 } },
-                    },
-                    SkipInZones = { 1439 },
-                },
-                {
-                    Race = "Dwarf",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4471 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4470 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = "<", count = 1, itemID = 769 } },
-                    },
-                    SkipInZones = { 1439 },
-                },
-                {
-                    Race = "Gnome",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4471 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4470 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = "<", count = 1, itemID = 769 } },
-                    },
-                    SkipInZones = { 1439 },
-                },
-                {
-                    Race = "Skyborne",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4471 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4470 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = "<", count = 1, itemID = 769 } },
-                    },
-                    SkipInZones = { 1439 },
-                },
-            },
-            _index = 138,
-        },
-        {
-            UseSpell = { spellID = 818, questID = 1141 },
-            Note = { "CREATE_BASIC_CAMPFIRE_PROFESSION_BOOK" },
-            AnyOf = {
-                {
-                    Race = "Human",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4471 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4470 } },
-                        { ItemCount = { operator = "<", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 769 } },
-                    },
-                    SkipInZones = { 1439 },
-                },
-                {
-                    Race = "Dwarf",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4471 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4470 } },
-                        { ItemCount = { operator = "<", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 769 } },
-                    },
-                    SkipInZones = { 1439 },
-                },
-                {
-                    Race = "Gnome",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4471 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4470 } },
-                        { ItemCount = { operator = "<", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 769 } },
-                    },
-                    SkipInZones = { 1439 },
-                },
-                {
-                    Race = "Skyborne",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4471 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 4470 } },
-                        { ItemCount = { operator = "<", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 769 } },
-                    },
-                    SkipInZones = { 1439 },
-                },
-            },
-            _index = 139,
-        },
-        {
-            UseSpell = { spellID = 2550, questID = 1141 },
-            Note = {
-                "YOU_NEED_50_COOKING",
-                "COOK_FOLLOWING_ITEMS",
-                "COOK_CHUNKS_BOAR_MEAT_ROASTED_BOAR_MEAT",
-                "COOK_STRINGY_WOLF_MEAT_CHARRED_WOLF_MEAT",
-            },
-            AnyOf = {
-                {
-                    ItemCount = { operator = ">=", count = 1, itemID = 4471 },
-                    Race = "Human",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    SkipInZones = { 1439 },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 769 } },
-                    },
-                },
-                {
-                    ItemCount = { operator = ">=", count = 1, itemID = 4471 },
-                    Race = "Dwarf",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    SkipInZones = { 1439 },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 769 } },
-                    },
-                },
-                {
-                    ItemCount = { operator = ">=", count = 1, itemID = 4471 },
-                    Race = "Gnome",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    SkipInZones = { 1439 },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 769 } },
-                    },
-                },
-                {
-                    ItemCount = { operator = ">=", count = 1, itemID = 4471 },
-                    Race = "Skyborne",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    SkipInZones = { 1439 },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 769 } },
-                    },
-                },
-            },
-            _index = 140,
-        },
-        {
-            UseSpell = { spellID = 2550, questID = 1141 },
-            Note = { "YOU_NEED_50_COOKING", "COOK_STRINGY_WOLF_MEAT_CHARRED_WOLF_MEAT" },
-            AnyOf = {
-                {
-                    ItemCount = { operator = ">=", count = 1, itemID = 4471 },
-                    Race = "Human",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    SkipInZones = { 1439 },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = "<", count = 1, itemID = 769 } },
-                    },
-                },
-                {
-                    ItemCount = { operator = ">=", count = 1, itemID = 4471 },
-                    Race = "Dwarf",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    SkipInZones = { 1439 },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = "<", count = 1, itemID = 769 } },
-                    },
-                },
-                {
-                    ItemCount = { operator = ">=", count = 1, itemID = 4471 },
-                    Race = "Gnome",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    SkipInZones = { 1439 },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = "<", count = 1, itemID = 769 } },
-                    },
-                },
-                {
-                    ItemCount = { operator = ">=", count = 1, itemID = 4471 },
-                    Race = "Skyborne",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    SkipInZones = { 1439 },
-                    AllOf = {
-                        { ItemCount = { operator = ">=", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = "<", count = 1, itemID = 769 } },
-                    },
-                },
-            },
-            _index = 141,
-        },
-        {
-            UseSpell = { spellID = 2550, questID = 1141 },
-            Note = { "YOU_NEED_50_COOKING", "COOK_CHUNKS_BOAR_MEAT_ROASTED_BOAR_MEAT" },
-            AnyOf = {
-                {
-                    ItemCount = { operator = ">=", count = 1, itemID = 4471 },
-                    Race = "Human",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    SkipInZones = { 1439 },
-                    AllOf = {
-                        { ItemCount = { operator = "<", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 769 } },
-                    },
-                },
-                {
-                    ItemCount = { operator = ">=", count = 1, itemID = 4471 },
-                    Race = "Dwarf",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    SkipInZones = { 1439 },
-                    AllOf = {
-                        { ItemCount = { operator = "<", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 769 } },
-                    },
-                },
-                {
-                    ItemCount = { operator = ">=", count = 1, itemID = 4471 },
-                    Race = "Gnome",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    SkipInZones = { 1439 },
-                    AllOf = {
-                        { ItemCount = { operator = "<", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 769 } },
-                    },
-                },
-                {
-                    ItemCount = { operator = ">=", count = 1, itemID = 4471 },
-                    Race = "Skyborne",
-                    Skill = { skill = "cooking", rank = 50, operator = "<" },
-                    SkipInZones = { 1439 },
-                    AllOf = {
-                        { ItemCount = { operator = "<", count = 1, itemID = 2672 } },
-                        { ItemCount = { operator = ">=", count = 1, itemID = 769 } },
-                    },
-                },
-            },
-            _index = 142,
-        },
-        {
-            Note = { "WAITING_BOAT_DOCK", "LEVEL_FIRST_AID_WAITING_BOAT_DARKSHORE" },
+            Note = { "WAITING_BOAT_DOCK", "COOKING_50_WAITING", "LEVEL_FIRST_AID_WAITING_BOAT_DARKSHORE" },
             Boat = true,
             Coord = { x = 1330.1, y = -8645.4 },
             Range = 5,
             ZoneStepTrigger = { x = 929.1, y = 6543.6, mapID = 1439, Range = 20 },
             HasSpell = 3273,
             Zone = 1453,
-            _index = 143,
+            _index = 137,
         },
         {
-            Note = { "WAITING_BOAT_DOCK" },
+            Note = { "WAITING_BOAT_DOCK", "COOKING_50_WAITING" },
             Boat = true,
             Coord = { x = 1330.1, y = -8645.4 },
             Range = 5,
             ZoneStepTrigger = { x = 929.1, y = 6543.6, mapID = 1439, Range = 20 },
+            DontHaveSpell = 3273,
             Zone = 1453,
-            _index = 144,
+            _index = 138,
         },
         {
             RouteCompleted = true,
-            _index = 145,
+            _index = 139,
         },
     },
 }

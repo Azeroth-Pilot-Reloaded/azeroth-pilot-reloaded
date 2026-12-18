@@ -354,6 +354,14 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
             _index = 37,
         },
         {
+            Done = { 97926 },
+            Coord = { x = 492, y = 6581 },
+            RaidIcon = { { npcID = 3649, questID = 97926 } },
+            IsQuestOnQuest = 97926,
+            IsQuestReadyForTurnIn = 97926,
+            Zone = 1439,
+        },
+        {
             PickUp = { 4763 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 37.394, 40.128),
             IsQuestCompleted = 4762,
@@ -1051,11 +1059,12 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
             _index = 119,
         },
         {
-            Qpart = { [5321] = { 1 } },
+            LootItems = { { itemID = 13536, quantity = 1, questID = 5321 } },
             Note = { "OPEN_KERLONIAN_CHEST_LOOT_HORN_AWAKENING" },
             Coord = { x = 34.78, y = 5001.57 },
             IsQuestCompleted = 731,
             IsQuestOnQuest = 5321,
+            ItemCount = { operator = "<", count = 1, itemID = 13536 },
             Zone = 1439,
             _index = 120,
         },
@@ -1068,7 +1077,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
             _index = 121,
         },
         {
-            Qpart = { [5321] = { 1 } },
+            LootItems = { { itemID = 13536, quantity = 1, questID = 5321 } },
             Note = { "OPEN_KERLONIAN_CHEST_LOOT_HORN_AWAKENING" },
             Coord = { x = 34.78, y = 5001.57 },
             IsQuestOnQuest = 5321,

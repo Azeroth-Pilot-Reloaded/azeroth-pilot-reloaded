@@ -78,6 +78,12 @@ APR.map.eventFrame.scripts.OnEvent(nil, "CVAR_UPDATE", "rotateMinimap", "1")
 facing = nil
 tick()
 assert(not minimapLine:IsShown(), "Missing facing data hides a rotating line safely")
+local originalSecret = issecretvalue
+facing = {}
+function issecretvalue(value) return value == facing end
+tick()
+assert(not minimapLine:IsShown(), "Secret facing data must not enter the minimap projection")
+issecretvalue = originalSecret
 facing = 1
 tick()
 assert(minimapLine:IsShown(), "The line returns when facing data is available")

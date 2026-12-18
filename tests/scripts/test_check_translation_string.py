@@ -193,14 +193,25 @@ class LocalizationCheckOutcomeTests(unittest.TestCase):
 
     def test_note_lists_and_literal_core_keys_are_checked_end_to_end(self):
         (self.root / "Routes/Test.lua").write_text(
-            "local x = { Note = {'NOTE_MISSING', {text='Go into the cave'}}, ExtraLineText3='EXTRA_MISSING' }",
+            "local x = { Note = {'NOTE_MISSING', {text='Go into the cave'}}, SelfFoundNote = {'SOLO_MISSING'}, "
+            "ExtraLineText3='EXTRA_MISSING' }",
             encoding="utf-8",
         )
         status, _, payload = self.run_check()
         self.assertEqual(status, 1)
         keys = {d["key"] for d in payload["diagnostics"] if d["code"] == "missing_key"}
-        self.assertEqual(keys, {"NOTE_MISSING", "EXTRA_MISSING"})
+        self.assertEqual(keys, {"NOTE_MISSING", "SOLO_MISSING", "EXTRA_MISSING"})
         self.assertTrue(any(d["code"] == "raw_text" for d in payload["diagnostics"]))
+
+    def test_native_route_label_does_not_exempt_an_acelocale_lookup(self):
+        route = self.root / "Routes/Test.lua"
+        route.write_text('local x = { SelfFoundNote = {"BANK"} }', encoding="utf-8")
+        self.assertEqual(self.run_check()[0], 0)
+        self.source.write_text('local label = L["BANK"]', encoding="utf-8")
+        status, _, payload = self.run_check()
+        self.assertEqual(status, 1)
+        self.assertTrue(any(d["code"] == "missing_key" and d["key"] == "BANK"
+                            for d in payload["diagnostics"]))
 
     def test_used_bad_translation_fails_but_unused_bad_translation_does_not(self):
         self.assertEqual(self.run_check()[0], 0)

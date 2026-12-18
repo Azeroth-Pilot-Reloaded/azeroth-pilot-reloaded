@@ -12,6 +12,12 @@ APR.RouteQuestStepList["Forever-Alliance-City-of-Dalaran-Key"] = {
     autoStartOnMap = false,
     steps = {
         {
+            BankWithdraw = { items = { 277507 } },
+            NoArrow = true,
+            ItemCount = { itemID = 277507, count = 1, includeBank = true },
+            Not = { ItemCount = { itemID = 277507, count = 1, includeBank = false } },
+        },
+        {
             Note = { "DUNGEON_SHARED_KEY" },
             Not = { ItemCount = { itemID = 277507, count = 1, includeBank = false } },
             _index = 1,
@@ -30,6 +36,7 @@ APR.RouteQuestStepList["Forever-Alliance-City-of-Dalaran-Key"] = {
             Done = { 92432 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1421, 68.6, 45.2),
             RaidIcon = { { npcID = 269127, questID = 92432 } },
+            IsQuestOnQuest = 92432,
             Not = { ItemCount = { itemID = 277507, count = 1, includeBank = false } },
             Zone = 1421,
             _index = 3,
@@ -51,6 +58,7 @@ APR.RouteQuestStepList["Forever-Alliance-City-of-Dalaran-Key"] = {
                 "QUEST_ACCEPTANCE_GRANTS_KEY",
             },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1421, 68.6, 45.2),
+            IsQuestOnQuest = 92458,
             Zone = 1421,
             _index = 5,
         },

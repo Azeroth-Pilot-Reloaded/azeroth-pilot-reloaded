@@ -19,13 +19,8 @@ on:
         description: "Tag to release (leave empty to force an alpha on the selected branch)"
         required: false
         type: string
-      include_retail_terrain:
-        description: "Include Retail terrain data"
-        type: boolean
-        default: false
 
 env:
-  APR_INCLUDE_RETAIL_TERRAIN: ${{ github.event_name == 'workflow_dispatch' && inputs.include_retail_terrain && 'true' || 'false' }}
   CF_API_KEY: ${{ secrets.CF_API_KEY }}
   WOWI_API_TOKEN: ${{ secrets.WOWI_API_TOKEN }}
   WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
@@ -45,7 +40,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
-            ${{ env.APR_INCLUDE_RETAIL_TERRAIN == 'false' && '!/APR-Core/libs/LibAPRNavigation-1.0/Data/retail/Terrain/' || '' }}
+            !/APR-Core/libs/LibAPRNavigation-1.0/Data/retail/Terrain/
 
       # Manual dispatch can select a tag older than the packaging action.
       - name: Load packaging tools from the workflow revision
@@ -75,6 +70,16 @@ jobs:
 
       - name: WoW Packager
         uses: ./.github/packager
+
+  terrain:
+    needs: release
+    uses: ./.github/workflows/retail-terrain.yml
+    with:
+      tag: ${{ github.event.release.tag_name || inputs.tag }}
+    secrets:
+      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      WOWI_API_TOKEN: ${{ secrets.WOWI_API_TOKEN }}
+      WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
 
   notify-discord:
     needs: release
@@ -113,7 +118,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
-            ${{ env.APR_INCLUDE_RETAIL_TERRAIN == 'false' && '!/APR-Core/libs/LibAPRNavigation-1.0/Data/retail/Terrain/' || '' }}
+            !/APR-Core/libs/LibAPRNavigation-1.0/Data/retail/Terrain/
 
       - name: Check alpha cooldown
         id: alpha

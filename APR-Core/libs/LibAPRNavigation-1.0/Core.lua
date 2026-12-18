@@ -1,6 +1,6 @@
 -- Planning uses the consumer's environment and never shares character state.
 -- Optional waypoint output is isolated in WaypointUI.lua.
-local Lib = LibStub:NewLibrary("LibAPRNavigation-1.0", 47)
+local Lib = LibStub:NewLibrary("LibAPRNavigation-1.0", 51)
 if not Lib then return end
 
 Lib.datasets = Lib.datasets or {}
@@ -130,6 +130,21 @@ function Lib:RegisterData(profile, category, data, revision)
         )
         ValidatePosition(connection.from)
         ValidatePosition(connection.to)
+        local bends = connection.groundPath or connection.elevatorPath
+        if bends then
+            local a, b = connection.from, connection.to
+            assert((connection.kind == "walk" and connection.costMode == "ground" and connection.groundPath
+                    and not connection.requirements and not connection.elevatorPath
+                or connection.kind == "elevator" and connection.elevatorPath and not connection.groundPath)
+                and a.space == "world" and b.space == "world" and a.instanceID == b.instanceID
+                and a.uiMapID and a.uiMapID == b.uiMapID and type(a.z) == "number" and type(b.z) == "number"
+                and type(bends) == "table" and #bends > 0, "invalid passage path")
+            for _, point in ipairs(bends) do
+                for i = 1, 3 do
+                    assert(type(point[i]) == "number" and math.abs(point[i]) < math.huge, "invalid ground path point")
+                end
+            end
+        end
         assert(connection.seconds == nil or NonnegativeNumber(connection.seconds), "invalid travel duration")
         assert(connection.waitSeconds == nil or NonnegativeNumber(connection.waitSeconds), "invalid wait duration")
         assert(connection.copper == nil or NonnegativeNumber(connection.copper), "invalid fare")
@@ -339,6 +354,13 @@ function Lib:New(options)
             instance.connections[#instance.connections + 1] = connection
             instance.connectionLookup[connection.id] = connection
             local from, to = connection.from, connection.to
+            if connection.groundPath and not connection.disabled
+                and (not connection.reviewStatus or connection.reviewStatus == "confirmed") then
+                instance.surveyedPassages = instance.surveyedPassages or {}
+                local paths = instance.surveyedPassages[from.uiMapID] or {}
+                paths[#paths + 1] = connection
+                instance.surveyedPassages[from.uiMapID] = paths
+            end
             if (connection.kind == "walk" or connection.kind == "passage") and not connection.disabled
                 and (not connection.reviewStatus or connection.reviewStatus == "confirmed")
                 and type(from.indoors) == "boolean" and type(to.indoors) == "boolean" and from.indoors ~= to.indoors then
@@ -449,6 +471,7 @@ function Instance:GetConnections() return self.connections end
 function Instance:InvalidatePositionCache()
     self.groundMaps = nil
     self.mapAccessRequirements = nil
+    self.sharedPhaseWorlds = nil
     self.terrainPhaseObservation = nil
     -- Clear both projected positions and their map ancestry. Failed API reads
     -- are never cached, so a later frame can recover without an invalidation.

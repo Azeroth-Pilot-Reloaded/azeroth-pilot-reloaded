@@ -294,7 +294,7 @@ function Journal:CanLayout(frame)
 end--[[APR_DIAG]]; Journal.CanLayout = APRTrace("APR-Core/features/questing/QuestJournal.lua:287:Journal:CanLayout#22", Journal.CanLayout)--[[/APR_DIAG]]
 
 local function HideOwnedTooltip(owner)
-    if GameTooltip and GameTooltip:IsOwned(owner) then GameTooltip:Hide() end
+    APR:HideGameTooltip(owner)
 end--[[APR_DIAG]]; HideOwnedTooltip = APRTrace("APR-Core/features/questing/QuestJournal.lua:296:HideOwnedTooltip#23", HideOwnedTooltip)--[[/APR_DIAG]]
 
 function Journal:CreateTrackerLogo(row)
@@ -369,7 +369,7 @@ function Journal:RefreshDetails(details)
             local settings = APR:GetSettingsProfile()
             local questID = details.questID
             if button:IsVisible() and settings and settings.enableAddon and IsQuestID(questID) then
-                if GameTooltip and GameTooltip:IsOwned(button) then GameTooltip:Hide() end
+                APR:HideGameTooltip(button)
                 APR.QuestLogSuggestions:Run(questID)
             end
         end--[[APR_DIAG]])--[[/APR_DIAG]])
@@ -434,7 +434,7 @@ function Journal:RefreshTrackerLogo(row, title, questID)
         self.trackerLogos[row] = logo
         if logo then
             logo.questID = questID
-            if GameTooltip and GameTooltip:IsShown() and GameTooltip:IsOwned(logo) then
+            if APR:CanUseGameTooltip() and GameTooltip:IsShown() and GameTooltip:IsOwned(logo) then
                 self:AppendTooltip(logo, questID, true)
             end
         end
@@ -520,10 +520,38 @@ local function AddTooltipDivider(tooltip)
     end
 end--[[APR_DIAG]]; AddTooltipDivider = APRTrace("APR-Core/features/questing/QuestJournal.lua:512:AddTooltipDivider#39", AddTooltipDivider)--[[/APR_DIAG]]
 
+-- Take a snapshot on hover. The journal already supplies the quest legend and some timers.
+local function AddQuestDetails(tooltip, questID, standalone)
+    if not C_QuestLog then return end
+    if standalone and ELITE and C_QuestLog.IsEliteQuest then
+        local elite = C_QuestLog.IsEliteQuest(questID)
+        if APRSecret:CanAccessValue(elite) and elite == true then tooltip:AddLine(ELITE, 1, 0.6, 0) end
+    end
+    if not C_QuestLog.GetQuestTimers or not SecondsToTime or not TIME_REMAINING then return end
+    if not standalone and C_QuestLog.ShouldDisplayTimeRemaining then
+        local nativeTimer = C_QuestLog.ShouldDisplayTimeRemaining(questID)
+        if not APRSecret:CanAccessValue(nativeTimer) or nativeTimer then return end
+    end
+    local timers = C_QuestLog.GetQuestTimers()
+    if not APRSecret:CanAccessTable(timers) then return end
+    for _, timer in ipairs(timers) do
+        if APRSecret:CanAccessTable(timer) and IsQuestID(timer.questID) and timer.questID == questID then
+            local seconds = timer.questTimer
+            if APRSecret:CanAccessValue(seconds) and type(seconds) == "number" and seconds > 0 and seconds < math.huge then
+                local remaining = SecondsToTime(math.ceil(seconds))
+                if remaining and remaining ~= "" then
+                    tooltip:AddDoubleLine(TIME_REMAINING, remaining, 0.82, 0.82, 0.82, 1, 1, 1)
+                end
+            end
+            return
+        end
+    end
+end--[[APR_DIAG]]; AddQuestDetails = APRTrace("APR-Core/features/questing/QuestJournal.lua:524:AddQuestDetails#40", AddQuestDetails)--[[/APR_DIAG]]
+
 function Journal:AppendTooltip(owner, questID, standalone)
     local tooltip = GameTooltip
     local profile = APR:GetSettingsProfile()
-    if not tooltip or not IsQuestID(questID) or not profile or not profile.enableAddon then return end
+    if not APR:CanUseGameTooltip() or not IsQuestID(questID) or not profile or not profile.enableAddon then return end
     if standalone then
         if profile.currentStepShowQuestTrackerLogo == false or not owner:IsVisible() then return end
     elseif not tooltip:IsOwned(owner) then
@@ -551,6 +579,7 @@ function Journal:AppendTooltip(owner, questID, standalone)
         tooltip:AddLine(" ")
     end
     tooltip:AddLine(L["QUEST_JOURNAL_GUIDES"], 1, 0.82, 0)
+    if hasRoutes then AddQuestDetails(tooltip, questID, standalone) end
     if activeLabel then
         tooltip:AddLine(" ")
         tooltip:AddLine(L["QUEST_JOURNAL_ACTIVE_ROUTE_HEADING"], secondary, secondary, secondary, true)
@@ -573,7 +602,7 @@ function Journal:AppendTooltip(owner, questID, standalone)
         tooltip:AddDoubleLine(SOURCE, UNKNOWN, secondary, secondary, secondary, secondary, secondary, secondary)
     end
     tooltip:Show()
-end--[[APR_DIAG]]; Journal.AppendTooltip = APRTrace("APR-Core/features/questing/QuestJournal.lua:523:Journal:AppendTooltip#40", Journal.AppendTooltip)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Journal.AppendTooltip = APRTrace("APR-Core/features/questing/QuestJournal.lua:551:Journal:AppendTooltip#41", Journal.AppendTooltip)--[[/APR_DIAG]]
 
 function Journal:WatchDetails(map, showFunction)
     local details = map and map.DetailsFrame
@@ -583,17 +612,17 @@ function Journal:WatchDetails(map, showFunction)
         self.detailsLogos[details] = false
         local function RefreshPanel()
             self:QueueRefresh()
-        end--[[APR_DIAG]]; RefreshPanel = APRTrace("APR-Core/features/questing/QuestJournal.lua:584:RefreshPanel#42", RefreshPanel)--[[/APR_DIAG]]
+        end--[[APR_DIAG]]; RefreshPanel = APRTrace("APR-Core/features/questing/QuestJournal.lua:613:RefreshPanel#43", RefreshPanel)--[[/APR_DIAG]]
         hooksecurefunc(showFunction, RefreshPanel)
         details:HookScript("OnShow", RefreshPanel)
-        details:HookScript("OnHide", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:589:callback#43", --[[/APR_DIAG]]function()
+        details:HookScript("OnHide", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:618:callback#44", --[[/APR_DIAG]]function()
             local logo = self.detailsLogos[details]
             if logo then logo:Hide() end
         end--[[APR_DIAG]])--[[/APR_DIAG]])
         self:QueueRefresh()
     end
     return true
-end--[[APR_DIAG]]; Journal.WatchDetails = APRTrace("APR-Core/features/questing/QuestJournal.lua:578:Journal:WatchDetails#41", Journal.WatchDetails)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Journal.WatchDetails = APRTrace("APR-Core/features/questing/QuestJournal.lua:607:Journal:WatchDetails#42", Journal.WatchDetails)--[[/APR_DIAG]]
 
 function Journal:InstallJournalHooks()
     if not self.tooltipHook and EventRegistry and EventRegistry.RegisterCallback then
@@ -604,8 +633,8 @@ function Journal:InstallJournalHooks()
     -- Observe the completed layout without replacing the renderer or row scripts.
     local scroll = QuestScrollFrame
     if not self.rowHook and scroll and scroll.titleFramePool and QuestLogQuests_Update then
-        hooksecurefunc("QuestLogQuests_Update", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:607:callback#45", --[[/APR_DIAG]]function() self:QueueRefresh() end--[[APR_DIAG]])--[[/APR_DIAG]])
-        scroll:HookScript("OnShow", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:608:callback#46", --[[/APR_DIAG]]function() self:QueueRefresh() end--[[APR_DIAG]])--[[/APR_DIAG]])
+        hooksecurefunc("QuestLogQuests_Update", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:636:callback#46", --[[/APR_DIAG]]function() self:QueueRefresh() end--[[APR_DIAG]])--[[/APR_DIAG]])
+        scroll:HookScript("OnShow", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:637:callback#47", --[[/APR_DIAG]]function() self:QueueRefresh() end--[[APR_DIAG]])--[[/APR_DIAG]])
         self.rowHook = true
         self:QueueRefresh()
     end
@@ -622,12 +651,12 @@ function Journal:InstallJournalHooks()
             if tracker.GetBlock and tracker.GetExistingBlock then
                 hooksecurefunc(tracker, "GetBlock", ReserveTrackerLogoSpace)
             end
-            hooksecurefunc(tracker, "EndLayout", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:625:callback#47", --[[/APR_DIAG]]function() self:QueueRefresh() end--[[APR_DIAG]])--[[/APR_DIAG]])
-            hooksecurefunc(tracker, "OnFreeBlock", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:626:callback#48", --[[/APR_DIAG]]function(_, block)
+            hooksecurefunc(tracker, "EndLayout", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:654:callback#48", --[[/APR_DIAG]]function() self:QueueRefresh() end--[[APR_DIAG]])--[[/APR_DIAG]])
+            hooksecurefunc(tracker, "OnFreeBlock", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:655:callback#49", --[[/APR_DIAG]]function(_, block)
                 local logo = self.trackerLogos[block]
                 if logo then logo:Hide() end
             end--[[APR_DIAG]])--[[/APR_DIAG]])
-            tracker:HookScript("OnShow", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:630:callback#49", --[[/APR_DIAG]]function() self:QueueRefresh() end--[[APR_DIAG]])--[[/APR_DIAG]])
+            tracker:HookScript("OnShow", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:659:callback#50", --[[/APR_DIAG]]function() self:QueueRefresh() end--[[APR_DIAG]])--[[/APR_DIAG]])
             self:QueueRefresh()
         end
     end
@@ -635,13 +664,13 @@ function Journal:InstallJournalHooks()
         local tracker, pool = APR.QuestTracker:GetPooledQuestTracker()
         if tracker then
             self.trackerLinePool = pool
-            hooksecurefunc(tracker, "UpdateFormatting", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:638:callback#50", --[[/APR_DIAG]]function() self:QueueRefresh() end--[[APR_DIAG]])--[[/APR_DIAG]])
+            hooksecurefunc(tracker, "UpdateFormatting", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:667:callback#51", --[[/APR_DIAG]]function() self:QueueRefresh() end--[[APR_DIAG]])--[[/APR_DIAG]])
             self:QueueRefresh()
         end
     end
     return self.rowHook and nativeDetails
         and self.trackers[QuestObjectiveTracker] and self.trackers[CampaignQuestObjectiveTracker]
-end--[[APR_DIAG]]; Journal.InstallJournalHooks = APRTrace("APR-Core/features/questing/QuestJournal.lua:598:Journal:InstallJournalHooks#44", Journal.InstallJournalHooks)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Journal.InstallJournalHooks = APRTrace("APR-Core/features/questing/QuestJournal.lua:627:Journal:InstallJournalHooks#45", Journal.InstallJournalHooks)--[[/APR_DIAG]]
 
 function Journal:Initialize()
     if self.events then return end
@@ -655,7 +684,7 @@ function Journal:Initialize()
     self.receipts = {}
     local events = CreateFrame("Frame")
     self.events = events
-    events:SetScript("OnEvent", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:658:callback#52", --[[/APR_DIAG]]function(frame, event, questID, ...)
+    events:SetScript("OnEvent", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:687:callback#53", --[[/APR_DIAG]]function(frame, event, questID, ...)
         if event == "QUEST_ACCEPTED" then
             self:RecordAcceptance(questID)
         elseif event == "QUEST_REMOVED" or event == "QUEST_TURNED_IN" then
@@ -691,30 +720,30 @@ function Journal:Initialize()
     end
     if not self:InstallJournalHooks() then events:RegisterEvent("ADDON_LOADED") end
     if AcceptQuest then
-        hooksecurefunc("AcceptQuest", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:694:callback#53", --[[/APR_DIAG]]function()
+        hooksecurefunc("AcceptQuest", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:723:callback#54", --[[/APR_DIAG]]function()
             local id = GetQuestID and GetQuestID()
             self:ObserveNativeAction(IsQuestID(id) and id or self.offerID)
         end--[[APR_DIAG]])--[[/APR_DIAG]])
     end
     if AcknowledgeAutoAcceptQuest then
-        hooksecurefunc("AcknowledgeAutoAcceptQuest", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:700:callback#54", --[[/APR_DIAG]]function() self:ObserveNativeAction(GetQuestID and GetQuestID()) end--[[APR_DIAG]])--[[/APR_DIAG]])
+        hooksecurefunc("AcknowledgeAutoAcceptQuest", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:729:callback#55", --[[/APR_DIAG]]function() self:ObserveNativeAction(GetQuestID and GetQuestID()) end--[[APR_DIAG]])--[[/APR_DIAG]])
     end
     if C_GossipInfo and C_GossipInfo.SelectAvailableQuest then
-        hooksecurefunc(C_GossipInfo, "SelectAvailableQuest", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:703:callback#55", --[[/APR_DIAG]]function(id) self:ObserveNativeAction(id) end--[[APR_DIAG]])--[[/APR_DIAG]])
+        hooksecurefunc(C_GossipInfo, "SelectAvailableQuest", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:732:callback#56", --[[/APR_DIAG]]function(id) self:ObserveNativeAction(id) end--[[APR_DIAG]])--[[/APR_DIAG]])
     end
     if SelectAvailableQuest then
-        hooksecurefunc("SelectAvailableQuest", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:706:callback#56", --[[/APR_DIAG]]function(index)
+        hooksecurefunc("SelectAvailableQuest", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:735:callback#57", --[[/APR_DIAG]]function(index)
             if not self.issuing and next(self.requests) and APRSecret:CanAccessValue(index) then
                 self:ObserveNativeAction(GetAvailableQuestInfo and select(5, GetAvailableQuestInfo(index)))
             end
         end--[[APR_DIAG]])--[[/APR_DIAG]])
     end
     if ConfirmAcceptQuest then
-        hooksecurefunc("ConfirmAcceptQuest", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:713:callback#57", --[[/APR_DIAG]]function()
+        hooksecurefunc("ConfirmAcceptQuest", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:742:callback#58", --[[/APR_DIAG]]function()
             if IsQuestID(self.confirmID) then self:ObserveNativeAction(self.confirmID) end
             self.confirmID = nil
         end--[[APR_DIAG]])--[[/APR_DIAG]])
     end
-    APR:RegisterMessage("APR_Route_Catalog_Update", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:718:callback#58", --[[/APR_DIAG]]function() self:QueueRefresh() end--[[APR_DIAG]])--[[/APR_DIAG]])
-    APR:RegisterMessage("APR_Custom_Path_Update", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:719:callback#59", --[[/APR_DIAG]]function() self:QueueRefresh() end--[[APR_DIAG]])--[[/APR_DIAG]])
-end--[[APR_DIAG]]; Journal.Initialize = APRTrace("APR-Core/features/questing/QuestJournal.lua:646:Journal:Initialize#51", Journal.Initialize)--[[/APR_DIAG]]
+    APR:RegisterMessage("APR_Route_Catalog_Update", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:747:callback#59", --[[/APR_DIAG]]function() self:QueueRefresh() end--[[APR_DIAG]])--[[/APR_DIAG]])
+    APR:RegisterMessage("APR_Custom_Path_Update", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:748:callback#60", --[[/APR_DIAG]]function() self:QueueRefresh() end--[[APR_DIAG]])--[[/APR_DIAG]])
+end--[[APR_DIAG]]; Journal.Initialize = APRTrace("APR-Core/features/questing/QuestJournal.lua:675:Journal:Initialize#52", Journal.Initialize)--[[/APR_DIAG]]

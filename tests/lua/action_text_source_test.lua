@@ -171,6 +171,20 @@ local function renderCurrent(value)
     return text(step:GetActionTextLines())
 end
 APR.ActiveQuests[10] = nil
+do
+    local oldStatus = APR.IsSelfFoundCharacter
+    local active
+    function APR:IsSelfFoundCharacter() return active end
+    local mixed = { PickUp = { 10 }, Note = "Market", SelfFoundNote = { "Gather", "Craft" } }
+    assert(renderCurrent(mixed) == "Market\nPICK_UP_Q\nQuest 10")
+    active = true
+    assert(renderCurrent(mixed) == "Gather\nCraft\nPICK_UP_Q\nQuest 10")
+    mixed.SelfFoundNote = false
+    assert(renderCurrent(mixed) == "PICK_UP_Q\nQuest 10", "Suppressing advice keeps the quest visible")
+    active = false
+    assert(renderCurrent(mixed) == "Market\nPICK_UP_Q\nQuest 10")
+    APR.IsSelfFoundCharacter = oldStatus
+end
 assert(
     renderCurrent({
         PickUp = { 10 },
@@ -221,6 +235,23 @@ end }
 assert(APR:HasAnyMainStepOption(goal), "Skill goals must count as primary actions")
 assert(renderCurrent(goal) == "Métier inventé (8/10)" and advances == 0)
 assert(APR:GetStepString(goal) == "Métier inventé (8/10)")
+do
+    local oldStatus, oldCategories = APR.IsSelfFoundCharacter, APR.CATEGORIES
+    local guide = APR.RouteQuestStepList[APR.ActiveRoute]
+    APR.CATEGORIES, APR.EXPANSIONS.Forever = { Professions = "crafting" }, "test"
+    guide.category, guide.expansion = "crafting", "test"
+    ERR_PLAYER_IS_SELF_FOUND_CANNOT_USE_AUCTION_HOUSE = "No auctions"
+    function APR:IsSelfFoundCharacter() return true end
+    goal.Note = "Harvest in the hills"
+    assert(renderCurrent(goal) == "Harvest in the hills\nNo auctions\nMétier inventé (8/10)")
+    goal.SelfFoundNote = "Gather locally"
+    assert(renderCurrent(goal) == "Gather locally\nMétier inventé (8/10)")
+    goal.SelfFoundNote, guide.category = nil, "other"
+    assert(renderCurrent(goal) == "Harvest in the hills\nMétier inventé (8/10)")
+    goal.Note, guide.category, guide.expansion = nil, nil, nil
+    APR.IsSelfFoundCharacter, APR.CATEGORIES, APR.EXPANSIONS.Forever = oldStatus, oldCategories, nil
+    ERR_PLAYER_IS_SELF_FOUND_CANNOT_USE_AUCTION_HOUSE = nil
+end
 rank = 9
 assert(renderCurrent(goal) == "Métier inventé (9/10)" and advances == 0)
 rank = nil

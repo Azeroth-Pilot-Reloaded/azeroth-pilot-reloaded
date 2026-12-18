@@ -328,8 +328,8 @@ are rebound to the current content.
 `skill_api_test.lua` verifies structured `C_SkillInfo` results and prefers modern
 APIs even when legacy globals exist. `navigation_catalog_profiles_test.lua` also loads Forever
 with Retail's project ID and checks its pre-Cataclysm transport connections.
-`secret_compatibility_test.lua` rejects opaque aura payloads and NPC/cast values;
-its sentinels cannot reproduce the client's native secret-value or taint rules.
+`secret_compatibility_test.lua` rejects opaque aura payloads, unit names and NPC/cast
+values. Its sentinels cannot reproduce the client's native secret-value or taint rules.
 
 When adding an engine option, update `route_schema.py` and its positive/negative
 examples. Route-level conditions only admit fields evaluated by `RouteManager`;
@@ -672,6 +672,26 @@ including inherited scaling, stricter caller bounds, small or unavailable displa
 oversized restored frames, reopening and deferred updates after combat. Native
 size notifications also cover height/width changes after initialization, synchronous
 callback reentrancy, external window decorations and off-screen anchor recovery.
+
+### Forever 1.60.1 / 1.60.2 and Retail 12.1.7 / 12.2.0
+
+`client_compatibility_test.lua` checks the interface used for update alerts with
+shared and packaged TOCs. `reward_profiles_test.lua` exercises both sides of each
+level cap. On each client, reload with a leveling character and verify that the
+addon reports the correct client and offers a score for a supported build.
+
+In combat, hover a quest item link, leave it and hover again after combat.
+Check for blocked actions and confirm that ordinary tooltips still open.
+Check the tracker header and a settings confirmation after restrictions lift.
+Try a cooldown-dependent step and a rotating minimap while position or timing
+data is unavailable. Neither should consume a hidden value as a number.
+
+Test a party update, a shared channel and a direct whisper separately.
+When a channel is unavailable, confirm that no visible chat message replaces it.
+On a controller, test the menu binding, a modifier and reopening after combat.
+The [Forever PTR changes](https://warcraft.wiki.gg/wiki/Patch_1.60.2/API_changes)
+and [Retail PTR changes](https://warcraft.wiki.gg/wiki/Patch_12.2.0/API_changes)
+may evolve before release.
 
 ## Pull requests
 

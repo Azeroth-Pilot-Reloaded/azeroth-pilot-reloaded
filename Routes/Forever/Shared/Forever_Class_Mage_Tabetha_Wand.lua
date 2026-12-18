@@ -195,6 +195,7 @@ APR.RouteQuestStepList["Forever-Class-Mage-Tabetha-Wand-Preparation"] = {
         {
             LootItems = { { itemID = 1529, quantity = 1, questID = 1948, includeBank = false } },
             Note = { "OBTAIN_QUEST_JADE" },
+            SelfFoundNote = { "MINING", "LOOT" },
             AllOf = { { IsQuestOnQuest = 1948 }, { Not = { IsQuestReadyForTurnIn = 1948 } } },
             AnyOf = {
                 { Faction = "Alliance", Race = { "Gnome", "Human", "Skyborne" } },

@@ -14,6 +14,7 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
         min = 55,
     },
     autoStartOnMap = false,
+    nextRoute = { { route = "Forever-Raids-onyxias-lair", conditions = { MinLevel = 60, IsQuestCompleted = 6602 } } },
     steps = { {
             PickUp = { 98325 },
             Coord = {
@@ -24,8 +25,9 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
             RaidIcon = { {
                     npcID = 9077,
                 } },
-            IsOneOfQuestsUncompleted = { 98325, 4903 },
+            AllOf = { { IsQuestUncompleted = 98325 } },
             IsQuestNotOnQuest = 98325,
+            IsQuestUncompleted = 4903,
             ItemCount = {
                 itemID = 12563,
                 operator = "==",
@@ -44,8 +46,8 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
             RaidIcon = { {
                     npcID = 9077,
                 } },
-            IsOneOfQuestsUncompleted = { 98325, 4903 },
             IsQuestOnQuest = 98325,
+            IsQuestUncompleted = 4903,
             ItemCount = {
                 itemID = 12563,
                 operator = "==",
@@ -80,20 +82,24 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
             NoArrow = true,
             InstanceQuest = true,
             Faction = "Horde",
+            IsQuestNotOnQuest = 4903,
             IsQuestUncompleted = 4903,
             ItemCount = {
                 itemID = 12563,
                 count = 1,
+                includeBank = false,
             },
             _index = 4,
         }, {
             EnterInstance = {
                 dungeonKey = "INSTANCE_229",
             },
-            NoArrow = true,
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1428, 33.2, 24.9),
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4903,
+            Not = { IsQuestReadyForTurnIn = 4903 },
+            Zone = 1428,
             _index = 5,
         }, {
             Qpart = {
@@ -101,6 +107,7 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
             },
             Note = { "FOREVER_RAID_NATIVE_QUEST" },
             NoArrow = true,
+            Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4903,
             _index = 6,
@@ -170,10 +177,12 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
             EnterInstance = {
                 dungeonKey = "INSTANCE_229",
             },
-            NoArrow = true,
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1428, 33.2, 24.9),
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 4974,
+            Not = { IsQuestReadyForTurnIn = 4974 },
+            Zone = 1428,
             _index = 13,
         }, {
             Qpart = {
@@ -181,7 +190,9 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
             },
             Note = { "FOREVER_RAID_NATIVE_QUEST" },
             NoArrow = true,
+            Dungeon = "INSTANCE_229",
             InstanceQuest = true,
+            RaidIcon = 10429,
             IsQuestOnQuest = 4974,
             _index = 14,
         }, {
@@ -253,6 +264,7 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
                 y = 392.1,
             },
             InstanceQuest = true,
+            RaidIcon = 10182,
             IsQuestOnQuest = 6567,
             Zone = 1443,
             _index = 21,
@@ -263,6 +275,7 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
                 y = 392.1,
             },
             InstanceQuest = true,
+            RaidIcon = 10182,
             Faction = "Horde",
             IsOneOfQuestsCompleted = { 6567 },
             IsQuestUncompleted = 6568,
@@ -294,10 +307,12 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
             EnterInstance = {
                 dungeonKey = "INSTANCE_229",
             },
-            NoArrow = true,
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1428, 33.2, 24.9),
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 6569,
+            Not = { IsQuestReadyForTurnIn = 6569 },
+            Zone = 1428,
             _index = 25,
         }, {
             Qpart = {
@@ -305,6 +320,7 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
             },
             Note = { "FOREVER_RAID_NATIVE_QUEST" },
             NoArrow = true,
+            Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 6569,
             _index = 26,
@@ -346,10 +362,7 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
                 y = -5102.8,
             },
             InstanceQuest = true,
-            AnyOf = {
-                { IsQuestOnQuest = 6570 },
-                { IsQuestCompleted = 6570, IsQuestNotOnQuest = 6582, IsQuestUncompleted = 6582 },
-            },
+            AnyOf = { { IsQuestOnQuest = 6570 }, { IsQuestCompleted = 6570, IsQuestNotOnQuest = 6582, IsQuestUncompleted = 6582 }, { IsQuestCompleted = 6570, IsQuestNotOnQuest = 6583, IsQuestUncompleted = 6583 }, { IsQuestCompleted = 6570, IsQuestNotOnQuest = 6584, IsQuestUncompleted = 6584 } },
             DontHaveAura = 19937,
             ItemCount = { itemID = 16787, count = 1, operator = ">=" },
             Zone = 1445,
@@ -361,6 +374,7 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
                 y = -5102.8,
             },
             InstanceQuest = true,
+            RaidIcon = 10321,
             IsQuestOnQuest = 6570,
             Zone = 1445,
             _index = 31,
@@ -371,45 +385,12 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
                 y = -5102.8,
             },
             InstanceQuest = true,
+            RaidIcon = 10321,
             Faction = "Horde",
             IsOneOfQuestsCompleted = { 6570 },
             IsQuestUncompleted = 6582,
             Zone = 1445,
             _index = 32,
-        }, {
-            Qpart = {
-                [6582] = { 1 },
-            },
-            Note = { "FOREVER_RAID_NATIVE_QUEST" },
-            NoArrow = true,
-            InstanceQuest = true,
-            IsQuestOnQuest = 6582,
-            _index = 33,
-        }, {
-            UseItem = { itemID = 16787, itemSpellID = 19937 },
-            Coord = {
-                x = -3951.8,
-                y = -5102.8,
-            },
-            InstanceQuest = true,
-            AnyOf = {
-                { IsQuestOnQuest = 6582 },
-                { IsQuestCompleted = 6582, IsQuestNotOnQuest = 6583, IsQuestUncompleted = 6583 },
-            },
-            DontHaveAura = 19937,
-            ItemCount = { itemID = 16787, count = 1, operator = ">=" },
-            Zone = 1445,
-            _index = 34,
-        }, {
-            Done = { 6582 },
-            Coord = {
-                x = -3951.8,
-                y = -5102.8,
-            },
-            InstanceQuest = true,
-            IsQuestOnQuest = 6582,
-            Zone = 1445,
-            _index = 35,
         }, {
             PickUp = { 6583 },
             Coord = {
@@ -417,19 +398,60 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
                 y = -5102.8,
             },
             InstanceQuest = true,
+            RaidIcon = 10321,
             Faction = "Horde",
             IsOneOfQuestsCompleted = { 6570 },
             IsQuestUncompleted = 6583,
             Zone = 1445,
-            _index = 36,
+            _index = 33,
+        }, {
+            PickUp = { 6584 },
+            Coord = {
+                x = -3951.8,
+                y = -5102.8,
+            },
+            InstanceQuest = true,
+            RaidIcon = 10321,
+            Faction = "Horde",
+            IsOneOfQuestsCompleted = { 6570 },
+            IsQuestUncompleted = 6584,
+            Zone = 1445,
+            _index = 34,
+        }, {
+            Qpart = {
+                [6582] = { 1 },
+            },
+            Note = { "FOREVER_RAID_NATIVE_QUEST" },
+            Coord = { x = -4059, y = 5888 },
+            Range = 60,
+            InstanceQuest = true,
+            RaidIcon = 10664,
+            IsQuestOnQuest = 6582,
+            Zone = 1452,
+            _index = 35,
         }, {
             Qpart = {
                 [6583] = { 1 },
             },
             Note = { "FOREVER_RAID_NATIVE_QUEST" },
-            NoArrow = true,
+            Coord = { x = -3966, y = -10639.5 },
+            Range = 60,
             InstanceQuest = true,
+            RaidIcon = 12900,
             IsQuestOnQuest = 6583,
+            Zone = 1435,
+            _index = 36,
+        }, {
+            Qpart = {
+                [6584] = { 1 },
+            },
+            Note = { "FOREVER_RAID_NATIVE_QUEST" },
+            Coord = { x = -4646, y = -8105.5 },
+            Range = 60,
+            InstanceQuest = true,
+            RaidIcon = 8197,
+            IsQuestOnQuest = 6584,
+            Zone = 1446,
             _index = 37,
         }, {
             UseItem = { itemID = 16787, itemSpellID = 19937 },
@@ -438,14 +460,22 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
                 y = -5102.8,
             },
             InstanceQuest = true,
-            AnyOf = {
-                { IsQuestOnQuest = 6583 },
-                { IsQuestCompleted = 6583, IsQuestNotOnQuest = 6584, IsQuestUncompleted = 6584 },
-            },
+            AnyOf = { { IsQuestOnQuest = 6582 }, { IsQuestOnQuest = 6583 }, { IsQuestOnQuest = 6584 }, { IsQuestsCompleted = { 6582, 6583, 6584 }, IsQuestNotOnQuest = 6585, IsQuestUncompleted = 6585 } },
             DontHaveAura = 19937,
             ItemCount = { itemID = 16787, count = 1, operator = ">=" },
             Zone = 1445,
             _index = 38,
+        }, {
+            Done = { 6582 },
+            Coord = {
+                x = -3951.8,
+                y = -5102.8,
+            },
+            InstanceQuest = true,
+            RaidIcon = 10321,
+            IsQuestOnQuest = 6582,
+            Zone = 1445,
+            _index = 39,
         }, {
             Done = { 6583 },
             Coord = {
@@ -453,45 +483,10 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
                 y = -5102.8,
             },
             InstanceQuest = true,
+            RaidIcon = 10321,
             IsQuestOnQuest = 6583,
             Zone = 1445,
-            _index = 39,
-        }, {
-            PickUp = { 6584 },
-            Coord = {
-                x = -3951.8,
-                y = -5102.8,
-            },
-            InstanceQuest = true,
-            Faction = "Horde",
-            IsOneOfQuestsCompleted = { 6570 },
-            IsQuestUncompleted = 6584,
-            Zone = 1445,
             _index = 40,
-        }, {
-            Qpart = {
-                [6584] = { 1 },
-            },
-            Note = { "FOREVER_RAID_NATIVE_QUEST" },
-            NoArrow = true,
-            InstanceQuest = true,
-            IsQuestOnQuest = 6584,
-            _index = 41,
-        }, {
-            UseItem = { itemID = 16787, itemSpellID = 19937 },
-            Coord = {
-                x = -3951.8,
-                y = -5102.8,
-            },
-            InstanceQuest = true,
-            AnyOf = {
-                { IsQuestOnQuest = 6584 },
-                { IsQuestCompleted = 6584, IsQuestNotOnQuest = 6585, IsQuestUncompleted = 6585 },
-            },
-            DontHaveAura = 19937,
-            ItemCount = { itemID = 16787, count = 1, operator = ">=" },
-            Zone = 1445,
-            _index = 42,
         }, {
             Done = { 6584 },
             Coord = {
@@ -499,9 +494,10 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
                 y = -5102.8,
             },
             InstanceQuest = true,
+            RaidIcon = 10321,
             IsQuestOnQuest = 6584,
             Zone = 1445,
-            _index = 43,
+            _index = 41,
         }, {
             PickUp = { 6585 },
             Coord = {
@@ -509,20 +505,24 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
                 y = -5102.8,
             },
             InstanceQuest = true,
+            RaidIcon = 10321,
             Faction = "Horde",
             IsQuestUncompleted = 6585,
             IsQuestsCompleted = { 6582, 6583, 6584 },
             Zone = 1445,
-            _index = 44,
+            _index = 42,
         }, {
             Qpart = {
                 [6585] = { 1 },
             },
             Note = { "FOREVER_RAID_NATIVE_QUEST" },
-            NoArrow = true,
+            Coord = { x = -3773, y = -3477.5 },
+            Range = 60,
             InstanceQuest = true,
+            RaidIcon = 12899,
             IsQuestOnQuest = 6585,
-            _index = 45,
+            Zone = 1437,
+            _index = 43,
         }, {
             UseItem = { itemID = 16787, itemSpellID = 19937 },
             Coord = {
@@ -537,7 +537,7 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
             DontHaveAura = 19937,
             ItemCount = { itemID = 16787, count = 1, operator = ">=" },
             Zone = 1445,
-            _index = 46,
+            _index = 44,
         }, {
             Done = { 6585 },
             Coord = {
@@ -545,9 +545,10 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
                 y = -5102.8,
             },
             InstanceQuest = true,
+            RaidIcon = 10321,
             IsQuestOnQuest = 6585,
             Zone = 1445,
-            _index = 47,
+            _index = 45,
         }, {
             PickUp = { 6601 },
             Coord = {
@@ -555,11 +556,12 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
                 y = -5102.8,
             },
             InstanceQuest = true,
+            RaidIcon = 10321,
             Faction = "Horde",
             IsOneOfQuestsCompleted = { 6585 },
             IsQuestUncompleted = 6601,
             Zone = 1445,
-            _index = 48,
+            _index = 46,
         }, {
             Done = { 6601 },
             Coord = {
@@ -567,9 +569,10 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
                 y = 392.1,
             },
             InstanceQuest = true,
+            RaidIcon = 10182,
             IsQuestOnQuest = 6601,
             Zone = 1443,
-            _index = 49,
+            _index = 47,
         }, {
             PickUp = { 6602 },
             Coord = {
@@ -577,29 +580,34 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
                 y = 392.1,
             },
             InstanceQuest = true,
+            RaidIcon = 10182,
             Faction = "Horde",
             IsOneOfQuestsCompleted = { 6601 },
             IsQuestUncompleted = 6602,
             Zone = 1443,
-            _index = 50,
+            _index = 48,
         }, {
             EnterInstance = {
                 dungeonKey = "INSTANCE_229",
             },
-            NoArrow = true,
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1428, 33.2, 24.9),
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 6602,
-            _index = 51,
+            Not = { IsQuestReadyForTurnIn = 6602 },
+            Zone = 1428,
+            _index = 49,
         }, {
             Qpart = {
                 [6602] = { 1 },
             },
             Note = { "FOREVER_RAID_NATIVE_QUEST" },
             NoArrow = true,
+            Dungeon = "INSTANCE_229",
             InstanceQuest = true,
+            RaidIcon = 10363,
             IsQuestOnQuest = 6602,
-            _index = 52,
+            _index = 50,
         }, {
             LeaveInstance = {
                 dungeonKey = "INSTANCE_229",
@@ -608,7 +616,7 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
             Dungeon = "INSTANCE_229",
             InstanceQuest = true,
             IsQuestOnQuest = 6602,
-            _index = 53,
+            _index = 51,
         }, {
             Done = { 6602 },
             Coord = {
@@ -616,11 +624,12 @@ APR.RouteQuestStepList["Forever-Raids-onyxias-lair-drakefire-h"] = {
                 y = 392.1,
             },
             InstanceQuest = true,
+            RaidIcon = 10182,
             IsQuestOnQuest = 6602,
             Zone = 1443,
-            _index = 54,
+            _index = 52,
         }, {
             RouteCompleted = true,
-            _index = 55,
+            _index = 53,
         } },
 }

@@ -154,7 +154,7 @@ end--[[APR_DIAG]]
 MeasureRow = APRTrace("APR-Core/ui/route/FillersFrame.lua:101:MeasureRow#10", MeasureRow)--[[/APR_DIAG]]
 
 local function ShowQuestTooltip(container)
-    GameTooltip:SetOwner(container, "ANCHOR_BOTTOM")
+    if not APR:BeginGameTooltip(container, "ANCHOR_BOTTOM") then return end
     APR:AddQuestTooltipDetails(GameTooltip, container.questID, {
         objectiveIndex = container.objectiveIndex,
         objectiveText = container.objectiveText,
@@ -165,7 +165,7 @@ local function ShowQuestTooltip(container)
 end--[[APR_DIAG]]
 ShowQuestTooltip = APRTrace("APR-Core/ui/route/FillersFrame.lua:114:ShowQuestTooltip#11", ShowQuestTooltip)--[[/APR_DIAG]]
 
-local function HideTooltip() GameTooltip:Hide() end--[[APR_DIAG]]
+local function HideTooltip() APR:HideGameTooltip() end--[[APR_DIAG]]
 HideTooltip = APRTrace("APR-Core/ui/route/FillersFrame.lua:125:HideTooltip#12", HideTooltip)--[[/APR_DIAG]]
 
 function APR.fillersFrame:SetContentWidth(width)

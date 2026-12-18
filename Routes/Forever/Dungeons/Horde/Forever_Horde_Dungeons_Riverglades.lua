@@ -1,5 +1,13 @@
 local L = LibStub("AceLocale-3.0"):GetLocale("APR")
 
+-- Uldaman remains available separately. Only resume a run already in progress.
+local uldaman = {
+    { IsQuestOnQuest = 2342 },
+    { IsQuestOnQuest = 2202 },
+    { IsQuestOnQuest = 709 },
+    { IsQuestOnQuest = 2278 },
+}
+
 APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
     label = L["FOREVER_RIVERGLADES_DUNGEON_ROUTE"],
     levelRange = { min = 40, max = 42 },
@@ -11,6 +19,63 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
     nextRoute = { "Forever-Horde-Stranglethorn-Vale-Second-Visit" },
     prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 16.5 } },
     steps = {
+        {
+            UseFlightPath = 95143,
+            NodeID = 56,
+            Coord = { x = 146.93, y = -12415.22 },
+            ZoneStepTrigger = { mapID = 1435 },
+            OnlyInZones = { 1434 },
+            Zone = 1434,
+        },
+        {
+            Waypoint = 95143,
+            Coord = { x = -3769.9, y = -9767.5 },
+            Range = 50,
+            OnlyInZones = { 1435 },
+            Zone = 1435,
+        },
+        {
+            Waypoint = 95143,
+            Coord = { x = -3761.4, y = -9611.9 },
+            Range = 50,
+            OnlyInZones = { 1435 },
+            Zone = 1415,
+        },
+        {
+            Waypoint = 95143,
+            Coord = { x = -3722, y = -9436.3 },
+            Range = 50,
+            OnlyInZones = { 1435, 1433 },
+            Zone = 1433,
+        },
+        {
+            Waypoint = 95143,
+            Coord = { x = -3592.7, y = -9360.3 },
+            Range = 50,
+            OnlyInZones = { 1435, 1433 },
+            Zone = 1433,
+        },
+        {
+            Waypoint = 95143,
+            Coord = { x = -3504.4, y = -8997.8 },
+            Range = 50,
+            OnlyInZones = { 1435, 1433 },
+            Zone = 1433,
+        },
+        {
+            Waypoint = 95143,
+            Coord = { x = -3133, y = -8874.9 },
+            Range = 50,
+            OnlyInZones = { 1435, 1433 },
+            Zone = 1433,
+        },
+        {
+            Waypoint = 95143,
+            Coord = { x = -3153.4, y = -8499.8 },
+            Range = 50,
+            OnlyInZones = { 1433 },
+            Zone = 2548,
+        },
         {
             Waypoint = 95143,
             Coord = { x = -3413.1, y = -7221.3 },
@@ -72,6 +137,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
                     Race = "Skyborne",
                 },
             },
+            OnlyInZones = { 1418 },
             Zone = 1418,
             _index = 1,
         },
@@ -136,6 +202,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
                     Race = "Skyborne",
                 },
             },
+            OnlyInZones = { 1418 },
             Zone = 1418,
             _index = 2,
         },
@@ -200,6 +267,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
                     Race = "Skyborne",
                 },
             },
+            OnlyInZones = { 1418 },
             Zone = 2548,
             _index = 3,
         },
@@ -309,6 +377,21 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
             RaidIcon = 263367,
             Zone = 2548,
             _index = 17,
+        },
+        {
+            PickUp = { 95982 },
+            Coord = { x = -5577.1, y = -8168.9 },
+            RaidIcon = { { npcID = 260540, questID = 95982 } },
+            ItemCount = { itemID = 274971, count = 10, includeBank = false },
+            Zone = 2548,
+        },
+        {
+            Done = { 95982 },
+            Coord = { x = -5577.1, y = -8168.9 },
+            RaidIcon = { { npcID = 260540, questID = 95982 } },
+            IsQuestOnQuest = 95982,
+            IsQuestReadyForTurnIn = 95982,
+            Zone = 2548,
         },
         {
             PickUp = { 95062 },
@@ -1417,12 +1500,12 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades"] = {
 }
 APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
     label = L["FOREVER_RIVERGLADES_DUNGEON_RETURN_ROUTE"],
-    levelRange = { min = 43, max = 44 },
+    levelRange = { min = 44, max = 45 },
     expansion = APR.EXPANSIONS.Forever,
     gameVersion = APR.GAME_VERSIONS.Forever,
     category = APR.CATEGORIES.Dungeons,
     mapID = 2548,
-    conditions = { MinLevel = 43, Faction = "Horde" },
+    conditions = { MinLevel = 44, Faction = "Horde" },
     nextRoute = { "Forever-Horde-Feralas-First-Visit" },
     prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 20.5 } },
     steps = {
@@ -1441,6 +1524,20 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             RaidIcon = 259961,
             Zone = 2548,
             _index = 2,
+        },
+        {
+            Done = { 94895 },
+            Coord = { x = -5631, y = -8177 },
+            RaidIcon = { { npcID = 255897, questID = 94895 } },
+            IsQuestOnQuest = 94895,
+            Zone = 2548,
+        },
+        {
+            Done = { 95144 },
+            Coord = { x = -5631, y = -8177 },
+            RaidIcon = { { npcID = 255897, questID = 95144 } },
+            IsQuestOnQuest = 95144,
+            Zone = 2548,
         },
         {
             Done = { 93976 },
@@ -2116,12 +2213,14 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
         {
             Qpart = { [94974] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_KEY_MATERIALS_AUCTION_HOUSE" },
+            SelfFoundNote = { "FOREVER_RIVERGLADES_KEY_MATERIALS_PREPARATION" },
             IsQuestOnQuest = 94974,
             _index = 78,
         },
         {
             Qpart = { [94974] = { 2 } },
             Note = { "FOREVER_RIVERGLADES_KEY_MATERIALS_AUCTION_HOUSE" },
+            SelfFoundNote = { "FOREVER_RIVERGLADES_KEY_MATERIALS_PREPARATION" },
             IsQuestOnQuest = 94974,
             _index = 79,
         },
@@ -2443,6 +2542,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
         },
         {
             Note = { "FOREVER_DUNGEON_ULDAMAN_FIND_GROUP" },
+            AnyOf = uldaman,
             _index = 117,
         },
         {
@@ -2450,12 +2550,15 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             NodeID = 21,
             Coord = { x = -4782.7, y = -7925.4 },
             RaidIcon = 255993,
+            AnyOf = uldaman,
+            OnlyInZones = { 2548 },
             Zone = 2548,
             _index = 118,
         },
         {
             PickUp = { 2202 },
             Coord = { x = -2139.36, y = -6653.25 },
+            AnyOf = uldaman,
             IsQuestCompleted = 2258,
             Zone = 1418,
             _index = 119,
@@ -2463,13 +2566,17 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
         {
             Qpart = { [78830] = { 1 } },
             Note = { "FOREVER_RIVERGLADES_LARGE_NEST_USE", "FOREVER_RIVERGLADES_GHARRIK_QUILL_LOOT" },
+            Coord = { x = -2635.7, y = -7012.8 },
             Range = 30,
             IsQuestOnQuest = 78830,
+            OnlyInZones = { 1418 },
+            Zone = 1418,
             _index = 120,
         },
         {
             PickUp = { 709 },
             Coord = { x = -3357.24, y = -7164.51 },
+            AnyOf = uldaman,
             Zone = 1418,
             _index = 121,
         },
@@ -2477,6 +2584,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             Waypoint = 2278,
             Coord = { x = -3180.43, y = -6090.06 },
             Range = 5,
+            AnyOf = uldaman,
             Zone = 1415,
             _index = 122,
         },
@@ -2503,6 +2611,8 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_70",
             InstanceQuest = true,
+            AnyOf = uldaman,
+            IsQuestUncompleted = 2278,
             _index = 125,
         },
         {
@@ -2511,6 +2621,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_70",
             InstanceQuest = true,
+            AnyOf = uldaman,
             _index = 126,
         },
         {
@@ -2519,6 +2630,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             Dungeon = "INSTANCE_70",
             InstanceQuest = true,
             -- GossipOptionIDs = {}, -- TODO: verify option IDs for skipgossip
+            AnyOf = uldaman,
             _index = 127,
         },
         {
@@ -2527,6 +2639,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_70",
             InstanceQuest = true,
+            AnyOf = uldaman,
             _index = 128,
         },
         {
@@ -2535,6 +2648,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_70",
             InstanceQuest = true,
+            AnyOf = uldaman,
             _index = 129,
         },
         {
@@ -2542,6 +2656,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_70",
             InstanceQuest = true,
+            AnyOf = uldaman,
             _index = 130,
         },
         {
@@ -2557,6 +2672,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             PickUp = { 728 },
             Coord = { x = -3357.24, y = -7164.51 },
             IsQuestCompleted = 709,
+            OnlyInZones = { 1418 },
             Zone = 1418,
             _index = 132,
         },
@@ -2570,17 +2686,10 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             _index = 133,
         },
         {
-            LeaveQuests = { 2202 },
-            _index = 134,
-        },
-        {
-            LeaveQuests = { 709 },
-            _index = 135,
-        },
-        {
             UseHS = 379,
             Note = { "FOREVER_TANARIS_GADGETZAN_HEARTH" },
             Button = { ["379"] = 6948 },
+            UseHSIfAvailable = true,
             AnyOf = {
                 { SkipInZones = { 1444, 1446 }, Race = "Orc" },
                 { SkipInZones = { 1444, 1446 }, Race = "Troll" },
@@ -2588,40 +2697,40 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
                 { SkipInZones = { 1444, 1446 }, Race = "Scourge" },
                 { SkipInZones = { 1444, 1446 }, Race = "Skyborne" },
             },
-            _index = 136,
+            _index = 134,
         },
         {
             Done = { 379, 1690 },
             Coord = { x = -3838.49, y = -7186.92 },
             IsQuestCompleted = 238,
             Zone = 1446,
-            _index = 137,
+            _index = 135,
         },
         {
             PickUp = { 1691 },
             Coord = { x = -3838.49, y = -7186.92 },
             IsQuestCompleted = 238,
             Zone = 1446,
-            _index = 138,
+            _index = 136,
         },
         {
             Done = { 1690 },
             Coord = { x = -3838.49, y = -7186.92 },
             Zone = 1446,
-            _index = 139,
+            _index = 137,
         },
         {
             PickUp = { 1691 },
             Coord = { x = -3838.49, y = -7186.92 },
             Zone = 1446,
-            _index = 140,
+            _index = 138,
         },
         {
             Done = { 1707 },
             Coord = { x = -3840.56, y = -7183.24 },
             ItemCount = { operator = ">=", count = 5, itemID = 8483 },
             Zone = 1446,
-            _index = 141,
+            _index = 139,
         },
         {
             SellItems = { junk = true, questID = 97534 },
@@ -2629,7 +2738,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             Coord = { x = -3850.22, y = -7168.06 },
             Class = { "ROGUE", "WARRIOR" },
             Zone = 1446,
-            _index = 142,
+            _index = 140,
         },
         {
             SellItems = { junk = true, questID = 97534 },
@@ -2637,7 +2746,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             Coord = { x = -3850.22, y = -7168.06 },
             Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "WARLOCK" },
             Zone = 1446,
-            _index = 143,
+            _index = 141,
         },
         {
             Done = { 97534 },
@@ -2647,7 +2756,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             IsQuestReadyForTurnIn = 97534,
             IsQuestUncompleted = 97534,
             Zone = 1446,
-            _index = 144,
+            _index = 142,
         },
         {
             BankWithdraw = { items = { 8524 } },
@@ -2661,7 +2770,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             Not = { ItemCount = { itemID = 8524, count = 1 } },
             SkipForLvl = 45,
             Zone = 1446,
-            _index = 145,
+            _index = 143,
         },
         {
             BankWithdraw = { items = { 8523 } },
@@ -2675,7 +2784,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             Not = { ItemCount = { itemID = 8523, count = 1 } },
             SkipForLvl = 45,
             Zone = 1446,
-            _index = 146,
+            _index = 144,
         },
         {
             Note = { "OPTIONAL_TIMED_SAMPLING_NEEDS_FIELD_TESTING_KIT" },
@@ -2686,7 +2795,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             ItemCount = { itemID = 8523, count = 1, operator = "<" },
             SkipForLvl = 45,
             Zone = 1446,
-            _index = 147,
+            _index = 145,
         },
         {
             PickUp = { 654 },
@@ -2696,7 +2805,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             IsQuestCompleted = 379,
             ItemCount = { itemID = 8524, count = 1, operator = ">=" },
             SkipForLvl = 45,
-            _index = 148,
+            _index = 146,
         },
         {
             Qpart = { [992] = { 1 } },
@@ -2705,7 +2814,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             Button = { ["992-1"] = 8584 },
             Hardcore = false,
             Zone = 1446,
-            _index = 149,
+            _index = 147,
         },
         {
             Qpart = { [654] = { 1, 2, 3 } },
@@ -2723,7 +2832,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             IsQuestOnQuest = 654,
             SkipForLvl = 45,
             Zone = 1446,
-            _index = 150,
+            _index = 148,
         },
         {
             Done = { 992 },
@@ -2733,7 +2842,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             IsQuestReadyForTurnIn = 992,
             IsQuestUncompleted = 992,
             Zone = 1446,
-            _index = 151,
+            _index = 149,
         },
         {
             PickUp = { 82 },
@@ -2741,7 +2850,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             Hardcore = false,
             IsQuestCompleted = 992,
             Zone = 1446,
-            _index = 152,
+            _index = 150,
         },
         {
             Done = { 654 },
@@ -2750,7 +2859,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             IsQuestOnQuest = 654,
             IsQuestReadyForTurnIn = 654,
             Zone = 1446,
-            _index = 153,
+            _index = 151,
         },
         {
             Qpart = { [1691] = { 1, 2, 3 } },
@@ -2758,7 +2867,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             Coord = { x = -4500.545, y = -7547.1 },
             Range = 30,
             Zone = 1446,
-            _index = 154,
+            _index = 152,
         },
         {
             Qpart = { [2781] = { 1 } },
@@ -2767,7 +2876,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             Coord = { x = -4479.5, y = -7511.22 },
             Range = 30,
             Zone = 1446,
-            _index = 155,
+            _index = 153,
         },
         {
             PickUp = { 3161 },
@@ -2783,7 +2892,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             },
             MinLevel = 43,
             Zone = 1446,
-            _index = 156,
+            _index = 154,
         },
         {
             Qpart = { [3161] = { 1 } },
@@ -2798,7 +2907,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             Class = "HUNTER",
             IsQuestOnQuest = 3161,
             Zone = 1446,
-            _index = 157,
+            _index = 155,
         },
         {
             Done = { 3161 },
@@ -2807,14 +2916,14 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             Class = "HUNTER",
             IsQuestOnQuest = 3161,
             Zone = 1446,
-            _index = 158,
+            _index = 156,
         },
         {
             Qpart = { [97534] = { 1 } },
             Note = { "FOREVER_TANARIS_DESERT_DEBRIS_COLLECT" },
             Coord = { x = -3930.5, y = -7327.9 },
             Zone = 1446,
-            _index = 159,
+            _index = 157,
         },
         {
             Done = { 97534 },
@@ -2824,24 +2933,24 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
             IsQuestReadyForTurnIn = 97534,
             IsQuestUncompleted = 97534,
             Zone = 1446,
-            _index = 160,
+            _index = 158,
         },
         {
             Done = { 1691, 2781 },
             Coord = { x = -3834.35, y = -7186.0 },
             Zone = 1446,
-            _index = 161,
+            _index = 159,
         },
         {
             Done = { 1707 },
             Coord = { x = -3840.56, y = -7183.24 },
             ItemCount = { operator = ">=", count = 5, itemID = 8483 },
             Zone = 1446,
-            _index = 162,
+            _index = 160,
         },
         {
             RouteCompleted = true,
-            _index = 163,
+            _index = 161,
         },
     },
 }

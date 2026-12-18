@@ -1,5 +1,5 @@
 local terrain=LibStub("LibAPRNavigation-1.0")
-if not terrain:MatchesGeneratedTerrain("retail","12.1.5.70961") then return end
+if not terrain:MatchesGeneratedTerrain("retail","12.1.7.71368") then return end
 local L=LibStub("LibAPRNavigation-1.0")
 local D=assert(L._TerrainPackStages[2783])
 D.packed.graph[25]={"eNpdkkuKAzEMRA+VVZallmy3O9P5TmZOEMgiv0VIjj/IGohkKDBl45LsJ2yBAkCAXwAJuALIwKI5sjOyM7rasmiba7TlqUui5jKZG+xsMMdrW5oTAYHYRCwYgfu/7oIV+G3iN2HbGmsSAcK9IbiKYTQNo2BG3pvynrALKbE6dyk8mXgSTOCLiS/63PIylRdhHzJjLxLcBLmZ5KbvS2JKQjiElNhLCu4L+WzKZ8J3uBfr5eBWKNVUqv7LSKaRCMeQEuuV4GZUNlXWn6gnUz0RfkJK7rquD1N9CDaYlqZpSTpuga2fAnZToFQ+mYza0fTck+OukxU5+JRVl+K5D4F7dtxjL/q7PnPuZsJzZ8c99qK/5FM2HdsP91hPqfh7u26WPPfkuMd6StOnHLqZ8Nyz4x6rK1ufcuze4KeguCnoq/uZ+APqfEOg"}
@@ -77,6 +77,6 @@ D.packed.height[6]={"eNoLj9AfBaNgFIxUYAkANUe8ug=="}
 D.packed.graph[1]={"eNpdklGOwjAMRA/ERxF7gkliN01K6f6gPQSCDwRcH6WDFjvSSNXIykyTZ/xiHQAontsn0IXNSaSLnCW6xFna5c3t/vi58vOzzQbOBs4GzoZtJggIiQpJMGFO1JwEBfVK1atgRnlR5aVopz8SAVxKdK6gXKhyEVSUQpWiiC7F/0tyrmLK1JQFR+SVyqv+RzDFt4tzM8YbNd4Uozvn+9S5I7RSWgUL5EHJQzG5FN83di+RD1Q+tJR0p9JdUV2Kb8/dHfRM6VlwQlyouCiOLsW3L4h7Ku4FK/D86Kk4dTTtFgS3BclsQbvRtyF3OxEc92i4tz3zbG1K6Gha7mK4+/b2LjYldmy/3H1fY2vPpY6m5a6Gu+9rr2tTpHsJy10Nd9/eaNoU7e5guY+Gu29vbG3K2G2W3YJstqBvz+bcG5bYQVI="}
 D.packed.grid[1]={"eNoLTdaHAIvE0FHmKHOUOcocZdKYGQRlWYYAAIraTJ4="}
 D.packed.height[1]={"eNoLj9AfBaNgFIxUYAkANUe8ug=="}
-L:RegisterTerrainData("retail",2783,D,20261123,true)
+L:RegisterTerrainData("retail",2783,D,1,true)
 L._TerrainPackStages[2783]=nil
 if not next(L._TerrainPackStages) then L._TerrainPackStages=nil end

@@ -396,6 +396,68 @@ APR:HandleSkillTrainer(APR:GetStep(1))
 assert(#learned == 1, "Do not buy in combat")
 lockedCombat = false
 
+-- A matching NPC can still have the wrong trainer window open.
+do
+    local types = { General = 0, Tradeskills = 2, Pet = 3 }
+    local trainerType, count, status, cost = types.General, 1, "available", 100
+    Enum = { TrainerType = types }
+    C_Trainer = { GetTrainerType = function() return trainerType end }
+    function GetNumTrainerServices() return count end
+    function GetTrainerServiceInfo() return "Spell", "Rank 1", status end
+    function GetTrainerServiceCost() return cost end
+    local pet = { LearnSkill = { allAvailable = true, npcID = 2163, pet = true } }
+    local class = { LearnSkill = { allAvailable = true, npcID = 2163 } }
+    learned = {}
+    APR.routeActionState = nil
+    local state = APR:GetRouteActionState()
+    APR:HandleSkillTrainer(pet)
+    count = 0
+    APR:HandleSkillTrainer(pet)
+    assert(#learned == 0 and not state.complete, "A class trainer cannot buy or complete pet training")
+
+    trainerType, count = types.Pet, 1
+    APR:HandleSkillTrainer(class)
+    APR:HandleSkillTrainer(APR:GetStep(1))
+    count = 0
+    APR:HandleSkillTrainer(class)
+    assert(#learned == 0 and not state.complete, "Pet services cannot satisfy class or named player training")
+
+    trainerType, count = types.Tradeskills, 1
+    APR:HandleSkillTrainer(class)
+    assert(#learned == 0, "A class visit must not buy every profession recipe")
+    APR:HandleSkillTrainer(APR:GetStep(1))
+    assert(#learned == 1, "Explicit spells can still be learned from a profession trainer")
+
+    trainerType = nil
+    APR:HandleSkillTrainer(pet)
+    count = 0
+    APR:HandleSkillTrainer(pet)
+    assert(#learned == 1 and not state.complete, "An unknown trainer must wait for a valid update")
+    trainerType, count = types.Pet, nil
+    APR:HandleSkillTrainer(pet)
+    count, status = 1, nil
+    APR:HandleSkillTrainer(pet)
+    status, cost = "available", nil
+    APR:HandleSkillTrainer(pet)
+    assert(#learned == 1 and not state.complete, "Incomplete services or prices must not buy or complete")
+    cost = 100
+    function canaccessvalue(value) return value ~= types.Pet end
+    APR:HandleSkillTrainer(pet)
+    assert(#learned == 1 and not state.complete, "An inaccessible trainer type must suspend purchases")
+    canaccessvalue = nil
+
+    APR:HandleSkillTrainer(pet)
+    assert(#learned == 2 and not state.complete, "The correct trainer resumes pet training")
+    count = 0
+    APR:HandleSkillTrainer(pet)
+    assert(state.complete, "A confirmed empty list at the correct trainer finishes the lesson")
+    trainerType, count = types.General, 1
+    APR.routeActionState = nil
+    APR:HandleSkillTrainer(class)
+    assert(#learned == 3, "A class trainer can sell class lessons")
+    C_Trainer, Enum = nil, nil
+end
+
 -- Spell ETA starts only for the expected player spell, once per step.
 APR.routeActionState = nil
 local timers = {}

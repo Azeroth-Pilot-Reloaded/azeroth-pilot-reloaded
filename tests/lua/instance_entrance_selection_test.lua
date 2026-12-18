@@ -20,7 +20,7 @@ for _, profile in ipairs({ "retail", "forever" }) do
     dofile("APR-Core/features/questing/DelveRoutes.lua")
     dofile("APR-Core/utils/StepUtils.lua")
     dofile("APR-Core/utils/DungeonUtils.lua")
-    APR.DungeonData = { forever = { invented = { instanceID = 900, instanceType = "party" } } }
+    APR.DungeonData = { [profile] = { invented = { instanceID = 900, instanceType = "party" } } }
     function APR:GetScenarioZoneInfo(mapID) return self:GetNavigationEntranceInfo(mapID) end
     function APR:IsDelveRoute() return false end
     function APR:GetPlayerParentMapID() return fixture.currentMap end

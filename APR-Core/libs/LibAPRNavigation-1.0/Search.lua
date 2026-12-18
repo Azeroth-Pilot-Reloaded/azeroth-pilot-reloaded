@@ -2,7 +2,7 @@
 -- arrival can still be useful if it leaves enough resources to finish.
 -- Graph loading, candidate checks and result assembly all run through Step.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("search", 46) then return end
+if not Lib:BeginModule("search", 47) then return end
 Lib.Engine = {}
 local Engine = Lib.Engine
 local Search = {}
@@ -1660,6 +1660,14 @@ function Engine:CreateSearch(request)
         optimisticRows = request.allowIncumbent and {} or nil,
         optimisticCursor = 1,
     }, Search)
+    -- Only this request's measured remainder is a known passage. Other
+    -- walks, even between the same endpoints, still require terrain proof.
+    local exit = request.resumedExit
+    local score = exit and WalkingScore(exit)
+    if score and exit.kind == "walk" and exit.from == request.start and IsCompleteWalkingProof(exit.path, exit) then
+        search.passageProofs[exit] = { path = exit.path, score = score,
+            seconds = exit.seconds, weightedSeconds = exit.weightedSeconds }
+    end
     search.boundedWalking = not not search.walkingProvider and search.walkingSpeedCeiling ~= nil
     if search.boundedWalking and request.goals == nil and (search.walkingRegionFor or search.defaultWalking) then
         search.walkingComponents, search.componentIncoming = {}, {}

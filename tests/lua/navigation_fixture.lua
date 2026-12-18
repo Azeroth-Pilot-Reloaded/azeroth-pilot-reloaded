@@ -71,15 +71,15 @@ C_Map = {
     end,
 }
 function fixture:Load(catalog)
-    APR = {}
-    function APR:GetRouteActionUsability(kind, id)
-        return self.fixture[kind == "item" and "items" or "spells"][id] ~= nil
-    end
-    APR.fixture = self
+    APR = { fixture = self }
     LibStub = nil
     dofile("APR-Core/libs/HereBeDragons/LibStub/LibStub.lua")
     local locale = LibStub:NewLibrary("AceLocale-3.0", 1)
     function locale:GetLocale() return fixture.translations or {} end
+    dofile("APR-Core/utils/PlayerUtils.lua")
+    function APR:GetRouteActionUsability(kind, id)
+        return self.fixture[kind == "item" and "items" or "spells"][id] ~= nil
+    end
     local root = "APR-Core/libs/LibAPRNavigation-1.0/"
     dofile("tests/lua/manifest_fixture.lua")(root .. "LibAPRNavigation.xml", {
         game = self.profile == "forever" and "Camelot" or "Standard",
@@ -89,6 +89,7 @@ function fixture:Load(catalog)
         LibStub("LibAPRNavigation-1.0"):RegisterData(self.profile, "fixture", catalog)
     end
     dofile("APR-Core/features/navigation/NavigationAdapter.lua")
+    dofile("APR-Core/data/models/Enums.lua")
     return APR.NavigationData
 end
 return fixture

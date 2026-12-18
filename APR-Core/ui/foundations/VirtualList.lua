@@ -50,7 +50,7 @@ function List:New(scrollFrame, createRow, bindRow, rowHeight, child)
     scrollFrame:HookScript(
         "OnHide", --[[APR_DIAG]]
         APRTrace("APR-Core/ui/foundations/VirtualList.lua:22:callback#5", --[[/APR_DIAG]] function()
-            if GameTooltip then GameTooltip:Hide() end
+            APR:HideGameTooltip()
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
     )
     scrollFrame:EnableMouseWheel(true)
@@ -226,7 +226,7 @@ function List:RefreshVisible(force)
         if force then self.generation = self.generation + 1 end
         for index, row in pairs(self.active) do
             if row.boundGeneration ~= self.generation or row.item ~= self:GetItem(index) then
-                if GameTooltip and GameTooltip:IsShown() and GameTooltip:GetOwner() == row then GameTooltip:Hide() end
+                APR:HideGameTooltip(row)
                 row:Hide()
             end
         end
@@ -251,7 +251,7 @@ function List:RenderVisible(force, deadline)
     local last = math.min(self:GetCount(), self:IndexAt(offset + self.scroll:GetHeight()) + 1)
     for index, row in pairs(self.active) do
         if index < first or index > last then
-            if GameTooltip and GameTooltip:GetOwner() == row then GameTooltip:Hide() end
+            APR:HideGameTooltip(row)
             row:Hide()
             if row.onRecycle then row:onRecycle() end
             row.item, row.boundGeneration = nil, nil
@@ -272,9 +272,7 @@ function List:RenderVisible(force, deadline)
             or row.boundWidth ~= width
         if needsBinding then
             local item = self:GetItem(index)
-            if row.item ~= item and GameTooltip and GameTooltip:IsShown() and GameTooltip:GetOwner() == row then
-                GameTooltip:Hide()
-            end
+            if row.item ~= item then APR:HideGameTooltip(row) end
             row.item = item
             -- New and recycled rows need the viewport width before content
             -- computes label widths and action positions from GetWidth().

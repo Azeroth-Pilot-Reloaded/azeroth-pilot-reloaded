@@ -53,3 +53,28 @@ for _, edge in ipairs(edges) do
     assert(used, "The entry and exit approach must retain the mandatory world transition")
 end
 print("World transitions: native maps, both directions, mandatory approaches and interworld cost passed")
+
+-- The tunnel itself remains mandatory when a mount can fly through it.
+fixture.profile = "retail"
+for _, id in ipairs({31001, 31002, 31003, 31004}) do
+    fixture.maps[id] = {mapID = id, mapType = 3, parentMapID = 12}
+end
+local high = {space = "world", uiMapID = 31002, instanceID = 1, x = 30, y = 40, z = 120}
+local low = {space = "world", uiMapID = 31001, instanceID = 1, x = 0, y = 0, z = 0}
+data = fixture:Load({config = {IsolatedAreas = {[31002] = "cavern", [31003] = "floor:31003"},
+    GroundOnlyAreas = {[31004] = true}}, connections = {
+    {id = "tunnel", kind = "passage", costMode = "flyable", from = low, to = high, bidirectional = true},
+}})
+local flight = {canFly = function() return true end, speed = 50, climbSpeed = 10,
+    descentSpeed = 20, groundSpeedFor = function() return 5 end}
+for _, edge in ipairs(data:BuildEdges({walkSpeed = 50, flight = flight})) do
+    assert(edge.mandatory and not data:CanWalkJourney(edge.from, edge.to))
+    assert(edge.seconds == (edge.to.z == 120 and 13 or 6))
+end
+flight.canFly = function() return false end
+for _, edge in ipairs(data:BuildEdges({walkSpeed = 50, flight = flight})) do assert(edge.seconds == 26) end
+assert(data:GetWalkingSpeed({uiMapID = 31003}, 50, 5) == 5)
+assert(data:GetWalkingSpeed({uiMapID = 31003, indoors = false}, 50, 5) == 50)
+assert(data:GetWalkingSpeed({uiMapID = 31003, indoors = true}, 50, 5) == 5)
+assert(data:GetWalkingSpeed({uiMapID = 31004, indoors = false}, 50, 5) == 5)
+assert(data:GetWalkingSpeed({uiMapID = 31001}, 50, 5) == 50)

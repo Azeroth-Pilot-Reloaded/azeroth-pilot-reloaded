@@ -131,6 +131,7 @@ An action waits for completion; a failed step condition skips the step. Use one 
 | Main actions                                               | Use separate `SellItems` and `Repair` steps with the same coordinates; only one main action per step.                                                                                                                                                                                                                                              |
 | Selling then buying                                        | Use successive steps with the same coordinates and character restrictions. Put an already-owned-item purchase filter only on the purchase.                                                                                                                                                                                                         |
 | `LootItems`, `Collection`                                  | Character-bank counts are saved while the bank is accessible and reused after closing/reloading. Moving items between bags and bank does not increase the combined count.                                                                                                                                                                          |
+| `BuyMerchant` for an achievement                            | Set `Achievement = { achievementID = 123, criteriaID = 456 }` on a purchase entry to skip that item once the criterion is complete. Add `targetStock = true` to count copies already in the character’s bags.                                                                                                                                     |
 | `Achievement` legacy criterion                             | `Achievement = { achievementID = 61576, criteriaIndex = 1 }` tracks by position; prefer a stable `criteriaID`.                                                                                                                                                                                                                                     |
 | `LootMoney`                                                | Use it as the main objective. `Money` checks spendable cash; it is not a replacement for this collection objective.                                                                                                                                                                                                                                |
 
@@ -416,6 +417,7 @@ or activity requirements.
 | `Faction`                           | Restricts to a faction (`"Alliance"` or `"Horde"`).                                                                                                                               | `Faction = "Horde"`                                                                                        |
 | `Gender`                            | Restricts to a gender (`1` neutral, `2` male, `3` female).                                                                                                                        | `Gender = 3`                                                                                               |
 | `Hardcore`                          | Require Hardcore (`true`) or non-Hardcore (`false`). Clients without `C_GameRules.IsHardcoreActive` count as non-Hardcore.                                                        | `Hardcore = false`                                                                                         |
+| `SelfFound`                         | Require a character with Self-Found enabled (`true`) or disabled (`false`). Both options require a known character status.                                                         | `SelfFound = false`                                                                                        |
 | `HasAchievement`                    | Requires a specific achievement.                                                                                                                                                  | `HasAchievement = 12593`                                                                                   |
 | `HasAura`                           | Requires a specific buff or aura.                                                                                                                                                 | `HasAura = 178207`                                                                                         |
 | `HasSpell`                          | Requires the player or pet to know a specific spell.                                                                                                                              | `HasSpell = 34090`                                                                                         |
@@ -741,7 +743,19 @@ the current count. They are not interchangeable.
 
 `Hardcore = true/false` uses `C_GameRules.IsHardcoreActive`; clients without that
 API are treated as non-Hardcore. Source death shortcuts are restricted to
-non-Hardcore characters. Voluntary self-found choices remain explicit review notes.
+non-Hardcore characters.
+
+`SelfFound` tests the player's current status with `C_PlayerInfo.IsUnitSelfFound("player")`
+or, on earlier clients, `C_PlayerInfo.IsSelfFoundActive()`. A Hardcore character may
+have Self-Found disabled. Use `SelfFound = false` for an optional trading detour.
+When the status is unavailable, neither value matches. Keep required objectives
+outside these branches so every character can progress.
+
+Use `SelfFoundNote = { "GATHER_HINT", "CRAFT_HINT" }` to replace a step's
+`Note` for a Self-Found player while keeping its objectives. A single key also
+works. Set `SelfFoundNote = false` to hide only the advice on an actionable
+step. An unavailable character status keeps the original note.
+
 Money, bag and equipment events refresh relevant active steps through a coalesced
 timer. Unrelated steps do not rebuild on those events.
 

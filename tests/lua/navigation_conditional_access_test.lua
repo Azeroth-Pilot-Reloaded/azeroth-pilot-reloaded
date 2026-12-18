@@ -279,6 +279,53 @@ assert(reached(outdoorArrival, surface), "Arrival accepts either observed artwor
 assert(not reached(outdoorArrival, presentPin), "A phase-specific target requires its own observed map")
 outdoorArrival.instanceID = 7
 assert(not reached(outdoorArrival, surface), "An alternate artwork does not prove arrival from another world")
+
+-- A portal can land on the outdoor version of a world also used by a
+-- scenario. Only the native map and live outdoor observations establish
+-- which coordinate space the player is in.
+dofile("APR-Core/utils/NavigationZones.lua")
+function APR:IsValidMapID(id) return fixture.maps[id] ~= nil end
+local kind, indoors, instance = "none", false, 7
+function GetInstanceInfo() return "Fixture", kind, nil, nil, nil, nil, nil, instance end
+function IsIndoors() return indoors end
+fixture.currentMap, fixture.player = 104, {x = 100, y = 0, z = 12, instanceID = 7}
+data.config.MapRequirements[104] = { phase = { group = "fixture", phase = "present" } }
+data:InvalidatePositionCache()
+local nativeProjection = data.env.mapToWorld
+local available, reads = false, 0
+data.env.mapToWorld = function(map, x, y)
+    reads = reads + 1
+    if available then return nativeProjection(map, x, y) end
+end
+assert(APR:GetNavigationPlayerPosition().instanceID == 7, "An incomplete projection must remain retryable")
+available = true
+local context = APR:GetNavigationPlayerContext()
+assert(context.instanceID == 7 and context.outdoorWorld == 0 and context.uiMapID == 104)
+local before = reads
+local landed = APR:GetNavigationPlayerPosition()
+assert(landed.instanceID == 0 and landed.uiMapID == 104 and landed.x == 100 and landed.y == 0 and landed.z == 12)
+assert(reads == before and not landed.phaseAgnostic and data:GetWorldPhase("fixture") == "present")
+local pin = data:NormalizePhaseWaypoint(pastPin)
+local shortcut = {kind = "item", id = "recall", from = landed, sourceFree = true, to = pin, seconds = 90}
+local state, onward = search(landed, pin, {shortcut})
+assert(state == "ready" and #onward.segments == 1 and onward.segments[1].kind == "walk" and onward.totalSeconds == 50)
+assert(not data:CanWalk(landed, pastPin) and not data:CanWalk(landed, city))
+assert(not data:IsServiceArrival(landed, pin), "Reaching a portal does not complete a distant pin")
+fixture.player.x = 600
+local arrived = APR:GetNavigationPlayerPosition()
+assert(reached(arrived, pin) and data:IsServiceArrival(arrived, pin))
+kind = "scenario"
+assert(APR:GetNavigationPlayerPosition().instanceID == 7 and not data:IsServiceArrival(APR:GetNavigationPlayerPosition(), pin))
+kind, indoors = "none", true
+assert(APR:GetNavigationPlayerPosition().instanceID == 7, "Interior coordinates stay in their own world")
+indoors = nil
+assert(APR:GetNavigationPlayerPosition().instanceID == 7)
+indoors, instance = false, 9
+assert(APR:GetNavigationPlayerPosition().instanceID == 7, "Mismatched loading observations cannot prove an outdoor phase")
+fixture.player.instanceID = 9
+assert(APR:GetNavigationPlayerPosition().instanceID == 9, "An unrelated world sharing XY is not the artwork's world")
+instance, fixture.player.instanceID, fixture.currentMap = 7, 7, 105
+assert(APR:GetNavigationPlayerPosition().instanceID == 7, "Only declared shared maps can change outdoor space")
 print(
     "Conditional access: timelines, observer detours, mandatory lift, event boundaries and initiative rotation passed"
 )

@@ -93,10 +93,7 @@ dofile("APR-Core/features/navigation/Navigation.lua")
 local nav = APR.navigation
 function nav:GetMovementSpeed() return speed end
 
-local function plan(inspect)
-    nav:Cancel("cleared")
-    nav:ForceRefresh()
-    nav:Update()
+local function finishPlan(inspect)
     local slices = 0
     while nav.search do
         if inspect then inspect(nav:GetActiveStep(), nav.search) end
@@ -108,6 +105,12 @@ local function plan(inspect)
     end
     assert(nav:IsNavigating())
     return nav:GetActiveStep(), nav.totalSeconds
+end
+local function plan(inspect)
+    nav:Cancel("cleared")
+    nav:ForceRefresh()
+    nav:Update()
+    return finishPlan(inspect)
 end
 local active, seconds = plan()
 assert(
@@ -226,9 +229,167 @@ do
                 "If the shorter approach cannot be proved, the full search can still choose the ferry")
         end
     end
+    -- A refresh after changing indoor cells must retry the walking
+    -- departure even though the old item is still usable.
+    local originalIndoors, cast = IsIndoors, data.env.getActionCastSeconds
+    function IsIndoors() return true end
+    function terrain:IsSameWalkingCell(a, b) return math.floor(a.x / 5) == math.floor(b.x / 5) end
+    start.indoors, fixture.items[23] = true, 1
+    data.env.getActionCastSeconds = function() return 100 end
+    local previous = plan()
+    assert(previous.kind == "item" and previous.sourceFree and not previous.from.z)
+    local settings = APRNavigationCharacterSettings
+    APRNavigationCharacterSettings = {waypoint = {target = nav.destination}}
+    nav:SaveWaypointJourney(true)
+    local saved = assert(APRNavigationCharacterSettings.waypoint.itinerary)
+    APRNavigationCharacterSettings = settings
+    terrain.refuseCapital, start.x = false, 10
+    nav:ForceRefresh("QUEST_LOG_UPDATE")
+    nav:Update()
+    assert(nav.search and nav.search.request.previewAccess and nav.search.request.previewBuildingExit)
+    local function verifyDeparture(current)
+        assert(not current or current.kind == "walk", "Do not retain a stale recall while checking the new exit")
+    end
+    local walking, duration = finishPlan(verifyDeparture)
+    assert(walking.to.x == 40 and duration == 80)
+    start.x, start.z, waypoint.waypointResume = 0, 3, saved
+    local restored = plan(verifyDeparture)
+    assert(restored.to.x == 40 and nav.totalSeconds == 81, "A fresh floor also supersedes a saved recall")
+    -- An old save made right after a portal can still contain the
+    -- artwork's world. Restoring it should reprice the local journey.
+    local projection = data.env.mapToWorld
+    data.config.SharedPhaseMaps = { [401] = 201, [201] = 201 }
+    data.env.mapToWorld = function(map, x, y) return map == 401 and 4 or 2, x, y end
+    IsIndoors = originalIndoors
+    start, waypoint.waypointResume = point(2, 401, 0), saved
+    saved.segments[1].from.indoors = false
+    restored = plan(verifyDeparture)
+    assert(restored.kind == "walk" and restored.to.x == 600 and nav.totalSeconds == 60)
+    data.config.SharedPhaseMaps, data.env.mapToWorld = nil, projection
+    data:InvalidatePositionCache()
+    IsIndoors, data.env.getActionCastSeconds = originalIndoors, cast
     data.GetWalkingProvider = originalProvider
-    fixture.spells[10] = true
+    fixture.spells[10], fixture.items[23] = true, nil
     APR.ActiveRoute, APR.Services = route, nil
+end
+
+-- The first turn can arrive before an expensive crossing is ready. Both
+-- preview and queue must follow the same measured exit without rewinding.
+do
+    local origin, inside, outside = point(7, 701, 0), point(7, 701, 2), point(7, 701, 140)
+    origin.indoors, inside.indoors, outside.indoors = true, true, false
+    local bend, dock, remote = point(7, 701, 40), point(7, 701, 600), point(8, 801, 10)
+    local path = {origin, inside, bend, outside, surveyIndex = 2}
+    local door = {id = "exit", kind = "walk", from = inside, to = outside, mandatory = true,
+        measureWalkingCost = true, seconds = 20}
+    local arrival = point(8, 801, 0)
+    local crossing = {id = "crossing", kind = "portal", from = dock, to = arrival, mandatory = true, seconds = 4}
+    local terrain = {proveCandidatePaths = true}
+    function terrain:RequiresWalkingProof() return true end
+    function terrain:CreateExitJob()
+        return {Step = function() return "ready", {path = path, seconds = 21, exterior = true} end}
+    end
+    function terrain:CreatePathJob(from, to)
+        local delay = from == outside and 5 or 0
+        return {Step = function()
+            if delay > 0 then delay = delay - 1; return "planning" end
+            return "ready", {path = {from, to}, seconds = from == origin and 1 or from == inside and 20 or 50}
+        end}
+    end
+    terrain.CreatePassageJob = terrain.CreatePathJob
+    local job = APR.NavigationPlanner:Create({
+        start = origin, goal = remote, engine = APR.NavigationEngine, walkingProvider = terrain,
+        data = {profile = "retail", BuildEdges = function() return {door, crossing} end},
+        taxiData = APR.taxiData, previewBuildingExit = true, previewAccess = true, compareTravelPreview = true,
+        walkSpeed = 7, batchTerrainWork = true, walkingSpeedCeiling = 7, allowIncumbent = true,
+        prepareSegment = function(segment) return segment end,
+        canWalk = function(a,b)
+            return a == origin and b == inside or a == outside and b == dock or a == arrival and b == remote
+        end,
+    })
+    local sawPreview, state, result
+    repeat
+        state, result = job:Step(32, 1)
+        assert(job.slices < 200)
+        if job.entryWalkPreview and not job.completePreview then
+            assert(job.entryWalkPreview[1].path == path and path[3] == bend)
+            sawPreview = true
+        end
+    until state ~= "planning"
+    assert(sawPreview and state == "ready" and #result.queue == 4)
+    assert(result.queue[1].path == path and result.queue[1].seconds == 21 and result.queue[2].from == outside)
+end
+
+-- A player already on a narrow stair cannot retrace the missing grid
+-- links back to the entrance. A recall can reach that entrance by going
+-- through another world, but the measured remainder beats that detour.
+do
+    local inside, origin, bend, outside = point(7, 701, -2), point(7, 701, 0), point(7, 701, 15), point(7, 701, 20)
+    inside.indoors, origin.indoors, outside.indoors = true, true, false
+    local dock, arrival, remote = point(7, 701, 60), point(8, 801, 0), point(8, 801, 70)
+    local retreat = point(9, 901, 0)
+    local path = {origin, bend, outside}
+    local edges = {
+        {id = "stair", kind = "walk", from = inside, to = outside, mandatory = true,
+            measureWalkingCost = true, seconds = 2},
+        {id = "crossing", kind = "portal", from = dock, to = arrival, mandatory = true, seconds = 5},
+        {id = "recall", kind = "item", sourceFree = true, from = origin, to = retreat, seconds = 8},
+        {id = "return", kind = "portal", from = retreat, to = inside, mandatory = true, seconds = 6},
+    }
+    local terrain = {proveCandidatePaths = true}
+    function terrain:RequiresWalkingProof() return true end
+    function terrain:CreateExitJob()
+        return {Step = function(job)
+            if not job.walkingPreview then
+                job.walkingPreview = { {path = path, departure = true, indoorExit = true} }
+                return "planning"
+            end
+            return "ready", {path = path, seconds = 12, weightedSeconds = 13, exterior = true, resumeExit = true}
+        end}
+    end
+    function terrain:CreatePathJob(from, to)
+        assert(from ~= origin or to ~= outside, "The measured stair must not be sent back to the grid")
+        return {Step = function()
+            if from == origin and to == inside then return "no_path" end
+            local seconds = from == inside and 30 or from == outside and 4 or 7
+            return "ready", {path = {from, to}, seconds = seconds}
+        end}
+    end
+    terrain.CreatePassageJob = terrain.CreatePathJob
+    local function journey()
+        local job = APR.NavigationPlanner:Create({
+            start = origin, goal = remote, engine = APR.NavigationEngine, walkingProvider = terrain,
+            data = {profile = "retail", BuildEdges = function() return edges end},
+            taxiData = APR.taxiData, previewBuildingExit = true, previewAccess = true, compareTravelPreview = true,
+            walkSpeed = 10, batchTerrainWork = true, walkingSpeedCeiling = 10, allowIncumbent = true,
+            prepareSegment = function(segment) return segment end,
+            canWalk = function(a,b)
+                return a == origin and b == inside or a == outside and b == dock or a == arrival and b == remote
+            end,
+        })
+        local state, result, early, proved
+        repeat
+            state, result = job:Step(32, 1)
+            assert(job.slices < 200)
+            if job.phase == "building_exit" and job.localDeparturePreview then
+                local first = job.localDeparturePreview[1]
+                early = first.indoorExit and first.path[2] == bend
+            end
+            if job.completePreview and not proved then proved = job.completePreview end
+        until state ~= "planning"
+        assert(early and state == "ready" and proved)
+        return result, proved
+    end
+    local result, proved = journey()
+    assert(proved.segments[1].path == path and proved.segments[3].id == "crossing")
+    assert(result.queue[1].path == path and result.queue[1].indoorExit and result.queue[2].from == outside)
+    assert(result.queue[3].id == "crossing" and result.queue[4].to == remote)
+    assert(result.totalSeconds == 28 and result.scoredSeconds == 29)
+
+    edges[3].to = remote
+    local faster = journey()
+    assert(faster.queue[1].id == "recall" and faster.totalSeconds == 8,
+        "A direct item still wins when it saves time")
 end
 
 -- The first timed candidate has a declared exit beside its indoor landing.
@@ -263,6 +424,7 @@ do
         start = origin, goal = destination, engine = APR.NavigationEngine, walkingProvider = terrain,
         data = { profile = "retail", BuildEdges = function() return { passage, portal, exit } end },
         taxiData = APR.taxiData, previewAccess = true, compareTravelPreview = true,
+        allowIncumbent = true, prepareSegment = function(segment) return segment end,
         batchTerrainWork = true, walkingSpeedCeiling = 100, walkSpeed = 100,
         walkSpeedAt = function(location) return location.indoors and 5 or 100 end,
         canWalk = function(from, to) return from.instanceID == to.instanceID end,
@@ -280,7 +442,23 @@ do
     assert(directProofs == 0 and preview.totalSeconds == 15 and #preview.segments == 4)
     assert(preview.segments[2].id == portal.id and preview.segments[3].id == exit.id)
     assert(preview.segments[3].path[2] == outdoors and preview.segments[4].path[2] == destination)
-    job:Cancel()
+    -- A slow optional comparison must release the complete candidate. The
+    -- early departure alone would have lost the remaining ground corridor.
+    while job.phase ~= "search" do
+        assert(job:Step(32, 1) == "planning" and job.slices < 60)
+    end
+    local cancelled, polls = false, 0
+    job.active = {
+        Step = function() polls = polls + 1; return "planning" end,
+        Cancel = function() cancelled = true end,
+    }
+    local state, completed
+    repeat
+        state, completed = job:Step(32, 1)
+        assert(job.slices < 250, "A complete itinerary must bound optional comparisons")
+    until state ~= "planning"
+    assert(cancelled and polls > 0 and state == "ready" and completed.totalSeconds == 15)
+    assert(#completed.queue == 4 and completed.queue[2].id == portal.id and completed.queue[4].to == destination)
 
     -- A client with no matching terrain pack can publish the catalogue route
     -- while the optional provider prepares a faster trip.

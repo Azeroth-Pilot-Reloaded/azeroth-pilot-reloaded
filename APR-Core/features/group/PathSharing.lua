@@ -65,7 +65,10 @@ end--[[APR_DIAG]]; Sharing.ShowProgress = APRTrace("APR-Core/features/group/Path
 -- Only one native fragment is queued at a time. A cancelled transfer cannot
 -- retain hundreds of queued chunks, nor starve the regular group snapshots.
 function Sharing:Send(message, done)
-    if not Enabled() or #message > 255 then if done then done(false) end; return false end
+    if not Enabled() or #message > 255 or not APR:CanSendAddonMessage(Channel()) then
+        if done then done(false) end
+        return false
+    end
     local function sent(_, success) if done then done(success ~= false) end end--[[APR_DIAG]]; sent = APRTrace("APR-Core/features/group/PathSharing.lua:68:sent#12", sent)--[[/APR_DIAG]]
     if ChatThrottleLib then
         ChatThrottleLib:SendAddonMessage("BULK", P.PREFIX, message, Channel(), nil, nil, sent)

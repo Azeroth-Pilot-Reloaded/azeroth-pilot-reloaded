@@ -254,7 +254,28 @@ function nav:Update(context)
         and self.destination.uiMapID == goal.uiMapID
         and self.destination.x == goal.x
         and self.destination.y == goal.y
-    local previousInputs = self._routeInputs
+    local waypointResume, savedLanding = self:GetWaypointResume(step.waypointResume, start, goal)
+    step.waypointResume = nil
+    local previousInputs, data = self._routeInputs, APR.NavigationData
+    -- A usable recall says nothing about the exits where the player is
+    -- standing now. Recheck an unknown indoor departure on a fresh floor
+    -- observation, before retaining the action or just repairing its leg.
+    local active = keepPath and self:GetActiveStep() or waypointResume and waypointResume.segments[1]
+    local previous = keepPath and previousInputs and previousInputs.position or active and active.from
+    local retryDeparture
+    if active and active.sourceFree and not Shared.ActionPending(active)
+        and step._mapWaypoint and data.profile == "retail" and previous then
+        -- A saved or provisional recall chosen in the artwork's world
+        -- cannot establish that the outdoor pin needs another transport.
+        local shared = previous.uiMapID == start.uiMapID and data.GetSharedOutdoorWorld
+            and data:GetSharedOutdoorWorld(start.uiMapID, previous.instanceID)
+        retryDeparture = shared and shared == start.instanceID
+            or walkingProvider and start.instanceID ~= goal.instanceID and previous.instanceID == start.instanceID
+                and previous.z == nil and (previous.indoors or keepPath and previousInputs and previousInputs.indoors)
+                and (start.z ~= nil or not SameAccess(previous, start)
+                    or walkingProvider.IsSameWalkingCell and walkingProvider:IsSameWalkingCell(previous, start) == false)
+    end
+    if retryDeparture then keepPath, waypointResume = false, nil end
     local keepTakeoffGuidance = airborne and previousInputs
         and (previousInputs.flightAirborne == false or previousInputs.keepTakeoffGuidance)
         and (keepDirect or keepPath and self:GetActiveStep().kind == "walk")
@@ -262,7 +283,6 @@ function nav:Update(context)
     -- provider can already prove direct access without preparing its catalogue.
     -- Keep zone readiness (including its distance/access rules) authoritative;
     -- unlock instructions still need their normal action/entrance planning.
-    local data = APR.NavigationData
     local flightAirborne
     if data.profile == "retail" and self:CanFlyHere() then flightAirborne = airborne end
     local travelConfig = data.GetConfig and data:GetConfig()
@@ -275,8 +295,6 @@ function nav:Update(context)
     )
     local waypointLeg = step.waypointLeg
     step.waypointLeg = nil
-    local waypointResume, savedLanding = self:GetWaypointResume(step.waypointResume, start, goal)
-    step.waypointResume = nil
     if savedLanding and Distance(start, savedLanding) <= Constants.WAYPOINT_LANDING_REUSE_YARDS then
         if start.z == nil and Distance(start, savedLanding) <= Constants.LANDING_HEIGHT_REUSE_YARDS then
             start.z = savedLanding.z
@@ -305,7 +323,8 @@ function nav:Update(context)
         -- An access event can offer a new transport or remove an old one.
         -- Movement, loading and geometry changes only affect the active leg.
         if
-            not keepTakeoffGuidance
+            not keepTakeoffGuidance and not retryDeparture
+            and not (self.dirty and self.lastInvalidation == "outdoor_flight")
             and (
                 not self.dirty
                 or not Constants.serviceAccessChanges[self.lastInvalidation]
@@ -394,7 +413,7 @@ function nav:Update(context)
     end
     self._routeInputs.keepTakeoffGuidance = keepTakeoffGuidance or nil
     self.showOutOfZoneStepContent = self.zoneReady == true
-    self.plannedWalkSpeed = walkSpeed
+    self.plannedWalkSpeed = walkSpeedAt and walkSpeedAt(start) or walkSpeed
     local generation = self.generation
     local areaObjective = step.Qpart ~= nil and goal.accessKey == nil
     local goalRange = walkingProvider
@@ -449,6 +468,10 @@ function nav:Update(context)
         and start.uiMapID ~= nil and goal.uiMapID ~= nil and start.uiMapID ~= goal.uiMapID
         and distance > Constants.LOCAL_WAYPOINT_PROOF_YARDS
     local compareTravelPreview = (intercontinental or compareIndoorTravel) and not waypointLeg
+    -- Quest changes can invalidate onward travel while the first staircase
+    -- is still valid. Keep guiding it and price its remainder in the new plan.
+    local checkDeparture = not keepPath
+        or coveredRetail and intercontinental and start.instanceID ~= goal.instanceID and active.indoorExit
     local corridor = terrainNavigation
             and not (flight and flight.airborne)
             and self.lastWalkGeometry == APR.navigationGeometryRevision
@@ -505,10 +528,10 @@ function nav:Update(context)
             or data.profile == "forever" and distantMapWaypoint and borderedJourney and sameWalkingArea
             or data.profile == "forever" and step.serviceWaypoint == true and not sameWalkingArea),
         previewAccess = (intercontinental or compareIndoorTravel or separatedTravel and walkingProvider ~= nil)
-            and not compareFlightRoutes and not keepPath and not keepDirect,
+            and not compareFlightRoutes and checkDeparture and not keepDirect,
         compareTravelPreview = compareTravelPreview,
-        directWalkingLegs = compareFlightRoutes,
-        previewBuildingExit = start.indoors == true and not keepPath and not keepDirect
+        directWalkingLegs = compareFlightRoutes or coveredRetail and compareTravelPreview,
+        previewBuildingExit = start.indoors == true and checkDeparture and not keepDirect
             and not waypointLeg and not waypointResume and not step._navigationUnlock,
         previewLocalDeparture = data.profile == "forever" and distantMapWaypoint and borderedJourney
             and sameWalkingArea and start.indoors == false and not keepPath and not keepDirect

@@ -1,7 +1,7 @@
 -- Project endpoints into world coordinates and identify their access regions.
 -- A shared position alone does not permit walking through a required entrance.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("geography", 28) then return end
+if not Lib:BeginModule("geography", 29) then return end
 local Instance = Lib.Instance
 -- These defaults are read-only, including CheckRequirements' character input.
 -- Reuse them across walking checks and retries of unavailable map ancestry.
@@ -416,15 +416,19 @@ end
 
 -- Without collision geometry, an observed interior near a recorded doorway
 -- can reach its inside terminal directly. The declared edge leads outside.
-function Instance:UsesIndoorPassageFallback(mapID, world)
+function Instance:UsesIndoorPassageFallback(mapID, world, point)
     if not self.indoorPassages or not self.indoorPassages[mapID] then return false end
     local provider = self.GetWalkingProvider and self:GetWalkingProvider()
+    if self.profile == "retail" and provider then
+        if point and provider.HasWalkingCoverage then return not provider:HasWalkingCoverage(point) end
+        if world ~= nil and provider.HasMap then return not provider:HasMap(world) end
+    end
     return not provider or not not (world ~= nil and provider.UsesBase and provider:UsesBase()
         and not provider:UsesBase(world))
 end
 
 function Instance:GetFallbackIndoorPassageID(point)
-    if not point or point.indoors ~= true or not self:UsesIndoorPassageFallback(point.uiMapID, point.instanceID)
+    if not point or point.indoors ~= true or not self:UsesIndoorPassageFallback(point.uiMapID, point.instanceID, point)
         or not Finite(point.x) or not Finite(point.y) then return end
     local passages = self.indoorPassages[point.uiMapID]
     local closest, best
@@ -491,23 +495,29 @@ function Instance:GetWalkingSpeed(position, travelSpeed, groundSpeed)
     local groundOnly = self.groundMaps[mapID]
     if groundOnly == nil then
         local current, restrictions = mapID, self.config.GroundOnlyAreas or EMPTY
+        local floorMap = false
         for _ = 1, 50 do
             current = self:GetAccessMapID(current)
             if restrictions[current] then
                 groundOnly = true
                 break
             end
+            -- A mapped cave or building floor can share its outdoor parent's
+            -- flight rules. Require an exposed endpoint on that floor.
+            if self.profile == "retail" and self.config.IsolatedAreas
+                and self.config.IsolatedAreas[current] == "floor:" .. current then floorMap = true end
             local info = self:GetMapAncestryInfo(current)
             if not info then return groundSpeed end -- Retry incomplete map data later.
             current = info.parentMapID
             if not current or current == 0 then
-                groundOnly = false
+                groundOnly = floorMap and "floor" or false
                 break
             end
         end
         if groundOnly == nil then return groundSpeed end
         self.groundMaps[mapID] = groundOnly
     end
+    if groundOnly == "floor" then groundOnly = position.indoors ~= false end
     return groundOnly and math.min(travelSpeed, groundSpeed) or travelSpeed
 end
 

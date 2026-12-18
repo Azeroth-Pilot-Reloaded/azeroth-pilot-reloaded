@@ -18,7 +18,7 @@ APR.RouteQuestStepList["Forever-Raids-molten-core"] = {
                 dungeonKey = "INSTANCE_409",
             },
             Note = { "FOREVER_RAID_CORE_RUNES", "FOREVER_RAID_BLACKROCK_ENTRY" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1427,34.8,85.3),
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1427, 34.8, 85.3),
             Dungeon = "INSTANCE_409",
             InstanceQuest = true,
             Zone = 1427,
@@ -125,48 +125,76 @@ APR.RouteQuestStepList["Forever-Raids-molten-core"] = {
             InstanceQuest = true,
             _index = 11,
         }, {
+            Qpart = { [6822] = { 1, 2, 3, 4 } },
+            NoArrow = true,
+            Dungeon = "INSTANCE_409",
+            InstanceQuest = true,
+            IsQuestOnQuest = 6822,
+            Not = { IsQuestReadyForTurnIn = 6822 },
+            _index = 12,
+        }, {
+            Qpart = { [6824] = { 1, 2, 3, 4 } },
+            NoArrow = true,
+            Dungeon = "INSTANCE_409",
+            InstanceQuest = true,
+            IsQuestOnQuest = 6824,
+            Not = { IsQuestReadyForTurnIn = 6824 },
+            _index = 13,
+        }, {
             LeaveInstance = {
                 dungeonKey = "INSTANCE_409",
             },
             NoArrow = true,
             Dungeon = "INSTANCE_409",
             InstanceQuest = true,
-            _index = 12,
+            _index = 14,
+        }, {
+            Done = { 7848 },
+            Coord = {
+                x = -1039.1,
+                y = -7508.7,
+            },
+            InstanceQuest = true,
+            RaidIcon = 14387,
+            IsQuestOnQuest = 7848,
+            IsQuestReadyForTurnIn = 7848,
+            Zone = 1427,
+            _index = 15,
         }, {
             Done = { 6642 },
             NoArrow = true,
             InstanceQuest = true,
             IsQuestOnQuest = 6642,
             IsQuestReadyForTurnIn = 6642,
-            _index = 13,
+            _index = 16,
         }, {
             Done = { 6643 },
             NoArrow = true,
             InstanceQuest = true,
             IsQuestOnQuest = 6643,
             IsQuestReadyForTurnIn = 6643,
-            _index = 14,
+            _index = 17,
         }, {
             Done = { 6644 },
             NoArrow = true,
             InstanceQuest = true,
             IsQuestOnQuest = 6644,
             IsQuestReadyForTurnIn = 6644,
-            _index = 15,
+            _index = 18,
         }, {
             Done = { 6645 },
             NoArrow = true,
             InstanceQuest = true,
             IsQuestOnQuest = 6645,
             IsQuestReadyForTurnIn = 6645,
-            _index = 16,
+            _index = 19,
         }, {
             Done = { 6646 },
             NoArrow = true,
             InstanceQuest = true,
             IsQuestOnQuest = 6646,
             IsQuestReadyForTurnIn = 6646,
-            _index = 17,
+            _index = 20,
         }, {
             Done = { 6822 },
             Coord = {
@@ -177,7 +205,7 @@ APR.RouteQuestStepList["Forever-Raids-molten-core"] = {
             IsQuestOnQuest = 6822,
             IsQuestReadyForTurnIn = 6822,
             Zone = 1447,
-            _index = 18,
+            _index = 21,
         }, {
             Done = { 6824 },
             Coord = {
@@ -188,14 +216,14 @@ APR.RouteQuestStepList["Forever-Raids-molten-core"] = {
             IsQuestOnQuest = 6824,
             IsQuestReadyForTurnIn = 6824,
             Zone = 1447,
-            _index = 19,
+            _index = 22,
         }, {
             Done = { 7521 },
             NoArrow = true,
             InstanceQuest = true,
             IsQuestOnQuest = 7521,
             IsQuestReadyForTurnIn = 7521,
-            _index = 20,
+            _index = 23,
         }, {
             Done = { 7632 },
             Coord = {
@@ -206,7 +234,7 @@ APR.RouteQuestStepList["Forever-Raids-molten-core"] = {
             IsQuestOnQuest = 7632,
             IsQuestReadyForTurnIn = 7632,
             Zone = 1448,
-            _index = 21,
+            _index = 24,
         }, {
             Done = { 7786 },
             Coord = {
@@ -217,18 +245,7 @@ APR.RouteQuestStepList["Forever-Raids-molten-core"] = {
             IsQuestOnQuest = 7786,
             IsQuestReadyForTurnIn = 7786,
             Zone = 1444,
-            _index = 22,
-        }, {
-            Done = { 7848 },
-            Coord = {
-                x = -1039.1,
-                y = -7508.7,
-            },
-            InstanceQuest = true,
-            IsQuestOnQuest = 7848,
-            IsQuestReadyForTurnIn = 7848,
-            Zone = 1427,
-            _index = 23,
+            _index = 25,
         }, {
             Done = { 8578 },
             Coord = {
@@ -239,9 +256,9 @@ APR.RouteQuestStepList["Forever-Raids-molten-core"] = {
             IsQuestOnQuest = 8578,
             IsQuestReadyForTurnIn = 8578,
             Zone = 1446,
-            _index = 24,
+            _index = 26,
         }, {
             RouteCompleted = true,
-            _index = 25,
+            _index = 27,
         } },
 }

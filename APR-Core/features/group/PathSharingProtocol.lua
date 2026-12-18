@@ -86,13 +86,14 @@ end--[[APR_DIAG]]; P.Dependencies = APRTrace("APR-Core/features/group/PathSharin
 local arrayFields, numberFields, boolFields, tableFields = {}, {}, {}, {}
 for name in ("Done DoneDB PickUp PickUpDB QpartDB WaypointDB LeaveQuests GossipOptionIDs Zones OnlyInZones SkipInZones IsQuestsCompleted IsQuestsUncompleted IsQuestsCompletedOnAccount IsQuestsUncompletedOnAccount IsOneOfQuestsCompleted IsOneOfQuestsUncompleted IsOneOfQuestsCompletedOnAccount IsOneOfQuestsUncompletedOnAccount"):gmatch("%S+") do arrayFields[name] = true end
 for name in ("ChromiePick DropQuest ExitTutorial GetFP GroupTask LearnProfession LeaveQuest NpcDismount SetHS UseDalaHS UseFlightPath UseGarrisonHS UseHS WarMode Waypoint DenyNPC MerchantNPC SpellTrigger NodeID QuestLineSkip ExtraLine Gossip Brewery SparringRing Range ETA EmoteETA GossipETA Level MinLevel MaxLevel SkipForLvl BeLvl HasAchievement DontHaveAchievement HasAura DontHaveAura HasSpell IsQuestOnQuest IsQuestNotOnQuest IsQuestCompleted IsQuestUncompleted"):gmatch("%S+") do numberFields[name] = true end
-for name in ("Bloodlust Boat Tram Zeppelin DeathSkip Dontskipvid ExtraActionB InstanceQuest IsAdventureMap IsCampaignQuest MountVehicle NoArrow NoAutoFlightMap NoAutoAccept NoAutoTurnIn NonSkippableWaypoint ResetRoute RouteCompleted SingleWaypointDisplayDistance SpecialETAHide UseGlider UseHSIfAvailable VehicleExit Hardcore AlliedRace"):gmatch("%S+") do boolFields[name] = true end
+for name in ("Bloodlust Boat Tram Zeppelin DeathSkip Dontskipvid ExtraActionB InstanceQuest IsAdventureMap IsCampaignQuest MountVehicle NoArrow NoAutoFlightMap NoAutoAccept NoAutoTurnIn NonSkippableWaypoint ResetRoute RouteCompleted SingleWaypointDisplayDistance SpecialETAHide UseGlider UseHSIfAvailable VehicleExit Hardcore SelfFound AlliedRace"):gmatch("%S+") do boolFields[name] = true end
 for name in ("Qpart QpartPart Fillers Coords MapMarkers Money VendorMoney ItemCount Collection Skill ReputationLevel SkipForReputation ZoneStepTrigger TakePortal TakeBoat TakeZeppelin TakeTram UseItem UseSpell BuyItem BuyMerchant BuyRecipe LearnSkill TrainSkill TrainSpell CraftItem CraftRecipe AnyOf AllOf Not"):gmatch("%S+") do tableFields[name] = true end
 
 local flexibleFields = {}
 flexibleFields.Coord = true
 flexibleFields.Dungeon = true
 flexibleFields.Group = true
+flexibleFields.SelfFoundNote = true
 -- Level profiles can be names or absolute-XP targets as well as numbers.
 for _, field in ipairs({ "Level", "MinLevel", "MaxLevel", "SkipForLvl" }) do
     numberFields[field], flexibleFields[field] = nil, true
@@ -112,6 +113,7 @@ for name in ("x y mapID instanceID npcID itemID spellID questID itemSpellID fact
 local function Members(data)
     for key, value in pairs(data) do
         if numericMembers[key] and type(value) ~= "number" then return false end
+        if key == "SelfFound" and type(value) ~= "boolean" then return false end
         if (key == "text" or key == "Text" or key == "operator" or key == "dungeonKey" or key == "entranceID")
             and type(value) ~= "string" then return false end
         if type(value) == "table" and not Members(value) then return false end
@@ -183,6 +185,8 @@ local function Steps(steps)
                     if value.x ~= nil or value.y ~= nil then
                         if type(value.x) ~= "number" or type(value.y) ~= "number" then return false end
                     elseif not P.Array(value, 10000) then return false end
+                elseif key == "SelfFoundNote" then
+                    if value ~= false and not TextList(value) then return false end
                 elseif key == "Note" or key:match("^ExtraLineText%d*$") then
                     if not TextList(value) then return false end
                 elseif key:match("^TrigText%d*$") and type(value) ~= "string" then return false

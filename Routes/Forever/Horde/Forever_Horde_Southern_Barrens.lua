@@ -9,8 +9,12 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1413,
     conditions = { MinLevel = 20, Faction = "Horde" },
-    nextRoute = { "Forever-Horde-Ashenvale" },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 7 }, [APR.PREFAB_TYPES.Speedrun] = { index = 7 } },
+    nextRoute = { "Forever-Horde-Ashenvale", "Forever-Horde-Dungeons-Ashenvale" },
+    prefab = {
+        [APR.PREFAB_TYPES.Leveling] = { index = 7 },
+        [APR.PREFAB_TYPES.Speedrun] = { index = 7 },
+        [APR.PREFAB_TYPES.Dungeons] = { index = 7, conditions = { MinLevel = 25 } },
+    },
     parallelSteps = {
         {
             repeatable = true,
@@ -1423,6 +1427,15 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
             SkipForLvl = 28,
             Zone = 1442,
             _index = 155,
+        },
+        {
+            Done = { 1092 },
+            Coord = { x = 365.16, y = 878.25 },
+            RaidIcon = { { npcID = 4201, questID = 1092 } },
+            IsQuestOnQuest = 1092,
+            IsQuestReadyForTurnIn = 1092,
+            SkipForLvl = 28,
+            Zone = 1442,
         },
         {
             Done = { 1095 },

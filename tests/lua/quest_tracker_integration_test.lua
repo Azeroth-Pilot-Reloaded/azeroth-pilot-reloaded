@@ -161,12 +161,14 @@ local function texture(path)
         GetTexture = function(self) return self.path end,
         GetAtlas = function() end,
         GetTexCoord = function(self) return unpack(self.coords) end,
+        IsDesaturated = function(self) return self.desaturated end,
         GetVertexColor = function(self) return unpack(self.color) end,
         GetAlpha = function(self) return self.alpha end,
         GetHeight = function(self) return self.height end,
         IsShown = function(self) return self.shown end,
         SetTexture = function(self, path) self.path = path end,
         SetTexCoord = function(self, ...) self.coords = { ... } end,
+        SetDesaturated = function(self, value) self.desaturated = value end,
         SetVertexColor = function(self, ...) self.color = { ... } end,
         SetAlpha = function(self, alpha) self.alpha = alpha end,
         SetHeight = function(self, height) self.height = height end,
@@ -178,10 +180,21 @@ profile.currentStepMatchTrackerStyle = true
 local header = { Background = texture("apr-header") }
 tracker.headers[header] = "currentStep"
 KT_ObjectiveTrackerFrame.Header.Background = texture("kaliel-header")
+local source = KT_ObjectiveTrackerFrame.Header.Background
+local restricted = setmetatable({}, { __tostring = function() error("Secret in style signature") end })
+source.coords, source.desaturated = { 0.25, restricted, 0, 1 }, restricted
+header.Background.desaturated = false
 tracker:RefreshHeaders()
 assert(header.Background.path == "kaliel-header")
+assert(header.Background.coords[1] == 0 and header.Background.coords[2] == 1)
+assert(header.Background.desaturated == false, "Restricted texture values stay on the original frame")
+source.coords[2], source.desaturated = 0.75, true
+tracker:RefreshHeaders()
+assert(header.Background.coords[1] == 0.25 and header.Background.coords[2] == 0.75)
+assert(header.Background.desaturated == true)
 profile.currentStepMatchTrackerStyle = false
 tracker:RefreshHeaders()
+assert(header.Background.desaturated == false and header.Background.coords[1] == 0)
 assert(header.Background.path == "apr-header", "Native header returns when integration is disabled")
 print(
     "Tracker integration: migration, full stack, stable above/below, combat, restoration, provider changes and appearance passed"

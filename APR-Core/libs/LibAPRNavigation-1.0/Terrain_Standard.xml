@@ -1,5 +1,6 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
   <Include file="Terrain/Runtime.xml" />
+  <Script file="Terrain/RetailBaseData.lua" />
+  <Script file="Terrain/WalkingBase.lua" />
   <Script file="Terrain.lua" />
-  <Include file="Data/retail/Terrain/Terrain.xml" />
 </Ui>

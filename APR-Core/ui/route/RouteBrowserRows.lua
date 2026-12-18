@@ -13,7 +13,7 @@ local columnKeys = { "name", "levels", "category", "author", "status", "add" }
 function Rows:Tooltip(row, path)
     local record = row.item
     if not record then return end
-    GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
+    if not APR:BeginGameTooltip(row, "ANCHOR_RIGHT") then return end
     APR:SetTooltipText(GameTooltip, record.label, "general", "accent")
     if record.level and record.level ~= "" then
         APR:AddTooltipLine(GameTooltip, LEVEL .. " " .. record.level, "general", "base", true)
@@ -81,7 +81,7 @@ function Rows:Create(parent, browser, path)
         "OnLeave", --[[APR_DIAG]]
         APRTrace(
             "APR-Core/ui/route/RouteBrowserRows.lua:63:callback#4", --[[/APR_DIAG]]
-            function() GameTooltip:Hide() end --[[APR_DIAG]]
+            function() APR:HideGameTooltip() end --[[APR_DIAG]]
         ) --[[/APR_DIAG]]
     )
     row:SetScript(
@@ -190,10 +190,13 @@ end--[[APR_DIAG]]
 Place = APRTrace("APR-Core/ui/route/RouteBrowserRows.lua:102:Place#13", Place)--[[/APR_DIAG]]
 
 -- Narrow windows prioritize names; authors and progress remain available in tooltips.
-function Rows:Columns(width)
+function Rows:Columns(width, field)
     local author = width >= 682 and 110 or 0
     local status = width >= 572 and 74 or 0
     local category, level = width >= 328 and 108 or 0, math.min(72, math.max(0, width - 59))
+    if category > 0 and field == "expansion" then
+        category = math.min(152, width - author - status - level - 58 - 90)
+    end
     local name = math.max(1, width - author - category - status - level - 58)
     return {
         name = { 28, name },
@@ -227,12 +230,13 @@ function Rows:Bind(row, record, index, browser, path)
         row.up:SetEnabled(index > 1)
         row.down:SetEnabled(index < #APR.RouteCatalog:GetPath())
     else
-        -- Column positions depend only on width. Recycled content and skins
-        -- still receive every geometry write; resizing replaces the snapshot.
+        -- Expansion names can use more room than types, even at the same window size.
         local columns = row.aprRouteColumns
-        if not columns or row.aprRouteColumnWidth ~= width then
-            columns = self:Columns(width)
+        local field = browser.filterKey or "category"
+        if not columns or row.aprRouteColumnWidth ~= width or row.aprRouteColumnField ~= field then
+            columns = self:Columns(width, field)
             row.aprRouteColumns, row.aprRouteColumnWidth = columns, width
+            row.aprRouteColumnField = field
         end
         for _, key in ipairs(columnKeys) do
             Place(row[key], row, unpack(columns[key]))
@@ -242,7 +246,7 @@ function Rows:Bind(row, record, index, browser, path)
         UI:SetIcon(row.favorite.icon, record.favorite and "favorite" or "favorite-outline")
         row.favorite.icon:SetAlpha(record.favorite and 1 or 0.7)
         row.levels:SetText(record.level and record.level ~= "" and record.level or "-")
-        row.category:SetText(record.category)
+        row.category:SetText(record[field])
         row.category:SetShown(columns.category[2] > 0)
         row.author:SetText(record.author)
         APR:SetFontStringRole(row.author, record.community and "accent" or "base")

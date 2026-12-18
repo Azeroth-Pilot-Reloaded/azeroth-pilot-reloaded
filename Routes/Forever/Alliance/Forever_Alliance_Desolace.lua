@@ -1298,6 +1298,15 @@ APR.RouteQuestStepList["Forever-Alliance-Desolace-Hunter"] = {
             _index = 3,
         },
         {
+            Done = { 98209 },
+            Coord = { x = 492, y = 6581 },
+            RaidIcon = { { npcID = 3649, questID = 98209 } },
+            IsQuestOnQuest = 98209,
+            IsQuestReadyForTurnIn = 98209,
+            OnlyInZones = { 1439 },
+            Zone = 1439,
+        },
+        {
             Waypoint = 1453,
             Coord = { x = 537.16, y = 6369.21 },
             Range = 10,

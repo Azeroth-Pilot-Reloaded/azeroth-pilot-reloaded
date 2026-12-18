@@ -178,6 +178,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore"] = {
                 "LEVEL_HERBALISM_15_ABLE_HERB_EARTHROOT_IMPORTANT",
                 "RATHER_PURCHASE_5_EARTHROOT_AUCTION_HOUSE_LATER",
             },
+            SelfFoundNote = { "LEVEL_HERBALISM_15_ABLE_HERB_EARTHROOT_IMPORTANT" },
             Class = "DRUID",
             _index = 17,
         },

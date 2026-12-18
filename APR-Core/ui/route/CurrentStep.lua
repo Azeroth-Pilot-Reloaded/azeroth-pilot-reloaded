@@ -215,7 +215,7 @@ CurrentStepFrameSettingsButton:SetScript(
 CurrentStepFrameSettingsButton:SetScript(
     "OnEnter",
      --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:207:callback#14", --[[/APR_DIAG]]function(self)
-        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        if not APR:BeginGameTooltip(self, "ANCHOR_RIGHT") then return end
         APR:SetTooltipText(GameTooltip, L["SHOW_MENU"], "currentStep", "base")
         GameTooltip:Show()
     end--[[APR_DIAG]])--[[/APR_DIAG]]
@@ -224,7 +224,7 @@ CurrentStepFrameSettingsButton:SetScript(
     "OnLeave",
 
         --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:216:callback#15", --[[/APR_DIAG]]function(self)
-            GameTooltip:Hide()
+            APR:HideGameTooltip()
         end--[[APR_DIAG]])--[[/APR_DIAG]]
 )
 
@@ -285,7 +285,7 @@ finderButton:SetScript(
 finderButton:SetScript(
     "OnEnter",
      --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:277:callback#20", --[[/APR_DIAG]]function(self)
-        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        if not APR:BeginGameTooltip(self, "ANCHOR_RIGHT") then return end
         APR:SetTooltipText(GameTooltip, L["GF_HEADER_TOOLTIP"], "currentStep", "base")
         if APR.AddTooltipLine and self.count and self.count > 0 then
             APR:AddTooltipLine(
@@ -302,7 +302,7 @@ finderButton:SetScript(
 finderButton:SetScript(
     "OnLeave",
 
-        --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:295:callback#21", --[[/APR_DIAG]]function() GameTooltip:Hide() end--[[APR_DIAG]])--[[/APR_DIAG]]
+        --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:295:callback#21", --[[/APR_DIAG]]function() APR:HideGameTooltip() end--[[APR_DIAG]])--[[/APR_DIAG]]
 )
 if APR.Gamepad and APR.Gamepad.PrepareButton then APR.Gamepad:PrepareButton(finderButton, L["GF_TITLE"]) end
 finderButton:Hide()
@@ -337,13 +337,13 @@ nearestButton:SetScript("OnClick", --[[APR_DIAG]]APRTrace("APR-Core/ui/route/Cur
 end--[[APR_DIAG]])--[[/APR_DIAG]])
 nearestButton:SetScript("OnEnter", --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:328:callback#25", --[[/APR_DIAG]]function(self)
     if not APR.Services then return end
-    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    if not APR:BeginGameTooltip(self, "ANCHOR_RIGHT") then return end
     APR:SetTooltipText(GameTooltip, APR.Services:GetText("FIND_NEAREST"), "currentStep", "base")
     GameTooltip:Show()
 end--[[APR_DIAG]])--[[/APR_DIAG]])
-nearestButton:SetScript("OnLeave", --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:334:callback#26", --[[/APR_DIAG]]function() GameTooltip:Hide() end--[[APR_DIAG]])--[[/APR_DIAG]])
-if APR.Gamepad and APR.Gamepad.PrepareButton then
-    APR.Gamepad:PrepareButton(nearestButton, APR.Services and APR.Services:GetText("FIND_NEAREST") or L["FIND_NEAREST"])
+nearestButton:SetScript("OnLeave", --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:334:callback#26", --[[/APR_DIAG]]function() APR:HideGameTooltip() end--[[APR_DIAG]])--[[/APR_DIAG]])
+if APR.Gamepad and APR.Gamepad.PrepareButton and APR.Services then
+    APR.Gamepad:PrepareButton(nearestButton, APR.Services:GetText("FIND_NEAREST"))
 end
 nearestButton:Hide()
 APR.currentStep.nearestButton = nearestButton
@@ -724,7 +724,7 @@ local function CreateButton(name, parent, width, height, text, script)
     button:SetScript(
         "OnEnter",
          --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:715:callback#44", --[[/APR_DIAG]]function(self)
-            GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+            if not APR:BeginGameTooltip(self, "ANCHOR_BOTTOM") then return end
             APR:AddTooltipLine(GameTooltip, text, "currentStep", "base")
             GameTooltip:Show()
         end--[[APR_DIAG]])--[[/APR_DIAG]]
@@ -732,7 +732,7 @@ local function CreateButton(name, parent, width, height, text, script)
     button:SetScript(
         "OnLeave",
 
-            --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:724:callback#45", --[[/APR_DIAG]]function(self) GameTooltip:Hide() end--[[APR_DIAG]])--[[/APR_DIAG]]
+            --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:724:callback#45", --[[/APR_DIAG]]function(self) APR:HideGameTooltip() end--[[APR_DIAG]])--[[/APR_DIAG]]
     )
     return button
 end--[[APR_DIAG]]; CreateButton = APRTrace("APR-Core/ui/route/CurrentStep.lua:707:CreateButton#43", CreateButton)--[[/APR_DIAG]]
@@ -1301,7 +1301,7 @@ function APR.currentStep:CreateSecureStepButton(questsListKey, itemID, attribute
     IconButton:SetScript(
         "OnEnter",
          --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:1292:callback#75", --[[/APR_DIAG]]function(self)
-            GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+            if not APR:BeginGameTooltip(self, "ANCHOR_BOTTOM") then return end
             if attribute == "item" then
                 GameTooltip:SetItemByID(itemID)
 
@@ -1336,7 +1336,7 @@ function APR.currentStep:CreateSecureStepButton(questsListKey, itemID, attribute
     IconButton:SetScript(
         "OnLeave",
 
-            --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:1328:callback#76", --[[/APR_DIAG]]function(self) GameTooltip:Hide() end--[[APR_DIAG]])--[[/APR_DIAG]]
+            --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:1328:callback#76", --[[/APR_DIAG]]function(self) APR:HideGameTooltip() end--[[APR_DIAG]])--[[/APR_DIAG]]
     )
 
     IconButton.cooldown = IconButton.cooldown
@@ -1500,23 +1500,9 @@ local function UpdateSpellButtonCooldown(IconButton)
 end--[[APR_DIAG]]; UpdateSpellButtonCooldown = APRTrace("APR-Core/ui/route/CurrentStep.lua:1443:UpdateSpellButtonCooldown#81", UpdateSpellButtonCooldown)--[[/APR_DIAG]]
 
 local function UpdateItemButtonCooldown(IconButton)
-    local itemID = tonumber(IconButton.itemID)
-    local startTime, duration, enabled
-    if itemID and C_Item and C_Item.GetItemCooldown then
-        startTime, duration, enabled = C_Item.GetItemCooldown(itemID)
-    elseif itemID and C_Container and C_Container.GetItemCooldown then
-        startTime, duration, enabled = C_Container.GetItemCooldown(itemID)
-    end
-
-    local cooldownEnabled = enabled == true or enabled == 1
-    if
-        cooldownEnabled
-        and type(startTime) == "number"
-        and startTime > 0
-        and type(duration) == "number"
-        and duration > 0
-    then
-        IconButton.cooldown:SetCooldown(startTime, duration)
+    local state, startTime, duration, rate = APR:GetRouteItemCooldown(IconButton.itemID)
+    if state == "cooldown" and startTime then
+        IconButton.cooldown:SetCooldown(startTime, duration, rate)
         IconButton.cooldown:Show()
     else
         ClearStepButtonCooldown(IconButton)

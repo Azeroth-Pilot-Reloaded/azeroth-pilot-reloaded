@@ -99,24 +99,28 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         {
             LootItems = { { itemID = 9264, quantity = 10, questID = 7626, includeBank = false } },
             Note = { "BUY_AUCTION_HOUSE_TRADE_PLAYERS_CRAFT_ALCHEMY" },
+            SelfFoundNote = { "ALCHEMY" },
             AllOf = { audience, { IsQuestOnQuest = 7626, IsQuestUncompleted = 7626, Not = { IsQuestReadyForTurnIn = 7626 } } },
             _index = 10
         },
         {
             LootItems = { { itemID = 14344, quantity = 6, questID = 7627, includeBank = false } },
             Note = { "OBTAIN_ENCHANTING_TRADE" },
+            SelfFoundNote = { "ENCHANTING" },
             AllOf = { audience, { IsQuestOnQuest = 7627, IsQuestUncompleted = 7627, Not = { IsQuestReadyForTurnIn = 7627 } } },
             _index = 11
         },
         {
             LootItems = { { itemID = 11370, quantity = 25, questID = 7627, includeBank = false } },
             Note = { "OBTAIN_MINING_TRADE" },
+            SelfFoundNote = { "MINING" },
             AllOf = { audience, { IsQuestOnQuest = 7627, IsQuestUncompleted = 7627, Not = { IsQuestReadyForTurnIn = 7627 } } },
             _index = 12
         },
         {
             LootItems = { { itemID = 15416, quantity = 35, questID = 7628, includeBank = false } },
             Note = { "OBTAIN_SKINNING_TRADE" },
+            SelfFoundNote = { "SKINNING" },
             AllOf = { audience, { IsQuestOnQuest = 7628, IsQuestUncompleted = 7628, Not = { IsQuestReadyForTurnIn = 7628 } } },
             _index = 13
         },
@@ -166,6 +170,7 @@ APR.RouteQuestStepList["Forever-Class-Warlock-Dreadsteed-Preparation"] = {
         {
             LootItems = { { itemID = 12360, quantity = 3, questID = 7630, includeBank = false } },
             Note = { "BUY_AUCTION_HOUSE_TRADE_PLAYERS_CRAFT_ALCHEMY" },
+            SelfFoundNote = { "ALCHEMY" },
             AllOf = { audience, { IsQuestOnQuest = 7630, IsQuestUncompleted = 7630, Not = { IsQuestReadyForTurnIn = 7630 } } },
             _index = 18
         },

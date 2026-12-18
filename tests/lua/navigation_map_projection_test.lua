@@ -172,6 +172,10 @@ near(x, expected[2274][1])
 near(y, expected[2274][2])
 assert(preview:ProjectPoint({ Coord = point.Coord, uiMapID = 701, instanceID = 9999 }, 2215) == nil,
     "The actual alternate instance cannot borrow the outdoor world's artwork")
+local phaseData = APR.NavigationData
+function phaseData:GetSharedOutdoorWorld(mapID, world)
+    if mapID == 701 and world == 9999 then return 2601 end
+end
 APR.NavigationData = nil
 
 WorldMapFrame, Minimap = env.widget(), env.widget()
@@ -233,6 +237,25 @@ APR.Arrow = { Active = true }
 dofile("APR-Core/features/navigation/Map.lua")
 APR.map:OnInit()
 local tick = APR.map.stepLines.scripts.OnLoop
+do
+    local observed, getPoints = 2601, preview.GetPoints
+    local points = {point}
+    function preview:GetPoints() return points end
+    function APR:GetNavigationPlayerContext()
+        return {instanceID = playerInstance, uiMapID = playerMap, outdoorWorld = observed}
+    end
+    APR.NavigationData = phaseData
+    shownMap, playerMap, playerInstance = 701, 701, 9999
+    tick()
+    assert(APR.map.worldSegments[1].line:IsShown() and APR.map.minimapSegments[1].line:IsShown(),
+        "The player and the next point use one outdoor projection on both maps")
+    observed = nil
+    tick()
+    assert(not APR.map.worldSegments[1].line:IsShown() and not APR.map.minimapSegments[1].line:IsShown(),
+        "Entering an instance at the same XY clears the outdoor segments")
+    shownMap, playerMap, playerInstance = 2215, 2215, 2601
+    APR.NavigationData, APR.GetNavigationPlayerContext, preview.GetPoints = nil, nil, getPoints
+end
 for _, mapID in ipairs({ 2215, 2274, 947, 946 }) do
     shownMap = mapID
     APR.map:QueueMapPins() -- Native SetMapID publishes this change.

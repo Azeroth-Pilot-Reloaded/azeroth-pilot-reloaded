@@ -10,7 +10,7 @@ APR.RouteQuestStepList["Forever-Alliance-Badlands"] = {
     mapID = 1418,
     conditions = { MinLevel = 38, Faction = "Alliance" },
     nextRoute = { "Forever-Alliance-Stranglethorn-Vale-Swamp-of-Sorrows" },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 23 }, [APR.PREFAB_TYPES.Speedrun] = { index = 23 } },
+    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 23 }, [APR.PREFAB_TYPES.Speedrun] = { index = 23, conditions = { MinLevel = 41 } } },
     parallelSteps = {
         {
             repeatable = true,
@@ -226,6 +226,7 @@ APR.RouteQuestStepList["Forever-Alliance-Badlands"] = {
         },
         {
             Note = { "OPTIONAL_BUY_MISSING_QUEST_SUPPLIES_AUCTION_HOUSE", "9_BLUE_PEARLS_1_FROST_OIL_GYROCHRONATOM" },
+            SelfFoundNote = { "9_BLUE_PEARLS_1_FROST_OIL_GYROCHRONATOM" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 24.2, 74.6),
             Zone = 1455,
             _index = 22,
@@ -294,6 +295,13 @@ APR.RouteQuestStepList["Forever-Alliance-Badlands"] = {
             _index = 31,
         },
         {
+            PickUp = { 97617 },
+            Coord = { x = -3437.9, y = -6102.7 },
+            RaidIcon = { { npcID = 269577, questID = 97617 } },
+            MinLevel = 35,
+            Zone = 1418,
+        },
+        {
             Waypoint = 719,
             Fillers = { [2500] = { 1, 2, 3  }, [703] = { 1 } },
             Coord = { x = -3408.01, y = -6609.18 },
@@ -325,6 +333,14 @@ APR.RouteQuestStepList["Forever-Alliance-Badlands"] = {
             RaidIcon = { { npcID = 2739, questID = 719, objectiveIndex = 1 }, { npcID = 2740, questID = 719, objectiveIndex = 1 }, { npcID = 2743, questID = 719, objectiveIndex = 1 }, { npcID = 2742, questID = 719, objectiveIndex = 1 } },
             Zone = 1418,
             _index = 35,
+        },
+        {
+            Qpart = { [97617] = { 2 } },
+            Fillers = { [97617] = { 1 } },
+            Coord = { x = -3398.2, y = -6464.4 },
+            Range = 5,
+            IsQuestOnQuest = 97617,
+            Zone = 1418,
         },
         {
             Waypoint = 718,
@@ -852,12 +868,44 @@ APR.RouteQuestStepList["Forever-Alliance-Badlands"] = {
             _index = 94,
         },
         {
+            Qpart = { [97617] = { 3 } },
+            Fillers = { [97617] = { 1 } },
+            Coord = { x = -3304.4, y = -7020.9 },
+            Range = 5,
+            IsQuestOnQuest = 97617,
+            Zone = 1418,
+        },
+        {
+            Qpart = { [97617] = { 1 } },
+            Coord = { x = -3312.47, y = -6995.03 },
+            Range = 30,
+            RaidIcon = { { npcID = 2893, questID = 97617, objectiveIndex = 1 }, { npcID = 2894, questID = 97617, objectiveIndex = 1 } },
+            IsQuestOnQuest = 97617,
+            Zone = 1418,
+        },
+        {
+            PickUp = { 78823 },
+            Button = { ["78823"] = 211269 },
+            NoArrow = true,
+            IsQuestNotOnQuest = 78823,
+            IsQuestUncompleted = 78823,
+            ItemCount = { itemID = 211269, count = 1, includeBank = false },
+            MinLevel = 26,
+        },
+        {
             Done = { 732 },
             Coord = { x = -3619.9, y = -6789.4 },
             RaidIcon = { { npcID = 2888, questID = 732 } },
             IsQuestOnQuest = 732,
             Zone = 1418,
             _index = 95,
+        },
+        {
+            Done = { 97617 },
+            Coord = { x = -3437.9, y = -6102.7 },
+            RaidIcon = { { npcID = 269577, questID = 97617 } },
+            IsQuestOnQuest = 97617,
+            Zone = 1418,
         },
         {
             LeaveQuests = { 706 },

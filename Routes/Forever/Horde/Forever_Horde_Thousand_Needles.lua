@@ -12,9 +12,12 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
     nextRoute = {
         "Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands",
         { route = "Forever-Shared-Dungeons-Razorfen-Kraul", conditions = { Faction = "Horde", MinLevel = 30, SkipForLvl = 38 } },
-        { route = "Forever-Shared-Dungeons-Gnomeregan", conditions = { Faction = "Horde", MinLevel = 31, SkipForLvl = 39 } },
     },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 9 }, [APR.PREFAB_TYPES.Speedrun] = { index = 9 } },
+    prefab = {
+        [APR.PREFAB_TYPES.Leveling] = { index = 9 },
+        [APR.PREFAB_TYPES.Speedrun] = { index = 9 },
+        [APR.PREFAB_TYPES.Dungeons] = { index = 9, conditions = { MinLevel = 28 } },
+    },
     parallelSteps = {
         {
             conditions = { EquippedItemStat = { { slot = 17, stat = "QUALITY", operator = "<", value = 7.0, precision = 1, allowMissing = true }, { slot = 17, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = "<", value = 16.56, precision = 2, allowMissing = true } }, MinLevel = 29, ItemCount = { itemID = 2526, count = 1, includeBank = false }, EquippedItem = { slot = 17, itemID = 2526, invert = true }, Race = { "Orc", "Scourge", "Skyborne", "Troll" }, Class = "ROGUE" },
@@ -120,6 +123,7 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         {
             BuyMerchant = { { isSupply = true, itemID = 2526, quantity = 1 } },
             Note = { "CHECK_AUCTION_HOUSE_GEAR_UPGRADE" },
+            SelfFoundNote = false,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 53, 56.63),
             Range = 5,
             RaidIcon = { { npcID = 3021 } },
@@ -2769,6 +2773,18 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
             _index = 300,
         },
         {
+            Done = { 972 },
+            Coord = { x = -4047.86, y = -1345.39 },
+            RaidIcon = { { npcID = 5901, questID = 972 } },
+            AllOf = { { IsQuestOnQuest = 63 } },
+            Class = "SHAMAN",
+            IsQuestCompleted = 220,
+            IsQuestOnQuest = 972,
+            IsQuestReadyForTurnIn = 972,
+            ItemCount = { itemID = 6637, count = 1, operator = "<", includeBank = false },
+            Zone = 1413,
+        },
+        {
             LootItems = { { itemID = 6637, quantity = 1, includeBank = false } },
             Note = { "NO_WATER_SAPTA_SPEAK_ISLEN_COMPLETE_REPEATABLE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1413, 65.83, 43.78),
@@ -3117,8 +3133,15 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-Second-Visit"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1441,
     conditions = { MinLevel = 30, Faction = "Horde" },
-    nextRoute = { "Forever-Horde-Desolace-First-Visit" },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 11 }, [APR.PREFAB_TYPES.Speedrun] = { index = 11 } },
+    nextRoute = {
+        "Forever-Horde-Desolace-First-Visit",
+        "Forever-Horde-Dungeons-Stranglethorn-Vale-First-Visit",
+    },
+    prefab = {
+        [APR.PREFAB_TYPES.Leveling] = { index = 11 },
+        [APR.PREFAB_TYPES.Speedrun] = { index = 11 },
+        [APR.PREFAB_TYPES.Dungeons] = { index = 11, conditions = { MinLevel = 34 } },
+    },
     parallelSteps = {
         {
             repeatable = true,
@@ -3282,6 +3305,15 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-Second-Visit"] = {
             _index = 12,
         },
         {
+            Qpart = { [97985] = { 1 } },
+            Note = { "GROUP", "PATROLS_AROUND_AREA", "SKIP_STEP_UNABLE_FIND_GROUP" },
+            Coord = { x = -3096, y = -5661.5 },
+            Range = 50,
+            RaidIcon = { { npcID = 270094, questID = 97985, objectiveIndex = 1 } },
+            IsQuestOnQuest = 97985,
+            Zone = 1441,
+        },
+        {
             Done = { 1146 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1441, 67.58, 63.95),
             Zone = 1441,
@@ -3386,7 +3418,7 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-Second-Visit"] = {
             Qpart = { [1147] = { 3 } },
             Fillers = { [1148] = { 1, 2, 3 } },
             Note = { "CAREFUL_CRY_HELP_ATTACKED_ACCIDENTLY_AGGRO_MULTIPLE" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1441, 66.32, 86.18),
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1441, 66.22, 86.18),
             Range = 30,
             RaidIcon = { { npcID = 4131 } },
             IsQuestOnQuest = 1147,

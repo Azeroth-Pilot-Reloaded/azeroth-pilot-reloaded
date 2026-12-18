@@ -18,6 +18,12 @@ APR = { RegisterFontString = noop, Color = { defaultBackdrop = {}, white = { 1, 
 function APR:NewModule() return {} end
 
 APRSecret:Attach(APR)
+function UnitNameUnmodified() return secret, secret end
+local first, last = APR:SafeUnitNameUnmodified("target", "unavailable")
+assert(first == "unavailable" and last == nil)
+function UnitNameUnmodified() return "Readable", secret end
+first, last = APR:SafeUnitNameUnmodified("target")
+assert(first == "Readable" and last == nil)
 local guid, creatureID = "Creature-0-0-0-0-185-0", 185
 local calls = 0
 function UnitGUID() return guid end

@@ -62,6 +62,26 @@ assert(#calls == 1 and calls[1].id == 2, "An ineligible ammo entry is neither bo
 APR:UpdatePurchaseTracking(2, 3)
 assert(advances == 1)
 selected = true
+local earned = { [41] = true }
+function APR:IsAchievementStepComplete(step)
+    assert(step.Achievement.achievementID == 20)
+    return earned[step.Achievement.criteriaID] == true
+end
+local purchases = {
+    { itemID = 1, quantity = 1, targetStock = true, Achievement = { achievementID = 20, criteriaID = 41 } },
+    { itemID = 2, quantity = 1, targetStock = true, Achievement = { achievementID = 20, criteriaID = 42 } },
+}
+local stock = { { itemID = 1 }, { itemID = 2 } }
+run(purchases, {}, stock)
+assert(#calls == 1 and calls[1].id == 2 and calls[1].quantity == 1, "Skip the item for the completed criterion")
+APR:UpdatePurchaseTracking(2, 1)
+assert(advances == 1, "Only the outstanding criterion requires a receipt")
+run(purchases, { [2] = 1 }, stock)
+assert(#calls == 0 and advances == 1, "An item already carried covers the remaining criterion")
+earned[42] = true
+run(purchases, {}, stock)
+assert(#calls == 0 and advances == 1, "Do not replace consumed items after their criteria are complete")
+
 run({ { itemID = 1, quantityFromItemID = 2, targetStock = true } }, { [1] = 2, [2] = 7 }, { { itemID = 1 } })
 assert(calls[1].quantity == 5, "Buy only the spices missing for the carried ingredients")
 run({ { itemID = 1, quantityFromItemID = 2, targetStock = true } }, {}, { { itemID = 1 } })

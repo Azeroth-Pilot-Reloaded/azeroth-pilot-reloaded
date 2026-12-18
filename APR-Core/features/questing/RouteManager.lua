@@ -1375,6 +1375,10 @@ APRTrace(
             -- Future events can be added here
         end
 
+        if conditions.SelfFound ~= nil and APR:IsSelfFoundCharacter() ~= conditions.SelfFound then
+            return false
+        end
+
         -- AlliedRace (boolean: true = must be allied, false = must NOT be allied)
         if conditions.AlliedRace ~= nil then
             local isAllied = APR:IsAlliedRace()

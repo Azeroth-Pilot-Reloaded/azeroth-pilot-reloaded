@@ -882,6 +882,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
                 { quantity = 6, itemID = 12238, questID = 1141 },
             },
             Note = { "YOU_NEED_50_COOKING", "NOT_WANT_CANNOT_SKIP_STEP", "BUY_COOKING_MEAT_AUCTION_HOUSE" },
+            SelfFoundNote = { "YOU_NEED_50_COOKING", "NOT_WANT_CANNOT_SKIP_STEP", "KEEP_BOAR_MEAT_COOKING" },
             Coord = { x = 660.28, y = -8814.55 },
             AllOf = {
                 { Skill = { skill = "cooking", rank = 50, operator = "<" } },

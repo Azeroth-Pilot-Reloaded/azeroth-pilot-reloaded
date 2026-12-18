@@ -240,7 +240,7 @@ local function MatchContainerStrata(widget)
     -- AceGUI containers explicitly use FULLSCREEN_DIALOG. Embedded content must share its host's strata.
     if widget.type == "InlineGroup" or widget.type == "ScrollFrame" or widget.type == "SimpleGroup" then
         local parent = widget.frame:GetParent()
-        if parent then widget.frame:SetFrameStrata(parent:GetFrameStrata()) end
+        APR:CopyFrameStrata(widget.frame, parent)
     end
     for _, child in ipairs(widget.children or {}) do
         MatchContainerStrata(child)
@@ -861,7 +861,7 @@ function APR.UI:SettingsHost(parent)
     end
     local host = gui:Create("APRSettingsHost")
     host.frame:SetParent(parent)
-    host.frame:SetFrameStrata(parent:GetFrameStrata())
+    APR:CopyFrameStrata(host.frame, parent)
     host.frame:SetPoint("TOPLEFT")
     host.frame:SetPoint("BOTTOMRIGHT")
     function host:ResizeToParent()

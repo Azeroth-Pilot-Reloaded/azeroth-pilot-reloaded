@@ -54,22 +54,22 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Range = 40.0,
             AnyOf = {
                 {
-                    SkipInZones = { 1421, 1458 },
+                    SkipInZones = { 1421, 1458, 1420 },
                     Race = "Orc",
                     Class = { "HUNTER", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR" },
                 },
                 {
-                    SkipInZones = { 1421, 1458 },
+                    SkipInZones = { 1421, 1458, 1420 },
                     Race = "Troll",
                     Class = { "HUNTER", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR" },
                 },
-                { SkipInZones = { 1421, 1458 }, Race = "Tauren" },
+                { SkipInZones = { 1421, 1458, 1420 }, Race = "Tauren" },
                 {
-                    SkipInZones = { 1421, 1458 },
+                    SkipInZones = { 1421, 1458, 1420 },
                     Race = "Scourge",
                     Class = { "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" },
                 },
-                { SkipInZones = { 1421, 1458 }, Race = "Skyborne" },
+                { SkipInZones = { 1421, 1458, 1420 }, Race = "Skyborne" },
             },
             Zone = 1411,
             _index = 3,
@@ -80,7 +80,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Coord = { x = -4648.55, y = 1321.88 },
             Range = 40.0,
             Class = "MAGE",
-            SkipInZones = { 1421, 1458 },
+            SkipInZones = { 1421, 1458, 1420 },
             Zone = 1411,
             _index = 4,
         },
@@ -99,28 +99,75 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             _index = 6,
         },
         {
+            Qpart = { [358] = { 1 } },
+            Fillers = { [358] = { 3 } },
+            Coord = { x = 540.565, y = 2578.275 },
+            Range = 30,
+            RaidIcon = { { npcID = 1941, questID = 358, objectiveIndex = 1 } },
+            IsQuestOnQuest = 358,
+            Zone = 1420,
+            _index = 7,
+        },
+        {
+            Qpart = { [358] = { 2, 3 } },
+            Coord = { x = 359.82, y = 2795.775 },
+            Range = 30,
+            RaidIcon = { { npcID = 1675, questID = 358, objectiveIndex = 2 }, { npcID = 1674, questID = 358, objectiveIndex = 3 } },
+            IsQuestOnQuest = 358,
+            Zone = 1420,
+            _index = 8,
+        },
+        {
+            Done = { 358 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 61.26, 50.84),
+            RaidIcon = { { npcID = 1499, questID = 358 } },
+            IsQuestOnQuest = 358,
+            Zone = 1420,
+            _index = 9,
+        },
+        {
+            PickUp = { 359 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 61.26, 50.84),
+            RaidIcon = { { npcID = 1499, questID = 359 } },
+            Faction = "Horde",
+            IsQuestCompleted = 358,
+            IsQuestNotOnQuest = 356,
+            IsQuestUncompleted = 356,
+            Zone = 1420,
+            _index = 10,
+        },
+        {
+            Done = { 359 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 65.49, 60.25),
+            RaidIcon = { { npcID = 1495, questID = 359 } },
+            IsQuestOnQuest = 359,
+            Zone = 1420,
+            _index = 11,
+        },
+        {
             PickUp = { 356 },
             Coord = { x = 74.2, y = 2022.7 },
             IsQuestNotOnQuest = 99156,
             IsQuestUncompleted = 99156,
             Not = { AnyOf = { { IsQuestOnQuest = 92422 }, { IsQuestCompleted = 92422 } } },
             Zone = 1420,
-            _index = 7,
+            _index = 12,
         },
         {
             Qpart = { [356] = { 1, 2 } },
             Coord = { x = -324.55, y = 2000.48 },
             Range = 30,
+            RaidIcon = { { npcID = 1529, questID = 356, objectiveIndex = 1 }, { npcID = 1532, questID = 356, objectiveIndex = 2 } },
             IsQuestOnQuest = 356,
             Zone = 1420,
-            _index = 8,
+            _index = 13,
         },
         {
             Done = { 356 },
             Coord = { x = 73.8, y = 2022.3 },
             IsQuestOnQuest = 356,
             Zone = 1420,
-            _index = 9,
+            _index = 14,
         },
         {
             PickUp = { 99156 },
@@ -128,21 +175,23 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestCompleted = 356,
             Not = { AnyOf = { { IsQuestOnQuest = 92422 }, { IsQuestCompleted = 92422 } } },
             Zone = 1420,
-            _index = 10,
+            _index = 15,
         },
         {
             Qpart = { [99156] = { 1 } },
             Coord = { x = -765.2, y = 2518.7 },
+            Range = 35,
+            RaidIcon = { { npcID = 276020, questID = 99156, objectiveIndex = 1 } },
             IsQuestOnQuest = 99156,
             Zone = 1420,
-            _index = 11,
+            _index = 16,
         },
         {
             Done = { 99156 },
             Coord = { x = 74.2, y = 2022.4 },
             IsQuestOnQuest = 99156,
             Zone = 1420,
-            _index = 12,
+            _index = 17,
         },
         {
             PickUp = { 92422 },
@@ -150,12 +199,12 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 251001, questID = 92422 } },
             IsQuestCompleted = 99156,
             Zone = 1420,
-            _index = 13,
+            _index = 18,
         },
         {
             PickUp = { 92401 },
             Note = { "POSSIBLE_SOMEBODY_GROUP_SHARE_FOLLOWING_QUEST" },
-            _index = 14,
+            _index = 19,
         },
         {
             Waypoint = 441,
@@ -163,7 +212,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Coord = { x = 240.75, y = 1877.57 },
             Range = 5,
             Zone = 1420,
-            _index = 15,
+            _index = 20,
         },
         {
             Waypoint = 441,
@@ -171,7 +220,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Coord = { x = 239.14, y = 1749.54 },
             Range = 35.0,
             Zone = 1458,
-            _index = 16,
+            _index = 21,
         },
         {
             Waypoint = 441,
@@ -179,7 +228,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Coord = { x = 255.64, y = 1724.7 },
             Range = 35.0,
             Zone = 1458,
-            _index = 17,
+            _index = 22,
         },
         {
             Waypoint = 441,
@@ -187,7 +236,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Coord = { x = 240.68, y = 1706.97 },
             Range = 10.0,
             Zone = 1458,
-            _index = 18,
+            _index = 23,
         },
         {
             Waypoint = 441,
@@ -195,7 +244,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Coord = { x = 241.06, y = 1660.12 },
             Range = 10.0,
             Zone = 1458,
-            _index = 19,
+            _index = 24,
         },
         {
             Waypoint = 441,
@@ -203,7 +252,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Coord = { x = 257.08, y = 1623.38 },
             Range = 10.0,
             Zone = 1458,
-            _index = 20,
+            _index = 25,
         },
         {
             Waypoint = 441,
@@ -211,7 +260,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Coord = { x = 244.51, y = 1598.73 },
             Range = 15.0,
             Zone = 1458,
-            _index = 21,
+            _index = 26,
         },
         {
             Waypoint = 441,
@@ -219,21 +268,21 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Coord = { x = 266.3, y = 1567.2 },
             Range = 20.0,
             Zone = 1458,
-            _index = 22,
+            _index = 27,
         },
         {
             Done = { 441 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 62.02, 42.76),
             IsQuestCompleted = 440,
             Zone = 1458,
-            _index = 23,
+            _index = 28,
         },
         {
             PickUp = { 530 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 62.02, 42.76),
             IsQuestCompleted = 440,
             Zone = 1458,
-            _index = 24,
+            _index = 29,
         },
         {
             GetFP = 11,
@@ -245,7 +294,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
                 { Class = "HUNTER" },
             },
             Zone = 1458,
-            _index = 25,
+            _index = 30,
         },
         {
             PickUp = { 450 },
@@ -254,7 +303,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestNotOnQuest = 451,
             IsQuestUncompleted = 451,
             Zone = 1458,
-            _index = 26,
+            _index = 31,
         },
         {
             Waypoint = 95216,
@@ -263,7 +312,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 11835 } },
             IsQuestCompleted = 451,
             Zone = 1458,
-            _index = 27,
+            _index = 32,
         },
         {
             Waypoint = 95216,
@@ -272,7 +321,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 11835 } },
             IsQuestCompleted = 451,
             Zone = 1458,
-            _index = 28,
+            _index = 33,
         },
         {
             PickUp = { 95216 },
@@ -280,7 +329,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 11835, questID = 95216 } },
             IsQuestCompleted = 451,
             Zone = 1458,
-            _index = 29,
+            _index = 34,
         },
         {
             Waypoint = 92421,
@@ -288,7 +337,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Range = 50.0,
             RaidIcon = { { npcID = 266484 } },
             Zone = 1458,
-            _index = 30,
+            _index = 35,
         },
         {
             Waypoint = 92421,
@@ -296,7 +345,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Range = 50.0,
             RaidIcon = { { npcID = 266484 } },
             Zone = 1458,
-            _index = 31,
+            _index = 36,
         },
         {
             Waypoint = 92421,
@@ -304,7 +353,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Range = 50.0,
             RaidIcon = { { npcID = 266484 } },
             Zone = 1458,
-            _index = 32,
+            _index = 37,
         },
         {
             Waypoint = 92421,
@@ -312,7 +361,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Range = 50.0,
             RaidIcon = { { npcID = 266484 } },
             Zone = 1458,
-            _index = 33,
+            _index = 38,
         },
         {
             Waypoint = 92421,
@@ -320,7 +369,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Range = 50.0,
             RaidIcon = { { npcID = 266484 } },
             Zone = 1458,
-            _index = 34,
+            _index = 39,
         },
         {
             Waypoint = 92421,
@@ -328,7 +377,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Range = 50.0,
             RaidIcon = { { npcID = 266484 } },
             Zone = 1458,
-            _index = 35,
+            _index = 40,
         },
         {
             Waypoint = 92421,
@@ -336,14 +385,14 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Range = 50.0,
             RaidIcon = { { npcID = 266484 } },
             Zone = 1458,
-            _index = 36,
+            _index = 41,
         },
         {
             PickUp = { 92421 },
             Coord = { x = 316.0, y = 1304.8 },
             RaidIcon = { { npcID = 266484, questID = 92421 } },
             Zone = 1458,
-            _index = 37,
+            _index = 42,
         },
         {
             Done = { 5725 },
@@ -353,7 +402,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestReadyForTurnIn = 5725,
             IsQuestUncompleted = 5725,
             Zone = 1458,
-            _index = 38,
+            _index = 43,
         },
         {
             Waypoint = 92422,
@@ -370,7 +419,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             OnlyInZones = { 1458 },
             SkipInZones = { 1421 },
             Zone = 1458,
-            _index = 39,
+            _index = 44,
         },
         {
             Waypoint = 92422,
@@ -387,7 +436,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             OnlyInZones = { 1458 },
             SkipInZones = { 1421 },
             Zone = 1458,
-            _index = 40,
+            _index = 45,
         },
         {
             Waypoint = 92422,
@@ -404,7 +453,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             OnlyInZones = { 1458 },
             SkipInZones = { 1421 },
             Zone = 1458,
-            _index = 41,
+            _index = 46,
         },
         {
             Waypoint = 92422,
@@ -421,7 +470,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             OnlyInZones = { 1458 },
             SkipInZones = { 1421 },
             Zone = 1458,
-            _index = 42,
+            _index = 47,
         },
         {
             Waypoint = 92422,
@@ -438,7 +487,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             OnlyInZones = { 1458 },
             SkipInZones = { 1421 },
             Zone = 1458,
-            _index = 43,
+            _index = 48,
         },
         {
             Waypoint = 92422,
@@ -455,7 +504,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             OnlyInZones = { 1458 },
             SkipInZones = { 1421 },
             Zone = 1458,
-            _index = 44,
+            _index = 49,
         },
         {
             Waypoint = 92422,
@@ -472,7 +521,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             OnlyInZones = { 1458 },
             SkipInZones = { 1421 },
             Zone = 1458,
-            _index = 45,
+            _index = 50,
         },
         {
             Waypoint = 92422,
@@ -489,7 +538,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             OnlyInZones = { 1458 },
             SkipInZones = { 1421 },
             Zone = 1458,
-            _index = 46,
+            _index = 51,
         },
         {
             Waypoint = 92422,
@@ -506,7 +555,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             OnlyInZones = { 1458 },
             SkipInZones = { 1421 },
             Zone = 1420,
-            _index = 47,
+            _index = 52,
         },
         {
             Waypoint = 92422,
@@ -521,7 +570,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestUncompleted = 92401,
             SkipInZones = { 1421 },
             Zone = 1420,
-            _index = 48,
+            _index = 53,
         },
         {
             Waypoint = 92422,
@@ -536,7 +585,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestUncompleted = 92401,
             SkipInZones = { 1421 },
             Zone = 1421,
-            _index = 49,
+            _index = 54,
         },
         {
             Waypoint = 92422,
@@ -550,7 +599,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestNotOnQuest = 92401,
             IsQuestUncompleted = 92401,
             Zone = 1421,
-            _index = 50,
+            _index = 55,
         },
         {
             Waypoint = 92422,
@@ -564,7 +613,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestNotOnQuest = 92401,
             IsQuestUncompleted = 92401,
             Zone = 1421,
-            _index = 51,
+            _index = 56,
         },
         {
             Waypoint = 92422,
@@ -578,7 +627,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestNotOnQuest = 92401,
             IsQuestUncompleted = 92401,
             Zone = 1421,
-            _index = 52,
+            _index = 57,
         },
         {
             Waypoint = 92422,
@@ -592,7 +641,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestNotOnQuest = 92401,
             IsQuestUncompleted = 92401,
             Zone = 1421,
-            _index = 53,
+            _index = 58,
         },
         {
             Waypoint = 92422,
@@ -606,7 +655,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestNotOnQuest = 92401,
             IsQuestUncompleted = 92401,
             Zone = 1421,
-            _index = 54,
+            _index = 59,
         },
         {
             UseFlightPath = 92422,
@@ -622,35 +671,35 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestNotOnQuest = 92401,
             IsQuestUncompleted = 92401,
             Zone = 1458,
-            _index = 55,
+            _index = 60,
         },
         {
             PickUp = { 92401 },
             Coord = { x = 1579.6, y = 461.7 },
             RaidIcon = { { npcID = 250686, questID = 92401 } },
             Zone = 1421,
-            _index = 56,
+            _index = 61,
         },
         {
             Qpart = { [450] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1421, 42.98, 73.22),
             IsQuestOnQuest = 450,
             Zone = 1421,
-            _index = 57,
+            _index = 62,
         },
         {
             Done = { 450 },
             Coord = { x = 1649.4, y = 522.5 },
             IsQuestOnQuest = 450,
             Zone = 1421,
-            _index = 58,
+            _index = 63,
         },
         {
             PickUp = { 451 },
             Coord = { x = 1649.4, y = 522.5 },
             IsQuestCompleted = 450,
             Zone = 1421,
-            _index = 59,
+            _index = 64,
         },
         {
             Qpart = { [451] = { 2 } },
@@ -659,7 +708,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Range = 30,
             IsQuestOnQuest = 451,
             Zone = 1421,
-            _index = 60,
+            _index = 65,
         },
         {
             Qpart = { [451] = { 1 } },
@@ -668,7 +717,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Range = 30,
             IsQuestOnQuest = 451,
             Zone = 1421,
-            _index = 61,
+            _index = 66,
         },
         {
             Qpart = { [451] = { 3 } },
@@ -676,7 +725,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Range = 30,
             IsQuestOnQuest = 451,
             Zone = 1421,
-            _index = 62,
+            _index = 67,
         },
         {
             UseFlightPath = 92422,
@@ -686,7 +735,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             OnlyInZones = { 1421 },
             SkipInZones = { 1458 },
             Zone = 1421,
-            _index = 63,
+            _index = 68,
         },
         {
             Done = { 451 },
@@ -694,14 +743,14 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestOnQuest = 451,
             IsQuestReadyForTurnIn = 451,
             Zone = 1458,
-            _index = 64,
+            _index = 69,
         },
         {
             PickUp = { 95216 },
             Coord = { x = 428.4, y = 1417.7 },
             IsQuestCompleted = 451,
             Zone = 1458,
-            _index = 65,
+            _index = 70,
         },
         {
             EnterInstance = { dungeonKey = "ROL" },
@@ -709,7 +758,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Dungeon = "ROL",
             InstanceQuest = true,
             Zone = 1458,
-            _index = 66,
+            _index = 71,
         },
         {
             PickUp = { 95204 },
@@ -721,7 +770,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             InstanceQuest = true,
             IsQuestNotOnQuest = 95204,
             IsQuestUncompleted = 95204,
-            _index = 67,
+            _index = 72,
         },
         {
             KillNPC = { dungeonKey = "ROL", npcID = 250483, name = "Witherfang" },
@@ -729,7 +778,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             NoArrow = true,
             Dungeon = "ROL",
             InstanceQuest = true,
-            _index = 68,
+            _index = 73,
         },
         {
             Qpart = { [95216] = { 1 } },
@@ -739,7 +788,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             InstanceQuest = true,
             RaidIcon = { { npcID = 250483, questID = 95216, objectiveIndex = 1 } },
             IsQuestOnQuest = 95216,
-            _index = 69,
+            _index = 74,
         },
         {
             KillNPC = { dungeonKey = "ROL", npcID = 250660, name = "The Baron" },
@@ -747,7 +796,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             NoArrow = true,
             Dungeon = "ROL",
             InstanceQuest = true,
-            _index = 70,
+            _index = 75,
         },
         {
             LootItems = { { itemID = 280438, quantity = 1, questID = 97288 } },
@@ -760,7 +809,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 250660, questID = 92421, objectiveIndex = 1 } },
             IsQuestNotOnQuest = 97288,
             IsQuestUncompleted = 97288,
-            _index = 71,
+            _index = 76,
         },
         {
             PickUp = { 97288 },
@@ -773,7 +822,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 250660, questID = 92421, objectiveIndex = 1 } },
             IsQuestNotOnQuest = 97288,
             IsQuestUncompleted = 97288,
-            _index = 72,
+            _index = 77,
         },
         {
             KillNPC = { dungeonKey = "ROL", npcID = 250657, name = "Rath'mael" },
@@ -781,7 +830,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             NoArrow = true,
             Dungeon = "ROL",
             InstanceQuest = true,
-            _index = 73,
+            _index = 78,
         },
         {
             Qpart = { [92422] = { 1 } },
@@ -789,9 +838,9 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             NoArrow = true,
             Dungeon = "ROL",
             InstanceQuest = true,
-            RaidIcon = { { npcID = 250842 } },
+            RaidIcon = { { npcID = 250657, questID = 92422, objectiveIndex = 1 } },
             IsQuestOnQuest = 92422,
-            _index = 74,
+            _index = 79,
         },
         {
             Qpart = { [92401] = { 1 } },
@@ -801,7 +850,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             InstanceQuest = true,
             RaidIcon = { { npcID = 250842, questID = 92401, objectiveIndex = 1 } },
             IsQuestOnQuest = 92401,
-            _index = 75,
+            _index = 80,
         },
         {
             Qpart = { [92421] = { 1 } },
@@ -811,7 +860,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             InstanceQuest = true,
             RaidIcon = { { npcID = 255964, questID = 92421, objectiveIndex = 1 } },
             IsQuestOnQuest = 92421,
-            _index = 76,
+            _index = 81,
         },
         {
             LootItems = { { itemID = 275521, quantity = 1, questID = 95204 } },
@@ -822,7 +871,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             InstanceQuest = true,
             IsQuestNotOnQuest = 95204,
             IsQuestUncompleted = 95204,
-            _index = 77,
+            _index = 82,
         },
         {
             PickUp = { 95204 },
@@ -833,14 +882,14 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             InstanceQuest = true,
             IsQuestNotOnQuest = 95204,
             IsQuestUncompleted = 95204,
-            _index = 78,
+            _index = 83,
         },
         {
             LeaveInstance = { dungeonKey = "ROL" },
             NoArrow = true,
             Dungeon = "ROL",
             InstanceQuest = true,
-            _index = 79,
+            _index = 84,
         },
         {
             Done = { 92422 },
@@ -850,7 +899,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestReadyForTurnIn = 92422,
             IsQuestUncompleted = 92422,
             Zone = 1420,
-            _index = 80,
+            _index = 85,
         },
         {
             Waypoint = 95204,
@@ -858,7 +907,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Coord = { x = 240.75, y = 1877.57 },
             Range = 5,
             Zone = 1420,
-            _index = 81,
+            _index = 86,
         },
         {
             Waypoint = 95204,
@@ -866,7 +915,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Coord = { x = 239.14, y = 1749.54 },
             Range = 35.0,
             Zone = 1458,
-            _index = 82,
+            _index = 87,
         },
         {
             Waypoint = 95204,
@@ -874,7 +923,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Coord = { x = 255.64, y = 1724.7 },
             Range = 35.0,
             Zone = 1458,
-            _index = 83,
+            _index = 88,
         },
         {
             Waypoint = 95204,
@@ -882,7 +931,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Coord = { x = 240.68, y = 1706.97 },
             Range = 10.0,
             Zone = 1458,
-            _index = 84,
+            _index = 89,
         },
         {
             Waypoint = 95204,
@@ -890,7 +939,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Coord = { x = 241.06, y = 1660.12 },
             Range = 10.0,
             Zone = 1458,
-            _index = 85,
+            _index = 90,
         },
         {
             Waypoint = 95204,
@@ -898,7 +947,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Coord = { x = 257.08, y = 1623.38 },
             Range = 10.0,
             Zone = 1458,
-            _index = 86,
+            _index = 91,
         },
         {
             Waypoint = 95204,
@@ -906,7 +955,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Coord = { x = 244.51, y = 1598.73 },
             Range = 15.0,
             Zone = 1458,
-            _index = 87,
+            _index = 92,
         },
         {
             Waypoint = 95204,
@@ -914,7 +963,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Coord = { x = 266.3, y = 1567.2 },
             Range = 20.0,
             Zone = 1458,
-            _index = 88,
+            _index = 93,
         },
         {
             BuyMerchant = { { itemID = 281246, quantity = 1, questID = 97291 } },
@@ -923,7 +972,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 4554 } },
             ItemCount = { itemID = 281246, count = 1, operator = "<" },
             Zone = 1458,
-            _index = 89,
+            _index = 94,
         },
         {
             LootItems = { { itemID = 275521, quantity = 1, questID = 95204 } },
@@ -932,7 +981,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Dungeon = "ROL",
             InstanceQuest = true,
             IsQuestOnQuest = 95204,
-            _index = 90,
+            _index = 95,
         },
         {
             Done = { 95204 },
@@ -940,7 +989,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 7825, questID = 95204 } },
             IsQuestOnQuest = 95204,
             Zone = 1458,
-            _index = 91,
+            _index = 96,
         },
         {
             BuyMerchant = { { itemID = 8923, quantity = 1, questID = 97291 } },
@@ -948,7 +997,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 4585 } },
             ItemCount = { itemID = 8923, count = 1, operator = "<" },
             Zone = 1458,
-            _index = 92,
+            _index = 97,
         },
         {
             Waypoint = 95216,
@@ -959,7 +1008,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestReadyForTurnIn = 95216,
             IsQuestUncompleted = 95216,
             Zone = 1458,
-            _index = 93,
+            _index = 98,
         },
         {
             Waypoint = 95216,
@@ -970,7 +1019,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestReadyForTurnIn = 95216,
             IsQuestUncompleted = 95216,
             Zone = 1458,
-            _index = 94,
+            _index = 99,
         },
         {
             Done = { 95216 },
@@ -980,7 +1029,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestReadyForTurnIn = 95216,
             IsQuestUncompleted = 95216,
             Zone = 1458,
-            _index = 95,
+            _index = 100,
         },
         {
             Done = { 97288 },
@@ -988,7 +1037,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 2055, questID = 97288 } },
             IsQuestOnQuest = 97288,
             Zone = 1458,
-            _index = 96,
+            _index = 101,
         },
         {
             PickUp = { 97289 },
@@ -996,7 +1045,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 2055, questID = 97289 } },
             IsQuestOnQuest = 97288,
             Zone = 1458,
-            _index = 97,
+            _index = 102,
         },
         {
             PickUp = { 97289 },
@@ -1004,7 +1053,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 2055, questID = 97289 } },
             IsQuestCompleted = 97288,
             Zone = 1458,
-            _index = 98,
+            _index = 103,
         },
         {
             Done = { 97289 },
@@ -1012,7 +1061,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 271613, questID = 97289 } },
             IsQuestOnQuest = 97289,
             Zone = 1458,
-            _index = 99,
+            _index = 104,
         },
         {
             PickUp = { 97290 },
@@ -1020,7 +1069,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 271613, questID = 97290 } },
             IsQuestOnQuest = 97289,
             Zone = 1458,
-            _index = 100,
+            _index = 105,
         },
         {
             PickUp = { 97290 },
@@ -1028,7 +1077,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 271613, questID = 97290 } },
             IsQuestCompleted = 97289,
             Zone = 1458,
-            _index = 101,
+            _index = 106,
         },
         {
             Done = { 97290 },
@@ -1036,7 +1085,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 2055, questID = 97290 } },
             IsQuestOnQuest = 97290,
             Zone = 1458,
-            _index = 102,
+            _index = 107,
         },
         {
             PickUp = { 97291 },
@@ -1044,7 +1093,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 2055, questID = 97291 } },
             IsQuestOnQuest = 97290,
             Zone = 1458,
-            _index = 103,
+            _index = 108,
         },
         {
             PickUp = { 97291 },
@@ -1052,19 +1101,19 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 2055, questID = 97291 } },
             IsQuestCompleted = 97290,
             Zone = 1458,
-            _index = 104,
+            _index = 109,
         },
         {
             PickUp = { 1013 },
             Coord = { x = 357.62, y = 1529.15 },
             Zone = 1458,
-            _index = 105,
+            _index = 110,
         },
         {
             LootItems = { { itemID = 281300, quantity = 1, questID = 97291 } },
             Coord = { x = 356.7, y = 1563.5 },
             Zone = 1458,
-            _index = 106,
+            _index = 111,
         },
         {
             Done = { 97291 },
@@ -1072,7 +1121,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 2055, questID = 97291 } },
             IsQuestOnQuest = 97291,
             Zone = 1458,
-            _index = 107,
+            _index = 112,
         },
         {
             PickUp = { 97292 },
@@ -1080,7 +1129,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 2055, questID = 97292 } },
             IsQuestOnQuest = 97291,
             Zone = 1458,
-            _index = 108,
+            _index = 113,
         },
         {
             PickUp = { 97292 },
@@ -1088,7 +1137,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             RaidIcon = { { npcID = 2055, questID = 97292 } },
             IsQuestCompleted = 97291,
             Zone = 1458,
-            _index = 109,
+            _index = 114,
         },
         {
             Qpart = { [97292] = { 1 } },
@@ -1098,7 +1147,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             Button = { ["97292-1"] = 281327 },
             IsQuestOnQuest = 97292,
             Zone = 1458,
-            _index = 110,
+            _index = 115,
         },
         {
             Done = { 97292 },
@@ -1108,7 +1157,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestReadyForTurnIn = 97292,
             IsQuestUncompleted = 97292,
             Zone = 1458,
-            _index = 111,
+            _index = 116,
         },
         {
             Waypoint = 92421,
@@ -1119,7 +1168,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestReadyForTurnIn = 92421,
             IsQuestUncompleted = 92421,
             Zone = 1458,
-            _index = 112,
+            _index = 117,
         },
         {
             Waypoint = 92421,
@@ -1130,7 +1179,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestReadyForTurnIn = 92421,
             IsQuestUncompleted = 92421,
             Zone = 1458,
-            _index = 113,
+            _index = 118,
         },
         {
             Waypoint = 92421,
@@ -1141,7 +1190,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestReadyForTurnIn = 92421,
             IsQuestUncompleted = 92421,
             Zone = 1458,
-            _index = 114,
+            _index = 119,
         },
         {
             Waypoint = 92421,
@@ -1152,7 +1201,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestReadyForTurnIn = 92421,
             IsQuestUncompleted = 92421,
             Zone = 1458,
-            _index = 115,
+            _index = 120,
         },
         {
             Done = { 92421 },
@@ -1162,7 +1211,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestReadyForTurnIn = 92421,
             IsQuestUncompleted = 92421,
             Zone = 1458,
-            _index = 116,
+            _index = 121,
         },
         {
             UseFlightPath = 92401,
@@ -1175,7 +1224,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestUncompleted = 92401,
             OnlyInZones = { 1458 },
             Zone = 1458,
-            _index = 117,
+            _index = 122,
         },
         {
             Done = { 92401 },
@@ -1187,11 +1236,11 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
             IsQuestReadyForTurnIn = 92401,
             IsQuestUncompleted = 92401,
             Zone = 1421,
-            _index = 118,
+            _index = 123,
         },
         {
             RouteCompleted = true,
-            _index = 119,
+            _index = 124,
         },
     },
 }

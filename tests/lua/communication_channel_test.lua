@@ -166,6 +166,7 @@ function Fixture.New(options)
         end,
     }
     if options.noJoinAPI then JoinTemporaryChannel = nil end
+    dofile("APR-Core/utils/ClientUtils.lua")
     dofile("APR-Core/core/CommunicationChannel.lua")
     env.channel = APR.CommunicationChannel
     function env:Advance(seconds)
@@ -207,6 +208,20 @@ function Fixture.New(options)
 end
 
 if ... == "fixture" then return Fixture end
+
+do
+    local env = Fixture.New()
+    local channel = env.channel
+    C_ChatInfo.IsSendableAddonMessageType = function(distribution)
+        return distribution == "WHISPER"
+    end
+    channel:Acquire("partyFinder", function() end)
+    env:Advance(10)
+    assert(channel.status == "unavailable" and #env.joined == 0)
+    assert(not channel:Probe("CHANNEL") and #env.sent == 0)
+    assert(APR:CanSendAddonMessage("WHISPER"), "Channel restrictions are specific to a distribution")
+    channel:Release("partyFinder")
+end
 
 -- A slow login/reload cannot claim the native /1 or /2 slots while addons load.
 for _, client in ipairs({ "retail", "forever" }) do

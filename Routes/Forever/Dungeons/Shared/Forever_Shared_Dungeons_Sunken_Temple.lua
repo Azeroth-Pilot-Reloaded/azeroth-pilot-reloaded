@@ -14,6 +14,12 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
         min = 50,
     },
     mapID = 1435,
+    nextRoute = {
+        { route = "Forever-Alliance-Dungeons-Burning-Steppes", conditions = { Faction = "Alliance" } },
+    },
+    prefab = {
+        [APR.PREFAB_TYPES.Dungeons] = { index = 36.5, conditions = { Faction = "Alliance", MinLevel = 56, SkipForLvl = 59 } },
+    },
     steps = {
         {
             PickUp = { 1424 },
@@ -137,17 +143,49 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             _index = 10,
         },
         {
-            PickUp = { 8254 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 24.56, 22.57),
-            RaidIcon = { {
-                npcID = 3045,
-                questID = 8254,
-            } },
-            Class = { "PRIEST" },
+            PickUp = { 8151 },
+            Coord = { x = 548.5, y = -8410.5 },
+            RaidIcon = { { npcID = 5516, questID = 8151 } },
+            Class = "HUNTER",
+            Faction = "Alliance",
+            MinLevel = 50,
+            Zone = 1453,
+        },
+        {
+            PickUp = { 8233 },
+            Coord = { x = -4296.5, y = 1763 },
+            RaidIcon = { { npcID = 3328, questID = 8233 } },
+            Class = "ROGUE",
             Faction = "Horde",
             MinLevel = 50,
-            Zone = 1456,
-            _index = 11,
+            Zone = 1454,
+        },
+        {
+            PickUp = { 8250 },
+            Coord = { x = -4230, y = 1467 },
+            RaidIcon = { { npcID = 7311, questID = 8250 } },
+            Class = "MAGE",
+            Faction = "Horde",
+            MinLevel = 50,
+            Zone = 1454,
+        },
+        {
+            PickUp = { 8254 },
+            Coord = { x = 863, y = -8519.5 },
+            RaidIcon = { { npcID = 5489, questID = 8254 } },
+            Class = "PRIEST",
+            Faction = "Alliance",
+            MinLevel = 50,
+            Zone = 1453,
+        },
+        {
+            PickUp = { 8254 },
+            Coord = { x = -4180, y = 1452.5 },
+            RaidIcon = { { npcID = 6018, questID = 8254 } },
+            Class = "PRIEST",
+            Faction = "Horde",
+            MinLevel = 50,
+            Zone = 1454,
         },
         {
             PickUp = { 8286 },
@@ -158,19 +196,19 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             MinLevel = 60,
             Zone = 1451,
-            _index = 12,
+            _index = 11,
         },
         {
             Qpart = { [1424] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 1424,
-            _index = 13,
+            _index = 12,
         },
         {
             Qpart = { [1448] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 1448,
-            _index = 14,
+            _index = 13,
         },
         {
             Done = { 3380 },
@@ -182,7 +220,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Horde",
             IsQuestOnQuest = 3380,
             Zone = 1446,
-            _index = 15,
+            _index = 14,
         },
         {
             Done = { 3445 },
@@ -194,21 +232,28 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 3445,
             Zone = 1446,
-            _index = 16,
+            _index = 15,
         },
         {
-            Qpart = { [3520] = { 1, 2 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 43.07, 36.94),
+            Qpart = { [3520] = { 1 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 57.65, 59.38),
+            Range = 30,
+            Button = { ["3520-1"] = 10699 },
+            RaidIcon = {
+                { npcID = 5307, questID = 3520, objectiveIndex = 1 },
+                { npcID = 5308, questID = 3520, objectiveIndex = 1 },
+                { npcID = 8612, questID = 3520, objectiveIndex = 1 },
+            },
             IsQuestOnQuest = 3520,
             Zone = 1444,
-            _index = 17,
+            _index = 16,
         },
         {
             Qpart = { [4145] = { 1, 2, 3, 4 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1449, 75.04, 44.69),
             IsQuestOnQuest = 4145,
             Zone = 1449,
-            _index = 18,
+            _index = 17,
         },
         {
             Done = { 8151 },
@@ -220,7 +265,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "HUNTER" },
             IsQuestOnQuest = 8151,
             Zone = 1447,
-            _index = 19,
+            _index = 18,
         },
         {
             Done = { 8233 },
@@ -232,7 +277,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "ROGUE" },
             IsQuestOnQuest = 8233,
             Zone = 1416,
-            _index = 20,
+            _index = 19,
         },
         {
             Done = { 8250 },
@@ -244,7 +289,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "MAGE" },
             IsQuestOnQuest = 8250,
             Zone = 1447,
-            _index = 21,
+            _index = 20,
         },
         {
             Done = { 8254 },
@@ -256,14 +301,14 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "PRIEST" },
             IsQuestOnQuest = 8254,
             Zone = 1447,
-            _index = 22,
+            _index = 21,
         },
         {
             Qpart = { [8286] = { 1, 2 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 65.27, 50.03),
             IsQuestOnQuest = 8286,
             Zone = 1446,
-            _index = 23,
+            _index = 22,
         },
         {
             Done = { 1424 },
@@ -275,7 +320,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Horde",
             IsQuestOnQuest = 1424,
             Zone = 1435,
-            _index = 24,
+            _index = 23,
         },
         {
             Done = { 1448 },
@@ -287,7 +332,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 1448,
             Zone = 1453,
-            _index = 25,
+            _index = 24,
         },
         {
             PickUp = { 3444 },
@@ -299,7 +344,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 3380 }, { IsQuestCompleted = 3445 } },
             MinLevel = 46,
             Zone = 1446,
-            _index = 26,
+            _index = 25,
         },
         {
             Done = { 3520 },
@@ -310,7 +355,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 3520,
             Zone = 1446,
-            _index = 27,
+            _index = 26,
         },
         {
             Done = { 4145 },
@@ -322,7 +367,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Horde",
             IsQuestOnQuest = 4145,
             Zone = 1449,
-            _index = 28,
+            _index = 27,
         },
         {
             PickUp = { 8153 },
@@ -335,7 +380,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "HUNTER" },
             MinLevel = 50,
             Zone = 1447,
-            _index = 29,
+            _index = 28,
         },
         {
             PickUp = { 8234 },
@@ -348,7 +393,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "ROGUE" },
             MinLevel = 50,
             Zone = 1416,
-            _index = 30,
+            _index = 29,
         },
         {
             PickUp = { 8251 },
@@ -361,7 +406,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "MAGE" },
             MinLevel = 50,
             Zone = 1447,
-            _index = 31,
+            _index = 30,
         },
         {
             PickUp = { 8255 },
@@ -374,7 +419,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "PRIEST" },
             MinLevel = 50,
             Zone = 1447,
-            _index = 32,
+            _index = 31,
         },
         {
             Done = { 8286 },
@@ -385,7 +430,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 8286,
             Zone = 1451,
-            _index = 33,
+            _index = 32,
         },
         {
             PickUp = { 1429 },
@@ -398,7 +443,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Horde",
             MinLevel = 38,
             Zone = 1435,
-            _index = 34,
+            _index = 33,
         },
         {
             PickUp = { 1449 },
@@ -411,13 +456,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Alliance",
             MinLevel = 38,
             Zone = 1453,
-            _index = 35,
+            _index = 34,
         },
         {
             Qpart = { [3444] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 3444,
-            _index = 36,
+            _index = 35,
         },
         {
             PickUp = { 3527 },
@@ -429,7 +474,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 3520 } },
             MinLevel = 40,
             Zone = 1446,
-            _index = 37,
+            _index = 36,
         },
         {
             PickUp = { 4147 },
@@ -442,35 +487,35 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Horde",
             MinLevel = 47,
             Zone = 1449,
-            _index = 38,
+            _index = 37,
         },
         {
             Qpart = { [8153] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 63.32, 16.28),
             IsQuestOnQuest = 8153,
             Zone = 1447,
-            _index = 39,
+            _index = 38,
         },
         {
             Qpart = { [8234] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 42.81, 18.45),
             IsQuestOnQuest = 8234,
             Zone = 1447,
-            _index = 40,
+            _index = 39,
         },
         {
             Qpart = { [8251] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 58.76, 28.49),
             IsQuestOnQuest = 8251,
             Zone = 1447,
-            _index = 41,
+            _index = 40,
         },
         {
             Qpart = { [8255] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 63.32, 16.28),
             IsQuestOnQuest = 8255,
             Zone = 1447,
-            _index = 42,
+            _index = 41,
         },
         {
             PickUp = { 8288 },
@@ -482,13 +527,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 8286 } },
             MinLevel = 60,
             Zone = 1451,
-            _index = 43,
+            _index = 42,
         },
         {
             Qpart = { [1429] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 1429,
-            _index = 44,
+            _index = 43,
         },
         {
             Done = { 1449 },
@@ -500,7 +545,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 1449,
             Zone = 1425,
-            _index = 45,
+            _index = 44,
         },
         {
             Done = { 3444 },
@@ -511,13 +556,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 3444,
             Zone = 1446,
-            _index = 46,
+            _index = 45,
         },
         {
             Qpart = { [3527] = { 1, 2 } },
             NoArrow = true,
             IsQuestOnQuest = 3527,
-            _index = 47,
+            _index = 46,
         },
         {
             Done = { 4147 },
@@ -529,7 +574,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Horde",
             IsQuestOnQuest = 4147,
             Zone = 1413,
-            _index = 48,
+            _index = 47,
         },
         {
             Done = { 8153 },
@@ -541,7 +586,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "HUNTER" },
             IsQuestOnQuest = 8153,
             Zone = 1447,
-            _index = 49,
+            _index = 48,
         },
         {
             Done = { 8234 },
@@ -552,6 +597,19 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             Class = { "ROGUE" },
             IsQuestOnQuest = 8234,
+            Zone = 1447,
+            _index = 49,
+        },
+        {
+            PickUp = { 8235 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 29.25, 40.21),
+            RaidIcon = { {
+                npcID = 8379,
+                questID = 8235,
+            } },
+            AnyOf = { { IsQuestCompleted = 8234 } },
+            Class = { "ROGUE" },
+            MinLevel = 50,
             Zone = 1447,
             _index = 50,
         },
@@ -568,6 +626,19 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             _index = 51,
         },
         {
+            PickUp = { 8252 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 29.25, 40.21),
+            RaidIcon = { {
+                npcID = 8379,
+                questID = 8252,
+            } },
+            AnyOf = { { IsQuestCompleted = 8251 } },
+            Class = { "MAGE" },
+            MinLevel = 50,
+            Zone = 1447,
+            _index = 52,
+        },
+        {
             Done = { 8255 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 42.4, 42.62),
             RaidIcon = { {
@@ -577,13 +648,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "PRIEST" },
             IsQuestOnQuest = 8255,
             Zone = 1447,
-            _index = 52,
+            _index = 53,
         },
         {
             Qpart = { [8288] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 8288,
-            _index = 53,
+            _index = 54,
         },
         {
             Done = { 1429 },
@@ -595,7 +666,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Horde",
             IsQuestOnQuest = 1429,
             Zone = 1425,
-            _index = 54,
+            _index = 55,
         },
         {
             PickUp = { 1450 },
@@ -608,7 +679,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Alliance",
             MinLevel = 38,
             Zone = 1425,
-            _index = 55,
+            _index = 56,
         },
         {
             PickUp = { 3446 },
@@ -620,7 +691,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 3444 } },
             MinLevel = 46,
             Zone = 1446,
-            _index = 56,
+            _index = 57,
         },
         {
             PickUp = { 3447 },
@@ -632,7 +703,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 3444 } },
             MinLevel = 46,
             Zone = 1446,
-            _index = 57,
+            _index = 58,
         },
         {
             Done = { 3527 },
@@ -643,7 +714,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 3527,
             Zone = 1446,
-            _index = 58,
+            _index = 59,
         },
         {
             PickUp = { 4146 },
@@ -656,7 +727,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Horde",
             MinLevel = 47,
             Zone = 1413,
-            _index = 59,
+            _index = 60,
         },
         {
             PickUp = { 8231 },
@@ -669,33 +740,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "HUNTER" },
             MinLevel = 50,
             Zone = 1447,
-            _index = 60,
-        },
-        {
-            PickUp = { 8235 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 29.25, 40.21),
-            RaidIcon = { {
-                npcID = 8379,
-                questID = 8235,
-            } },
-            AnyOf = { { IsQuestCompleted = 8234 } },
-            Class = { "ROGUE" },
-            MinLevel = 50,
-            Zone = 1447,
             _index = 61,
-        },
-        {
-            PickUp = { 8252 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 29.25, 40.21),
-            RaidIcon = { {
-                npcID = 8379,
-                questID = 8252,
-            } },
-            AnyOf = { { IsQuestCompleted = 8251 } },
-            Class = { "MAGE" },
-            MinLevel = 50,
-            Zone = 1447,
-            _index = 62,
         },
         {
             PickUp = { 8256 },
@@ -708,7 +753,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "PRIEST" },
             MinLevel = 50,
             Zone = 1447,
-            _index = 63,
+            _index = 62,
         },
         {
             Done = { 8288 },
@@ -719,7 +764,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 8288,
             Zone = 1451,
-            _index = 64,
+            _index = 63,
         },
         {
             PickUp = { 1444 },
@@ -732,7 +777,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Horde",
             MinLevel = 38,
             Zone = 1425,
-            _index = 65,
+            _index = 64,
         },
         {
             Done = { 1450 },
@@ -744,7 +789,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 1450,
             Zone = 1425,
-            _index = 66,
+            _index = 65,
         },
         {
             PickUp = { 4787 },
@@ -756,35 +801,35 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 3527 } },
             MinLevel = 40,
             Zone = 1446,
-            _index = 67,
+            _index = 66,
         },
         {
             Qpart = { [8231] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 84.17, 11.83),
             IsQuestOnQuest = 8231,
             Zone = 1447,
-            _index = 68,
+            _index = 67,
         },
         {
             Qpart = { [8235] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 66.42, 25.55),
             IsQuestOnQuest = 8235,
             Zone = 1447,
-            _index = 69,
+            _index = 68,
         },
         {
             Qpart = { [8252] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 36.07, 50.11),
             IsQuestOnQuest = 8252,
             Zone = 1447,
-            _index = 70,
+            _index = 69,
         },
         {
             Qpart = { [8256] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 41.32, 57.01),
             IsQuestOnQuest = 8256,
             Zone = 1434,
-            _index = 71,
+            _index = 70,
         },
         {
             PickUp = { 8301 },
@@ -796,7 +841,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 8288 } },
             MinLevel = 60,
             Zone = 1451,
-            _index = 72,
+            _index = 71,
         },
         {
             Done = { 1444 },
@@ -808,7 +853,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Horde",
             IsQuestOnQuest = 1444,
             Zone = 1435,
-            _index = 73,
+            _index = 72,
         },
         {
             PickUp = { 1451 },
@@ -821,13 +866,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Alliance",
             MinLevel = 38,
             Zone = 1425,
-            _index = 74,
+            _index = 73,
         },
         {
             Qpart = { [4787] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 4787,
-            _index = 75,
+            _index = 74,
         },
         {
             Done = { 8231 },
@@ -839,7 +884,25 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "HUNTER" },
             IsQuestOnQuest = 8231,
             Zone = 1447,
-            _index = 76,
+            _index = 75,
+        },
+        {
+            PickUp = { 3503 },
+            Coord = { x = -4702.65, y = 3648.07 },
+            RaidIcon = { { npcID = 8395, questID = 3503 } },
+            AnyOf = { { IsQuestReadyForTurnIn = 8235 }, { IsQuestReadyForTurnIn = 8252 } },
+            Class = { "MAGE", "ROGUE" },
+            IsQuestCompleted = 3381,
+            IsQuestNotOnQuest = 3503,
+            Zone = 1447,
+        },
+        {
+            Done = { 3503 },
+            Coord = { x = -4702.65, y = 3648.07 },
+            RaidIcon = { { npcID = 8395, questID = 3503 } },
+            Class = { "MAGE", "ROGUE" },
+            IsQuestOnQuest = 3503,
+            Zone = 1447,
         },
         {
             Done = { 8235 },
@@ -850,6 +913,19 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             Class = { "ROGUE" },
             IsQuestOnQuest = 8235,
+            Zone = 1447,
+            _index = 76,
+        },
+        {
+            PickUp = { 8236 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 29.25, 40.21),
+            RaidIcon = { {
+                npcID = 8379,
+                questID = 8236,
+            } },
+            AnyOf = { { IsQuestCompleted = 8235 } },
+            Class = { "ROGUE" },
+            MinLevel = 50,
             Zone = 1447,
             _index = 77,
         },
@@ -866,6 +942,36 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             _index = 78,
         },
         {
+            PickUp = { 8253 },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 29.25, 40.21),
+            RaidIcon = { {
+                npcID = 8379,
+                questID = 8253,
+            } },
+            AnyOf = { { IsQuestCompleted = 8252 } },
+            Class = { "MAGE" },
+            MinLevel = 50,
+            Zone = 1447,
+            _index = 79,
+        },
+        {
+            PickUp = { 3421 },
+            Coord = { x = -4619.13, y = 3777.13 },
+            RaidIcon = { { npcID = 8399, questID = 3421 } },
+            AnyOf = { { IsQuestOnQuest = 8236 }, { IsQuestOnQuest = 8253 } },
+            Class = { "MAGE", "ROGUE" },
+            IsQuestNotOnQuest = 3421,
+            Zone = 1447,
+        },
+        {
+            Done = { 3421 },
+            Coord = { x = -4619.13, y = 3777.13 },
+            RaidIcon = { { npcID = 8399, questID = 3421 } },
+            Class = { "MAGE", "ROGUE" },
+            IsQuestOnQuest = 3421,
+            Zone = 1447,
+        },
+        {
             Done = { 8256 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 42.4, 42.62),
             RaidIcon = { {
@@ -875,14 +981,14 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "PRIEST" },
             IsQuestOnQuest = 8256,
             Zone = 1447,
-            _index = 79,
+            _index = 80,
         },
         {
             Qpart = { [8301] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1451, 42.14, 30.36),
             IsQuestOnQuest = 8301,
             Zone = 1451,
-            _index = 80,
+            _index = 81,
         },
         {
             PickUp = { 1445 },
@@ -895,7 +1001,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Horde",
             MinLevel = 38,
             Zone = 1435,
-            _index = 81,
+            _index = 82,
         },
         {
             Done = { 1451 },
@@ -907,7 +1013,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 1451,
             Zone = 1425,
-            _index = 82,
+            _index = 83,
         },
         {
             Done = { 4787 },
@@ -918,7 +1024,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 4787,
             Zone = 1446,
-            _index = 83,
+            _index = 84,
         },
         {
             PickUp = { 8232 },
@@ -931,33 +1037,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "HUNTER" },
             MinLevel = 50,
             Zone = 1447,
-            _index = 84,
-        },
-        {
-            PickUp = { 8236 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 29.25, 40.21),
-            RaidIcon = { {
-                npcID = 8379,
-                questID = 8236,
-            } },
-            AnyOf = { { IsQuestCompleted = 8235 } },
-            Class = { "ROGUE" },
-            MinLevel = 50,
-            Zone = 1447,
             _index = 85,
-        },
-        {
-            PickUp = { 8253 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 29.25, 40.21),
-            RaidIcon = { {
-                npcID = 8379,
-                questID = 8253,
-            } },
-            AnyOf = { { IsQuestCompleted = 8252 } },
-            Class = { "MAGE" },
-            MinLevel = 50,
-            Zone = 1447,
-            _index = 86,
         },
         {
             PickUp = { 8257 },
@@ -970,7 +1050,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "PRIEST" },
             MinLevel = 50,
             Zone = 1447,
-            _index = 87,
+            _index = 86,
         },
         {
             Done = { 8301 },
@@ -981,7 +1061,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 8301,
             Zone = 1451,
-            _index = 88,
+            _index = 87,
         },
         {
             PickUp = { 1452 },
@@ -994,7 +1074,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Alliance",
             MinLevel = 38,
             Zone = 1425,
-            _index = 89,
+            _index = 88,
         },
         {
             PickUp = { 3528 },
@@ -1006,7 +1086,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 4787 } },
             MinLevel = 40,
             Zone = 1446,
-            _index = 90,
+            _index = 89,
         },
         {
             PickUp = { 8303 },
@@ -1018,14 +1098,14 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 8301 } },
             MinLevel = 60,
             Zone = 1451,
-            _index = 91,
+            _index = 90,
         },
         {
             Qpart = { [1452] = { 1, 2, 3 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 40.91, 24.9),
             IsQuestOnQuest = 1452,
             Zone = 1446,
-            _index = 92,
+            _index = 91,
         },
         {
             Done = { 8303 },
@@ -1036,7 +1116,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 8303,
             Zone = 1446,
-            _index = 93,
+            _index = 92,
         },
         {
             Done = { 1452 },
@@ -1048,7 +1128,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 1452,
             Zone = 1425,
-            _index = 94,
+            _index = 93,
         },
         {
             PickUp = { 8305 },
@@ -1060,7 +1140,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 8303 } },
             MinLevel = 60,
             Zone = 1446,
-            _index = 95,
+            _index = 94,
         },
         {
             PickUp = { 1469 },
@@ -1073,20 +1153,20 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Alliance",
             MinLevel = 38,
             Zone = 1425,
-            _index = 96,
+            _index = 95,
         },
         {
             Done = { 8305 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1451, 28.68, 89.14),
             IsQuestOnQuest = 8305,
             Zone = 1451,
-            _index = 97,
+            _index = 96,
         },
         {
             Qpart = { [1469] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 1469,
-            _index = 98,
+            _index = 97,
         },
         {
             PickUp = { 8519 },
@@ -1094,7 +1174,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 8305 } },
             MinLevel = 60,
             Zone = 1451,
-            _index = 99,
+            _index = 98,
         },
         {
             Done = { 1469 },
@@ -1106,13 +1186,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 1469,
             Zone = 1453,
-            _index = 100,
+            _index = 99,
         },
         {
             Qpart = { [8519] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 8519,
-            _index = 101,
+            _index = 100,
         },
         {
             PickUp = { 1475 },
@@ -1125,7 +1205,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Alliance",
             MinLevel = 41,
             Zone = 1453,
-            _index = 102,
+            _index = 101,
         },
         {
             Done = { 8519 },
@@ -1136,7 +1216,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 8519,
             Zone = 1446,
-            _index = 103,
+            _index = 102,
         },
         {
             PickUp = { 8555 },
@@ -1148,7 +1228,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 8519 } },
             MinLevel = 60,
             Zone = 1446,
-            _index = 104,
+            _index = 103,
         },
         {
             Done = { 8555 },
@@ -1159,7 +1239,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 8555,
             Zone = 1446,
-            _index = 105,
+            _index = 104,
         },
         {
             PickUp = { 4143 },
@@ -1172,7 +1252,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Alliance",
             MinLevel = 47,
             Zone = 1444,
-            _index = 106,
+            _index = 105,
         },
         {
             PickUp = { 8413 },
@@ -1187,7 +1267,6 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AllOf = {
                 {
                     Class = "SHAMAN",
-                    Faction = "Horde",
                     MinLevel = 50,
                 },
                 { IsQuestUncompleted = 8413 },
@@ -1199,7 +1278,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             },
             MinLevel = 50,
             Zone = 1416,
-            _index = 107,
+            _index = 106,
         },
         {
             PickUp = { 8418 },
@@ -1225,7 +1304,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             },
             MinLevel = 50,
             Zone = 1422,
-            _index = 108,
+            _index = 107,
         },
         {
             PickUp = { 8422 },
@@ -1259,7 +1338,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             },
             MinLevel = 50,
             Zone = 1448,
-            _index = 109,
+            _index = 108,
         },
         {
             PickUp = { 8425 },
@@ -1286,7 +1365,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             IsQuestUncompleted = 8425,
             MinLevel = 50,
             Zone = 1435,
-            _index = 110,
+            _index = 109,
         },
         {
             PickUp = { 9053 },
@@ -1318,7 +1397,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             IsQuestUncompleted = 9053,
             MinLevel = 50,
             Zone = 1449,
-            _index = 111,
+            _index = 110,
         },
         {
             EnterInstance = { dungeonKey = "INSTANCE_109" },
@@ -1326,7 +1405,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Dungeon = "INSTANCE_109",
             InstanceQuest = true,
             Zone = 1435,
-            _index = 112,
+            _index = 111,
         },
         {
             PickUp = { 8733 },
@@ -1339,7 +1418,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             AnyOf = { { IsQuestCompleted = 8555 } },
             MinLevel = 60,
-            _index = 113,
+            _index = 112,
         },
         {
             KillNPC = {
@@ -1350,7 +1429,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_109",
             InstanceQuest = true,
-            _index = 114,
+            _index = 113,
         },
         {
             KillNPC = {
@@ -1358,9 +1437,23 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
                 name = "Avatar of Hakkar",
                 npcID = 8443,
             },
+            Button = { ["3528-1"] = { 10465, 10818 } },
             NoArrow = true,
             Dungeon = "INSTANCE_109",
             InstanceQuest = true,
+            AnyOf = {
+                { IsQuestOnQuest = 3528, Not = { IsQuestReadyForTurnIn = 3528 } },
+                { ItemCount = { itemID = 10818, count = 1, includeBank = false } },
+            },
+            _index = 114,
+        },
+        {
+            Qpart = { [3528] = { 1 } },
+            Button = { ["3528-1"] = 10663 },
+            NoArrow = true,
+            Dungeon = "INSTANCE_109",
+            InstanceQuest = true,
+            IsQuestOnQuest = 3528,
             _index = 115,
         },
         {
@@ -1483,21 +1576,12 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             _index = 127,
         },
         {
-            Qpart = { [3528] = { 1 } },
-            Button = { ["3528-1"] = 10663 },
-            NoArrow = true,
-            Dungeon = "INSTANCE_109",
-            InstanceQuest = true,
-            IsQuestOnQuest = 3528,
-            _index = 128,
-        },
-        {
             Qpart = { [4146] = { 1, 2 } },
             NoArrow = true,
             Dungeon = "INSTANCE_109",
             InstanceQuest = true,
             IsQuestOnQuest = 4146,
-            _index = 129,
+            _index = 128,
         },
         {
             Qpart = { [8232] = { 1 } },
@@ -1505,7 +1589,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Dungeon = "INSTANCE_109",
             InstanceQuest = true,
             IsQuestOnQuest = 8232,
-            _index = 130,
+            _index = 129,
         },
         {
             Qpart = { [8236] = { 1 } },
@@ -1513,7 +1597,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Dungeon = "INSTANCE_109",
             InstanceQuest = true,
             IsQuestOnQuest = 8236,
-            _index = 131,
+            _index = 130,
         },
         {
             Qpart = { [8253] = { 1 } },
@@ -1521,7 +1605,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Dungeon = "INSTANCE_109",
             InstanceQuest = true,
             IsQuestOnQuest = 8253,
-            _index = 132,
+            _index = 131,
         },
         {
             Qpart = { [8257] = { 1 } },
@@ -1529,7 +1613,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Dungeon = "INSTANCE_109",
             InstanceQuest = true,
             IsQuestOnQuest = 8257,
-            _index = 133,
+            _index = 132,
         },
         {
             Qpart = { [3373] = { 1 } },
@@ -1537,7 +1621,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Dungeon = "INSTANCE_109",
             InstanceQuest = true,
             IsQuestOnQuest = 3373,
-            _index = 134,
+            _index = 133,
         },
         {
             Done = { 3446 },
@@ -1545,7 +1629,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Dungeon = "INSTANCE_109",
             InstanceQuest = true,
             IsQuestOnQuest = 3446,
-            _index = 135,
+            _index = 134,
         },
         {
             Done = { 3373 },
@@ -1553,7 +1637,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Dungeon = "INSTANCE_109",
             InstanceQuest = true,
             IsQuestOnQuest = 3373,
-            _index = 136,
+            _index = 135,
         },
         {
             Qpart = { [4143] = { 1 } },
@@ -1563,7 +1647,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 4143,
             MinLevel = 47,
-            _index = 137,
+            _index = 136,
         },
         {
             Qpart = { [8413] = { 1 } },
@@ -1585,7 +1669,6 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AllOf = {
                 {
                     Class = "SHAMAN",
-                    Faction = "Horde",
                     MinLevel = 50,
                 },
                 { IsQuestUncompleted = 8413 },
@@ -1596,7 +1679,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
                 },
             },
             MinLevel = 50,
-            _index = 138,
+            _index = 137,
         },
         {
             Qpart = { [8413] = { 2 } },
@@ -1618,7 +1701,6 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AllOf = {
                 {
                     Class = "SHAMAN",
-                    Faction = "Horde",
                     MinLevel = 50,
                 },
                 { IsQuestUncompleted = 8413 },
@@ -1629,7 +1711,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
                 },
             },
             MinLevel = 50,
-            _index = 139,
+            _index = 138,
         },
         {
             Qpart = { [8413] = { 3 } },
@@ -1651,7 +1733,6 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AllOf = {
                 {
                     Class = "SHAMAN",
-                    Faction = "Horde",
                     MinLevel = 50,
                 },
                 { IsQuestUncompleted = 8413 },
@@ -1662,7 +1743,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
                 },
             },
             MinLevel = 50,
-            _index = 140,
+            _index = 139,
         },
         {
             Qpart = { [8418] = { 1 } },
@@ -1691,7 +1772,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
                 { IsQuestOnQuest = 8418 },
             },
             MinLevel = 50,
-            _index = 141,
+            _index = 140,
         },
         {
             Qpart = { [8418] = { 2 } },
@@ -1720,7 +1801,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
                 { IsQuestOnQuest = 8418 },
             },
             MinLevel = 50,
-            _index = 142,
+            _index = 141,
         },
         {
             Qpart = { [8418] = { 3 } },
@@ -1749,7 +1830,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
                 { IsQuestOnQuest = 8418 },
             },
             MinLevel = 50,
-            _index = 143,
+            _index = 142,
         },
         {
             Qpart = { [8422] = { 1 } },
@@ -1789,7 +1870,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
                 },
             },
             MinLevel = 50,
-            _index = 144,
+            _index = 143,
         },
         {
             Qpart = { [8422] = { 2 } },
@@ -1829,7 +1910,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
                 },
             },
             MinLevel = 50,
-            _index = 145,
+            _index = 144,
         },
         {
             Qpart = { [8422] = { 3 } },
@@ -1869,7 +1950,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
                 },
             },
             MinLevel = 50,
-            _index = 146,
+            _index = 145,
         },
         {
             Qpart = { [8425] = { 1 } },
@@ -1898,7 +1979,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = 1,
             IsQuestOnQuest = 8425,
             MinLevel = 50,
-            _index = 147,
+            _index = 146,
         },
         {
             Qpart = { [8425] = { 2 } },
@@ -1927,7 +2008,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = 1,
             IsQuestOnQuest = 8425,
             MinLevel = 50,
-            _index = 148,
+            _index = 147,
         },
         {
             Qpart = { [8425] = { 3 } },
@@ -1956,7 +2037,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = 1,
             IsQuestOnQuest = 8425,
             MinLevel = 50,
-            _index = 149,
+            _index = 148,
         },
         {
             Qpart = { [9053] = { 1 } },
@@ -1989,13 +2070,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
                 },
             },
             IsQuestOnQuest = 9053,
-            _index = 150,
+            _index = 149,
         },
         {
             LeaveInstance = { dungeonKey = "INSTANCE_109" },
             NoArrow = true,
             Dungeon = "INSTANCE_109",
-            _index = 151,
+            _index = 150,
         },
         {
             Done = { 1445 },
@@ -2007,7 +2088,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Horde",
             IsQuestOnQuest = 1445,
             Zone = 1435,
-            _index = 152,
+            _index = 151,
         },
         {
             Done = { 1446 },
@@ -2018,7 +2099,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 1446,
             Zone = 1425,
-            _index = 153,
+            _index = 152,
         },
         {
             Done = { 1475 },
@@ -2030,7 +2111,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Alliance",
             IsQuestOnQuest = 1475,
             Zone = 1453,
-            _index = 154,
+            _index = 153,
         },
         {
             PickUp = { 3374 },
@@ -2042,7 +2123,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
                 itemID = 10589,
             },
             MinLevel = 48,
-            _index = 155,
+            _index = 154,
         },
         {
             Done = { 3528 },
@@ -2053,7 +2134,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 3528,
             Zone = 1446,
-            _index = 156,
+            _index = 155,
         },
         {
             Done = { 4146 },
@@ -2065,7 +2146,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Horde",
             IsQuestOnQuest = 4146,
             Zone = 1449,
-            _index = 157,
+            _index = 156,
         },
         {
             Done = { 8232 },
@@ -2077,7 +2158,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "HUNTER" },
             IsQuestOnQuest = 8232,
             Zone = 1447,
-            _index = 158,
+            _index = 157,
         },
         {
             Done = { 8236 },
@@ -2089,7 +2170,25 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "ROGUE" },
             IsQuestOnQuest = 8236,
             Zone = 1416,
-            _index = 159,
+            _index = 158,
+        },
+        {
+            PickUp = { 3503 },
+            Coord = { x = -4702.65, y = 3648.07 },
+            RaidIcon = { { npcID = 8395, questID = 3503 } },
+            Class = { "MAGE", "ROGUE" },
+            IsQuestCompleted = 3381,
+            IsQuestNotOnQuest = 3503,
+            IsQuestReadyForTurnIn = 8253,
+            Zone = 1447,
+        },
+        {
+            Done = { 3503 },
+            Coord = { x = -4702.65, y = 3648.07 },
+            RaidIcon = { { npcID = 8395, questID = 3503 } },
+            Class = { "MAGE", "ROGUE" },
+            IsQuestOnQuest = 3503,
+            Zone = 1447,
         },
         {
             Done = { 8253 },
@@ -2101,7 +2200,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "MAGE" },
             IsQuestOnQuest = 8253,
             Zone = 1447,
-            _index = 160,
+            _index = 159,
         },
         {
             Done = { 8257 },
@@ -2113,7 +2212,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Class = { "PRIEST" },
             IsQuestOnQuest = 8257,
             Zone = 1448,
-            _index = 161,
+            _index = 160,
         },
         {
             Done = { 8733 },
@@ -2124,13 +2223,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 8733,
             Zone = 1438,
-            _index = 162,
+            _index = 161,
         },
         {
             Qpart = { [3374] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 3374,
-            _index = 163,
+            _index = 162,
         },
         {
             PickUp = { 4148 },
@@ -2143,7 +2242,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Horde",
             MinLevel = 47,
             Zone = 1449,
-            _index = 164,
+            _index = 163,
         },
         {
             PickUp = { 5065 },
@@ -2155,7 +2254,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 3528 } },
             MinLevel = 40,
             Zone = 1446,
-            _index = 165,
+            _index = 164,
         },
         {
             PickUp = { 8734 },
@@ -2167,7 +2266,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 8733 } },
             MinLevel = 60,
             Zone = 1438,
-            _index = 166,
+            _index = 165,
         },
         {
             Done = { 3374 },
@@ -2178,20 +2277,20 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 3374,
             Zone = 1435,
-            _index = 167,
+            _index = 166,
         },
         {
             Qpart = { [4148] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1449, 34.6, 22.37),
             IsQuestOnQuest = 4148,
             Zone = 1449,
-            _index = 168,
+            _index = 167,
         },
         {
             Qpart = { [5065] = { 1, 2 } },
             NoArrow = true,
             IsQuestOnQuest = 5065,
-            _index = 169,
+            _index = 168,
         },
         {
             Done = { 8734 },
@@ -2202,7 +2301,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 8734,
             Zone = 1450,
-            _index = 170,
+            _index = 169,
         },
         {
             PickUp = { 3512 },
@@ -2214,7 +2313,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 3374 } },
             MinLevel = 48,
             Zone = 1435,
-            _index = 171,
+            _index = 170,
         },
         {
             Done = { 4148 },
@@ -2226,7 +2325,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             Faction = "Horde",
             IsQuestOnQuest = 4148,
             Zone = 1449,
-            _index = 172,
+            _index = 171,
         },
         {
             Done = { 5065 },
@@ -2237,7 +2336,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 5065,
             Zone = 1446,
-            _index = 173,
+            _index = 172,
         },
         {
             PickUp = { 8735 },
@@ -2249,7 +2348,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 8734 } },
             MinLevel = 60,
             Zone = 1450,
-            _index = 174,
+            _index = 173,
         },
         {
             Done = { 3512 },
@@ -2260,14 +2359,14 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 3512,
             Zone = 1452,
-            _index = 175,
+            _index = 174,
         },
         {
             Qpart = { [8735] = { 1, 2, 3, 4 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 91.59, 38.95),
             IsQuestOnQuest = 8735,
             Zone = 1440,
-            _index = 176,
+            _index = 175,
         },
         {
             Done = { 8735 },
@@ -2278,7 +2377,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 8735,
             Zone = 1450,
-            _index = 177,
+            _index = 176,
         },
         {
             PickUp = { 8736 },
@@ -2290,13 +2389,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 8735 } },
             MinLevel = 60,
             Zone = 1450,
-            _index = 178,
+            _index = 177,
         },
         {
             Qpart = { [8736] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 8736,
-            _index = 179,
+            _index = 178,
         },
         {
             Done = { 8736 },
@@ -2307,7 +2406,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 8736,
             Zone = 1450,
-            _index = 180,
+            _index = 179,
         },
         {
             PickUp = { 8741 },
@@ -2319,13 +2418,13 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AnyOf = { { IsQuestCompleted = 8736 } },
             MinLevel = 60,
             Zone = 1450,
-            _index = 181,
+            _index = 180,
         },
         {
             Qpart = { [8741] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 8741,
-            _index = 182,
+            _index = 181,
         },
         {
             Done = { 8741 },
@@ -2336,7 +2435,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             } },
             IsQuestOnQuest = 8741,
             Zone = 1446,
-            _index = 183,
+            _index = 182,
         },
         {
             Done = { 4143 },
@@ -2349,7 +2448,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             IsQuestOnQuest = 4143,
             MinLevel = 47,
             Zone = 1449,
-            _index = 184,
+            _index = 183,
         },
         {
             Done = { 8413 },
@@ -2364,7 +2463,6 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             AllOf = {
                 {
                     Class = "SHAMAN",
-                    Faction = "Horde",
                     MinLevel = 50,
                 },
                 { IsQuestUncompleted = 8413 },
@@ -2375,7 +2473,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             },
             MinLevel = 50,
             Zone = 1416,
-            _index = 185,
+            _index = 184,
         },
         {
             Done = { 8418 },
@@ -2397,7 +2495,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             },
             MinLevel = 50,
             Zone = 1422,
-            _index = 186,
+            _index = 185,
         },
         {
             Done = { 8422 },
@@ -2430,7 +2528,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             },
             MinLevel = 50,
             Zone = 1448,
-            _index = 187,
+            _index = 186,
         },
         {
             Done = { 8425 },
@@ -2454,7 +2552,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             IsQuestOnQuest = 8425,
             MinLevel = 50,
             Zone = 1435,
-            _index = 188,
+            _index = 187,
         },
         {
             Done = { 9053 },
@@ -2484,11 +2582,11 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Sunken-Temple"] = {
             },
             IsQuestOnQuest = 9053,
             Zone = 1449,
-            _index = 189,
+            _index = 188,
         },
         {
             RouteCompleted = true,
-            _index = 190,
+            _index = 189,
         },
     },
 }

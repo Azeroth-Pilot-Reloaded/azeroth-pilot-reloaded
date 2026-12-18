@@ -340,7 +340,7 @@ local function CreateOverlayWindow(imagePath)
 
         local closeButton = CreateFrame("Button", nil, panel, "UIPanelCloseButton")
         closeButton:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -2, -2)
-        closeButton:SetFrameStrata(panel:GetFrameStrata())
+        APR:CopyFrameStrata(closeButton, panel)
         closeButton:SetFrameLevel((panel:GetFrameLevel() or 1) + 20)
         closeButton:SetScript(
             "OnClick", --[[APR_DIAG]]
@@ -733,7 +733,7 @@ PreviewButtonClick =
     APRTrace("APR-Core/ui/route/CurrentStepImagePreview.lua:615:PreviewButtonClick#33", PreviewButtonClick)--[[/APR_DIAG]]
 
 local function PreviewButtonEnter(button)
-    GameTooltip:SetOwner(button, "ANCHOR_BOTTOM")
+    if not APR:BeginGameTooltip(button, "ANCHOR_BOTTOM") then return end
     local scope = button:GetParent().previewFillerQuestID and "fillers" or "currentStep"
     APR:AddTooltipLine(GameTooltip, L["PREVIEW_IMG"], scope, "accent")
     APR:AddTooltipLine(GameTooltip, L["ENLARGE_IMG"], scope, "muted", true)
@@ -743,7 +743,7 @@ PreviewButtonEnter =
     APRTrace("APR-Core/ui/route/CurrentStepImagePreview.lua:619:PreviewButtonEnter#34", PreviewButtonEnter)--[[/APR_DIAG]]
 
 local function PreviewButtonLeave()
-    GameTooltip:Hide()
+    APR:HideGameTooltip()
 end--[[APR_DIAG]]
 PreviewButtonLeave =
     APRTrace("APR-Core/ui/route/CurrentStepImagePreview.lua:627:PreviewButtonLeave#35", PreviewButtonLeave)--[[/APR_DIAG]]

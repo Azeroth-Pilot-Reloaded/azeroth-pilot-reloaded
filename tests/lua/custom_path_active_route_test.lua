@@ -1,5 +1,6 @@
 -- Queue edits preserve live step state; changing the selected route still refreshes it.
 dofile("tests/lua/route_browser_test_env.lua")
+dofile("APR-Core/utils/StepUtils.lua")
 dofile("APR-Core/features/questing/DelveRoutes.lua")
 dofile("APR-Core/features/questing/StepTransitions.lua")
 dofile("APR-Core/config/Config_Route.lua")

@@ -377,11 +377,44 @@ including its detailed geometry and recorded floor hints. The Camelot manifest
 loads the pack directly from LibAPRNavigation. Forever navigation uses the
 landmarks, crossing approaches and zone data from the APR catalogues.
 The release includes the data credits and GPL license.
-The Retail terrain index is empty by default so the client can load the
-navigation library without the detailed Retail maps. To include those maps,
-select **Include Retail terrain data** in **Run workflow**, or set
-`APR_INCLUDE_RETAIL_TERRAIN=true` when running the packager locally. The same
-200 MB limit applies to this option.
+APR loads the Retail terrain reader. Players install the terrain addons
+they want alongside APR. Published builds require the exact Retail build in
+each terrain addon's TOC. Kalimdor and Eastern Kingdoms have separate addons. The other gameplay
+maps are grouped by expansion using the client map catalogue. Main expansion
+worlds that also cover base continent zones are included in the applicable base
+addons. Other Worlds covers maps with no confirmed expansion or base continent.
+
+Run `python .github/packager/terrain.py build` with Node.js 24 on PATH to create
+the ZIPs under `target/retail-terrain/`. Add `--addon APR_Terrain_C12` to build
+one addon. Each download must fit in **250,000,000 bytes**. The build checks
+the world manifests, script hashes, load order and final ZIP checksums.
+
+For local development, extract the desired ZIPs into `_retail_/Interface/AddOns`
+so each `APR_Terrain_*` folder sits beside `APR`. Restart the client after
+adding folders. Copying `APR` alone leaves the raw map sources unused. An
+unpackaged APR checkout can reuse older packs across hotfixes of the same
+Retail patch. Install matching packs again when the patch changes.
+
+The **Retail terrain addons** workflow can be run manually to build downloadable
+Actions artifacts. A tagged APR release invokes it after the main addon publishes.
+Each companion has its own CurseForge and Wago IDs in
+`.github/packager/terrain/projects.json`. A `null` entry skips that platform.
+Both the build and the upload check that the ZIP contains exactly one
+`_Mainline.toc` with the Retail build's interface and the configured IDs.
+The workflow builds every pack before uploading the verified ZIPs to the
+configured projects, using the existing release secrets.
+
+The terrain layout in `.github/packager/terrain/layout.json` belongs to the
+listed client build. Worlds marked as pending enter their assigned ZIPs as soon
+as the generator installs them. To refresh the geography for a new build, run
+`python .github/packager/terrain_layout.py --wow "D:\Jeux\World of Warcraft"`
+with the sibling Route-generator checkout. For an older build, pass
+`--geography path/to/geography.json` with that build's client geography snapshot.
+Supply `--report path/to/report.json`
+to include the expected worlds from a partial generation. The generator's
+`tools.terrain_ui.continent_pack.classify` resolves continent membership from
+client map hierarchies, confirmed entrances and terrain areas. Keep addon folder names
+stable across builds so that project IDs and player installations stay valid.
 
 Automatic external waypoints:
 

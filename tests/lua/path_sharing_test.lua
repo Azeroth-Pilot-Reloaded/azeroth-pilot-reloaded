@@ -96,6 +96,7 @@ dofile("APR-Core/features/questing/StepTransitions.lua")
 dofile("APR-Core/features/group/PartyProtocol.lua")
 dofile("APR-Core/features/group/PartyFinderProtocol.lua")
 dofile("APR-Core/features/group/PathSharingProtocol.lua")
+dofile("APR-Core/utils/ClientUtils.lua")
 dofile("APR-Core/features/group/PathSharing.lua")
 dofile("APR-Core/features/group/PathSharingImport.lua")
 local nativeMenu = dofile("tests/lua/native_member_menu_test_env.lua")
@@ -286,11 +287,24 @@ assert(APR:GetRouteData(joined).steps[1].PickUp[1] == 123)
 -- Malformed data and resource exhaustion are rejected before engine registration.
 assert(not P.Definition({ steps = { { PickUp = "bad" } } }))
 assert(not P.Definition({ steps = { { Note = true } } }))
+assert(P.Definition({ steps = { { Note = "market", SelfFoundNote = { "collect", "craft" } } } }))
+assert(P.Definition({ steps = { { Note = "market", SelfFoundNote = false, Waypoint = 2 } } }))
+assert(not P.Definition({ steps = { { Note = "market", SelfFoundNote = true } } }))
+assert(not P.Definition({ steps = { { Note = "market", SelfFoundNote = { "collect", {} } } } }))
 assert(not P.Definition({ steps = { { UseSpell = { spellID = "bad" } } } }))
 assert(not P.Definition({ steps = { { UseSpell = {} } } }))
 assert(not P.Definition({ steps = { { Qpart = { [123] = true } } } }))
 assert(P.Definition({ steps = { { Note = "target", Level = { level = 4, xp = 25 } } } }))
 assert(P.Definition({ steps = { { Group = { questID = 222, Number = 2 }, Dungeon = "synthetic-instance" } } }))
+local filtered = P.Copy(routePacket)
+filtered.routes[1].data.steps[1].SelfFound = false
+filtered.routes[1].data.conditions = { AnyOf = { { SelfFound = true } } }
+assert(P.Packet(filtered))
+filtered.routes[1].data.conditions.AnyOf[1].SelfFound = "true"
+assert(not P.Packet(filtered), "Nested SelfFound conditions must be booleans")
+filtered.routes[1].data.conditions = nil
+filtered.routes[1].data.steps[1].SelfFound = 0
+assert(not P.Packet(filtered), "Step SelfFound conditions must be booleans")
 local cycle = {}; cycle.self = cycle
 assert(not P.Data(cycle))
 assert(not P.Data({ callback = function() end }))

@@ -1,7 +1,7 @@
-## Interface: 16001, 110207, 120000, 120001, 120005, 120007, 120100, 120105, 120107, 120200
+## Interface: 16001, 16002, 110207, 120000, 120001, 120005, 120007, 120100, 120105, 120107, 120200
 ## Interface-Retail: 110207, 120000, 120001, 120005, 120007, 120100, 120105, 120107, 120200
 ## X-Interface: 120200
-## Interface-Camelot: 16001
+## Interface-Camelot: 16001, 16002
 
 ## Title: Azeroth Pilot Reloaded
 ## Notes: Continuation, optimization, and rewrite of Azeroth Auto Pilot.
@@ -40,6 +40,7 @@ APR-Core/core/Diagnostics.lua
 APR-Core/core/DiagnosticManifest.lua
 APR-Core/utils/SecretUtils.lua
 APR-Core/core/Core.lua
+APR-Core/utils/ClientUtils.lua
 APR-Core/utils/SharedMedia.lua
 APR-Core/core/ErrorLog.lua
 APR-Core/ui/foundations/ReloadConfirmation.lua

@@ -1,5 +1,5 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("conditions", 15) then return end
+if not Lib:BeginModule("conditions", 16) then return end
 local Instance = Lib.Instance
 
 local function Contains(values, wanted)
@@ -77,6 +77,22 @@ end
 
 function Instance:GetSharedPhaseMapID(mapID)
     return self.config.SharedPhaseMaps and self.config.SharedPhaseMaps[mapID]
+end
+
+-- Only an observed outdoor player on the alternate artwork can use its
+-- shared coordinates. The same world may also host an instanced scenario.
+function Instance:GetSharedOutdoorWorld(mapID, world)
+    local surface = self:GetSharedPhaseMapID(mapID)
+    if not surface or surface == mapID or world == nil then return end
+    local pair = self.sharedPhaseWorlds and self.sharedPhaseWorlds[mapID]
+    if not pair then
+        local native, outdoor = self:GetMapWorldInstanceID(mapID), self:GetMapWorldInstanceID(surface)
+        if native == nil or outdoor == nil then return end
+        pair = { native = native, outdoor = outdoor }
+        self.sharedPhaseWorlds = self.sharedPhaseWorlds or {}
+        self.sharedPhaseWorlds[mapID] = pair
+    end
+    if world == pair.native and world ~= pair.outdoor then return pair.outdoor end
 end
 
 -- A coordinate-only pin can target a shared outdoor surface. The selected

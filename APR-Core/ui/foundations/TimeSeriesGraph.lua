@@ -55,7 +55,7 @@ function Graph:New(parent, color, tooltip)
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
     )
     local function leave()
-        if graph.hovered then GameTooltip:Hide() end
+        if graph.hovered then APR:HideGameTooltip() end
         graph.hovered, graph.hoverIndex = nil, nil
         graph.marker:Hide()
         frame:SetScript("OnUpdate", nil)

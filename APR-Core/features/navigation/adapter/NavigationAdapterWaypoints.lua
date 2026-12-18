@@ -53,7 +53,7 @@ function Adapter:GetWaypointText(step, point, token)
             end
         end
     end--[[APR_DIAG]]; Add = APRTrace("APR-Core/features/navigation/adapter/NavigationAdapterWaypoints.lua:48:Add#4", Add)--[[/APR_DIAG]]
-    Add(step.Note)
+    if APR.ResolveStepTextList then Add(APR:GetStepNote(step)) end
     for key in pairs(step) do
         if type(key) == "string" and key:match("^ExtraLineText%d*$") then keys[#keys + 1] = key end
     end

@@ -147,7 +147,7 @@ function APR.Arrow:SetCoord()
         local retained = navigation:GetRetainedArrow()
         local coord = retained and retained.Coord
         local _, _, _, instanceID = UnitPosition("player")
-        instanceID = WorldInstanceID(instanceID)
+        instanceID = WorldInstanceID(instanceID, retained and retained.instanceID)
         if
             retained
             and (coord or retained.displayAction)
@@ -172,12 +172,12 @@ function APR.Arrow:SetCoord()
         local guidance = APR.navigation:GetActiveStep()
         local target = APR.navigation.GetGuidanceTarget and APR.navigation:GetGuidanceTarget()
         local coord = guidance and guidance.Coord
-        if guidance and guidance.path and APR.navigation.GetGuidanceTarget then
+        if guidance and (guidance.path or guidance.elevatorPath) and APR.navigation.GetGuidanceTarget then
             coord = target and { x = target.y, y = target.x }
         end
         local action = guidance and guidance.sourceFree and guidance.action
         local _, _, _, instanceID = UnitPosition("player")
-        instanceID = WorldInstanceID(instanceID)
+        instanceID = WorldInstanceID(instanceID, guidance and guidance.instanceID)
         if
             (coord or action) and (guidance.instanceID == nil or instanceID == nil or guidance.instanceID == instanceID)
         then
@@ -242,7 +242,7 @@ function APR.Arrow:SetCoord()
                 targetWorld = data:GetMapWorldInstanceID(map)
             end
             targetWorld = WorldInstanceID(targetWorld)
-            if targetWorld ~= nil and targetWorld == WorldInstanceID(select(4, UnitPosition("player"))) then
+            if targetWorld ~= nil and targetWorld == WorldInstanceID(select(4, UnitPosition("player")), targetWorld) then
                 -- The guide's coordinates are an immediate bearing. Arrival and
                 -- access remain owned by the resolved path and guide handlers.
                 self:SetArrowActive(true, stepCoord.x, stepCoord.y, nil, {

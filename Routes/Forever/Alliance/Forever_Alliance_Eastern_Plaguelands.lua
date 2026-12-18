@@ -9,11 +9,8 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
     category = APR.CATEGORIES.Leveling,
     mapID = 1423,
     conditions = { MinLevel = 53, Faction = "Alliance" },
-    nextRoute = {
-        "Forever-Alliance-Winterspring-Silithus",
-        { route = "Forever-Shared-Mount-Hyjal", conditions = { MinLevel = 56, SkipForLvl = 60 } },
-    },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 38 }, [APR.PREFAB_TYPES.Speedrun] = { index = 38 } },
+    nextRoute = { "Forever-Shared-Mount-Hyjal" },
+    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 38 } },
     parallelSteps = {
         {
             repeatable = true,
@@ -70,6 +67,20 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
             OnlyInZones = { 1424 },
             Zone = 1424,
             _index = 3,
+        },
+        {
+            Done = { 96609 },
+            Coord = { x = 265, y = 274.4 },
+            RaidIcon = { { npcID = 29049, questID = 96609 } },
+            IsQuestReadyForTurnIn = 96609,
+            Zone = 1416,
+        },
+        {
+            Done = { 7261 },
+            Coord = { x = -321.57, y = -16.29 },
+            RaidIcon = { { npcID = 13841, questID = 7261 } },
+            IsQuestOnQuest = 7261,
+            Zone = 1416,
         },
         {
             UseFlightPath = 5066,
@@ -547,7 +558,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         {
             PickUp = { 5542, 5543, 5544 },
             Fillers = { [4985] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 7.53, 43.635),
+            Coord = { x = -2478.26, y = 2672.04, z = 72.7 },
             RaidIcon = { { npcID = 1855 } },
             Zone = 1423,
             _index = 65,
@@ -582,7 +593,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         {
             Done = { 5601 },
             Fillers = { [5543] = { 1 }, [5542] = { 1 }, [5544] = { 1 } },
-            Coord = { x = -3597.84, y = 1458.34 },
+            Coord = { x = -3596.44, y = 1456.32, z = 86.96 },
             IsQuestOnQuest = 5601,
             Zone = 1423,
             _index = 69,
@@ -590,7 +601,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         {
             Done = { 5142 },
             Fillers = { [5543] = { 1 }, [5542] = { 1 }, [5544] = { 1 } },
-            Coord = { x = -3597.84, y = 1458.34 },
+            Coord = { x = -3596.44, y = 1456.32, z = 86.96 },
             RaidIcon = { { npcID = 10926, questID = 5142 } },
             Zone = 1423,
             _index = 70,
@@ -598,7 +609,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         {
             PickUp = { 5149 },
             Fillers = { [5543] = { 1 }, [5542] = { 1 }, [5544] = { 1 } },
-            Coord = { x = -3597.84, y = 1458.34 },
+            Coord = { x = -3596.44, y = 1456.32, z = 86.96 },
             RaidIcon = { { npcID = 10926, questID = 5149 } },
             Zone = 1423,
             _index = 71,
@@ -606,7 +617,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         {
             Waypoint = 5149,
             Note = { "INSIDE_BUILDING", "QUEST_OBJECT_GROUND", "CHECK_THREE_BUILDINGS_SPAWNS_RANDOM" },
-            Coord = { x = -3657.8, y = 1411.08 },
+            Coord = { x = -3657.82, y = 1411.16, z = 77.69 },
             Range = 15.0,
             Zone = 1423,
             _index = 72,
@@ -614,7 +625,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         {
             Waypoint = 5149,
             Note = { "INSIDE_BUILDING", "QUEST_OBJECT_GROUND", "CHECK_THREE_BUILDINGS_SPAWNS_RANDOM" },
-            Coord = { x = -3719.93, y = 1411.78 },
+            Coord = { x = -3716.77, y = 1405.48, z = 78.18 },
             Range = 15.0,
             Zone = 1423,
             _index = 73,
@@ -622,7 +633,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         {
             LootItems = { { quantity = 1, itemID = 12886, questID = 5149 }, { quantity = 1, itemID = 12887, questID = 5149 }, { quantity = 1, itemID = 12888, questID = 5149 } },
             Note = { "INSIDE_BUILDING", "QUEST_OBJECT_GROUND", "CHECK_THREE_BUILDINGS_SPAWNS_RANDOM" },
-            Coord = { x = -3719.12, y = 1474.84 },
+            Coord = { x = -3716.01, y = 1477.12, z = 80.52 },
             Not = { IsQuestReadyForTurnIn = 5149 },
             Zone = 1423,
             _index = 74,
@@ -635,14 +646,14 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             Done = { 5149 },
-            Coord = { x = -3597.84, y = 1458.34 },
+            Coord = { x = -3596.44, y = 1456.32, z = 86.96 },
             RaidIcon = { { npcID = 10926, questID = 5149 } },
             Zone = 1423,
             _index = 76,
         },
         {
             PickUp = { 5152, 5241 },
-            Coord = { x = -3597.84, y = 1458.34 },
+            Coord = { x = -3596.44, y = 1456.32, z = 86.96 },
             RaidIcon = { { npcID = 10926 } },
             Zone = 1423,
             _index = 77,
@@ -710,7 +721,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         {
             PickUp = { 6021 },
             Fillers = { [5544] = { 1 } },
-            Coord = { x = -5259.05, y = 2148.44 },
+            Coord = { x = -5264.51, y = 2151.72 },
             RaidIcon = { { npcID = 11038, questID = 6021 } },
             ClassNot = "HUNTER",
             Zone = 1423,
@@ -719,7 +730,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         {
             PickUp = { 5281 },
             Fillers = { [5544] = { 1 } },
-            Coord = { x = -5259.05, y = 2148.44 },
+            Coord = { x = -5264.51, y = 2151.72 },
             RaidIcon = { { npcID = 11038, questID = 5281 } },
             ClassNot = "HUNTER",
             MinLevel = 55,
@@ -729,7 +740,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         {
             PickUp = { 6021 },
             Fillers = { [5544] = { 1 } },
-            Coord = { x = -5259.05, y = 2148.44 },
+            Coord = { x = -5264.51, y = 2151.72 },
             -- GossipOptionIDs = {}, -- TODO: verify merchant option IDs
             RaidIcon = { { npcID = 11038, questID = 6021 } },
             Class = "HUNTER",
@@ -739,7 +750,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         {
             PickUp = { 5281 },
             Fillers = { [5544] = { 1 } },
-            Coord = { x = -5259.05, y = 2148.44 },
+            Coord = { x = -5264.51, y = 2151.72 },
             -- GossipOptionIDs = {}, -- TODO: verify merchant option IDs
             RaidIcon = { { npcID = 11038, questID = 5281 } },
             Class = "HUNTER",
@@ -750,7 +761,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         {
             BuyMerchant = { { isSupply = true, itemID = 11285, quantity = 2600, targetStock = true, optional = true, conditions = { MinLevel = 40, AnyOf = { { EquippedItemStat = { slot = 18, stat = "SUBCLASS", value = 2, operator = "==" } }, { EquippedItemStat = { slot = 18, stat = "SUBCLASS", value = 18, operator = "==" } } }, EquippedItemStat = { slot = 0, stat = "LEVEL", value = 45, operator = "<=", allowMissing = true } } }, { isSupply = true, itemID = 11284, quantity = 2600, targetStock = true, optional = true, conditions = { MinLevel = 40, EquippedItemStat = { slot = 18, stat = "SUBCLASS", value = 3, operator = "==" }, AllOf = { { EquippedItemStat = { slot = 0, stat = "LEVEL", value = 45, operator = "<=", allowMissing = true } } } } } },
             Fillers = { [5544] = { 1 } },
-            Coord = { x = -5259.05, y = 2148.44 },
+            Coord = { x = -5264.51, y = 2151.72 },
             Class = "HUNTER",
             Zone = 1423,
         },
@@ -775,7 +786,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         {
             Done = { 5281 },
             Fillers = { [5544] = { 1 }, [5211] = { 1 }, [5542] = { 3 } },
-            Coord = { x = -2744.67, y = 2929.09 },
+            Coord = { x = -2744.69, y = 2929.07, z = 109.7 },
             RaidIcon = { { npcID = 11140, questID = 5281 } },
             Zone = 1423,
             _index = 91,
@@ -846,21 +857,21 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             Done = { 5542, 5543, 5544 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 7.53, 43.635),
+            Coord = { x = -2478.26, y = 2672.04, z = 72.7 },
             RaidIcon = { { npcID = 1855 } },
             Zone = 1423,
             _index = 99,
         },
         {
             PickUp = { 5742 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 7.53, 43.635),
+            Coord = { x = -2478.26, y = 2672.04, z = 72.7 },
             RaidIcon = { { npcID = 1855, questID = 5742 } },
             Zone = 1423,
             _index = 100,
         },
         {
             Qpart = { [5742] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 7.53, 43.635),
+            Coord = { x = -2478.26, y = 2672.04, z = 72.7 },
             RaidIcon = { { npcID = 1855, questID = 5742, objectiveIndex = 1 } },
             Zone = 1423,
             -- GossipOptionIDs = {}, -- TODO: verify option IDs for skipgossip
@@ -868,28 +879,34 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             Done = { 5742 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 7.53, 43.635),
+            Coord = { x = -2478.26, y = 2672.04, z = 72.7 },
             RaidIcon = { { npcID = 1855, questID = 5742 } },
             Zone = 1423,
             _index = 102,
         },
         {
             PickUp = { 5781 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 7.53, 43.635),
+            Coord = { x = -2478.26, y = 2672.04, z = 72.7 },
             Zone = 1423,
             _index = 103,
         },
         {
-            Waypoint = 5781,
+            Waypoint = 6021,
             Note = { "ENTER_CRYPT" },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 27.85, 86.245),
-            Range = 15.0,
+            Coord = { x = -3264.6, y = 1585.4, z = 84 },
+            Range = 5,
+            ZoneStepTrigger = { x = -3264.6, y = 1585.4, Range = 5, mapID = 1423 },
+            AnyOf = {
+                { IsQuestOnQuest = 6021, Not = { IsQuestReadyForTurnIn = 6021 } },
+                { IsQuestNotOnQuest = 6024, IsQuestUncompleted = 6024, MinLevel = 54 },
+            },
             Zone = 1423,
             _index = 104,
         },
         {
             Qpart = { [6021] = { 1 } },
-            Coord = { x = -3248.62, y = 1609.73 },
+            Note = { "DOWNSTAIRS" },
+            Coord = { x = -3248.63, y = 1609.43, z = 68.05 },
             Range = 10,
             RaidIcon = { { npcID = 12250, questID = 6021, objectiveIndex = 1 } },
             Zone = 1423,
@@ -897,7 +914,8 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             PickUp = { 6024 },
-            Coord = { x = -3241.22, y = 1600.44 },
+            Note = { "CLICK_BIG_TORN_SCROLL_GROUND_INSIDE_CRYPT" },
+            Coord = { x = -3241.3, y = 1600.31, z = 66.83 },
             MinLevel = 54,
             Zone = 1423,
             _index = 106,
@@ -941,7 +959,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             Done = { 5781 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 7.53, 43.635),
+            Coord = { x = -2478.26, y = 2672.04, z = 72.7 },
             IsQuestOnQuest = 5781,
             IsQuestReadyForTurnIn = 5781,
             Zone = 1423,
@@ -949,7 +967,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             PickUp = { 5845 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 7.53, 43.635),
+            Coord = { x = -2478.26, y = 2672.04, z = 72.7 },
             IsQuestCompleted = 5781,
             Zone = 1423,
             _index = 112,
@@ -1328,7 +1346,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             SetHS = 5210,
-            Coord = { x = -5345.06, y = 2300.89 },
+            Coord = { x = -5345.09, y = 2300.9, z = 90.88 },
             Zone = 1423,
             _index = 156,
         },
@@ -1348,21 +1366,21 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             Done = { 6021 },
-            Coord = { x = -5259.05, y = 2148.44 },
+            Coord = { x = -5264.51, y = 2151.72 },
             RaidIcon = { { npcID = 11038, questID = 6021 } },
             Zone = 1423,
             _index = 159,
         },
         {
             Qpart = { [5845] = { 1 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 71.3, 33.959),
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 62.53, 26.81),
             IsQuestCompleted = 5781,
             Zone = 1423,
             _index = 160,
         },
         {
             Waypoint = 6024,
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 64.8, 21.45),
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 56.66, 15.54),
             Range = 20,
             IsQuestOnQuest = 6024,
             Not = { IsQuestReadyForTurnIn = 6024 },
@@ -1433,14 +1451,14 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             Done = { 5845 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 7.53, 43.635),
+            Coord = { x = -2478.26, y = 2672.04, z = 72.7 },
             IsQuestCompleted = 5781,
             Zone = 1423,
             _index = 170,
         },
         {
             PickUp = { 5846 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 7.53, 43.635),
+            Coord = { x = -2478.26, y = 2672.04, z = 72.7 },
             IsQuestCompleted = 5781,
             Zone = 1423,
             _index = 171,
@@ -2023,7 +2041,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 4540, quantity = 20, targetStock = true, optional = true, conditions = { MinLevel = 1, MaxLevel = 4, ClassNot = "MAGE" } }, { isSupply = true, itemID = 4541, quantity = 20, targetStock = true, optional = true, conditions = { MinLevel = 5, MaxLevel = 14, ClassNot = "MAGE" } }, { isSupply = true, itemID = 4542, quantity = 20, targetStock = true, optional = true, conditions = { MinLevel = 15, MaxLevel = 24, ClassNot = "MAGE" } }, { isSupply = true, itemID = 4544, quantity = 20, targetStock = true, optional = true, conditions = { MinLevel = 25, MaxLevel = 34, ClassNot = "MAGE" } }, { isSupply = true, itemID = 4601, quantity = 20, targetStock = true, optional = true, conditions = { MinLevel = 35, MaxLevel = 44, ClassNot = "MAGE" } }, { isSupply = true, itemID = 8950, quantity = 20, targetStock = true, optional = true, conditions = { MinLevel = 45, MaxLevel = 60, ClassNot = "MAGE" } } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 81.4, 58.2),
+            Coord = { x = -5345.09, y = 2300.9, z = 90.88 },
             MerchantNPC = 16256,
             RaidIcon = { { npcID = 16256 } },
             Class = { "ROGUE", "WARRIOR" },
@@ -2038,7 +2056,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 4540, quantity = 20, targetStock = true, optional = true, conditions = { MinLevel = 1, MaxLevel = 4, ClassNot = "MAGE" } }, { isSupply = true, itemID = 159, quantity = 40, targetStock = true, optional = true, conditions = { MinLevel = 1, MaxLevel = 4, Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" } } }, { isSupply = true, itemID = 4541, quantity = 20, targetStock = true, optional = true, conditions = { MinLevel = 5, MaxLevel = 14, ClassNot = "MAGE" } }, { isSupply = true, itemID = 1179, quantity = 40, targetStock = true, optional = true, conditions = { MinLevel = 5, MaxLevel = 14, Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" } } }, { isSupply = true, itemID = 4542, quantity = 20, targetStock = true, optional = true, conditions = { MinLevel = 15, MaxLevel = 24, ClassNot = "MAGE" } }, { isSupply = true, itemID = 1205, quantity = 40, targetStock = true, optional = true, conditions = { MinLevel = 15, MaxLevel = 24, Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" } } }, { isSupply = true, itemID = 4544, quantity = 20, targetStock = true, optional = true, conditions = { MinLevel = 25, MaxLevel = 34, ClassNot = "MAGE" } }, { isSupply = true, itemID = 1708, quantity = 40, targetStock = true, optional = true, conditions = { MinLevel = 25, MaxLevel = 34, Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" } } }, { isSupply = true, itemID = 4601, quantity = 20, targetStock = true, optional = true, conditions = { MinLevel = 35, MaxLevel = 44, ClassNot = "MAGE" } }, { isSupply = true, itemID = 1645, quantity = 40, targetStock = true, optional = true, conditions = { MinLevel = 35, MaxLevel = 44, Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" } } }, { isSupply = true, itemID = 8950, quantity = 20, targetStock = true, optional = true, conditions = { MinLevel = 45, MaxLevel = 60, ClassNot = "MAGE" } }, { isSupply = true, itemID = 8766, quantity = 40, targetStock = true, optional = true, conditions = { MinLevel = 45, MaxLevel = 60, Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" } } } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 81.4, 58.2),
+            Coord = { x = -5345.09, y = 2300.9, z = 90.88 },
             MerchantNPC = 16256,
             RaidIcon = { { npcID = 16256 } },
             ClassNot = { "ROGUE", "WARRIOR" },
@@ -2099,7 +2117,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             PickUp = { 9136 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 81.2, 59),
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 71.41, 49.35),
             ReputationLevel = { factionID = 529, level = 5, type = "standard" },
             ItemCount = { itemID = 22529, count = 30, operator = ">=" },
             MinLevel = 55,
@@ -2108,7 +2126,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             Done = { 9136 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 81.2, 59),
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 71.41, 49.35),
             IsQuestOnQuest = 9136,
             IsQuestReadyForTurnIn = 9136,
             Zone = 1423,
@@ -2116,7 +2134,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             PickUp = { 9124 },
-            Coord = { x = -5340.34, y = 2288.52 },
+            Coord = { x = -5340.34, y = 2288.52, z = 90.96 },
             ReputationLevel = { factionID = 529, level = 5, type = "standard" },
             ItemCount = { itemID = 22525, count = 30, operator = ">=" },
             MinLevel = 55,
@@ -2125,7 +2143,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             Done = { 9124 },
-            Coord = { x = -5340.34, y = 2288.52 },
+            Coord = { x = -5340.34, y = 2288.52, z = 90.96 },
             IsQuestOnQuest = 9124,
             IsQuestReadyForTurnIn = 9124,
             Zone = 1423,
@@ -2133,7 +2151,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             PickUp = { 9126 },
-            Coord = { x = -5337.36, y = 2289.79 },
+            Coord = { x = -5337.32, y = 2289.73, z = 90.96 },
             ReputationLevel = { factionID = 529, level = 5, type = "standard" },
             ItemCount = { itemID = 22526, count = 30, operator = ">=" },
             MinLevel = 55,
@@ -2142,7 +2160,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             Done = { 9126 },
-            Coord = { x = -5337.36, y = 2289.79 },
+            Coord = { x = -5337.32, y = 2289.73, z = 90.96 },
             IsQuestOnQuest = 9126,
             IsQuestReadyForTurnIn = 9126,
             Zone = 1423,
@@ -2150,7 +2168,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             PickUp = { 9128 },
-            Coord = { x = -5341.04, y = 2295.93 },
+            Coord = { x = -5341.04, y = 2295.93, z = 90.88 },
             ReputationLevel = { factionID = 529, level = 5, type = "standard" },
             ItemCount = { itemID = 22527, count = 30, operator = ">=" },
             MinLevel = 55,
@@ -2159,7 +2177,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             Done = { 9128 },
-            Coord = { x = -5341.04, y = 2295.93 },
+            Coord = { x = -5341.04, y = 2295.93, z = 90.88 },
             IsQuestOnQuest = 9128,
             IsQuestReadyForTurnIn = 9128,
             Zone = 1423,
@@ -2167,7 +2185,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             PickUp = { 9131 },
-            Coord = { x = -5351.68, y = 2300.84 },
+            Coord = { x = -5351.68, y = 2300.84, z = 91.66 },
             ReputationLevel = { factionID = 529, level = 5, type = "standard" },
             ItemCount = { itemID = 22528, count = 30, operator = ">=" },
             MinLevel = 55,
@@ -2176,7 +2194,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             Done = { 9131 },
-            Coord = { x = -5351.68, y = 2300.84 },
+            Coord = { x = -5351.68, y = 2300.84, z = 91.66 },
             IsQuestOnQuest = 9131,
             IsQuestReadyForTurnIn = 9131,
             Zone = 1423,

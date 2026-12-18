@@ -70,13 +70,17 @@ local function WalkingPosition(position, provider, step)
                 position.indoors = indoors
             end
         end
-        local height = WalkingTerrainHeight(position, provider)
+        local stair = position.indoors and provider and provider.GetStairHeight and provider:GetStairHeight(position, step)
+        local height = stair or WalkingTerrainHeight(position, provider)
         if height == nil and provider and provider.GetWalkingCorridorHeight then
             height = provider:GetWalkingCorridorHeight(position, step)
         end
         if height ~= nil then
             position = CopyLocation(position)
             position.z = height
+            if stair and APR.NavigationData.GetLocationAccessKey then
+                position.accessKey = APR.NavigationData:GetLocationAccessKey(position)
+            end
         end
     end
     return position
@@ -218,6 +222,13 @@ local function FollowingManualCrossing(step, position)
     if step.kind == "tram" then
         return offset <= 100 ^ 2
     elseif step.kind == "elevator" then
+        if step.elevatorPath then
+            local cursor = step.elevatorCursor or 2
+            for i = math.max(2, cursor - 1), math.min(cursor + 1, #step.elevatorPath) do
+                local _, distance = WalkingProjection(position, step.elevatorPath[i - 1], step.elevatorPath[i])
+                offset = math.min(offset, distance)
+            end
+        end
         local z, fromZ, toZ = position.z, step.from.z, step.to.z
         local tolerance = step.arrivalZTolerance
         return offset <= step.arrivalRadius ^ 2

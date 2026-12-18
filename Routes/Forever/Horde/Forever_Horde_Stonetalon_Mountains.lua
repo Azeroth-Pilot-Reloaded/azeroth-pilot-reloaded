@@ -2504,6 +2504,7 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
             Note = { "CHECK_AUCTION_HOUSE_GEAR_UPGRADE" },
             Class = { "SHAMAN", "WARRIOR" },
             IsQuestUncompleted = 852,
+            SelfFound = false,
             _index = 250,
         },
         {
@@ -3329,6 +3330,14 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
             MinLevel = 17,
             Zone = 1442,
             _index = 347,
+        },
+        {
+            Done = { 1092 },
+            Coord = { x = 365.16, y = 878.25 },
+            RaidIcon = { { npcID = 4201, questID = 1092 } },
+            IsQuestOnQuest = 1092,
+            IsQuestReadyForTurnIn = 1092,
+            Zone = 1442,
         },
         {
             Done = { 1095 },

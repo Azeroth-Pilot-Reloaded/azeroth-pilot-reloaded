@@ -221,6 +221,15 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands"] = {
             _index = 22,
         },
         {
+            PickUp = { 98282 },
+            Coord = { x = -881, y = -3769 },
+            RaidIcon = { { npcID = 1480, questID = 98282 } },
+            IsQuestNotOnQuest = 98282,
+            IsQuestUncompleted = 98282,
+            MinLevel = 20,
+            Zone = 1437,
+        },
+        {
             PickUp = { 470 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1437, 11.8, 57.99),
             Zone = 1437,
@@ -359,6 +368,19 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands"] = {
             _index = 37,
         },
         {
+            Qpart = { [98282] = { 1 } },
+            LootItems = { { itemID = 280319, quantity = 1, questID = 98282 } },
+            Note = { "AVOID_NEARBY_ELITE_ENEMIES" },
+            Coord = { x = -2711, y = -4020.5 },
+            Range = 35,
+            RaidIcon = {
+                { npcID = 1111, questID = 98282, objectiveIndex = 1 },
+                { npcID = 4040, questID = 98282, objectiveIndex = 1 },
+            },
+            IsQuestOnQuest = 98282,
+            Zone = 1437,
+        },
+        {
             Done = { 276 },
             Fillers = { [484] = { 1 } },
             Coord = { x = -2720.72, y = -3261.44 },
@@ -429,6 +451,14 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands"] = {
             _index = 44,
         },
         {
+            Done = { 98282 },
+            Coord = { x = -881, y = -3769 },
+            RaidIcon = { { npcID = 1480, questID = 98282 } },
+            IsQuestOnQuest = 98282,
+            IsQuestReadyForTurnIn = 98282,
+            Zone = 1437,
+        },
+        {
             Done = { 279 },
             Coord = { x = -735.26, y = -3761.04 },
             SkipInZones = { 1432 },
@@ -466,6 +496,7 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands"] = {
         {
             LootItems = { { quantity = 4, itemID = 2455, questID = 1073 }, { quantity = 2, itemID = 2458, questID = 1073 } },
             Note = { "BUY_ITEMS_AUCTION_HOUSE" },
+            SelfFoundNote = { "ALCHEMY" },
             Coord = { x = -910.77, y = -4957.87 },
             IsQuestOnQuest = 1072,
             Zone = 1455,
@@ -700,6 +731,15 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Alternative"] = {
             IsQuestCompleted = 942,
             Zone = 1437,
             _index = 9,
+        },
+        {
+            PickUp = { 98282 },
+            Coord = { x = -881, y = -3769 },
+            RaidIcon = { { npcID = 1480, questID = 98282 } },
+            IsQuestNotOnQuest = 98282,
+            IsQuestUncompleted = 98282,
+            MinLevel = 20,
+            Zone = 1437,
         },
         {
             PickUp = { 470 },
@@ -1013,6 +1053,19 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Alternative"] = {
             _index = 45,
         },
         {
+            Qpart = { [98282] = { 1 } },
+            LootItems = { { itemID = 280319, quantity = 1, questID = 98282 } },
+            Note = { "AVOID_NEARBY_ELITE_ENEMIES" },
+            Coord = { x = -2711, y = -4020.5 },
+            Range = 35,
+            RaidIcon = {
+                { npcID = 1111, questID = 98282, objectiveIndex = 1 },
+                { npcID = 4040, questID = 98282, objectiveIndex = 1 },
+            },
+            IsQuestOnQuest = 98282,
+            Zone = 1437,
+        },
+        {
             Done = { 276 },
             Fillers = { [484] = { 1 } },
             Coord = { x = -2718.65, y = -3261.72 },
@@ -1070,6 +1123,14 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Alternative"] = {
             Coord = { x = -877.4, y = -3746.29 },
             Zone = 1437,
             _index = 53,
+        },
+        {
+            Done = { 98282 },
+            Coord = { x = -881, y = -3769 },
+            RaidIcon = { { npcID = 1480, questID = 98282 } },
+            IsQuestOnQuest = 98282,
+            IsQuestReadyForTurnIn = 98282,
+            Zone = 1437,
         },
         {
             Done = { 306 },
@@ -1788,6 +1849,14 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
             _index = 36,
         },
         {
+            Done = { 98282 },
+            Coord = { x = -881, y = -3769 },
+            RaidIcon = { { npcID = 1480, questID = 98282 } },
+            IsQuestOnQuest = 98282,
+            IsQuestReadyForTurnIn = 98282,
+            Zone = 1437,
+        },
+        {
             Done = { 470 },
             Coord = { x = -877.4, y = -3746.29 },
             IsQuestReadyForTurnIn = 470,
@@ -2239,6 +2308,15 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
             _index = 93,
         },
         {
+            PickUp = { 98189 },
+            Coord = { x = -733.5, y = -3762.5 },
+            RaidIcon = { { npcID = 1242, questID = 98189 } },
+            IsQuestCompleted = 286,
+            IsQuestNotOnQuest = 98189,
+            IsQuestUncompleted = 98189,
+            Zone = 1437,
+        },
+        {
             BuyMerchant = { { isSupply = true, itemID = 3030, quantity = 2600, targetStock = true, optional = true, conditions = { MinLevel = 25, AnyOf = { { EquippedItemStat = { slot = 18, stat = "SUBCLASS", value = 2, operator = "==" } }, { EquippedItemStat = { slot = 18, stat = "SUBCLASS", value = 18, operator = "==" } } }, EquippedItemStat = { slot = 0, stat = "LEVEL", value = 30, operator = "<=", allowMissing = true } } }, { isSupply = true, itemID = 3033, quantity = 2600, targetStock = true, optional = true, conditions = { MinLevel = 25, EquippedItemStat = { slot = 18, stat = "SUBCLASS", value = 3, operator = "==" }, AllOf = { { EquippedItemStat = { slot = 0, stat = "LEVEL", value = 30, operator = "<=", allowMissing = true } } } } } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1437, 11, 58.6),
             Range = 5,
@@ -2267,6 +2345,23 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
             Range = 15.0,
             Zone = 1437,
             _index = 97,
+        },
+        {
+            Done = { 98189 },
+            Coord = { x = -797.5, y = -3732.5 },
+            RaidIcon = { { npcID = 2104, questID = 98189 } },
+            IsQuestOnQuest = 98189,
+            IsQuestReadyForTurnIn = 98189,
+            Zone = 1437,
+        },
+        {
+            PickUp = { 98190 },
+            Coord = { x = -797.5, y = -3732.5 },
+            RaidIcon = { { npcID = 2104, questID = 98190 } },
+            IsQuestCompleted = 98189,
+            IsQuestNotOnQuest = 98190,
+            IsQuestUncompleted = 98190,
+            Zone = 1437,
         },
         {
             Done = { 464 },
@@ -2642,6 +2737,15 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
             Class = { "HUNTER", "MAGE", "WARLOCK" },
             Zone = 1437,
             _index = 133,
+        },
+        {
+            -- Tattered Spellbook, on the approach to Nek'rosh.
+            PickUp = { 98223 },
+            Coord = { x = -2602.5, y = -3652.5 },
+            IsQuestCompleted = 98221,
+            IsQuestOnQuest = 474,
+            IsQuestUncompleted = 98223,
+            Zone = 1437,
         },
         {
             Qpart = { [474] = { 1 } },
@@ -3092,6 +3196,15 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
             Zone = 1437,
         },
         {
+            PickUp = { 98209 },
+            Coord = { x = -717, y = -3686 },
+            RaidIcon = { { npcID = 270844, questID = 98209 } },
+            IsQuestCompleted = 98208,
+            IsQuestNotOnQuest = 98209,
+            IsQuestUncompleted = 98209,
+            Zone = 1437,
+        },
+        {
             Done = { 98072 },
             Coord = { x = -742.75, y = -3683.97 },
             RaidIcon = { { npcID = 2094, questID = 98072 } },
@@ -3104,6 +3217,14 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
             Coord = { x = -797.34, y = -3732.21 },
             RaidIcon = { { npcID = 2104, questID = 98293 } },
             IsQuestReadyForTurnIn = 98293,
+            Zone = 1437,
+        },
+        {
+            Done = { 98223 },
+            Coord = { x = -797.5, y = -3732.5 },
+            RaidIcon = { { npcID = 2104, questID = 98223 } },
+            IsQuestOnQuest = 98223,
+            IsQuestReadyForTurnIn = 98223,
             Zone = 1437,
         },
         {
@@ -3151,6 +3272,15 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
             SkipForLvl = 28,
             Zone = 1453,
             _index = 160,
+        },
+        {
+            Done = { 97914 },
+            Coord = { x = 719.67, y = -8550.3 },
+            RaidIcon = { { npcID = 1646, questID = 97914 } },
+            IsQuestOnQuest = 97914,
+            IsQuestReadyForTurnIn = 97914,
+            OnlyInZones = { 1453 },
+            Zone = 1453,
         },
         {
             Done = { 335 },
@@ -3636,6 +3766,15 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hunter"] = {
             _index = 16,
         },
         {
+            PickUp = { 98282 },
+            Coord = { x = -881, y = -3769 },
+            RaidIcon = { { npcID = 1480, questID = 98282 } },
+            IsQuestNotOnQuest = 98282,
+            IsQuestUncompleted = 98282,
+            MinLevel = 20,
+            Zone = 1437,
+        },
+        {
             PickUp = { 470 },
             Coord = { x = -877.4, y = -3746.29 },
             Zone = 1437,
@@ -3888,6 +4027,19 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hunter"] = {
             _index = 46,
         },
         {
+            Qpart = { [98282] = { 1 } },
+            LootItems = { { itemID = 280319, quantity = 1, questID = 98282 } },
+            Note = { "AVOID_NEARBY_ELITE_ENEMIES" },
+            Coord = { x = -2711, y = -4020.5 },
+            Range = 35,
+            RaidIcon = {
+                { npcID = 1111, questID = 98282, objectiveIndex = 1 },
+                { npcID = 4040, questID = 98282, objectiveIndex = 1 },
+            },
+            IsQuestOnQuest = 98282,
+            Zone = 1437,
+        },
+        {
             Done = { 276 },
             Fillers = { [470] = { 1 } },
             Coord = { x = -2720.72, y = -3261.44 },
@@ -3925,6 +4077,15 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hunter"] = {
             Race = { "Dwarf", "Human", "Skyborne" },
             Zone = 1437,
             _index = 51,
+        },
+        {
+            Done = { 98282 },
+            Coord = { x = -881, y = -3769 },
+            RaidIcon = { { npcID = 1480, questID = 98282 } },
+            IsQuestOnQuest = 98282,
+            IsQuestReadyForTurnIn = 98282,
+            Race = { "Dwarf", "Human", "Skyborne" },
+            Zone = 1437,
         },
         {
             Waypoint = 968,
@@ -4107,6 +4268,7 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hunter"] = {
         {
             LootItems = { { quantity = 4, itemID = 2455, questID = 1073 }, { quantity = 2, itemID = 2458, questID = 1073 } },
             Note = { "BUY_AUCTION_HOUSE_TRADE_PLAYERS_CRAFT_ALCHEMY" },
+            SelfFoundNote = { "ALCHEMY" },
             Coord = { x = -910.77, y = -4957.87 },
             HasSpell = 2259,
             IsQuestOnQuest = 1072,

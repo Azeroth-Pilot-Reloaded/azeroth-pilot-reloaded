@@ -3,12 +3,12 @@ local L = LibStub("AceLocale-3.0"):GetLocale("APR")
 APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
     label = L["Forever - Horde - Winterspring"],
     legacyLabels = { L["Forever - Horde - Winterspring"] .. " (58-60)" },
-    levelRange = { min = 58, max = 60 },
+    levelRange = { min = 59, max = 60 },
     expansion = APR.EXPANSIONS.Forever,
     gameVersion = APR.GAME_VERSIONS.Forever,
     category = APR.CATEGORIES.Leveling,
     mapID = 1452,
-    conditions = { MinLevel = 52, Faction = "Horde" },
+    conditions = { MinLevel = 59, Faction = "Horde" },
     prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 34 }, [APR.PREFAB_TYPES.Speedrun] = { index = 34, endLevel = 60 } },
     parallelSteps = {
         {
@@ -43,39 +43,24 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
         },
     },
     steps = {
-        {
-            UseHS = 4809,
-            UseHSIfAvailable = true,
-            SkipInZones = { 1452 },
-            _index = 1,
-        },
-        {
-            NoArrow = true,
-            SkipInZones = { 1452 },
-            _index = 2,
-        },
+        -- From Hyjal, go straight to Everlook. Only players resuming in the
+        -- Eastern Kingdoms need the Undercity and zeppelin approach.
         {
             UseSpell = { spellID = 3567 },
             Class = "MAGE",
             HasSpell = 3567,
             ItemCount = { itemID = 17031, count = 1, operator = ">=" },
-            SkipInZones = { 1452, 1454 },
-            _index = 3,
-        },
-        {
-            NoArrow = true,
-            Class = "MAGE",
-            SkipInZones = { 1452, 1454 },
-            _index = 4,
+            OnlyInZones = { 1420, 1422, 1423, 1458 },
+            _index = 1,
         },
         {
             UseFlightPath = 4809,
             NodeID = 11,
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 80.22, 57.01),
+            Coord = { x = -5290.72, y = 2328.48 },
             ZoneStepTrigger = { mapID = 1458 },
-            SkipInZones = { 1452, 1454, 1411 },
+            OnlyInZones = { 1423 },
             Zone = 1423,
-            _index = 5,
+            _index = 2,
         },
         {
             Waypoint = 4809,
@@ -84,7 +69,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = { x = 439.08, y = 1627.02, Range = 15, mapID = 1458 },
             OnlyInZones = { 1458 },
             Zone = 1458,
-            _index = 6,
+            _index = 3,
         },
         {
             Waypoint = 4809,
@@ -93,7 +78,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = { x = 476.49, y = 1632.15, Range = 15, mapID = 1458 },
             OnlyInZones = { 1458 },
             Zone = 1458,
-            _index = 7,
+            _index = 4,
         },
         {
             Waypoint = 4809,
@@ -102,7 +87,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = { x = 481.48, y = 1659.8, Range = 15, mapID = 1458 },
             OnlyInZones = { 1458 },
             Zone = 1458,
-            _index = 8,
+            _index = 5,
         },
         {
             Waypoint = 4809,
@@ -111,7 +96,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = { x = 539.52, y = 1665.17, Range = 15, mapID = 1458 },
             OnlyInZones = { 1458 },
             Zone = 1458,
-            _index = 9,
+            _index = 6,
         },
         {
             Waypoint = 4809,
@@ -120,7 +105,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = { x = 634.02, y = 1669.66, Range = 15, mapID = 1458 },
             OnlyInZones = { 1458 },
             Zone = 1458,
-            _index = 10,
+            _index = 7,
         },
         {
             Waypoint = 4809,
@@ -129,7 +114,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = { x = 652.73, y = 1623.44, Range = 15, mapID = 1458 },
             OnlyInZones = { 1458 },
             Zone = 1458,
-            _index = 11,
+            _index = 8,
         },
         {
             Waypoint = 4809,
@@ -138,66 +123,67 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = { x = 714.8, y = 1604.24, Range = 15, mapID = 1458 },
             OnlyInZones = { 1458 },
             Zone = 1458,
-            _index = 12,
+            _index = 9,
         },
         {
             Zeppelin = true,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 60.7, 58.8),
             Range = 5,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1411, 50.82, 13.81, 20),
-            SkipInZones = { 1452, 1454 },
+            OnlyInZones = { 1420, 1422 },
             Zone = 1420,
-            _index = 13,
+            _index = 10,
         },
         {
             Waypoint = 4809,
             Coord = { x = -4370, y = 1382.2 },
             Range = 15,
             ZoneStepTrigger = { x = -4370, y = 1382.2, Range = 15, mapID = 1411 },
-            SkipInZones = { 1452 },
+            OnlyInZones = { 1411 },
             Zone = 1411,
-            _index = 14,
+            _index = 11,
         },
         {
             Waypoint = 4809,
             Coord = { x = -4363.9, y = 1420.2 },
             Range = 15,
             ZoneStepTrigger = { x = -4363.9, y = 1420.2, Range = 15, mapID = 1454 },
-            SkipInZones = { 1452 },
+            OnlyInZones = { 1411 },
             Zone = 1454,
-            _index = 15,
+            _index = 12,
         },
         {
             Waypoint = 4809,
             Coord = { x = -4412.5, y = 1436.4 },
             Range = 15,
             ZoneStepTrigger = { x = -4412.5, y = 1436.4, Range = 15, mapID = 1454 },
-            SkipInZones = { 1452 },
+            OnlyInZones = { 1411 },
             Zone = 1454,
-            _index = 16,
+            _index = 13,
         },
         {
             Waypoint = 4809,
             Coord = { x = -4417.1, y = 1480.6 },
             Range = 15,
             ZoneStepTrigger = { x = -4417.1, y = 1480.6, Range = 15, mapID = 1454 },
-            SkipInZones = { 1452 },
+            OnlyInZones = { 1411 },
             Zone = 1454,
-            _index = 17,
+            _index = 14,
         },
         {
             UseFlightPath = 4809,
             NodeID = 53,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 45.13, 63.89),
             ZoneStepTrigger = { mapID = 1452 },
+            OnlyInZones = { 1454 },
             Zone = 1454,
-            _index = 18,
+            _index = 15,
         },
         {
             SetHS = 4809,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1452, 61.36, 38.83),
             Zone = 1452,
-            _index = 19,
+            _index = 16,
         },
         {
             BankWithdraw = { items = { 11172, 11173 } },
@@ -205,7 +191,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             AnyOf = { { ItemCount = { itemID = 11172, count = 1, operator = ">=", includeBank = true }, Not = { ItemCount = { itemID = 11172, count = 11, operator = ">=" } } }, { ItemCount = { itemID = 11173, count = 1, operator = ">=", includeBank = true }, Not = { ItemCount = { itemID = 11173, count = 1, operator = ">=" } } } },
             IsQuestOnQuest = 4084,
             Zone = 1452,
-            _index = 20,
+            _index = 17,
         },
         {
             BankWithdraw = { items = { 12842 } },
@@ -215,7 +201,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ItemCount = { itemID = 12842, count = 1, operator = ">=", includeBank = true },
             Not = { ItemCount = { itemID = 12842, count = 1, operator = ">=" } },
             Zone = 1452,
-            _index = 21,
+            _index = 18,
         },
         {
             PickUp = { 4809 },
@@ -223,7 +209,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 10468, questID = 4809 } },
             IsQuestCompleted = 4808,
             Zone = 1452,
-            _index = 22,
+            _index = 19,
         },
         {
             PickUp = { 977 },
@@ -231,7 +217,17 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 10305, questID = 977 } },
             IsQuestCompleted = 3783,
             Zone = 1452,
-            _index = 23,
+            _index = 20,
+        },
+        {
+            PickUp = { 5056 },
+            Note = { "SKIP_THIS_ONE_OR_GROUP" },
+            Coord = { x = -4713.7, y = 6717.15 },
+            NoAutoAccept = true,
+            RaidIcon = { { npcID = 10303, questID = 5056 } },
+            Hardcore = false,
+            IsQuestCompleted = 5055,
+            Zone = 1452,
         },
         {
             BankWithdraw = { items = { 12367 } },
@@ -239,7 +235,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             AnyOf = { { ItemCount = { itemID = 12367, count = 1, operator = ">=", includeBank = true }, Not = { ItemCount = { itemID = 12367, count = 2, operator = ">=" } } } },
             IsQuestOnQuest = 977,
             Zone = 1452,
-            _index = 24,
+            _index = 21,
         },
         {
             Note = { "STABLE_USUAL_PET_TAMING_TEMPORARY_PET" },
@@ -249,7 +245,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452 },
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
             Zone = 1452,
-            _index = 25,
+            _index = 22,
         },
         {
             Waypoint = 4809,
@@ -259,7 +255,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452 },
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
             Zone = 1452,
-            _index = 26,
+            _index = 23,
         },
         {
             Note = { "CAST_TAME_BEAST_WINTERSPRING_SCREECHER_TAME", "FIGHT_PET_LEARN_ABILITIES", "TEACH_PET_LEARNED_ABILITIES" },
@@ -268,7 +264,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452 },
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
             Zone = 1452,
-            _index = 27,
+            _index = 24,
         },
         {
             Note = { "RETRIEVE_MAIN_PET_STABLE" },
@@ -278,7 +274,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452 },
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
             Zone = 1452,
-            _index = 28,
+            _index = 25,
         },
         {
             Qpart = { [4721] = { 1 } },
@@ -287,7 +283,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 7454, questID = 4721, objectiveIndex = 1 } },
             IsQuestOnQuest = 4721,
             Zone = 1452,
-            _index = 29,
+            _index = 26,
         },
         {
             BankWithdraw = { items = { 12558 } },
@@ -297,7 +293,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ItemCount = { itemID = 12558, count = 1, operator = ">=", includeBank = true },
             Not = { ItemCount = { itemID = 12558, count = 1, operator = ">=" } },
             Zone = 1452,
-            _index = 30,
+            _index = 27,
         },
         {
             LootItems = { { itemID = 12558, quantity = 1, questID = 4882, includeBank = false } },
@@ -307,7 +303,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestNotOnQuest = 4882,
             IsQuestUncompleted = 4882,
             Zone = 1452,
-            _index = 31,
+            _index = 28,
         },
         {
             PickUp = { 4882 },
@@ -315,7 +311,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Button = { ["4882"] = 12558 },
             ItemCount = { itemID = 12558, count = 1, operator = ">=" },
             Zone = 1452,
-            _index = 32,
+            _index = 29,
         },
         {
             Waypoint = 5121,
@@ -325,7 +321,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             AnyOf = { { IsQuestOnQuest = 5121, Not = { IsQuestReadyForTurnIn = 5121 } }, { IsQuestNotOnQuest = 5123, IsQuestUncompleted = 5123, AnyOf = { { IsQuestOnQuest = 5121 }, { IsQuestCompleted = 5121 } }, Not = { ItemCount = { itemID = 12842, count = 1, operator = ">=", includeBank = true } } } },
             OnlyInZones = { 1452 },
             Zone = 1452,
-            _index = 33,
+            _index = 30,
         },
         {
             Qpart = { [5121] = { 1 } },
@@ -335,7 +331,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 30,
             IsQuestOnQuest = 5121,
             Zone = 1452,
-            _index = 34,
+            _index = 31,
         },
         {
             DropQuest = 5123,
@@ -346,7 +342,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 30,
             AnyOf = { { IsQuestOnQuest = 5121 }, { IsQuestCompleted = 5121 } },
             Zone = 1452,
-            _index = 35,
+            _index = 32,
         },
         {
             Qpart = { [8464] = { 1, 2, 3 } },
@@ -356,7 +352,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 7439, questID = 8464, objectiveIndex = 1 }, { npcID = 7440, questID = 8464, objectiveIndex = 2 }, { npcID = 7438, questID = 8464, objectiveIndex = 3 } },
             IsQuestOnQuest = 8464,
             Zone = 1452,
-            _index = 36,
+            _index = 33,
         },
         {
             Qpart = { [977] = { 1 } },
@@ -365,7 +361,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 7459, questID = 977, objectiveIndex = 1 }, { npcID = 7460, questID = 977, objectiveIndex = 1 } },
             IsQuestOnQuest = 977,
             Zone = 1452,
-            _index = 37,
+            _index = 34,
         },
         {
             Qpart = { [4809] = { 1 } },
@@ -374,13 +370,34 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 7448, questID = 4809, objectiveIndex = 1 }, { npcID = 7449, questID = 4809, objectiveIndex = 1 }, { npcID = 7447, questID = 4809, objectiveIndex = 1 } },
             IsQuestOnQuest = 4809,
             Zone = 1452,
-            _index = 38,
+            _index = 35,
+        },
+        {
+            LootItems = { { itemID = 12733, quantity = 1, questID = 5056, includeBank = false } },
+            Coord = { x = -3843.24, y = 8200.58 },
+            Range = 65,
+            RaidIcon = { { npcID = 7433 }, { npcID = 7434 }, { npcID = 7432 }, { npcID = 7431 }, { npcID = 7430 } },
+            Hardcore = false,
+            IsQuestOnQuest = 5056,
+            Not = { IsQuestReadyForTurnIn = 5056 },
+            Zone = 1452,
+        },
+        {
+            Qpart = { [5056] = { 1 } },
+            Note = { "HARD_STEP_GROUP" },
+            Coord = { x = -3843.95, y = 8071.83 },
+            Range = 5,
+            Button = { ["5056-1"] = 12733 },
+            RaidIcon = { { npcID = 10737, questID = 5056, objectiveIndex = 1 } },
+            Hardcore = false,
+            IsQuestOnQuest = 5056,
+            Zone = 1452,
         },
         {
             UseHS = 4809,
             UseHSIfAvailable = true,
             Class = "SHAMAN",
-            _index = 39,
+            _index = 36,
         },
         {
             SellItems = { junk = true, questID = 4809 },
@@ -391,7 +408,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestUncompleted = 4809,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
             Zone = 1452,
-            _index = 40,
+            _index = 37,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 117, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", SkipForLvl = 5 } }, { isSupply = true, itemID = 2287, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 5, SkipForLvl = 15 } }, { isSupply = true, itemID = 3770, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 15, SkipForLvl = 25 } }, { isSupply = true, itemID = 3771, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 25, SkipForLvl = 35 } }, { isSupply = true, itemID = 4599, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 35, SkipForLvl = 45 } }, { isSupply = true, itemID = 8952, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 45 } }, { isSupply = true, itemID = 159, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, SkipForLvl = 5 } }, { isSupply = true, itemID = 1179, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, MinLevel = 5, SkipForLvl = 15 } }, { isSupply = true, itemID = 1205, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, MinLevel = 15, SkipForLvl = 25 } }, { isSupply = true, itemID = 1708, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, MinLevel = 25, SkipForLvl = 35 } }, { isSupply = true, itemID = 1645, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, MinLevel = 35, SkipForLvl = 45 } }, { isSupply = true, itemID = 8766, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, MinLevel = 45 } } },
@@ -405,7 +422,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestUncompleted = 4809,
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
             Zone = 1452,
-            _index = 41,
+            _index = 38,
         },
         {
             Done = { 4809 },
@@ -414,7 +431,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4809,
             IsQuestReadyForTurnIn = 4809,
             Zone = 1452,
-            _index = 42,
+            _index = 39,
         },
         {
             Done = { 977 },
@@ -423,7 +440,23 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 977,
             IsQuestReadyForTurnIn = 977,
             Zone = 1452,
-            _index = 43,
+            _index = 40,
+        },
+        {
+            Done = { 5056 },
+            Coord = { x = -4713.7, y = 6717.15 },
+            RaidIcon = { { npcID = 10303, questID = 5056 } },
+            IsQuestOnQuest = 5056,
+            IsQuestReadyForTurnIn = 5056,
+            Zone = 1452,
+        },
+        {
+            Done = { 5057 },
+            Coord = { x = -4713.7, y = 6717.15 },
+            RaidIcon = { { npcID = 10303, questID = 5057 } },
+            IsQuestOnQuest = 5057,
+            IsQuestReadyForTurnIn = 5057,
+            Zone = 1452,
         },
         {
             PickUp = { 5163 },
@@ -431,7 +464,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 10305, questID = 5163 } },
             IsQuestCompleted = 977,
             Zone = 1452,
-            _index = 44,
+            _index = 41,
         },
         {
             BankWithdraw = { items = { 12928 } },
@@ -440,7 +473,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 5163,
             Not = { IsQuestReadyForTurnIn = 5163 },
             Zone = 1452,
-            _index = 45,
+            _index = 42,
         },
         {
             Qpart = { [5163] = { 1 } },
@@ -448,14 +481,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Button = { ["5163-1"] = 12928 },
             IsQuestOnQuest = 5163,
             Zone = 1452,
-            _index = 46,
+            _index = 43,
         },
         {
             SellItems = { junk = true, questID = 5121 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1452, 61.36, 38.83),
             Class = { "ROGUE", "WARRIOR" },
             Zone = 1452,
-            _index = 47,
+            _index = 44,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 117, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", SkipForLvl = 5 } }, { isSupply = true, itemID = 2287, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 5, SkipForLvl = 15 } }, { isSupply = true, itemID = 3770, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 15, SkipForLvl = 25 } }, { isSupply = true, itemID = 3771, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 25, SkipForLvl = 35 } }, { isSupply = true, itemID = 4599, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 35, SkipForLvl = 45 } }, { isSupply = true, itemID = 8952, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 45 } } },
@@ -465,14 +498,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 11118 } },
             Class = { "ROGUE", "WARRIOR" },
             Zone = 1452,
-            _index = 48,
+            _index = 45,
         },
         {
             SellItems = { junk = true, questID = 5121 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1452, 61.36, 38.83),
             ClassNot = { "ROGUE", "SHAMAN", "WARRIOR" },
             Zone = 1452,
-            _index = 49,
+            _index = 46,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 117, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", SkipForLvl = 5 } }, { isSupply = true, itemID = 2287, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 5, SkipForLvl = 15 } }, { isSupply = true, itemID = 3770, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 15, SkipForLvl = 25 } }, { isSupply = true, itemID = 3771, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 25, SkipForLvl = 35 } }, { isSupply = true, itemID = 4599, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 35, SkipForLvl = 45 } }, { isSupply = true, itemID = 8952, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 45 } }, { isSupply = true, itemID = 159, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, SkipForLvl = 5 } }, { isSupply = true, itemID = 1179, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, MinLevel = 5, SkipForLvl = 15 } }, { isSupply = true, itemID = 1205, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, MinLevel = 15, SkipForLvl = 25 } }, { isSupply = true, itemID = 1708, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, MinLevel = 25, SkipForLvl = 35 } }, { isSupply = true, itemID = 1645, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, MinLevel = 35, SkipForLvl = 45 } }, { isSupply = true, itemID = 8766, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, MinLevel = 45 } } },
@@ -482,14 +515,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 11118 } },
             ClassNot = { "ROGUE", "SHAMAN", "WARRIOR" },
             Zone = 1452,
-            _index = 50,
+            _index = 47,
         },
         {
             Waypoint = 5121,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1452, 31.3, 45.2),
             Range = 20,
             Zone = 1452,
-            _index = 51,
+            _index = 48,
         },
         {
             Done = { 5121 },
@@ -497,7 +530,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 5121,
             IsQuestReadyForTurnIn = 5121,
             Zone = 1452,
-            _index = 52,
+            _index = 49,
         },
         {
             Done = { 5123 },
@@ -505,14 +538,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 5123,
             IsQuestReadyForTurnIn = 5123,
             Zone = 1452,
-            _index = 53,
+            _index = 50,
         },
         {
             PickUp = { 5128 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1452, 31.3, 45.2),
             IsQuestsCompleted = { 5121, 5123 },
             Zone = 1452,
-            _index = 54,
+            _index = 51,
         },
         {
             Done = { 8464 },
@@ -521,20 +554,20 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8464,
             IsQuestReadyForTurnIn = 8464,
             Zone = 1452,
-            _index = 55,
+            _index = 52,
         },
         {
             UseSpell = { spellID = 18960 },
             Class = "DRUID",
             HasSpell = 18960,
             SkipInZones = { 1450 },
-            _index = 56,
+            _index = 53,
         },
         {
             NoArrow = true,
             Class = "DRUID",
             SkipInZones = { 1450 },
-            _index = 57,
+            _index = 54,
         },
         {
             Waypoint = 1123,
@@ -545,7 +578,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 58,
+            _index = 55,
         },
         {
             Waypoint = 1123,
@@ -556,7 +589,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 59,
+            _index = 56,
         },
         {
             Waypoint = 1123,
@@ -567,7 +600,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 60,
+            _index = 57,
         },
         {
             Waypoint = 1123,
@@ -576,7 +609,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 20,
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 61,
+            _index = 58,
         },
         {
             Waypoint = 1123,
@@ -587,7 +620,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 62,
+            _index = 59,
         },
         {
             Waypoint = 1123,
@@ -598,7 +631,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 63,
+            _index = 60,
         },
         {
             Waypoint = 1123,
@@ -609,7 +642,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 64,
+            _index = 61,
         },
         {
             Waypoint = 1123,
@@ -620,7 +653,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 65,
+            _index = 62,
         },
         {
             Waypoint = 1123,
@@ -631,7 +664,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 66,
+            _index = 63,
         },
         {
             Waypoint = 1123,
@@ -642,7 +675,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 67,
+            _index = 64,
         },
         {
             Waypoint = 1123,
@@ -651,7 +684,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 20,
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 68,
+            _index = 65,
         },
         {
             Waypoint = 1123,
@@ -662,7 +695,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 69,
+            _index = 66,
         },
         {
             Waypoint = 1123,
@@ -673,7 +706,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 70,
+            _index = 67,
         },
         {
             Waypoint = 1123,
@@ -684,7 +717,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 71,
+            _index = 68,
         },
         {
             Waypoint = 1123,
@@ -695,7 +728,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 72,
+            _index = 69,
         },
         {
             Waypoint = 1123,
@@ -706,7 +739,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 73,
+            _index = 70,
         },
         {
             Waypoint = 1123,
@@ -717,7 +750,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 74,
+            _index = 71,
         },
         {
             Waypoint = 1123,
@@ -728,7 +761,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 75,
+            _index = 72,
         },
         {
             Waypoint = 1123,
@@ -739,7 +772,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 76,
+            _index = 73,
         },
         {
             Waypoint = 1123,
@@ -748,7 +781,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 20,
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 77,
+            _index = 74,
         },
         {
             Waypoint = 1123,
@@ -759,7 +792,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 78,
+            _index = 75,
         },
         {
             Waypoint = 1123,
@@ -770,7 +803,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 79,
+            _index = 76,
         },
         {
             Waypoint = 1123,
@@ -781,7 +814,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 80,
+            _index = 77,
         },
         {
             Waypoint = 1123,
@@ -792,7 +825,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 81,
+            _index = 78,
         },
         {
             Waypoint = 1123,
@@ -803,7 +836,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 82,
+            _index = 79,
         },
         {
             Waypoint = 1123,
@@ -814,7 +847,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 83,
+            _index = 80,
         },
         {
             Waypoint = 1123,
@@ -823,7 +856,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 20,
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 84,
+            _index = 81,
         },
         {
             Waypoint = 1123,
@@ -834,7 +867,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 85,
+            _index = 82,
         },
         {
             Waypoint = 1123,
@@ -845,7 +878,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 86,
+            _index = 83,
         },
         {
             Waypoint = 1123,
@@ -856,7 +889,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 87,
+            _index = 84,
         },
         {
             Waypoint = 1123,
@@ -867,7 +900,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 88,
+            _index = 85,
         },
         {
             Waypoint = 1123,
@@ -878,7 +911,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 89,
+            _index = 86,
         },
         {
             Waypoint = 1123,
@@ -889,7 +922,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 90,
+            _index = 87,
         },
         {
             Waypoint = 1123,
@@ -900,7 +933,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 91,
+            _index = 88,
         },
         {
             Waypoint = 1123,
@@ -911,7 +944,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 92,
+            _index = 89,
         },
         {
             Waypoint = 1123,
@@ -922,7 +955,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 93,
+            _index = 90,
         },
         {
             Waypoint = 1123,
@@ -933,7 +966,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 94,
+            _index = 91,
         },
         {
             Waypoint = 1123,
@@ -944,7 +977,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1452, 1448 },
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 95,
+            _index = 92,
         },
         {
             Waypoint = 1123,
@@ -953,7 +986,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 20,
             SkipInZones = { 1450 },
             Zone = 1452,
-            _index = 96,
+            _index = 93,
         },
         {
             Waypoint = 1123,
@@ -962,14 +995,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 20,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1452, 26.59, 24.17, 20, 1450),
             Zone = 1452,
-            _index = 97,
+            _index = 94,
         },
         {
             LearnSkill = { allAvailable = true },
             Class = "DRUID",
             Race = { "Skyborne", "Tauren" },
             Zone = 1450,
-            _index = 98,
+            _index = 95,
         },
         {
             Done = { 1123 },
@@ -978,7 +1011,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 1123,
             IsQuestReadyForTurnIn = 1123,
             Zone = 1450,
-            _index = 99,
+            _index = 96,
         },
         {
             PickUp = { 1124 },
@@ -986,7 +1019,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 11801, questID = 1124 } },
             IsQuestCompleted = 1123,
             Zone = 1450,
-            _index = 100,
+            _index = 97,
         },
         {
             -- GossipOptionIDs = {}, -- TODO: verify option IDs for skipgossip
@@ -998,7 +1031,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestUncompleted = 5527,
             SkipForLvl = 56,
             Zone = 1448,
-            _index = 101,
+            _index = 98,
         },
         {
             PickUp = { 5527 },
@@ -1007,14 +1040,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             -- GossipOptionIDs = {}, -- TODO: verify option IDs for skipgossip
             RaidIcon = { { npcID = 11801, questID = 5527 } },
             Zone = 1450,
-            _index = 102,
+            _index = 99,
         },
         {
             GetFP = 69,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 32.1, 66.6),
             SkipInZones = { 1448 },
             Zone = 1450,
-            _index = 103,
+            _index = 100,
         },
         {
             UseFlightPath = 4721,
@@ -1022,7 +1055,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 32.1, 66.6),
             ZoneStepTrigger = { mapID = 1448 },
             Zone = 1450,
-            _index = 104,
+            _index = 101,
         },
         {
             Done = { 4721 },
@@ -1031,7 +1064,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4721,
             IsQuestReadyForTurnIn = 4721,
             Zone = 1448,
-            _index = 105,
+            _index = 102,
         },
         {
             Done = { 4882 },
@@ -1040,7 +1073,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4882,
             IsQuestReadyForTurnIn = 4882,
             Zone = 1448,
-            _index = 106,
+            _index = 103,
         },
         {
             PickUp = { 4883 },
@@ -1048,7 +1081,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 10306, questID = 4883 } },
             IsQuestCompleted = 4882,
             Zone = 1448,
-            _index = 107,
+            _index = 104,
         },
         {
             Done = { 5128 },
@@ -1056,7 +1089,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 5128,
             IsQuestReadyForTurnIn = 5128,
             Zone = 1448,
-            _index = 108,
+            _index = 105,
         },
         {
             Qpart = { [4084] = { 1 } },
@@ -1065,7 +1098,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 8957, questID = 4084, objectiveIndex = 1 }, { npcID = 8961, questID = 4084, objectiveIndex = 1 } },
             IsQuestOnQuest = 4084,
             Zone = 1448,
-            _index = 109,
+            _index = 106,
         },
         {
             Qpart = { [4084] = { 2 } },
@@ -1074,7 +1107,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 7139, questID = 4084, objectiveIndex = 2 }, { npcID = 7138, questID = 4084, objectiveIndex = 2 } },
             IsQuestOnQuest = 4084,
             Zone = 1448,
-            _index = 110,
+            _index = 107,
         },
         {
             Done = { 4084 },
@@ -1082,7 +1115,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4084,
             IsQuestReadyForTurnIn = 4084,
             Zone = 1448,
-            _index = 111,
+            _index = 108,
         },
         {
             Note = { "ABANDON_REACCEPT_UNFINISHED_QUEST_RECOVER_LOST_SUPPLIES" },
@@ -1093,7 +1126,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4005,
             Not = { IsQuestReadyForTurnIn = 4005 },
             Zone = 1448,
-            _index = 112,
+            _index = 109,
         },
         {
             LeaveQuests = { 4005 },
@@ -1104,14 +1137,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4005,
             Not = { IsQuestReadyForTurnIn = 4005 },
             Zone = 1448,
-            _index = 113,
+            _index = 110,
         },
         {
             PickUp = { 4005 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1448, 51.35, 81.511),
             IsQuestCompleted = 4084,
             Zone = 1448,
-            _index = 114,
+            _index = 111,
         },
         {
             UseSpell = { spellID = 3567 },
@@ -1119,13 +1152,13 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             HasSpell = 3567,
             ItemCount = { itemID = 17031, count = 1, operator = ">=" },
             SkipInZones = { 1454 },
-            _index = 115,
+            _index = 112,
         },
         {
             NoArrow = true,
             Class = "MAGE",
             SkipInZones = { 1454 },
-            _index = 116,
+            _index = 113,
         },
         {
             Waypoint = 3564,
@@ -1134,7 +1167,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1440, 55.78, 28.12, 15),
             SkipInZones = { 1454, 1447 },
             Zone = 1440,
-            _index = 117,
+            _index = 114,
         },
         {
             UseFlightPath = 3564,
@@ -1143,7 +1176,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = { mapID = 1447 },
             SkipInZones = { 1454 },
             Zone = 1440,
-            _index = 118,
+            _index = 115,
         },
         {
             UseFlightPath = 3564,
@@ -1151,7 +1184,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 45.13, 63.89),
             ZoneStepTrigger = { mapID = 1447 },
             Zone = 1454,
-            _index = 119,
+            _index = 116,
         },
         {
             Done = { 3564 },
@@ -1159,7 +1192,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 3564,
             IsQuestReadyForTurnIn = 3564,
             Zone = 1447,
-            _index = 120,
+            _index = 117,
         },
         {
             UseSpell = { spellID = 3566 },
@@ -1167,13 +1200,13 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             HasSpell = 3566,
             ItemCount = { itemID = 17031, count = 1, operator = ">=" },
             SkipInZones = { 1456 },
-            _index = 121,
+            _index = 118,
         },
         {
             NoArrow = true,
             Class = "MAGE",
             SkipInZones = { 1456 },
-            _index = 122,
+            _index = 119,
         },
         {
             UseFlightPath = 7820,
@@ -1181,14 +1214,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1447, 22, 49.7),
             ZoneStepTrigger = { mapID = 1456 },
             Zone = 1447,
-            _index = 123,
+            _index = 120,
         },
         {
             LearnSkill = { allAvailable = true },
             Class = "MAGE",
             Race = { "Orc", "Scourge", "Troll" },
             Zone = 1456,
-            _index = 124,
+            _index = 121,
         },
         {
             PickUp = { 7820 },
@@ -1196,7 +1229,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 14728, questID = 7820 } },
             AnyOf = { { IsQuestReadyForTurnIn = 7820 }, { ItemCount = { itemID = 2592, count = 60, operator = ">=" } } },
             Zone = 1456,
-            _index = 125,
+            _index = 122,
         },
         {
             Done = { 7820 },
@@ -1204,7 +1237,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 7820,
             IsQuestReadyForTurnIn = 7820,
             Zone = 1456,
-            _index = 126,
+            _index = 123,
         },
         {
             PickUp = { 7821 },
@@ -1212,7 +1245,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 14728, questID = 7821 } },
             AnyOf = { { IsQuestReadyForTurnIn = 7821 }, { ItemCount = { itemID = 4306, count = 60, operator = ">=" } } },
             Zone = 1456,
-            _index = 127,
+            _index = 124,
         },
         {
             Done = { 7821 },
@@ -1220,7 +1253,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 7821,
             IsQuestReadyForTurnIn = 7821,
             Zone = 1456,
-            _index = 128,
+            _index = 125,
         },
         {
             PickUp = { 7822 },
@@ -1228,7 +1261,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 14728, questID = 7822 } },
             AnyOf = { { IsQuestReadyForTurnIn = 7822 }, { ItemCount = { itemID = 4338, count = 60, operator = ">=" } } },
             Zone = 1456,
-            _index = 129,
+            _index = 126,
         },
         {
             Done = { 7822 },
@@ -1236,7 +1269,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 7822,
             IsQuestReadyForTurnIn = 7822,
             Zone = 1456,
-            _index = 130,
+            _index = 127,
         },
         {
             PickUp = { 7823 },
@@ -1244,7 +1277,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 14728, questID = 7823 } },
             AllOf = { { AnyOf = { { IsQuestReadyForTurnIn = 7823 }, { ItemCount = { itemID = 14047, count = 60, operator = ">=" } } } }, { IsQuestsCompleted = { 7820, 7821, 7822 } } },
             Zone = 1456,
-            _index = 131,
+            _index = 128,
         },
         {
             Done = { 7823 },
@@ -1252,7 +1285,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 7823,
             IsQuestReadyForTurnIn = 7823,
             Zone = 1456,
-            _index = 132,
+            _index = 129,
         },
         {
             BankWithdraw = { items = { 12663 } },
@@ -1260,7 +1293,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             AnyOf = { { ItemCount = { itemID = 12663, count = 1, operator = ">=", includeBank = true }, Not = { ItemCount = { itemID = 12663, count = 1, operator = ">=" } } } },
             IsQuestOnQuest = 4987,
             Zone = 1456,
-            _index = 133,
+            _index = 130,
         },
         {
             Waypoint = 4987,
@@ -1270,7 +1303,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             AnyOf = { { IsQuestOnQuest = 4987, IsQuestReadyForTurnIn = 4987 }, { IsQuestOnQuest = 4883, IsQuestReadyForTurnIn = 4883 }, { Class = "DRUID", Race = { "Skyborne", "Tauren" } } },
             OnlyInZones = { 1456 },
             Zone = 1456,
-            _index = 134,
+            _index = 131,
         },
         {
             Waypoint = 4987,
@@ -1280,7 +1313,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             AnyOf = { { IsQuestOnQuest = 4987, IsQuestReadyForTurnIn = 4987 }, { IsQuestOnQuest = 4883, IsQuestReadyForTurnIn = 4883 }, { Class = "DRUID", Race = { "Skyborne", "Tauren" } } },
             OnlyInZones = { 1456 },
             Zone = 1456,
-            _index = 135,
+            _index = 132,
         },
         {
             Waypoint = 4987,
@@ -1290,7 +1323,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             AnyOf = { { IsQuestOnQuest = 4987, IsQuestReadyForTurnIn = 4987 }, { IsQuestOnQuest = 4883, IsQuestReadyForTurnIn = 4883 }, { Class = "DRUID", Race = { "Skyborne", "Tauren" } } },
             OnlyInZones = { 1456 },
             Zone = 1456,
-            _index = 136,
+            _index = 133,
         },
         {
             Done = { 4987 },
@@ -1299,7 +1332,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4987,
             IsQuestReadyForTurnIn = 4987,
             Zone = 1456,
-            _index = 137,
+            _index = 134,
         },
         {
             Done = { 4883 },
@@ -1308,7 +1341,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4883,
             IsQuestReadyForTurnIn = 4883,
             Zone = 1456,
-            _index = 138,
+            _index = 135,
         },
         {
             Waypoint = 4005,
@@ -1318,6 +1351,34 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Class = "HUNTER",
             OnlyInZones = { 1456 },
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
+            Zone = 1456,
+            _index = 136,
+        },
+        {
+            Waypoint = 4005,
+            Coord = { x = -63.3, y = -1397.2 },
+            Range = 6,
+            ZoneStepTrigger = { x = -63.3, y = -1397.2, Range = 6, mapID = 1456 },
+            Class = "HUNTER",
+            OnlyInZones = { 1456 },
+            Race = { "Orc", "Skyborne", "Tauren", "Troll" },
+            Zone = 1456,
+            _index = 137,
+        },
+        {
+            LearnSkill = { allAvailable = true },
+            Class = "HUNTER",
+            Race = { "Orc", "Skyborne", "Tauren", "Troll" },
+            Zone = 1456,
+            _index = 138,
+        },
+        {
+            Waypoint = 4005,
+            Coord = { x = 1.3, y = -1333.2 },
+            Range = 6,
+            ZoneStepTrigger = { x = 1.3, y = -1333.2, Range = 6, mapID = 1456 },
+            Class = "WARRIOR",
+            OnlyInZones = { 1456 },
             Zone = 1456,
             _index = 139,
         },
@@ -1326,65 +1387,37 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Coord = { x = -63.3, y = -1397.2 },
             Range = 6,
             ZoneStepTrigger = { x = -63.3, y = -1397.2, Range = 6, mapID = 1456 },
-            Class = "HUNTER",
+            Class = "WARRIOR",
             OnlyInZones = { 1456 },
-            Race = { "Orc", "Skyborne", "Tauren", "Troll" },
             Zone = 1456,
             _index = 140,
         },
         {
             LearnSkill = { allAvailable = true },
-            Class = "HUNTER",
-            Race = { "Orc", "Skyborne", "Tauren", "Troll" },
+            Class = "WARRIOR",
             Zone = 1456,
             _index = 141,
-        },
-        {
-            Waypoint = 4005,
-            Coord = { x = 1.3, y = -1333.2 },
-            Range = 6,
-            ZoneStepTrigger = { x = 1.3, y = -1333.2, Range = 6, mapID = 1456 },
-            Class = "WARRIOR",
-            OnlyInZones = { 1456 },
-            Zone = 1456,
-            _index = 142,
-        },
-        {
-            Waypoint = 4005,
-            Coord = { x = -63.3, y = -1397.2 },
-            Range = 6,
-            ZoneStepTrigger = { x = -63.3, y = -1397.2, Range = 6, mapID = 1456 },
-            Class = "WARRIOR",
-            OnlyInZones = { 1456 },
-            Zone = 1456,
-            _index = 143,
-        },
-        {
-            LearnSkill = { allAvailable = true },
-            Class = "WARRIOR",
-            Zone = 1456,
-            _index = 144,
         },
         {
             LearnSkill = { allAvailable = true },
             Class = "SHAMAN",
             Race = { "Orc", "Skyborne", "Tauren", "Troll" },
             Zone = 1456,
-            _index = 145,
+            _index = 142,
         },
         {
             LearnSkill = { allAvailable = true },
             Class = "PRIEST",
             Race = { "Scourge", "Troll" },
             Zone = 1456,
-            _index = 146,
+            _index = 143,
         },
         {
             LearnSkill = { allAvailable = true },
             Class = "DRUID",
             Race = { "Skyborne", "Tauren" },
             Zone = 1456,
-            _index = 147,
+            _index = 144,
         },
         {
             BankWithdraw = { items = { 11617, 11169, 11172, 11173 } },
@@ -1393,7 +1426,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4005,
             Not = { IsQuestReadyForTurnIn = 4005 },
             Zone = 1456,
-            _index = 148,
+            _index = 145,
         },
         {
             BankWithdraw = { items = { 11522 } },
@@ -1401,7 +1434,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             AnyOf = { { ItemCount = { itemID = 11522, count = 1, operator = ">=", includeBank = true }, Not = { ItemCount = { itemID = 11522, count = 1, operator = ">=" } } } },
             IsQuestOnQuest = 4005,
             Zone = 1456,
-            _index = 149,
+            _index = 146,
         },
         {
             BankWithdraw = { items = { 11522 } },
@@ -1410,7 +1443,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 3962,
             Not = { IsQuestReadyForTurnIn = 3962 },
             Zone = 1456,
-            _index = 150,
+            _index = 147,
         },
         {
             BankWithdraw = { items = { 11833 } },
@@ -1419,7 +1452,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4507,
             Not = { IsQuestReadyForTurnIn = 4507 },
             Zone = 1456,
-            _index = 151,
+            _index = 148,
         },
         {
             UseFlightPath = 4005,
@@ -1427,13 +1460,13 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 47.02, 49.83),
             ZoneStepTrigger = { mapID = 1446 },
             Zone = 1456,
-            _index = 152,
+            _index = 149,
         },
         {
             PickUp = { 4504 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 51.56, 26.75),
             Zone = 1446,
-            _index = 153,
+            _index = 150,
         },
         {
             Qpart = { [5163] = { 2 } },
@@ -1441,14 +1474,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Button = { ["5163-2"] = 12928 },
             IsQuestOnQuest = 5163,
             Zone = 1446,
-            _index = 154,
+            _index = 151,
         },
         {
             PickUp = { 4507 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 50.9, 27),
             IsQuestCompleted = 4496,
             Zone = 1446,
-            _index = 155,
+            _index = 152,
         },
         {
             UseItem = { itemID = 11617, questID = 4005 },
@@ -1456,7 +1489,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4005,
             ItemCount = { itemID = 11617, count = 1, operator = ">=" },
             Not = { IsQuestReadyForTurnIn = 4005 },
-            _index = 156,
+            _index = 153,
         },
         {
             LootItems = { { itemID = 11169, quantity = 1, questID = 4005, includeBank = false }, { itemID = 11172, quantity = 11, questID = 4005, includeBank = false }, { itemID = 11173, quantity = 1, questID = 4005, includeBank = false } },
@@ -1464,7 +1497,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             NoArrow = true,
             IsQuestOnQuest = 4005,
             Not = { IsQuestReadyForTurnIn = 4005 },
-            _index = 157,
+            _index = 154,
         },
         {
             Waypoint = 4005,
@@ -1474,7 +1507,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4005 },
             OnlyInZones = { 1446 },
             Zone = 1446,
-            _index = 158,
+            _index = 155,
         },
         {
             Waypoint = 4005,
@@ -1484,7 +1517,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4005 },
             OnlyInZones = { 1446 },
             Zone = 1446,
-            _index = 159,
+            _index = 156,
         },
         {
             Waypoint = 4005,
@@ -1494,7 +1527,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4005 },
             OnlyInZones = { 1446 },
             Zone = 1446,
-            _index = 160,
+            _index = 157,
         },
         {
             Waypoint = 4005,
@@ -1503,7 +1536,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4005,
             Not = { IsQuestReadyForTurnIn = 4005 },
             Zone = 1446,
-            _index = 161,
+            _index = 158,
         },
         {
             Waypoint = 4005,
@@ -1513,7 +1546,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4005 },
             OnlyInZones = { 1446 },
             Zone = 1446,
-            _index = 162,
+            _index = 159,
         },
         {
             Waypoint = 4005,
@@ -1523,7 +1556,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4005 },
             OnlyInZones = { 1446 },
             Zone = 1446,
-            _index = 163,
+            _index = 160,
         },
         {
             Waypoint = 4005,
@@ -1533,7 +1566,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4005 },
             OnlyInZones = { 1446 },
             Zone = 1446,
-            _index = 164,
+            _index = 161,
         },
         {
             Waypoint = 4005,
@@ -1543,7 +1576,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4005 },
             OnlyInZones = { 1446 },
             Zone = 1446,
-            _index = 165,
+            _index = 162,
         },
         {
             Waypoint = 4005,
@@ -1553,7 +1586,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4005 },
             OnlyInZones = { 1446 },
             Zone = 1446,
-            _index = 166,
+            _index = 163,
         },
         {
             Waypoint = 4005,
@@ -1563,7 +1596,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4005 },
             OnlyInZones = { 1446 },
             Zone = 1446,
-            _index = 167,
+            _index = 164,
         },
         {
             Qpart = { [4005] = { 1 } },
@@ -1573,7 +1606,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 9453, questID = 4005, objectiveIndex = 1 } },
             IsQuestOnQuest = 4005,
             Zone = 1446,
-            _index = 168,
+            _index = 165,
         },
         {
             UseFlightPath = 4005,
@@ -1581,7 +1614,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 51.6, 25.5),
             ZoneStepTrigger = { mapID = 1449 },
             Zone = 1446,
-            _index = 169,
+            _index = 166,
         },
         {
             Waypoint = 4005,
@@ -1591,7 +1624,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             AnyOf = { { IsQuestOnQuest = 4005, IsQuestReadyForTurnIn = 4005 }, { IsQuestCompleted = 4005, IsQuestNotOnQuest = 3961, IsQuestUncompleted = 3961 } },
             OnlyInZones = { 1449 },
             Zone = 1449,
-            _index = 170,
+            _index = 167,
         },
         {
             Done = { 4005 },
@@ -1600,7 +1633,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4005,
             IsQuestReadyForTurnIn = 4005,
             Zone = 1449,
-            _index = 171,
+            _index = 168,
         },
         {
             PickUp = { 3961 },
@@ -1608,7 +1641,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 9117, questID = 3961 } },
             IsQuestCompleted = 4005,
             Zone = 1449,
-            _index = 172,
+            _index = 169,
         },
         {
             Waypoint = 3961,
@@ -1618,7 +1651,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestReadyForTurnIn = 3961,
             OnlyInZones = { 1449 },
             Zone = 1449,
-            _index = 173,
+            _index = 170,
         },
         {
             Done = { 3961 },
@@ -1627,14 +1660,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 3961,
             IsQuestReadyForTurnIn = 3961,
             Zone = 1449,
-            _index = 174,
+            _index = 171,
         },
         {
             PickUp = { 3962 },
             Coord = { x = -1119.01, y = -6166.42 },
             IsQuestCompleted = 3961,
             Zone = 1449,
-            _index = 175,
+            _index = 172,
         },
         {
             Qpart = { [5163] = { 3 } },
@@ -1642,7 +1675,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Button = { ["5163-3"] = 12928 },
             IsQuestOnQuest = 5163,
             Zone = 1449,
-            _index = 176,
+            _index = 173,
         },
         {
             Qpart = { [4504] = { 1 } },
@@ -1652,7 +1685,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 6517, questID = 4504, objectiveIndex = 1 }, { npcID = 6527, questID = 4504, objectiveIndex = 1 }, { npcID = 6519, questID = 4504, objectiveIndex = 1 }, { npcID = 6518, questID = 4504, objectiveIndex = 1 } },
             IsQuestOnQuest = 4504,
             Zone = 1449,
-            _index = 177,
+            _index = 174,
         },
         {
             EquipItem = { itemID = 11522, slot = 17 },
@@ -1661,7 +1694,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 20,
             IsQuestOnQuest = 3962,
             Zone = 1449,
-            _index = 178,
+            _index = 175,
         },
         {
             Qpart = { [3962] = { 1 } },
@@ -1670,7 +1703,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Button = { ["3962-1"] = 11522 },
             IsQuestOnQuest = 3962,
             Zone = 1449,
-            _index = 179,
+            _index = 176,
         },
         {
             Qpart = { [3962] = { 2 } },
@@ -1678,7 +1711,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Coord = { x = -1326.99, y = -7199.33 },
             IsQuestOnQuest = 3962,
             Zone = 1449,
-            _index = 180,
+            _index = 177,
         },
         {
             Waypoint = 4507,
@@ -1688,7 +1721,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4507 },
             OnlyInZones = { 1449 },
             Zone = 1449,
-            _index = 181,
+            _index = 178,
         },
         {
             Waypoint = 4507,
@@ -1698,7 +1731,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4507 },
             OnlyInZones = { 1449 },
             Zone = 1449,
-            _index = 182,
+            _index = 179,
         },
         {
             Waypoint = 1124,
@@ -1708,7 +1741,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4507,
             Not = { IsQuestReadyForTurnIn = 4507 },
             Zone = 1449,
-            _index = 183,
+            _index = 180,
         },
         {
             Waypoint = 4507,
@@ -1718,7 +1751,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4507 },
             OnlyInZones = { 1449 },
             Zone = 1449,
-            _index = 184,
+            _index = 181,
         },
         {
             Waypoint = 1124,
@@ -1728,7 +1761,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4507,
             Not = { IsQuestReadyForTurnIn = 4507 },
             Zone = 1449,
-            _index = 185,
+            _index = 182,
         },
         {
             Waypoint = 4507,
@@ -1738,7 +1771,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4507 },
             OnlyInZones = { 1449 },
             Zone = 1449,
-            _index = 186,
+            _index = 183,
         },
         {
             Waypoint = 4507,
@@ -1748,7 +1781,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4507 },
             OnlyInZones = { 1449 },
             Zone = 1449,
-            _index = 187,
+            _index = 184,
         },
         {
             Waypoint = 4507,
@@ -1758,7 +1791,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4507 },
             OnlyInZones = { 1449 },
             Zone = 1449,
-            _index = 188,
+            _index = 185,
         },
         {
             Waypoint = 4507,
@@ -1768,7 +1801,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4507 },
             OnlyInZones = { 1449 },
             Zone = 1449,
-            _index = 189,
+            _index = 186,
         },
         {
             Waypoint = 4507,
@@ -1778,7 +1811,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4507 },
             OnlyInZones = { 1449 },
             Zone = 1449,
-            _index = 190,
+            _index = 187,
         },
         {
             Waypoint = 1124,
@@ -1788,7 +1821,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4507,
             Not = { IsQuestReadyForTurnIn = 4507 },
             Zone = 1449,
-            _index = 191,
+            _index = 188,
         },
         {
             Waypoint = 4507,
@@ -1798,7 +1831,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4507 },
             OnlyInZones = { 1449 },
             Zone = 1449,
-            _index = 192,
+            _index = 189,
         },
         {
             Waypoint = 4507,
@@ -1808,7 +1841,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Not = { IsQuestReadyForTurnIn = 4507 },
             OnlyInZones = { 1449 },
             Zone = 1449,
-            _index = 193,
+            _index = 190,
         },
         {
             Qpart = { [4507] = { 1 } },
@@ -1818,35 +1851,35 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Button = { ["4507-1"] = 11833 },
             IsQuestOnQuest = 4507,
             Zone = 1449,
-            _index = 194,
+            _index = 191,
         },
         {
             Waypoint = 1124,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1449, 30.15, 10.41),
             Range = 20,
             Zone = 1449,
-            _index = 195,
+            _index = 192,
         },
         {
             Waypoint = 1124,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1449, 25.14, 12.71),
             Range = 20,
             Zone = 1449,
-            _index = 196,
+            _index = 193,
         },
         {
             Waypoint = 1124,
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1451, 88.09, 23.43),
             Range = 20,
             Zone = 1451,
-            _index = 197,
+            _index = 194,
         },
         {
             Waypoint = 1124,
             Coord = { x = -314.31, y = -6398.06 },
             Range = 5,
             Zone = 1451,
-            _index = 198,
+            _index = 195,
         },
         {
             Done = { 1124 },
@@ -1855,7 +1888,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 1124,
             IsQuestReadyForTurnIn = 1124,
             Zone = 1451,
-            _index = 199,
+            _index = 196,
         },
         {
             PickUp = { 1125 },
@@ -1863,35 +1896,35 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 13220, questID = 1125 } },
             IsQuestCompleted = 1124,
             Zone = 1451,
-            _index = 200,
+            _index = 197,
         },
         {
             PickUp = { 8277 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1451, 51.8, 38.51),
             RaidIcon = { { npcID = 15189, questID = 8277 } },
             Zone = 1451,
-            _index = 201,
+            _index = 198,
         },
         {
             PickUp = { 8283 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1451, 51.3, 38.2),
             Class = { "HUNTER", "MAGE", "WARLOCK" },
             Zone = 1451,
-            _index = 202,
+            _index = 199,
         },
         {
             PickUp = { 8280 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1451, 51.15, 38.29),
             RaidIcon = { { npcID = 15191, questID = 8280 } },
             Zone = 1451,
-            _index = 203,
+            _index = 200,
         },
         {
             PickUp = { 8284 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1451, 49.6, 37.3),
             RaidIcon = { { npcID = 15183, questID = 8284 } },
             Zone = 1451,
-            _index = 204,
+            _index = 201,
         },
         {
             PickUp = { 8308 },
@@ -1902,7 +1935,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestUncompleted = 8308,
             ItemCount = { itemID = 20461, count = 1, operator = ">=" },
             MinLevel = 58,
-            _index = 205,
+            _index = 202,
         },
         {
             Qpart = { [5527] = { 1 } },
@@ -1911,7 +1944,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Coord = { x = 335.34, y = -7244.07 },
             IsQuestOnQuest = 5527,
             Zone = 1451,
-            _index = 206,
+            _index = 203,
         },
         {
             Qpart = { [1125] = { 1, 2 } },
@@ -1922,7 +1955,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 12178, questID = 1125, objectiveIndex = 1 }, { npcID = 12179, questID = 1125, objectiveIndex = 2 } },
             IsQuestOnQuest = 1125,
             Zone = 1451,
-            _index = 207,
+            _index = 204,
         },
         {
             Done = { 1125 },
@@ -1932,7 +1965,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 1125,
             IsQuestReadyForTurnIn = 1125,
             Zone = 1451,
-            _index = 208,
+            _index = 205,
         },
         {
             PickUp = { 1126 },
@@ -1940,7 +1973,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Coord = { x = -314.31, y = -6398.06 },
             IsQuestCompleted = 1125,
             Zone = 1451,
-            _index = 209,
+            _index = 206,
         },
         {
             PickUp = { 8308 },
@@ -1951,7 +1984,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestUncompleted = 8308,
             ItemCount = { itemID = 20461, count = 1, operator = ">=" },
             MinLevel = 58,
-            _index = 210,
+            _index = 207,
         },
         {
             Qpart = { [1126] = { 1 } },
@@ -1961,7 +1994,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 30,
             IsQuestOnQuest = 1126,
             Zone = 1451,
-            _index = 211,
+            _index = 208,
         },
         {
             Done = { 1126 },
@@ -1970,7 +2003,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 1126,
             IsQuestReadyForTurnIn = 1126,
             Zone = 1451,
-            _index = 212,
+            _index = 209,
         },
         {
             PickUp = { 6844 },
@@ -1978,7 +2011,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Coord = { x = -314.31, y = -6398.06 },
             IsQuestCompleted = 1126,
             Zone = 1451,
-            _index = 213,
+            _index = 210,
         },
         {
             Qpart = { [8284] = { 1 } },
@@ -1987,7 +2020,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 30,
             IsQuestOnQuest = 8284,
             Zone = 1451,
-            _index = 214,
+            _index = 211,
         },
         {
             Qpart = { [8277] = { 1, 2 } },
@@ -1997,7 +2030,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 11735, questID = 8277, objectiveIndex = 1 }, { npcID = 11738, questID = 8277, objectiveIndex = 2 } },
             IsQuestOnQuest = 8277,
             Zone = 1451,
-            _index = 215,
+            _index = 212,
         },
         {
             Qpart = { [8280] = { 1 } },
@@ -2006,7 +2039,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 11740, questID = 8280, objectiveIndex = 1 } },
             IsQuestOnQuest = 8280,
             Zone = 1451,
-            _index = 216,
+            _index = 213,
         },
         {
             Done = { 8284 },
@@ -2015,7 +2048,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8284,
             IsQuestReadyForTurnIn = 8284,
             Zone = 1451,
-            _index = 217,
+            _index = 214,
         },
         {
             PickUp = { 8285 },
@@ -2023,7 +2056,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 15183, questID = 8285 } },
             IsQuestCompleted = 8284,
             Zone = 1451,
-            _index = 218,
+            _index = 215,
         },
         {
             Done = { 8280 },
@@ -2032,7 +2065,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8280,
             IsQuestReadyForTurnIn = 8280,
             Zone = 1451,
-            _index = 219,
+            _index = 216,
         },
         {
             PickUp = { 8281 },
@@ -2040,7 +2073,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 15191, questID = 8281 } },
             IsQuestCompleted = 8280,
             Zone = 1451,
-            _index = 220,
+            _index = 217,
         },
         {
             Done = { 8277 },
@@ -2049,7 +2082,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8277,
             IsQuestReadyForTurnIn = 8277,
             Zone = 1451,
-            _index = 221,
+            _index = 218,
         },
         {
             PickUp = { 8304 },
@@ -2057,7 +2090,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 15181, questID = 8304 } },
             MinLevel = 58,
             Zone = 1451,
-            _index = 222,
+            _index = 219,
         },
         {
             PickUp = { 8318 },
@@ -2065,7 +2098,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 15306, questID = 8318 } },
             MinLevel = 57,
             Zone = 1451,
-            _index = 223,
+            _index = 220,
         },
         {
             PickUp = { 8278 },
@@ -2073,7 +2106,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 15189, questID = 8278 } },
             IsQuestCompleted = 8277,
             Zone = 1451,
-            _index = 224,
+            _index = 221,
         },
         {
             Qpart = { [8304] = { 2, 1 } },
@@ -2084,7 +2117,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 15170, questID = 8304, objectiveIndex = 2 }, { npcID = 15171, questID = 8304, objectiveIndex = 1 } },
             IsQuestOnQuest = 8304,
             Zone = 1451,
-            _index = 225,
+            _index = 222,
         },
         {
             PickUp = { 8308 },
@@ -2093,7 +2126,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestUncompleted = 8308,
             ItemCount = { itemID = 20461, count = 1, operator = ">=" },
             MinLevel = 58,
-            _index = 226,
+            _index = 223,
         },
         {
             Done = { 8308 },
@@ -2102,7 +2135,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8308,
             IsQuestReadyForTurnIn = 8308,
             Zone = 1451,
-            _index = 227,
+            _index = 224,
         },
         {
             Waypoint = 8285,
@@ -2112,7 +2145,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             AnyOf = { { IsQuestOnQuest = 8285, IsQuestReadyForTurnIn = 8285 }, { IsQuestCompleted = 8285, IsQuestNotOnQuest = 8279, IsQuestUncompleted = 8279 } },
             OnlyInZones = { 1451 },
             Zone = 1451,
-            _index = 228,
+            _index = 225,
         },
         {
             Done = { 8285 },
@@ -2122,7 +2155,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8285,
             IsQuestReadyForTurnIn = 8285,
             Zone = 1451,
-            _index = 229,
+            _index = 226,
         },
         {
             PickUp = { 8279 },
@@ -2131,7 +2164,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 15194, questID = 8279 } },
             IsQuestCompleted = 8285,
             Zone = 1451,
-            _index = 230,
+            _index = 227,
         },
         {
             Qpart = { [8278] = { 2 } },
@@ -2141,7 +2174,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 11736, questID = 8278, objectiveIndex = 2 } },
             IsQuestOnQuest = 8278,
             Zone = 1451,
-            _index = 231,
+            _index = 228,
         },
         {
             Qpart = { [8281] = { 1 } },
@@ -2150,7 +2183,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 11741, questID = 8281, objectiveIndex = 1 } },
             IsQuestOnQuest = 8281,
             Zone = 1451,
-            _index = 232,
+            _index = 229,
         },
         {
             Qpart = { [8278] = { 1, 3 } },
@@ -2159,7 +2192,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 11737, questID = 8278, objectiveIndex = 1 }, { npcID = 11739, questID = 8278, objectiveIndex = 3 } },
             IsQuestOnQuest = 8278,
             Zone = 1451,
-            _index = 233,
+            _index = 230,
         },
         {
             Done = { 8281 },
@@ -2168,7 +2201,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8281,
             IsQuestReadyForTurnIn = 8281,
             Zone = 1451,
-            _index = 234,
+            _index = 231,
         },
         {
             Done = { 8278 },
@@ -2177,14 +2210,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8278,
             IsQuestReadyForTurnIn = 8278,
             Zone = 1451,
-            _index = 235,
+            _index = 232,
         },
         {
             PickUp = { 8282 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1451, 51.62, 38.5),
             IsQuestCompleted = 8278,
             Zone = 1451,
-            _index = 236,
+            _index = 233,
         },
         {
             Done = { 8304 },
@@ -2193,7 +2226,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8304,
             IsQuestReadyForTurnIn = 8304,
             Zone = 1451,
-            _index = 237,
+            _index = 234,
         },
         {
             Qpart = { [8279] = { 3 } },
@@ -2203,7 +2236,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 11804, questID = 8279, objectiveIndex = 3 } },
             IsQuestOnQuest = 8279,
             Zone = 1451,
-            _index = 238,
+            _index = 235,
         },
         {
             Qpart = { [8279] = { 1 } },
@@ -2213,7 +2246,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 15200, questID = 8279, objectiveIndex = 1 } },
             IsQuestOnQuest = 8279,
             Zone = 1451,
-            _index = 239,
+            _index = 236,
         },
         {
             Qpart = { [8279] = { 2 } },
@@ -2223,7 +2256,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 11803, questID = 8279, objectiveIndex = 2 } },
             IsQuestOnQuest = 8279,
             Zone = 1451,
-            _index = 240,
+            _index = 237,
         },
         {
             LootItems = { { itemID = 20404, quantity = 20, questID = 8318, includeBank = false } },
@@ -2234,7 +2267,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8318,
             IsQuestUncompleted = 8323,
             Zone = 1451,
-            _index = 241,
+            _index = 238,
         },
         {
             LootItems = { { itemID = 20404, quantity = 10, questID = 8318, includeBank = false } },
@@ -2245,7 +2278,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestCompleted = 8323,
             IsQuestOnQuest = 8318,
             Zone = 1451,
-            _index = 242,
+            _index = 239,
         },
         {
             LootItems = { { itemID = 20404, quantity = 10, questID = 8323, includeBank = false } },
@@ -2255,7 +2288,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestCompleted = 8318,
             IsQuestUncompleted = 8323,
             Zone = 1451,
-            _index = 243,
+            _index = 240,
         },
         {
             Qpart = { [8283] = { 1 } },
@@ -2266,7 +2299,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Class = { "HUNTER", "MAGE", "WARLOCK" },
             IsQuestOnQuest = 8283,
             Zone = 1451,
-            _index = 244,
+            _index = 241,
         },
         {
             Qpart = { [8282] = { 1 } },
@@ -2274,7 +2307,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Class = { "HUNTER", "MAGE", "WARLOCK" },
             IsQuestOnQuest = 8282,
             Zone = 1451,
-            _index = 245,
+            _index = 242,
         },
         {
             Qpart = { [8282] = { 1 } },
@@ -2283,7 +2316,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ClassNot = { "HUNTER", "MAGE", "WARLOCK" },
             IsQuestOnQuest = 8282,
             Zone = 1451,
-            _index = 246,
+            _index = 243,
         },
         {
             Waypoint = 8279,
@@ -2293,7 +2326,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             AnyOf = { { IsQuestOnQuest = 8279, IsQuestReadyForTurnIn = 8279 }, { IsQuestCompleted = 8279, IsQuestNotOnQuest = 8287, IsQuestUncompleted = 8287 }, { IsQuestNotOnQuest = 8323, IsQuestUncompleted = 8323, ItemCount = { itemID = 20404, count = 10, operator = ">=" } }, { IsQuestOnQuest = 8323, IsQuestReadyForTurnIn = 8323 } },
             OnlyInZones = { 1451 },
             Zone = 1451,
-            _index = 247,
+            _index = 244,
         },
         {
             Done = { 8279 },
@@ -2302,7 +2335,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8279,
             IsQuestReadyForTurnIn = 8279,
             Zone = 1451,
-            _index = 248,
+            _index = 245,
         },
         {
             PickUp = { 8287 },
@@ -2310,7 +2343,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 15194, questID = 8287 } },
             IsQuestCompleted = 8279,
             Zone = 1451,
-            _index = 249,
+            _index = 246,
         },
         {
             LootItems = { { itemID = 20404, quantity = 10, questID = 8323, includeBank = false } },
@@ -2321,20 +2354,20 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestNotOnQuest = 8318,
             IsQuestUncompleted = 8323,
             Zone = 1451,
-            _index = 250,
+            _index = 247,
         },
         {
             PickUp = { 8323 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1451, 67.2, 69.8),
             ItemCount = { itemID = 20404, count = 10, operator = ">=" },
             Zone = 1451,
-            _index = 251,
+            _index = 248,
         },
         {
             Qpart = { [8323] = { 1 } },
             NoArrow = true,
             IsQuestOnQuest = 8323,
-            _index = 252,
+            _index = 249,
         },
         {
             Done = { 8323 },
@@ -2342,7 +2375,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8323,
             IsQuestReadyForTurnIn = 8323,
             Zone = 1451,
-            _index = 253,
+            _index = 250,
         },
         {
             Done = { 8282 },
@@ -2350,7 +2383,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8282,
             IsQuestReadyForTurnIn = 8282,
             Zone = 1451,
-            _index = 254,
+            _index = 251,
         },
         {
             Done = { 8283 },
@@ -2359,7 +2392,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8283,
             IsQuestReadyForTurnIn = 8283,
             Zone = 1451,
-            _index = 255,
+            _index = 252,
         },
         {
             Done = { 8287 },
@@ -2368,7 +2401,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8287,
             IsQuestReadyForTurnIn = 8287,
             Zone = 1451,
-            _index = 256,
+            _index = 253,
         },
         {
             Qpart = { [8318] = { 1 } },
@@ -2378,7 +2411,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 11881, questID = 8318, objectiveIndex = 1 }, { npcID = 11880, questID = 8318, objectiveIndex = 1 }, { npcID = 11882, questID = 8318, objectiveIndex = 1 } },
             IsQuestOnQuest = 8318,
             Zone = 1451,
-            _index = 257,
+            _index = 254,
         },
         {
             Done = { 8318 },
@@ -2387,7 +2420,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8318,
             IsQuestReadyForTurnIn = 8318,
             Zone = 1451,
-            _index = 258,
+            _index = 255,
         },
         {
             Grind = 57,
@@ -2399,7 +2432,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1451 },
             SkipForLvl = 57,
             Zone = 1451,
-            _index = 259,
+            _index = 256,
         },
         {
             PickUp = { 8318 },
@@ -2408,7 +2441,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             MinLevel = 57,
             OnlyInZones = { 1451 },
             Zone = 1451,
-            _index = 260,
+            _index = 257,
         },
         {
             Qpart = { [8318] = { 1 } },
@@ -2418,7 +2451,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8318,
             OnlyInZones = { 1451 },
             Zone = 1451,
-            _index = 261,
+            _index = 258,
         },
         {
             Done = { 8318 },
@@ -2428,7 +2461,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestReadyForTurnIn = 8318,
             OnlyInZones = { 1451 },
             Zone = 1451,
-            _index = 262,
+            _index = 259,
         },
         {
             Grind = 58,
@@ -2439,7 +2472,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             OnlyInZones = { 1451 },
             SkipForLvl = 58,
             Zone = 1451,
-            _index = 263,
+            _index = 260,
         },
         {
             PickUp = { 8304 },
@@ -2448,7 +2481,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             MinLevel = 58,
             OnlyInZones = { 1451 },
             Zone = 1451,
-            _index = 264,
+            _index = 261,
         },
         {
             Qpart = { [8304] = { 2, 1 } },
@@ -2458,7 +2491,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 8304,
             OnlyInZones = { 1451 },
             Zone = 1451,
-            _index = 265,
+            _index = 262,
         },
         {
             PickUp = { 8308 },
@@ -2468,7 +2501,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ItemCount = { itemID = 20461, count = 1, operator = ">=" },
             MinLevel = 58,
             OnlyInZones = { 1451 },
-            _index = 266,
+            _index = 263,
         },
         {
             Done = { 8308 },
@@ -2477,7 +2510,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestReadyForTurnIn = 8308,
             OnlyInZones = { 1451 },
             Zone = 1451,
-            _index = 267,
+            _index = 264,
         },
         {
             Done = { 8304 },
@@ -2487,7 +2520,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestReadyForTurnIn = 8304,
             OnlyInZones = { 1451 },
             Zone = 1451,
-            _index = 268,
+            _index = 265,
         },
         {
             UseFlightPath = 3962,
@@ -2496,7 +2529,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = { mapID = 1449 },
             IsQuestReadyForTurnIn = 3962,
             Zone = 1451,
-            _index = 269,
+            _index = 266,
         },
         {
             Done = { 3962 },
@@ -2504,11 +2537,11 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 3962,
             IsQuestReadyForTurnIn = 3962,
             Zone = 1449,
-            _index = 270,
+            _index = 267,
         },
         {
             LeaveQuests = { 3962 },
-            _index = 271,
+            _index = 268,
         },
         {
             UseFlightPath = 4504,
@@ -2517,7 +2550,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = { mapID = 1446 },
             SkipInZones = { 1449 },
             Zone = 1451,
-            _index = 272,
+            _index = 269,
         },
         {
             UseFlightPath = 4504,
@@ -2525,7 +2558,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Coord = { x = -1140.18, y = -6110.23 },
             ZoneStepTrigger = { mapID = 1446 },
             Zone = 1449,
-            _index = 273,
+            _index = 270,
         },
         {
             Done = { 4504 },
@@ -2533,7 +2566,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4504,
             IsQuestReadyForTurnIn = 4504,
             Zone = 1446,
-            _index = 274,
+            _index = 271,
         },
         {
             Done = { 4507 },
@@ -2541,25 +2574,25 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4507,
             IsQuestReadyForTurnIn = 4507,
             Zone = 1446,
-            _index = 275,
+            _index = 272,
         },
         {
             PickUp = { 4509 },
             Coord = { x = -3729.47, y = -7115.16 },
             IsQuestCompleted = 4507,
             Zone = 1446,
-            _index = 276,
+            _index = 273,
         },
         {
             UseHS = 5163,
             UseHSIfAvailable = true,
             SkipInZones = { 1452 },
-            _index = 277,
+            _index = 274,
         },
         {
             NoArrow = true,
             SkipInZones = { 1452 },
-            _index = 278,
+            _index = 275,
         },
         {
             UseFlightPath = 5163,
@@ -2567,14 +2600,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 51.6, 25.5),
             ZoneStepTrigger = { mapID = 1452 },
             Zone = 1446,
-            _index = 279,
+            _index = 276,
         },
         {
             SellItems = { junk = true, questID = 5163 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1452, 61.36, 38.8309),
             Class = { "ROGUE", "WARRIOR" },
             Zone = 1452,
-            _index = 280,
+            _index = 277,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 117, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", SkipForLvl = 5 } }, { isSupply = true, itemID = 2287, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 5, SkipForLvl = 15 } }, { isSupply = true, itemID = 3770, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 15, SkipForLvl = 25 } }, { isSupply = true, itemID = 3771, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 25, SkipForLvl = 35 } }, { isSupply = true, itemID = 4599, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 35, SkipForLvl = 45 } }, { isSupply = true, itemID = 8952, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 45 } } },
@@ -2584,14 +2617,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 11118 } },
             Class = { "ROGUE", "WARRIOR" },
             Zone = 1452,
-            _index = 281,
+            _index = 278,
         },
         {
             SellItems = { junk = true, questID = 5163 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1452, 61.36, 38.8309),
             ClassNot = { "ROGUE", "WARRIOR" },
             Zone = 1452,
-            _index = 282,
+            _index = 279,
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 117, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", SkipForLvl = 5 } }, { isSupply = true, itemID = 2287, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 5, SkipForLvl = 15 } }, { isSupply = true, itemID = 3770, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 15, SkipForLvl = 25 } }, { isSupply = true, itemID = 3771, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 25, SkipForLvl = 35 } }, { isSupply = true, itemID = 4599, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 35, SkipForLvl = 45 } }, { isSupply = true, itemID = 8952, quantity = 20, targetStock = true, optional = true, conditions = { ClassNot = "MAGE", MinLevel = 45 } }, { isSupply = true, itemID = 159, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, SkipForLvl = 5 } }, { isSupply = true, itemID = 1179, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, MinLevel = 5, SkipForLvl = 15 } }, { isSupply = true, itemID = 1205, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, MinLevel = 15, SkipForLvl = 25 } }, { isSupply = true, itemID = 1708, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, MinLevel = 25, SkipForLvl = 35 } }, { isSupply = true, itemID = 1645, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, MinLevel = 35, SkipForLvl = 45 } }, { isSupply = true, itemID = 8766, quantity = 40, targetStock = true, optional = true, conditions = { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK" }, MinLevel = 45 } } },
@@ -2601,7 +2634,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             RaidIcon = { { npcID = 11118 } },
             ClassNot = { "ROGUE", "WARRIOR" },
             Zone = 1452,
-            _index = 283,
+            _index = 280,
         },
         {
             Done = { 5163 },
@@ -2610,20 +2643,20 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 5163,
             IsQuestReadyForTurnIn = 5163,
             Zone = 1452,
-            _index = 284,
+            _index = 281,
         },
         {
             UseSpell = { spellID = 18960 },
             Class = "DRUID",
             HasSpell = 18960,
             SkipInZones = { 1450 },
-            _index = 285,
+            _index = 282,
         },
         {
             NoArrow = true,
             Class = "DRUID",
             SkipInZones = { 1450 },
-            _index = 286,
+            _index = 283,
         },
         {
             UseFlightPath = 6844,
@@ -2631,14 +2664,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Coord = { x = -4610.04, y = 6815.130049 },
             ZoneStepTrigger = { mapID = 1450 },
             Zone = 1452,
-            _index = 287,
+            _index = 284,
         },
         {
             Waypoint = 6844,
             Coord = { x = -2483.16, y = 7880.79 },
             Range = 20,
             Zone = 1450,
-            _index = 288,
+            _index = 285,
         },
         {
             Done = { 6844 },
@@ -2647,7 +2680,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 6844,
             IsQuestReadyForTurnIn = 6844,
             Zone = 1450,
-            _index = 289,
+            _index = 286,
         },
         {
             PickUp = { 6845 },
@@ -2655,7 +2688,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Coord = { x = -2417.23, y = 7943.570052 },
             IsQuestCompleted = 6844,
             Zone = 1450,
-            _index = 290,
+            _index = 287,
         },
         {
             Done = { 6845 },
@@ -2663,7 +2696,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 6845,
             IsQuestReadyForTurnIn = 6845,
             Zone = 1450,
-            _index = 291,
+            _index = 288,
         },
         {
             Done = { 5527 },
@@ -2672,14 +2705,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 5527,
             IsQuestReadyForTurnIn = 5527,
             Zone = 1450,
-            _index = 292,
+            _index = 289,
         },
         {
             Waypoint = 1185,
             Coord = { x = -2483.16, y = 7880.79 },
             Range = 20,
             Zone = 1450,
-            _index = 293,
+            _index = 290,
         },
         {
             PickUp = { 1185 },
@@ -2687,7 +2720,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Coord = { x = -2417.23, y = 7943.57 },
             IsQuestCompleted = 6845,
             Zone = 1450,
-            _index = 294,
+            _index = 291,
         },
         {
             Done = { 1185 },
@@ -2696,7 +2729,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 1185,
             IsQuestReadyForTurnIn = 1185,
             Zone = 1450,
-            _index = 295,
+            _index = 292,
         },
         {
             Waypoint = 4509,
@@ -2704,7 +2737,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 15,
             ZoneStepTrigger = { x = -2206.25, y = 7377.47, Range = 15, mapID = 1450 },
             Zone = 1450,
-            _index = 296,
+            _index = 293,
         },
         {
             Waypoint = 4509,
@@ -2712,7 +2745,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 15,
             ZoneStepTrigger = { x = -2190.74, y = 7319.18, Range = 15 },
             Zone = 1414,
-            _index = 297,
+            _index = 294,
         },
         {
             Waypoint = 4509,
@@ -2720,7 +2753,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 15,
             ZoneStepTrigger = { x = -2168.66, y = 7316.73, Range = 15 },
             Zone = 1414,
-            _index = 298,
+            _index = 295,
         },
         {
             Waypoint = 4509,
@@ -2728,7 +2761,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 15,
             ZoneStepTrigger = { x = -2153.94, y = 7282.38, Range = 15 },
             Zone = 1414,
-            _index = 299,
+            _index = 296,
         },
         {
             Waypoint = 4509,
@@ -2736,7 +2769,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 15,
             ZoneStepTrigger = { x = -2190.74, y = 7250.49, Range = 15 },
             Zone = 1414,
-            _index = 300,
+            _index = 297,
         },
         {
             Waypoint = 4509,
@@ -2744,7 +2777,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 15,
             ZoneStepTrigger = { x = -2168.66, y = 7169.53, Range = 15 },
             Zone = 1414,
-            _index = 301,
+            _index = 298,
         },
         {
             Waypoint = 4509,
@@ -2752,7 +2785,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 15,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 65.98, 0.64, 15),
             Zone = 1448,
-            _index = 302,
+            _index = 299,
         },
         {
             Waypoint = 4509,
@@ -2760,7 +2793,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 15,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 65.38, 1.08, 15),
             Zone = 1448,
-            _index = 303,
+            _index = 300,
         },
         {
             Waypoint = 4509,
@@ -2768,7 +2801,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 15,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 65.44, 2.81, 15),
             Zone = 1448,
-            _index = 304,
+            _index = 301,
         },
         {
             Waypoint = 4509,
@@ -2776,7 +2809,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 15,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 66.51, 2.98, 15),
             Zone = 1448,
-            _index = 305,
+            _index = 302,
         },
         {
             Waypoint = 4509,
@@ -2784,7 +2817,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 15,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 67.82, 4.33, 15),
             Zone = 1448,
-            _index = 306,
+            _index = 303,
         },
         {
             Waypoint = 4509,
@@ -2792,7 +2825,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Range = 15,
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 67.93, 5.11, 15),
             Zone = 1448,
-            _index = 307,
+            _index = 304,
         },
         {
             UseSpell = { spellID = 3567 },
@@ -2800,13 +2833,13 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             HasSpell = 3567,
             ItemCount = { itemID = 17031, count = 1, operator = ">=" },
             SkipInZones = { 1454 },
-            _index = 308,
+            _index = 305,
         },
         {
             NoArrow = true,
             Class = "MAGE",
             SkipInZones = { 1454 },
-            _index = 309,
+            _index = 306,
         },
         {
             Waypoint = 4509,
@@ -2815,7 +2848,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 67.93, 5.11, 15),
             SkipInZones = { 1454 },
             Zone = 1448,
-            _index = 310,
+            _index = 307,
         },
         {
             Waypoint = 4509,
@@ -2824,7 +2857,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 67.82, 4.33, 15),
             SkipInZones = { 1454 },
             Zone = 1448,
-            _index = 311,
+            _index = 308,
         },
         {
             Waypoint = 4509,
@@ -2833,7 +2866,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 66.51, 2.98, 15),
             SkipInZones = { 1454 },
             Zone = 1448,
-            _index = 312,
+            _index = 309,
         },
         {
             Waypoint = 4509,
@@ -2842,7 +2875,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 65.44, 2.81, 15),
             SkipInZones = { 1454 },
             Zone = 1448,
-            _index = 313,
+            _index = 310,
         },
         {
             Waypoint = 4509,
@@ -2851,7 +2884,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 65.38, 1.08, 15),
             SkipInZones = { 1454 },
             Zone = 1448,
-            _index = 314,
+            _index = 311,
         },
         {
             Waypoint = 4509,
@@ -2860,7 +2893,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1448, 65.98, 0.64, 15),
             SkipInZones = { 1454 },
             Zone = 1448,
-            _index = 315,
+            _index = 312,
         },
         {
             Waypoint = 4509,
@@ -2869,7 +2902,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = { x = -2168.66, y = 7169.53, Range = 15 },
             SkipInZones = { 1454 },
             Zone = 1414,
-            _index = 316,
+            _index = 313,
         },
         {
             Waypoint = 4509,
@@ -2878,7 +2911,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = { x = -2190.74, y = 7250.49, Range = 15 },
             SkipInZones = { 1454 },
             Zone = 1414,
-            _index = 317,
+            _index = 314,
         },
         {
             Waypoint = 4509,
@@ -2887,7 +2920,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = { x = -2153.94, y = 7282.38, Range = 15 },
             SkipInZones = { 1454 },
             Zone = 1414,
-            _index = 318,
+            _index = 315,
         },
         {
             Waypoint = 4509,
@@ -2896,7 +2929,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = { x = -2168.66, y = 7316.73, Range = 15 },
             SkipInZones = { 1454 },
             Zone = 1414,
-            _index = 319,
+            _index = 316,
         },
         {
             Waypoint = 4509,
@@ -2905,7 +2938,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = { x = -2190.74, y = 7319.18, Range = 15 },
             SkipInZones = { 1454 },
             Zone = 1414,
-            _index = 320,
+            _index = 317,
         },
         {
             Waypoint = 4509,
@@ -2914,7 +2947,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = { x = -2206.25, y = 7377.47, Range = 15, mapID = 1450 },
             SkipInZones = { 1454 },
             Zone = 1450,
-            _index = 321,
+            _index = 318,
         },
         {
             Waypoint = 4509,
@@ -2923,7 +2956,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             ZoneStepTrigger = APR.worldCoordinateConverter:ConvertMapTrigger(1450, 32.1, 66.6, 15),
             SkipInZones = { 1454 },
             Zone = 1450,
-            _index = 322,
+            _index = 319,
         },
         {
             UseFlightPath = 4509,
@@ -2931,7 +2964,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1450, 32.1, 66.6),
             ZoneStepTrigger = { mapID = 1454 },
             Zone = 1450,
-            _index = 323,
+            _index = 320,
         },
         {
             Done = { 4509 },
@@ -2940,7 +2973,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4509,
             IsQuestReadyForTurnIn = 4509,
             Zone = 1454,
-            _index = 324,
+            _index = 321,
         },
         {
             PickUp = { 4511 },
@@ -2948,7 +2981,7 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 56.5, 46.4),
             IsQuestCompleted = 4509,
             Zone = 1454,
-            _index = 325,
+            _index = 322,
         },
         {
             Done = { 4511 },
@@ -2956,14 +2989,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 4511,
             IsQuestReadyForTurnIn = 4511,
             Zone = 1454,
-            _index = 326,
+            _index = 323,
         },
         {
             PickUp = { 7826 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 63.62, 51.24),
             AnyOf = { { IsQuestReadyForTurnIn = 7826 }, { ItemCount = { itemID = 2592, count = 60, operator = ">=" } } },
             Zone = 1454,
-            _index = 327,
+            _index = 324,
         },
         {
             Done = { 7826 },
@@ -2971,14 +3004,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 7826,
             IsQuestReadyForTurnIn = 7826,
             Zone = 1454,
-            _index = 328,
+            _index = 325,
         },
         {
             PickUp = { 7827 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 63.62, 51.24),
             AnyOf = { { IsQuestReadyForTurnIn = 7827 }, { ItemCount = { itemID = 4306, count = 60, operator = ">=" } } },
             Zone = 1454,
-            _index = 329,
+            _index = 326,
         },
         {
             Done = { 7827 },
@@ -2986,14 +3019,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 7827,
             IsQuestReadyForTurnIn = 7827,
             Zone = 1454,
-            _index = 330,
+            _index = 327,
         },
         {
             PickUp = { 7831 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 63.62, 51.24),
             AnyOf = { { IsQuestReadyForTurnIn = 7831 }, { ItemCount = { itemID = 4338, count = 60, operator = ">=" } } },
             Zone = 1454,
-            _index = 331,
+            _index = 328,
         },
         {
             Done = { 7831 },
@@ -3001,14 +3034,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 7831,
             IsQuestReadyForTurnIn = 7831,
             Zone = 1454,
-            _index = 332,
+            _index = 329,
         },
         {
             PickUp = { 7824 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 63.62, 51.24),
             AllOf = { { AnyOf = { { IsQuestReadyForTurnIn = 7824 }, { ItemCount = { itemID = 14047, count = 60, operator = ">=" } } } }, { IsQuestsCompleted = { 7826, 7827, 7831 } } },
             Zone = 1454,
-            _index = 333,
+            _index = 330,
         },
         {
             Done = { 7824 },
@@ -3016,14 +3049,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 7824,
             IsQuestReadyForTurnIn = 7824,
             Zone = 1454,
-            _index = 334,
+            _index = 331,
         },
         {
             PickUp = { 7833 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 37.69, 87.92),
             AnyOf = { { IsQuestReadyForTurnIn = 7833 }, { ItemCount = { itemID = 2592, count = 60, operator = ">=" } } },
             Zone = 1454,
-            _index = 335,
+            _index = 332,
         },
         {
             Done = { 7833 },
@@ -3031,14 +3064,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 7833,
             IsQuestReadyForTurnIn = 7833,
             Zone = 1454,
-            _index = 336,
+            _index = 333,
         },
         {
             PickUp = { 7834 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 37.69, 87.92),
             AnyOf = { { IsQuestReadyForTurnIn = 7834 }, { ItemCount = { itemID = 4306, count = 60, operator = ">=" } } },
             Zone = 1454,
-            _index = 337,
+            _index = 334,
         },
         {
             Done = { 7834 },
@@ -3046,14 +3079,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 7834,
             IsQuestReadyForTurnIn = 7834,
             Zone = 1454,
-            _index = 338,
+            _index = 335,
         },
         {
             PickUp = { 7835 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 37.69, 87.92),
             AnyOf = { { IsQuestReadyForTurnIn = 7835 }, { ItemCount = { itemID = 4338, count = 60, operator = ">=" } } },
             Zone = 1454,
-            _index = 339,
+            _index = 336,
         },
         {
             Done = { 7835 },
@@ -3061,14 +3094,14 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 7835,
             IsQuestReadyForTurnIn = 7835,
             Zone = 1454,
-            _index = 340,
+            _index = 337,
         },
         {
             PickUp = { 7836 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 37.69, 87.92),
             AllOf = { { AnyOf = { { IsQuestReadyForTurnIn = 7836 }, { ItemCount = { itemID = 14047, count = 60, operator = ">=" } } } }, { IsQuestsCompleted = { 7833, 7834, 7835 } } },
             Zone = 1454,
-            _index = 341,
+            _index = 338,
         },
         {
             Done = { 7836 },
@@ -3076,11 +3109,11 @@ APR.RouteQuestStepList["Forever-Horde-Winterspring"] = {
             IsQuestOnQuest = 7836,
             IsQuestReadyForTurnIn = 7836,
             Zone = 1454,
-            _index = 342,
+            _index = 339,
         },
         {
             RouteCompleted = true,
-            _index = 343,
+            _index = 340,
         },
     },
 }

@@ -11,9 +11,12 @@ APR.RouteQuestStepList["Forever-Horde-Ashenvale"] = {
     conditions = { MinLevel = 23, Faction = "Horde" },
     nextRoute = {
         "Forever-Horde-Thousand-Needles-First-Visit",
-        { route = "Forever-Shared-Dungeons-Blackfathom-Deeps", conditions = { Faction = "Horde", MinLevel = 28, SkipForLvl = 33 } },
+        { route = "Forever-Shared-Dungeons-Blackfathom-Deeps", conditions = { Faction = "Horde", MinLevel = 27, SkipForLvl = 33 } },
     },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 8 }, [APR.PREFAB_TYPES.Speedrun] = { index = 8 } },
+    prefab = {
+        [APR.PREFAB_TYPES.Leveling] = { index = 8 },
+        [APR.PREFAB_TYPES.Speedrun] = { index = 8 },
+    },
     parallelSteps = {
         {
             repeatable = true,
@@ -50,6 +53,26 @@ APR.RouteQuestStepList["Forever-Horde-Ashenvale"] = {
         {
             LeaveQuests = { 1058, 1068, 1095 },
             _index = 1,
+        },
+        {
+            PickUp = { 3513 },
+            Button = { ["3513"] = 10621 },
+            ClassNot = "HUNTER",
+            IsQuestNotOnQuest = 3513,
+            IsQuestUncompleted = 3513,
+            ItemCount = { itemID = 10621, count = 1, operator = ">=", includeBank = false },
+            OnlyInZones = { 1413 },
+            Zone = 1413,
+        },
+        {
+            Done = { 3513 },
+            Coord = { x = -2253.24, y = 1246.31 },
+            RaidIcon = { { npcID = 8582, questID = 3513 } },
+            ClassNot = "HUNTER",
+            IsQuestOnQuest = 3513,
+            IsQuestReadyForTurnIn = 3513,
+            OnlyInZones = { 1413 },
+            Zone = 1413,
         },
         {
             Done = { 235 },

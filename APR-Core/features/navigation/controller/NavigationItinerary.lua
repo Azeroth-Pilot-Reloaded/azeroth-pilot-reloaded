@@ -46,7 +46,10 @@ function nav:IsItineraryValid()
             departure = Position()
         end
         if step.kind == "walk" and departure and data then
-            if index == self.cursor and step.path and step.path.flight and not self:CanFlyHere() then return false end
+            -- A retained flight must still be usable after a mount, spell or zone change.
+            if index == self.cursor and step.path and step.path.flight and not self:CanFlyHere(true, departure) then
+                return false
+            end
             -- Explicit crossings can join two access regions. An observed
             -- player can follow their proved corridor from either side.
             if (step.connectionID or step.indoorExit) and HasWalkingPath(step) and data.IsSameAccessRegion then
@@ -96,6 +99,7 @@ end--[[APR_DIAG]]; nav.IsItineraryValid = APRTrace("APR-Core/features/navigation
 function nav:GetRemainingSeconds(walkSpeedFor, flight)
     local position, seconds = Position(), 0
     local speed = self:GetMovementSpeed()
+    local swimSpeed
     local function walkSeconds(from, to, speedFor, base)
         speedFor = speedFor or walkSpeedFor
         local liveSpeed = speedFor and speedFor(from, to) or speed
@@ -106,6 +110,10 @@ function nav:GetRemainingSeconds(walkSpeedFor, flight)
         end
         if type(liveSpeed) ~= "number" or liveSpeed <= 0 or liveSpeed ~= liveSpeed or liveSpeed == math.huge then
             liveSpeed = speed
+        end
+        if to.swimFraction then
+            swimSpeed = swimSpeed or self:GetSwimmingSpeed()
+            return distance * ((1 - to.swimFraction) / liveSpeed + to.swimFraction / swimSpeed)
         end
         return distance / liveSpeed
     end--[[APR_DIAG]]; walkSeconds = APRTrace("APR-Core/features/navigation/controller/NavigationItinerary.lua:90:walkSeconds#3", walkSeconds)--[[/APR_DIAG]]
@@ -194,6 +202,7 @@ function nav:PrepareGuidanceStep(segment, index, generation, position)
         copper = segment.copper or 0,
         arrivalZTolerance = segment.arrivalZTolerance,
         arrivalRadius = segment.arrivalRadius,
+        elevatorPath = segment.elevatorPath,
         exitPrefix = segment.exitPrefix,
         exitPreview = segment.exitPreview,
         indoorExit = segment.indoorExit,

@@ -198,7 +198,7 @@ the actual departure of a personal action.
 In worlds outside terrain coverage, walking legs follow the navigator's default
 rules for zone borders, access regions and declared passages. An observed indoor
 position within 100 yards of a matching indoor doorway uses its recorded crossing.
-Packages without the optional Retail maps receive an empty Retail terrain index.
+Without an enabled Retail terrain addon, the reader has no maps.
 
 `CreateEdgeBuild({ deferInstructions = true, ... })` opts out of resolving names
 for every candidate. These edges carry `instructionDeferred = true` and an
@@ -902,11 +902,19 @@ Eastern Kingdoms (0), Kalimdor (1) and Zephras Isle (2991) are covered. The
 declarations stay compressed until a walking job needs a regional page or Trail
 tile. Source provenance and licensing are in [CREDITS.md](../../../CREDITS.md).
 
-Standard uses the generated Retail and PTR maps when installed. The Retail
+Both clients use `Terrain/WalkingBase.lua` for floor selection, directed tile
+search and path refinement. Standard adapts its format-3 pages through
+`Terrain/RetailBaseData.lua` and checks the resulting segments against Retail
+collision and clearance data. Fine surface windows retain their dedicated
+solver. Optional terrain addons cover
+Kalimdor, Eastern Kingdoms and the expansions for the matching Retail build. The Retail
 generator verifies the maps before writing them under `Data/retail/Terrain/<mapID>`.
 Test products use `Data/retail/Terrain/<product>/<mapID>`. The map's
-`Terrain.xml` includes its `Nav/` declarations, whose load guards check the
-exact client build. Raw geometry and build caches remain in the generator
+`Terrain.xml` includes its `Nav/` declarations. Published addons require
+the exact client build. An unpackaged APR checkout also accepts older Retail
+builds of the same patch for local testing after a hotfix. Geometry can change
+between builds, so verify any affected paths with freshly generated maps.
+Raw geometry and build caches remain in the generator
 workspace. See the [terrain generation interface](https://github.com/Azeroth-Pilot-Reloaded/Route-generator/blob/HEAD/tools/terrain_ui/README.md).
 
 `library:RegisterTerrainData("retail", worldMapID, data, revision)` registers a
@@ -950,8 +958,25 @@ walking estimate while the comparison continues. It does not attach a collision
 polyline to this estimate.
 A measured result supersedes this provisional estimate even when it is slower;
 a definitive complete-search refusal removes it.
-An ambiguous surface in a covered cell excludes the walking connection. If the
-search cannot reach its destination because a request endpoint is unresolved,
+When Retail supplies indoor or outdoor status without altitude, the walking
+search can start on any matching storey. A route can guide on the connected
+floor while the independent player observation remains unresolved. Failure
+to reach one terminal from that cell leaves other approaches available.
+On both clients the host can refine the parent map using a child minimap
+or a unique localized room name. A candidate must project into the same
+world within five yards of the player. Group names can identify floors
+while their relative indices carry no world height. On Forever, city and
+district names can also identify an overlapping city map. The terrain
+provider checks vertical map bounds when the client publishes them.
+
+When rooms share the same name and coordinates, a surveyed landing can
+establish a floor. A short sequence of positions can retain that floor
+inside a measured level passage, including before a destination is chosen.
+Leaving the passage, changing zones or loading the world clears that
+observation. An isolated sample in the overlap remains ambiguous.
+The zone report records the map and height sources. A stair segment can guide a player across its own
+access boundary without making the two floors freely interchangeable.
+If the search cannot reach its destination because a request endpoint is unresolved,
 the planner reports `waiting_data` with `unresolvedSurface`. For an unresolved
 departure, a new observed altitude or walking cell triggers a fresh search.
 `no_path` remains a refused connection. Native zero player altitude on Forever
@@ -971,6 +996,13 @@ callbacks must omit it; the ordinary exhaustive behavior remains available.
 profile. There is no second entrance provider to merge at runtime. Static names
 are resolved by the client; factual records contain no external provenance fields.
 Required license notices remain in `NOTICE` and `LICENSE-GPL3`.
+
+An unconditional ground walk can supply `groundPath` with intermediate
+`{x, y, z}` points measured on the client geometry. Check both directions
+before marking the link bidirectional. Keep the two terminals in `from` and
+`to`. The arrival cursor can rejoin a nearby segment of the active corridor.
+An `elevatorPath` uses the same point format to steer through boarding and
+disembarkation. The destination still needs independent arrival evidence.
 
 `reviewStatus = "candidate"` and `"disabled"` never enter a compiled graph, even
 without a separate `disabled` flag. Known height participates in node identity

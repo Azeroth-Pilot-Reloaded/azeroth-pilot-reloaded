@@ -183,6 +183,18 @@ function nav:HasPlanningInputsChanged(position, verifiedWalkingCandidate)
     end
     local indoors = IsIndoors and IsIndoors() == true or false
     local geometryChanged = inputs.geometryRevision ~= APR.navigationGeometryRevision
+    -- An indoor flag can clear a few yards before the end of the ramp.
+    -- Finish the measured turn before selecting an outdoor takeoff.
+    if not geometryChanged and not self.dirty and active and active.kind == "walk"
+        and active.from and active.to and active.path and active.path[#active.path]
+        and active.path[#active.path].surveyFrom
+        and position.terrainPhase == inputs.position.terrainPhase and position.isInstance == inputs.position.isInstance then
+        local provider = WalkingProvider()
+        if not indoors and active.indoorExit and Distance(position, active.to) <= 20
+            and provider and provider.CanFollowWalkingSegment
+            and provider:CanFollowWalkingSegment(position, active.path[#active.path], true) then return false end
+        if indoors and provider and provider.GetStairHeight and provider:GetStairHeight(position, active) then return false end
+    end
     -- Some position providers annotate the surface only when known. A
     -- missing annotation and an explicit observation of the same surface
     -- must not invalidate an in-flight search on every native sample.
@@ -311,7 +323,7 @@ function nav:HasPlanningInputsChanged(position, verifiedWalkingCandidate)
     end
     if
         HasWalkingPath(step)
-        and not self.walkingPrefix
+        and (not self.walkingPrefix or endpoint and endpoint.surveyFrom)
         and (not self.travelPrefix or step.indoorExit)
         and data
         and data.CanWalk

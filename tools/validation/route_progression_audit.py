@@ -84,7 +84,7 @@ class ConditionModel:
         return both(*terms)
 
     def predicate(self, name, value):
-        scalar = {"Faction", "Gender", "Hardcore", "AlliedRace", "ClassSpec"}
+        scalar = {"Faction", "Gender", "Hardcore", "SelfFound", "AlliedRace", "ClassSpec"}
         if name in scalar:
             return atom(name, "==", value)
         if name in ("Class", "ClassNot", "Race"):

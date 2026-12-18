@@ -6,9 +6,10 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
     gameVersion = APR.GAME_VERSIONS.Forever,
     category = APR.CATEGORIES.Leveling,
     mapID = 2482,
-    levelRange = { min = 57, max = 60 },
+    levelRange = { min = 58, max = 60 },
     conditions = { MinLevel = 56 },
     autoStartOnMap = false,
+    prefab = { [APR.PREFAB_TYPES.Speedrun] = { index = 38.5, conditions = { MinLevel = 58, SkipForLvl = 60 } } },
     nextRoute = {
         { route = "Forever-Alliance-Winterspring-Silithus", conditions = { Faction = "Alliance", SkipForLvl = 60 } },
         { route = "Forever-Horde-Winterspring", conditions = { Faction = "Horde", SkipForLvl = 60 } },
@@ -269,6 +270,11 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Qpart = { [93952] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 23, 69.5),
             Range = 65,
+            MapMarkers = {
+                APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 22.3, 66),
+                APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 23.8, 64),
+                APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 25.8, 74),
+            },
             RaidIcon = { { npcID = 252063, questID = 93952, objectiveIndex = 1 } },
             IsQuestOnQuest = 93952,
             Zone = 2482,
@@ -530,7 +536,12 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
         },
         {
             PickUp = { 92100 },
+            Note = { "MULTIPLE_SPAWN_LOCATIONS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 21.6, 57.5),
+            MapMarkers = {
+                { x = -1630, y = 4931.5 },
+                APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 25, 51),
+            },
             RaidIcon = { { npcID = 255009, questID = 92100 } },
             IsQuestNotOnQuest = 92100,
             IsQuestUncompleted = 92100,
@@ -778,9 +789,17 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             _index = 79,
         },
         {
+            -- The sheep follow the player back to Mirt one at a time.
             Qpart = { [96674] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 15.88, 52.61),
             Range = 12,
+            MapMarkers = {
+                { x = -1450.5, y = 5119.5 },
+                { x = -1400, y = 5137 },
+                { x = -1344.5, y = 5117.5 },
+                { x = -1385, y = 5026.5 },
+                { x = -1445.5, y = 5025 },
+            },
             RaidIcon = { { npcID = 265962, questID = 96674, objectiveIndex = 1 } },
             Faction = "Alliance",
             IsQuestOnQuest = 96674,
@@ -1624,6 +1643,7 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
         },
         {
             Qpart = { [97010] = { 1 } },
+            Note = { "ON_TOP_OF_TOWER", "AVOID_NEARBY_ELITE_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 53.46, 33.37),
             Range = 15,
             Button = { ["97010-1"] = 276145 },
@@ -1682,7 +1702,10 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Note = { "AVOID_NEARBY_ELITE_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 58.6, 32.3),
             Button = { ["96003-1"] = 271879 },
-            RaidIcon = { { npcID = 263394, questID = 96003, objectiveIndex = 1 } },
+            RaidIcon = {
+                { npcID = 263394, questID = 96003, objectiveIndex = 1 },
+                { npcID = 263427, questID = 96003, objectiveIndex = 1 },
+            },
             IsQuestOnQuest = 96003,
             Zone = 2482,
             _index = 181,
@@ -1692,7 +1715,10 @@ APR.RouteQuestStepList["Forever-Shared-Mount-Hyjal-Summit"] = {
             Note = { "AVOID_NEARBY_ELITE_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2482, 51.85, 37.92),
             Button = { ["96003-2"] = 271879 },
-            RaidIcon = { { npcID = 263426, questID = 96003, objectiveIndex = 2 } },
+            RaidIcon = {
+                { npcID = 252457, questID = 96003, objectiveIndex = 2 },
+                { npcID = 263426, questID = 96003, objectiveIndex = 2 },
+            },
             IsQuestOnQuest = 96003,
             Zone = 2482,
             _index = 182,

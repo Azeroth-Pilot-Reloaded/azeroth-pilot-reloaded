@@ -54,6 +54,9 @@ local report = APR:getStatusReportInfos()
 assert(not report.charName and not report.charRealm)
 assert(report.currentRoute[2] == "route" and report.currentStep[2] == "1, Qpart")
 assert(report.wowVersion[2] == "12.1.5" and report.currentTime[2] == date())
+APR.nativeGameType = "standard"
+assert(APR:getStatusReportInfos().wowVersion[2] == "12.1.5 (standard)")
+APR.nativeGameType = nil
 assert(report.currentCoords[2] == "25.00, 75.00" and report.currentWorldCoords[2] == "240.00, 130.00")
 assert(report.currentContinent[2] == "Test continent" and report.charClass[2] == "Mage")
 assert(not report.reasons and not report.transitions)
@@ -163,6 +166,10 @@ assert(export.edit:GetText() == text and export.edit:HasFocus(), "Status refresh
 frame.IdentityButton.scripts.OnClick()
 assert(panel.fields.charName.value:GetText() == APR.Username)
 assert(panel.fields.charRealm.value:GetText() == GetRealmName())
+local originalRealm = GetRealmName
+function GetRealmName() return "" end
+assert(APR:getStatusReportInfos().charRealm[2] == UNKNOWN, "An undisclosed realm needs a visible fallback")
+GetRealmName = originalRealm
 assert(export.edit:GetText():find("Private name", 1, true) and export.edit:GetText():find("Private realm", 1, true))
 frame.IdentityButton.scripts.OnClick()
 assert(not export.edit:GetText():find("Private name", 1, true), "Hiding identity also redacts an open status export")

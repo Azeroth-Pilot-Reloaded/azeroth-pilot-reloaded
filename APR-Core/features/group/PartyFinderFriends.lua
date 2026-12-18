@@ -539,7 +539,7 @@ function Finder:WithdrawFriends()
                                 Constants.PartyFinder.PREFIX,
                                 "1|W"
                             )
-                    else
+                    elseif APR:CanSendAddonMessage("WHISPER") then
                         ok, result = --[[APR_DIAG]]
                             APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](
                                 send,

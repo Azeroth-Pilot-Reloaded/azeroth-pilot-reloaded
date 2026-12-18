@@ -4,6 +4,11 @@ local function PortalRoomFloor(x, y, z, junction)
         indoors = true, noAutoconnect = not junction or nil }
 end
 
+local function LiftLanding(x, y, z)
+    return {space = "world", uiMapID = 85, instanceID = 1, x = x, y = y, z = z,
+        indoors = false, noAutoconnect = true}
+end
+
 LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
     connections = {
         {
@@ -34,6 +39,7 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
             -- The upper corridor reaches open air beside the city wall. The
             -- path and takeoff use the exposed street below the wall walkway.
             id = "walk-orgrimmar-portal-room-exit",
+            arrivalRadius = 2,
             kind = "walk",
             bidirectional = true,
             costMode = "ground",
@@ -41,11 +47,22 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
                 x = 1463.6999511719, y = -4479.8999023438, z = 20.00370025635, indoors = true },
             to = { space = "world", uiMapID = 85, instanceID = 1,
                 x = 1539, y = -4377, z = 18, indoors = false },
+            -- Both directions checked against the 12.1.7.71423 WMO. The
+            -- coarse grid loses the stairs where the two floors overlap.
+            groundPath = {
+                {1459, -4479, 20.122}, {1456, -4477, 18.747}, {1449, -4477, 18.740},
+                {1446, -4476, 20.706}, {1446, -4475, 21.271}, {1445, -4474, 21.274},
+                {1445, -4473, 20.706}, {1442, -4449, 20.587}, {1440, -4438, 25.270},
+                {1440, -4435, 25.658}, {1443, -4429, 25.579}, {1446, -4427, 25.454},
+                {1489, -4423, 25.104}, {1490, -4422, 24.370}, {1498, -4417, 23.689},
+                {1514, -4401, 22.278}, {1531, -4384, 19.524},
+            },
         },
         {
             -- The arrival and return portal are on the same upper floor.
             -- The checked paths between these terminals are bidirectional.
             id = "walk-orgrimmar-portal-room-upper",
+            groundPath = { {1459, -4486, 18.904}, {1460, -4484, 19.897} },
             kind = "walk",
             bidirectional = true,
             costMode = "ground",
@@ -53,6 +70,76 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
                 x = 1445.2099609375, y = -4499.5600585938, z = 18.30669975281, indoors = true },
             to = { space = "world", uiMapID = 85, instanceID = 1,
                 x = 1463.6999511719, y = -4479.8999023438, z = 20.00370025635, indoors = true },
+        },
+        {
+            -- The lower gallery has its own staircase. The two high risers
+            -- at the upper landing are kept explicitly in the walking path.
+            id = "walk-orgrimmar-lower-portal-room-exit",
+            kind = "walk", costMode = "ground", bidirectional = true, arrivalRadius = 2,
+            from = PortalRoomFloor(1466.6, -4481.3, -2.817, true),
+            to = { space = "world", uiMapID = 85, instanceID = 1,
+                x = 1539, y = -4377, z = 18, indoors = false },
+            groundPath = {
+                {1477, -4479, -2.946}, {1477, -4477, -2.946}, {1477, -4473, -2.879}, {1475, -4462, 5.382},
+                {1474, -4459, 5.840}, {1472, -4459, 6.070}, {1465, -4460, 11.279},
+                {1459.25, -4460.5, 15.550}, {1455.5, -4462, 18.702}, {1454.5, -4462.25, 18.763},
+                {1448.75, -4460, 18.767}, {1447.4, -4460, 19.312},
+                {1445.75, -4460, 20.245}, {1442, -4452, 20.275}, {1442, -4449, 20.587},
+                {1440, -4438, 25.270}, {1440, -4435, 25.658}, {1443, -4429, 25.579},
+                {1446, -4427, 25.454}, {1489, -4423, 25.104}, {1490, -4422, 24.370},
+                {1498, -4417, 23.689}, {1514, -4401, 22.278}, {1531, -4384, 19.524},
+            },
+        },
+        -- Native 12.1.7.71423 ground approaches. The lift ride itself is
+        -- manual, and the platform and tower stairs are separate from it.
+        {
+            id = "walk-orgrimmar-valley-lift",
+            kind = "walk", costMode = "ground", bidirectional = true, arrivalRadius = 2,
+            from = { space = "world", uiMapID = 85, instanceID = 1,
+                x = 1539, y = -4377, z = 18, indoors = false },
+            to = LiftLanding(1732, -4395, 35.494),
+            groundPath = {
+                {1568, -4388, 16.382}, {1584, -4398, 16.072}, {1599, -4398, 16.959},
+                {1623, -4398, 17.268}, {1647, -4399, 20.166}, {1665, -4399, 20.928},
+                {1666, -4400, 20.991}, {1671, -4400, 21.342}, {1676, -4400, 25.253},
+                {1684, -4400, 29.937}, {1688, -4400, 31.326}, {1689, -4399, 31.792},
+                {1695, -4397, 33.359}, {1713, -4397, 33.779},
+            },
+        },
+        {
+            id = "elevator-orgrimmar-valley-skyway",
+            kind = "elevator", bidirectional = true,
+            -- The platforms overlap. Use the first unambiguous approach on
+            -- each side for clients that report only horizontal position.
+            from = LiftLanding(1732, -4395, 35.494),
+            to = LiftLanding(1777, -4393, 102.123),
+            -- Steering markers only. Neither passing a bend nor walking
+            -- under the top platform confirms the change of floor.
+            elevatorPath = {
+                {1738, -4394, 36.331}, {1739, -4393, 36.744}, {1743, -4390, 41.944},
+                {1744, -4389, 42.507}, {1748, -4386, 42.507}, {1752, -4388, 109.614},
+                {1769, -4387, 109.478}, {1775, -4385, 103.404}, {1777, -4384, 102.182},
+                {1778, -4384, 102.340}, {1779, -4385, 102.452},
+            },
+            arrivalRadius = 4, arrivalZTolerance = 5,
+            seconds = 28, durationSource = "estimated-wait-and-ride",
+        },
+        {
+            id = "walk-orgrimmar-skyway-tower",
+            kind = "walk", costMode = "ground", bidirectional = true, arrivalRadius = 2,
+            from = LiftLanding(1777, -4393, 102.123),
+            to = { space = "world", uiMapID = 85, instanceID = 1,
+                x = 1842.1899414062, y = -4389.0400390625, z = 135.23300170898, indoors = false },
+            groundPath = {
+                {1789, -4394, 104.071}, {1797, -4394, 104.731}, {1811, -4394, 103.097},
+                {1841, -4394, 103.868},
+                {1849, -4401, 103.941}, {1849, -4406, 103.949}, {1852, -4410, 106.066},
+                {1855, -4412, 107.233}, {1862, -4406, 111.683}, {1862, -4403, 112.646},
+                {1855, -4396, 117.311}, {1853, -4396, 117.989}, {1846, -4403, 122.613},
+                {1845, -4406, 123.928}, {1847, -4409, 126.548}, {1848, -4409, 126.616},
+                {1855, -4403, 134.337}, {1856, -4402, 135.029}, {1858, -4399, 135.036},
+                {1858, -4398, 135.064}, {1847, -4393, 135.232},
+            },
         },
         -- The stairs to the lower portal room wrap around the upper hall.
         -- Split the overlapping floors at the turns observed in the WMO.
@@ -204,7 +291,7 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
                 x = 2678.580078125, y = -2291, z = 362.71798706055, indoors = false },
             to = { space = "world", uiMapID = 2215, instanceID = 2601,
                 x = 2606.2800292969, y = -2152.8601074219, z = 345.61999511719, indoors = false },
-            costMode = "ground",
+            costMode = "flyable",
         },
         {
             id = "passage-hallowfall-azj-kahet-east",
@@ -214,7 +301,7 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
                 x = 1612.5, y = -1762.5, z = -382, indoors = false },
             to = { space = "world", uiMapID = 2255, instanceID = 2601,
                 x = 1612.5, y = -1770.833333333, z = -386, indoors = false },
-            costMode = "ground",
+            costMode = "flyable",
         },
         {
             id = "passage-ringing-deeps-azj-kahet",
@@ -222,7 +309,7 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
             bidirectional = true,
             from = { space = "map", uiMapID = 2214, x = 0.3858, y = 0.67 },
             to = { space = "map", uiMapID = 2255, x = 0.68, y = 0.28 },
-            costMode = "ground",
+            costMode = "flyable",
         },
         {
             id = "passage-hallowfall-azj-kahet-west",
@@ -232,13 +319,13 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
                 x = 353.59698486328, y = 886.375, z = -462.62399291992, indoors = false },
             to = { space = "world", uiMapID = 2255, instanceID = 2601,
                 x = -358.9289855957, y = 554.74401855469, z = -995.48699951172, indoors = false },
-            costMode = "ground",
+            costMode = "flyable",
         },
         {
             id = "passage-azj-kahet-twitching-gorge",
             kind = "passage",
             bidirectional = true,
-            costMode = "ground",
+            costMode = "flyable",
             -- Native Area 14765 switches to map 2256 below -1360.
             -- These points follow the same walkable slope across that boundary.
             from = { space = "world", uiMapID = 2255, instanceID = 2601,
@@ -2744,4 +2831,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
             costMode = "ground",
         },
     },
-}, 39)
+}, 42)

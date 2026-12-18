@@ -1,31 +1,39 @@
 local terrain=LibStub("LibAPRNavigation-1.0")
-if not terrain:MatchesGeneratedTerrain("retail","12.1.5.70961") then return end
+if not terrain:MatchesGeneratedTerrain("retail","12.1.7.71368") then return end
 local L=LibStub("LibAPRNavigation-1.0")
 local D=assert(L._TerrainPackStages[1446])
 D.packed.area[4]={"eNoLCosqd3R01EcFlkFhUZiio2AUjILhC7SDwqIqHB0dyyG5vxyJWwkAdtPJJw=="}
 D.packed.class[4]={"eNpzLHdx1EcFFhgio2AUjILhC7RdHE2dHQ2cAd+jv3k="}
-D.packed.floor[4]={"eNoljjEOwzAMA5/V+UjLDlwEBYoi3bt4TP4/FVI2iqR0gh2wFpOuxZsD1LQYUO5V7pUlLT7Zb6kawmTTbNnRyFxfrNs9a/+RmX/YSemaWuyaRFEt1/0gdH8xan4RvikbUbwnJ6M8EeCgp2pdf5pTN74="}
-D.packed.graph[4]={"eNptUEEOwyAMe5sDgZVOrbRpW3ufVu3/H5hwU0SmIh8wdpwQjOCJAARQAAHIgAgfJFCTCCQg7JZILVQ9QGtBUgyUCJVqbiy2a2X6x7q6QWrnri45p2cX4GX4MGU1fBUFmA2zyywus0hNOVhW20DX4WFY2CEbCv987nzTuRg2zjIZJqns/EdJ+1luTDnqVsHotnt1KXA7y04L3SbYr83CfnfDPvXTsMV+Fv0BX+2SAw=="}
+D.packed.clearance[4]={"eNolzNsNgEAIBdGSqOG64mqMis/+SzEMPydkAkgKM2kIM1dDp9Q8YccZF1xxwx2PvGojc+CZxevzhTc+9Np88cvSs/wXWiPJ"}
+D.packed.floor[4]={"eNo1jjEOwzAMA992pFW3TrIUQb/gMUX/PxSSkU06kqLgAKzJIDR58wE1TToUHUW/adLk5AUtp5Y50mme6VFPXR1r0avyv9S8Y2fLo64eGkS1Wq77EFpfrN2E75aovo2LXkwE8AdfBzTf"}
+D.packed.graph[4]={"eNp1jlEOwCAIQ8/WSp0z2f2vs4DGwIeGxFYfUEzEaQAI2JIGsIWixdW43ulUQzjFvzAA7ZJ563EqjkcuUoXUjZyFnPLlqW8A764vEqUpz21DZ0lN708kSs5eXJ75AxosUnU="}
 D.packed.grid[4]={"eNoLCil31IcA7RAYyzzEEc62hLNGwSgYBcMXmAEAgyG/yA=="}
 D.packed.height[4]={"eNqLjKiIigwDAAfKAjM="}
+D.packed.subclearance[4]={"eNqVUlsOgzAMOxJnMOABmsZ7u/9R0FYVOtK0aZSPSrUd5wF8Y64qlzBFbUSeskRThP9RaDNzcYlHWlm+ic6u7431YfuWNzFkZUX7T+1XkyJe0erSWND+eJtMdg7EVHIqjjJrBvS9LOE0wpRgX6a+jTSbxBrdRZKyJfwr7e92V57TJgDRSyDeEpPby8ei/Bddq+E14gGV1RLe"}
 D.packed.area[2]={"eNpzdHTUHwWjYBQMF6AdFBbliDNXWwaFRZUTlq6A0pUQw0BUBZQuBwChMsyr"}
 D.packed.class[2]={"eNpz1B8Fo2AUDBeg7exIqpYKFwB23b1+"}
-D.packed.floor[2]={"eNpVjrEOwjAMRD8oS1VFUdazL22o0hYKAsQPZOf/BxQ3C4t1kd87B3hyoEiF4OCIloiZo7S04MPRtisyx2ScXuiNS8j0olKhqEZnem2bCS96qnUtZhcGSGdC7y4MRm96ZbAr1MKI08vGkFFoF9bzLRWHfhm7qYyniULXzdlIpfsz1cydTif7e5KKbHO3eRj3kJWuNyqQOahKwjZLwq2lOyXh3dKnpUr5AZHjWaQ="}
-D.packed.graph[2]={"eNpdUMsKwzAM+6Bcxg5lVyV2lmRZD2W0//8nw8Zt44DACL8k4UsPAEj0RJSyCGNahGV6IQkLwqQkgCjECEQK0RjJZEhZGUWAWOcNTHIyG5gdIzepe9XQWGYG1oHdcJAKM2S311l6A2P3oQKrYSWQ63nWgc1wMN7O0XCzun+NUeYrl+qi4d49r2zYq2XKJc86Lw+uV8p0kyHCFR/noWkSp79ddZ4efmX611zW/WZbcbloEpdbVTZ4H3P5A7amplc="}
+D.packed.clearance[2]={"eNolyjkKgEAQBdEDGbQYDKazIQpqo6ho5nr/I8jUJI9Pd4XSqkioHHoMKhJtxAZb7NLX0BvHpWd79oAjKk44p6bOzYIrbrjjgWcqi1xeeOODL34q8gOaMyzw"}
+D.packed.floor[2]={"eNpVjkEOwjAMBB+USxVFUa7r3ZRSoIgK+EL//wMUJ4dyWVnxzDrAV5PMDhheimiTQEVr04pV0bcPmGJ1jlcl5yqoZLQDBJyWEttmxkdJ9K7V7bsyeuOiPLpvyk5vlLJfEamC7nE0FtPpQqN2mMowqdJNmMIwO0mFP5NuUoGz/729Lp5Pz93zDSiMRgLURFrFdrEfnlpRsg=="}
+D.packed.graph[2]={"eNpdjUsKgDAQQw/UjbgQt5lJ6gfvfx6Z0oURAo9HMyluLgCQXBGFrUDuyEIrJFskEGzBgewDDCBUfc2ItdVnJDNac9xdM49AW0lrusman7vLV0777/y9yaybHR97AegaSps="}
 D.packed.grid[2]={"eNpz1B8Fo2AUDBegHeIY4ghlW4RUOKJJmyGELEMwWeYAJt7A2A=="}
 D.packed.height[2]={"eNqLSAmODI8oj4wIBwATtQOX"}
+D.packed.subclearance[2]={"eNqVVM0KgkEIfKAOxndYutoqUVAtRUXd+n3/Rwj6IbdVcWUPHhwdZ2RpjH4UgAIgcxqmbYH/aMhqWxdCar2VFwBGjm/xzhlnkeayD+Pc6iYrZTAufBptUFIk8idS+vniCyUUW2IgKl9SbsmoT6y/inhR+7L+g6i5JMBYIrvUVm4i1ysZMm7j9R9fJtkxWtWQcRf35avYvmuXF+RgnYdlDeMxOEUQO1nkLU8Zz70QGuUgJSHyJXLJNbFrv8i3/il3/zw0yMM6DOufeQJl/HI3"}
 D.packed.area[3]={"eNpzdHTUhwCLoLCockc41wyVqx8UFoXEGwWjYBQMX1AOzf2QXA8hy1GoCrhUFQB/vNF/"}
 D.packed.class[3]={"eNpz1B8Fo2AUjFhQ5eJoAEblLgCmrb9m"}
-D.packed.floor[3]={"eNoljTsOg0AMBQ9EQRko5629LJ9IBCUpcoFNQZv7R2say3rjeYYd3aSK42i4thmNpkriVGWhpU/eqEuqFFBl40S9gn+xMDPCwsxMQUqYBesaN+5Yn4JsqjzYyEOK+zZfOHn0+HylhyoTSzNk5Gg5+JF7C0J0tdsjrZRR4Tqlu7YZzFmn5OzJnI/SH2LpQ90="}
-D.packed.graph[3]={"eNp9jzEOwjAQBB9E4RKlnLXvwBQkQgnQ8v9PIAdL+CiQRrL27NtdU9FRIDQJMpoyGDoABSV2ldSO0lTGUwEX3mYf3ChfZeI0KEPw7GzW9ubOYu3l2lnEOXgquFhIqOGuBDWmO4S9y59mYxcP6WGvxi7+02XwfBkZbp37/vfauYa8h4dmbyl7a8Q="}
-D.packed.grid[3]={"eNpz1IcA06AQx6BgRyjPLCjEEcEJqYQxR8EoGAXDF2gDAC3JwKg="}
+D.packed.clearance[3]={"eNolyjsKgDAQRdEFpXilWk5IAv5w8INi5/43IblpDpeZZ7FzyWLvUraEmUugC61qapuRHugJZ1xwxa1uSts73fY7HnjixTeguNz44IufSz98YylJ"}
+D.packed.floor[3]={"eNoljTESwjAMBB+UIiVJuWfZJBCGwMAb3PD/mtG50ZxutTac6CJ1KhUtI+1oDXUKP3VuZPtJPhV1NlDnyH3W4ITNlslm42oSNiGm5MGDmIvJoc6Lg7YU3+f8Am2t/hm3Oa/sNgrNr7x50uYwYRC3d7ZVdivbNNIOqpwl/nRWQHA="}
+D.packed.graph[3]={"eNp1jjsOhDAMBY+UElHOS+wlDUKI/bR7/0ugRCEiBdI0Y71nmwVNAqFZkNAcqwWqBYGRikU8JHBhdNxIkBvZcDgaq4pdSROvoadbz2FILjeryV/jPVzYHD31cu31X/x559+IsDc+VjLXZ+tw7+tl2recdglT+Q=="}
+D.packed.grid[3]={"eNpz1IcA05Byx6AQRyjPLCjEEcEJqYQxR8EoGAXDF2gDAMp7wM8="}
 D.packed.height[3]={"eNqLKI+MAMHwyAgAGAUD6w=="}
+D.packed.subclearance[3]={"eNqVk0kKwzAMRQ+UhZd1l99Ehk4kdKClu97/EqUGN4ksy7LQ4gf78a0hCLvZuTKRQtbBs5tNhDAix/+UaRYEghrM/afDAEOsH0+I7Xq3CIIzuiwfoy/bxWpnR4SDxWWDj/tmyUwTjl0dS8jJjuRRnlkP9UzIRTkV7QiTaUnWOnqlOaImzOKIlU1GrM5FbHJyuYruShJuNaScSEbuepMl5FG7UC9/KAtsLEAU3qNrwtM69AV58T+opQnvrrVMyKcX+QIfdlos"}
 D.packed.area[1]={"eNpzdHTUHwWjYBQMN2AZFBblCM/dqDwYsEARReVpQ3gVECooLKrc0dGxHEpXBoVFVSGEQYrKARaj09A="}
 D.packed.class[1]={"eNpz1B8Fo2AUDDdg5uxY7uxIrGoLFwDDE75E"}
-D.packed.floor[1]={"eNolTsEKwjAU+6AdiozS9ZjXtGu7qSiI+wIH4kD8/4P09RKSF/IS4MHTFGTHAsiOM8hRdUBSvXH0XRfZUXGnVT/Ju/ly0HpR50k7NBYk0ZrGiJXO9Vug0z8XybLjJgfd0HTW3sqNTjM1/OgnzeBDr5mKqFtW+t6AF73p7EvTGxBppt56pdFNKwrN0NfNND0RFqDQ+iARhQ2y0PnYYBY6gwapQZY/1FZOIw=="}
-D.packed.graph[1]={"eNp1UEEKwzAMe9AOYexQelRqJ0229VJa+v+XDBuvi1MGAmMsS5bxpHsAMNFDCtEghWkIEUg0SmEKQwQihVEpYYxabgAyBWUyhGjgBADJwNx1E1AMNbk9VTlnLBubYeeTBkZKonJ2bu/lHN5O5XAqJYF699Wwqspu2FnUsiEzqtvLP7+ifk1XGubcpW2Yi1NZ5mu+v5exuyw7h+rcL2m/f9lU8zD4L3GfoZ19ALzcl3o="}
-D.packed.grid[1]={"eNpz1B8Fo2AUDBdgFuIIZVmGOJYHwzgWQXBx0xDHECThChjbHKEzKMQRAA3lw54="}
+D.packed.clearance[1]={"eNolzEsKgDAMhOEDdRGKSNtlsRUUxOAD1PsfRPJn8zHMhLSYVaTXqiItCnnCjrP1Q0Bb25iwsC64WpMyer+RA3lHxcP64jcnXnjjY6v4+pL9w6ciPy4RKFg="}
+D.packed.floor[1]={"eNo1TkEOwjAMe9AOEUJVl6MTd9o6hoQQL+BQgeD/V7SUXSI7ju0AD55Gt4YVsIYN5Dm4Yzq4dr5YQ4UxhT7ZO/QXk1ood6bB4rIwyY6IhTnHzpw5cq4o1nDDl3nY+Ry91QtzeKqv1LHnfKjhqeHZAOq/4UmVjiolH60y9taVEj9dAMrQvwOlO9wBMqlbwcJ9zPYDILZHUw=="}
+D.packed.graph[1]={"eNpVjUEKACEIRY8kwyyi5S8VZx1F9z/JULlIePCQh4qPHwJQ+D1KVJbyUmVKR3k3yrvRaqwAoI4oCiCOKOo1yXJzmsBCY2A4Y7fpTAs37b6pey9+6E630H6OWzrV"}
+D.packed.grid[1]={"eNpz1B8Fo2AUDBdgFuIIZVmGOJbDORYh5TCmaYgjknAljGmOpLHcEQBPV8OY"}
 D.packed.height[1]={"eNpLCQ6PCi9PDI8IjwyPKAcAJgAFHQ=="}
-L:RegisterTerrainData("retail",1446,D,20261123,true)
+D.packed.subclearance[1]={"eNqVU80KwzAIfqAepJTS5ijTwQZjZetg2/s/yA67GK3GSA4S/H7UhMYVRWwAzUMjoB//GkXFeJI3mAhGjgusEONZkmdymoYmv8ppAlumnKic5qXZr3JIc4lt2GUxXpKzFUO+evzuxJZVimZMMt4yZupe7pYzPoxbUkW0//DYPDiVkimrh/zsh+z9kFc/5H04lqh9KJm91CqfzPpqlaEXwviNH6T9lT/iSzbj"}
+L:RegisterTerrainData("retail",1446,D,1,true)
 L._TerrainPackStages[1446]=nil
 if not next(L._TerrainPackStages) then L._TerrainPackStages=nil end

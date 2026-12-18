@@ -496,6 +496,25 @@ for _, profile in ipairs({ "retail", "forever" }) do
         APR.CanAccessValue = nil
         f.player.z = 78
         assert(APR:GetNavigationPlayerPosition().z == 78, "Native altitude takes precedence at the same XY")
+        local getZone, isIndoors = GetZoneText, IsIndoors
+        local cityName, inside = C_Map.GetAreaInfo(cityArea), true
+        function GetZoneText() return cityName end
+        function IsIndoors() return inside end
+        local floors = data:GetConfig().ObservedAreaFloors[cityMap]
+        floors[#floors + 1] = {
+            areaID = cityArea, instanceID = 0, useZone = true, checkIndoors = true,
+            minX = 520, maxX = 524, minY = 600, maxY = 606, z = 13, indoors = false,
+        }
+        f.player.x, f.player.z, subzone = 520, 0, "Invented district"
+        assert(APR:GetNavigationPlayerPosition().z == nil, "An interior cannot borrow the open courtyard floor")
+        inside = false
+        player = APR:GetNavigationPlayerPosition()
+        assert(player.z == 13 and player.indoors == false, "The city and courtyard footprint identify a floor")
+        inside = nil
+        assert(APR:GetNavigationPlayerPosition().z == nil, "A missing indoor signal is not an outdoor observation")
+        inside, cityName = false, "Other city"
+        assert(APR:GetNavigationPlayerPosition().z == nil, "Only the occupied city can identify this floor")
+        GetZoneText, IsIndoors = getZone, isIndoors
         GetSubZoneText = getSubZone
     end
     GetRealZoneText = nil

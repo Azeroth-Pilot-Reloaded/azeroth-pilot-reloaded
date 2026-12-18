@@ -33,6 +33,41 @@ local function path(a, b)
     return result
 end
 
+-- Ground preferences affect the whole-journey score, while ETA stays physical.
+do
+    local slope = F.map({class = "D"})
+    lib:RegisterTerrainData("retail", 902, slope, 1)
+    local a, b = F.point(1, 3, 0), F.point(5, 3, 0)
+    a.instanceID, b.instanceID = 902, 902
+    for style, multiplier in pairs({balanced = 2.5, fastest = 1.2, roads = 4}) do
+        local settings = {style = style, walkSpeed = 10}
+        local state, result = F.finish(provider:CreatePathJob(a, b, settings))
+        assert(state == "ready")
+        F.near(result.seconds, 4 * F.cellSize / 10)
+        F.near(result.weightedSeconds, result.seconds * multiplier)
+        local costState, prices = F.finish(provider:CreateCostJob(a, {b}, settings))
+        assert(costState == "ready")
+        F.near(prices.costs[1].weightedSeconds, result.weightedSeconds)
+    end
+    -- Flying takes longer in real seconds than walking, but avoids the steep ground.
+    local slowFlight = {origin = a, speed = 9, climbSpeed = 9, canFly = function() return true end,
+        groundSpeedFor = function() return 10 end}
+    local flyState, chosen = F.finish(provider:CreatePathJob(a, b, {flight = slowFlight, walkSpeed = 10}))
+    assert(flyState == "ready" and chosen.path.flight and chosen.seconds > 4 * F.cellSize / 10)
+    local water = F.map()
+    water.grid[1] = string.rep("g", 64)
+    lib:RegisterTerrainData("retail", 902, water, 2)
+    for _, onWater in ipairs({false, true}) do
+        local settings = {walkSpeed = 10, waterWalking = onWater, walkSpeedFor = function(_, point)
+            if point.mode == "swim" then return 5, "swim" end
+            return 10
+        end}
+        local state, result = F.finish(provider:CreatePathJob(a, b, settings))
+        assert(state == "ready")
+        F.near(result.seconds, 4 * F.cellSize / (onWater and 10 or 5))
+    end
+end
+
 local detour = path()
 assert(#detour.path == 3 and detour.path.flight.climb == 12)
 assert(math.abs(detour.path[2].y - start.y) >= 50)
@@ -185,15 +220,82 @@ local _, _, _, _, prohibited = nav:GetWalkingSpeedModel(start)
 assert(not prohibited, "Native no-fly areas disable flight even with a usable mount")
 airborne = true
 function GetUnitSpeed() return 55, 7, 28 end
-local restrictedSpeed = nav:GetWalkingSpeedModel(start)
-assert(restrictedSpeed <= 14, "Airborne movement cannot price a ground-only segment")
+local restrictedSpeed, restrictedCeiling = nav:GetWalkingSpeedModel(start)
+assert(restrictedSpeed <= 14 and restrictedCeiling <= 14, "Airborne movement cannot price a ground-only segment")
 airborne = false
 flyable = true
+
+do
+    local advanced, unlocked, usable = true, true, true
+    function IsAdvancedFlyableArea() return advanced end
+    function IsMounted() return false end
+    function GetUnitSpeed() return 0, 7, 28 end
+    function IsIndoors() return true end
+    flyable = false
+    C_PlayerInfo.GetGlidingInfo = function() return false, false end
+    C_MountJournal = {
+        IsDragonridingUnlocked = function() return unlocked end,
+        GetCollectedDragonridingMounts = function() return { 21 } end,
+        GetMountUsabilityByID = function(id, checkIndoors)
+            assert(id == 21 and checkIndoors == not IsIndoors())
+            return usable
+        end,
+    }
+    -- The adapter may learn about the roof before the terrain point has
+    -- been annotated. The terrain worker owns a copy of that observation.
+    local _, _, speedAt, _, outside = nav:GetWalkingSpeedModel(start)
+    assert(outside and not outside.airborne and not nav:CanFlyHere(true) and nav:GetThreshold() == 2000)
+    assert(start.indoors == nil and not outside.canFly(start, goal) and not outside.canFly(F.point(1, 3), goal))
+    assert(outside.canFly(goal, goal) and speedAt(start) == 7 and speedAt(goal) == 60,
+        "A native indoor observation permits skyriding only after reaching open ground")
+    advanced = false
+    assert(not select(5, nav:GetWalkingSpeedModel(start)), "An indoor no-fly zone has no air leg after exit")
+    advanced, unlocked = true, false
+    assert(not select(5, nav:GetWalkingSpeedModel(start)), "Mount ownership does not confer the skill")
+    unlocked, usable = true, false
+    assert(not select(5, nav:GetWalkingSpeedModel(start)), "An unusable mount cannot be used after exit")
+    usable = true
+    function IsIndoors() return false end
+    local skyThreshold = nav:GetThreshold()
+    assert(skyThreshold == 10000 and nav:CanFlyHere() and nav:CanFlyHere(true),
+        "A skyriding-only area accepts a usable unlocked mount")
+    flyable = true
+    unlocked = false
+    assert(not select(5, nav:GetWalkingSpeedModel(start, skyThreshold)), "An old threshold cannot grant a lost ability")
+    unlocked, advanced = true, false
+    assert(nav:GetThreshold() == 2000 and not select(5, nav:GetWalkingSpeedModel(start)),
+        "A usable ground mount in a steady-only area cannot grant skyriding")
+    function IsMounted() return true end
+    local _, _, _, _, conventional = nav:GetWalkingSpeedModel(start)
+    assert(conventional and conventional.speed == 28 and nav:CanFlyHere(true))
+    advanced = true
+    assert(nav:GetThreshold() == 2000, "A currently mounted steady flyer uses the ground proximity threshold")
+    advanced = false
+    C_PlayerInfo.GetGlidingInfo = function() return airborne, true end
+    assert(not select(5, nav:GetWalkingSpeedModel(start)), "A barred skyrider cannot reuse its speed as steady flight")
+    C_MountJournal, IsAdvancedFlyableArea = nil, nil
+end
 
 local row = nav:PrepareGuidanceStep({ kind = "walk", from = start, to = goal, path = detour.path }, 1, 1, start)
 nav.queue, nav.cursor, nav.state, nav.context = { row }, 1, "guiding", context
 function nav:Notify() end
 function nav:MarkRouteReady() self.state = "ready" end
+function instance:CanWalk(a, b) return a.instanceID == b.instanceID end
+assert(nav:IsItineraryValid())
+position = F.point(1, 3)
+position.uiMapID = 901
+assert(not nav:IsItineraryValid(), "A ground-only map overrides permissive mount observations")
+position.uiMapID, position.floor = nil, 1
+assert(not nav:IsItineraryValid(), "A retained air leg cannot begin on a private floor")
+position = start
+function IsAdvancedFlyableArea() return false end
+assert(not nav:IsItineraryValid(), "A retained air leg must obey a new area's current flight rules")
+function IsAdvancedFlyableArea() return true end
+function IsMounted() return false end
+C_PlayerInfo.GetGlidingInfo = function() return false, false end
+assert(not nav:IsItineraryValid(), "A retained air leg also requires live character capability")
+C_PlayerInfo.GetGlidingInfo = function() return airborne, true end
+assert(nav:IsItineraryValid())
 assert(nav:GetGuidanceTarget() == detour.path[2])
 airborne, position = true, detour.path[2]
 nav:PollArrival()
@@ -204,6 +306,39 @@ assert(nav.state == "guiding", "Overflying the goal must not complete a ground a
 airborne = false
 nav:PollArrival()
 assert(nav.state == "ready" and nav.cursor == 2, "Landing advances flight guidance without a player Z")
+
+-- A bridge above another outdoor floor needs both an observed touchdown
+-- and a verified exposed surface. A catalogue height alone is insufficient.
+do
+    local top = F.point(6, 3, 70)
+    local observed = F.point(6, 3)
+    observed.indoors = false
+    local air = { estimated = true, landingHeight = 70 }
+    local path = { start, top, flight = air }
+    local originalHeight = provider.GetGuidanceHeight
+    function provider:GetGuidanceHeight() return nil end
+    nav.queue = { nav:PrepareGuidanceStep({kind = "walk", from = start, to = top, path = path}, 1, 2, start) }
+    nav.cursor, nav.state, position = 1, "guiding", observed
+    local function land()
+        airborne = true
+        nav:PollArrival()
+        assert(nav.cursor == 1)
+        airborne = false
+        nav:PollArrival()
+    end
+    land()
+    assert(nav.cursor == 1, "An unverified landing must stay pending")
+    air.landingVerified = true
+    nav:PollArrival()
+    assert(nav.cursor == 1, "Standing underneath the bridge cannot confirm its upper floor")
+    observed.z = 0
+    land()
+    assert(nav.cursor == 1, "A conflicting native altitude overrides the proposed landing")
+    observed.z = nil
+    land()
+    assert(nav.cursor == 2 and nav.state == "ready" and observed.z == nil)
+    provider.GetGuidanceHeight = originalHeight
+end
 
 -- A covered world transition has a straight ground corridor under its roof.
 -- Landing at the transition XY would put the player on the wrong surface.

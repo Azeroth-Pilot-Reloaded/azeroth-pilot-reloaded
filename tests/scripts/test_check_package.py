@@ -17,7 +17,7 @@ class PackageValidationTests(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         self.root = Path(self.directory.name) / "APR"
-        for name, interface in (("APR.toc", 120105), ("APR_Mainline.toc", 120105), ("APR_Camelot.toc", 16001)):
+        for name, interface in (("APR.toc", 120105), ("APR_Mainline.toc", 120105), ("APR_Camelot.toc", "16001, 16002")):
             self.write(name, f"## Interface: {interface}\nAPR-Core/libs/LibAPRNavigation-1.0/LibAPRNavigation.xml\nRoutes/RouteList_[Game].xml\n")
         for game, flavor in (("Standard", "Standard"), ("Camelot", "Vanilla")):
             self.write(f"Routes/{game}.lua", "-- route fixture\n")
@@ -32,6 +32,15 @@ class PackageValidationTests(unittest.TestCase):
 
     def test_accepts_client_selected_manifests(self):
         validate(self.root)
+
+    def test_forever_package_preserves_both_interfaces_and_rejects_retail(self):
+        path = self.root / "APR_Camelot.toc"
+        original = path.read_text(encoding="utf-8")
+        for versions in ("16001", "16002", "16001, 16002, 120200", "16001, 16002, invalid"):
+            with self.subTest(versions=versions):
+                self.write(path.name, original.replace("16001, 16002", versions))
+                with self.assertRaisesRegex(AssertionError, "Forever interface"):
+                    validate(self.root)
 
     def test_rejects_missing_route(self):
         (self.root / "Routes/Camelot.lua").unlink()
@@ -110,10 +119,10 @@ class PackageValidationTests(unittest.TestCase):
         self.write(f"{library}/Catalogue.xml", '<Ui><Include file="Terrain_[Game].xml"/></Ui>')
         self.write(f"{library}/Terrain_Standard.xml", '<Ui/>')
         self.write(f"{library}/Terrain_Camelot.xml",
-                   '<Ui><Script file="Terrain.lua"/><Script file="Terrain/ForeverBase.lua"/>'
+                   '<Ui><Script file="Terrain.lua"/><Script file="Terrain/WalkingBase.lua"/>'
                    '<Include file="Data/forever/Terrain/Terrain.xml"/></Ui>')
         self.write(f"{library}/Terrain.lua", "-- synthetic terrain provider\n")
-        self.write(f"{library}/Terrain/ForeverBase.lua", "-- synthetic Base engine\n")
+        self.write(f"{library}/Terrain/WalkingBase.lua", "-- synthetic Base engine\n")
         base = f"{library}/Data/forever/Terrain"
         index = '<Ui><Script file="Nav/Nav7/Nav7.lua"/></Ui>' if pack else '<Ui/>'
         self.write(f"{base}/Terrain.xml", index)
@@ -126,6 +135,22 @@ class PackageValidationTests(unittest.TestCase):
     def test_accepts_terrain_loaded_only_by_forever(self):
         self.terrain_manifests()
         validate(self.root)
+
+    def test_retail_can_load_the_reader_for_external_continent_data(self):
+        library = self.terrain_manifests()
+        self.write(f"{library}/Terrain/Runtime.xml", '<Ui/>')
+        self.write(f"{library}/Terrain/RetailBaseData.lua", "-- synthetic terrain adapter")
+        loader = ('<Ui><Include file="Terrain/Runtime.xml"/><Script file="Terrain/RetailBaseData.lua"/>'
+                  '<Script file="Terrain/WalkingBase.lua"/><Script file="Terrain.lua"/></Ui>')
+        self.write(f"{library}/Terrain_Standard.xml", loader)
+        validate(self.root)
+        for module, error in (("RetailBaseData", "terrain adapter"), ("WalkingBase", "shared walking engine")):
+            self.write(f"{library}/Terrain_Standard.xml", loader.replace(f'<Script file="Terrain/{module}.lua"/>', ''))
+            with self.assertRaisesRegex(AssertionError, error):
+                validate(self.root)
+        self.write(f"{library}/Terrain_Standard.xml", '<Ui><Include file="Terrain/Runtime.xml"/></Ui>')
+        with self.assertRaisesRegex(AssertionError, "Retail must load its terrain provider"):
+            validate(self.root)
 
     def test_rejects_retired_terrain_and_companions(self):
         library = self.terrain_manifests()

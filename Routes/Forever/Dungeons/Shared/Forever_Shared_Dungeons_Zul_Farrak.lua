@@ -14,8 +14,18 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Zul-Farrak"] = {
         min = 44,
     },
     mapID = 1446,
-    nextRoute = { { route = "Forever-Horde-The-Hinterlands", conditions = { Faction = "Horde" } } },
-    prefab = { [APR.PREFAB_TYPES.Dungeons] = { index = 24.5, conditions = { Faction = "Horde", MinLevel = 48, SkipForLvl = 53 } } },
+    nextRoute = {
+        { route = "Forever-Alliance-Dungeons-Tanaris", conditions = { Faction = "Alliance" } },
+        { route = "Forever-Horde-Dungeons-The-Hinterlands", conditions = { Faction = "Horde" } },
+    },
+    prefab = {
+        [APR.PREFAB_TYPES.Dungeons] = { index = 26.5, conditions = {
+            AnyOf = {
+                { Faction = "Alliance", MinLevel = 48, SkipForLvl = 53 },
+                { Faction = "Horde", MinLevel = 48, SkipForLvl = 53 },
+            },
+        } },
+    },
     steps = {
         {
             PickUp = { 2768 },
@@ -27,6 +37,12 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Zul-Farrak"] = {
             MinLevel = 40,
             Zone = 1446,
             _index = 1,
+        },
+        {
+            BankWithdraw = { items = { 9240 } },
+            NoArrow = true,
+            ItemCount = { itemID = 9240, count = 1, includeBank = true },
+            Not = { ItemCount = { itemID = 9240, count = 1, includeBank = false } },
         },
         {
             PickUp = { 2770 },
@@ -166,9 +182,15 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Zul-Farrak"] = {
             _index = 14,
         },
         {
-            Qpart = { [3520] = { 1, 2 } },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 43.07, 36.94),
+            Qpart = { [3520] = { 1 } },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 57.65, 59.38),
+            Range = 30,
             Button = { ["3520-1"] = 10699 },
+            RaidIcon = {
+                { npcID = 5307, questID = 3520, objectiveIndex = 1 },
+                { npcID = 5308, questID = 3520, objectiveIndex = 1 },
+                { npcID = 8612, questID = 3520, objectiveIndex = 1 },
+            },
             IsQuestOnQuest = 3520,
             Zone = 1444,
             _index = 15,
@@ -458,6 +480,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Zul-Farrak"] = {
                 name = "Gahz'rilla",
                 npcID = 7273,
             },
+            Note = { "NOT_WANT_CANNOT_SKIP_STEP" },
             NoArrow = true,
             Dungeon = "INSTANCE_209",
             InstanceQuest = true,
@@ -539,6 +562,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Zul-Farrak"] = {
         },
         {
             Qpart = { [2770] = { 1 } },
+            Note = { "NOT_WANT_CANNOT_SKIP_STEP" },
             NoArrow = true,
             Dungeon = "INSTANCE_209",
             InstanceQuest = true,
@@ -648,6 +672,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Zul-Farrak"] = {
                 questID = 2770,
             } },
             IsQuestOnQuest = 2770,
+            IsQuestReadyForTurnIn = 2770,
             Zone = 1441,
             _index = 61,
         },
@@ -942,6 +967,14 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Zul-Farrak"] = {
             _index = 87,
         },
         {
+            PickUp = { 96609 },
+            Coord = { x = 265, y = 274.4 },
+            RaidIcon = { { npcID = 29049, questID = 96609 } },
+            Faction = "Alliance",
+            MinLevel = 44,
+            Zone = 1416,
+        },
+        {
             Done = { 96775 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1412, 32.5, 20.66),
             RaidIcon = { {
@@ -953,6 +986,16 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Zul-Farrak"] = {
             MinLevel = 42,
             Zone = 1412,
             _index = 88,
+        },
+        {
+            PickUp = { 98477 },
+            Coord = { x = 419.8, y = -661.9 },
+            RaidIcon = { { npcID = 272633, questID = 98477 } },
+            Faction = "Horde",
+            IsQuestNotOnQuest = 98477,
+            IsQuestUncompleted = 98477,
+            MinLevel = 48,
+            Zone = 1412,
         },
         {
             RouteCompleted = true,

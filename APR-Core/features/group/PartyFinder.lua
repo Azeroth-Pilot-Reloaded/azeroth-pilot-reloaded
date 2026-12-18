@@ -604,6 +604,7 @@ function Finder:Send(kind, data, channel, target, control, guard, ttl)
     if channel == "WHISPER" then
         return self:SendDirect(kind, wire, target, guard, ttl)
     end
+    if not APR:CanSendAddonMessage(channel) then return false end
     local transport = self:GetSearchTransport()
     for _, candidate in pairs({ global = APR.CommunicationChannel, zone = self.zoneChannel }) do
         if target and candidate:GetChannelID() == target then

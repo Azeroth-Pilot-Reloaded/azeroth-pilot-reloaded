@@ -9,31 +9,62 @@ local APRPCall = APRInstrumentation and APRInstrumentation.PCall or pcall
 local _G = _G
 local L = LibStub("AceLocale-3.0"):GetLocale("APR")
 
---- Client family, independent of expansion names used by route categories.
-function APR:GetGameVersion()
+-- Retail and Forever share the Mainline family. The type stays fixed until reload.
+if type(GetGameType) == "function" then
+    local ok, gameType = --[[APR_DIAG]]APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](GetGameType)
+    if ok and not (issecretvalue and issecretvalue(gameType)) and type(gameType) == "string" and gameType ~= "" then
+        APR.nativeGameType = gameType:lower()
+    end
+end
+
+--- Navigation supplies its profile names before the shared enums have loaded.
+function APR:GetGameVersion(versions)
+    versions = versions or self.GAME_VERSIONS
+    local gameType = self.nativeGameType
+    if gameType == "forever" or gameType == "camelot" then return versions.Forever end
+    if gameType == "standard" then return versions.Retail end
+
+    -- Older clients and other game modes still use the interface number.
     local interfaceVersion = tonumber(self.interfaceVersion)
-        or (GetBuildInfo and tonumber((select(4, GetBuildInfo()))))
-        or 0
+    if not interfaceVersion and type(GetBuildInfo) == "function" then
+        local ok, _, _, _, interface = --[[APR_DIAG]]APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](GetBuildInfo)
+        if ok and not (issecretvalue and issecretvalue(interface)) then interfaceVersion = tonumber(interface) end
+    end
+    interfaceVersion = interfaceVersion or 0
     if interfaceVersion >= 16000 and interfaceVersion < 17000 then
-        return APR.GAME_VERSIONS.Forever
+        return versions.Forever
     end
     if interfaceVersion >= 100000 then
-        return APR.GAME_VERSIONS.Retail
+        return versions.Retail
     end
-    return APR.GAME_VERSIONS.Classic
-end--[[APR_DIAG]]
-APR.GetGameVersion = APRTrace("APR-Core/utils/PlayerUtils.lua:13:APR:GetGameVersion#1", APR.GetGameVersion)--[[/APR_DIAG]]
+    return versions.Classic
+end--[[APR_DIAG]]; APR.GetGameVersion = APRTrace("APR-Core/utils/PlayerUtils.lua:21:APR:GetGameVersion#1", APR.GetGameVersion)--[[/APR_DIAG]]
 
 function APR:IsPetBattleActive()
     return C_PetBattles and C_PetBattles.IsInBattle and C_PetBattles.IsInBattle() or false
-end--[[APR_DIAG]]
-APR.IsPetBattleActive = APRTrace("APR-Core/utils/PlayerUtils.lua:25:APR:IsPetBattleActive#2", APR.IsPetBattleActive)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.IsPetBattleActive = APRTrace("APR-Core/utils/PlayerUtils.lua:43:APR:IsPetBattleActive#2", APR.IsPetBattleActive)--[[/APR_DIAG]]
 
 function APR:IsHardcoreCharacter()
     return C_GameRules and C_GameRules.IsHardcoreActive and C_GameRules.IsHardcoreActive() or false
-end--[[APR_DIAG]]
-APR.IsHardcoreCharacter =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:29:APR:IsHardcoreCharacter#3", APR.IsHardcoreCharacter)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.IsHardcoreCharacter = APRTrace("APR-Core/utils/PlayerUtils.lua:47:APR:IsHardcoreCharacter#3", APR.IsHardcoreCharacter)--[[/APR_DIAG]]
+
+--- Self-Found is a character choice. A missing status is distinct from opting out.
+---@return boolean|nil
+function APR:IsSelfFoundCharacter()
+    if not C_PlayerInfo then return nil end
+    if C_PlayerInfo.IsUnitSelfFound then
+        local active = C_PlayerInfo.IsUnitSelfFound("player")
+        if self.CanAccessValue and not self:CanAccessValue(active) then return nil end
+        if type(active) == "boolean" then return active end
+    end
+    -- Forever 1.60.1 only exposes the player's own status.
+    if C_PlayerInfo.IsSelfFoundActive then
+        local active = C_PlayerInfo.IsSelfFoundActive()
+        if self.CanAccessValue and not self:CanAccessValue(active) then return nil end
+        if type(active) == "boolean" then return active end
+    end
+    return nil
+end--[[APR_DIAG]]; APR.IsSelfFoundCharacter = APRTrace("APR-Core/utils/PlayerUtils.lua:53:APR:IsSelfFoundCharacter#4", APR.IsSelfFoundCharacter)--[[/APR_DIAG]]
 
 --- Keep one random available inn hearthstone for the current authored step.
 function APR:GetHearthstoneItemID()
@@ -74,17 +105,13 @@ function APR:GetHearthstoneItemID()
 
     local action = LibStub("LibAPRNavigation-1.0"):GetTravelAction("retail", "UseHS")
     return action and action.data
-end--[[APR_DIAG]]
-APR.GetHearthstoneItemID =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:34:APR:GetHearthstoneItemID#4", APR.GetHearthstoneItemID)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetHearthstoneItemID = APRTrace("APR-Core/utils/PlayerUtils.lua:70:APR:GetHearthstoneItemID#5", APR.GetHearthstoneItemID)--[[/APR_DIAG]]
 
 function APR:GetRouteTravelAction(key)
     local data = self.NavigationData
     if data and data.GetTravelAction then return data:GetTravelAction(key) end
     return LibStub("LibAPRNavigation-1.0"):GetTravelAction("retail", key)
-end--[[APR_DIAG]]
-APR.GetRouteTravelAction =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:60:APR:GetRouteTravelAction#5", APR.GetRouteTravelAction)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetRouteTravelAction = APRTrace("APR-Core/utils/PlayerUtils.lua:110:APR:GetRouteTravelAction#6", APR.GetRouteTravelAction)--[[/APR_DIAG]]
 
 function APR:IsTravelActionSpell(key, spellID)
     local data = self.NavigationData
@@ -98,14 +125,11 @@ function APR:IsTravelActionSpell(key, spellID)
             and selected.id
         or nil
     return data:IsTravelActionSpell(key, spellID, itemID)
-end--[[APR_DIAG]]
-APR.IsTravelActionSpell =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:66:APR:IsTravelActionSpell#6", APR.IsTravelActionSpell)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.IsTravelActionSpell = APRTrace("APR-Core/utils/PlayerUtils.lua:116:APR:IsTravelActionSpell#7", APR.IsTravelActionSpell)--[[/APR_DIAG]]
 
 function APR:IsHearthstoneSpell(spellID)
     return self:IsTravelActionSpell("UseHS", spellID)
-end--[[APR_DIAG]]
-APR.IsHearthstoneSpell = APRTrace("APR-Core/utils/PlayerUtils.lua:76:APR:IsHearthstoneSpell#7", APR.IsHearthstoneSpell)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.IsHearthstoneSpell = APRTrace("APR-Core/utils/PlayerUtils.lua:130:APR:IsHearthstoneSpell#8", APR.IsHearthstoneSpell)--[[/APR_DIAG]]
 
 --- Numeric comparisons shared by resource and equipment route filters.
 function APR:CompareRouteNumber(actual, operator, expected)
@@ -118,8 +142,7 @@ function APR:CompareRouteNumber(actual, operator, expected)
     if operator == "==" then return actual == expected end
     if operator == "~=" then return actual ~= expected end
     return false
-end--[[APR_DIAG]]
-APR.CompareRouteNumber = APRTrace("APR-Core/utils/PlayerUtils.lua:81:APR:CompareRouteNumber#8", APR.CompareRouteNumber)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.CompareRouteNumber = APRTrace("APR-Core/utils/PlayerUtils.lua:135:APR:CompareRouteNumber#9", APR.CompareRouteNumber)--[[/APR_DIAG]]
 
 function APR:MeetsItemCount(requirement)
     local getCount = C_Item and C_Item.GetItemCount or GetItemCount
@@ -142,8 +165,7 @@ function APR:MeetsItemCount(requirement)
         total = total + count
     end
     return self:CompareRouteNumber(total, requirement.operator or ">=", requirement.count)
-end--[[APR_DIAG]]
-APR.MeetsItemCount = APRTrace("APR-Core/utils/PlayerUtils.lua:93:APR:MeetsItemCount#9", APR.MeetsItemCount)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.MeetsItemCount = APRTrace("APR-Core/utils/PlayerUtils.lua:147:APR:MeetsItemCount#10", APR.MeetsItemCount)--[[/APR_DIAG]]
 
 --- Equipment lists are conjunctions; a single requirement remains supported.
 function APR:MeetsEquippedItem(requirement)
@@ -158,8 +180,7 @@ function APR:MeetsEquippedItem(requirement)
     local matches = requirement.itemID and id == requirement.itemID or not requirement.itemID and id ~= nil
     if requirement.invert then matches = not matches end
     return matches
-end--[[APR_DIAG]]
-APR.MeetsEquippedItem = APRTrace("APR-Core/utils/PlayerUtils.lua:110:APR:MeetsEquippedItem#10", APR.MeetsEquippedItem)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.MeetsEquippedItem = APRTrace("APR-Core/utils/PlayerUtils.lua:171:APR:MeetsEquippedItem#11", APR.MeetsEquippedItem)--[[/APR_DIAG]]
 
 function APR:MeetsEquippedItemStat(requirement)
     if requirement[1] then
@@ -192,9 +213,7 @@ function APR:MeetsEquippedItemStat(requirement)
         value = math.floor(value * scale + 0.5) / scale
     end
     return self:CompareRouteNumber(value, requirement.operator or "==", requirement.value)
-end--[[APR_DIAG]]
-APR.MeetsEquippedItemStat =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:124:APR:MeetsEquippedItemStat#11", APR.MeetsEquippedItemStat)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.MeetsEquippedItemStat = APRTrace("APR-Core/utils/PlayerUtils.lua:185:APR:MeetsEquippedItemStat#12", APR.MeetsEquippedItemStat)--[[/APR_DIAG]]
 
 function APR:GetPlayerMaxLevel()
     if GetMaxLevelForPlayerExpansion then
@@ -204,8 +223,7 @@ function APR:GetPlayerMaxLevel()
         return GetMaxPlayerLevel()
     end
     return self:GetGameVersion() == APR.GAME_VERSIONS.Retail and 90 or 60
-end--[[APR_DIAG]]
-APR.GetPlayerMaxLevel = APRTrace("APR-Core/utils/PlayerUtils.lua:157:APR:GetPlayerMaxLevel#12", APR.GetPlayerMaxLevel)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetPlayerMaxLevel = APRTrace("APR-Core/utils/PlayerUtils.lua:218:APR:GetPlayerMaxLevel#13", APR.GetPlayerMaxLevel)--[[/APR_DIAG]]
 
 -- Spell data may not be cached yet. Leave the display fallback to the caller.
 function APR:GetSpellName(spellID)
@@ -214,8 +232,7 @@ function APR:GetSpellName(spellID)
         return info and info.name
     end
     return _G.GetSpellInfo and _G.GetSpellInfo(spellID)
-end--[[APR_DIAG]]
-APR.GetSpellName = APRTrace("APR-Core/utils/PlayerUtils.lua:168:APR:GetSpellName#13", APR.GetSpellName)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetSpellName = APRTrace("APR-Core/utils/PlayerUtils.lua:229:APR:GetSpellName#14", APR.GetSpellName)--[[/APR_DIAG]]
 
 --- Check if a spell is known by the player or pet (supports both classic and retail APIs).
 -- We keep the dual API call path so the add-on works on multiple client versions without crashing.
@@ -225,8 +242,7 @@ function APR:IsSpellKnown(spellID)
         return C_SpellBook.IsSpellKnown(spellID) or C_SpellBook.IsSpellKnown(spellID, petAbilities)
     end
     return _G.IsSpellKnown and (_G.IsSpellKnown(spellID) or _G.IsSpellKnown(spellID, true))
-end--[[APR_DIAG]]
-APR.IsSpellKnown = APRTrace("APR-Core/utils/PlayerUtils.lua:178:APR:IsSpellKnown#14", APR.IsSpellKnown)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.IsSpellKnown = APRTrace("APR-Core/utils/PlayerUtils.lua:239:APR:IsSpellKnown#15", APR.IsSpellKnown)--[[/APR_DIAG]]
 
 --- Check a spell or a list of alternative spells using the existing spellbook wrapper.
 function APR:IsAnySpellKnown(spellIDs)
@@ -239,21 +255,18 @@ function APR:IsAnySpellKnown(spellIDs)
         end
     end
     return false
-end--[[APR_DIAG]]
-APR.IsAnySpellKnown = APRTrace("APR-Core/utils/PlayerUtils.lua:187:APR:IsAnySpellKnown#15", APR.IsAnySpellKnown)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.IsAnySpellKnown = APRTrace("APR-Core/utils/PlayerUtils.lua:248:APR:IsAnySpellKnown#16", APR.IsAnySpellKnown)--[[/APR_DIAG]]
 
 --- Checks if the Player have flying rank 1, 2 or 3.
 function APR:CheckFlySkill()
     return APR:IsSpellKnown(34090) or APR:IsSpellKnown(34091) or APR:IsSpellKnown(90265)
-end--[[APR_DIAG]]
-APR.CheckFlySkill = APRTrace("APR-Core/utils/PlayerUtils.lua:200:APR:CheckFlySkill#16", APR.CheckFlySkill)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.CheckFlySkill = APRTrace("APR-Core/utils/PlayerUtils.lua:261:APR:CheckFlySkill#17", APR.CheckFlySkill)--[[/APR_DIAG]]
 
 --- Detect Remix-specific characters based on the dedicated aura.
 -- This stays separated from general aura logic because it is strictly tied to the Remix event.
 function APR:IsRemixCharacter()
     return self:HasAura(1232454) or self:HasAura(1213439)
-end--[[APR_DIAG]]
-APR.IsRemixCharacter = APRTrace("APR-Core/utils/PlayerUtils.lua:206:APR:IsRemixCharacter#17", APR.IsRemixCharacter)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.IsRemixCharacter = APRTrace("APR-Core/utils/PlayerUtils.lua:267:APR:IsRemixCharacter#18", APR.IsRemixCharacter)--[[/APR_DIAG]]
 
 --- Check whether the player has completed a given achievement.
 -- This stays here because it is purely about player state rather than quest steps.
@@ -261,27 +274,23 @@ function APR:HasAchievement(achievementID)
     if not _G.GetAchievementInfo then return false end
     local _, _, _, completed = _G.GetAchievementInfo(achievementID)
     return completed
-end--[[APR_DIAG]]
-APR.HasAchievement = APRTrace("APR-Core/utils/PlayerUtils.lua:212:APR:HasAchievement#18", APR.HasAchievement)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.HasAchievement = APRTrace("APR-Core/utils/PlayerUtils.lua:273:APR:HasAchievement#19", APR.HasAchievement)--[[/APR_DIAG]]
 
 --- Lightweight aura presence check for the player.
 function APR:HasAura(spellID)
     if not C_UnitAuras or not C_UnitAuras.GetPlayerAuraBySpellID then return false end
     local aura = C_UnitAuras.GetPlayerAuraBySpellID(spellID)
     return (not self.CanAccessValue or self:CanAccessValue(aura)) and aura ~= nil
-end--[[APR_DIAG]]
-APR.HasAura = APRTrace("APR-Core/utils/PlayerUtils.lua:219:APR:HasAura#19", APR.HasAura)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.HasAura = APRTrace("APR-Core/utils/PlayerUtils.lua:280:APR:HasAura#20", APR.HasAura)--[[/APR_DIAG]]
 
 local function SafeReputationAPICall(api, factionID)
     if type(api) ~= "function" then
         return nil
     end
 
-    local success, result = --[[APR_DIAG]]
-        APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](api, factionID)
+    local success, result = --[[APR_DIAG]]APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](api, factionID)
     return success and result or nil
-end--[[APR_DIAG]]
-SafeReputationAPICall = APRTrace("APR-Core/utils/PlayerUtils.lua:225:SafeReputationAPICall#20", SafeReputationAPICall)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; SafeReputationAPICall = APRTrace("APR-Core/utils/PlayerUtils.lua:286:SafeReputationAPICall#21", SafeReputationAPICall)--[[/APR_DIAG]]
 
 local function NormalizeReputationType(reputationType)
     if type(reputationType) ~= "string" then
@@ -300,16 +309,13 @@ local function NormalizeReputationType(reputationType)
     end
 
     return nil
-end--[[APR_DIAG]]
-NormalizeReputationType =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:234:NormalizeReputationType#21", NormalizeReputationType)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; NormalizeReputationType = APRTrace("APR-Core/utils/PlayerUtils.lua:295:NormalizeReputationType#22", NormalizeReputationType)--[[/APR_DIAG]]
 
 local function GetStandardReputationProgress(factionID, targetLevel)
     local getFactionData = C_Reputation and C_Reputation.GetFactionDataByID
     local factionData = SafeReputationAPICall(getFactionData, factionID)
     if not factionData and GetFactionInfoByID then
-        local ok, name, _, reaction, minimum, maximum, standing = --[[APR_DIAG]]
-            APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](GetFactionInfoByID, factionID)
+        local ok, name, _, reaction, minimum, maximum, standing = --[[APR_DIAG]]APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](GetFactionInfoByID, factionID)
         if ok and name then
             factionData = {
                 name = name,
@@ -334,9 +340,7 @@ local function GetStandardReputationProgress(factionID, targetLevel)
         minimumValue = tonumber(factionData.currentReactionThreshold),
         maximumValue = tonumber(factionData.nextReactionThreshold),
     }
-end--[[APR_DIAG]]
-GetStandardReputationProgress =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:253:GetStandardReputationProgress#22", GetStandardReputationProgress)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; GetStandardReputationProgress = APRTrace("APR-Core/utils/PlayerUtils.lua:314:GetStandardReputationProgress#23", GetStandardReputationProgress)--[[/APR_DIAG]]
 
 local function GetRenownReputationProgress(factionID, targetLevel)
     local getMajorFactionData = C_MajorFactions and C_MajorFactions.GetMajorFactionData
@@ -362,9 +366,7 @@ local function GetRenownReputationProgress(factionID, targetLevel)
         minimumValue = 0,
         maximumValue = tonumber(majorFactionData.renownLevelThreshold),
     }
-end--[[APR_DIAG]]
-GetRenownReputationProgress =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:284:GetRenownReputationProgress#23", GetRenownReputationProgress)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; GetRenownReputationProgress = APRTrace("APR-Core/utils/PlayerUtils.lua:345:GetRenownReputationProgress#24", GetRenownReputationProgress)--[[/APR_DIAG]]
 
 local function GetFriendshipReputationProgress(factionID, targetLevel)
     local getFriendshipReputation = C_GossipInfo and C_GossipInfo.GetFriendshipReputation
@@ -394,9 +396,7 @@ local function GetFriendshipReputationProgress(factionID, targetLevel)
         minimumValue = tonumber(friendshipData.reactionThreshold),
         maximumValue = tonumber(friendshipData.nextThreshold),
     }
-end--[[APR_DIAG]]
-GetFriendshipReputationProgress =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:310:GetFriendshipReputationProgress#24", GetFriendshipReputationProgress)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; GetFriendshipReputationProgress = APRTrace("APR-Core/utils/PlayerUtils.lua:371:GetFriendshipReputationProgress#25", GetFriendshipReputationProgress)--[[/APR_DIAG]]
 
 --- Resolve a route reputation requirement into a common progress model.
 -- If type is omitted, major factions and friendship reputations are detected before standard standings.
@@ -453,9 +453,7 @@ function APR:GetReputationRequirement(requirement)
     },
         factionID,
         targetLevel
-end--[[APR_DIAG]]
-APR.GetReputationRequirement =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:346:APR:GetReputationRequirement#25", APR.GetReputationRequirement)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetReputationRequirement = APRTrace("APR-Core/utils/PlayerUtils.lua:407:APR:GetReputationRequirement#26", APR.GetReputationRequirement)--[[/APR_DIAG]]
 
 --- Return true once the requested standard standing, renown level, or friendship rank is reached.
 ---@param requirement table|nil expects factionID, level, and optionally type
@@ -464,9 +462,7 @@ function APR:IsReputationLevelReached(requirement)
     local progress, _, targetLevel = self:GetReputationRequirement(requirement)
     local currentLevel = progress and tonumber(progress.currentLevel) or nil
     return currentLevel ~= nil and targetLevel ~= nil and currentLevel >= targetLevel
-end--[[APR_DIAG]]
-APR.IsReputationLevelReached =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:396:APR:IsReputationLevelReached#26", APR.IsReputationLevelReached)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.IsReputationLevelReached = APRTrace("APR-Core/utils/PlayerUtils.lua:461:APR:IsReputationLevelReached#27", APR.IsReputationLevelReached)--[[/APR_DIAG]]
 
 --- Return the localized Blizzard label for a reputation standing.
 ---@param level number|string|nil
@@ -479,9 +475,7 @@ function APR:GetReputationStandingLabel(level)
 
     local standingLabel = GetText and GetText("FACTION_STANDING_LABEL" .. standingID, UnitSex("player")) or nil
     return standingLabel or tostring(standingID)
-end--[[APR_DIAG]]
-APR.GetReputationStandingLabel =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:405:APR:GetReputationStandingLabel#27", APR.GetReputationStandingLabel)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetReputationStandingLabel = APRTrace("APR-Core/utils/PlayerUtils.lua:470:APR:GetReputationStandingLabel#28", APR.GetReputationStandingLabel)--[[/APR_DIAG]]
 
 --- Return the display label for a target level in any supported reputation system.
 ---@param progress table|nil
@@ -497,9 +491,7 @@ function APR:GetReputationLevelLabel(progress, targetLevel)
     end
 
     return self:GetReputationStandingLabel(targetLevel)
-end--[[APR_DIAG]]
-APR.GetReputationLevelLabel =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:419:APR:GetReputationLevelLabel#28", APR.GetReputationLevelLabel)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetReputationLevelLabel = APRTrace("APR-Core/utils/PlayerUtils.lua:484:APR:GetReputationLevelLabel#29", APR.GetReputationLevelLabel)--[[/APR_DIAG]]
 
 --- Build the localized display text shared by the current-step and route-list UIs.
 ---@param requirement table|nil expects factionID, level, and optionally type
@@ -512,9 +504,7 @@ function APR:GetReputationStepText(requirement)
     local targetLabel = self:GetReputationLevelLabel(progress, targetLevel)
 
     return string.format("%s: %s - %s", reputationLabel, factionName, targetLabel)
-end--[[APR_DIAG]]
-APR.GetReputationStepText =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:434:APR:GetReputationStepText#29", APR.GetReputationStepText)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetReputationStepText = APRTrace("APR-Core/utils/PlayerUtils.lua:499:APR:GetReputationStepText#30", APR.GetReputationStepText)--[[/APR_DIAG]]
 
 --- Progress within the current standing/rank, using the same data as step completion.
 --- Unknown or capped ranges have no measurable bar; do not invent a zero total.
@@ -528,9 +518,7 @@ function APR:GetReputationBarProgress(requirement)
     local current = math.max(0, math.min(progress.currentValue - progress.minimumValue, total))
     local label = progress.currentLabel or self:GetReputationLevelLabel(progress, progress.currentLevel)
     return current, total, string.format("%s: %d / %d (%d%%)", label, current, total, math.floor(current / total * 100))
-end--[[APR_DIAG]]
-APR.GetReputationBarProgress =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:447:APR:GetReputationBarProgress#30", APR.GetReputationBarProgress)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetReputationBarProgress = APRTrace("APR-Core/utils/PlayerUtils.lua:511:APR:GetReputationBarProgress#31", APR.GetReputationBarProgress)--[[/APR_DIAG]]
 
 -- This is an instruction label, not an inventory action. ItemInfoInstant's
 -- fourth result is an equipment token, never the localized item name.
@@ -546,19 +534,17 @@ function APR:UseGlider()
     if APRData then APRData.GliderName = nil end
     local getInfo = C_Item and C_Item.GetItemInfo or GetItemInfo
     if getInfo then
-        local ok, name = --[[APR_DIAG]]
-            APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](getInfo, 109076)
+        local ok, name = --[[APR_DIAG]]APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](getInfo, 109076)
         if ok and type(name) == "string" and name ~= "" and not name:match("^INVTYPE_") then
             if APRData then APRData.GliderName = name end
             return name
         end
     end
     return L["GOBLIN_GLIDER"]
-end--[[APR_DIAG]]
-APR.UseGlider = APRTrace("APR-Core/utils/PlayerUtils.lua:461:APR:UseGlider#31", APR.UseGlider)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.UseGlider = APRTrace("APR-Core/utils/PlayerUtils.lua:525:APR:UseGlider#32", APR.UseGlider)--[[/APR_DIAG]]
 
 local function GetOwnedItemLocation(itemID)
-    if not itemID or not ItemLocation or not C_Item or not C_Item.GetItemID then
+    if not itemID or not ItemLocation or not C_Item or not C_Item.GetItemID or not C_Item.DoesItemExist then
         return nil
     end
 
@@ -567,8 +553,7 @@ local function GetOwnedItemLocation(itemID)
             and itemLocation:IsValid()
             and C_Item.DoesItemExist(itemLocation)
             and C_Item.GetItemID(itemLocation) == itemID
-    end--[[APR_DIAG]]
-    matches = APRTrace("APR-Core/utils/PlayerUtils.lua:487:matches#33", matches)--[[/APR_DIAG]]
+    end--[[APR_DIAG]]; matches = APRTrace("APR-Core/utils/PlayerUtils.lua:551:matches#34", matches)--[[/APR_DIAG]]
 
     local firstEquippedSlot = _G.INVSLOT_FIRST_EQUIPPED or 1
     local lastEquippedSlot = _G.INVSLOT_LAST_EQUIPPED or 19
@@ -586,7 +571,7 @@ local function GetOwnedItemLocation(itemID)
     local firstBag = Enum and Enum.BagIndex and Enum.BagIndex.Backpack or 0
     local lastBag = Enum and Enum.BagIndex and Enum.BagIndex.ReagentBag or 4
     for bag = firstBag, lastBag do
-        for slot = 1, C_Container.GetContainerNumSlots(bag) do
+        for slot = 1, C_Container.GetContainerNumSlots(bag) or 0 do
             local itemLocation = ItemLocation:CreateFromBagAndSlot(bag, slot)
             if matches(itemLocation) then
                 return itemLocation
@@ -595,8 +580,21 @@ local function GetOwnedItemLocation(itemID)
     end
 
     return nil
-end--[[APR_DIAG]]
-GetOwnedItemLocation = APRTrace("APR-Core/utils/PlayerUtils.lua:482:GetOwnedItemLocation#32", GetOwnedItemLocation)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; GetOwnedItemLocation = APRTrace("APR-Core/utils/PlayerUtils.lua:546:GetOwnedItemLocation#33", GetOwnedItemLocation)--[[/APR_DIAG]]
+
+local function GetItemTargetSpellID(self)
+    -- A targeting spell need not be held on the cursor. Never retry a restricted ID.
+    if C_Spell.GetTargetSpellID then
+        local id = C_Spell.GetTargetSpellID()
+        if self.CanAccessValue and not self:CanAccessValue(id) then return nil end
+        if type(id) == "number" and id > 0 then return id end
+    end
+    -- Retail 12.1.0 and 12.1.5 only expose the fourth cursor result.
+    if not GetCursorInfo then return nil end
+    local kind, _, _, id = GetCursorInfo()
+    if self.CanAccessValue and (not self:CanAccessValue(kind) or not self:CanAccessValue(id)) then return nil end
+    if kind == "spell" and type(id) == "number" and id > 0 then return id end
+end--[[APR_DIAG]]; GetItemTargetSpellID = APRTrace("APR-Core/utils/PlayerUtils.lua:585:GetItemTargetSpellID#35", GetItemTargetSpellID)--[[/APR_DIAG]]
 
 --- Return the 12.1 item-targeting context for an owned route item, when a spell is targeting an item.
 --- Older clients simply return nil and retain the pre-12.1 tooltip.
@@ -608,10 +606,11 @@ function APR:GetTargetSpellItemContext(itemID)
         or type(C_Spell.TargetSpellChecksItemCondition) ~= "function"
         or not C_Item
         or type(C_Item.DoesItemMatchSpellItemCondition) ~= "function"
-        or not C_Spell.TargetSpellChecksItemCondition()
     then
         return nil
     end
+    local targeting = C_Spell.TargetSpellChecksItemCondition()
+    if (self.CanAccessValue and not self:CanAccessValue(targeting)) or not targeting then return nil end
 
     local itemLocation = GetOwnedItemLocation(tonumber(itemID))
     if not itemLocation then
@@ -619,21 +618,80 @@ function APR:GetTargetSpellItemContext(itemID)
     end
 
     local matches = C_Item.DoesItemMatchSpellItemCondition(itemLocation)
-    local cursorType, _, _, targetSpellID = GetCursorInfo()
+    if (self.CanAccessValue and not self:CanAccessValue(matches)) or type(matches) ~= "boolean" then return nil end
+    local targetSpellID = GetItemTargetSpellID(self)
     local description
-    if cursorType == "spell" and targetSpellID and type(C_Spell.GetSpellDescriptionForItemLocation) == "function" then
+    if targetSpellID and type(C_Spell.GetSpellDescriptionForItemLocation) == "function" then
         description = C_Spell.GetSpellDescriptionForItemLocation(targetSpellID, itemLocation)
+        if (self.CanAccessValue and not self:CanAccessValue(description)) or type(description) ~= "string" then
+            description = nil
+        end
     end
 
     return {
         description = description,
         itemLocation = itemLocation,
-        matches = matches == true,
+        matches = matches,
         spellID = targetSpellID,
     }
-end--[[APR_DIAG]]
-APR.GetTargetSpellItemContext =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:523:APR:GetTargetSpellItemContext#34", APR.GetTargetSpellItemContext)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetTargetSpellItemContext = APRTrace("APR-Core/utils/PlayerUtils.lua:603:APR:GetTargetSpellItemContext#36", APR.GetTargetSpellItemContext)--[[/APR_DIAG]]
+
+-- The structured API exposes public flags even when the timing is restricted.
+-- Only return a numeric tuple when it is safe to draw or compare the timer.
+local function ItemCooldownState(self, start, duration, enabled, active, rate)
+    if self.CanAccessValue and (not self:CanAccessValue(enabled) or not self:CanAccessValue(active)) then
+        return "restricted"
+    end
+    -- An item on hold is temporarily unusable. Its cooldown has not started yet.
+    if enabled == false or enabled == 0 then return "unusable" end
+    local state
+    if active == true then state = "cooldown" end
+    if active == false and enabled == true then state = "ready" end
+    if self.CanAccessValue
+        and (not self:CanAccessValue(start) or not self:CanAccessValue(duration) or not self:CanAccessValue(rate))
+    then
+        return state or "restricted"
+    end
+    if start == nil and duration == nil and enabled == nil and active == nil then return nil end
+    if type(start) ~= "number" or type(duration) ~= "number"
+        or (enabled ~= true and enabled ~= 1) or (rate ~= nil and (type(rate) ~= "number" or rate <= 0))
+    then
+        return state or "pending_data"
+    end
+    if state == "cooldown" and (start <= 0 or duration <= 0) then return state end
+    if state == "ready" or start <= 0 or duration <= 0 then return "ready", 0, 0, 1 end
+    return "cooldown", start, duration, rate or 1
+end--[[APR_DIAG]]; ItemCooldownState = APRTrace("APR-Core/utils/PlayerUtils.lua:641:ItemCooldownState#37", ItemCooldownState)--[[/APR_DIAG]]
+
+function APR:GetRouteItemCooldown(itemID)
+    itemID = tonumber(itemID)
+    if not itemID then return "invalid" end
+    if C_Spell and C_Spell.GetItemCooldown then
+        local info = C_Spell.GetItemCooldown(itemID)
+        if self.CanAccessValue and not self:CanAccessValue(info) then return "restricted" end
+        if info ~= nil then
+            if type(info) ~= "table" or (self.CanAccessTable and not self:CanAccessTable(info)) then
+                return "restricted"
+            end
+            local state, start, duration, rate =
+                ItemCooldownState(self, info.startTime, info.duration, info.isEnabled, info.isActive, info.modRate)
+            return state or "pending_data", start, duration, rate
+        end
+    end
+
+    -- A missing result permits a legacy lookup. Never retry a restricted sample.
+    local state, start, duration, rate
+    if C_Item and C_Item.GetItemCooldown then
+        state, start, duration, rate = ItemCooldownState(self, C_Item.GetItemCooldown(itemID))
+    end
+    if not state and C_Container and C_Container.GetItemCooldown then
+        state, start, duration, rate = ItemCooldownState(self, C_Container.GetItemCooldown(itemID))
+    end
+    if not state and GetItemCooldown then
+        state, start, duration, rate = ItemCooldownState(self, GetItemCooldown(itemID))
+    end
+    return state or "pending_data", start, duration, rate
+end--[[APR_DIAG]]; APR.GetRouteItemCooldown = APRTrace("APR-Core/utils/PlayerUtils.lua:666:APR:GetRouteItemCooldown#38", APR.GetRouteItemCooldown)--[[/APR_DIAG]]
 
 --- Evaluate a route action using non-secret booleans whenever cooldown restrictions are active.
 ---@param actionType string
@@ -759,39 +817,13 @@ function APR:GetRouteActionUsability(actionType, actionID, ignoreCooldown, ignor
             return true
         end
 
-        local startTime, duration, enabled
-        if C_Item and C_Item.GetItemCooldown then
-            startTime, duration, enabled = C_Item.GetItemCooldown(actionID)
-        elseif C_Container and C_Container.GetItemCooldown then
-            startTime, duration, enabled = C_Container.GetItemCooldown(actionID)
-        elseif GetItemCooldown then
-            startTime, duration, enabled = GetItemCooldown(actionID)
-        end
-
-        -- A restricted cooldown is unknown, not permission to spend the item.
-        if
-            self.CanAccessValue
-            and (
-                not self:CanAccessValue(startTime)
-                or not self:CanAccessValue(duration)
-                or not self:CanAccessValue(enabled)
-            )
-        then
-            return false, "restricted"
-        end
-        local cooldownEnabled = enabled == true or enabled == 1
-        local isActive = cooldownEnabled
-            and type(startTime) == "number"
-            and startTime > 0
-            and type(duration) == "number"
-            and duration > 0
-        return not isActive, isActive and "cooldown" or nil
+        local state = self:GetRouteItemCooldown(actionID)
+        if state == "ready" then return true end
+        return false, state
     end
 
     return false, "invalid"
-end--[[APR_DIAG]]
-APR.GetRouteActionUsability =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:557:APR:GetRouteActionUsability#35", APR.GetRouteActionUsability)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetRouteActionUsability = APRTrace("APR-Core/utils/PlayerUtils.lua:703:APR:GetRouteActionUsability#39", APR.GetRouteActionUsability)--[[/APR_DIAG]]
 
 -- Timing may be secret on modern clients. Never format or compare it until
 -- accessibility is checked; the cooldown widget can still display that timing.
@@ -802,28 +834,29 @@ function APR:GetActionAvailabilityText(actionType, actionID, includeRemaining)
         if reason == "unknown" then return L["ACTION_SPELL_UNKNOWN"] end
         return self:GetRouteActionStatusText(reason)
     end
-    local start, duration, enabled, active, modRate
+    local start, duration, modRate
     if actionType == "spell" then
         local info = C_Spell and C_Spell.GetSpellCooldown and C_Spell.GetSpellCooldown(actionID)
         if not info then return nil end
-        start, duration, enabled, active, modRate =
-            info.startTime, info.duration, info.isEnabled, info.isActive, info.modRate
-    elseif actionType == "item" then
-        local getCooldown = C_Item and C_Item.GetItemCooldown or C_Container and C_Container.GetItemCooldown
-        if not getCooldown then return nil end
-        start, duration, enabled = getCooldown(actionID)
-    else
-        return nil
-    end
-    if self.CanAccessValue and (not self:CanAccessValue(enabled) or not self:CanAccessValue(active)) then return nil end
-    if enabled == false or enabled == 0 or active == false then return nil end
-    for _, value in pairs({ start, duration, modRate }) do
-        if self.CanAccessValue and not self:CanAccessValue(value) then
+        local enabled, active = info.isEnabled, info.isActive
+        if self.CanAccessValue and (not self:CanAccessValue(enabled) or not self:CanAccessValue(active)) then return nil end
+        if enabled == false or enabled == 0 or active == false then return nil end
+        start, duration, modRate = info.startTime, info.duration, info.modRate
+        if self.CanAccessValue
+            and (not self:CanAccessValue(start) or not self:CanAccessValue(duration) or not self:CanAccessValue(modRate))
+        then
             return active == true and L["ACTION_COOLDOWN"] or nil
         end
-    end
-    if type(start) ~= "number" or type(duration) ~= "number" then
-        return active and L["ACTION_COOLDOWN"] or nil
+        if type(start) ~= "number" or type(duration) ~= "number" then
+            return active and L["ACTION_COOLDOWN"] or nil
+        end
+    elseif actionType == "item" then
+        local state
+        state, start, duration, modRate = self:GetRouteItemCooldown(actionID)
+        if state ~= "cooldown" then return nil end
+        if not start then return L["ACTION_COOLDOWN"] end
+    else
+        return nil
     end
     -- Avoid adding/removing an instruction on every global cooldown.
     if start <= 0 or duration <= 1.5 then return nil end
@@ -832,9 +865,7 @@ function APR:GetActionAvailabilityText(actionType, actionID, includeRemaining)
     if not includeRemaining then return L["ACTION_COOLDOWN"] end
     remaining = math.ceil(remaining)
     return string.format(L["ACTION_AVAILABLE_IN"], string.format("%d:%02d", math.floor(remaining / 60), remaining % 60))
-end--[[APR_DIAG]]
-APR.GetActionAvailabilityText =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:687:APR:GetActionAvailabilityText#36", APR.GetActionAvailabilityText)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetActionAvailabilityText = APRTrace("APR-Core/utils/PlayerUtils.lua:830:APR:GetActionAvailabilityText#40", APR.GetActionAvailabilityText)--[[/APR_DIAG]]
 
 function APR:GetRouteActionStatusText(reason)
     local messages = {
@@ -846,6 +877,4 @@ function APR:GetRouteActionStatusText(reason)
         unusable = _G.SPELL_FAILED_NOT_HERE or _G.SPELL_FAILED_NOT_READY,
     }
     return messages[reason]
-end--[[APR_DIAG]]
-APR.GetRouteActionStatusText =
-    APRTrace("APR-Core/utils/PlayerUtils.lua:725:APR:GetRouteActionStatusText#37", APR.GetRouteActionStatusText)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; APR.GetRouteActionStatusText = APRTrace("APR-Core/utils/PlayerUtils.lua:870:APR:GetRouteActionStatusText#41", APR.GetRouteActionStatusText)--[[/APR_DIAG]]

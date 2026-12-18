@@ -232,7 +232,7 @@ function UI:RefreshListRow(row)
     if look.gameplay and row.SetBackdrop then row:SetBackdrop(nil) end
     local background = look.background
     if background:GetParent() ~= row:GetParent() then background:SetParent(row:GetParent()) end
-    background:SetFrameStrata(row:GetFrameStrata())
+    APR:CopyFrameStrata(background, row)
     background:SetFrameLevel(math.max(0, row:GetFrameLevel() - 1))
     local radius = APR:GetThemeStyle(scope) == "modern" and APR:GetThemeRadius(4, scope) or 4
     local accent = APR:GetThemeColor("accent", scope)
@@ -587,7 +587,7 @@ function UI:StylePopupChrome(popup, buttons)
     -- At level zero, a child background cannot be placed beneath the parent's text.
     popup:SetFrameLevel(math.max(10, popup:GetFrameLevel()))
     look.background:SetParent(popup:GetParent() or UIParent)
-    if popup.GetFrameStrata then look.background:SetFrameStrata(popup:GetFrameStrata()) end
+    APR:CopyFrameStrata(look.background, popup)
     look.background:SetFrameLevel(popup:GetFrameLevel() - 1)
     look.originalHeight = look.originalHeight or popup:GetHeight()
     local text = APR:GetPopupText(popup)
@@ -650,7 +650,7 @@ function UI:StylePopupChrome(popup, buttons)
             )
         end
         entry.background:SetParent(button:GetParent())
-        if button.GetFrameStrata then entry.background:SetFrameStrata(button:GetFrameStrata()) end
+        APR:CopyFrameStrata(entry.background, button)
         entry.background:SetFrameLevel(math.max(0, button:GetFrameLevel() - 1))
         if button:IsShown() then entry.originalHeight = entry.originalHeight or button:GetHeight() end
         if button:IsShown() and not native then
@@ -842,11 +842,11 @@ function UI:Tooltip(control, title, description)
                 and type(body) == "string"
                 and body ~= ""
             if not hasHeading and not hasBody then
-                if GameTooltip:GetOwner() == self then GameTooltip:Hide() end
+                APR:HideGameTooltip(self)
                 return
             end
 
-            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            if not APR:BeginGameTooltip(self, "ANCHOR_RIGHT") then return end
             if hasHeading then APR:SetTooltipText(GameTooltip, heading, "general", "accent") end
             if hasBody then APR:AddTooltipLine(GameTooltip, body, "general", "base", true) end
             GameTooltip:Show()
@@ -857,7 +857,7 @@ function UI:Tooltip(control, title, description)
         APRTrace(
             "APR-Core/ui/foundations/Widgets.lua:575:callback#59", --[[/APR_DIAG]]
             function(self)
-                if GameTooltip:GetOwner() == self then GameTooltip:Hide() end
+                APR:HideGameTooltip(self)
             end --[[APR_DIAG]]
         ) --[[/APR_DIAG]]
     )
@@ -948,6 +948,7 @@ end--[[APR_DIAG]]; UI.Scroll = APRTrace("APR-Core/ui/foundations/Widgets.lua:6:U
 function UI:CopyBox(parent)
     local scroll = self:Scroll(parent)
     local edit = CreateFrame("EditBox", nil, scroll)
+    if edit.SetReadOnly then edit:SetReadOnly(true) end
     edit:SetMultiLine(true)
     edit:EnableMouse(true)
     edit:SetAutoFocus(false)
@@ -1391,7 +1392,7 @@ function UI:Window(name, title, width, height, surface, logo)
         APRTrace("APR-Core/ui/foundations/Widgets.lua:921:callback#95", --[[/APR_DIAG]] function(self)
             self:StopMovingOrSizing()
             saveGeometry()
-            GameTooltip:Hide()
+            APR:HideGameTooltip()
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
     )
     UISpecialFrames = UISpecialFrames or {}

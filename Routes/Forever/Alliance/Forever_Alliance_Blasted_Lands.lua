@@ -10,7 +10,7 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
     mapID = 1419,
     conditions = { MinLevel = 48, Faction = "Alliance" },
     nextRoute = { "Forever-Alliance-Western-Plaguelands" },
-    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 30 }, [APR.PREFAB_TYPES.Speedrun] = { index = 30 } },
+    prefab = { [APR.PREFAB_TYPES.Leveling] = { index = 30 }, [APR.PREFAB_TYPES.Speedrun] = { index = 30, conditions = { MinLevel = 51 } } },
     parallelSteps = {
         {
             repeatable = true,
@@ -46,6 +46,7 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
     steps = {
         {
             Note = { "OPTIONAL_BUY_MISSING_QUEST_SUPPLIES_AUCTION_HOUSE", "FIVE_QUESTS_14_VULTURE_GIZZARDS_11_BASILISK", "KEEP_IMPERFECT_DRAENETHYST_FRAGMENTS_FLAWLESS_DRAENETHYST" },
+            SelfFoundNote = { "FIVE_QUESTS_14_VULTURE_GIZZARDS_11_BASILISK", "KEEP_IMPERFECT_DRAENETHYST_FRAGMENTS_FLAWLESS_DRAENETHYST" },
             Coord = { x = 660.28, y = -8814.55 },
             OnlyInZones = { 1453 },
             SkipForLvl = 52,
@@ -692,22 +693,7 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
             Zone = 1419,
             _index = 57,
         },
-        {
-            PickUp = { 2521 },
-            Coord = { x = -2976.93, y = -11362.54 },
-            RaidIcon = { { npcID = 7363, questID = 2521 } },
-            ItemCount = { itemID = 8244, count = 1, operator = ">=" },
-            Zone = 1419,
-            _index = 58,
-        },
-        {
-            Done = { 2521 },
-            Coord = { x = -2976.93, y = -11362.54 },
-            RaidIcon = { { npcID = 7363, questID = 2521 } },
-            IsQuestOnQuest = 2521,
-            Zone = 1419,
-            _index = 59,
-        },
+
         {
             Done = { 96798 },
             Coord = { x = -3477, y = -11274 },
@@ -766,7 +752,7 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
             SkipForLvl = 52,
             SkipInZones = { 1428 },
             Zone = 1419,
-            _index = 60,
+            _index = 58,
         },
         {
             Waypoint = 3823,
@@ -774,7 +760,7 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
             Range = 20,
             SkipForLvl = 52,
             Zone = 1428,
-            _index = 61,
+            _index = 59,
         },
         {
             Waypoint = 3823,
@@ -782,7 +768,7 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
             Range = 5,
             SkipForLvl = 52,
             Zone = 1428,
-            _index = 62,
+            _index = 60,
         },
         {
             Waypoint = 3823,
@@ -790,7 +776,7 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
             Range = 20,
             SkipForLvl = 52,
             Zone = 1428,
-            _index = 63,
+            _index = 61,
         },
         {
             PickUp = { 3823 },
@@ -798,7 +784,7 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
             RaidIcon = { { npcID = 9177, questID = 3823 } },
             SkipForLvl = 52,
             Zone = 1428,
-            _index = 64,
+            _index = 62,
         },
         {
             Qpart = { [3823] = { 1, 2, 3 } },
@@ -807,7 +793,7 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
             RaidIcon = { { npcID = 7034, questID = 3823, objectiveIndex = 1 }, { npcID = 7033, questID = 3823, objectiveIndex = 2 }, { npcID = 7035, questID = 3823, objectiveIndex = 3 } },
             IsQuestOnQuest = 3823,
             Zone = 1428,
-            _index = 65,
+            _index = 63,
         },
         {
             Waypoint = 3823,
@@ -815,7 +801,7 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
             Range = 20,
             IsQuestOnQuest = 3823,
             Zone = 1428,
-            _index = 66,
+            _index = 64,
         },
         {
             Done = { 3823 },
@@ -823,13 +809,13 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
             RaidIcon = { { npcID = 9177, questID = 3823 } },
             IsQuestOnQuest = 3823,
             Zone = 1428,
-            _index = 67,
+            _index = 65,
         },
         {
             GetFP = 71,
             Coord = { x = -2736.95, y = -8365.03 },
             Zone = 1428,
-            _index = 68,
+            _index = 66,
         },
         {
             UseSpell = { spellID = 3562 },
@@ -838,7 +824,7 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
             ItemCount = { itemID = 17031, count = 1, operator = ">=" },
             SkipInZones = { 1455 },
             Zone = 1455,
-            _index = 69,
+            _index = 67,
         },
         {
             UseFlightPath = 5090,
@@ -847,7 +833,7 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
             AnyOf = { { Class = { "DRUID", "HUNTER", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR" } }, { DontHaveSpell = { 3562 } }, { ItemCount = { itemID = 17031, count = 1, operator = "<" } } },
             OnlyInZones = { 1453 },
             Zone = 1453,
-            _index = 70,
+            _index = 68,
         },
         {
             UseFlightPath = 5090,
@@ -856,7 +842,7 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
             AnyOf = { { Class = { "DRUID", "HUNTER", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR" } }, { DontHaveSpell = { 3562 } }, { ItemCount = { itemID = 17031, count = 1, operator = "<" } } },
             OnlyInZones = { 1419, 1435 },
             Zone = 1419,
-            _index = 71,
+            _index = 69,
         },
         {
             UseFlightPath = 5090,
@@ -865,7 +851,7 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
             AnyOf = { { Class = { "DRUID", "HUNTER", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR" } }, { DontHaveSpell = { 3562 } }, { ItemCount = { itemID = 17031, count = 1, operator = "<" } } },
             OnlyInZones = { 1433 },
             Zone = 1433,
-            _index = 72,
+            _index = 70,
         },
         {
             UseFlightPath = 5090,
@@ -874,32 +860,32 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
             AnyOf = { { Class = { "DRUID", "HUNTER", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR" } }, { DontHaveSpell = { 3562 } }, { ItemCount = { itemID = 17031, count = 1, operator = "<" } } },
             OnlyInZones = { 1428 },
             Zone = 1428,
-            _index = 73,
+            _index = 71,
         },
         {
             Coord = { x = -1152.47, y = -4821.17 },
             ZoneStepTrigger = { x = -1152.47, y = -4821.17, Range = 15, mapID = 1455 },
             ClassNot = "MAGE",
             Zone = 1455,
-            _index = 74,
+            _index = 72,
         },
         {
             Coord = { x = -928.4, y = -4614.5 },
             ZoneStepTrigger = { x = -928.4, y = -4614.5, Range = 10, mapID = 1455 },
             Class = "MAGE",
             Zone = 1455,
-            _index = 75,
+            _index = 73,
         },
         {
             LearnSkill = { allAvailable = true },
             Class = "MAGE",
             OnlyInZones = { 1455 },
             Zone = 1455,
-            _index = 76,
+            _index = 74,
         },
         {
             RouteCompleted = true,
-            _index = 77,
+            _index = 75,
         },
     },
 }

@@ -42,7 +42,9 @@ the seven event types; all default to enabled through AceDB. Quest-cache snapsho
 announce only observed completion transitions, with whole-quest completion taking
 priority over its objectives. Flight announcements require confirmed boarding;
 route announcements require automatic progression rather than a manual skip.
-Solo emotes cover levels and route completion. Chat lockdown suppresses sending.
+Solo emotes cover levels and route completion. On Forever and Retail 12.1.7 or
+later, APR sends them only inside instances because outdoor emotes require
+player input. Chat lockdown suppresses all announcements.
 Announcement strings and option labels are maintained on CurseForge for all eleven
 supported locales; `tools/localization/announcement-translations.json` records the import.
 
@@ -226,7 +228,7 @@ gamepad input and quest tracking.
 | [ui/route/QuestOrderListSupport.lua](ui/route/QuestOrderListSupport.lua)     | Shared template measurement, reusable rows, coroutine, reputation, and scrolling.                                 |
 | [ui/route/QuestionPopUp.lua](ui/route/QuestionPopUp.lua)                     | Confirmations, text inputs, and selections with refreshed callbacks.                                              |
 | [ui/route/RouteSelection.lua](ui/route/RouteSelection.lua)                   | Invitation to choose a route when the path is unusable.                                                           |
-| [ui/route/RouteBrowser.lua](ui/route/RouteBrowser.lua)                       | Prefabs first, expansions/community, filters, favorites and ordered path.                                         |
+| [ui/route/RouteBrowser.lua](ui/route/RouteBrowser.lua)                       | Prefabs, route types, expansions, community, filters, favorites and ordered path.                                  |
 | [ui/route/RouteBrowserRows.lua](ui/route/RouteBrowserRows.lua)               | Compact catalog/path rows, metadata tooltips and recycled actions.                                                |
 | [ui/panels/Coordinates.lua](ui/panels/Coordinates.lua)                       | Coordinates for authors and saved window position.                                                                |
 | [ui/panels/Workspace.lua](ui/panels/Workspace.lua)                           | Shared lazy window, top-level navigation and optional Perf tab; owns geometry and Escape handling.                |
@@ -305,7 +307,7 @@ group messages, and route imports. `RegisterCustomRoute`, legacy flat lists, and
 | Access                                   | Common usage                                                                    |
 | ---------------------------------------- | ------------------------------------------------------------------------------- |
 | `/apr`                                   | Options in the shared APR workspace; Blizzard settings contain only a launcher. |
-| `/apr route`                             | Predefined paths, expansion/community browsing, filters and favorites.          |
+| `/apr route`                             | Predefined paths, type and expansion browsing, filters and favorites.          |
 | `/apr status` or `?` button on the guide | Compact status and copyable Lua report including current-step data.             |
 | `/apr rollback` / `/apr rb`              | Return to the last unfinished visible step; undo a manual skip only while its step remains unfinished. |
 | `/apr perf`                              | Open the dashboard; start/stop, sort, search, and export.                       |
@@ -420,11 +422,14 @@ client-side lag.
 ### Library and authors
 
 The catalog separates route consultation, availability, and modification.
-Three prefab actions sit above expansion navigation, a compact route table and
-an always-visible custom path. Community has its own navigation entry; type and
-favorites are combinable filters. Search also matches authors across expansions
-and returns to the selected expansion when cleared. Catalog and path rows are
-26 pixels high; narrow windows move author/progress detail into tooltips.
+Preset actions sit above the navigation, route table and custom path. Retail
+lists populated types first, followed by expansions in reverse release order.
+Selecting a type turns the dropdown and sortable column into expansion controls.
+All, Community and individual expansions use the type dropdown and column.
+Favorites combine with either filter. Search stays within a selected type and
+its expansion filter. When browsing by expansion, search spans expansions and
+clearing it restores the previous selection. Forever keeps type-only navigation.
+Narrow windows move author and progress details into tooltips.
 Selecting or filtering never starts a route. Right-click adds/resumes; Shift-right-click
 resets and adds. The + action, prerequisite insertion and path reorder/remove
 controls use the existing route engine.
@@ -616,10 +621,20 @@ audit.
 
 ## Appendix: WoW API references used in the core
 
-Static inventory of 124 call references and availability checks for `C_*`
-across 43 namespaces, excluding provider code. A reference does not mean the
-function is available or called on both clients. Historical globals and widget
-methods supplement these interfaces.
+The table lists selected calls and availability checks outside provider code.
+APR reads `GetGameType()` once for the addon and navigation. Clients without a
+recognized type use the interface number. Check each optional API separately.
+
+- On Forever 1.60.1 and Retail 12.1.7 onward, `GetRouteItemCooldown` shares
+  public state across route actions, step thresholds, countdowns and icons.
+  A restricted time cannot trigger a numeric skip. A missing structured result
+  allows a legacy lookup. Native targeting IDs take precedence over cursor data.
+- The trainer window must agree with the requested class or pet service. Quest
+  timers are snapshots taken on hover, with the native tooltip taking priority.
+- Self-Found advice uses the character's current status. See the [route
+  conditions](../wiki.md) for `SelfFound` and `SelfFoundNote`.
+- On Retail 12.2.0, copy-only reports and the release notes URL use
+  `EditBox:SetReadOnly` when present. Input fields remain editable.
 
 | Namespace                    | Referenced functions                                                                                                                                                                                                                                                                                                                                               |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -627,7 +642,7 @@ methods supplement these interfaces.
 | `C_AdventureMap`             | `Close`, `GetNumZoneChoices`, `StartQuest`                                                                                                                                                                                                                                                                                                                         |
 | `C_BattleNet`                | `GetFriendAccountInfo`                                                                                                                                                                                                                                                                                                                                             |
 | `C_CampaignInfo`             | `IsCampaignQuest`                                                                                                                                                                                                                                                                                                                                                  |
-| `C_ChatInfo`                 | `PerformEmote`, `RegisterAddonMessagePrefix`, `SendAddonMessage`                                                                                                                                                                                                                                                                                                   |
+| `C_ChatInfo`                 | `GetChannelRosterInfo`, `InChatMessagingLockdown`, `IsSendableAddonMessageType`, `PerformEmote`, `RegisterAddonMessagePrefix`, `ResetDefaultZoneChannels`, `SendAddonMessage`, `SendAddonMessageLogged`                                                                                                                                                            |
 | `C_ChromieTime`              | `GetChromieTimeExpansionOption`, `SelectChromieTimeOption`                                                                                                                                                                                                                                                                                                         |
 | `C_ColorUtil`                | `WrapTextInColorCode`                                                                                                                                                                                                                                                                                                                                              |
 | `C_Container`                | `GetContainerItemID`, `GetContainerItemInfo`, `GetContainerItemLink`, `GetContainerItemQuestInfo`, `GetContainerNumSlots`, `GetItemCooldown`, `UseContainerItem`                                                                                                                                                                                                   |
@@ -646,15 +661,17 @@ methods supplement these interfaces.
 | `C_NamePlate`                | `GetNamePlates`                                                                                                                                                                                                                                                                                                                                                    |
 | `C_PetBattles`               | `IsInBattle`                                                                                                                                                                                                                                                                                                                                                       |
 | `C_PlayerChoice`             | `GetCurrentPlayerChoiceInfo`, `SendPlayerChoiceResponse`                                                                                                                                                                                                                                                                                                           |
+| `C_PlayerInfo`               | `CanUseItem`, `GetGlidingInfo`, `IsPlayerInChromieTime`, `IsSelfFoundActive`, `IsUnitSelfFound`                                                                                                                                                                                                                                                                    |
 | `C_PlayerInteractionManager` | `ConfirmationInteraction`                                                                                                                                                                                                                                                                                                                                          |
 | `C_PvP`                      | `CanToggleWarMode`, `CanToggleWarModeInArea`, `IsWarModeActive`, `IsWarModeDesired`                                                                                                                                                                                                                                                                                |
 | `C_QuestLine`                | `GetQuestLineInfo`                                                                                                                                                                                                                                                                                                                                                 |
-| `C_QuestLog`                 | `AbandonQuest`, `AddQuestWatch`, `GetInfo`, `GetLogIndexForQuestID`, `GetMapForQuestPOIs`, `GetNumQuestLogEntries`, `GetNumQuestObjectives`, `GetQuestObjectives`, `GetTitleForQuestID`, `IsComplete`, `IsOnQuest`, `IsPushableQuest`, `IsQuestFlaggedCompleted`, `IsQuestFlaggedCompletedOnAccount`, `ReadyForTurnIn`, `RequestLoadQuestByID`, `SetSelectedQuest` |
+| `C_QuestLog`                 | `AbandonQuest`, `AddQuestWatch`, `GetInfo`, `GetLogIndexForQuestID`, `GetMapForQuestPOIs`, `GetNumQuestLogEntries`, `GetNumQuestObjectives`, `GetQuestObjectives`, `GetQuestTimers`, `GetTitleForQuestID`, `IsComplete`, `IsEliteQuest`, `IsOnQuest`, `IsPushableQuest`, `IsQuestFlaggedCompleted`, `IsQuestFlaggedCompletedOnAccount`, `ReadyForTurnIn`, `RequestLoadQuestByID`, `SetAbandonQuest`, `SetSelectedQuest`, `ShouldDisplayTimeRemaining` |
 | `C_Reputation`               | `GetFactionDataByID`                                                                                                                                                                                                                                                                                                                                               |
+| `C_RestrictedActions`        | `CheckAllowProtectedFunctions`                                                                                                                                                                                                                                                                                                                                     |
 | `C_ScenarioInfo`             | `GetCriteriaInfoByStep`, `GetInfo`, `GetScenarioInfo`, `GetScenarioStepInfo`                                                                                                                                                                                                                                                                                       |
 | `C_SkillInfo`                | `GetNumSkillLines`, `GetSkillLineInfo`, `GetSkillLineInfoByID`                                                                                                                                                                                                                                                                                                     |
 | `C_SpecializationInfo`       | `GetSpecialization`, `GetSpecializationInfo`                                                                                                                                                                                                                                                                                                                       |
-| `C_Spell`                    | `GetSpellCooldown`, `GetSpellCooldownDuration`, `GetSpellDescriptionForItemLocation`, `GetSpellInfo`, `GetSpellSubtext`, `GetSpellTexture`, `IsSpellUsable`, `TargetSpellChecksItemCondition`                                                                                                                                                                      |
+| `C_Spell`                    | `GetItemCooldown`, `GetSpellCooldown`, `GetSpellCooldownDuration`, `GetSpellDescriptionForItemLocation`, `GetSpellInfo`, `GetSpellSubtext`, `GetSpellTexture`, `GetTargetSpellID`, `IsSpellUsable`, `TargetSpellChecksItemCondition`                                                                                                                               |
 | `C_SpellBook`                | `IsSpellInSpellBook`, `IsSpellKnown`                                                                                                                                                                                                                                                                                                                               |
 | `C_StringUtil`               | `RemoveContiguousSpaces`, `StripHyperlinks`, `Trim`, `trim`                                                                                                                                                                                                                                                                                                        |
 | `C_SuperTrack`               | `SetSuperTrackedQuestID`                                                                                                                                                                                                                                                                                                                                           |
@@ -662,6 +679,7 @@ methods supplement these interfaces.
 | `C_TaxiMap`                  | `GetAllTaxiNodes`                                                                                                                                                                                                                                                                                                                                                  |
 | `C_Timer`                    | `After`, `NewTicker`, `NewTimer`                                                                                                                                                                                                                                                                                                                                   |
 | `C_ToyBox`                   | `GetToyInfo`, `IsToyUsable`                                                                                                                                                                                                                                                                                                                                        |
+| `C_Trainer`                  | `GetTrainerType`                                                                                                                                                                                                                                                                                                                                                   |
 | `C_TransmogCollection`       | `GetItemInfo`, `PlayerHasTransmog`                                                                                                                                                                                                                                                                                                                                 |
 | `C_UI`                       | `Reload`                                                                                                                                                                                                                                                                                                                                                           |
 | `C_UIFileAsset`              | `IsKnownFile`                                                                                                                                                                                                                                                                                                                                                      |

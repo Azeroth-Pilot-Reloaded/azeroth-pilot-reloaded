@@ -4419,6 +4419,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         {
             LootItems = { { itemID = 5469, quantity = 5 }, { itemID = 12238, quantity = 6 } },
             Note = { "OPTIONAL_BUY_MISSING_QUEST_SUPPLIES_AUCTION_HOUSE" },
+            SelfFoundNote = { "KEEP_BOAR_MEAT_COOKING" },
             _index = 501,
         },
         {

@@ -28,14 +28,15 @@ function announcements:Send(kind, key, soloKey, ...)
         channel = LE_PARTY_CATEGORY_INSTANCE and IsInGroup(LE_PARTY_CATEGORY_INSTANCE) and "INSTANCE_CHAT"
             or (IsInRaid() and "RAID" or "PARTY")
     elseif soloKey and options.solo then
+        -- Forever and Retail 12.1.7+ require hardware input for outdoor EMOTEs.
+        -- Skip the native call because pcall cannot prevent ADDON_ACTION_BLOCKED.
+        local interface = tonumber(APR.interfaceVersion)
+        local olderRetail = interface and interface < 120107 and APR:GetGameVersion() == APR.GAME_VERSIONS.Retail
+        if not olderRetail and not (IsInInstance and IsInInstance()) then return end
         channel, key = "EMOTE", soloKey
     else
         return
     end
-    -- Forever requires hardware input for addon EMOTEs outside instances.
-    -- Gameplay events cannot provide it, and pcall cannot suppress ADDON_ACTION_BLOCKED.
-    if channel == "EMOTE" and APR:GetGameVersion() == APR.GAME_VERSIONS.Forever
-        and not (IsInInstance and IsInInstance()) then return end
     for index = 1, select("#", ...) do
         if APRSecret and not APRSecret:CanAccessValue(select(index, ...)) then return end
     end

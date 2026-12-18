@@ -509,7 +509,9 @@ function APR:StyleStaticPopup(popup)
     if not popup then return end
     -- StaticPopup and AceConfig lend these frames to other addons. Elevate only
     -- APR's showing, before its sibling backdrop copies the popup's strata.
-    popup._aprOriginalPopupStrata = popup._aprOriginalPopupStrata or popup:GetFrameStrata()
+    local strata = popup:GetFrameStrata()
+    if (issecretvalue and issecretvalue(strata)) or not strata then return end
+    popup._aprOriginalPopupStrata = popup._aprOriginalPopupStrata or strata
     popup:SetFrameStrata("FULLSCREEN_DIALOG")
     local buttons = self:GetPopupButtons(popup)
     if self.UI and self.UI.StylePopupChrome then self.UI:StylePopupChrome(popup, buttons) end

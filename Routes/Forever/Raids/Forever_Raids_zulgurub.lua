@@ -14,14 +14,26 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
     },
     autoStartOnMap = false,
     steps = { {
+            PickUp = { 9023 },
+            Coord = { x = 721.5, y = -6867.5 },
+            InstanceQuest = true,
+            NoAutoAccept = true,
+            RaidIcon = { { npcID = 16091, questID = 9023 } },
+            IsQuestNotOnQuest = 9023,
+            IsQuestUncompleted = 9023,
+            OnlyInZones = { 1451 },
+            Zone = 1451,
+            _index = 1,
+        }, {
             EnterInstance = {
                 dungeonKey = "INSTANCE_309",
             },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434,53.9,17.6),
+            -- Area trigger 3928, on the world side of the portal.
+            Coord = { x = -1236.43, y = -11915.8 },
             Dungeon = "INSTANCE_309",
             InstanceQuest = true,
             Zone = 1434,
-            _index = 1,
+            _index = 2,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_309",
@@ -31,7 +43,15 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_309",
             InstanceQuest = true,
-            _index = 2,
+            _index = 3,
+        }, {
+            Qpart = { [9023] = { 1 } },
+            NoArrow = true,
+            Dungeon = "INSTANCE_309",
+            InstanceQuest = true,
+            IsQuestOnQuest = 9023,
+            ItemCount = { itemID = 22216, count = 1, operator = "<" },
+            _index = 4,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_309",
@@ -41,7 +61,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_309",
             InstanceQuest = true,
-            _index = 3,
+            _index = 5,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_309",
@@ -51,7 +71,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_309",
             InstanceQuest = true,
-            _index = 4,
+            _index = 6,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_309",
@@ -61,7 +81,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_309",
             InstanceQuest = true,
-            _index = 5,
+            _index = 7,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_309",
@@ -71,7 +91,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_309",
             InstanceQuest = true,
-            _index = 6,
+            _index = 8,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_309",
@@ -81,7 +101,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_309",
             InstanceQuest = true,
-            _index = 7,
+            _index = 9,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_309",
@@ -91,7 +111,33 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_309",
             InstanceQuest = true,
-            _index = 8,
+            _index = 10,
+        }, {
+            PickUp = { 8227 },
+            Note = { "NOT_WANT_CANNOT_SKIP_STEP" },
+            NoArrow = true,
+            Dungeon = "INSTANCE_309",
+            InstanceQuest = true,
+            NoAutoAccept = true,
+            IsQuestNotOnQuest = 8227,
+            IsQuestUncompleted = 8227,
+            _index = 11,
+        }, {
+            -- Optional summon at Pagle's Point. Only prompt the angler carrying the bait.
+            KillNPC = {
+                dungeonKey = "INSTANCE_309",
+                npcID = 15114,
+                name = "Gahz'ranka",
+            },
+            Note = { "NOT_WANT_CANNOT_SKIP_STEP" },
+            NoArrow = true,
+            Dungeon = "INSTANCE_309",
+            InstanceQuest = true,
+            AllOf = {
+                { ItemCount = { itemID = 19974, count = 1, operator = ">=" } },
+                { ItemCount = { itemID = 19975, count = 5, operator = ">=" } },
+            },
+            _index = 12,
         }, {
             KillNPC = {
                 dungeonKey = "INSTANCE_309",
@@ -101,7 +147,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_309",
             InstanceQuest = true,
-            _index = 9,
+            _index = 13,
         }, {
             Done = { 8184 },
             NoArrow = true,
@@ -109,7 +155,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             InstanceQuest = true,
             IsQuestOnQuest = 8184,
             IsQuestReadyForTurnIn = 8184,
-            _index = 10,
+            _index = 14,
         }, {
             Done = { 8185 },
             NoArrow = true,
@@ -117,7 +163,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             InstanceQuest = true,
             IsQuestOnQuest = 8185,
             IsQuestReadyForTurnIn = 8185,
-            _index = 11,
+            _index = 15,
         }, {
             Done = { 8186 },
             NoArrow = true,
@@ -125,7 +171,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             InstanceQuest = true,
             IsQuestOnQuest = 8186,
             IsQuestReadyForTurnIn = 8186,
-            _index = 12,
+            _index = 16,
         }, {
             Done = { 8187 },
             NoArrow = true,
@@ -133,7 +179,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             InstanceQuest = true,
             IsQuestOnQuest = 8187,
             IsQuestReadyForTurnIn = 8187,
-            _index = 13,
+            _index = 17,
         }, {
             Done = { 8188 },
             NoArrow = true,
@@ -141,7 +187,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             InstanceQuest = true,
             IsQuestOnQuest = 8188,
             IsQuestReadyForTurnIn = 8188,
-            _index = 14,
+            _index = 18,
         }, {
             Done = { 8189 },
             NoArrow = true,
@@ -149,7 +195,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             InstanceQuest = true,
             IsQuestOnQuest = 8189,
             IsQuestReadyForTurnIn = 8189,
-            _index = 15,
+            _index = 19,
         }, {
             Done = { 8190 },
             NoArrow = true,
@@ -157,7 +203,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             InstanceQuest = true,
             IsQuestOnQuest = 8190,
             IsQuestReadyForTurnIn = 8190,
-            _index = 16,
+            _index = 20,
         }, {
             Done = { 8191 },
             NoArrow = true,
@@ -165,7 +211,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             InstanceQuest = true,
             IsQuestOnQuest = 8191,
             IsQuestReadyForTurnIn = 8191,
-            _index = 17,
+            _index = 21,
         }, {
             Done = { 8192 },
             NoArrow = true,
@@ -173,7 +219,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             InstanceQuest = true,
             IsQuestOnQuest = 8192,
             IsQuestReadyForTurnIn = 8192,
-            _index = 18,
+            _index = 22,
         }, {
             Done = { 9208 },
             NoArrow = true,
@@ -181,7 +227,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             InstanceQuest = true,
             IsQuestOnQuest = 9208,
             IsQuestReadyForTurnIn = 9208,
-            _index = 19,
+            _index = 23,
         }, {
             Done = { 9209 },
             NoArrow = true,
@@ -189,7 +235,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             InstanceQuest = true,
             IsQuestOnQuest = 9209,
             IsQuestReadyForTurnIn = 9209,
-            _index = 20,
+            _index = 24,
         }, {
             Done = { 9210 },
             NoArrow = true,
@@ -197,7 +243,17 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             InstanceQuest = true,
             IsQuestOnQuest = 9210,
             IsQuestReadyForTurnIn = 9210,
-            _index = 21,
+            _index = 25,
+        }, {
+            PickUp = { 8183 },
+            Button = { ["8183"] = 19802 },
+            NoArrow = true,
+            Dungeon = "INSTANCE_309",
+            InstanceQuest = true,
+            IsQuestNotOnQuest = 8183,
+            IsQuestUncompleted = 8183,
+            ItemCount = { itemID = 19802, count = 1, operator = ">=" },
+            _index = 26,
         }, {
             LeaveInstance = {
                 dungeonKey = "INSTANCE_309",
@@ -205,20 +261,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             NoArrow = true,
             Dungeon = "INSTANCE_309",
             InstanceQuest = true,
-            _index = 22,
-        }, {
-            PickUp = { 8183 },
-            Button = {
-                ["8183"] = 19802,
-            },
-            NoArrow = true,
-            InstanceQuest = true,
-            IsQuestUncompleted = 8183,
-            ItemCount = {
-                itemID = 19802,
-                count = 1,
-            },
-            _index = 23,
+            _index = 27,
         }, {
             Done = { 8183 },
             Coord = {
@@ -228,18 +271,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             InstanceQuest = true,
             IsQuestOnQuest = 8183,
             Zone = 1434,
-            _index = 24,
-        }, {
-            Done = { 8181 },
-            Coord = {
-                x = -4841.8,
-                y = -6905.4,
-            },
-            InstanceQuest = true,
-            IsQuestOnQuest = 8181,
-            IsQuestReadyForTurnIn = 8181,
-            Zone = 1446,
-            _index = 25,
+            _index = 28,
         }, {
             Done = { 8041 },
             Coord = {
@@ -250,7 +282,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8041,
             IsQuestReadyForTurnIn = 8041,
             Zone = 1434,
-            _index = 26,
+            _index = 29,
         }, {
             Done = { 8042 },
             Coord = {
@@ -261,7 +293,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8042,
             IsQuestReadyForTurnIn = 8042,
             Zone = 1434,
-            _index = 27,
+            _index = 30,
         }, {
             Done = { 8043 },
             Coord = {
@@ -272,7 +304,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8043,
             IsQuestReadyForTurnIn = 8043,
             Zone = 1434,
-            _index = 28,
+            _index = 31,
         }, {
             Done = { 8044 },
             Coord = {
@@ -283,7 +315,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8044,
             IsQuestReadyForTurnIn = 8044,
             Zone = 1434,
-            _index = 29,
+            _index = 32,
         }, {
             Done = { 8045 },
             Coord = {
@@ -294,7 +326,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8045,
             IsQuestReadyForTurnIn = 8045,
             Zone = 1434,
-            _index = 30,
+            _index = 33,
         }, {
             Done = { 8046 },
             Coord = {
@@ -305,7 +337,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8046,
             IsQuestReadyForTurnIn = 8046,
             Zone = 1434,
-            _index = 31,
+            _index = 34,
         }, {
             Done = { 8047 },
             Coord = {
@@ -316,7 +348,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8047,
             IsQuestReadyForTurnIn = 8047,
             Zone = 1434,
-            _index = 32,
+            _index = 35,
         }, {
             Done = { 8048 },
             Coord = {
@@ -327,7 +359,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8048,
             IsQuestReadyForTurnIn = 8048,
             Zone = 1434,
-            _index = 33,
+            _index = 36,
         }, {
             Done = { 8049 },
             Coord = {
@@ -338,7 +370,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8049,
             IsQuestReadyForTurnIn = 8049,
             Zone = 1434,
-            _index = 34,
+            _index = 37,
         }, {
             Done = { 8050 },
             Coord = {
@@ -349,7 +381,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8050,
             IsQuestReadyForTurnIn = 8050,
             Zone = 1434,
-            _index = 35,
+            _index = 38,
         }, {
             Done = { 8051 },
             Coord = {
@@ -360,7 +392,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8051,
             IsQuestReadyForTurnIn = 8051,
             Zone = 1434,
-            _index = 36,
+            _index = 39,
         }, {
             Done = { 8052 },
             Coord = {
@@ -371,7 +403,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8052,
             IsQuestReadyForTurnIn = 8052,
             Zone = 1434,
-            _index = 37,
+            _index = 40,
         }, {
             Done = { 8053 },
             Coord = {
@@ -382,7 +414,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8053,
             IsQuestReadyForTurnIn = 8053,
             Zone = 1434,
-            _index = 38,
+            _index = 41,
         }, {
             Done = { 8054 },
             Coord = {
@@ -393,7 +425,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8054,
             IsQuestReadyForTurnIn = 8054,
             Zone = 1434,
-            _index = 39,
+            _index = 42,
         }, {
             Done = { 8055 },
             Coord = {
@@ -404,7 +436,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8055,
             IsQuestReadyForTurnIn = 8055,
             Zone = 1434,
-            _index = 40,
+            _index = 43,
         }, {
             Done = { 8056 },
             Coord = {
@@ -415,7 +447,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8056,
             IsQuestReadyForTurnIn = 8056,
             Zone = 1434,
-            _index = 41,
+            _index = 44,
         }, {
             Done = { 8057 },
             Coord = {
@@ -426,7 +458,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8057,
             IsQuestReadyForTurnIn = 8057,
             Zone = 1434,
-            _index = 42,
+            _index = 45,
         }, {
             Done = { 8058 },
             Coord = {
@@ -437,7 +469,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8058,
             IsQuestReadyForTurnIn = 8058,
             Zone = 1434,
-            _index = 43,
+            _index = 46,
         }, {
             Done = { 8059 },
             Coord = {
@@ -448,7 +480,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8059,
             IsQuestReadyForTurnIn = 8059,
             Zone = 1434,
-            _index = 44,
+            _index = 47,
         }, {
             Done = { 8060 },
             Coord = {
@@ -459,7 +491,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8060,
             IsQuestReadyForTurnIn = 8060,
             Zone = 1434,
-            _index = 45,
+            _index = 48,
         }, {
             Done = { 8061 },
             Coord = {
@@ -470,7 +502,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8061,
             IsQuestReadyForTurnIn = 8061,
             Zone = 1434,
-            _index = 46,
+            _index = 49,
         }, {
             Done = { 8062 },
             Coord = {
@@ -481,7 +513,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8062,
             IsQuestReadyForTurnIn = 8062,
             Zone = 1434,
-            _index = 47,
+            _index = 50,
         }, {
             Done = { 8063 },
             Coord = {
@@ -492,7 +524,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8063,
             IsQuestReadyForTurnIn = 8063,
             Zone = 1434,
-            _index = 48,
+            _index = 51,
         }, {
             Done = { 8064 },
             Coord = {
@@ -503,7 +535,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8064,
             IsQuestReadyForTurnIn = 8064,
             Zone = 1434,
-            _index = 49,
+            _index = 52,
         }, {
             Done = { 8065 },
             Coord = {
@@ -514,7 +546,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8065,
             IsQuestReadyForTurnIn = 8065,
             Zone = 1434,
-            _index = 50,
+            _index = 53,
         }, {
             Done = { 8066 },
             Coord = {
@@ -525,7 +557,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8066,
             IsQuestReadyForTurnIn = 8066,
             Zone = 1434,
-            _index = 51,
+            _index = 54,
         }, {
             Done = { 8067 },
             Coord = {
@@ -536,7 +568,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8067,
             IsQuestReadyForTurnIn = 8067,
             Zone = 1434,
-            _index = 52,
+            _index = 55,
         }, {
             Done = { 8068 },
             Coord = {
@@ -547,7 +579,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8068,
             IsQuestReadyForTurnIn = 8068,
             Zone = 1434,
-            _index = 53,
+            _index = 56,
         }, {
             Done = { 8069 },
             Coord = {
@@ -558,7 +590,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8069,
             IsQuestReadyForTurnIn = 8069,
             Zone = 1434,
-            _index = 54,
+            _index = 57,
         }, {
             Done = { 8070 },
             Coord = {
@@ -569,7 +601,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8070,
             IsQuestReadyForTurnIn = 8070,
             Zone = 1434,
-            _index = 55,
+            _index = 58,
         }, {
             Done = { 8071 },
             Coord = {
@@ -580,7 +612,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8071,
             IsQuestReadyForTurnIn = 8071,
             Zone = 1434,
-            _index = 56,
+            _index = 59,
         }, {
             Done = { 8072 },
             Coord = {
@@ -591,7 +623,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8072,
             IsQuestReadyForTurnIn = 8072,
             Zone = 1434,
-            _index = 57,
+            _index = 60,
         }, {
             Done = { 8073 },
             Coord = {
@@ -602,7 +634,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8073,
             IsQuestReadyForTurnIn = 8073,
             Zone = 1434,
-            _index = 58,
+            _index = 61,
         }, {
             Done = { 8074 },
             Coord = {
@@ -613,7 +645,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8074,
             IsQuestReadyForTurnIn = 8074,
             Zone = 1434,
-            _index = 59,
+            _index = 62,
         }, {
             Done = { 8075 },
             Coord = {
@@ -624,7 +656,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8075,
             IsQuestReadyForTurnIn = 8075,
             Zone = 1434,
-            _index = 60,
+            _index = 63,
         }, {
             Done = { 8076 },
             Coord = {
@@ -635,7 +667,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8076,
             IsQuestReadyForTurnIn = 8076,
             Zone = 1434,
-            _index = 61,
+            _index = 64,
         }, {
             Done = { 8077 },
             Coord = {
@@ -646,7 +678,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8077,
             IsQuestReadyForTurnIn = 8077,
             Zone = 1434,
-            _index = 62,
+            _index = 65,
         }, {
             Done = { 8078 },
             Coord = {
@@ -657,7 +689,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8078,
             IsQuestReadyForTurnIn = 8078,
             Zone = 1434,
-            _index = 63,
+            _index = 66,
         }, {
             Done = { 8079 },
             Coord = {
@@ -668,7 +700,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8079,
             IsQuestReadyForTurnIn = 8079,
             Zone = 1434,
-            _index = 64,
+            _index = 67,
         }, {
             Done = { 8101 },
             Coord = {
@@ -679,7 +711,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8101,
             IsQuestReadyForTurnIn = 8101,
             Zone = 1434,
-            _index = 65,
+            _index = 68,
         }, {
             Done = { 8102 },
             Coord = {
@@ -690,7 +722,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8102,
             IsQuestReadyForTurnIn = 8102,
             Zone = 1434,
-            _index = 66,
+            _index = 69,
         }, {
             Done = { 8103 },
             Coord = {
@@ -701,7 +733,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8103,
             IsQuestReadyForTurnIn = 8103,
             Zone = 1434,
-            _index = 67,
+            _index = 70,
         }, {
             Done = { 8104 },
             Coord = {
@@ -712,7 +744,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8104,
             IsQuestReadyForTurnIn = 8104,
             Zone = 1434,
-            _index = 68,
+            _index = 71,
         }, {
             Done = { 8106 },
             Coord = {
@@ -723,7 +755,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8106,
             IsQuestReadyForTurnIn = 8106,
             Zone = 1434,
-            _index = 69,
+            _index = 72,
         }, {
             Done = { 8107 },
             Coord = {
@@ -734,7 +766,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8107,
             IsQuestReadyForTurnIn = 8107,
             Zone = 1434,
-            _index = 70,
+            _index = 73,
         }, {
             Done = { 8108 },
             Coord = {
@@ -745,7 +777,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8108,
             IsQuestReadyForTurnIn = 8108,
             Zone = 1434,
-            _index = 71,
+            _index = 74,
         }, {
             Done = { 8109 },
             Coord = {
@@ -756,7 +788,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8109,
             IsQuestReadyForTurnIn = 8109,
             Zone = 1434,
-            _index = 72,
+            _index = 75,
         }, {
             Done = { 8110 },
             Coord = {
@@ -767,7 +799,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8110,
             IsQuestReadyForTurnIn = 8110,
             Zone = 1434,
-            _index = 73,
+            _index = 76,
         }, {
             Done = { 8111 },
             Coord = {
@@ -778,7 +810,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8111,
             IsQuestReadyForTurnIn = 8111,
             Zone = 1434,
-            _index = 74,
+            _index = 77,
         }, {
             Done = { 8112 },
             Coord = {
@@ -789,7 +821,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8112,
             IsQuestReadyForTurnIn = 8112,
             Zone = 1434,
-            _index = 75,
+            _index = 78,
         }, {
             Done = { 8113 },
             Coord = {
@@ -800,7 +832,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8113,
             IsQuestReadyForTurnIn = 8113,
             Zone = 1434,
-            _index = 76,
+            _index = 79,
         }, {
             Done = { 8116 },
             Coord = {
@@ -811,7 +843,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8116,
             IsQuestReadyForTurnIn = 8116,
             Zone = 1434,
-            _index = 77,
+            _index = 80,
         }, {
             Done = { 8117 },
             Coord = {
@@ -822,7 +854,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8117,
             IsQuestReadyForTurnIn = 8117,
             Zone = 1434,
-            _index = 78,
+            _index = 81,
         }, {
             Done = { 8118 },
             Coord = {
@@ -833,7 +865,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8118,
             IsQuestReadyForTurnIn = 8118,
             Zone = 1434,
-            _index = 79,
+            _index = 82,
         }, {
             Done = { 8119 },
             Coord = {
@@ -844,7 +876,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8119,
             IsQuestReadyForTurnIn = 8119,
             Zone = 1434,
-            _index = 80,
+            _index = 83,
         }, {
             Done = { 8141 },
             Coord = {
@@ -855,7 +887,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8141,
             IsQuestReadyForTurnIn = 8141,
             Zone = 1434,
-            _index = 81,
+            _index = 84,
         }, {
             Done = { 8142 },
             Coord = {
@@ -866,7 +898,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8142,
             IsQuestReadyForTurnIn = 8142,
             Zone = 1434,
-            _index = 82,
+            _index = 85,
         }, {
             Done = { 8143 },
             Coord = {
@@ -877,7 +909,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8143,
             IsQuestReadyForTurnIn = 8143,
             Zone = 1434,
-            _index = 83,
+            _index = 86,
         }, {
             Done = { 8144 },
             Coord = {
@@ -888,7 +920,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8144,
             IsQuestReadyForTurnIn = 8144,
             Zone = 1434,
-            _index = 84,
+            _index = 87,
         }, {
             Done = { 8145 },
             Coord = {
@@ -899,7 +931,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8145,
             IsQuestReadyForTurnIn = 8145,
             Zone = 1434,
-            _index = 85,
+            _index = 88,
         }, {
             Done = { 8146 },
             Coord = {
@@ -910,7 +942,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8146,
             IsQuestReadyForTurnIn = 8146,
             Zone = 1434,
-            _index = 86,
+            _index = 89,
         }, {
             Done = { 8147 },
             Coord = {
@@ -921,7 +953,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8147,
             IsQuestReadyForTurnIn = 8147,
             Zone = 1434,
-            _index = 87,
+            _index = 90,
         }, {
             Done = { 8148 },
             Coord = {
@@ -932,7 +964,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8148,
             IsQuestReadyForTurnIn = 8148,
             Zone = 1434,
-            _index = 88,
+            _index = 91,
         }, {
             Done = { 8195 },
             Coord = {
@@ -943,7 +975,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8195,
             IsQuestReadyForTurnIn = 8195,
             Zone = 1434,
-            _index = 89,
+            _index = 92,
         }, {
             Done = { 8196 },
             Coord = {
@@ -954,7 +986,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8196,
             IsQuestReadyForTurnIn = 8196,
             Zone = 1434,
-            _index = 90,
+            _index = 93,
         }, {
             Done = { 8201 },
             Coord = {
@@ -965,18 +997,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8201,
             IsQuestReadyForTurnIn = 8201,
             Zone = 1434,
-            _index = 91,
-        }, {
-            Done = { 8227 },
-            Coord = {
-                x = -4052.0,
-                y = -4135.4,
-            },
-            InstanceQuest = true,
-            IsQuestOnQuest = 8227,
-            IsQuestReadyForTurnIn = 8227,
-            Zone = 1445,
-            _index = 92,
+            _index = 94,
         }, {
             Done = { 8238 },
             Coord = {
@@ -987,7 +1008,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8238,
             IsQuestReadyForTurnIn = 8238,
             Zone = 1434,
-            _index = 93,
+            _index = 95,
         }, {
             Done = { 8239 },
             Coord = {
@@ -998,7 +1019,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8239,
             IsQuestReadyForTurnIn = 8239,
             Zone = 1434,
-            _index = 94,
+            _index = 96,
         }, {
             Done = { 8240 },
             Coord = {
@@ -1009,7 +1030,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8240,
             IsQuestReadyForTurnIn = 8240,
             Zone = 1434,
-            _index = 95,
+            _index = 97,
         }, {
             Done = { 8243 },
             Coord = {
@@ -1020,7 +1041,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8243,
             IsQuestReadyForTurnIn = 8243,
             Zone = 1434,
-            _index = 96,
+            _index = 98,
         }, {
             Done = { 8246 },
             Coord = {
@@ -1031,7 +1052,7 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 8246,
             IsQuestReadyForTurnIn = 8246,
             Zone = 1434,
-            _index = 97,
+            _index = 99,
         }, {
             Done = { 9023 },
             Coord = {
@@ -1042,9 +1063,31 @@ APR.RouteQuestStepList["Forever-Raids-zulgurub"] = {
             IsQuestOnQuest = 9023,
             IsQuestReadyForTurnIn = 9023,
             Zone = 1451,
-            _index = 98,
+            _index = 100,
+        }, {
+            Done = { 8181 },
+            Coord = {
+                x = -4841.8,
+                y = -6905.4,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8181,
+            IsQuestReadyForTurnIn = 8181,
+            Zone = 1446,
+            _index = 101,
+        }, {
+            Done = { 8227 },
+            Coord = {
+                x = -4052.0,
+                y = -4135.4,
+            },
+            InstanceQuest = true,
+            IsQuestOnQuest = 8227,
+            IsQuestReadyForTurnIn = 8227,
+            Zone = 1445,
+            _index = 102,
         }, {
             RouteCompleted = true,
-            _index = 99,
+            _index = 103,
         } },
 }

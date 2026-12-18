@@ -202,6 +202,15 @@ APR.RouteQuestStepList["Forever-Horde-Searing-Gorge"] = {
             _index = 18,
         },
         {
+            PickUp = { 7701 },
+            Note = { "SKIP_THIS_ONE_OR_GROUP" },
+            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1427, 37.64, 26.47),
+            NoAutoAccept = true,
+            Hardcore = false,
+            SkipForLvl = 54,
+            Zone = 1427,
+        },
+        {
             PickUp = { 7722 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1427, 38.58, 27.8),
             AnyOf = { { SkipForLvl = 54 }, { IsQuestOnQuest = 7722 } },
@@ -382,6 +391,16 @@ APR.RouteQuestStepList["Forever-Horde-Searing-Gorge"] = {
             Race = "Scourge",
             Zone = 1427,
             _index = 38,
+        },
+        {
+            Qpart = { [7701] = { 1 } },
+            Note = { "HARD_STEP_GROUP" },
+            Coord = { x = -1233.49, y = -6632.08 },
+            Range = 10,
+            RaidIcon = { { npcID = 14621, questID = 7701, objectiveIndex = 1 } },
+            Hardcore = false,
+            IsQuestOnQuest = 7701,
+            Zone = 1427,
         },
         {
             Qpart = { [3443] = { 1 }, [7729] = { 1, 2 } },
@@ -766,6 +785,14 @@ APR.RouteQuestStepList["Forever-Horde-Searing-Gorge"] = {
             IsQuestReadyForTurnIn = 7729,
             Zone = 1427,
             _index = 83,
+        },
+        {
+            Done = { 7701 },
+            Coord = { x = -1164.92, y = -6495.09 },
+            RaidIcon = { { npcID = 14634, questID = 7701 } },
+            IsQuestOnQuest = 7701,
+            IsQuestReadyForTurnIn = 7701,
+            Zone = 1427,
         },
         {
             Waypoint = 3821,
@@ -1321,6 +1348,7 @@ APR.RouteQuestStepList["Forever-Horde-Searing-Gorge"] = {
         {
             LeaveQuests = { 7701 },
             IsQuestOnQuest = 7701,
+            Not = { IsQuestReadyForTurnIn = 7701 },
             _index = 147,
         },
         {

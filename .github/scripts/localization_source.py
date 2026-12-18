@@ -472,7 +472,7 @@ def route_text_literals(tokens, pairs):
             interval += 1
         if interval < len(excluded) and excluded[interval][0] <= start <= excluded[interval][1]:
             continue
-        if name not in {"Note", "text", "Text", "label", "tooltipMessage"} and not re.fullmatch(r"ExtraLineText\d*", name):
+        if name not in {"Note", "SelfFoundNote", "text", "Text", "label", "tooltipMessage"} and not re.fullmatch(r"ExtraLineText\d*", name):
             continue
         end = _expression_end(tokens, start, len(tokens), pairs)
         yield from _route_literals(tokens, start, end, pairs)
@@ -594,6 +594,14 @@ def scan_sources(root: Path):
     return dict(references=references, diagnostics=diagnostics, dynamic_patterns=[])
 
 
+# ResolveStepText prefers client GlobalStrings. Only allow verified plain labels
+# at route text sites. AceLocale lookups still require a catalog entry.
+ROUTE_GLOBAL_STRINGS = frozenset({
+    "ALCHEMY", "BANK", "ENCHANTING", "INVTYPE_WEAPONOFFHAND",
+    "LOOT", "MERCHANT", "MINING", "SKINNING",
+})
+
+
 def analyze_sources(scan, catalog_keys):
     """Validate references and report exact unused keys, with no Lua execution."""
     catalog_keys = set(catalog_keys)
@@ -601,6 +609,8 @@ def analyze_sources(scan, catalog_keys):
     used = set()
     for reference in scan.get("references", []):
         key = reference["key"]
+        if reference["kind"] == "route_text" and key in ROUTE_GLOBAL_STRINGS:
+            continue
         if key in catalog_keys:
             used.add(key)
         elif reference["kind"] == "lookup" or re.fullmatch(r"[A-Z_][A-Z0-9_]*", key):

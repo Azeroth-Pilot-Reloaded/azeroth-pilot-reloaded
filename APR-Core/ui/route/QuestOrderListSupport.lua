@@ -174,7 +174,7 @@ function APR.questOrderListSupport:CollapseStepDetails(container)
     container:SetScript("OnEnter", nil)
     container:SetScript("OnLeave", nil)
     container:EnableMouse(false)
-    if GameTooltip:GetOwner() == container then GameTooltip:Hide() end
+    APR:HideGameTooltip(container)
     return true
 end--[[APR_DIAG]]
 APR.questOrderListSupport.CollapseStepDetails = APRTrace(
@@ -183,7 +183,7 @@ APR.questOrderListSupport.CollapseStepDetails = APRTrace(
 )--[[/APR_DIAG]]
 
 local function showUncompletedStepTooltip(container)
-    GameTooltip:SetOwner(container, "ANCHOR_BOTTOM")
+    if not APR:BeginGameTooltip(container, "ANCHOR_BOTTOM") then return end
     for index, quest in ipairs(container.tooltipQuestInfo or {}) do
         local questID, objectiveIndex = APR:SplitQuestAndObjective(quest.questID)
         if index > 1 then
@@ -202,7 +202,7 @@ end--[[APR_DIAG]]
 showUncompletedStepTooltip =
     APRTrace("APR-Core/ui/route/QuestOrderListSupport.lua:156:showUncompletedStepTooltip#9", showUncompletedStepTooltip)--[[/APR_DIAG]]
 
-local function hideStepTooltip() GameTooltip:Hide() end--[[APR_DIAG]]
+local function hideStepTooltip() APR:HideGameTooltip() end--[[APR_DIAG]]
 hideStepTooltip = APRTrace("APR-Core/ui/route/QuestOrderListSupport.lua:174:hideStepTooltip#10", hideStepTooltip)--[[/APR_DIAG]]
 
 local function bindUncompletedStepTooltip(container, questInfo)

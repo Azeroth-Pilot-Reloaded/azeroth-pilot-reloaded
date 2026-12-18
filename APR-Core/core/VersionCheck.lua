@@ -202,6 +202,7 @@ function APR.versionCheck:BroadcastVersion()
     else
         channel = "PARTY"
     end
+    if not APR:CanSendAddonMessage(channel) then return end
     local now = GetTime()
     if self.lastChannel == channel and self.lastBroadcast and now - self.lastBroadcast < BROADCAST_THROTTLE then
         return
@@ -301,6 +302,7 @@ function APR.versionCheck:SendSharedMessage(kind)
         or not transport
         or not transport:IsReady()
         or transport.addonTransport == "blocked"
+        or not APR:CanSendAddonMessage("CHANNEL")
     then
         return false
     end

@@ -68,6 +68,7 @@ function nav:GetGuidanceTarget()
     local step = self:GetActiveStep()
     if step and step.pathArrowUnavailable then return end
     if HasWalkingPath(step) then return step.pathAimPoint or step.path[step.pathAimIndex or step.pathCursor or 2] end
+    if step and step.elevatorPath and step.departureSeen then return step.elevatorPath[step.elevatorCursor or 2] end
     if step then return step.kind == "walk" and step.to or step.from end
 end--[[APR_DIAG]]; nav.GetGuidanceTarget = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:67:nav:GetGuidanceTarget#3", nav.GetGuidanceTarget)--[[/APR_DIAG]]
 

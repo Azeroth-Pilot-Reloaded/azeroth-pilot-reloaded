@@ -83,8 +83,15 @@ def load_routes(paths=None, translations=None):
             type = type, tostring = tostring, tonumber = tonumber, table = {insert = table.insert},
             BINDING_NAME_MULTICASTACTIONBUTTON3 = "BINDING_NAME_MULTICASTACTIONBUTTON3",
             BINDING_NAME_MULTICASTACTIONBUTTON4 = "BINDING_NAME_MULTICASTACTIONBUTTON4",
-            LOCALIZED_CLASS_NAMES_MALE = {PALADIN = "PALADIN", SHAMAN = "SHAMAN"},
-            MOUNTS = "MOUNTS", HEIRLOOMS_CATEGORY_WEAPON = "HEIRLOOMS_CATEGORY_WEAPON",
+            LOCALIZED_CLASS_NAMES_MALE = {PALADIN = "PALADIN", SHAMAN = "SHAMAN", ROGUE = "ROGUE"},
+            KEYRING = "KEYRING", DUNGEON_FLOOR_ZULFARRAK = "DUNGEON_FLOOR_ZULFARRAK",
+            MONTH_DECEMBER = "MONTH_DECEMBER", CREATURE = "CREATURE",
+            CHARACTER_PROFESSION_SKINNING = "CHARACTER_PROFESSION_SKINNING", PROFESSIONS_COOKING = "PROFESSIONS_COOKING",
+            WRISTSLOT = "WRISTSLOT", HANDSSLOT = "HANDSSLOT", WAISTSLOT = "WAISTSLOT",
+            LEGSSLOT = "LEGSSLOT", FEETSLOT = "FEETSLOT", SHOULDERSLOT = "SHOULDERSLOT",
+            HEADSLOT = "HEADSLOT", CHESTSLOT = "CHESTSLOT",
+            MOUNTS = "MOUNTS", STORMWIND = "STORMWIND", PROFESSIONS_FISHING = "PROFESSIONS_FISHING",
+            HEIRLOOMS_CATEGORY_WEAPON = "HEIRLOOMS_CATEGORY_WEAPON",
             math = {min = math.min, max = math.max}, string = {format = string.format}},
             {__index = unknown, __newindex = unknown})
         local function execute(source, name)

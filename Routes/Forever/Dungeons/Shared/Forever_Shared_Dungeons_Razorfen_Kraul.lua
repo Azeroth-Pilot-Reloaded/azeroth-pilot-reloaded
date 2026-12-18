@@ -16,7 +16,6 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Razorfen-Kraul"] = {
     mapID = 1413,
     nextRoute = {
         { route = "Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands", conditions = { Faction = "Horde" } },
-        { route = "Forever-Shared-Dungeons-Gnomeregan", conditions = { Faction = "Horde", MinLevel = 31, SkipForLvl = 39 } },
         {
             route = "Forever-Shared-Class-Shaman-Tempests-Weapons",
             conditions = {
@@ -56,6 +55,14 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Razorfen-Kraul"] = {
             MinLevel = 29,
             Zone = 1456,
             _index = 2,
+        },
+        {
+            BankWithdraw = { items = { 6684, 5897, 5880 } },
+            Coord = { x = 24.85, y = -1252.75 },
+            Faction = "Horde",
+            IsQuestOnQuest = 1221,
+            Not = { IsQuestReadyForTurnIn = 1221 },
+            Zone = 1456,
         },
         {
             PickUp = { 1109 },
@@ -648,7 +655,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Razorfen-Kraul"] = {
         },
         {
             Done = { 6522 },
-            Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 56.25, 92.2),
+            Coord = { x = 333.64, y = 1287.83 },
             RaidIcon = { {
                 npcID = 2425,
                 questID = 6522,

@@ -166,7 +166,7 @@ local routeDisplayFields = {
     levelRange = true,
 }
 local stepDisplayFields =
-    { Name = true, Note = true, PreviewImages = true, FillerPreviewImages = true, _index = true, _comment = true }
+    { Name = true, Note = true, SelfFoundNote = true, PreviewImages = true, FillerPreviewImages = true, _index = true, _comment = true }
 local textActions = { DroppableQuest = true, TameBeast = true, LearnSkill = true }
 local inventoryActions = { SellItems = true, BankDeposit = true, BankWithdraw = true, DestroyItems = true }
 

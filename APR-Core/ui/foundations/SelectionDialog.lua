@@ -13,7 +13,7 @@ local function Public(value)
 end--[[APR_DIAG]]; Public = APRTrace("APR-Core/ui/foundations/SelectionDialog.lua:11:Public#101", Public)--[[/APR_DIAG]]
 
 local function HideItemTooltip(button)
-    if GameTooltip:GetOwner() == button then GameTooltip:Hide() end
+    APR:HideGameTooltip(button)
 end--[[APR_DIAG]]; HideItemTooltip = APRTrace("APR-Core/ui/foundations/SelectionDialog.lua:15:HideItemTooltip#102", HideItemTooltip)--[[/APR_DIAG]]
 
 local function ShowItemTooltip(button)
@@ -29,7 +29,7 @@ local function ShowItemTooltip(button)
     end
     -- Never show a different variant after a bag/equipment update.
     if not Public(link) or link ~= item.link then return end
-    GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
+    if not APR:BeginGameTooltip(button, "ANCHOR_RIGHT") then return end
     if item.inventorySlot then
         GameTooltip:SetInventoryItem("player", item.inventorySlot)
     else
@@ -248,7 +248,7 @@ local function CreateSelectionDialog(name)
                 ) --[[/APR_DIAG]]
             )
             function row:onRecycle()
-                if GameTooltip:GetOwner() == self.button then GameTooltip:Hide() end
+                APR:HideGameTooltip(self.button)
                 if self.proposed then
                     for _, cell in ipairs({ self.proposed, self.current }) do
                         HideItemTooltip(cell.button)
@@ -420,7 +420,7 @@ local function CreateSelectionDialog(name)
         "OnHide", --[[APR_DIAG]]
         APRTrace("APR-Core/ui/foundations/SelectionDialog.lua:193:callback#19", --[[/APR_DIAG]] function(self)
             self:StopMovingOrSizing()
-            GameTooltip:Hide()
+            APR:HideGameTooltip()
             local callback = self.onCancel
             self.onSelect, self.onAccept, self.onCancel, self.options, self.comparison = nil, nil, nil, nil, nil
             self.list:SetItems({})

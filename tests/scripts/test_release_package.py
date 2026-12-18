@@ -51,11 +51,11 @@ class ReleasePackageTests(unittest.TestCase):
             (source / path).parent.mkdir(parents=True, exist_ok=True)
             (source / path).write_text(content, encoding="utf-8")
         entries = (f"\t{p.as_posix()}\n" for p in files)
-        self.assertEqual(list(bulk.stage(source, dest, entries, "unix", include_retail_terrain=True)), [])
+        self.assertEqual(list(bulk.stage(source, dest, entries, "unix")), [])
         self.assertFalse(list(ElementTree.parse(dest / library / "Data/retail/Terrain/Terrain.xml").getroot()))
         self.assertTrue((dest / library / "Data/forever/Terrain/Terrain.xml").is_file())
 
-    def test_retail_terrain_requires_opt_in_even_from_a_full_checkout(self):
+    def test_main_release_excludes_retail_terrain_even_from_a_full_checkout(self):
         library = "APR-Core/libs/LibAPRNavigation-1.0"
         terrain = f"{library}/Data/retail/Terrain/"
         index = terrain + "Terrain.xml"
@@ -63,7 +63,7 @@ class ReleasePackageTests(unittest.TestCase):
         marked = terrain + "marked.lua"
         plain = terrain + "plain.lua"
         files = {
-            f"{library}/Terrain_Standard.xml": '<Ui><Include file="Data/retail/Terrain/Terrain.xml"/></Ui>',
+            f"{library}/Terrain_Standard.xml": '<Ui><Include file="Terrain/Runtime.xml"/><Script file="Terrain.lua"/></Ui>',
             index: '<Ui><Script file="maps/tile.lua"/></Ui>',
             tile: "-- map", marked: "-- @project-version@", plain: "-- raw",
             f"{library}/Data/retail/TerrainRules.lua": "-- retail geography",
@@ -79,16 +79,10 @@ class ReleasePackageTests(unittest.TestCase):
 
         default = self.root / "default"
         self.assertEqual(list(bulk.stage(source, default, entries, "unix")), [])
-        self.assertEqual([p for p in (default / terrain).rglob("*") if p.is_file()], [default / index])
-        self.assertEqual(list(ElementTree.parse(default / index).getroot()), [])
+        self.assertFalse((default / terrain).exists())
         for name, body in files.items():
             if not name.startswith(terrain):
                 self.assertEqual((default / name).read_text(encoding="utf-8"), body)
-
-        full = self.root / "full"
-        self.assertEqual(list(bulk.stage(source, full, entries, "unix", include_retail_terrain=True)), [marked, plain])
-        self.assertEqual((full / index).read_text(encoding="utf-8"), files[index])
-        self.assertEqual((full / tile).read_text(encoding="utf-8"), files[tile])
 
     def test_forever_base_stages_exact_data_and_manifest(self):
         source, dest = self.root / "source", self.root / "release"

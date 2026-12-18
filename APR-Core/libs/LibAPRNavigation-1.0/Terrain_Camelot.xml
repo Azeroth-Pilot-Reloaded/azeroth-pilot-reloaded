@@ -2,7 +2,7 @@
   <Include file="Terrain/Runtime.xml" />
   <Script file="Terrain/ForeverBaseData.lua" />
   <Script file="Terrain/ForeverBaseDetail.lua" />
-  <Script file="Terrain/ForeverBase.lua" />
+  <Script file="Terrain/WalkingBase.lua" />
   <Script file="Terrain/ForeverProvider.lua" />
   <Script file="Terrain.lua" />
   <Script file="Terrain/ForeverObjectives.lua" />

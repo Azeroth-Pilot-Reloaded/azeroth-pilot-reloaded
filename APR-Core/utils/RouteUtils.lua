@@ -675,6 +675,7 @@ function APR:AreConditionalFiltersMet(conditions, levelPolicy)
 
     return (not conditions.Faction or conditions.Faction == self.Faction)
         and (conditions.Hardcore == nil or self:IsHardcoreCharacter() == conditions.Hardcore)
+        and (conditions.SelfFound == nil or self:IsSelfFoundCharacter() == conditions.SelfFound)
         and (not conditions.Money or self:CompareRouteNumber(
             GetMoney and GetMoney(),
             conditions.Money.operator or ">=",
