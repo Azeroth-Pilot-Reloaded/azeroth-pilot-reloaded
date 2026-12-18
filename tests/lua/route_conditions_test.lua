@@ -495,6 +495,8 @@ do
     local oldKeys, oldText, oldResolve = APR.routeActionKeys, APR.GetRouteActionText, APR.ResolveStepText
     locale.WAYPOINT, locale.RUN_WAYPOINT, locale.TURN_IN_Q = "Waypoint", "Walk", "Hand in"
     locale.TRAVEL_TO = "Travel"
+    local oldTitle = APR.GetQuestTitle
+    APR.GetQuestTitle = function(_, id) return "Quest " .. id end
     APR.routeActionKeys = { "LearnSkill" }
     APR.GetRouteActionText = function(_, _, rule) return "Learn " .. rule.spellID end
     APR.ResolveStepText = function(_, text) return text end
@@ -507,7 +509,10 @@ do
     }
     APR.RouteQuestStepList.route = { steps = steps }
     APR.ClassName = "PRIEST"
-    assert(APR:CheckWaypointText() == "[Waypoint] - Hand in", "Priest must not preview another class's training")
+    assert(
+        APR:CheckWaypointText() == "[Waypoint] - Hand in\n- Quest 10002",
+        "Priest must not preview another class's training"
+    )
     APR.ClassName = "MAGE"
     assert(APR:CheckWaypointText() == "[Waypoint] - Learn 10001", "Eligible training remains visible across travel")
     APR.ClassName = "WARRIOR"
@@ -517,4 +522,5 @@ do
     assert(steps[3].AllOf[2].OnlyInZones[1] == 99999 and APRData.player.route == 1, "Preview is read-only")
     APR.ClassName, APR.RouteQuestStepList.route, APRData = oldClass, oldRoute, oldData
     APR.routeActionKeys, APR.GetRouteActionText, APR.ResolveStepText = oldKeys, oldText, oldResolve
+    APR.GetQuestTitle = oldTitle
 end

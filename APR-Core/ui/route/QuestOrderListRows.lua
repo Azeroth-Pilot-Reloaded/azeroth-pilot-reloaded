@@ -344,7 +344,10 @@ function APR.questOrderList:CreateRouteRenderer(layout, activeRouteSteps, curren
                                 end
                             end
                             if flagged == 0 then
-                                table.insert(questInfo, { questID = questID, questName = APR:GetQuestTitle(questID) })
+                                table.insert(
+                                    questInfo,
+                                    { questID = questID, questName = APR:GetPickUpQuestText(step, questID) }
+                                )
                             end
                         end
                     end
@@ -516,7 +519,10 @@ function APR.questOrderList:CreateRouteRenderer(layout, activeRouteSteps, curren
                                 end
                             end
                             if flagged == 0 then
-                                table.insert(questInfo, { questID = questID, questName = APR:GetQuestTitle(questID) })
+                                table.insert(
+                                    questInfo,
+                                    { questID = questID, questName = APR:GetTurnInQuestText(step, questID) }
+                                )
                             end
                         end
                     end
