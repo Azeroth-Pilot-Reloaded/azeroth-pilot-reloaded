@@ -174,7 +174,10 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
     end
     if self.phase == "building_exit" then
         local status, result = self.active:Step(maxOperations, remainingMilliseconds)
-        if status == "planning" then return end
+        if status == "planning" then
+            self.localDeparturePreview = self.active.walkingPreview
+            return
+        end
         local preview = result and result.exitPreview and {
             kind = "walk", path = result.exitPreview, pathCursor = 1,
             exitPrefix = true, estimated = true, breakBefore = true,
@@ -188,7 +191,19 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
                 seconds = result.seconds, exitPrefix = true, indoorExit = result.exterior, arrivalRadius = 2,
                 exitPreview = preview,
             } } }
-            if result.exterior and not result.resumeExit
+            if result.resumeExit and request.compareTravelPreview and request.previewAccess
+                and request.start.instanceID ~= request.goal.instanceID then
+                -- Already partway through a staircase. Offer just the measured
+                -- remainder from this origin, without walking back to its door.
+                self.resumedExit = {
+                    kind = "walk", from = request.start, to = path[#path], path = path,
+                    seconds = result.seconds, weightedSeconds = result.weightedSeconds,
+                    mandatory = true, indoorExit = true, arrivalRadius = 2,
+                }
+                self.localDeparturePreview = self.active.walkingPreview
+                self.buildingExitFallback = exit
+                self.phase, self.active = "prepare", nil
+            elseif result.exterior and not result.resumeExit
                 and (request.start.instanceID ~= request.goal.instanceID or request.compareTravelPreview) then
                 -- A portal in this building may already reach the destination.
                 -- Keep the proved exit for journeys with no usable connection.
@@ -607,7 +622,13 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
         -- prove each generated walk between their endpoints for itself.
         if status == "ready" and segments and #segments <= limit then
             for _, segment in ipairs(segments) do
-                if segment.id and segment.mandatory ~= false then
+                -- The straight-line estimate for the entire stair can look
+                -- cheaper than its measured tail. Join the same outdoor end
+                -- directly when the estimate would first double back.
+                if self.resumedExit and #connections == 0 and segment.kind == "walk"
+                    and segment.mandatory and SamePreviewPoint(segment.to, self.resumedExit.to) then
+                    connections[#connections + 1] = self.resumedExit
+                elseif segment.id and segment.mandatory ~= false then
                     connections[#connections + 1] = segment
                     elevator = elevator or segment.kind == "elevator"
                     physical = physical and not segment.sourceFree and not segment.action
@@ -803,6 +824,7 @@ function Job:AdvancePhase(maxOperations, remainingMilliseconds)
                 walkSpeed = request.walkSpeed, walkSpeedFor = request.walkSpeedFor,
                 walkSpeedAt = request.walkSpeedAt, flight = request.flight,
                 budget = request.budget, resources = catalogueMetadata.resources, edges = self.catalogueEdges,
+                edgeGroups = self.resumedExit and { { self.resumedExit } },
                 canWalk = estimate or request.canWalk, walkingRegionFor = request.walkingRegionFor,
                 walkingIsTransitive = not estimate and request.walkingIsTransitive, directWalkingLegs = true,
             })

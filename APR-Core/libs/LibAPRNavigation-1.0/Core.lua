@@ -1,6 +1,6 @@
 -- Planning uses the consumer's environment and never shares character state.
 -- Optional waypoint output is isolated in WaypointUI.lua.
-local Lib = LibStub:NewLibrary("LibAPRNavigation-1.0", 49)
+local Lib = LibStub:NewLibrary("LibAPRNavigation-1.0", 51)
 if not Lib then return end
 
 Lib.datasets = Lib.datasets or {}
@@ -471,6 +471,7 @@ function Instance:GetConnections() return self.connections end
 function Instance:InvalidatePositionCache()
     self.groundMaps = nil
     self.mapAccessRequirements = nil
+    self.sharedPhaseWorlds = nil
     self.terrainPhaseObservation = nil
     -- Clear both projected positions and their map ancestry. Failed API reads
     -- are never cached, so a later frame can recover without an invalidation.

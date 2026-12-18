@@ -80,8 +80,8 @@ function nav:RunPlanningSearch(options)
         -- the frame-adaptive waypoint budget until the full comparison ends.
         local transitPrefix = self.travelPrefix
             and job.request
-            and job.request.previewSameWorldTransit
-            and job.phase == "search"
+            and (job.request.previewSameWorldTransit and job.phase == "search"
+                or job.request.compareTravelPreview and job.phase == "access_proof")
         local nearbyGuideWalk = job.request and job.request.nearbyGuideWalk
         -- Nearby routes can still cross terrain grids. Give the local proof
         -- the foreground budget while the player is waiting for guidance.
@@ -92,7 +92,7 @@ function nav:RunPlanningSearch(options)
                 self.state == "planning"
                 or transitPrefix
                 or job.phase == "waypoint_leg"
-                or entryPrefix and terrainSearch
+                or entryPrefix and (terrainSearch or self.walkingPrefix.indoorExit)
                 or self.walkingPrefix and (self.localPathJob or job.phase == "transport")
             )
             and not keepPath

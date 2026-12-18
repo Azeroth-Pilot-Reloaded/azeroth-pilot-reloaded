@@ -82,9 +82,12 @@ function instance:ResolvePosition(p) return p end
 function instance:CanWalk() return true end
 function instance:RequiresJourneyCrossing() return false end
 local here = point(3, 3, nil, true)
-local onward, resumed = F.finish(provider:CreateExitJob(here, terrace, {}))
+local exit = provider:CreateExitJob(here, terrace, {walkSpeed = 7})
+local onward, resumed = F.finish(exit, 1)
 assert(onward == "ready" and resumed.resumeExit and #resumed.path == 3)
 assert(resumed.path[1].z == -10 and resumed.path[2].x == terrace.x and resumed.path[2].y == bend.y)
+assert(exit.walkingPreview[1].indoorExit and exit.walkingPreview[1].path == resumed.path)
+F.near(resumed.seconds, (math.sqrt((2 * F.cellSize)^2 + 10^2) + 2 * F.cellSize) / 7)
 assert(here.z == nil)
 
 -- A declared staircase connects two access regions. Losing altitude during

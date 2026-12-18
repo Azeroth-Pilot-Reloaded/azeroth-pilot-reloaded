@@ -237,6 +237,8 @@ function Job:BeginSearch(approachRadius, accessEdges, accessGoal, previewRoute, 
         walkingSpeedCeiling = request.walkingSpeedCeiling,
         budget = request.budget,
         resources = self.catalogueMetadata.resources,
+        resumedExit = self.resumedExit,
+        edges = not accessEdges and self.resumedExit and { self.resumedExit } or nil,
         edgeGroups = accessEdges and { accessEdges } or { self.catalogueEdges, self.taxiEdges },
         canWalk = canWalk or request.canWalk,
         walkingRegionFor = request.walkingRegionFor,
@@ -349,7 +351,7 @@ function Job:Cancel()
     self.earlyWalkingProof = nil
     self.accessEstimateDeadline = nil
     self.intercontinentalProof = nil
-    self.buildingExitFallback = nil
+    self.buildingExitFallback, self.resumedExit = nil, nil
     self.transitGroups, self.bestTransitGroup = nil, nil
     self.active, self.catalogueEdges, self.taxiEdges, self.diagnosticSegments, self.blockers = nil, nil, nil, nil, nil
 end--[[APR_DIAG]]; Job.Cancel = APRTrace("APR-Core/features/navigation/NavigationPlanner.lua:309:Job:Cancel#13", Job.Cancel)--[[/APR_DIAG]]

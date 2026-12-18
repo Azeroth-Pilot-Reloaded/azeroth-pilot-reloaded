@@ -1,7 +1,7 @@
 -- Declarative travel data. Names are resolved through the game client.
 -- The two halls overlap along this flat stretch. Its lower floor can only
 -- be followed from the independently identifiable foot of the stairs.
-local lowerGallery = {x1 = 1477, y1 = -4477, x2 = 1466.6, y2 = -4481.3, radius = 1.5}
+local lowerGallery = {x1 = 1477, y1 = -4479, x2 = 1462.75, y2 = -4482, radius = 2.25}
 local function PortalRoomFloor(x1, y1, x2, y2, z, continuation)
     return {areaID = 11386, instanceID = 1, indoors = true, useMinimap = true,
         minX = x1, minY = y1, maxX = x2, maxY = y2, z = z, continuation = continuation}
@@ -78,7 +78,9 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "geography", {
         -- stairs and corridor have one indoor floor in the client geometry.
         ObservedAreaFloors = {
             [85] = {
-                PortalRoomFloor(1476.5, -4480.75, 1478.75, -4477, -2.95, lowerGallery),
+                -- The coarse grid includes the ceiling here. The 12.1.7.71423
+                -- collision mesh has only the lower landing inside this strip.
+                PortalRoomFloor(1476.16, -4480.85, 1478.75, -4477, -2.95, lowerGallery),
                 PortalRoomFloor(1477, -4482, 1482, -4477, -2.95, lowerGallery),
                 PortalRoomFloor(1476, -4473.75, 1478.75, -4470.25, -2),
                 PortalRoomFloor(1475.75, -4470.5, 1478.75, -4467.5, 0),
@@ -404,4 +406,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "geography", {
         skyridingThreshold = 10000,
         threshold = 2000,
     },
-}, 43)
+}, 44)

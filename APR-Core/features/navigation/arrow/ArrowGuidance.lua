@@ -36,7 +36,7 @@ local function CanShowArrow(instanceID)
                 instanceID = position and position.isInstance and position.instanceID
             end
         end
-        if provisional.instanceID ~= instanceID then return false end
+        if provisional.instanceID ~= WorldInstanceID(instanceID, provisional.instanceID) then return false end
     elseif
         navigation
         and not navigation.retainedArrow
@@ -124,7 +124,8 @@ local function UpdatePosition(self, playerX, playerY, facing, instanceID)
         if not retained and not navigation.retainedArrow then
             self:SetCoord()
             return
-        elseif not retained or (retained.instanceID ~= nil and instanceID ~= nil and retained.instanceID ~= instanceID) then
+        elseif not retained or (retained.instanceID ~= nil and instanceID ~= nil
+            and retained.instanceID ~= WorldInstanceID(instanceID, retained.instanceID)) then
             self:SetArrowActive(false, 0, 0)
             return
         end

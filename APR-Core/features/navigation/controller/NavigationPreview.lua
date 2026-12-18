@@ -30,7 +30,8 @@ function nav:UpdateWalkingPreview(fragments, job)
     if first and not first.breakBefore then
         local path = first.path
         local row = self:PrepareGuidanceStep(
-            { kind = "walk", from = path[1], to = path[#path], path = path, instruction = fragments.instruction },
+            { kind = "walk", from = path[1], to = path[#path], path = path,
+                indoorExit = first.indoorExit, instruction = fragments.instruction },
             "preview",
             generation,
             self.start

@@ -210,6 +210,15 @@ local function PlayerPoint()
     if px and py then
         playerPoint.Coord.x, playerPoint.Coord.y, playerPoint.instanceID = px, py, instanceID
         playerPoint.uiMapID = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+        if data and data.GetSharedOutdoorWorld and APR.GetNavigationPlayerContext
+            and not (issecretvalue and issecretvalue(playerPoint.uiMapID))
+            and (not APR.CanAccessValue or APR:CanAccessValue(playerPoint.uiMapID))
+            and data:GetSharedOutdoorWorld(playerPoint.uiMapID, instanceID) then
+            local context = APR:GetNavigationPlayerContext()
+            if context and context.instanceID == instanceID and context.uiMapID == playerPoint.uiMapID then
+                playerPoint.instanceID = context.outdoorWorld or instanceID
+            end
+        end
         return playerPoint
     end
 end--[[APR_DIAG]]; PlayerPoint = APRTrace("APR-Core/features/navigation/map/MapLines.lua:206:PlayerPoint#19", PlayerPoint)--[[/APR_DIAG]]

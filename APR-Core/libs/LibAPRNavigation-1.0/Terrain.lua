@@ -2,7 +2,7 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
 local Runtime = Lib._TerrainNamespace
 Lib._TerrainNamespace = nil
-if not Runtime or not Lib:BeginModule("Terrain", 44) then return end
+if not Runtime or not Lib:BeginModule("Terrain", 45) then return end
 if Runtime.VisitBuildings then Lib.buildingCollision = {worlds={}, meshes={}} end
 Lib.guideTerrainVersion = 1
 Lib.terrainPackVersion = 1
@@ -795,7 +795,7 @@ function Provider:EstimateAccess(canWalk, flight, start, goal)
     end
 end
 
-local function SurveyedRoute(job, st, from, to)
+local function SurveyedPath(job, from, to)
     local index = job.owner.surveyedPassages
     if not index or not index[from.uiMapID] then return end
     for _, link in ipairs(index[from.uiMapID]) do
@@ -822,11 +822,17 @@ local function SurveyedRoute(job, st, from, to)
                     local a = path[i - 1]
                     path[i].surveyFrom = {x = a.x, y = a.y, z = a.z, accessKey = a.accessKey}
                 end
-                local yards, seconds, weightedSeconds = MeasureGround(job, path, st)
-                return {path = path, yards = yards, seconds = seconds, weightedSeconds = weightedSeconds}
+                return path
             end
         end
     end
+end
+
+local function SurveyedRoute(job, st, from, to)
+    local path = SurveyedPath(job, from, to)
+    if not path then return end
+    local yards, seconds, weightedSeconds = MeasureGround(job, path, st)
+    return {path = path, yards = yards, seconds = seconds, weightedSeconds = weightedSeconds}
 end
 
 -- The same directed floor and portal search as Forever, with Retail's
@@ -2365,8 +2371,12 @@ local function ResumeSurvey(job, st, from, path)
         points[#points + 1] = path[i]
     end
     points[2].surveyFrom = {x = from.x, y = from.y, z = points[1].z, accessKey = from.accessKey}
-    local yards, seconds = MeasureGround(job, points, st)
-    return {path = points, yards = yards, seconds = seconds, exterior = true, resumeExit = true}
+    -- The ordered turns are already known. Reading the terrain pages for
+    -- movement costs must not hold up the first turn on a cold start.
+    job.walkingPreview = { { path = points, departure = true, indoorExit = true } }
+    local yards, seconds, weightedSeconds = MeasureGround(job, points, st)
+    return {path = points, yards = yards, seconds = seconds, weightedSeconds = weightedSeconds,
+        exterior = true, resumeExit = true}
 end
 
 -- Prefer a measured exit to a nearby outdoor cell on the wrong side of
@@ -2382,8 +2392,8 @@ local function SurveyedExit(job, st, from)
         if a.indoors and b.indoors == false then
             local inside, outside = owner:ResolvePosition(a, {}), owner:ResolvePosition(b, {})
             if inside and outside and owner:CanWalk(from, inside) and not owner:RequiresJourneyCrossing(from, inside) then
-                local exit = SurveyedRoute(job, st, inside, outside)
-                local continuation = exit and ResumeSurvey(job, st, from, exit.path)
+                local exit = SurveyedPath(job, inside, outside)
+                local continuation = exit and ResumeSurvey(job, st, from, exit)
                 if continuation then return continuation end
                 local approach
                 if SameTerminal(from, inside) then
@@ -2393,13 +2403,14 @@ local function SurveyedExit(job, st, from)
                     if state == "ready" then approach = path end
                 end
                 if approach and exit then
+                    local yards, seconds = MeasureGround(job, exit, st)
                     approach.path.surveyIndex = #approach.path
-                    for i = 2, #exit.path do
+                    for i = 2, #exit do
                         Work()
-                        approach.path[#approach.path + 1] = exit.path[i]
+                        approach.path[#approach.path + 1] = exit[i]
                     end
-                    return {path = approach.path, seconds = approach.seconds + exit.seconds,
-                        yards = approach.yards + exit.yards, exterior = true}
+                    return {path = approach.path, seconds = approach.seconds + seconds,
+                        yards = approach.yards + yards, exterior = true}
                 end
             end
         end

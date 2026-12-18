@@ -15,12 +15,20 @@ APR.Arrow = APR:NewModule("Arrow")
 
 local mathAbs, mathAtan2, mathFloor = math.abs, math.atan2, math.floor
 
-local function WorldInstanceID(instanceID)
+local function WorldInstanceID(instanceID, expected)
     if (issecretvalue and issecretvalue(instanceID)) or (APR.CanAccessValue and not APR:CanAccessValue(instanceID)) then
         return nil
     end
     local data = APR.NavigationData
-    return data and data.GetWorldInstanceID and data:GetWorldInstanceID(instanceID) or instanceID
+    local world = data and data.GetWorldInstanceID and data:GetWorldInstanceID(instanceID) or instanceID
+    -- Only recheck the player's phase on a mismatch. The ordinary arrow
+    -- update and projections of authored targets stay independent of it.
+    if world and expected and world ~= expected and data and data.GetSharedOutdoorWorld
+        and APR.GetNavigationPlayerContext then
+        local context = APR:GetNavigationPlayerContext()
+        if context and context.instanceID == world and context.outdoorWorld == expected then return expected end
+    end
+    return world
 end--[[APR_DIAG]]; WorldInstanceID = APRTrace("APR-Core/features/navigation/Arrow.lua:18:WorldInstanceID#1", WorldInstanceID)--[[/APR_DIAG]]
 
 APR.Arrow.currentStep = 0

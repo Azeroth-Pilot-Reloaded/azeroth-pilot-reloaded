@@ -249,6 +249,13 @@ function APR:GetNavigationPlayerContext()
             or (data and data.GetFallbackMapForInstance and data:GetFallbackMapForInstance(world))
         mapSource = mapID and "catalogue" or "unavailable"
     end
+    -- UnitPosition can use the phased artwork's world after a portal.
+    -- Keep the native map for phase checks and the raw world for reports.
+    local outdoorWorld
+    if mapSource == "native" and kind == "none" and data and data.GetSharedOutdoorWorld then
+        local shared = data:GetSharedOutdoorWorld(mapID, world)
+        if shared and PlayerIndoors() == false then outdoorWorld = shared end
+    end
     local coordinatesAvailable = observedWorld ~= nil and x ~= nil and y ~= nil
     if not coordinatesAvailable and mapSource == "native" and kind and kind ~= "" and kind ~= "none" then
         local mapX, mapY = DelveMapPosition(data, mapID, world)
@@ -258,6 +265,7 @@ function APR:GetNavigationPlayerContext()
     end
     return {
         instanceID = world,
+        outdoorWorld = outdoorWorld,
         instanceName = name,
         instanceType = kind,
         -- GetInstanceInfo uses "none" outdoors. Do not restrict this to a
@@ -911,12 +919,13 @@ function APR:GetNavigationPlayerPosition(report)
         x = context.x,
         y = context.y,
         z = context.z,
-        instanceID = context.instanceID,
+        instanceID = context.outdoorWorld or context.instanceID,
         uiMapID = context.uiMapID,
         terrainPhase = context.terrainPhase,
         isInstance = context.isInstance or nil,
     }
     local data = self.NavigationData
+    if context.outdoorWorld then position.indoors = false end
     -- The terrain provider can resolve a surface when the native navigation
     -- position has a zero altitude placeholder.
     if position.z == 0 and data and data.profile == "retail" and data.GetWalkingProvider then
