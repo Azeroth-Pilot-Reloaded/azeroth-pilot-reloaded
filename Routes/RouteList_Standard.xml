@@ -11,6 +11,27 @@
     <Script file="Routes/Dragonflight/Dragonflight_Alliance.lua"/>
     <Script file="Routes/Dragonflight/Dragonflight_horde.lua"/>
 
+    <Script file="Routes/Events/AbyssAnglers.lua"/>
+    <Script file="Routes/Events/Anniversary.lua"/>
+    <Script file="Routes/Events/AqirInvasions.lua"/>
+    <Script file="Routes/Events/Brewfest.lua"/>
+    <Script file="Routes/Events/ChildrensWeek.lua"/>
+    <Script file="Routes/Events/CurseSurges.lua"/>
+    <Script file="Routes/Events/DarkmoonFaire.lua"/>
+    <Script file="Routes/Events/Dragonflight.lua"/>
+    <Script file="Routes/Events/HallowsEnd.lua"/>
+    <Script file="Routes/Events/HarvestFestival.lua"/>
+    <Script file="Routes/Events/LoveIsInTheAir.lua"/>
+    <Script file="Routes/Events/LunarFestival.lua"/>
+    <Script file="Routes/Events/Midsummer.lua"/>
+    <Script file="Routes/Events/Nightfall.lua"/>
+    <Script file="Routes/Events/Noblegarden.lua"/>
+    <Script file="Routes/Events/PilgrimsBounty.lua"/>
+    <Script file="Routes/Events/RitualSites.lua"/>
+    <Script file="Routes/Events/SirenIsle.lua"/>
+    <Script file="Routes/Events/VoidAssaults.lua"/>
+    <Script file="Routes/Events/WinterVeil.lua"/>
+
     <Script file="Routes/ExilesReach/ExilesReach_Horde.lua"/>
     <Script file="Routes/ExilesReach/ExilesReach_Alliance.lua"/>
 
