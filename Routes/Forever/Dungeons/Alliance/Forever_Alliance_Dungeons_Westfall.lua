@@ -1592,11 +1592,11 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Westfall"] = {
                 { quantity = 6, itemID = 12238, questID = 1141 },
             },
             Note = {
-                "COOKING_SKILL_10_TURN_DARKSHORE_STRIDER_MEAT",
+                "FOREVER_DARKSHORE_STRIDER_MEAT_COOKING",
                 "NOT_WANT_CANNOT_SKIP_STEP",
                 "BUY_COOKING_MEAT_AUCTION_HOUSE",
             },
-            SelfFoundNote = { "COOKING_SKILL_10_TURN_DARKSHORE_STRIDER_MEAT", "NOT_WANT_CANNOT_SKIP_STEP", "KEEP_BOAR_MEAT_COOKING" },
+            SelfFoundNote = { "FOREVER_DARKSHORE_STRIDER_MEAT_COOKING", "NOT_WANT_CANNOT_SKIP_STEP", "KEEP_BOAR_MEAT_COOKING" },
             Coord = { x = 660.28, y = -8814.55 },
             AnyOf = {
                 {
@@ -1681,7 +1681,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Westfall"] = {
             _index = 136,
         },
         {
-            Note = { "WAITING_BOAT_DOCK", "COOKING_50_WAITING", "LEVEL_FIRST_AID_WAITING_BOAT_DARKSHORE" },
+            Note = { "WAITING_BOAT_DOCK", "FOREVER_COOKING_PRACTICE_DURING_TRANSPORT", "LEVEL_FIRST_AID_WAITING_BOAT_DARKSHORE" },
             Boat = true,
             Coord = { x = 1330.1, y = -8645.4 },
             Range = 5,
@@ -1691,7 +1691,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Westfall"] = {
             _index = 137,
         },
         {
-            Note = { "WAITING_BOAT_DOCK", "COOKING_50_WAITING" },
+            Note = { "WAITING_BOAT_DOCK", "FOREVER_COOKING_PRACTICE_DURING_TRANSPORT" },
             Boat = true,
             Coord = { x = 1330.1, y = -8645.4 },
             Range = 5,

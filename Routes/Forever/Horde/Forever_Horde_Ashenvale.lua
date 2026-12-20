@@ -464,7 +464,7 @@ APR.RouteQuestStepList["Forever-Horde-Ashenvale"] = {
         },
         {
             Qpart = { [6482] = { 1 } },
-            Note = { "CAREFUL_3_THISTLEFURS_SPAWN_HALFWAY_CAVE_ANOTHER" },
+            Note = { "FOREVER_THISTLEFUR_CAVE_AMBUSH" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 38.73, 36.86),
             Range = 30,
             IsQuestOnQuest = 6482,
@@ -529,7 +529,7 @@ APR.RouteQuestStepList["Forever-Horde-Ashenvale"] = {
         },
         {
             Waypoint = 6441,
-            Note = { "CAREFUL_LEVEL_35_WANDERING_PROTECTOR_PVP_ELITE" },
+            Note = { "FOREVER_WANDERING_PROTECTOR_PVP_ELITE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 62.99, 44.16),
             Range = 20,
             IsQuestOnQuest = 6441,
@@ -583,7 +583,7 @@ APR.RouteQuestStepList["Forever-Horde-Ashenvale"] = {
         },
         {
             LootItems = { { quantity = 1, itemID = 16305, questID = 2 } },
-            Note = { "CAREFUL_SHARPTALON_LEVEL_31_PATROLS_AROUND_KITE" },
+            Note = { "FOREVER_SHARPTALON_KITE_PATROL" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 74.85, 68.195),
             Range = 30,
             Button = { ["2"] = 16305 },
@@ -595,7 +595,7 @@ APR.RouteQuestStepList["Forever-Horde-Ashenvale"] = {
         },
         {
             PickUp = { 2 },
-            Note = { "CAREFUL_SHARPTALON_LEVEL_31_PATROLS_AROUND_KITE" },
+            Note = { "FOREVER_SHARPTALON_KITE_PATROL" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 74.85, 68.195),
             Button = { ["2"] = 16305 },
             IsQuestCompleted = 6383,
@@ -764,7 +764,7 @@ APR.RouteQuestStepList["Forever-Horde-Ashenvale"] = {
             _index = 87,
         },
         {
-            Note = { "SOLO_QUEST_NEED_PLAY_CORRECTLY_2_WAYS" },
+            Note = { "FOREVER_SOLO_QUEST_TACTICS" },
             Class = "ROGUE",
             Race = { "Orc", "Scourge", "Skyborne", "Troll" },
             _index = 88,

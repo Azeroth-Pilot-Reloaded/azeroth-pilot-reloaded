@@ -541,7 +541,7 @@ APR.RouteQuestStepList["Forever-Alliance-Swamp-of-Sorrows"] = {
         },
         {
             Done = { 1393 },
-            Note = { "ERR_NOT_IN_COMBAT" },
+            Note = { "FOREVER_QUEST_LEAVE_COMBAT_BEFORE_TURN_IN" },
             Coord = { x = -3319.47, y = -10228.83 },
             IsQuestOnQuest = 1393,
             IsQuestReadyForTurnIn = 1393,

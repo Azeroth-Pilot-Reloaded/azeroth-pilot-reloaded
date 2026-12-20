@@ -442,7 +442,7 @@ APR.RouteQuestStepList["Forever-Horde-Arathi-Highlands"] = {
         },
         {
             UseItem = { itemID = 6052 },
-            Note = { "CYCLONIAN_LEVEL_40_ELITE_BRING_HELP_CANNOT" },
+            Note = { "FOREVER_CYCLONIAN_GROUP_ADVICE" },
             Class = "WARRIOR",
             IsQuestUncompleted = 1713,
             _index = 37,
@@ -650,7 +650,7 @@ APR.RouteQuestStepList["Forever-Horde-Arathi-Highlands"] = {
         },
         {
             Qpart = { [545] = { 1, 2 }, [557] = { 1 } },
-            Note = { "PATROL_DALARAN_RUINS_BETWEEN_10_3_78" },
+            Note = { "FOREVER_DALARAN_RUINS_PATROL" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1416, 20.5, 75.2),
             Range = 30,
             Zone = 1416,
@@ -719,7 +719,7 @@ APR.RouteQuestStepList["Forever-Horde-Arathi-Highlands"] = {
         },
         {
             Qpart = { [566] = { 1 } },
-            Note = { "SEARCH_SYNDICATE_CAMPS_47_4_17_0" },
+            Note = { "FOREVER_SEARCH_SYNDICATE_CAMPS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1416, 47.4, 17.0),
             Range = 20,
             RaidIcon = { { npcID = 2306, questID = 566, objectiveIndex = 1 } },
@@ -921,7 +921,7 @@ APR.RouteQuestStepList["Forever-Horde-Arathi-Highlands"] = {
         },
         {
             Qpart = { [652] = { 1 } },
-            Note = { "SCOUT_TARGET_EAGLE_EYE", "KILL_ADDS_ONE_TIME_INTERRUPT_SPELLS_RESET", "HARD_STEP_GROUP", "FOZRUK_PATROLS_21_1_36_5_30" },
+            Note = { "SCOUT_TARGET_EAGLE_EYE", "KILL_ADDS_ONE_TIME_INTERRUPT_SPELLS_RESET", "HARD_STEP_GROUP", "FOREVER_FOZRUK_PATROL" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1417, 30.5, 54.6),
             Range = 30,
             RaidIcon = { { npcID = 2611, questID = 652, objectiveIndex = 1 } },
@@ -931,7 +931,7 @@ APR.RouteQuestStepList["Forever-Horde-Arathi-Highlands"] = {
         },
         {
             Qpart = { [652] = { 1 } },
-            Note = { "FIND_KILL_FOZRUK_LOOT_ROD_ORDER_NOT", "HARD_STEP_GROUP", "FOZRUK_PATROLS_21_1_36_5_30" },
+            Note = { "FIND_KILL_FOZRUK_LOOT_ROD_ORDER_NOT", "HARD_STEP_GROUP", "FOREVER_FOZRUK_PATROL" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1417, 30.5, 54.6),
             Range = 30,
             RaidIcon = { { npcID = 2611, questID = 652, objectiveIndex = 1 } },
@@ -941,7 +941,7 @@ APR.RouteQuestStepList["Forever-Horde-Arathi-Highlands"] = {
         },
         {
             Qpart = { [652] = { 1 } },
-            Note = { "FIND_KILL_FOZRUK_LOOT_ROD_ORDER_NOT", "FOZRUK_FEARED_SLEEBY_HEAL_HARD_QUEST_SOLO", "FOZRUK_PATROLS_21_1_36_5_30" },
+            Note = { "FIND_KILL_FOZRUK_LOOT_ROD_ORDER_NOT", "FOZRUK_FEARED_SLEEBY_HEAL_HARD_QUEST_SOLO", "FOREVER_FOZRUK_PATROL" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1417, 30.5, 54.6),
             Range = 30,
             RaidIcon = { { npcID = 2611, questID = 652, objectiveIndex = 1 } },
@@ -986,7 +986,7 @@ APR.RouteQuestStepList["Forever-Horde-Arathi-Highlands"] = {
         },
         {
             Done = { 652 },
-            Note = { "TURN_PARTY_LEVEL_42_ELITE_SPAWNS_SOLO" },
+            Note = { "FOREVER_PARTY_TURN_IN_ELITE_SPAWN" },
             Coord = { x = -2165.19, y = -1527.49 },
             IsQuestReadyForTurnIn = 652,
             Zone = 1417,
@@ -1279,7 +1279,7 @@ APR.RouteQuestStepList["Forever-Horde-Arathi-Highlands"] = {
         },
         {
             Qpart = { [665] = { 1 } },
-            Note = { "TWO_ENEMIES_APPEAR_ROLEPLAY_READY", "ENEMIES_LEVEL_40_TAKE_AGGRO_OFF_ESCORT" },
+            Note = { "TWO_ENEMIES_APPEAR_ROLEPLAY_READY", "FOREVER_ESCORT_PROTECT_FROM_ATTACKERS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1417, 35.7, 79.7),
             Range = 30,
             Zone = 1417,

@@ -381,7 +381,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
             Qpart = { [962] = { 1 } },
             Note = {
                 "LOOT_SERPENTBLOOM_GROUND",
-                "RECOMMENDED_MAXIMUM_3_PLAYERS_ATTEMPT_COMPLETE",
+                "FOREVER_QUEST_GROUP_SIZE_ADVICE",
                 "FIND_HERBS_ENABLED_SEE_MINIMAP",
             },
             NoArrow = true,
@@ -393,7 +393,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
         },
         {
             Qpart = { [962] = { 1 } },
-            Note = { "LOOT_SERPENTBLOOM_GROUND", "RECOMMENDED_MAXIMUM_3_PLAYERS_ATTEMPT_COMPLETE" },
+            Note = { "LOOT_SERPENTBLOOM_GROUND", "FOREVER_QUEST_GROUP_SIZE_ADVICE" },
             NoArrow = true,
             Dungeon = "WC",
             InstanceQuest = true,
@@ -764,7 +764,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
             Note = {
                 "KILL_WARLORD_KROM_ZAR_APPEARS_LOOT_BANNER_DROPS",
                 "CAREFUL_STRONG_ELITE_GUARDED_LEAST_TWO_KOLKAR",
-                "TAKE_3_MINUTES_SPAWNS",
+                "FOREVER_WAIT_FOR_DELAYED_SPAWN",
             },
             Coord = { x = -1884.39, y = -289.38 },
             Range = 30,
@@ -1663,7 +1663,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Wailing-Caverns"] = {
                 "MOB_TAKE_INCREASED_DAMAGE_CERTAIN_ABILITIES",
                 "USE_AMBUSH_MUTATED_VENTURE_CO_DRONES",
                 "USE_RUPTURE_VENTURE_CO_PATROLLERS",
-                "USE_EVISCERATE_VENTURE_CO_LOOKOUTS_1_COMBO",
+                "FOREVER_VENTURE_CO_LOOKOUT_EVISCERATE",
             },
             Class = "ROGUE",
             _index = 173,

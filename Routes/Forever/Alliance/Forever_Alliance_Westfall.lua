@@ -77,7 +77,7 @@ APR.RouteQuestStepList["Forever-Alliance-Westfall"] = {
         },
         {
             LootItems = { { itemID = 729, quantity = 3, questID = 38 }, { itemID = 730, quantity = 3, questID = 38 }, { itemID = 731, quantity = 3, questID = 38 }, { itemID = 732, quantity = 3, questID = 38 }, { itemID = 723, quantity = 8, questID = 22 }, { itemID = 255007, quantity = 14, questID = 92909 } },
-            Note = { "OPTIONAL_BUY_MISSING_QUEST_SUPPLIES_AUCTION_HOUSE", "WESTFALL_STEW_3_STRINGY_VULTURE_MEAT_3" },
+            Note = { "OPTIONAL_BUY_MISSING_QUEST_SUPPLIES_AUCTION_HOUSE", "FOREVER_WESTFALL_STEW_INGREDIENTS" },
             Coord = { x = 660.28, y = -8814.55 },
             Range = 5,
             AnyOf = { { ItemCount = { itemID = 723, count = 8, operator = "<" }, IsQuestUncompleted = 22 }, { ItemCount = { itemID = 729, count = 3, operator = "<" }, IsQuestUncompleted = 38 }, { ItemCount = { itemID = 730, count = 3, operator = "<" }, IsQuestUncompleted = 38 }, { ItemCount = { itemID = 731, count = 3, operator = "<" }, IsQuestUncompleted = 38 }, { ItemCount = { itemID = 732, count = 3, operator = "<" }, IsQuestUncompleted = 38 }, { ItemCount = { itemID = 255007, count = 14, operator = "<" }, IsQuestUncompleted = 92909 } },
@@ -421,7 +421,7 @@ APR.RouteQuestStepList["Forever-Alliance-Westfall"] = {
         },
         {
             LootItems = { { itemID = 732, quantity = 3, questID = 38 }, { itemID = 814, quantity = 5, questID = 103 } },
-            Note = { "KEEP_5_FLASKS_OIL_DARKSHORE" },
+            Note = { "FOREVER_DARKSHORE_KEEP_FLASKS_OF_OIL" },
             Coord = { x = 1238.67, y = -9907.73 },
             Range = 30,
             RaidIcon = { { npcID = 114 } },
@@ -676,7 +676,7 @@ APR.RouteQuestStepList["Forever-Alliance-Westfall"] = {
         },
         {
             BuyMerchant = { { itemID = 4470, quantity = 1 } },
-            Note = { "YOU_NEED_50_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = 596.4, y = -8831.7 },
             HasSpell = 2550,
             ItemCount = { count = 1, itemID = 4470, operator = "<" },
@@ -687,7 +687,7 @@ APR.RouteQuestStepList["Forever-Alliance-Westfall"] = {
         },
         {
             BuyMerchant = { { itemID = 4471, quantity = 1 } },
-            Note = { "YOU_NEED_50_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = 596.4, y = -8831.7 },
             HasSpell = 2550,
             ItemCount = { count = 1, itemID = 4471, operator = "<" },
@@ -698,7 +698,7 @@ APR.RouteQuestStepList["Forever-Alliance-Westfall"] = {
         },
         {
             LootItems = { { itemID = 5469, quantity = 5 }, { itemID = 12238, quantity = 6 } },
-            Note = { "OPTIONAL_BUY_MISSING_QUEST_SUPPLIES_AUCTION_HOUSE", "KNOW_COOKING_BELOW_SKILL_50_BUY_AFFORDABLE" },
+            Note = { "OPTIONAL_BUY_MISSING_QUEST_SUPPLIES_AUCTION_HOUSE", "FOREVER_COOKING_OPTIONAL_PURCHASE" },
             Coord = { x = 660.28, y = -8814.55 },
             Range = 5,
             AnyOf = { { HasSpell = 2550, Skill = { skill = "cooking", rank = 50, operator = "<" }, ItemCount = { itemIDs = { 769, 2672 }, count = 1, operator = "<" } }, { ItemCount = { itemID = 12238, count = 6, operator = "<" }, IsQuestUncompleted = 1141 }, { ItemCount = { itemID = 5469, count = 5, operator = "<" }, IsQuestUncompleted = 2178 } },
@@ -896,7 +896,7 @@ APR.RouteQuestStepList["Forever-Alliance-Westfall"] = {
             _index = 98,
         },
         {
-            Note = { "COOKING_50_WAITING" },
+            Note = { "FOREVER_COOKING_PRACTICE_DURING_TRANSPORT" },
             Boat = true,
             Coord = { x = 1330.1, y = -8645.4 },
             Range = 5,

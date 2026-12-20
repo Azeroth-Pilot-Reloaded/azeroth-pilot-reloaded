@@ -150,7 +150,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Elwynn-Dwarf-Gnome"] = {
             DroppableQuest = { MobId = 97, Qid = 123, Text = "Riverpaw Runt" },
             Note = {
                 "GOLD_PICKUP_SCHEDULE_RARE_DROP_IGNORE_STEP_NOT_GET",
-                "GRUFF_SWIFTBITE_RARE_SPAWN_100_DROP_CHANCE",
+                "FOREVER_GRUFF_SWIFTBITE_RARE_DROP",
             },
             Class = "WARLOCK",
             _index = 15,
@@ -337,7 +337,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Elwynn-Dwarf-Gnome"] = {
             Note = {
                 "PRINCESS_AGGRO_PORCINE_ENTOURAGE",
                 "TARGET_CHARGE_DEALS_HEAVY_DAMAGE",
-                "POOL_100_RAGE_ENGAGING",
+                "FOREVER_POOL_RAGE_BEFORE_COMBAT",
                 "READY_USE_LESSER_HEALING_POTION",
             },
             Coord = { x = -869.87, y = -9768.1 },

@@ -2766,7 +2766,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Dwarf-Gnome"] = {
         },
         {
             BuyMerchant = { { itemID = 4470, quantity = 1 } },
-            Note = { "YOU_NEED_50_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = -2952.46, y = -5381.87 },
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR" },
             HasSpell = 2550,
@@ -2778,7 +2778,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Dwarf-Gnome"] = {
         },
         {
             BuyMerchant = { { itemID = 4471, quantity = 1 } },
-            Note = { "YOU_NEED_50_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = -2952.46, y = -5381.87 },
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR" },
             HasSpell = 2550,

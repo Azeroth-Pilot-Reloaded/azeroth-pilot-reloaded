@@ -252,7 +252,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             PickUp = { 4984 },
-            Note = { "BEWARE_INSTANT_AOE_STUN_LASTING_5_SECONDS" },
+            Note = { "FOREVER_INSTANT_AREA_STUN" },
             Coord = { x = -1893.85, y = 1513.02 },
             RaidIcon = { { npcID = 10739, questID = 4984 } },
             Zone = 1422,
@@ -483,7 +483,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             Qpart = { [5222] = { 1 } },
-            Note = { "CAULDRON_GUARDIAN_APPEARS_APPROACH", "BEWARE_INSTANT_AOE_STUN_LASTING_5_SECONDS" },
+            Note = { "CAULDRON_GUARDIAN_APPEARS_APPROACH", "FOREVER_INSTANT_AREA_STUN" },
             Coord = { x = -1863.24, y = 1473.18 },
             Range = 10,
             RaidIcon = { { npcID = 11076, questID = 5222, objectiveIndex = 1 } },
@@ -504,7 +504,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             Done = { 4984 },
-            Note = { "BEWARE_INSTANT_AOE_STUN_LASTING_5_SECONDS" },
+            Note = { "FOREVER_INSTANT_AREA_STUN" },
             Coord = { x = -1893.85, y = 1513.02 },
             RaidIcon = { { npcID = 10739, questID = 4984 } },
             Zone = 1422,
@@ -512,7 +512,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             PickUp = { 4985 },
-            Note = { "BEWARE_INSTANT_AOE_STUN_LASTING_5_SECONDS" },
+            Note = { "FOREVER_INSTANT_AREA_STUN" },
             Coord = { x = -1893.85, y = 1513.02 },
             RaidIcon = { { npcID = 10739, questID = 4985 } },
             Zone = 1422,
@@ -566,7 +566,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         {
             Qpart = { [6185] = { 2, 4 } },
             Fillers = { [5542] = { 1 }, [5543] = { 1 }, [5544] = { 1 } },
-            Note = { "LOOT_SI_7_INSIGNIA_HUMAN_REMAINS" },
+            Note = { "FOREVER_HUMAN_REMAINS_SI_INSIGNIA" },
             Coord = { x = -3240.84, y = 1865.2 },
             IsQuestOnQuest = 6185,
             Zone = 1423,
@@ -575,7 +575,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         {
             Qpart = { [6185] = { 3 } },
             Fillers = { [5542] = { 1 }, [5543] = { 1 }, [5544] = { 1 } },
-            Note = { "LOOT_SI_7_INSIGNIA_HUMAN_REMAINS" },
+            Note = { "FOREVER_HUMAN_REMAINS_SI_INSIGNIA" },
             Coord = { x = -3300.41, y = 1867.16 },
             IsQuestOnQuest = 6185,
             Zone = 1423,
@@ -584,7 +584,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         {
             Qpart = { [6185] = { 1 } },
             Fillers = { [5542] = { 1 }, [5543] = { 1 }, [5544] = { 1 } },
-            Note = { "LOOT_SI_7_INSIGNIA_HUMAN_REMAINS" },
+            Note = { "FOREVER_HUMAN_REMAINS_SI_INSIGNIA" },
             Coord = { x = -3300.45, y = 1738.79 },
             IsQuestOnQuest = 6185,
             Zone = 1423,
@@ -921,7 +921,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
             _index = 106,
         },
         {
-            Note = { "DIRT_MOUND_SUMMONS_TARGET_3_GUARDS" },
+            Note = { "FOREVER_DIRT_MOUND_AMBUSH" },
             Coord = { x = -3281.13, y = 1557.28 },
             SpellTrigger = 6478,
             IsQuestOnQuest = 5781,
@@ -1504,7 +1504,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             Done = { 4985 },
-            Note = { "BEWARE_INSTANT_AOE_STUN_LASTING_5_SECONDS" },
+            Note = { "FOREVER_INSTANT_AREA_STUN" },
             Coord = { x = -1893.85, y = 1513.02 },
             RaidIcon = { { npcID = 10739, questID = 4985 } },
             Zone = 1422,
@@ -1512,7 +1512,7 @@ APR.RouteQuestStepList["Forever-Alliance-Eastern-Plaguelands"] = {
         },
         {
             PickUp = { 4986 },
-            Note = { "BEWARE_INSTANT_AOE_STUN_LASTING_5_SECONDS" },
+            Note = { "FOREVER_INSTANT_AREA_STUN" },
             Coord = { x = -1893.85, y = 1513.02 },
             RaidIcon = { { npcID = 10739, questID = 4986 } },
             Zone = 1422,

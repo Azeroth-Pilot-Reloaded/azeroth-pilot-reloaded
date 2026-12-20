@@ -649,7 +649,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Scarlet-Monastery"] = {
         },
         {
             Qpart = { [79963] = { 1 } },
-            Note = { "HEAL_HIM_ABOVE_90_HP" },
+            Note = { "DRAGONFLIGHT_HEAL_TARGET_NEARLY_TO_FULL" },
             NoArrow = true,
             Dungeon = "INSTANCE_189",
             InstanceQuest = true,

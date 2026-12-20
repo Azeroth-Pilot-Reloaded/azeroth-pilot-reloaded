@@ -69,7 +69,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Stonetalon-Barrens"] = {
         },
         {
             Qpart = { [6629] = { 1, 2 } },
-            Note = { "KILL_6_BRUTES_STARTING_QUEST_INSIDE" },
+            Note = { "FOREVER_KILL_BRUTES" },
             Coord = { x = -311.675, y = 101.64 },
             Range = 30,
             Zone = 1442,

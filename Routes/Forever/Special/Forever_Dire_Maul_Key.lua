@@ -2,7 +2,7 @@ local L = LibStub("AceLocale-3.0"):GetLocale("APR")
 local hasKey = { ItemCount = { itemID = 18249, count = 1, includeBank = true } }
 
 APR.RouteQuestStepList["Forever-Dire-Maul-Key"] = {
-    label = L["Forever - Dungeon - Dire Maul"] .. " - " .. (KEYRING or L["OPTIONAL_KEY_SIDE_QUEST"]),
+    label = L["Forever - Dungeon - Dire Maul Key"],
     expansion = APR.EXPANSIONS.Forever,
     gameVersion = APR.GAME_VERSIONS.Forever,
     category = APR.CATEGORIES.Dungeons,

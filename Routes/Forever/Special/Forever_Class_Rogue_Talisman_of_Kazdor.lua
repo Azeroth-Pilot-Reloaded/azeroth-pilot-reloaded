@@ -4,10 +4,9 @@ local fahrad = { x = -1581.5, y = 0.5, z = 203.9 }
 local zan = { x = -1624.5, y = 7.5, z = 189.6 }
 local deadDrop = { x = 1471, y = -321, z = 31.8 }
 local needsChest = { IsQuestOnQuest = 80411, Not = { IsQuestReadyForTurnIn = 80411 } }
-local rogue = LOCALIZED_CLASS_NAMES_MALE.ROGUE or APR.CATEGORIES.Class
 
 APR.RouteQuestStepList["Forever-Class-Rogue-Talisman-of-Kazdor"] = {
-    label = rogue .. " - " .. (DUNGEON_FLOOR_ZULFARRAK or L["Forever - Dungeon - Zul'Farrak"]),
+    label = L["Forever - Class - Rogue - Talisman of Kazdor"],
     description = L["SOLO_ONLY"],
     expansion = APR.EXPANSIONS.Forever,
     gameVersion = APR.GAME_VERSIONS.Forever,

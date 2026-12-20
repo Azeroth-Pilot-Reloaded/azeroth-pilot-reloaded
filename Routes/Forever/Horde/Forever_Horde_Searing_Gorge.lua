@@ -325,7 +325,7 @@ APR.RouteQuestStepList["Forever-Horde-Searing-Gorge"] = {
         },
         {
             Qpart = { [7722] = { 1 } },
-            Note = { "EXIT_CAVE_AGAIN_ENTER_RIGHT_SIDE_CLEAR", "HARD_STEP_GROUP", "BUILD_UP_25_RAGE_CAST_INTIMIDATING_SHOUT" },
+            Note = { "EXIT_CAVE_AGAIN_ENTER_RIGHT_SIDE_CLEAR", "HARD_STEP_GROUP", "FOREVER_INTIMIDATING_SHOUT_POOL_RAGE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1427, 40.45, 35.75),
             Class = "WARRIOR",
             IsQuestOnQuest = 7722,
@@ -344,7 +344,7 @@ APR.RouteQuestStepList["Forever-Horde-Searing-Gorge"] = {
         },
         {
             Qpart = { [7722] = { 1 } },
-            Note = { "EXIT_CAVE_AGAIN_ENTER_RIGHT_SIDE_CLEAR", "USE_POLYMORPH_MALTORIUS_FROSTNOVA_OTHER_2_ELITES" },
+            Note = { "EXIT_CAVE_AGAIN_ENTER_RIGHT_SIDE_CLEAR", "FOREVER_MALTORIUS_POLYMORPH_FROST_NOVA" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1427, 40.45, 35.75),
             Class = "MAGE",
             IsQuestOnQuest = 7722,
@@ -374,7 +374,7 @@ APR.RouteQuestStepList["Forever-Horde-Searing-Gorge"] = {
         },
         {
             Qpart = { [7722] = { 1 } },
-            Note = { "EXIT_CAVE_AGAIN_ENTER_RIGHT_SIDE_CLEAR", "HARD_STEP_GROUP", "GO_PULL_3_MOBS_USE_AOE_FEAR" },
+            Note = { "EXIT_CAVE_AGAIN_ENTER_RIGHT_SIDE_CLEAR", "HARD_STEP_GROUP", "FOREVER_FEAR_MULTIPLE_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1427, 40.45, 35.75),
             Class = "PRIEST",
             IsQuestOnQuest = 7722,
@@ -470,7 +470,7 @@ APR.RouteQuestStepList["Forever-Horde-Searing-Gorge"] = {
         },
         {
             Qpart = { [3452] = { 1 } },
-            Note = { "CAREFUL_QUEST_HARD_AWARE_DARK_SHAMANS_2000" },
+            Note = { "FOREVER_DARK_SHAMAN_HEAL_AND_SHOCK" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1427, 24.805, 32.35),
             Range = 30,
             RaidIcon = { { npcID = 5860, questID = 3452, objectiveIndex = 1 }, { npcID = 5861, questID = 3452, objectiveIndex = 1 }, { npcID = 5862, questID = 3452, objectiveIndex = 1 }, { npcID = 8419, questID = 3452, objectiveIndex = 1 } },

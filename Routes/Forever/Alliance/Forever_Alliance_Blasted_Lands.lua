@@ -45,8 +45,8 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
     },
     steps = {
         {
-            Note = { "OPTIONAL_BUY_MISSING_QUEST_SUPPLIES_AUCTION_HOUSE", "FIVE_QUESTS_14_VULTURE_GIZZARDS_11_BASILISK", "KEEP_IMPERFECT_DRAENETHYST_FRAGMENTS_FLAWLESS_DRAENETHYST" },
-            SelfFoundNote = { "FIVE_QUESTS_14_VULTURE_GIZZARDS_11_BASILISK", "KEEP_IMPERFECT_DRAENETHYST_FRAGMENTS_FLAWLESS_DRAENETHYST" },
+            Note = { "OPTIONAL_BUY_MISSING_QUEST_SUPPLIES_AUCTION_HOUSE", "FOREVER_BLASTED_LANDS_BEAST_PARTS", "KEEP_IMPERFECT_DRAENETHYST_FRAGMENTS_FLAWLESS_DRAENETHYST" },
+            SelfFoundNote = { "FOREVER_BLASTED_LANDS_BEAST_PARTS", "KEEP_IMPERFECT_DRAENETHYST_FRAGMENTS_FLAWLESS_DRAENETHYST" },
             Coord = { x = 660.28, y = -8814.55 },
             OnlyInZones = { 1453 },
             SkipForLvl = 52,
@@ -139,7 +139,7 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
         },
         {
             LootItems = { { quantity = 3, itemID = 8393, questID = 2585 }, { quantity = 2, itemID = 8396, questID = 2585 }, { quantity = 1, itemID = 8392, questID = 2585 } },
-            Note = { "PRIORITIZE_SCORPIDS_VULTURES_BOARS_RECEIVE_25_AGILITY", "KILL_SHARED_SPAWN_ENEMIES" },
+            Note = { "FOREVER_AGILITY_BUFF_BEAST_PRIORITY", "KILL_SHARED_SPAWN_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1419, 49.0, 18.2),
             Range = 30,
             RaidIcon = { { npcID = 5988 }, { npcID = 5982 }, { npcID = 5983 }, { npcID = 5992 }, { npcID = 5993 } },
@@ -172,7 +172,7 @@ APR.RouteQuestStepList["Forever-Alliance-Blasted-Lands"] = {
         },
         {
             LootItems = { { quantity = 3, itemID = 8391, questID = 2581 }, { quantity = 2, itemID = 8392, questID = 2581 }, { quantity = 1, itemID = 8393, questID = 2581 } },
-            Note = { "PRIORITIZE_HYENAS_BOARS_SCORPIDS_RECEIVE_25_STRENGTH", "KILL_SHARED_SPAWN_ENEMIES" },
+            Note = { "FOREVER_STRENGTH_BUFF_BEAST_PRIORITY", "KILL_SHARED_SPAWN_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1419, 49.0, 18.2),
             Range = 30,
             RaidIcon = { { npcID = 5984 }, { npcID = 5985 }, { npcID = 5992 }, { npcID = 5993 }, { npcID = 5988 } },

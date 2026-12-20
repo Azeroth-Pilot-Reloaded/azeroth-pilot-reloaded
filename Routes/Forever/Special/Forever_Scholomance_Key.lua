@@ -1,6 +1,6 @@
 local L = LibStub("AceLocale-3.0"):GetLocale("APR")
 local map = APR.worldCoordinateConverter
-local label = L["Forever - Dungeon - Scholomance"] .. " - " .. (KEYRING or L["OPTIONAL_KEY_SIDE_QUEST"])
+local label = L["Forever - Dungeon - Scholomance Key"]
 local ashlam = map:ConvertMapCoordinate(1422, 42.7, 84.03)
 local arbington = map:ConvertMapCoordinate(1422, 42.66, 83.77)
 local derrington = map:ConvertMapCoordinate(1420, 83.13, 68.94)

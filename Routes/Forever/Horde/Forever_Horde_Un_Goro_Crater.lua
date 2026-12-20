@@ -306,7 +306,7 @@ APR.RouteQuestStepList["Forever-Horde-Un-Goro-Crater"] = {
         },
         {
             Qpart = { [4289] = { 2, 3, 1 } },
-            Note = { "CAREFUL_UN_GORO_GORILLAS_CALL_HELP_90" },
+            Note = { "FOREVER_UN_GORO_GORILLAS_CALL_HELP" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1449, 65.685, 15.72),
             Range = 30,
             RaidIcon = { { npcID = 6514, questID = 4289, objectiveIndex = 1 }, { npcID = 6513, questID = 4289, objectiveIndex = 2 }, { npcID = 6516, questID = 4289, objectiveIndex = 3 } },

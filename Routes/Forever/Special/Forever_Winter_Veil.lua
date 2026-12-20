@@ -1,3 +1,4 @@
+local L = LibStub("AceLocale-3.0"):GetLocale("APR")
 local map = APR.worldCoordinateConverter
 
 -- Manual seasonal routes. Pick up the capital errands together and finish the
@@ -89,7 +90,7 @@ for _, faction in ipairs({ "Alliance", "Horde" }) do
             IsQuestOnQuest = treats, ItemCount = needsEggs, Range = 150, Zone = 1436,
         },
         {
-            Qpart = { [treats] = { 1 } }, IsQuestOnQuest = treats, Note = { "COOK_EGGS_SPICES_USEFUL" },
+            Qpart = { [treats] = { 1 } }, IsQuestOnQuest = treats, Note = { "FOREVER_WINTER_VEIL_GINGERBREAD" },
             SpellButton = { [treats .. "-1"] = 2550 }, NoArrow = true,
         },
         {
@@ -130,7 +131,7 @@ for _, faction in ipairs({ "Alliance", "Horde" }) do
     end
 
     APR.RouteQuestStepList["Forever-" .. faction .. "-Winter-Veil"] = {
-        label = APR.CATEGORIES.Events .. " - " .. (MONTH_DECEMBER or "12"),
+        label = L["Forever - Event - Feast of Winter Veil"],
         expansion = APR.EXPANSIONS.Forever,
         gameVersion = APR.GAME_VERSIONS.Forever,
         category = APR.CATEGORIES.Events,

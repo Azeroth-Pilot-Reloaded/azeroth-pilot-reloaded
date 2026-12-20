@@ -3969,7 +3969,7 @@ APR.RouteQuestStepList["2395-Voidstorm"] = {
         },
         {
             Grind = 90,
-            ExtraLineText = "MUST_BE_90_UNLOCK_FINAL_QUEST_CHAIN",
+            ExtraLineText = "MIDNIGHT_FINAL_CHAIN_LEVEL_REQUIREMENT",
             Coord = { x = -609, y = 882.9 },
             Zone = 2405,
             _index = 526,
@@ -6199,7 +6199,7 @@ APR.RouteQuestStepList["2395-Voidstorm-Campaign-Only"] = {
         },
         {
             Grind = 90,
-            ExtraLineText = "MUST_BE_90_UNLOCK_FINAL_QUEST_CHAIN",
+            ExtraLineText = "MIDNIGHT_FINAL_CHAIN_LEVEL_REQUIREMENT",
             Coord = { x = -609, y = 882.9 },
             Zone = 2405,
             _index = 197,

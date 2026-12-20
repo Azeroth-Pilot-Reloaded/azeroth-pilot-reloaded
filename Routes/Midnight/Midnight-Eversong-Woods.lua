@@ -4766,7 +4766,7 @@ APR.RouteQuestStepList["2393-Eversong-Woods"] = {
         },
         {
             Grind = 90,
-            ExtraLineText = "MUST_BE_90_UNLOCK_FINAL_QUEST_CHAIN",
+            ExtraLineText = "MIDNIGHT_FINAL_CHAIN_LEVEL_REQUIREMENT",
             _index = 657,
         },
         {

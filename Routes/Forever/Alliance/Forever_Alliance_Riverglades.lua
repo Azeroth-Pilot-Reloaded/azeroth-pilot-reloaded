@@ -2123,7 +2123,7 @@ APR.RouteQuestStepList["Forever-Alliance-Riverglades"] = {
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 5238, quantity = 1 } },
-            Note = { "EQUIP_WAND_LEVEL_40" },
+            Note = { "FOREVER_EQUIP_PITCHWOOD_WAND" },
             Coord = { x = 804.95, y = -8862.74 },
             Range = 5,
             Class = "PRIEST",
@@ -2304,8 +2304,8 @@ APR.RouteQuestStepList["Forever-Alliance-Riverglades"] = {
             _index = 259,
         },
         {
-            Note = { "LEVEL_UP_FIRST_AID_225_POSSIBLE_HEAD", "BUY_MAGEWEAVE_CLOTH_AUCTION_HOUSE_REQUIRED" },
-            SelfFoundNote = { "LEVEL_UP_FIRST_AID_225_POSSIBLE_HEAD" },
+            Note = { "FOREVER_THERAMORE_FIRST_AID_TRAINING", "BUY_MAGEWEAVE_CLOTH_AUCTION_HOUSE_REQUIRED" },
+            SelfFoundNote = { "FOREVER_THERAMORE_FIRST_AID_TRAINING" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 25.8, 75.5),
             Range = 5,
             Skill = { skill = "firstaid", rank = 225, operator = "<" },

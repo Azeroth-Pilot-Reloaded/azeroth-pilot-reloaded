@@ -338,7 +338,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-First-Visit"] = {
         {
             Qpart = { [203] = { 1 }, [204] = { 1 } },
             Note = { "KURZEN_MEDICINE_MEN_DROP_LIFEROOT_SAVE_WHIRLWIND", "HOLD_GREEN_HILLS_STRANGLETHORN_PAGES_FIND_TRADE" },
-            SelfFoundNote = { "KURZEN_MEDICINE_MEN_DROP_LIFEROOT_SAVE_WHIRLWIND", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27" },
+            SelfFoundNote = { "KURZEN_MEDICINE_MEN_DROP_LIFEROOT_SAVE_WHIRLWIND", "FOREVER_STRANGLETHORN_PAGES_OPENING_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_SECOND_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_THIRD_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_FINAL_CHAPTER" },
             Coord = { x = -646.26, y = -11604.8 },
             Range = 30,
             RaidIcon = { { npcID = 940, questID = 204, objectiveIndex = 1 }, { npcID = 937, questID = 203, objectiveIndex = 1 } },
@@ -349,7 +349,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-First-Visit"] = {
         {
             Qpart = { [203] = { 1 }, [204] = { 1 } },
             Note = { "HOLD_GREEN_HILLS_STRANGLETHORN_PAGES_FIND_TRADE" },
-            SelfFoundNote = { "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27" },
+            SelfFoundNote = { "FOREVER_STRANGLETHORN_PAGES_OPENING_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_SECOND_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_THIRD_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_FINAL_CHAPTER" },
             Coord = { x = -646.26, y = -11604.8 },
             Range = 30,
             RaidIcon = { { npcID = 940, questID = 204, objectiveIndex = 1 }, { npcID = 937, questID = 203, objectiveIndex = 1 } },
@@ -516,7 +516,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-First-Visit"] = {
         },
         {
             Qpart = { [605] = { 1 } },
-            Note = { "CRYSTAL_SPINE_BASILISKS_CAST_CRYSTAL_GAZE_6" },
+            Note = { "FOREVER_CRYSTAL_SPINE_BASILISK_GAZE" },
             Coord = { x = 606.375, y = -11928.76 },
             Range = 30,
             RaidIcon = { { npcID = 689, questID = 605, objectiveIndex = 1 } },
@@ -1360,7 +1360,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             EquipItem = { itemID = 7297, slot = 17 },
-            Note = { "CLEAR_WAY_2ND_FLOOR_HOUSE", "EQUIP_MORBENT_BANE_OFF_HAND", "EQUIP_WEAPON_OFF_HAND_WEAKENING_TARGET" },
+            Note = { "FOREVER_CLEAR_HOUSE_UPSTAIRS", "EQUIP_MORBENT_BANE_OFF_HAND", "EQUIP_WEAPON_OFF_HAND_WEAKENING_TARGET" },
             IsQuestUncompleted = 55,
             _index = 19,
         },
@@ -1597,7 +1597,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             Qpart = { [574] = { 1, 2 } },
-            Note = { "STEALTHED", "SAVE_15_SILK_CLOTH_QUEST_LATER_SEARING" },
+            Note = { "STEALTHED", "FOREVER_SEARING_GORGE_SAVE_SILK_CLOTH" },
             Coord = { x = -789.2, y = -11480.58 },
             Range = 30,
             RaidIcon = { { npcID = 938, questID = 574, objectiveIndex = 1 }, { npcID = 941, questID = 574, objectiveIndex = 2 } },
@@ -1673,7 +1673,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             Qpart = { [195] = { 1 } },
-            Note = { "BEWARE_MELEE_STUN_2_SECONDS", "DISARM_5_SECONDS" },
+            Note = { "FOREVER_MELEE_STUN", "FOREVER_ENEMY_DISARM_DURATION" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 38.1, 20.5),
             Range = 30,
             RaidIcon = { { npcID = 686, questID = 195, objectiveIndex = 1 } },
@@ -1684,7 +1684,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             Qpart = { [195] = { 1 } },
-            Note = { "BEWARE_MELEE_STUN_2_SECONDS" },
+            Note = { "FOREVER_MELEE_STUN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 38.1, 20.5),
             Range = 30,
             RaidIcon = { { npcID = 686, questID = 195, objectiveIndex = 1 } },
@@ -1793,7 +1793,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Second-Visit"] = {
         {
             Qpart = { [189] = { 1 } },
             Fillers = { [1712] = { 2 } },
-            Note = { "SAVE_15_SILK_CLOTH_QUEST_LATER_SEARING" },
+            Note = { "FOREVER_SEARING_GORGE_SAVE_SILK_CLOTH" },
             Coord = { x = 601.27, y = -11702.65 },
             Range = 30,
             RaidIcon = { { npcID = 694 }, { npcID = 699 }, { npcID = 597 }, { npcID = 671 }, { npcID = 595 }, { npcID = 701 }, { npcID = 702 }, { npcID = 588 }, { npcID = 697 }, { npcID = 587 }, { npcID = 660 } },
@@ -1974,7 +1974,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             Qpart = { [1107] = { 1 } },
-            Note = { "ONLY_ENGAGE_COMBAT_1_MURLOC_TIME_TRY", "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
+            Note = { "FOREVER_ENGAGE_MURLOCS_INDIVIDUALLY", "SKIP_STEP_NOT_ELIXIR_WATER_BREATHING_WARLOCK" },
             Coord = { x = 592.97, y = -12267.6 },
             Range = 30,
             Button = { ["1107-1"] = 5996 },
@@ -2570,8 +2570,8 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Swamp-of-Sorrows"] =
         },
         {
             Waypoint = 1116,
-            Note = { "CHECK_BANK_MISSING_GREEN_HILLS_STRANGLETHORN_PAGES", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27", "BANKDEPOSIT" },
-            SelfFoundNote = { "BANK", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27", "BANKDEPOSIT" },
+            Note = { "CHECK_BANK_MISSING_GREEN_HILLS_STRANGLETHORN_PAGES", "FOREVER_STRANGLETHORN_PAGES_OPENING_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_SECOND_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_THIRD_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_FINAL_CHAPTER", "BANKDEPOSIT" },
+            SelfFoundNote = { "BANK", "FOREVER_STRANGLETHORN_PAGES_OPENING_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_SECOND_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_THIRD_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_FINAL_CHAPTER", "BANKDEPOSIT" },
             Coord = { x = 613.93, y = -8933.64 },
             Range = 5,
             Zone = 1453,
@@ -2579,8 +2579,8 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Swamp-of-Sorrows"] =
         },
         {
             Waypoint = 1116,
-            Note = { "CHECK_BANK_MISSING_GREEN_HILLS_STRANGLETHORN_PAGES", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27", "BANKDEPOSIT" },
-            SelfFoundNote = { "BANK", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27", "BANKDEPOSIT" },
+            Note = { "CHECK_BANK_MISSING_GREEN_HILLS_STRANGLETHORN_PAGES", "FOREVER_STRANGLETHORN_PAGES_OPENING_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_SECOND_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_THIRD_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_FINAL_CHAPTER", "BANKDEPOSIT" },
+            SelfFoundNote = { "BANK", "FOREVER_STRANGLETHORN_PAGES_OPENING_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_SECOND_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_THIRD_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_FINAL_CHAPTER", "BANKDEPOSIT" },
             Coord = { x = 660.28, y = -8814.55 },
             Range = 5,
             Zone = 1453,
@@ -3278,8 +3278,8 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Swamp-of-Sorrows"] =
         },
         {
             Waypoint = 606,
-            Note = { "BUY_GREEN_HILLS_STRANGLETHORN_PAGES_MISSING", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27", "SKIP_REQUIRED_SUPPLIES_MISSING" },
-            SelfFoundNote = { "BANK", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27", "SKIP_REQUIRED_SUPPLIES_MISSING" },
+            Note = { "BUY_GREEN_HILLS_STRANGLETHORN_PAGES_MISSING", "FOREVER_STRANGLETHORN_PAGES_OPENING_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_SECOND_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_THIRD_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_FINAL_CHAPTER", "SKIP_REQUIRED_SUPPLIES_MISSING" },
+            SelfFoundNote = { "BANK", "FOREVER_STRANGLETHORN_PAGES_OPENING_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_SECOND_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_THIRD_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_FINAL_CHAPTER", "SKIP_REQUIRED_SUPPLIES_MISSING" },
             Coord = { x = 524.19, y = -14416.72 },
             Range = 5,
             Zone = 1434,
@@ -3603,7 +3603,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Swamp-of-Sorrows"] =
         },
         {
             Qpart = { [208] = { 1 } },
-            Note = { "KING_BANGALASH_SPAWN_2_PANTHERS_50_HEALTH", "SAVED_FLASH_BOMB_BADLANDS_USE_FEAR_FEAR", "USE_FLASH_BOMB_55_HEALTH" },
+            Note = { "FOREVER_KING_BANGALASH_PANTHER_AMBUSH", "SAVED_FLASH_BOMB_BADLANDS_USE_FEAR_FEAR", "FOREVER_FLASH_BOMB_HEALTH_THRESHOLD" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 38.2, 35.57),
             Range = 10,
             Button = { ["208-1"] = 4852 },
@@ -3849,7 +3849,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Swamp-of-Sorrows"] =
             _index = 167,
         },
         {
-            Note = { "QUESTS_2_HOUR_TIMER_CONTINUES_OFFLINE" },
+            Note = { "FOREVER_QUEST_TIMER_RUNS_OFFLINE" },
             IsQuestOnQuest = 1119,
             _index = 168,
         },
@@ -4110,7 +4110,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Third-Visit"] = {
         },
         {
             LootItems = { { quantity = 1, itemID = 3985, questID = 8552 } },
-            Note = { "KILL_KITING_CIRCLES_AROUND_GOBLIN_STATUE", "CAST_FEAR_REPEATEDLY", "60_HEALTH_USE_LEVITATE_KITE_ENEMY_BACK", "SKIP_ABSENT_NPC_LONG_RESPAWN" },
+            Note = { "KILL_KITING_CIRCLES_AROUND_GOBLIN_STATUE", "CAST_FEAR_REPEATEDLY", "FOREVER_LEVITATE_KITE_TO_TOWN", "SKIP_ABSENT_NPC_LONG_RESPAWN" },
             Coord = { x = 737.83, y = -14228.35 },
             Button = { ["8552"] = 3985 },
             RaidIcon = { { npcID = 1493 } },
@@ -4121,7 +4121,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Third-Visit"] = {
         },
         {
             PickUp = { 8552 },
-            Note = { "KILL_KITING_CIRCLES_AROUND_GOBLIN_STATUE", "CAST_FEAR_REPEATEDLY", "60_HEALTH_USE_LEVITATE_KITE_ENEMY_BACK", "SKIP_ABSENT_NPC_LONG_RESPAWN" },
+            Note = { "KILL_KITING_CIRCLES_AROUND_GOBLIN_STATUE", "CAST_FEAR_REPEATEDLY", "FOREVER_LEVITATE_KITE_TO_TOWN", "SKIP_ABSENT_NPC_LONG_RESPAWN" },
             Coord = { x = 737.83, y = -14228.35 },
             Button = { ["8552"] = 3985 },
             Class = "PRIEST",
@@ -4377,7 +4377,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Third-Visit"] = {
         },
         {
             Qpart = { [348] = { 1 } },
-            Note = { "GIVE_WITCH_DOCTOR_UNBAGWA_10_GORILLA_FANGS" },
+            Note = { "FOREVER_UNBAGWA_GORILLA_FANGS" },
             Coord = { x = -29.9, y = -13738.48 },
             Range = 10,
             IsQuestOnQuest = 348,
@@ -4508,7 +4508,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Third-Visit"] = {
         },
         {
             BankWithdraw = { items = { 4306 } },
-            Note = { "15_SILK_CLOTH" },
+            Note = { "FOREVER_OPTIONAL_SILK_CLOTH" },
             Coord = { x = 613.93, y = -8933.64 },
             Zone = 1453,
             _index = 57,
@@ -4627,7 +4627,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stranglethorn-Vale-Third-Visit"] = {
         },
         {
             LearnSkill = { allAvailable = true, pet = true },
-            ExtraLineText = "RETRAIN_PET_LEARN_FIRE_RESISTANCE_RANK_4_SHADOW",
+            ExtraLineText = "FOREVER_PET_RETRAIN_FIRE_SHADOW_RESISTANCE",
             Class = "HUNTER",
             Race = { "Dwarf", "Human", "NightElf", "Skyborne" },
             Zone = 1453,

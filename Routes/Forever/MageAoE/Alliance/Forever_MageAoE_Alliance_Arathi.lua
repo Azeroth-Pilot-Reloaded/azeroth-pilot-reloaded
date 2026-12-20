@@ -533,7 +533,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Leveling-Camps"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [658] = { 1 } },
-            Note = { "SAVE_MONEY_LEVEL_40_MOUNT" },
+            Note = { "FOREVER_SAVE_MONEY_FOR_MOUNT" },
             IsQuestUncompleted = 1219,
             MinLevel = 1,
             Zone = 1455,

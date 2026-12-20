@@ -2072,7 +2072,7 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             Qpart = { [584] = { 2 } },
-            Note = { "CAREFUL_NEZZLIOK_CASTS_SHOCK_INSTANT_280_DAMAGE" },
+            Note = { "FOREVER_NEZZLIOK_INSTANT_SHOCK" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 23.52, 9.53),
             Range = 10,
             RaidIcon = { { npcID = 1062, questID = 584, objectiveIndex = 2 } },
@@ -2694,7 +2694,7 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Second-Visit"] = {
         },
         {
             BuyMerchant = { { isSupply = true, quantity = 1, itemID = 11307, targetStock = true, optional = true } },
-            Note = { "EQUIP_LEVEL_42_LEARNING_BOWS_OBTAINING_ARROWS" },
+            Note = { "FOREVER_EQUIP_BOW_AFTER_TRAINING" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 46.98, 45.69),
             Range = 5,
             RaidIcon = { { npcID = 3015 } },
@@ -3307,7 +3307,7 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Third-Visit"] = {
         },
         {
             Qpart = { [348] = { 1 } },
-            Note = { "FACE_WAVES_GORILLAS_MOKK_SAVAGE_APPEARS_KILL", "QUEST_HARD_USE_NO_COOLDOWNS_WAVE_1" },
+            Note = { "FACE_WAVES_GORILLAS_MOKK_SAVAGE_APPEARS_KILL", "FOREVER_WAVE_EVENT_SAVE_COOLDOWNS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 35.27, 60.4),
             Range = 30,
             IsQuestOnQuest = 348,
@@ -3533,7 +3533,7 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Third-Visit"] = {
         },
         {
             Qpart = { [8551] = { 1 } },
-            Note = { "DEAL_51_DAMAGE_PULL_ENEMY_NEARBY_GUARDS", "FIGHT_REQUIRES_KITING_DEALING_DAMAGE_MOVING_SKIP" },
+            Note = { "FOREVER_GUARD_ASSIST_DAMAGE_THRESHOLD", "FIGHT_REQUIRES_KITING_DEALING_DAMAGE_MOVING_SKIP" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 36.86, 69.51),
             Range = 10,
             IsQuestOnQuest = 8551,
@@ -3611,7 +3611,7 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Third-Visit"] = {
         {
             Qpart = { [608] = { 2 } },
             Fillers = { [587] = { 1 }, [576] = { 1 } },
-            Note = { "MIDDLE_DECK", "GARR_CHARGE_HEAVY_DAMAGE_STUN_2_SECONDS" },
+            Note = { "MIDDLE_DECK", "FOREVER_GARR_CHARGE_STUN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 29.3, 88.3),
             Range = 10,
             Button = { ["624"] = 4056 },
@@ -3888,7 +3888,7 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Third-Visit"] = {
             _index = 101,
         },
         {
-            Note = { "QUESTS_2_HOUR_TIMER_CONTINUES_OFFLINE" },
+            Note = { "FOREVER_QUEST_TIMER_RUNS_OFFLINE" },
             IsQuestCompleted = 621,
             IsQuestNotOnQuest = 1119,
             IsQuestUncompleted = 1119,

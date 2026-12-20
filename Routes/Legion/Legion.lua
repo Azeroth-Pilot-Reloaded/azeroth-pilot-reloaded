@@ -8724,7 +8724,7 @@ APR.RouteQuestStepList["Order Hall Death Knight Part 1"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -8747,7 +8747,7 @@ APR.RouteQuestStepList["Order Hall Death Knight Part 2"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -8770,7 +8770,7 @@ APR.RouteQuestStepList["Artifact Weapon - Death Knight - Blood"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -8793,7 +8793,7 @@ APR.RouteQuestStepList["Artifact Weapon - Death Knight - Frost"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -8816,7 +8816,7 @@ APR.RouteQuestStepList["Artifact Weapon - Death Knight - Unholy"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -8882,8 +8882,8 @@ APR.RouteQuestStepList["Order Hall Demon Hunter Part 1"] = {
         {
             Qpart = { [40814] = { 1 } },
             QpartDB = { 40814, 40816 },
-            ExtraLineText = "REMIX ARTIFACT WEAPON BONUS",
-            ExtraLineText2 = "REMIX ARTIFACT WEAPON OTHERS",
+            ExtraLineText = "LEGION_ROUTE_REMIX_ARTIFACT_WEAPON_BONUS",
+            ExtraLineText2 = "LEGION_ROUTE_REMIX_ARTIFACT_WEAPON_OTHERS",
             Coord = { x = 4255.9, y = -852 },
             GossipOptionIDs = { 45106 },
             Zone = 627,
@@ -9821,7 +9821,7 @@ APR.RouteQuestStepList["Order Hall Druid Part 1"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -9844,7 +9844,7 @@ APR.RouteQuestStepList["Order Hall Druid Part 2"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -9867,7 +9867,7 @@ APR.RouteQuestStepList["Artifact Weapon - Druid - Balance"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -9890,7 +9890,7 @@ APR.RouteQuestStepList["Artifact Weapon - Druid - Feral"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -9913,7 +9913,7 @@ APR.RouteQuestStepList["Artifact Weapon - Druid - Guardian"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -9936,7 +9936,7 @@ APR.RouteQuestStepList["Artifact Weapon - Druid - Restoration"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -9960,7 +9960,7 @@ APR.RouteQuestStepList["Order Hall Hunter Part 1"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -9983,7 +9983,7 @@ APR.RouteQuestStepList["Order Hall Hunter Part 2"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -10006,7 +10006,7 @@ APR.RouteQuestStepList["Artifact Weapon - Hunter - Beast Mastery"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -10029,7 +10029,7 @@ APR.RouteQuestStepList["Artifact Weapon - Hunter - Marksmanship"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -10052,7 +10052,7 @@ APR.RouteQuestStepList["Artifact Weapon - Hunter - Survival"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -11636,7 +11636,7 @@ APR.RouteQuestStepList["Order Hall Monk Part 1"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -11659,7 +11659,7 @@ APR.RouteQuestStepList["Order Hall Monk Part 2"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -11682,7 +11682,7 @@ APR.RouteQuestStepList["Artifact Weapon - Monk - Brewmaster"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -11705,7 +11705,7 @@ APR.RouteQuestStepList["Artifact Weapon - Monk - Mistweaver"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -11728,7 +11728,7 @@ APR.RouteQuestStepList["Artifact Weapon - Monk - Windwalker"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -11784,8 +11784,8 @@ APR.RouteQuestStepList["Order Hall Paladin Part 1"] = {
         },
         {
             Qpart = { [40408] = { 1 } },
-            ExtraLineText = "REMIX ARTIFACT WEAPON BONUS",
-            ExtraLineText2 = "REMIX ARTIFACT WEAPON OTHERS",
+            ExtraLineText = "LEGION_ROUTE_REMIX_ARTIFACT_WEAPON_BONUS",
+            ExtraLineText2 = "LEGION_ROUTE_REMIX_ARTIFACT_WEAPON_OTHERS",
             Coord = { x = 4256.4, y = -848 },
             Range = 1,
             GossipOptionIDs = { 45133 },
@@ -13106,7 +13106,7 @@ APR.RouteQuestStepList["Order Hall Priest Part 1"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13129,7 +13129,7 @@ APR.RouteQuestStepList["Order Hall Priest Part 2"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13152,7 +13152,7 @@ APR.RouteQuestStepList["Artifact Weapon - Priest - Discipline"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13175,7 +13175,7 @@ APR.RouteQuestStepList["Artifact Weapon - Priest - Holy"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13198,7 +13198,7 @@ APR.RouteQuestStepList["Artifact Weapon - Priest - Shadow"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13222,7 +13222,7 @@ APR.RouteQuestStepList["Order Hall Rogue Part 1"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13245,7 +13245,7 @@ APR.RouteQuestStepList["Order Hall Rogue Part 2"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13268,7 +13268,7 @@ APR.RouteQuestStepList["Artifact Weapon - Rogue - Assassination"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13291,7 +13291,7 @@ APR.RouteQuestStepList["Artifact Weapon - Rogue - Outlaw"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13314,7 +13314,7 @@ APR.RouteQuestStepList["Artifact Weapon - Rogue - Subtlety"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13337,7 +13337,7 @@ APR.RouteQuestStepList["Order Hall Shaman Part 1"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13360,7 +13360,7 @@ APR.RouteQuestStepList["Order Hall Shaman Part 2"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13383,7 +13383,7 @@ APR.RouteQuestStepList["Artifact Weapon - Shaman - Elemental"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13406,7 +13406,7 @@ APR.RouteQuestStepList["Artifact Weapon - Shaman - Enhancement"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13429,7 +13429,7 @@ APR.RouteQuestStepList["Artifact Weapon - Shaman - Restoration"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13453,7 +13453,7 @@ APR.RouteQuestStepList["Order Hall Warlock Part 1"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13476,7 +13476,7 @@ APR.RouteQuestStepList["Order Hall Warlock Part 2"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13499,7 +13499,7 @@ APR.RouteQuestStepList["Artifact Weapon - Warlock - Affliction"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13522,7 +13522,7 @@ APR.RouteQuestStepList["Artifact Weapon - Warlock - Demonology"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13545,7 +13545,7 @@ APR.RouteQuestStepList["Artifact Weapon - Warlock - Destruction"] = {
     steps = {
         {
             Waypoint = 1,
-            ExtraLineText = "Work in progress",
+            ExtraLineText = "WORK_IN_PROGRESS",
             Coord = { x = 4490.7, y = -1205.5 },
             ZoneStepTrigger = { Range = 15, x = 4302.2, y = -821 },
             Zone = 619,
@@ -13727,8 +13727,8 @@ APR.RouteQuestStepList["Order Hall Warrior Part 1"] = {
         },
         {
             Qpart = { [40579] = { 1 } },
-            ExtraLineText = "REMIX ARTIFACT WEAPON BONUS",
-            ExtraLineText2 = "REMIX ARTIFACT WEAPON OTHERS",
+            ExtraLineText = "LEGION_ROUTE_REMIX_ARTIFACT_WEAPON_BONUS",
+            ExtraLineText2 = "LEGION_ROUTE_REMIX_ARTIFACT_WEAPON_OTHERS",
             Coord = { x = 7229.3, y = 796.8 },
             GossipOptionIDs = { 45055 },
             Zone = 695,

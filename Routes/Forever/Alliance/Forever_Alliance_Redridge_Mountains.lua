@@ -183,7 +183,7 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 5210, quantity = 1, targetStock = true, optional = true } },
-            Note = { "EQUIP_WAND_LEVEL_20", "PREFER_NON_SHADOW_WAND" },
+            Note = { "FOREVER_EQUIP_BURNING_WAND", "PREFER_NON_SHADOW_WAND" },
             Coord = { x = 804.55, y = -8862.47 },
             Class = { "PRIEST", "WARLOCK" },
             EquippedItemStat = { slot = 18, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = "<", value = 17.5, precision = 1, allowMissing = true },
@@ -922,7 +922,7 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
             _index = 99,
         },
         {
-            Note = { "REQUIRED_LATER_POISONS_QUEST", "STAND_WAYPOINT_LOCATION_POSITION_CAMERA_CURSOR_CLICK", "PRACTICE_LOCKPICKING_GROUND_LOCKBOXES_SKILL_80" },
+            Note = { "REQUIRED_LATER_POISONS_QUEST", "STAND_WAYPOINT_LOCATION_POSITION_CAMERA_CURSOR_CLICK", "FOREVER_LOCKBOXES_PRACTICE_LOCKPICKING" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1433, 51.846, 45.116),
             Range = 5,
             Class = "ROGUE",
@@ -1052,7 +1052,7 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         },
         {
             Qpart = { [92] = { 1, 2, 3 } },
-            Note = { "KEEP_QUEST_INGREDIENTS_HAND_COOKING_QUEST", "SAVE_SPARE_BOAR_MEAT_COOKING_50" },
+            Note = { "KEEP_QUEST_INGREDIENTS_HAND_COOKING_QUEST", "FOREVER_SAVE_BOAR_MEAT_FOR_COOKING" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1433, 30.4, 70.4),
             Range = 30,
             RaidIcon = { { npcID = 547, questID = 92, objectiveIndex = 1 }, { npcID = 428, questID = 92, objectiveIndex = 2 }, { npcID = 442, questID = 92, objectiveIndex = 3 } },
@@ -1877,7 +1877,7 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         },
         {
             Qpart = { [2359] = { 1 } },
-            Note = { "TRAVEL_UP_2ND_TOP_FLOOR_TOWER_WHILST", "UNSTEALTH_BEFORE_OPENING_CHEST", "NOTE_STEALTH_TEMPORARILY_STOP_WORKING_LOOTING_KLAVEN", "PREPARED_RUN_NOT_KILL_DEFIAS_TOWER_SENTRIES", "DAGGER_BAGS_EQUIPPED_CAST_AMBUSH_DEFIAS_TOWER", "CAREFUL_MALFORMED_DEFIAS_DRONE_DEFIAS_DRONES_ENTRANCE" },
+            Note = { "FOREVER_TOWER_UPPER_FLOOR", "UNSTEALTH_BEFORE_OPENING_CHEST", "NOTE_STEALTH_TEMPORARILY_STOP_WORKING_LOOTING_KLAVEN", "PREPARED_RUN_NOT_KILL_DEFIAS_TOWER_SENTRIES", "DAGGER_BAGS_EQUIPPED_CAST_AMBUSH_DEFIAS_TOWER", "CAREFUL_MALFORMED_DEFIAS_DRONE_DEFIAS_DRONES_ENTRANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1436, 70.421, 74.031),
             Range = 30,
             Class = "ROGUE",
@@ -2206,7 +2206,7 @@ APR.RouteQuestStepList["Forever-Alliance-Redridge-Mountains"] = {
         {
             LootItems = { { itemID = 2296, quantity = 5, questID = 92 } },
             Fillers = { [122] = { 1 } },
-            Note = { "SAVE_SPARE_BOAR_MEAT_COOKING_50" },
+            Note = { "FOREVER_SAVE_BOAR_MEAT_FOR_COOKING" },
             Coord = { x = -1912.31, y = -9339.93 },
             RaidIcon = { { npcID = 547, questID = 92, objectiveIndex = 1 } },
             IsQuestOnQuest = 92,

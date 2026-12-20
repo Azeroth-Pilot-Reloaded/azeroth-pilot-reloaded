@@ -162,7 +162,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
             Note = {
                 "KILL_MOUNTAIN_BOARS_LOOT_CHUNKS_BOAR_MEAT",
                 "USED_LEVEL_COOKING",
-                "QUEST_10_COOKING_QUEST_AUBERDINE",
+                "FOREVER_AUBERDINE_COOKING_QUEST",
             },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1426, 80.583, 36.04),
             Skill = { skill = "cooking", rank = 10, operator = "<" },
@@ -174,7 +174,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
             Note = {
                 "KILL_MOUNTAIN_BOARS_LOOT_CHUNKS_BOAR_MEAT",
                 "USED_LEVEL_COOKING",
-                "YOU_NEED_50_COOKING",
+                "FOREVER_COOKING_SKILL_REQUIRED",
                 "NOT_GO_WAY_FARM_SIMPLY_KILL_LOOT_BOARS_PASSING",
             },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1426, 80.583, 36.04),
@@ -238,7 +238,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             Waypoint = 86667,
-            Note = { "BUY_2_SMALL_BROWN_POUCHES" },
+            Note = { "FOREVER_BUY_SMALL_BROWN_POUCHES" },
             Coord = { x = -2952.46, y = -5381.87 },
             Range = 5,
             RaidIcon = { { npcID = 1682 } },
@@ -247,7 +247,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             Waypoint = 86667,
-            Note = { "BUY_ICE_COLD_MILK_AIM_20" },
+            Note = { "FOREVER_BUY_ICE_COLD_MILK" },
             Coord = { x = -2973.9, y = -5377.93 },
             Range = 5,
             RaidIcon = { { npcID = 6734 } },
@@ -806,7 +806,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             LootMoney = { copper = 7579 },
-            Note = { "GRIND_TROGGS_75S_79C_WORTH_VENDOR_TRASH_MONEY" },
+            Note = { "FOREVER_TROGG_VENDOR_JUNK" },
             Coord = { x = -2747.6, y = -5530.54 },
             Range = 0,
             Class = "WARLOCK",
@@ -861,7 +861,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             BuyMerchant = { { itemID = 4470, quantity = 1 }, { itemID = 4471, quantity = 1 } },
-            Note = { "MAKE_CAMPFIRES_ON_BOATS_TO_LEVEL_COOKING", "YOU_NEED_50_COOKING" },
+            Note = { "MAKE_CAMPFIRES_ON_BOATS_TO_LEVEL_COOKING", "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = 596.4, y = -8831.7 },
             AllOf = {
                 { HasSpell = 2550, Skill = { skill = "cooking", rank = 50, operator = "<" } },
@@ -881,8 +881,8 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
                 { quantity = 5, itemID = 5469, questID = 2178 },
                 { quantity = 6, itemID = 12238, questID = 1141 },
             },
-            Note = { "YOU_NEED_50_COOKING", "NOT_WANT_CANNOT_SKIP_STEP", "BUY_COOKING_MEAT_AUCTION_HOUSE" },
-            SelfFoundNote = { "YOU_NEED_50_COOKING", "NOT_WANT_CANNOT_SKIP_STEP", "KEEP_BOAR_MEAT_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED", "NOT_WANT_CANNOT_SKIP_STEP", "BUY_COOKING_MEAT_AUCTION_HOUSE" },
+            SelfFoundNote = { "FOREVER_COOKING_SKILL_REQUIRED", "NOT_WANT_CANNOT_SKIP_STEP", "KEEP_BOAR_MEAT_COOKING" },
             Coord = { x = 660.28, y = -8814.55 },
             AllOf = {
                 { Skill = { skill = "cooking", rank = 50, operator = "<" } },
@@ -987,7 +987,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             UseItem = { itemID = 5208, questID = 399 },
-            Note = { "REMEMBER_EQUIP_SMOLDERING_WAND_REACH_LEVEL_15" },
+            Note = { "FOREVER_EQUIP_SMOLDERING_WAND" },
             Class = { "PRIEST", "WARLOCK" },
             EquippedItemStat = {
                 slot = 18,
@@ -1028,7 +1028,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Human"] = {
         },
         {
             Waypoint = 1338,
-            Note = { "BUY_GRIMOIRES_RANK_1_AFFORDABLE_REVISIT" },
+            Note = { "FOREVER_BUY_AFFORDABLE_GRIMOIRES" },
             Coord = { x = 1035.96, y = -8974.86 },
             Range = 5,
             Class = "WARLOCK",

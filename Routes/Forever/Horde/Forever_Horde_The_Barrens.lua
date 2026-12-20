@@ -641,7 +641,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         {
             LootItems = { { quantity = 1, itemID = 4986, questID = 924, includeBank = false } },
             Fillers = { [844] = { 1 }, [869] = { 1 } },
-            Note = { "RIGHT_CLICK", "FLAWED_POWER_STONE_30_MINUTE_DURATION" },
+            Note = { "RIGHT_CLICK", "FOREVER_FLAWED_POWER_STONE_EXPIRATION" },
             Coord = { x = -2238.04, y = 324.08 },
             IsQuestOnQuest = 924,
             Race = { "Orc", "Troll" },
@@ -651,7 +651,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         {
             Qpart = { [924] = { 1 } },
             Fillers = { [844] = { 1 }, [869] = { 1 } },
-            Note = { "RIGHT_CLICK", "FLAWED_POWER_STONE_30_MINUTE_DURATION" },
+            Note = { "RIGHT_CLICK", "FOREVER_FLAWED_POWER_STONE_EXPIRATION" },
             Coord = { x = -2238.04, y = 324.08 },
             IsQuestOnQuest = 924,
             Race = { "Orc", "Troll" },
@@ -3024,14 +3024,14 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
             _index = 275,
         },
         {
-            Note = { "CAREFUL_SUNSCALE_SCYTHECLAWS_AREA_UP_LEVEL_18" },
+            Note = { "FOREVER_SUNSCALE_SCYTHECLAW_LEVELS" },
             AnyOf = { { Class = { "DRUID", "HUNTER", "ROGUE", "WARRIOR" } }, { Race = { "Orc", "Scourge", "Tauren", "Troll" } } },
             IsQuestUncompleted = 894,
             SkipForLvl = 17,
             _index = 276,
         },
         {
-            Note = { "CAREFUL_SUNSCALE_SCYTHECLAWS_AREA_UP_LEVEL_18" },
+            Note = { "FOREVER_SUNSCALE_SCYTHECLAW_LEVELS" },
             Coord = { x = -2672.76, y = -544.77 },
             Range = 30,
             Class = "SHAMAN",
@@ -3533,7 +3533,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         {
             Qpart = { [896] = { 1 } },
             Fillers = { [821] = { 2 } },
-            Note = { "NOT_DROPPED_25_MOBS_FEEL_FREE_SKIP" },
+            Note = { "FOREVER_SKIP_AFTER_UNLUCKY_DROPS" },
             Coord = { x = -3619.22, y = 1310.83 },
             Range = 125,
             RaidIcon = { { npcID = 3283, questID = 896, objectiveIndex = 1 }, { npcID = 3286, questID = 896, objectiveIndex = 1 } },
@@ -3545,7 +3545,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         {
             Qpart = { [896] = { 1 } },
             Fillers = { [821] = { 2 } },
-            Note = { "NOT_DROPPED_25_MOBS_FEEL_FREE_SKIP" },
+            Note = { "FOREVER_SKIP_AFTER_UNLUCKY_DROPS" },
             Coord = { x = -3619.22, y = 1310.83 },
             Range = 125,
             RaidIcon = { { npcID = 3283, questID = 896, objectiveIndex = 1 }, { npcID = 3286, questID = 896, objectiveIndex = 1 } },
@@ -3584,7 +3584,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
             _index = 333,
         },
         {
-            Note = { "CREATE_LINEN_BANDAGES_SKILL_40_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_LINEN_TRAINING" },
             AnyOf = { { AnyOf = { { Race = "Skyborne", Class = { "DRUID", "HUNTER", "ROGUE", "WARRIOR" } }, { Race = { "Scourge", "Tauren" } } } }, { IsQuestUncompleted = 6384, Race = { "Orc", "Troll" } } },
             HasSpell = 3273,
             Skill = { operator = "<", skill = "firstaid", rank = 40 },
@@ -3592,7 +3592,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             Waypoint = 1,
-            Note = { "CREATE_LINEN_BANDAGES_SKILL_40_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_LINEN_TRAINING" },
             Coord = { x = -3839.37, y = 1644.65 },
             Range = 15,
             ZoneStepTrigger = { x = -3839.37, y = 1644.65, Range = 25, mapID = 1454 },
@@ -3625,14 +3625,14 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
             _index = 337,
         },
         {
-            Note = { "CREATE_HEAVY_LINEN_BANDAGES_SKILL_50_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_HEAVY_LINEN_TRAINING" },
             AnyOf = { { AnyOf = { { Race = "Skyborne", Class = { "DRUID", "HUNTER", "ROGUE", "WARRIOR" } }, { Race = { "Scourge", "Tauren" } } } }, { IsQuestUncompleted = 6384, Race = { "Orc", "Troll" } } },
             HasSpell = 3273,
             Skill = { operator = "<", skill = "firstaid", rank = 50 },
             _index = 338,
         },
         {
-            Note = { "CREATE_HEAVY_LINEN_BANDAGES_SKILL_50_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_HEAVY_LINEN_TRAINING" },
             Coord = { x = -4160.01, y = 1483.17 },
             Range = 30,
             Class = "SHAMAN",
@@ -4465,7 +4465,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
             _index = 427,
         },
         {
-            Note = { "CONTINUE_QUEST_BARRENS_TRY_FIND_5_MAN", "CAVE_ENTRANCE_AT_WAYPOINT" },
+            Note = { "FOREVER_BARRENS_FIND_CHOLARUK_GROUP", "CAVE_ENTRANCE_AT_WAYPOINT" },
             Coord = { x = -3262.6, y = -99.4 },
             AnyOf = { { Class = { "DRUID", "HUNTER", "ROGUE", "WARRIOR" } }, { Race = { "Orc", "Scourge", "Tauren", "Troll" } } },
             IsQuestUncompleted = 881,
@@ -4473,7 +4473,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
             _index = 428,
         },
         {
-            Note = { "CONTINUE_QUEST_BARRENS_TRY_FIND_5_MAN", "CAVE_ENTRANCE_AT_WAYPOINT" },
+            Note = { "FOREVER_BARRENS_FIND_CHOLARUK_GROUP", "CAVE_ENTRANCE_AT_WAYPOINT" },
             Coord = { x = -3262.6, y = -99.4 },
             Class = "SHAMAN",
             IsQuestUncompleted = 881,
@@ -4900,7 +4900,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             Waypoint = 883,
-            Note = { "JUMP_SHIP_GO_DOWN_2ND_FLOOR_LEVEL" },
+            Note = { "FOREVER_SHIP_JUMP_BELOW_DECK" },
             Coord = { x = -3967.8, y = -1457.54 },
             Range = 5,
             Class = "ROGUE",
@@ -4910,7 +4910,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         },
         {
             Qpart = { [2381] = { 1 } },
-            Note = { "LOCKPICKING_70_GO_BOTTOM_FLOOR_SHIP_OPEN" },
+            Note = { "FOREVER_SHIP_HOLD_LOCKPICKING" },
             Coord = { x = -3958.68, y = -1457.54 },
             Button = { ["2381-1"] = 7970 },
             Class = "ROGUE",
@@ -5050,7 +5050,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         {
             Qpart = { [905] = { 1 } },
             Fillers = { [821] = { 2 } },
-            Note = { "LACK_SUNSCALE_FEATHER_COLLECT_ONE_NEARBY_RAPTORS", "THRASH_PREPARES_2_EXTRA_ATTACKS_EVERY_10" },
+            Note = { "LACK_SUNSCALE_FEATHER_COLLECT_ONE_NEARBY_RAPTORS", "FOREVER_THRASH_EXTRA_ATTACKS" },
             Coord = { x = -2707.22, y = -1502.13 },
             Range = 30,
             AnyOf = { { Class = { "DRUID", "HUNTER", "ROGUE", "WARRIOR" } }, { Race = { "Orc", "Scourge", "Tauren", "Troll" } } },
@@ -5061,7 +5061,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         {
             Qpart = { [905] = { 1 } },
             Fillers = { [821] = { 2 } },
-            Note = { "LACK_SUNSCALE_FEATHER_COLLECT_ONE_NEARBY_RAPTORS", "THRASH_PREPARES_2_EXTRA_ATTACKS_EVERY_10" },
+            Note = { "LACK_SUNSCALE_FEATHER_COLLECT_ONE_NEARBY_RAPTORS", "FOREVER_THRASH_EXTRA_ATTACKS" },
             Coord = { x = -2707.22, y = -1502.13 },
             Range = 30,
             Class = "SHAMAN",
@@ -5073,7 +5073,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         {
             Qpart = { [905] = { 3 } },
             Fillers = { [821] = { 2 } },
-            Note = { "LACK_SUNSCALE_FEATHER_COLLECT_ONE_NEARBY_RAPTORS", "THRASH_PREPARES_2_EXTRA_ATTACKS_EVERY_10" },
+            Note = { "LACK_SUNSCALE_FEATHER_COLLECT_ONE_NEARBY_RAPTORS", "FOREVER_THRASH_EXTRA_ATTACKS" },
             Coord = { x = -2692.02, y = -1533.89 },
             Range = 30,
             AnyOf = { { Class = { "DRUID", "HUNTER", "ROGUE", "WARRIOR" } }, { Race = { "Orc", "Scourge", "Tauren", "Troll" } } },
@@ -5084,7 +5084,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         {
             Qpart = { [905] = { 3 } },
             Fillers = { [821] = { 2 } },
-            Note = { "LACK_SUNSCALE_FEATHER_COLLECT_ONE_NEARBY_RAPTORS", "THRASH_PREPARES_2_EXTRA_ATTACKS_EVERY_10" },
+            Note = { "LACK_SUNSCALE_FEATHER_COLLECT_ONE_NEARBY_RAPTORS", "FOREVER_THRASH_EXTRA_ATTACKS" },
             Coord = { x = -2692.02, y = -1533.89 },
             Range = 30,
             Class = "SHAMAN",
@@ -5096,7 +5096,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         {
             Qpart = { [905] = { 2 } },
             Fillers = { [821] = { 2 } },
-            Note = { "LACK_SUNSCALE_FEATHER_COLLECT_ONE_NEARBY_RAPTORS", "THRASH_PREPARES_2_EXTRA_ATTACKS_EVERY_10" },
+            Note = { "LACK_SUNSCALE_FEATHER_COLLECT_ONE_NEARBY_RAPTORS", "FOREVER_THRASH_EXTRA_ATTACKS" },
             Coord = { x = -2648.44, y = -1527.13 },
             Range = 30,
             AnyOf = { { Class = { "DRUID", "HUNTER", "ROGUE", "WARRIOR" } }, { Race = { "Orc", "Scourge", "Tauren", "Troll" } } },
@@ -5107,7 +5107,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         {
             Qpart = { [905] = { 2 } },
             Fillers = { [821] = { 2 } },
-            Note = { "LACK_SUNSCALE_FEATHER_COLLECT_ONE_NEARBY_RAPTORS", "THRASH_PREPARES_2_EXTRA_ATTACKS_EVERY_10" },
+            Note = { "LACK_SUNSCALE_FEATHER_COLLECT_ONE_NEARBY_RAPTORS", "FOREVER_THRASH_EXTRA_ATTACKS" },
             Coord = { x = -2648.44, y = -1527.13 },
             Range = 30,
             Class = "SHAMAN",
@@ -6107,7 +6107,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         {
             Qpart = { [95621] = { 1 } },
             Fillers = { [821] = { 2 } },
-            Note = { "BEWARE_AGGRO_2_3_ENEMIES" },
+            Note = { "FOREVER_AVOID_PULLING_MULTIPLE_ENEMIES" },
             Coord = { x = -1611.5, y = 549.0 },
             Range = 10,
             AnyOf = { { Class = { "DRUID", "HUNTER", "ROGUE", "WARRIOR" } }, { Race = { "Orc", "Scourge", "Tauren", "Troll" } } },
@@ -6118,7 +6118,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Barrens"] = {
         {
             Qpart = { [95621] = { 1 } },
             Fillers = { [821] = { 2 } },
-            Note = { "BEWARE_AGGRO_2_3_ENEMIES" },
+            Note = { "FOREVER_AVOID_PULLING_MULTIPLE_ENEMIES" },
             Coord = { x = -1611.5, y = 549.0 },
             Range = 10,
             Class = "SHAMAN",

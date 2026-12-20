@@ -381,7 +381,7 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
             _index = 35,
         },
         {
-            Note = { "CREATE_WOOL_BANDAGES_SKILL_115_SKIP_OPTIONAL" },
+            Note = { "FOREVER_FIRST_AID_WOOL_OPTIONAL" },
             DontHaveSpell = { 3278 },
             HasSpell = 3277,
             Skill = { operator = "<", skill = "firstaid", rank = 115 },
@@ -454,13 +454,13 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
             _index = 44,
         },
         {
-            Note = { "USE_REMAINING_BLOOD_SHARDS_BUFFS", "POSSIBLE_SAVE_10_BLOOD_SHARDS_ABLE_UTILIZE", "BYPASS_AUTO" },
+            Note = { "USE_REMAINING_BLOOD_SHARDS_BUFFS", "FOREVER_KEEP_BLOOD_SHARDS", "BYPASS_AUTO" },
             AnyOf = { { Race = { "Orc", "Skyborne", "Tauren", "Troll" }, Class = "SHAMAN", IsQuestUncompleted = 1536 }, { Class = "WARRIOR", IsQuestUncompleted = 1823 }, { Class = { "HUNTER", "PALADIN", "PRIEST", "ROGUE", "WARLOCK" }, IsQuestUncompleted = 843 } },
             Class = { "HUNTER", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR" },
             _index = 45,
         },
         {
-            Note = { "USE_REMAINING_BLOOD_SHARDS_BUFFS", "POSSIBLE_SAVE_10_BLOOD_SHARDS_ABLE_UTILIZE", "BYPASS_AUTO" },
+            Note = { "USE_REMAINING_BLOOD_SHARDS_BUFFS", "FOREVER_KEEP_BLOOD_SHARDS", "BYPASS_AUTO" },
             Class = { "DRUID", "MAGE" },
             IsQuestUncompleted = 843,
             _index = 46,
@@ -595,7 +595,7 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             Qpart = { [1824] = { 1 } },
-            Note = { "NOTE_TWITCHING_ANTENNA_ONLY_15_MINUTE_DURATION" },
+            Note = { "FOREVER_TWITCHING_ANTENNA_EXPIRATION" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1413, 43.775, 70.56),
             Range = 30,
             Class = "WARRIOR",
@@ -784,7 +784,7 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             Qpart = { [846] = { 1, 2, 3 } },
-            Note = { "CAREFUL_50_INCREASED_PARRY_8_SECONDS_DEFENSE" },
+            Note = { "FOREVER_DEFENSE_PARRY_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1413, 49.175, 84.215),
             Range = 30,
             RaidIcon = { { npcID = 3377 }, { npcID = 3376 }, { npcID = 3378 } },
@@ -886,7 +886,7 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             Waypoint = 893,
-            Note = { "CAREFUL_LEVEL_36_38_MOBS_AREA_FOLLOW" },
+            Note = { "FOREVER_FOLLOW_ARROW_AVOID_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 30.65, 45.34),
             Range = 20,
             Zone = 1445,
@@ -894,7 +894,7 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             Waypoint = 893,
-            Note = { "CAREFUL_LEVEL_36_38_MOBS_AREA_FOLLOW" },
+            Note = { "FOREVER_FOLLOW_ARROW_AVOID_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 32.28, 42.8),
             Range = 20,
             Zone = 1445,
@@ -902,7 +902,7 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             Waypoint = 893,
-            Note = { "CAREFUL_LEVEL_36_38_MOBS_AREA_FOLLOW" },
+            Note = { "FOREVER_FOLLOW_ARROW_AVOID_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 33.12, 40.85),
             Range = 20,
             Zone = 1445,
@@ -910,7 +910,7 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             Waypoint = 893,
-            Note = { "CAREFUL_LEVEL_36_38_MOBS_AREA_FOLLOW" },
+            Note = { "FOREVER_FOLLOW_ARROW_AVOID_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 33.55, 38.71),
             Range = 20,
             Zone = 1445,
@@ -918,7 +918,7 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             Waypoint = 893,
-            Note = { "CAREFUL_LEVEL_36_38_MOBS_AREA_FOLLOW" },
+            Note = { "FOREVER_FOLLOW_ARROW_AVOID_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 34.73, 37.66),
             Range = 20,
             Zone = 1445,
@@ -926,7 +926,7 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             Waypoint = 893,
-            Note = { "CAREFUL_LEVEL_36_38_MOBS_AREA_FOLLOW" },
+            Note = { "FOREVER_FOLLOW_ARROW_AVOID_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 34.31, 34.4),
             Range = 20,
             Zone = 1445,
@@ -934,7 +934,7 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             Waypoint = 893,
-            Note = { "CAREFUL_LEVEL_36_38_MOBS_AREA_FOLLOW" },
+            Note = { "FOREVER_FOLLOW_ARROW_AVOID_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 33.3, 31.23),
             Range = 20,
             Zone = 1445,
@@ -942,7 +942,7 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             Waypoint = 893,
-            Note = { "CAREFUL_LEVEL_36_38_MOBS_AREA_FOLLOW" },
+            Note = { "FOREVER_FOLLOW_ARROW_AVOID_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 36.64, 31.72),
             Range = 20,
             Zone = 1445,
@@ -1412,7 +1412,7 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             Qpart = { [6284] = { 1 } },
-            Note = { "CLEAR_NEARBY_ENEMIES_FIRST_TARGET_WEB_10" },
+            Note = { "FOREVER_WEB_CLEAR_NEARBY_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1442, 53.345, 72.74),
             Range = 30,
             Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARRIOR" },
@@ -1654,7 +1654,7 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             Qpart = { [6282] = { 1, 2, 3, 4 } },
-            Note = { "STAY_ABOVE_20_HEALTH_EXECUTE", "BEWARE_HEAVY_BURST_DAMAGE", "THRASH_PREPARES_2_EXTRA_ATTACKS_EVERY_10" },
+            Note = { "FOREVER_AVOID_EXECUTE_THRESHOLD", "BEWARE_HEAVY_BURST_DAMAGE", "FOREVER_THRASH_EXTRA_ATTACKS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1442, 31.965, 66.05),
             Range = 30,
             RaidIcon = { { npcID = 4022, questID = 6282, objectiveIndex = 1 }, { npcID = 4025, questID = 6282, objectiveIndex = 2 }, { npcID = 4024, questID = 6282, objectiveIndex = 3 }, { npcID = 4023, questID = 6282, objectiveIndex = 4 } },
@@ -2184,7 +2184,7 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             Waypoint = 1088,
-            Note = { "AVOID_LEVEL_29_30_ENEMIES_POSSIBLE" },
+            Note = { "FOREVER_AVOID_HIGHER_LEVEL_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 89.87, 68.07),
             Range = 20,
             Zone = 1440,
@@ -2192,7 +2192,7 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             Waypoint = 1088,
-            Note = { "AVOID_LEVEL_29_30_ENEMIES_POSSIBLE" },
+            Note = { "FOREVER_AVOID_HIGHER_LEVEL_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 86.89, 68.65),
             Range = 20,
             Zone = 1440,
@@ -2200,7 +2200,7 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             Waypoint = 1088,
-            Note = { "AVOID_LEVEL_29_30_ENEMIES_POSSIBLE" },
+            Note = { "FOREVER_AVOID_HIGHER_LEVEL_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 79.89, 68.38),
             Range = 20,
             Zone = 1440,
@@ -2208,7 +2208,7 @@ APR.RouteQuestStepList["Forever-Horde-Southern-Barrens-Stonetalon"] = {
         },
         {
             Waypoint = 1088,
-            Note = { "AVOID_LEVEL_29_30_ENEMIES_POSSIBLE" },
+            Note = { "FOREVER_AVOID_HIGHER_LEVEL_ENEMIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 73.52, 63.5),
             Range = 20,
             Zone = 1440,

@@ -274,7 +274,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Silverpine-Hillsbrad"] = {
         {
             Qpart = { [527] = { 3 } },
             Fillers = { [527] = { 4 } },
-            Note = { "1ST_2ND_FLOOR_HOUSE_OUTSIDE_GRAPEVINE_HUT" },
+            Note = { "FOREVER_SEARCH_HOUSE_AND_GRAPEVINE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1424, 33.45, 35.15),
             Range = 30,
             Zone = 1424,
@@ -348,7 +348,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Silverpine-Hillsbrad"] = {
         {
             Waypoint = 527,
             Fillers = { [527] = { 4 } },
-            Note = { "STORE_CLOTH_LATER_TURN_INS_12_STACKS" },
+            Note = { "FOREVER_STORE_CLOTH_FOR_DONATIONS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 65.97, 44.73),
             Range = 5,
             Zone = 1458,
@@ -612,7 +612,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Silverpine-Hillsbrad"] = {
         {
             Waypoint = 529,
             Fillers = { [567] = { 4 }, [529] = { 3 } },
-            Note = { "STORE_CLOTH_LATER_TURN_INS_12_STACKS" },
+            Note = { "FOREVER_STORE_CLOTH_FOR_DONATIONS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 65.97, 44.73),
             Range = 5,
             Zone = 1458,
@@ -812,7 +812,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Silverpine-Hillsbrad"] = {
         {
             Waypoint = 539,
             Fillers = { [567] = { 4, 1, 3 } },
-            Note = { "STORE_CLOTH_LATER_TURN_INS_12_STACKS" },
+            Note = { "FOREVER_STORE_CLOTH_FOR_DONATIONS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 65.97, 44.73),
             Range = 5,
             Zone = 1458,

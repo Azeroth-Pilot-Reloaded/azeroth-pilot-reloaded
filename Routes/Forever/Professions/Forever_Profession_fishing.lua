@@ -38,7 +38,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 50 },
-            Note = { "FOREVER_PROF_FISHING_ELWYNN_FOREST_1_50_HUMAN" },
+            Note = { "FOREVER_PROF_FISHING_ELWYNN_FOREST_HUMAN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 47.6, 62.3),
             Race = "Human",
             Zone = 1429,
@@ -46,7 +46,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 50 },
-            Note = { "FOREVER_PROF_FISHING_ELWYNN_FOREST_1_50_HUMAN" },
+            Note = { "FOREVER_PROF_FISHING_ELWYNN_FOREST_HUMAN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1426, 35.5, 40.2),
             Race = { "Dwarf", "Gnome" },
             Zone = 1426,
@@ -54,7 +54,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 50 },
-            Note = { "FOREVER_PROF_FISHING_ELWYNN_FOREST_1_50_HUMAN" },
+            Note = { "FOREVER_PROF_FISHING_ELWYNN_FOREST_HUMAN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1438, 55.9, 93.5),
             Race = "NightElf",
             Zone = 1438,
@@ -62,7 +62,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 50 },
-            Note = { "FOREVER_PROF_FISHING_ZEPHRAS_ISLE_1_50_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_FISHING_ZEPHRAS_ISLE_SKYBORNE_ALLIANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 63.3, 75.7),
             Faction = "Alliance",
             Race = "Skyborne",
@@ -71,7 +71,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 50 },
-            Note = { "FOREVER_PROF_FISHING_ELWYNN_FOREST_1_50_HUMAN" },
+            Note = { "FOREVER_PROF_FISHING_ELWYNN_FOREST_HUMAN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1411, 53.3, 81.6),
             Race = { "Orc", "Troll" },
             Zone = 1411,
@@ -79,7 +79,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 50 },
-            Note = { "FOREVER_PROF_FISHING_ELWYNN_FOREST_1_50_HUMAN" },
+            Note = { "FOREVER_PROF_FISHING_ELWYNN_FOREST_HUMAN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1412, 44.5, 60.7),
             Race = "Tauren",
             Zone = 1412,
@@ -87,7 +87,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 50 },
-            Note = { "FOREVER_PROF_FISHING_ELWYNN_FOREST_1_50_HUMAN" },
+            Note = { "FOREVER_PROF_FISHING_ELWYNN_FOREST_HUMAN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 67.2, 51),
             Race = "Scourge",
             Zone = 1420,
@@ -95,7 +95,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 50 },
-            Note = { "FOREVER_PROF_FISHING_ZEPHRAS_ISLE_1_50_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_FISHING_ZEPHRAS_ISLE_SKYBORNE_ALLIANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 63.3, 75.7),
             Faction = "Horde",
             Race = "Skyborne",
@@ -137,7 +137,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 125 },
-            Note = { "FOREVER_PROF_FISHING_WESTFALL_50_125_HUMAN_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_FISHING_WESTFALL_HUMAN_SKYBORNE_ALLIANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1436, 34.6, 18.5),
             Faction = "Alliance",
             Race = { "Human", "Skyborne" },
@@ -146,7 +146,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 125 },
-            Note = { "FOREVER_PROF_FISHING_WESTFALL_50_125_HUMAN_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_FISHING_WESTFALL_HUMAN_SKYBORNE_ALLIANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1432, 41.6, 37.8),
             Race = { "Dwarf", "Gnome" },
             Zone = 1432,
@@ -154,7 +154,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 125 },
-            Note = { "FOREVER_PROF_FISHING_WESTFALL_50_125_HUMAN_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_FISHING_WESTFALL_HUMAN_SKYBORNE_ALLIANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 34.6, 42.9),
             Race = "NightElf",
             Zone = 1439,
@@ -162,7 +162,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 125 },
-            Note = { "FOREVER_PROF_FISHING_WESTFALL_50_125_HUMAN_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_FISHING_WESTFALL_HUMAN_SKYBORNE_ALLIANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1413, 46.3, 37.9),
             Faction = "Horde",
             Race = { "Orc", "Troll", "Tauren", "Skyborne" },
@@ -171,7 +171,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 125 },
-            Note = { "FOREVER_PROF_FISHING_WESTFALL_50_125_HUMAN_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_FISHING_WESTFALL_HUMAN_SKYBORNE_ALLIANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1421, 59.6, 34.6),
             Race = "Scourge",
             Zone = 1421,
@@ -242,7 +242,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 225 },
-            Note = { "FOREVER_PROF_FISHING_WETLANDS_125_225_HUMAN_DWARF_GNOME_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_FISHING_WETLANDS_HUMAN_DWARF_GNOME_SKYBORNE_ALLIANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1437, 10.8, 63.1),
             Faction = "Alliance",
             Race = { "Human", "Dwarf", "Gnome", "Skyborne" },
@@ -251,7 +251,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 225 },
-            Note = { "FOREVER_PROF_FISHING_WETLANDS_125_225_HUMAN_DWARF_GNOME_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_FISHING_WETLANDS_HUMAN_DWARF_GNOME_SKYBORNE_ALLIANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 35.8, 53.7),
             Race = "NightElf",
             Zone = 1440,
@@ -259,7 +259,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 225 },
-            Note = { "FOREVER_PROF_FISHING_WETLANDS_125_225_HUMAN_DWARF_GNOME_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_FISHING_WETLANDS_HUMAN_DWARF_GNOME_SKYBORNE_ALLIANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1442, 47.4, 40),
             Faction = "Horde",
             Race = { "Orc", "Troll", "Tauren", "Skyborne" },
@@ -268,7 +268,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 225 },
-            Note = { "FOREVER_PROF_FISHING_WETLANDS_125_225_HUMAN_DWARF_GNOME_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_FISHING_WETLANDS_HUMAN_DWARF_GNOME_SKYBORNE_ALLIANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1424, 60.8, 32.1),
             Race = "Scourge",
             Zone = 1424,
@@ -342,7 +342,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             Done = { 6609 },
-            Note = { "FOREVER_PROF_FISHING_NAT_PAGLE_SKILL_225_300_TURNIN_ACCEPT" },
+            Note = { "FOREVER_PROF_FISHING_NAT_PAGLE_TURNIN_ACCEPT" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 58.61, 60.06),
             Range = 5,
             RaidIcon = 12919,
@@ -353,7 +353,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             Done = { 6608 },
-            Note = { "FOREVER_PROF_FISHING_NAT_PAGLE_SKILL_225_300_TURNIN_ACCEPT" },
+            Note = { "FOREVER_PROF_FISHING_NAT_PAGLE_TURNIN_ACCEPT" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 58.61, 60.06),
             Range = 5,
             RaidIcon = 12919,
@@ -364,7 +364,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             PickUp = { 6607 },
-            Note = { "FOREVER_PROF_FISHING_NAT_PAGLE_SKILL_225_300_TURNIN_ACCEPT" },
+            Note = { "FOREVER_PROF_FISHING_NAT_PAGLE_TURNIN_ACCEPT" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 58.61, 60.06),
             Range = 5,
             RaidIcon = 12919,
@@ -425,7 +425,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             Done = { 6607 },
-            Note = { "FOREVER_PROF_FISHING_NAT_PAGLE_SKILL_225_300_TURNIN" },
+            Note = { "FOREVER_PROF_FISHING_NAT_PAGLE_TURNIN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 58.61, 60.06),
             Range = 5,
             RaidIcon = 12919,
@@ -435,7 +435,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
         },
         {
             SkillGoal = { skillID = 356, rank = 300 },
-            Note = { "FOREVER_PROF_FISHING_STRANGLETHORN_VALE_225_300" },
+            Note = { "FOREVER_PROF_FISHING_STRANGLETHORN_VALE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 27.3, 75.3),
             Zone = 1434,
             _index = 51,
@@ -449,7 +449,7 @@ APR.RouteQuestStepList["Forever-Profession-fishing"] = {
 
 -- Oil spills around Cragpool Lake. Forty fish supply twenty batches of Fire Oil.
 APR.RouteQuestStepList["Forever-Fishing-Firefin-Snapper"] = {
-    label = (PROFESSIONS_FISHING and (PROFESSIONS_FISHING .. " - ") or "") .. L["Stonetalon Mountains"],
+    label = L["Forever - Fishing - Firefin Snapper"],
     expansion = APR.EXPANSIONS.Forever,
     gameVersion = APR.GAME_VERSIONS.Forever,
     category = APR.CATEGORIES.Professions,

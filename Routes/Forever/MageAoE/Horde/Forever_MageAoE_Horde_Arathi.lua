@@ -129,7 +129,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Arathi-Alterac"] = {
         },
         {
             Waypoint = 1164,
-            Note = { "STORE_CLOTH_LATER_TURN_INS_12_STACKS" },
+            Note = { "FOREVER_STORE_CLOTH_FOR_DONATIONS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 65.97, 44.73),
             Range = 5,
             Zone = 1458,
@@ -224,7 +224,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Arathi-Alterac"] = {
         },
         {
             Waypoint = 676,
-            Note = { "STORE_CLOTH_LATER_TURN_INS_12_STACKS" },
+            Note = { "FOREVER_STORE_CLOTH_FOR_DONATIONS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 65.97, 44.73),
             Range = 5,
             Zone = 1458,
@@ -392,7 +392,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Arathi-Alterac"] = {
         },
         {
             Waypoint = 556,
-            Note = { "STORE_CLOTH_LATER_TURN_INS_12_STACKS" },
+            Note = { "FOREVER_STORE_CLOTH_FOR_DONATIONS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 65.97, 44.73),
             Range = 5,
             Zone = 1458,

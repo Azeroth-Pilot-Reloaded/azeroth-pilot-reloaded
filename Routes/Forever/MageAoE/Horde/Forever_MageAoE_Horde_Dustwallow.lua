@@ -183,7 +183,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Leveling-Camps"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [1177] = { 1 } },
-            Note = { "SAVE_MONEY_LEVEL_40_MOUNT" },
+            Note = { "FOREVER_SAVE_MONEY_FOR_MOUNT" },
             IsQuestUncompleted = 1177,
             MinLevel = 1,
             Zone = 1458,
@@ -677,7 +677,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Leveling-Camps"] = {
         {
             Waypoint = 8365,
             Fillers = { [8365] = { 1 }, [2875] = { 1 }, [2876] = { 1 } },
-            Note = { "STORE_CLOTH_LATER_TURN_INS_12_STACKS" },
+            Note = { "FOREVER_STORE_CLOTH_FOR_DONATIONS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 52.3, 28.92),
             Range = 5,
             Zone = 1446,
@@ -828,7 +828,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Leveling-Camps"] = {
         },
         {
             Waypoint = 2781,
-            Note = { "STORE_CLOTH_LATER_TURN_INS_12_STACKS" },
+            Note = { "FOREVER_STORE_CLOTH_FOR_DONATIONS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 52.3, 28.92),
             Range = 5,
             Zone = 1446,
@@ -912,7 +912,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Leveling-Camps"] = {
         },
         {
             Grind = 52,
-            Note = { "USE_KEYS_CHEST_SECOND_DECK_EASTERN_SHIP", "REMEMBER_SAVE_12_STACKS_MAGEWEAVE_NEED_CLOTH" },
+            Note = { "USE_KEYS_CHEST_SECOND_DECK_EASTERN_SHIP", "FOREVER_KEEP_MAGEWEAVE_DONATIONS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 73.72, 46.86),
             IsQuestUncompleted = 5405,
             Zone = 1446,
@@ -1241,7 +1241,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Leveling-Camps"] = {
         },
         {
             Grind = { level = 53, xp = 100000 },
-            Note = { "REMEMBER_TRY_SAVE_12_STACKS_RUNECLOTH_NEED" },
+            Note = { "FOREVER_KEEP_RUNECLOTH_DONATIONS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 46.49, 52.15),
             IsQuestUncompleted = 5232,
             Zone = 1422,
@@ -1657,7 +1657,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Leveling-Camps"] = {
             _index = 213,
         },
         {
-            Note = { "DROP_SPARE_PLAGUELAND_TERMITES_NOT_100_STACK" },
+            Note = { "FOREVER_DISCARD_SPARE_PLAGUELAND_TERMITES" },
             Fillers = { [5543] = { 1 }, [4985] = { 1 }, [5211] = { 1 }, [5542] = { 1, 3 }, [5544] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1423, 29.68, 21.15),
             IsQuestUncompleted = 5281,
@@ -2299,7 +2299,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Leveling-Camps"] = {
         {
             Qpart = { [6023] = { 2 } },
             Fillers = { [4985] = { 1 } },
-            Note = { "NPC_PATROLS_TOWER", "LEVEL_63_ELITE_TOWER_WAIT_TARGET_COME" },
+            Note = { "NPC_PATROLS_TOWER", "FOREVER_TOWER_ELITE_WAIT_BELOW" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 55.1, 23.5),
             Zone = 1422,
             _index = 291,

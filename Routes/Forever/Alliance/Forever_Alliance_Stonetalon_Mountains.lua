@@ -1736,7 +1736,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stonetalon-Ashenvale"] = {
         {
             Waypoint = 1016,
             Fillers = { [1025] = { 4, 3, 2, 1 } },
-            Note = { "THRASH_HIT_3_TIMES", "COMPLETE_OBJECTIVE_LATER" },
+            Note = { "FOREVER_THRASH_MULTIPLE_HITS", "COMPLETE_OBJECTIVE_LATER" },
             Coord = { x = -1187.95, y = 2368.97 },
             Range = 20,
             Zone = 1440,
@@ -1788,7 +1788,7 @@ APR.RouteQuestStepList["Forever-Alliance-Stonetalon-Ashenvale"] = {
         },
         {
             Qpart = { [1025] = { 4, 3, 2, 1 } },
-            Note = { "THRASH_HIT_3_TIMES", "KILL_SHARED_SPAWN_ENEMIES" },
+            Note = { "FOREVER_THRASH_MULTIPLE_HITS", "KILL_SHARED_SPAWN_ENEMIES" },
             Coord = { x = -1371.615, y = 2298.245 },
             Range = 30,
             RaidIcon = { { npcID = 3743, questID = 1025, objectiveIndex = 4 }, { npcID = 3750, questID = 1025, objectiveIndex = 3 }, { npcID = 3749, questID = 1025, objectiveIndex = 2 }, { npcID = 3746, questID = 1025, objectiveIndex = 1 } },

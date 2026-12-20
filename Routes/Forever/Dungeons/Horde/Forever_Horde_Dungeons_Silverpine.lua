@@ -1699,7 +1699,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
             _index = 143,
         },
         {
-            Note = { "CAREFUL_SON_ARUGAL_AREA_LEVEL_25_ELITE" },
+            Note = { "FOREVER_SON_OF_ARUGAL_ELITE" },
             AnyOf = {
                 { Race = "Orc" },
                 { Race = "Troll" },
@@ -1708,14 +1708,14 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
             _index = 144,
         },
         {
-            Note = { "CAREFUL_SON_ARUGAL_AREA_LEVEL_25_ELITE" },
+            Note = { "FOREVER_SON_OF_ARUGAL_ELITE" },
             Fillers = { [1886] = { 1 } },
             Class = "ROGUE",
             Race = "Scourge",
             _index = 145,
         },
         {
-            Note = { "CAREFUL_SON_ARUGAL_AREA_LEVEL_25_ELITE" },
+            Note = { "FOREVER_SON_OF_ARUGAL_ELITE" },
             Race = "Skyborne",
             SkipForLvl = 14,
             _index = 146,
@@ -1811,7 +1811,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             Qpart = { [447] = { 2 } },
-            Note = { "CAREFUL_KRETHIS_SHADOWSPINNER_DIFFICULT_DOABLE_130_DAMAGE" },
+            Note = { "FOREVER_KRETHIS_SHADOWSPINNER_DAMAGE" },
             Coord = { x = 1953.96, y = 1231.69 },
             Range = 30,
             Class = { "MAGE", "WARLOCK" },
@@ -2524,7 +2524,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
             _index = 221,
         },
         {
-            Note = { "CAREFUL_SON_ARUGAL_AREA_LEVEL_25_ELITE" },
+            Note = { "FOREVER_SON_OF_ARUGAL_ELITE" },
             AnyOf = {
                 { Race = "Orc" },
                 { Race = "Troll" },
@@ -2533,14 +2533,14 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
             _index = 222,
         },
         {
-            Note = { "CAREFUL_SON_ARUGAL_AREA_LEVEL_25_ELITE" },
+            Note = { "FOREVER_SON_OF_ARUGAL_ELITE" },
             Fillers = { [1886] = { 1 } },
             Class = "ROGUE",
             Race = "Scourge",
             _index = 223,
         },
         {
-            Note = { "CAREFUL_SON_ARUGAL_AREA_LEVEL_25_ELITE" },
+            Note = { "FOREVER_SON_OF_ARUGAL_ELITE" },
             Race = "Skyborne",
             SkipForLvl = 14,
             _index = 224,
@@ -2862,7 +2862,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             Qpart = { [423] = { 1, 2 } },
-            Note = { "CAREFUL_MOONRAGE_DARKSOULS_ENRAGE_BELOW_25_HEALTH" },
+            Note = { "FOREVER_MOONRAGE_DARKSOULS_ENRAGE" },
             Coord = { x = 1075.15, y = 359.2 },
             Range = 30,
             AnyOf = {
@@ -2876,7 +2876,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         {
             Qpart = { [423] = { 1, 2 } },
             Fillers = { [1886] = { 1 } },
-            Note = { "CAREFUL_MOONRAGE_DARKSOULS_ENRAGE_BELOW_25_HEALTH" },
+            Note = { "FOREVER_MOONRAGE_DARKSOULS_ENRAGE" },
             Coord = { x = 1075.15, y = 359.2 },
             Range = 30,
             Class = "ROGUE",
@@ -2886,7 +2886,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             Qpart = { [423] = { 1, 2 } },
-            Note = { "CAREFUL_MOONRAGE_DARKSOULS_ENRAGE_BELOW_25_HEALTH" },
+            Note = { "FOREVER_MOONRAGE_DARKSOULS_ENRAGE" },
             Coord = { x = 1075.15, y = 359.2 },
             Range = 30,
             Race = "Skyborne",
@@ -2967,7 +2967,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             Qpart = { [423] = { 1, 2 } },
-            Note = { "CAREFUL_MOONRAGE_DARKSOULS_ENRAGE_BELOW_25_HEALTH" },
+            Note = { "FOREVER_MOONRAGE_DARKSOULS_ENRAGE" },
             Coord = { x = 1731.7799, y = 906.33 },
             Range = 30,
             IsQuestOnQuest = 423,
@@ -3980,7 +3980,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             Waypoint = 97891,
-            Note = { "CREATE_LINEN_BANDAGES_SKILL_40_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             AnyOf = {
@@ -3995,7 +3995,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         {
             Waypoint = 1886,
             Fillers = { [1886] = { 1 } },
-            Note = { "CREATE_LINEN_BANDAGES_SKILL_40_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             Class = "ROGUE",
@@ -4007,7 +4007,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             Waypoint = 97891,
-            Note = { "CREATE_LINEN_BANDAGES_SKILL_40_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             Class = { "ROGUE", "WARRIOR" },
@@ -4051,7 +4051,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             Waypoint = 97891,
-            Note = { "CREATE_HEAVY_LINEN_BANDAGES_SKILL_50_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_HEAVY_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             AnyOf = {
@@ -4066,7 +4066,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         {
             Waypoint = 1886,
             Fillers = { [1886] = { 1 } },
-            Note = { "CREATE_HEAVY_LINEN_BANDAGES_SKILL_50_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_HEAVY_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             Class = "ROGUE",
@@ -4078,7 +4078,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             Waypoint = 97891,
-            Note = { "CREATE_HEAVY_LINEN_BANDAGES_SKILL_50_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_HEAVY_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             Class = { "ROGUE", "WARRIOR" },
@@ -4640,7 +4640,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             Waypoint = 840,
-            Note = { "CREATE_LINEN_BANDAGES_SKILL_40_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             Class = { "MAGE", "PALADIN", "PRIEST", "WARLOCK" },
@@ -4651,7 +4651,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             Waypoint = 94913,
-            Note = { "CREATE_LINEN_BANDAGES_SKILL_40_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             Class = "DRUID",
@@ -4680,7 +4680,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             Waypoint = 840,
-            Note = { "CREATE_HEAVY_LINEN_BANDAGES_SKILL_50_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_HEAVY_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             Class = { "MAGE", "PALADIN", "PRIEST", "WARLOCK" },
@@ -4691,7 +4691,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             Waypoint = 94913,
-            Note = { "CREATE_HEAVY_LINEN_BANDAGES_SKILL_50_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_HEAVY_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             Class = "DRUID",
@@ -5577,7 +5577,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Silverpine"] = {
         },
         {
             Done = { 926 },
-            Note = { "LOOT_FLAWED_POWER_STONE_ITEM_HAS_30_MIN_TIMER" },
+            Note = { "FOREVER_LOOT_FLAWED_POWER_STONE_TIMER" },
             Coord = { x = -3694.2, y = 259.22 },
             IsQuestOnQuest = 924,
             Race = { "Orc", "Troll" },

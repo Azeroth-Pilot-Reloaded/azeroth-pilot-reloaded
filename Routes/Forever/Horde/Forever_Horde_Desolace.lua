@@ -2,7 +2,7 @@ local L = LibStub("AceLocale-3.0"):GetLocale("APR")
 
 -- The plateau is a separate ride from Thunder Bluff. Keep the direct flight available.
 APR.RouteQuestStepList["Forever-Horde-Mulgore-Plateau"] = {
-    label = L["TRAVEL_MULGORE"],
+    label = L["Forever - Horde - Mulgore"],
     levelRange = { min = 29, max = 35 },
     expansion = APR.EXPANSIONS.Forever,
     gameVersion = APR.GAME_VERSIONS.Forever,
@@ -318,7 +318,7 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
             _index = 16,
         },
         {
-            Note = { "OPTIONAL_BUY_10_SHELLFISH_AUCTION_HOUSE_AVAILABLE" },
+            Note = { "FOREVER_OPTIONAL_AUCTION_SHELLFISH" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 40.39, 51.83),
             Range = 5,
             IsQuestUncompleted = 5386,
@@ -844,7 +844,7 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-First-Visit"] = {
         },
         {
             LootItems = { { quantity = 2, itemID = 13546, questID = 5386 } },
-            Note = { "EXCHANGE_5_SHELLFISH_ONE_BLOODBELLY_FISH_JINAR" },
+            Note = { "FOREVER_JINAR_SHELLFISH_EXCHANGE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1443, 22.44, 73.13),
             Range = 5,
             AnyOf = { { ItemCount = { itemID = 13545, count = 10, operator = ">=" } }, { AllOf = { { ItemCount = { itemID = 13545, count = 5, operator = ">=" } }, { ItemCount = { itemID = 13546, count = 1, operator = ">=" } } } } },
@@ -1643,7 +1643,7 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-Second-Visit"] = {
         {
             Qpart = { [1488] = { 1, 2 } },
             Fillers = { [5581] = { 1 } },
-            Note = { "PATROLS_AROUND_AREA", "USES_MORTAL_STRIKE_50_HEALING_DEBUFF_HIGH", "USE_RETALIATION_AVAILABLE" },
+            Note = { "PATROLS_AROUND_AREA", "FOREVER_MORTAL_STRIKE_HEALING_REDUCTION", "USE_RETALIATION_AVAILABLE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1443, 55.9, 77.8),
             Range = 30,
             RaidIcon = { { npcID = 5760, questID = 1488, objectiveIndex = 1 }, { npcID = 5771, questID = 1488, objectiveIndex = 2 } },
@@ -1654,7 +1654,7 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-Second-Visit"] = {
         {
             Qpart = { [1488] = { 1, 2 } },
             Fillers = { [5581] = { 1 } },
-            Note = { "PATROLS_AROUND_AREA", "USES_MORTAL_STRIKE_50_HEALING_DEBUFF_HIGH", "KITED_EASILY" },
+            Note = { "PATROLS_AROUND_AREA", "FOREVER_MORTAL_STRIKE_HEALING_REDUCTION", "KITED_EASILY" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1443, 55.9, 77.8),
             Range = 10,
             RaidIcon = { { npcID = 5760, questID = 1488, objectiveIndex = 1 }, { npcID = 5771, questID = 1488, objectiveIndex = 2 } },
@@ -1665,7 +1665,7 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-Second-Visit"] = {
         {
             Qpart = { [1488] = { 1, 2 } },
             Fillers = { [5581] = { 1 } },
-            Note = { "PATROLS_AROUND_AREA", "USES_MORTAL_STRIKE_50_HEALING_DEBUFF_HIGH", "USE_GOUGE_RESTORE_ENERGY_HEAL_UP_BANDAGE" },
+            Note = { "PATROLS_AROUND_AREA", "FOREVER_MORTAL_STRIKE_HEALING_REDUCTION", "USE_GOUGE_RESTORE_ENERGY_HEAL_UP_BANDAGE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1443, 55.9, 77.8),
             Range = 10,
             RaidIcon = { { npcID = 5760, questID = 1488, objectiveIndex = 1 }, { npcID = 5771, questID = 1488, objectiveIndex = 2 } },
@@ -1676,7 +1676,7 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-Second-Visit"] = {
         {
             Qpart = { [1488] = { 1, 2 } },
             Fillers = { [5581] = { 1 } },
-            Note = { "PATROLS_AROUND_AREA", "USES_MORTAL_STRIKE_50_HEALING_DEBUFF_HIGH", "KEEP_DISTANCE_CASTING_FEAR" },
+            Note = { "PATROLS_AROUND_AREA", "FOREVER_MORTAL_STRIKE_HEALING_REDUCTION", "KEEP_DISTANCE_CASTING_FEAR" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1443, 55.9, 77.8),
             Range = 10,
             RaidIcon = { { npcID = 5760, questID = 1488, objectiveIndex = 1 }, { npcID = 5771, questID = 1488, objectiveIndex = 2 } },
@@ -1687,7 +1687,7 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-Second-Visit"] = {
         {
             Qpart = { [1488] = { 1, 2 } },
             Fillers = { [5581] = { 1 } },
-            Note = { "PATROLS_AROUND_AREA", "USES_MORTAL_STRIKE_50_HEALING_DEBUFF_HIGH", "KITE_FROST_SHOCK_NEEDED" },
+            Note = { "PATROLS_AROUND_AREA", "FOREVER_MORTAL_STRIKE_HEALING_REDUCTION", "KITE_FROST_SHOCK_NEEDED" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1443, 55.9, 77.8),
             Range = 10,
             RaidIcon = { { npcID = 5760, questID = 1488, objectiveIndex = 1 }, { npcID = 5771, questID = 1488, objectiveIndex = 2 } },
@@ -1698,7 +1698,7 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-Second-Visit"] = {
         {
             Qpart = { [1488] = { 1, 2 } },
             Fillers = { [5581] = { 1 } },
-            Note = { "PATROLS_AROUND_AREA", "USES_MORTAL_STRIKE_50_HEALING_DEBUFF_HIGH", "CAST_PSYCHIC_SCREAM_HEAL_UP_BETWEEN_MORTAL" },
+            Note = { "PATROLS_AROUND_AREA", "FOREVER_MORTAL_STRIKE_HEALING_REDUCTION", "CAST_PSYCHIC_SCREAM_HEAL_UP_BETWEEN_MORTAL" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1443, 55.9, 77.8),
             Range = 10,
             RaidIcon = { { npcID = 5760, questID = 1488, objectiveIndex = 1 }, { npcID = 5771, questID = 1488, objectiveIndex = 2 } },
@@ -1709,7 +1709,7 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-Second-Visit"] = {
         {
             Qpart = { [1488] = { 1, 2 } },
             Fillers = { [5581] = { 1 } },
-            Note = { "PATROLS_AROUND_AREA", "USES_MORTAL_STRIKE_50_HEALING_DEBUFF_HIGH", "EASILY_KILLABLE_BEAR_FORM_KITING_ENTANGLING_ROOTS" },
+            Note = { "PATROLS_AROUND_AREA", "FOREVER_MORTAL_STRIKE_HEALING_REDUCTION", "EASILY_KILLABLE_BEAR_FORM_KITING_ENTANGLING_ROOTS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1443, 55.9, 77.8),
             Range = 10,
             RaidIcon = { { npcID = 5760, questID = 1488, objectiveIndex = 1 }, { npcID = 5771, questID = 1488, objectiveIndex = 2 } },
@@ -1720,7 +1720,7 @@ APR.RouteQuestStepList["Forever-Horde-Desolace-Second-Visit"] = {
         {
             Qpart = { [1488] = { 1, 2 } },
             Fillers = { [5581] = { 1 } },
-            Note = { "PATROLS_AROUND_AREA", "USES_MORTAL_STRIKE_50_HEALING_DEBUFF_HIGH" },
+            Note = { "PATROLS_AROUND_AREA", "FOREVER_MORTAL_STRIKE_HEALING_REDUCTION" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1443, 55.9, 77.8),
             Range = 10,
             RaidIcon = { { npcID = 5760, questID = 1488, objectiveIndex = 1 }, { npcID = 5771, questID = 1488, objectiveIndex = 2 } },

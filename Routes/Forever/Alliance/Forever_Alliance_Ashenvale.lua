@@ -284,7 +284,7 @@ APR.RouteQuestStepList["Forever-Alliance-Ashenvale"] = {
         },
         {
             Qpart = { [973] = { 1 } },
-            Note = { "ILKRUD_MAGTHRULL_CAST_ILKRUD_GUARDIANS_5_SECOND", "CLEAR_ESCAPE_PATH_FIGHT_SKIP_CANNOT_SAFELY" },
+            Note = { "FOREVER_ILKRUD_GUARDIANS_CAST", "CLEAR_ESCAPE_PATH_FIGHT_SKIP_CANNOT_SAFELY" },
             Coord = { x = 242.76, y = 2340.53 },
             Range = 10,
             RaidIcon = { { npcID = 3664, questID = 973, objectiveIndex = 1 } },
@@ -555,7 +555,7 @@ APR.RouteQuestStepList["Forever-Alliance-Ashenvale"] = {
         },
         {
             Qpart = { [1025] = { 4, 3, 2, 1 } },
-            Note = { "THRASH_HIT_3_TIMES", "KILL_SHARED_SPAWN_ENEMIES" },
+            Note = { "FOREVER_THRASH_MULTIPLE_HITS", "KILL_SHARED_SPAWN_ENEMIES" },
             Coord = { x = -1371.615, y = 2298.245 },
             Range = 30,
             RaidIcon = { { npcID = 3746, questID = 1025, objectiveIndex = 1 }, { npcID = 3749, questID = 1025, objectiveIndex = 2 }, { npcID = 3750, questID = 1025, objectiveIndex = 3 }, { npcID = 3743, questID = 1025, objectiveIndex = 4 } },
@@ -1859,7 +1859,7 @@ APR.RouteQuestStepList["Forever-Alliance-Ashenvale-Stonetalon-Hunter"] = {
         },
         {
             Qpart = { [1025] = { 4, 3, 2, 1 } },
-            Note = { "THRASH_HIT_3_TIMES", "KILL_SHARED_SPAWN_ENEMIES" },
+            Note = { "FOREVER_THRASH_MULTIPLE_HITS", "KILL_SHARED_SPAWN_ENEMIES" },
             Coord = { x = -1371.615, y = 2298.245 },
             Range = 30,
             RaidIcon = { { npcID = 3743, questID = 1025, objectiveIndex = 4 }, { npcID = 3750, questID = 1025, objectiveIndex = 3 }, { npcID = 3749, questID = 1025, objectiveIndex = 2 }, { npcID = 3746, questID = 1025, objectiveIndex = 1 } },
@@ -1964,7 +1964,7 @@ APR.RouteQuestStepList["Forever-Alliance-Ashenvale-Stonetalon-Hunter"] = {
         },
         {
             Qpart = { [973] = { 1 } },
-            Note = { "ILKRUD_MAGTHRULL_CAST_ILKRUD_GUARDIANS_5_SECOND", "CLEAR_ESCAPE_PATH_FIGHT_SKIP_CANNOT_SAFELY" },
+            Note = { "FOREVER_ILKRUD_GUARDIANS_CAST", "CLEAR_ESCAPE_PATH_FIGHT_SKIP_CANNOT_SAFELY" },
             Coord = { x = 242.76, y = 2340.53 },
             Range = 10,
             RaidIcon = { { npcID = 3664, questID = 973, objectiveIndex = 1 } },
@@ -1998,7 +1998,7 @@ APR.RouteQuestStepList["Forever-Alliance-Ashenvale-Stonetalon-Hunter"] = {
         },
         {
             BuyMerchant = { { itemID = 4471, quantity = 1 } },
-            Note = { "COOKING_50_WAITING" },
+            Note = { "FOREVER_COOKING_PRACTICE_DURING_TRANSPORT" },
             Coord = { x = -309.63, y = 2717.68 },
             IsQuestUncompleted = 942,
             ItemCount = { count = 1, itemID = 4471, operator = "<" },
@@ -2008,7 +2008,7 @@ APR.RouteQuestStepList["Forever-Alliance-Ashenvale-Stonetalon-Hunter"] = {
         },
         {
             BuyMerchant = { { itemID = 4470, quantity = 1 } },
-            Note = { "COOKING_50_WAITING" },
+            Note = { "FOREVER_COOKING_PRACTICE_DURING_TRANSPORT" },
             Coord = { x = -309.63, y = 2717.68 },
             IsQuestUncompleted = 942,
             ItemCount = { count = 1, itemID = 4470, operator = "<" },

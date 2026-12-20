@@ -2127,7 +2127,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             Qpart = { [5650] = { 1 } },
             Fillers = { [99134] = { 1 } },
-            Note = { "CAST_LESSER_HEAL_POWER_WORD_FORTITUDE_DEATHGUARD", "NEED_LESSER_HEAL_RANK_2_QUEST" },
+            Note = { "CAST_LESSER_HEAL_POWER_WORD_FORTITUDE_DEATHGUARD", "FOREVER_LESSER_HEAL_QUEST_REQUIREMENT" },
             Coord = { x = 359.14, y = 2436.99 },
             Button = { ["99134-1"] = 286176 },
             Class = "PRIEST",
@@ -2163,7 +2163,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             _index = 235,
         },
         {
-            Note = { "SAVE_60_LINEN_CLOTH_QUESTING_WAND_LATER" },
+            Note = { "FOREVER_SAVE_LINEN_FOR_WAND" },
             Fillers = { [367] = { 1 }, [97558] = { 2 } },
             Class = "PRIEST",
             EquippedItemStat = { { slot = 18, stat = "QUALITY", operator = "<", value = 7.0, precision = 1, allowMissing = true }, { slot = 18, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = "<", value = 11.3, precision = 1, allowMissing = true } },
@@ -2181,7 +2181,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         {
             PickUp = { 99144 },
             Fillers = { [427] = { 1 } },
-            Note = { "ESCORTS_NPC", "BEWARE_AGGRO_2_3_ENEMIES" },
+            Note = { "ESCORTS_NPC", "FOREVER_AVOID_PULLING_MULTIPLE_ENEMIES" },
             Coord = { x = 1587.7, y = 2439.7 },
             NoAutoAccept = true,
             Race = { "Orc", "Scourge" },
@@ -2198,7 +2198,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             Qpart = { [427] = { 1 } },
-            Note = { "CAREFUL_50_INCREASED_PARRY_8_SECONDS_DEFENSE" },
+            Note = { "FOREVER_DEFENSE_PARRY_BONUS" },
             Coord = { x = 1587.11, y = 2388.64 },
             Range = 30,
             RaidIcon = { { npcID = 1535, questID = 427, objectiveIndex = 1 } },
@@ -5994,7 +5994,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             Done = { 94427 },
-            Note = { "10_LINEN_CLOTH_READY_QUEST_CHAIN" },
+            Note = { "FOREVER_QUEST_CHAIN_LINEN_CLOTH" },
             Coord = { x = 245.3, y = 1637.9 },
             Class = "PALADIN",
             Race = "Scourge",
@@ -6003,7 +6003,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             PickUp = { 94434 },
-            Note = { "10_LINEN_CLOTH_READY_QUEST_CHAIN" },
+            Note = { "FOREVER_QUEST_CHAIN_LINEN_CLOTH" },
             Coord = { x = 245.3, y = 1637.9 },
             Class = "PALADIN",
             Race = "Scourge",
@@ -6012,7 +6012,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             Done = { 94434 },
-            Note = { "10_LINEN_CLOTH_READY_QUEST_CHAIN" },
+            Note = { "FOREVER_QUEST_CHAIN_LINEN_CLOTH" },
             Coord = { x = 245.3, y = 1637.9 },
             Class = "PALADIN",
             Race = "Scourge",
@@ -6021,7 +6021,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
         },
         {
             PickUp = { 94435 },
-            Note = { "10_LINEN_CLOTH_READY_QUEST_CHAIN" },
+            Note = { "FOREVER_QUEST_CHAIN_LINEN_CLOTH" },
             Coord = { x = 245.3, y = 1637.9 },
             Class = "PALADIN",
             Race = "Scourge",
@@ -6442,7 +6442,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Scourge"] = {
             _index = 723,
         },
         {
-            Note = { "CLASS_QUEST_UNLOCKS_REDEMPTION_ALLOW_15_MINUTES", "COMPLETE_OBJECTIVE_LATER" },
+            Note = { "FOREVER_PALADIN_REDEMPTION_QUEST_DURATION", "COMPLETE_OBJECTIVE_LATER" },
             Class = "PALADIN",
             IsQuestUncompleted = 94435,
             Race = "Scourge",

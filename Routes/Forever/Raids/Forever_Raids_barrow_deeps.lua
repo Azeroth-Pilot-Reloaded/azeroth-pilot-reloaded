@@ -122,7 +122,7 @@ APR.RouteQuestStepList["Forever-Raids-barrow-deeps"] = {
 local honored = { factionID = 2819, level = APR.REPUTATION_STANDING.Honored, type = APR.REPUTATION_TYPE.Standard }
 
 APR.RouteQuestStepList["Forever-Raids-barrow-deeps-key"] = {
-    label = L["FOREVER_RAID_BARROW_DEEPS"] .. " - " .. (KEYRING or L["OPTIONAL_KEY_SIDE_QUEST"]),
+    label = L["Forever - Raid - Barrow Deeps Key"],
     expansion = APR.EXPANSIONS.Forever,
     gameVersion = APR.GAME_VERSIONS.Forever,
     category = APR.CATEGORIES.Raids,

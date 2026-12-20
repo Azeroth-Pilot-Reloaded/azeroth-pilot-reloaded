@@ -1255,7 +1255,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Human"] = {
         },
         {
             Qpart = { [314] = { 1 } },
-            Note = { "DEAL_MORE_50_DAMAGE_YOURSELF_GET_CREDIT", "HARD_STEP_GROUP" },
+            Note = { "FOREVER_QUEST_CREDIT_PERSONAL_DAMAGE", "HARD_STEP_GROUP" },
             Coord = { x = -1280.97, y = -5390.7 },
             Range = 10,
             Zone = 1426,

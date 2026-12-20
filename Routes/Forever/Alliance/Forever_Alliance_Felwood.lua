@@ -1472,7 +1472,7 @@ APR.RouteQuestStepList["Forever-Alliance-Felwood-Winterspring"] = {
         },
         {
             LootItems = { { quantity = 6, itemID = 11515, questID = 5882 } },
-            Note = { "NOT_6_GET_FURBOLGS_WEST" },
+            Note = { "FOREVER_COLLECT_REMAINDER_FROM_WESTERN_FURBOLGS" },
             Coord = { x = -1130.98, y = 3537.28 },
             Range = 30,
             OnlyInZones = { 1448 },
@@ -1481,7 +1481,7 @@ APR.RouteQuestStepList["Forever-Alliance-Felwood-Winterspring"] = {
         },
         {
             PickUp = { 5882 },
-            Note = { "NOT_6_GET_FURBOLGS_WEST" },
+            Note = { "FOREVER_COLLECT_REMAINDER_FROM_WESTERN_FURBOLGS" },
             Coord = { x = -1471.38, y = 3804.85 },
             RaidIcon = { { npcID = 9528, questID = 5882 } },
             OnlyInZones = { 1448 },
@@ -1490,7 +1490,7 @@ APR.RouteQuestStepList["Forever-Alliance-Felwood-Winterspring"] = {
         },
         {
             Done = { 5882 },
-            Note = { "NOT_6_GET_FURBOLGS_WEST" },
+            Note = { "FOREVER_COLLECT_REMAINDER_FROM_WESTERN_FURBOLGS" },
             Coord = { x = -1471.38, y = 3804.85 },
             OnlyInZones = { 1448 },
             Zone = 1448,
@@ -1633,7 +1633,7 @@ APR.RouteQuestStepList["Forever-Alliance-Felwood-Winterspring"] = {
         {
             Qpart = { [5203] = { 1 } },
             Fillers = { [5165] = { 1, 4, 3, 2 } },
-            Note = { "ESCORT_EQUIPS_ARMOR_3_FELGUARDS_SPAWN_FINAL", "LET_ESCORT_TAKE_AGGRO_ATTACKING" },
+            Note = { "FOREVER_ESCORT_FELGUARD_AMBUSH", "LET_ESCORT_TAKE_AGGRO_ATTACKING" },
             Coord = { x = -396.13, y = 4871.28 },
             Range = 10,
             Zone = 1448,

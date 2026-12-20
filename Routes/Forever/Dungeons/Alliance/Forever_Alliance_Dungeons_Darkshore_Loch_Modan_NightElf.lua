@@ -287,10 +287,10 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
             LootItems = { { itemID = 2449, quantity = 5, questID = 6123 } },
             Fillers = { [983] = { 1 }, [6123] = { 1 } },
             Note = {
-                "LEVEL_HERBALISM_15_ABLE_HERB_EARTHROOT_IMPORTANT",
-                "RATHER_PURCHASE_5_EARTHROOT_AUCTION_HOUSE_LATER",
+                "FOREVER_HERBALISM_EARTHROOT_CLASS_QUEST",
+                "FOREVER_OPTIONAL_AUCTION_EARTHROOT",
             },
-            SelfFoundNote = { "LEVEL_HERBALISM_15_ABLE_HERB_EARTHROOT_IMPORTANT" },
+            SelfFoundNote = { "FOREVER_HERBALISM_EARTHROOT_CLASS_QUEST" },
             Class = "DRUID",
             _index = 19,
         },
@@ -337,14 +337,14 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             Done = { 983 },
-            Note = { "CLICK_BUZZBOX_827_GROUND" },
+            Note = { "FOREVER_DARKSHORE_BUZZBOX_EIGHT_TWENTY_SEVEN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 36.634, 46.25),
             Zone = 1439,
             _index = 25,
         },
         {
             PickUp = { 1001 },
-            Note = { "CLICK_BUZZBOX_827_GROUND" },
+            Note = { "FOREVER_DARKSHORE_BUZZBOX_EIGHT_TWENTY_SEVEN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 36.634, 46.25),
             Zone = 1439,
             _index = 26,
@@ -479,7 +479,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             Qpart = { [4811] = { 1 } },
-            Note = { "TRAVEL_MYSTERIOUS_RED_CRYSTAL", "CAREFUL_2_GROUPS_2_RAGING_MOONKINS_WEST" },
+            Note = { "TRAVEL_MYSTERIOUS_RED_CRYSTAL", "FOREVER_RAGING_MOONKIN_PACKS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 47.314, 48.676),
             Class = "DRUID",
             IsQuestOnQuest = 4811,
@@ -840,7 +840,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             Done = { 1001 },
-            Note = { "CLICK_BUZZBOX_411_GROUND" },
+            Note = { "FOREVER_DARKSHORE_BUZZBOX_FOUR_ELEVEN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 41.96, 28.616),
             IsQuestOnQuest = 1001,
             IsQuestReadyForTurnIn = 1001,
@@ -850,7 +850,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             PickUp = { 1002 },
-            Note = { "CLICK_BUZZBOX_411_GROUND" },
+            Note = { "FOREVER_DARKSHORE_BUZZBOX_FOUR_ELEVEN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 41.96, 28.616),
             IsQuestOnQuest = 1001,
             IsQuestReadyForTurnIn = 1001,
@@ -860,7 +860,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             PickUp = { 1002 },
-            Note = { "CLICK_BUZZBOX_411_GROUND" },
+            Note = { "FOREVER_DARKSHORE_BUZZBOX_FOUR_ELEVEN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 41.96, 28.616),
             IsQuestCompleted = 1001,
             Zone = 1439,
@@ -989,7 +989,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             LootItems = { { itemID = 6889, quantityFromSkill = { skill = "cooking", rank = 10 } } },
-            Note = { "KILL_MOONKIN_LOOT_SMALL_EGGS", "USED_LEVEL_COOKING_10" },
+            Note = { "KILL_MOONKIN_LOOT_SMALL_EGGS", "FOREVER_COOKING_SAVE_FOR_APPRENTICE" },
             HasSpell = 2550,
             Skill = { skill = "cooking", rank = 10, operator = "<" },
             _index = 106,
@@ -998,7 +998,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
             LootItems = { { itemID = 6889, quantityFromSkill = { skill = "cooking", rank = 50 } } },
             Note = {
                 "KILL_MOONKIN_LOOT_SMALL_EGGS",
-                "USED_LEVEL_COOKING_50",
+                "FOREVER_COOKING_SAVE_FOR_JOURNEYMAN",
                 "NOT_GO_WAY_FARM_REMEMBER_HOLD_EGGS_START_THINKING",
             },
             AllOf = {
@@ -1009,7 +1009,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             Qpart = { [4811] = { 1 } },
-            Note = { "TRAVEL_MYSTERIOUS_RED_CRYSTAL", "CAREFUL_2_GROUPS_2_RAGING_MOONKINS_WEST" },
+            Note = { "TRAVEL_MYSTERIOUS_RED_CRYSTAL", "FOREVER_RAGING_MOONKIN_PACKS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 47.314, 48.676),
             Zone = 1439,
             _index = 108,
@@ -1126,7 +1126,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             LootItems = { { itemID = 6889, quantityFromSkill = { skill = "cooking", rank = 10 } } },
-            Note = { "KILL_MOONKIN_LOOT_SMALL_EGGS", "USED_LEVEL_COOKING_10" },
+            Note = { "KILL_MOONKIN_LOOT_SMALL_EGGS", "FOREVER_COOKING_SAVE_FOR_APPRENTICE" },
             HasSpell = 2550,
             IsQuestCompleted = 4811,
             Skill = { skill = "cooking", rank = 10, operator = "<" },
@@ -1136,7 +1136,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
             LootItems = { { itemID = 6889, quantityFromSkill = { skill = "cooking", rank = 50 } } },
             Note = {
                 "KILL_MOONKIN_LOOT_SMALL_EGGS",
-                "USED_LEVEL_COOKING_50",
+                "FOREVER_COOKING_SAVE_FOR_JOURNEYMAN",
                 "NOT_GO_WAY_FARM_REMEMBER_HOLD_EGGS_START_THINKING",
             },
             AllOf = {
@@ -1148,7 +1148,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             Done = { 4812 },
-            Note = { "CLICK_MYSTERIOUS_RED_CRYSTAL", "CAREFUL_2_GROUPS_2_RAGING_MOONKINS_WEST" },
+            Note = { "CLICK_MYSTERIOUS_RED_CRYSTAL", "FOREVER_RAGING_MOONKIN_PACKS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 47.314, 48.676),
             IsQuestCompleted = 4811,
             Zone = 1439,
@@ -1156,7 +1156,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             PickUp = { 4813 },
-            Note = { "CLICK_MYSTERIOUS_RED_CRYSTAL", "CAREFUL_2_GROUPS_2_RAGING_MOONKINS_WEST" },
+            Note = { "CLICK_MYSTERIOUS_RED_CRYSTAL", "FOREVER_RAGING_MOONKIN_PACKS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 47.314, 48.676),
             IsQuestCompleted = 4811,
             Zone = 1439,
@@ -1164,7 +1164,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             LootItems = { { itemID = 6889, quantityFromSkill = { skill = "cooking", rank = 10 } } },
-            Note = { "KILL_MOONKIN_LOOT_SMALL_EGGS", "USED_LEVEL_COOKING_10" },
+            Note = { "KILL_MOONKIN_LOOT_SMALL_EGGS", "FOREVER_COOKING_SAVE_FOR_APPRENTICE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 44.5775, 49.3685),
             Range = 30,
             HasSpell = 2550,
@@ -1541,7 +1541,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
             Note = {
                 "START_COOKING_HERB_BAKED_EGGS_COOKING_REACHED",
                 "CONTINUE_LEVELING_COOKING_RUN_OUT_SMALL_EGGS",
-                "QUEST_DUSKWOOD_REQUIRING_COOKING_50_HIGHER_COOK",
+                "FOREVER_DUSKWOOD_COOKING_PREPARATION",
                 "SKIP_STEP_MADE_HERB_BAKED_EGGS",
             },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 37.511, 41.67),
@@ -1896,7 +1896,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             Waypoint = 314,
-            Note = { "TRAIN_THROWN_2H_MACES_NOT_EARLIER" },
+            Note = { "FOREVER_TRAIN_THROWN_AND_TWO_HANDED_MACES" },
             Coord = { x = -1205.65, y = -5042.12 },
             Range = 5,
             Class = "WARRIOR",
@@ -1905,7 +1905,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             LearnSkill = { spellIDs = { 2567, 199 } },
-            Note = { "TRAIN_THROWN_2H_MACES_NOT_EARLIER" },
+            Note = { "FOREVER_TRAIN_THROWN_AND_TWO_HANDED_MACES" },
             Class = "WARRIOR",
             MinLevel = 1,
             Zone = 1455,
@@ -1963,7 +1963,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
             _index = 222,
         },
         {
-            Note = { "KITE_VAGASH_RUDRA_AMBERSTILL", "TRY_AVOID_GETTING_CLOSE_CAST_GLACIAL_ROAR_STUNS_3" },
+            Note = { "KITE_VAGASH_RUDRA_AMBERSTILL", "FOREVER_GLACIAL_ROAR_AVOID_STUN" },
             _index = 223,
         },
         {
@@ -1974,7 +1974,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             Qpart = { [314] = { 1 } },
-            Note = { "KITE_VAGASH_DUN_MOROGH_MOUNTAINEER", "MAKE_SURE_DEAL_LEAST_50_DAMAGE" },
+            Note = { "KITE_VAGASH_DUN_MOROGH_MOUNTAINEER", "FOREVER_MINIMUM_DAMAGE_FOR_CREDIT" },
             Coord = { x = -1290.8166, y = -5669.7833 },
             Range = 10.0,
             Zone = 1426,
@@ -3211,7 +3211,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             Qpart = { [257] = { 1 } },
-            Note = { "COMPLETE_QUEST_RETURN_DARYL_YOUNGLING_15_MINUTES" },
+            Note = { "FOREVER_LOCH_MODAN_DARYL_BOAR_HUNT" },
             Coord = { x = -4074.4985, y = -5698.1296 },
             Range = 30,
             IsQuestOnQuest = 257,
@@ -3308,7 +3308,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Loch-Modan-NightElf"
         },
         {
             Qpart = { [258] = { 1 } },
-            Note = { "COMPLETE_QUEST_RETURN_DARYL_YOUNGLING_12_MINUTES" },
+            Note = { "FOREVER_LOCH_MODAN_DARYL_CROCOLISK_HUNT" },
             Coord = { x = -3889.55225, y = -5258.92915 },
             Range = 30,
             IsQuestOnQuest = 258,

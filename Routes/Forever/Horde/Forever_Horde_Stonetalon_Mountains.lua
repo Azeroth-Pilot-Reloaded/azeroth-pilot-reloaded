@@ -195,7 +195,7 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             Qpart = { [6629] = { 1, 2 } },
-            Note = { "KILL_6_BRUTES_STARTING_QUEST_INSIDE" },
+            Note = { "FOREVER_KILL_BRUTES" },
             Coord = { x = -350.74, y = 112.06 },
             Range = 30,
             RaidIcon = { { npcID = 11858, questID = 6629, objectiveIndex = 1 }, { npcID = 11912, questID = 6629, objectiveIndex = 2 } },
@@ -570,14 +570,14 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             Qpart = { [1069] = { 1 } },
-            Note = { "CAREFUL_DEEPMOSS_HATCHLINGS_CHANCE_SUMMONING_LEVEL_22" },
+            Note = { "FOREVER_DEEPMOSS_HATCHLING_SUMMON" },
             Coord = { x = 219.635, y = 915.86 },
             Range = 195,
             Zone = 1442,
             _index = 44,
         },
         {
-            Note = { "15_DEEPMOSS_EGGS_SPLIT_STACK_EXTRAS_SHIFT" },
+            Note = { "FOREVER_DEEPMOSS_EGGS_SPLIT_STACK" },
             IsQuestUncompleted = 1093,
             _index = 45,
         },
@@ -783,7 +783,7 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             Qpart = { [865] = { 1 } },
-            Note = { "THRASH_PREPARES_2_EXTRA_ATTACKS_EVERY_10" },
+            Note = { "FOREVER_THRASH_EXTRA_ATTACKS" },
             Coord = { x = -2914.95, y = -1772.385 },
             Range = 453,
             RaidIcon = { { npcID = 3256, questID = 865, objectiveIndex = 1 } },
@@ -820,7 +820,7 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         {
             Qpart = { [882] = { 1 } },
             Fillers = { [95494] = { 1 } },
-            Note = { "DEAD_TREE", "QUEST_ITEM_EXPIRES_30_MINUTES_RETURN_PROMPTLY" },
+            Note = { "DEAD_TREE", "FOREVER_QUEST_ITEM_RETURN_BEFORE_EXPIRY" },
             Coord = { x = -3427.7, y = -436.67 },
             Range = 30,
             Button = { ["882-1"] = 10338 },
@@ -911,7 +911,7 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             Qpart = { [92706] = { 1 } },
-            Note = { "KILL_BRUUZ_LVL_20_ELITE_SEA_NEAR", "HARD_STEP_GROUP", "SOLO_D_KITING_RATCHET_GUARDS_HELP_MAKE" },
+            Note = { "FOREVER_BRUUZ_OFFSHORE_ELITE", "HARD_STEP_GROUP", "SOLO_D_KITING_RATCHET_GUARDS_HELP_MAKE" },
             Coord = { x = -3962.35, y = -1061.1 },
             Range = 55,
             Zone = 1413,
@@ -1220,7 +1220,7 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             PickUp = { 853 },
-            Note = { "HELBRIM_STARTS_45_MINUTE_TIMED_QUEST" },
+            Note = { "FOREVER_HELBRIM_TIMED_QUEST" },
             Coord = { x = -2589.67, y = -424.51 },
             IsQuestCompleted = 848,
             MinLevel = 10,
@@ -1228,7 +1228,7 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
             _index = 116,
         },
         {
-            Note = { "TIMED_QUEST_KEEP_MOVING", "TURNIN_EXPECTED_20_30_MINUTES" },
+            Note = { "TIMED_QUEST_KEEP_MOVING", "FOREVER_EXPECTED_TURN_IN_DELAY" },
             IsQuestOnQuest = 853,
             IsQuestUncompleted = 878,
             _index = 117,
@@ -1830,7 +1830,7 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
             _index = 184,
         },
         {
-            Note = { "CREATE_HEAVY_LINEN_BANDAGES_SKILL_80_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_HEAVY_LINEN_ADVANCED_TRAINING" },
             HasSpell = 3273,
             IsQuestUncompleted = 1489,
             Skill = { operator = "<", skill = "firstaid", rank = 80 },
@@ -2728,7 +2728,7 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             Qpart = { [95621] = { 1 } },
-            Note = { "BEWARE_AGGRO_2_3_ENEMIES" },
+            Note = { "FOREVER_AVOID_PULLING_MULTIPLE_ENEMIES" },
             Coord = { x = -1611.5, y = 549 },
             Range = 10,
             IsQuestCompleted = 95494,
@@ -3117,7 +3117,7 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             Qpart = { [6284] = { 1 } },
-            Note = { "CLEAR_NEARBY_ENEMIES_FIRST_TARGET_WEB_10", "HARD_STEP_GROUP" },
+            Note = { "FOREVER_WEB_CLEAR_NEARBY_ENEMIES", "HARD_STEP_GROUP" },
             Coord = { x = 640.82, y = 548.07 },
             Range = 130,
             Class = "HUNTER",
@@ -3356,7 +3356,7 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             Qpart = { [1068] = { 2 } },
-            Note = { "XT9_PATROLS_SOUTHERN_RIVER_SEARCH_WEST" },
+            Note = { "FOREVER_XT_NINE_RIVER_PATROL" },
             Coord = { x = 265.54, y = 1213.0 },
             Range = 80,
             RaidIcon = { { npcID = 4074, questID = 1068, objectiveIndex = 2 } },
@@ -3580,7 +3580,7 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
         },
         {
             Qpart = { [98251] = { 2, 1 } },
-            Note = { "CARE_URSANGOUS_STRONG_LVL_25_PATROLS_AREA" },
+            Note = { "FOREVER_ASHENVALE_URSANGOUS_PATROL" },
             Coord = { x = -706.45, y = 2122.95 },
             Range = 239,
             IsQuestOnQuest = 98251,
@@ -4415,7 +4415,7 @@ APR.RouteQuestStepList["Forever-Horde-Stonetalon-Mountains"] = {
             _index = 469,
         },
         {
-            Note = { "MOB_TAKE_INCREASED_DAMAGE_CERTAIN_ABILITIES", "USE_AMBUSH_MUTATED_VENTURE_CO_DRONES", "USE_RUPTURE_VENTURE_CO_PATROLLERS", "USE_EVISCERATE_VENTURE_CO_LOOKOUTS_1_COMBO" },
+            Note = { "MOB_TAKE_INCREASED_DAMAGE_CERTAIN_ABILITIES", "USE_AMBUSH_MUTATED_VENTURE_CO_DRONES", "USE_RUPTURE_VENTURE_CO_PATROLLERS", "FOREVER_VENTURE_CO_LOOKOUT_EVISCERATE" },
             Class = "ROGUE",
             IsQuestUncompleted = 2478,
             Race = { "Orc", "Scourge", "Skyborne", "Troll" },

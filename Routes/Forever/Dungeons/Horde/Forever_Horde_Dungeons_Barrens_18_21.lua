@@ -1053,7 +1053,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             Waypoint = 883,
-            Note = { "JUMP_SHIP_GO_DOWN_2ND_FLOOR_LEVEL" },
+            Note = { "FOREVER_SHIP_JUMP_BELOW_DECK" },
             Coord = { x = -3967.8, y = -1457.54 },
             Range = 5,
             Class = "ROGUE",
@@ -1062,7 +1062,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             Qpart = { [2381] = { 1 } },
-            Note = { "LOCKPICKING_70_GO_BOTTOM_FLOOR_SHIP_OPEN", "USE_E_C_C_POLLY" },
+            Note = { "FOREVER_SHIP_HOLD_LOCKPICKING", "USE_E_C_C_POLLY" },
             Coord = { x = -3958.68, y = -1457.54 },
             Button = { ["2381-1"] = 7970 },
             Class = "ROGUE",
@@ -1129,7 +1129,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             Qpart = { [905] = { 1 } },
-            Note = { "CLICK_BLUE_RAPTOR_NEST_KILL_SUNSCALE_SCYTHECLAWS", "THRASH_PREPARES_2_EXTRA_ATTACKS_EVERY_10" },
+            Note = { "CLICK_BLUE_RAPTOR_NEST_KILL_SUNSCALE_SCYTHECLAWS", "FOREVER_THRASH_EXTRA_ATTACKS" },
             Coord = { x = -2707.22, y = -1502.13 },
             Range = 30,
             Zone = 1413,
@@ -1137,7 +1137,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             Qpart = { [905] = { 3 } },
-            Note = { "CLICK_RED_RAPTOR_NEST_KILL_SUNSCALE_SCYTHECLAWS", "THRASH_PREPARES_2_EXTRA_ATTACKS_EVERY_10" },
+            Note = { "CLICK_RED_RAPTOR_NEST_KILL_SUNSCALE_SCYTHECLAWS", "FOREVER_THRASH_EXTRA_ATTACKS" },
             Coord = { x = -2692.02, y = -1533.89 },
             Range = 30,
             Zone = 1413,
@@ -1145,7 +1145,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             Qpart = { [905] = { 2 } },
-            Note = { "CLICK_YELLOW_RAPTOR_NEST_KILL_SUNSCALE_SCYTHECLAWS", "THRASH_PREPARES_2_EXTRA_ATTACKS_EVERY_10" },
+            Note = { "CLICK_YELLOW_RAPTOR_NEST_KILL_SUNSCALE_SCYTHECLAWS", "FOREVER_THRASH_EXTRA_ATTACKS" },
             Coord = { x = -2648.44, y = -1527.13 },
             Range = 30,
             Zone = 1413,
@@ -1434,7 +1434,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             Qpart = { [865] = { 1 } },
-            Note = { "THRASH_PREPARES_2_EXTRA_ATTACKS_EVERY_10" },
+            Note = { "FOREVER_THRASH_EXTRA_ATTACKS" },
             Coord = { x = -2914.95, y = -1772.385 },
             Range = 30,
             Zone = 1413,
@@ -1460,7 +1460,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             Qpart = { [882] = { 1 } },
-            Note = { "USE_FRESH_ZHEVRA_CARCASS_DEAD_TREE_SUMMON", "CARCASS_30_MINUTE_DURATION" },
+            Note = { "USE_FRESH_ZHEVRA_CARCASS_DEAD_TREE_SUMMON", "FOREVER_CARCASS_EXPIRATION" },
             Coord = { x = -3427.7, y = -436.67 },
             Range = 30,
             Button = { ["882-1"] = 10338 },
@@ -1562,7 +1562,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             Qpart = { [92706] = { 1 } },
-            Note = { "KILL_BRUUZ_LVL_20_ELITE_SEA_NEAR", "SOLO_D_KITING_RATCHET_GUARDS_HELP_MAKE" },
+            Note = { "FOREVER_BRUUZ_OFFSHORE_ELITE", "SOLO_D_KITING_RATCHET_GUARDS_HELP_MAKE" },
             Coord = { x = -3962.35, y = -1061.1 },
             Range = 30,
             Class = { "ROGUE", "WARRIOR" },
@@ -1573,7 +1573,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         {
             Qpart = { [92706] = { 1 } },
             Note = {
-                "KILL_BRUUZ_LVL_20_ELITE_SEA_NEAR",
+                "FOREVER_BRUUZ_OFFSHORE_ELITE",
                 "HARD_GROUP_POSSIBLE",
                 "SOLO_D_KITING_RATCHET_GUARDS_HELP_MAKE",
             },
@@ -1747,7 +1747,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             PickUp = { 853 },
-            Note = { "HELBRIM_STARTS_45_MINUTE_TIMED_QUEST" },
+            Note = { "FOREVER_HELBRIM_TIMED_QUEST" },
             Coord = { x = -2589.67, y = -424.51 },
             IsQuestCompleted = 848,
             IsQuestUncompleted = 853,
@@ -1755,7 +1755,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
             _index = 139,
         },
         {
-            Note = { "TIMED_QUEST_NOT_GO_AFK_GET_TURNED_20_30_MINUTES" },
+            Note = { "FOREVER_TIMED_QUEST_STAY_ACTIVE" },
             IsQuestOnQuest = 853,
             _index = 140,
         },
@@ -2009,7 +2009,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             Waypoint = 853,
-            Note = { "QUEST_10_BLOOD_SHARDS_LEFT_USE_OBTAIN_SPIRIT_WIND", "SKIP_STEP_THUNDER_BLUFF_FLIGHT_PATH" },
+            Note = { "FOREVER_BLOOD_SHARDS_SPIRIT_OF_THE_WIND", "SKIP_STEP_THUNDER_BLUFF_FLIGHT_PATH" },
             Coord = { x = -1891.48, y = -2391.93 },
             Range = 5,
             Class = { "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" },
@@ -2021,7 +2021,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             Waypoint = 853,
-            Note = { "QUEST_10_BLOOD_SHARDS_LEFT_USE_OBTAIN_SPIRIT_WIND", "SKIP_STEP_THUNDER_BLUFF_FLIGHT_PATH" },
+            Note = { "FOREVER_BLOOD_SHARDS_SPIRIT_OF_THE_WIND", "SKIP_STEP_THUNDER_BLUFF_FLIGHT_PATH" },
             Coord = { x = -1891.48, y = -2391.93 },
             Range = 5,
             Class = "HUNTER",
@@ -2034,7 +2034,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             Waypoint = 853,
-            Note = { "QUEST_10_BLOOD_SHARDS_LEFT_USE_OBTAIN_SPIRIT_WIND", "SKIP_STEP_THUNDER_BLUFF_FLIGHT_PATH" },
+            Note = { "FOREVER_BLOOD_SHARDS_SPIRIT_OF_THE_WIND", "SKIP_STEP_THUNDER_BLUFF_FLIGHT_PATH" },
             Coord = { x = -1891.48, y = -2391.93 },
             Range = 5,
             Class = "SHAMAN",
@@ -2349,7 +2349,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
             _index = 212,
         },
         {
-            Note = { "CREATE_HEAVY_LINEN_BANDAGES_SKILL_80_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_HEAVY_LINEN_ADVANCED_TRAINING" },
             AnyOf = {
                 { Race = "Orc", HasSpell = 3273, Skill = { skill = "firstaid", rank = 80, operator = "<" } },
                 { Race = "Troll", HasSpell = 3273, Skill = { skill = "firstaid", rank = 80, operator = "<" } },
@@ -2361,7 +2361,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnProfession = 3277,
-            Note = { "SKIP_STEP_NOT_LINEN_CLOTH_REACH_80_SKILL" },
+            Note = { "FOREVER_FIRST_AID_SKIP_WITHOUT_LINEN" },
             Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "SHAMAN", "WARLOCK", "WARRIOR" },
             HasSpell = 3273,
             MinLevel = 5,
@@ -2370,7 +2370,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnProfession = 3277,
-            Note = { "SKIP_STEP_NOT_LINEN_CLOTH_REACH_80_SKILL" },
+            Note = { "FOREVER_FIRST_AID_SKIP_WITHOUT_LINEN" },
             Class = "ROGUE",
             HasSpell = 3273,
             MinLevel = 5,
@@ -2379,7 +2379,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LearnProfession = 7934,
-            Note = { "SKIP_STEP_NOT_LINEN_CLOTH_REACH_80_SKILL" },
+            Note = { "FOREVER_FIRST_AID_SKIP_WITHOUT_LINEN" },
             Class = "ROGUE",
             HasSpell = 3273,
             MinLevel = 5,
@@ -2388,7 +2388,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-18-21"] = {
         },
         {
             LootItems = { { itemID = 6452, quantity = 1 } },
-            Note = { "CREATE_ANTI_VENOM_FOUND_SMALL_VENOM_SACS", "SAVE" },
+            Note = { "CREATE_ANTI_VENOM_FOUND_SMALL_VENOM_SACS", "FOREVER_ANTI_VENOM_KEEP_FOR_LATER" },
             Class = "ROGUE",
             ItemCount = { operator = ">=", count = 1, itemID = 1475 },
             _index = 217,

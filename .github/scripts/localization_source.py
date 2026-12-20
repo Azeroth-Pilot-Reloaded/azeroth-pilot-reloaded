@@ -597,8 +597,9 @@ def scan_sources(root: Path):
 # ResolveStepText prefers client GlobalStrings. Only allow verified plain labels
 # at route text sites. AceLocale lookups still require a catalog entry.
 ROUTE_GLOBAL_STRINGS = frozenset({
-    "ALCHEMY", "BANK", "ENCHANTING", "INVTYPE_WEAPONOFFHAND",
-    "LOOT", "MERCHANT", "MINING", "SKINNING",
+    "ALCHEMY", "BANK", "BINDING_NAME_JUMP", "DEATH_RELEASE", "ENCHANTING",
+    "FOLLOW", "INTERRUPT", "INVTYPE_WEAPONOFFHAND", "LOOT", "MERCHANT",
+    "MINING", "SKINNING", "WORK_IN_PROGRESS",
 })
 
 

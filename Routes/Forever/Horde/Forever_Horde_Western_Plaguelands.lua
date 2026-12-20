@@ -621,7 +621,7 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             Qpart = { [964] = { 1 } },
             Fillers = { [4972] = { 1 } },
-            Note = { "STAY_ABOVE_20_HEALTH_EXECUTE" },
+            Note = { "FOREVER_AVOID_EXECUTE_THRESHOLD" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 42.6, 68.8),
             Range = 30,
             RaidIcon = { { npcID = 1784, questID = 964, objectiveIndex = 1 }, { npcID = 1783, questID = 964, objectiveIndex = 1 } },
@@ -630,7 +630,7 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         },
         {
             Qpart = { [5233] = { 1 } },
-            Note = { "BEWARE_INSTANT_AOE_STUN_LASTING_5_SECONDS" },
+            Note = { "FOREVER_INSTANT_AREA_STUN" },
             Coord = { x = -1865.34, y = 1475.53 },
             Range = 10,
             RaidIcon = { { npcID = 11076, questID = 5233, objectiveIndex = 1 } },
@@ -639,21 +639,21 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         },
         {
             Done = { 5233 },
-            Note = { "CLICK_SCOURGE_CAULDRON_ROILING_ATOP_DAIS", "BEWARE_INSTANT_AOE_STUN_LASTING_5_SECONDS" },
+            Note = { "CLICK_SCOURGE_CAULDRON_ROILING_ATOP_DAIS", "FOREVER_INSTANT_AREA_STUN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 53, 65.7),
             Zone = 1422,
             _index = 75,
         },
         {
             PickUp = { 5234 },
-            Note = { "CLICK_SCOURGE_CAULDRON_ROILING_ATOP_DAIS", "BEWARE_INSTANT_AOE_STUN_LASTING_5_SECONDS" },
+            Note = { "CLICK_SCOURGE_CAULDRON_ROILING_ATOP_DAIS", "FOREVER_INSTANT_AREA_STUN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 53, 65.7),
             Zone = 1422,
             _index = 76,
         },
         {
             PickUp = { 4984 },
-            Note = { "BEWARE_INSTANT_AOE_STUN_LASTING_5_SECONDS" },
+            Note = { "FOREVER_INSTANT_AREA_STUN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 53.73, 64.66),
             Zone = 1422,
             _index = 77,
@@ -1319,7 +1319,7 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             Qpart = { [5781] = { 1 } },
             Fillers = { [5211] = { 1 } },
-            Note = { "DIRT_MOUND_SUMMONS_TARGET_3_GUARDS", "ENEMIES_RESET_SLOWLY_LEASH_DURING_SPLIT_PULL", "HARD_STEP_GROUP", "SKIP_THIS_ONE_OR_GROUP" },
+            Note = { "FOREVER_DIRT_MOUND_AMBUSH", "ENEMIES_RESET_SLOWLY_LEASH_DURING_SPLIT_PULL", "HARD_STEP_GROUP", "SKIP_THIS_ONE_OR_GROUP" },
             Coord = { x = -3282.41, y = 1559.73 },
             Range = 30,
             Class = { "PALADIN", "PRIEST", "SHAMAN", "WARRIOR" },
@@ -1330,7 +1330,7 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             Qpart = { [5781] = { 1 } },
             Fillers = { [5211] = { 1 } },
-            Note = { "DIRT_MOUND_SUMMONS_TARGET_3_GUARDS", "ENEMIES_RESET_SLOWLY_LEASH_DURING_SPLIT_PULL", "USE_AOE_SPELL_PULL_PACK_KEEP_MAIN", "SKIP_THIS_ONE_OR_GROUP" },
+            Note = { "FOREVER_DIRT_MOUND_AMBUSH", "ENEMIES_RESET_SLOWLY_LEASH_DURING_SPLIT_PULL", "USE_AOE_SPELL_PULL_PACK_KEEP_MAIN", "SKIP_THIS_ONE_OR_GROUP" },
             Coord = { x = -3282.41, y = 1559.73 },
             Range = 30,
             Class = "HUNTER",
@@ -1341,7 +1341,7 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             Qpart = { [5781] = { 1 } },
             Fillers = { [5211] = { 1 } },
-            Note = { "DIRT_MOUND_SUMMONS_TARGET_3_GUARDS", "ENEMIES_RESET_SLOWLY_LEASH_DURING_SPLIT_PULL", "USE_AOE_SPELL_PULL_PACK_KEEP_MAIN", "SKIP_THIS_ONE_OR_GROUP" },
+            Note = { "FOREVER_DIRT_MOUND_AMBUSH", "ENEMIES_RESET_SLOWLY_LEASH_DURING_SPLIT_PULL", "USE_AOE_SPELL_PULL_PACK_KEEP_MAIN", "SKIP_THIS_ONE_OR_GROUP" },
             Coord = { x = -3282.41, y = 1559.73 },
             Range = 30,
             Class = "MAGE",
@@ -1352,7 +1352,7 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             Qpart = { [5781] = { 1 } },
             Fillers = { [5211] = { 1 } },
-            Note = { "DIRT_MOUND_SUMMONS_TARGET_3_GUARDS", "ENEMIES_RESET_SLOWLY_LEASH_DURING_SPLIT_PULL", "AGGRO_PACK_STEALTH_KEEP_MAIN_TARGET_LEASHED", "SKIP_THIS_ONE_OR_GROUP" },
+            Note = { "FOREVER_DIRT_MOUND_AMBUSH", "ENEMIES_RESET_SLOWLY_LEASH_DURING_SPLIT_PULL", "AGGRO_PACK_STEALTH_KEEP_MAIN_TARGET_LEASHED", "SKIP_THIS_ONE_OR_GROUP" },
             Coord = { x = -3282.41, y = 1559.73 },
             Range = 30,
             Class = "ROGUE",
@@ -1363,7 +1363,7 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             Qpart = { [5781] = { 1 } },
             Fillers = { [5211] = { 1 } },
-            Note = { "DIRT_MOUND_SUMMONS_TARGET_3_GUARDS", "ENEMIES_RESET_SLOWLY_LEASH_DURING_SPLIT_PULL", "USE_AOE_SPELL_PULL_PACK_KEEP_MAIN", "SKIP_THIS_ONE_OR_GROUP" },
+            Note = { "FOREVER_DIRT_MOUND_AMBUSH", "ENEMIES_RESET_SLOWLY_LEASH_DURING_SPLIT_PULL", "USE_AOE_SPELL_PULL_PACK_KEEP_MAIN", "SKIP_THIS_ONE_OR_GROUP" },
             Coord = { x = -3282.41, y = 1559.73 },
             Range = 30,
             Class = "WARLOCK",
@@ -1374,7 +1374,7 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         {
             Qpart = { [5781] = { 1 } },
             Fillers = { [5211] = { 1 } },
-            Note = { "DIRT_MOUND_SUMMONS_TARGET_3_GUARDS", "ENEMIES_RESET_SLOWLY_LEASH_DURING_SPLIT_PULL", "AGGRO_PACK_STEALTH_KEEP_MAIN_TARGET_LEASHED", "SKIP_THIS_ONE_OR_GROUP" },
+            Note = { "FOREVER_DIRT_MOUND_AMBUSH", "ENEMIES_RESET_SLOWLY_LEASH_DURING_SPLIT_PULL", "AGGRO_PACK_STEALTH_KEEP_MAIN_TARGET_LEASHED", "SKIP_THIS_ONE_OR_GROUP" },
             Coord = { x = -3282.41, y = 1559.73 },
             Range = 30,
             Class = "DRUID",
@@ -2270,7 +2270,7 @@ APR.RouteQuestStepList["Forever-Horde-Western-Plaguelands"] = {
         },
         {
             Qpart = { [5235] = { 1 } },
-            Note = { "ENEMY_DISEASE_SILENCES_10_SECONDS" },
+            Note = { "FOREVER_SILENCING_DISEASE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 62.8, 58.76),
             Range = 10,
             RaidIcon = { { npcID = 11078, questID = 5235, objectiveIndex = 1 } },

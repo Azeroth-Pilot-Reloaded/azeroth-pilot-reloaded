@@ -6,7 +6,7 @@ local carried = { ItemCount = { itemID = 9241, count = 1, includeBank = false } 
 
 -- This item can be made without accepting the dungeon quest.
 APR.RouteQuestStepList["Forever-Zul-Farrak-Mallet"] = {
-    label = (DUNGEON_FLOOR_ZULFARRAK or L["Forever - Horde - The Hinterlands"]) .. " - " .. L["PICK_UP_MALLET"],
+    label = L["Forever - Dungeon - Mallet of Zul'Farrak"],
     expansion = APR.EXPANSIONS.Forever,
     gameVersion = APR.GAME_VERSIONS.Forever,
     category = APR.CATEGORIES.Dungeons,

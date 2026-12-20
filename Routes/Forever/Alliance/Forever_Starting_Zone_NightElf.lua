@@ -1462,7 +1462,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
             _index = 157,
         },
         {
-            Note = { "EAT_HERB_BAKED_EGGS_10_SECONDS_RECEIVE", "REFRESH_FOOD_BUFF_EXPIRES" },
+            Note = { "FOREVER_HERB_BAKED_EGG_FOOD_BUFF", "REFRESH_FOOD_BUFF_EXPIRES" },
             IsQuestUncompleted = 997,
             ItemCount = { itemID = 6888, count = 1, operator = ">=" },
             _index = 158,
@@ -1470,7 +1470,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         {
             Qpart = { [5621] = { 1 } },
             Fillers = { [488] = { 1, 2, 3 }, [4161] = { 1 }, [87288] = { 1 } },
-            Note = { "HEAL_BUFF_QUEST_NPC_RANK_2" },
+            Note = { "FOREVER_HEAL_AND_BUFF_QUEST_NPC" },
             Coord = { x = 900.01, y = 9675.85 },
             RaidIcon = { { npcID = 12429, questID = 5621, objectiveIndex = 1 } },
             Class = "PRIEST",
@@ -1846,7 +1846,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
             _index = 202,
         },
         {
-            Note = { "EAT_HERB_BAKED_EGGS_10_SECONDS_RECEIVE", "REFRESH_FOOD_BUFF_EXPIRES" },
+            Note = { "FOREVER_HERB_BAKED_EGG_FOOD_BUFF", "REFRESH_FOOD_BUFF_EXPIRES" },
             IsQuestUncompleted = 489,
             ItemCount = { itemID = 6888, count = 1, operator = ">=" },
             _index = 203,
@@ -1872,7 +1872,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         {
             Qpart = { [2459] = { 2 } },
             Fillers = { [488] = { 1, 2, 3 }, [489] = { 1 } },
-            Note = { "THRASH_HIT_3_TIMES" },
+            Note = { "FOREVER_THRASH_MULTIPLE_HITS" },
             Coord = { x = 282.49, y = 10018.65 },
             Range = 10,
             Button = { ["2459-2"] = 8049 },
@@ -2058,7 +2058,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
             _index = 229,
         },
         {
-            Note = { "EAT_HERB_BAKED_EGGS_10_SECONDS_RECEIVE", "REFRESH_FOOD_BUFF_EXPIRES" },
+            Note = { "FOREVER_HERB_BAKED_EGG_FOOD_BUFF", "REFRESH_FOOD_BUFF_EXPIRES" },
             IsQuestUncompleted = 489,
             ItemCount = { itemID = 6888, count = 1, operator = ">=" },
             _index = 230,
@@ -2355,7 +2355,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             Done = { 938 },
-            Note = { "10_MINUTE_TIME_LIMIT" },
+            Note = { "FOREVER_QUEST_COMPLETION_DEADLINE" },
             Coord = { x = 1863.46, y = 10665.16 },
             Class = { "DRUID", "PRIEST" },
             Zone = 1438,
@@ -2486,7 +2486,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             Done = { 938, 937 },
-            Note = { "10_MINUTE_TIME_LIMIT" },
+            Note = { "FOREVER_QUEST_COMPLETION_DEADLINE" },
             Coord = { x = 1863.46, y = 10665.16 },
             Class = "HUNTER",
             Zone = 1438,
@@ -2652,7 +2652,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
             _index = 294,
         },
         {
-            Note = { "CRAFT_PRACTICE_WANDS_ENCHANTING_10" },
+            Note = { "FOREVER_ENCHANTING_PRACTICE_WANDS" },
             AllOf = { { ItemCount = { itemID = 11287, count = 1, operator = "<" } } },
             Class = "PRIEST",
             EquippedItemStat = { slot = 18, stat = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT", operator = "<", value = 11.12, precision = 2, allowMissing = true },
@@ -3170,7 +3170,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2515, quantity = 800, targetStock = true } },
-            Note = { "EQUIP_SHARP_ARROWS_LEVEL_10" },
+            Note = { "FOREVER_EQUIP_SHARP_ARROWS" },
             Coord = { x = 968.85, y = 9821.98 },
             Range = 5,
             RaidIcon = { { npcID = 3589 } },
@@ -3901,7 +3901,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         {
             Done = { 938 },
             Fillers = { [937] = { 1 } },
-            Note = { "10_MINUTE_TIME_LIMIT" },
+            Note = { "FOREVER_QUEST_COMPLETION_DEADLINE" },
             Coord = { x = 1864.47, y = 10663.8 },
             Class = { "ROGUE", "WARRIOR" },
             IsQuestOnQuest = 938,
@@ -4351,7 +4351,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2515, quantity = 800, targetStock = true } },
-            Note = { "EQUIP_SHARP_ARROWS_LEVEL_10" },
+            Note = { "FOREVER_EQUIP_SHARP_ARROWS" },
             Coord = { x = 2316.49, y = 9924.41 },
             Range = 5,
             RaidIcon = { { npcID = 4203 } },
@@ -4364,7 +4364,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-NightElf"] = {
         },
         {
             BuyMerchant = { { isSupply = true, itemID = 2030, quantity = 1, targetStock = true } },
-            Note = { "KEEP_USABLE_WEAPON_EQUIPPED_LEVEL_15" },
+            Note = { "FOREVER_KEEP_CURRENT_WEAPON" },
             Coord = { x = 2316.49, y = 9924.41 },
             Range = 5,
             RaidIcon = { { npcID = 4203 } },

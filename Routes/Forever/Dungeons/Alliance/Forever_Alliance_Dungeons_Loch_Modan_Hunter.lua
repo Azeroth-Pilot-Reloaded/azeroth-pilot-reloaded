@@ -989,7 +989,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Hunter"] = {
         },
         {
             Done = { 86667 },
-            Note = { "QUEST_TURNIN_TIMER_10_MINUTES", "JAR_SNOW_EXPIRES_10_MINUTES_HAND" },
+            Note = { "FOREVER_QUEST_TURN_IN_DEADLINE", "FOREVER_JAR_OF_SNOW_EXPIRATION" },
             Coord = { x = -3146.73, y = -4837.02 },
             Zone = 1432,
             _index = 101,
@@ -1098,7 +1098,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Hunter"] = {
         },
         {
             Qpart = { [257] = { 1 } },
-            Note = { "COMPLETE_QUEST_RETURN_DARYL_YOUNGLING_15_MINUTES" },
+            Note = { "FOREVER_LOCH_MODAN_DARYL_BOAR_HUNT" },
             Coord = { x = -4074.5, y = -5698.13 },
             Range = 30,
             Zone = 1432,
@@ -1112,7 +1112,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Hunter"] = {
         },
         {
             BuyMerchant = { { itemID = 4470, quantity = 1 }, { itemID = 4471, quantity = 1 } },
-            Note = { "MAKE_CAMPFIRES_ON_BOATS_TO_LEVEL_COOKING", "YOU_NEED_50_COOKING" },
+            Note = { "MAKE_CAMPFIRES_ON_BOATS_TO_LEVEL_COOKING", "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = -4269.26, y = -5653.23 },
             AllOf = {
                 { Skill = { skill = "cooking", rank = 50, operator = "<" } },

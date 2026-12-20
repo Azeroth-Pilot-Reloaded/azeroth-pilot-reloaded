@@ -118,7 +118,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Duskwood-First-Visit"] = {
         },
         {
             PickUp = { 90 },
-            Note = { "COOKING_50_NEEDED_ACCEPT_QUEST" },
+            Note = { "FOREVER_COOKING_QUEST_REQUIREMENT" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1431, 73.83, 44.05),
             Zone = 1431,
             _index = 10,
@@ -294,7 +294,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Duskwood-First-Visit"] = {
         {
             LearnSkill = { allAvailable = true },
             Fillers = { [90] = { 1 } },
-            ExtraLineText = "TRAIN_CLASS_SPELLS_MAKE_SURE_LEAST_20_SILVER",
+            ExtraLineText = "FOREVER_CLASS_TRAINING_SILVER_RESERVE",
             IsQuestUncompleted = 1338,
             MinLevel = 1,
             Zone = 1453,
@@ -756,7 +756,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Duskwood-First-Visit"] = {
         },
         {
             Waypoint = 347,
-            Note = { "STORE_CLOTH_LATER_TURN_INS_12_STACKS", "EVENTUALLY_NEED_12_STACKS_WOOL_SILK_MAGEWEAVE", "BANK_LIGHT_FEATHERS_SUPER_IMPORTANT" },
+            Note = { "FOREVER_STORE_CLOTH_FOR_DONATIONS", "FOREVER_REPUTATION_STOCKPILE_CLOTH", "BANK_LIGHT_FEATHERS_SUPER_IMPORTANT" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 55.3, 68.18),
             Range = 20,
             Zone = 1453,
@@ -764,7 +764,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Duskwood-First-Visit"] = {
         },
         {
             Waypoint = 347,
-            Note = { "STORE_CLOTH_LATER_TURN_INS_12_STACKS", "EVENTUALLY_NEED_12_STACKS_WOOL_SILK_MAGEWEAVE", "BANK_LIGHT_FEATHERS_SUPER_IMPORTANT" },
+            Note = { "FOREVER_STORE_CLOTH_FOR_DONATIONS", "FOREVER_REPUTATION_STOCKPILE_CLOTH", "BANK_LIGHT_FEATHERS_SUPER_IMPORTANT" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 56.47, 73.42),
             Range = 20.0,
             Zone = 1453,
@@ -946,7 +946,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Duskwood-Second-Visit"] = {
         {
             Qpart = { [180] = { 1 } },
             Fillers = { [91] = { 1 } },
-            Note = { "CAREFUL_PULLS_PACK_3_SPLIT_PULL_BLIZZARD" },
+            Note = { "FOREVER_BLIZZARD_SPLIT_PULL" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1433, 80.17, 37.08),
             Range = 30,
             Zone = 1433,
@@ -960,7 +960,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Duskwood-Second-Visit"] = {
         {
             Qpart = { [1938] = { 1 } },
             Fillers = { [91] = { 1 } },
-            Note = { "ON_TOP_OF_TOWER", "NOT_PULL_MORGANTH_CAREFUL_SERVANTS_HIGH_ARCANE", "STAY_ABOVE_20_HEALTH_EXECUTE" },
+            Note = { "ON_TOP_OF_TOWER", "NOT_PULL_MORGANTH_CAREFUL_SERVANTS_HIGH_ARCANE", "FOREVER_AVOID_EXECUTE_THRESHOLD" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1433, 78.88, 47.66),
             Zone = 1433,
             _index = 5,
@@ -1872,7 +1872,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Duskwood-Second-Visit"] = {
         },
         {
             Qpart = { [58] = { 1 }, [101] = { 1 }, [133] = { 1 } },
-            Note = { "CAREFUL_BRAIN_EATERS_DISEASE_REDUCES_MP5" },
+            Note = { "FOREVER_BRAIN_EATERS_MANA_REGEN_DISEASE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1431, 24.605, 32.155),
             Range = 30,
             Zone = 1431,
@@ -2216,8 +2216,8 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Duskwood-Second-Visit"] = {
         {
             LootItems = { { itemID = 17056, quantity = 1 } },
             Fillers = { [337] = { 1 } },
-            Note = { "BANK_CLOTH_TAKE_LEAST_1_LIGHT_FEATHER", "EVENTUALLY_NEED_12_STACKS_WOOL_SILK_MAGEWEAVE" },
-            SelfFoundNote = { "BANK", "EVENTUALLY_NEED_12_STACKS_WOOL_SILK_MAGEWEAVE" },
+            Note = { "FOREVER_BANK_CLOTH_KEEP_LIGHT_FEATHER", "FOREVER_REPUTATION_STOCKPILE_CLOTH" },
+            SelfFoundNote = { "BANK", "FOREVER_REPUTATION_STOCKPILE_CLOTH" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 56.47, 73.41),
             IsQuestUncompleted = 1245,
             Zone = 1453,

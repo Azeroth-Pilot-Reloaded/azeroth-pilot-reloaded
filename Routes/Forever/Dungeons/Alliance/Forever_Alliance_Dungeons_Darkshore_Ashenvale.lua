@@ -436,7 +436,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
             Fillers = { [4763] = { 1 } },
             Note = {
                 "OPEN_BLACKWOOD_GRAIN_STORES_LOOT_BLACKWOOD_GRAIN",
-                "LOOTING_SPAWN_2_BLACKWOOD_FURBOLGS_AGGRO_RUN",
+                "FOREVER_BLACKWOOD_FURBOLG_LOOT_AMBUSH",
                 "SEE_XABRAXXIS_YELL_CHAT_SEE_SOMEONE_FIGHTING",
             },
             Coord = { x = -376.56, y = 6807.62 },
@@ -450,7 +450,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
             Fillers = { [4763] = { 1 } },
             Note = {
                 "LOOT_BLACKWOOD_NUT_SAMPLE_BARREL",
-                "LOOTING_SPAWN_2_BLACKWOOD_FURBOLGS_AGGRO_RUN",
+                "FOREVER_BLACKWOOD_FURBOLG_LOOT_AMBUSH",
                 "SEE_XABRAXXIS_YELL_CHAT_SEE_SOMEONE_FIGHTING",
             },
             Coord = { x = -453.2, y = 6870.5 },
@@ -464,7 +464,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
             Fillers = { [4763] = { 1 } },
             Note = {
                 "OPEN_BLACKWOOD_FRUIT_STORES_LOOT_BLACKWOOD_FRUIT",
-                "LOOTING_SPAWN_2_BLACKWOOD_FURBOLGS_AGGRO_RUN",
+                "FOREVER_BLACKWOOD_FURBOLG_LOOT_AMBUSH",
                 "SEE_XABRAXXIS_YELL_CHAT_SEE_SOMEONE_FIGHTING",
             },
             Coord = { x = -520.66, y = 6874.43 },
@@ -638,11 +638,11 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
         {
             Qpart = { [2078] = { 1 } },
             Note = {
-                "ESCORT_THRESHWACKONATOR_4100_GELKAK_GYROMAST",
-                "KILL_THRESHWACKONATOR_4100_TURNS_HOSTILE",
+                "FOREVER_THRESHWACKONATOR_ESCORT_GELKAK",
+                "FOREVER_THRESHWACKONATOR_TURNS_HOSTILE",
                 "QUEST_DIFFICULT",
                 "TRY_QUEST_SAVE_TIME_LATER_REWARDS_ELIXIRS",
-                "UNABLE_KILL_THRESHWACKONATOR_4100_SKIP_STEP",
+                "FOREVER_THRESHWACKONATOR_SKIP_IF_UNABLE",
             },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 56.654, 13.484),
             Range = 30,
@@ -654,11 +654,11 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
         {
             Qpart = { [2078] = { 1 } },
             Note = {
-                "ESCORT_THRESHWACKONATOR_4100_GELKAK_GYROMAST",
-                "KILL_THRESHWACKONATOR_4100_TURNS_HOSTILE",
+                "FOREVER_THRESHWACKONATOR_ESCORT_GELKAK",
+                "FOREVER_THRESHWACKONATOR_TURNS_HOSTILE",
                 "QUEST_DIFFICULT",
                 "TRY_QUEST_SAVE_TIME_LATER_REWARDS_ELIXIRS",
-                "UNABLE_KILL_THRESHWACKONATOR_4100_SKIP_STEP",
+                "FOREVER_THRESHWACKONATOR_SKIP_IF_UNABLE",
             },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 56.654, 13.484),
             Range = 30,
@@ -669,10 +669,10 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
         {
             Qpart = { [2078] = { 1 } },
             Note = {
-                "ESCORT_THRESHWACKONATOR_4100_GELKAK_GYROMAST",
-                "KILL_THRESHWACKONATOR_4100_TURNS_HOSTILE",
+                "FOREVER_THRESHWACKONATOR_ESCORT_GELKAK",
+                "FOREVER_THRESHWACKONATOR_TURNS_HOSTILE",
                 "QUEST_DIFFICULT",
-                "UNABLE_KILL_THRESHWACKONATOR_4100_SKIP_STEP",
+                "FOREVER_THRESHWACKONATOR_SKIP_IF_UNABLE",
             },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 56.654, 13.484),
             Range = 30,
@@ -683,10 +683,10 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
         {
             Qpart = { [2078] = { 1 } },
             Note = {
-                "ESCORT_THRESHWACKONATOR_4100_GELKAK_GYROMAST",
-                "KILL_THRESHWACKONATOR_4100_TURNS_HOSTILE",
+                "FOREVER_THRESHWACKONATOR_ESCORT_GELKAK",
+                "FOREVER_THRESHWACKONATOR_TURNS_HOSTILE",
                 "QUEST_DIFFICULT",
-                "UNABLE_KILL_THRESHWACKONATOR_4100_SKIP_STEP",
+                "FOREVER_THRESHWACKONATOR_SKIP_IF_UNABLE",
             },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 56.654, 13.484),
             Range = 30,
@@ -698,12 +698,12 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
         {
             Qpart = { [2078] = { 1 } },
             Note = {
-                "ESCORT_THRESHWACKONATOR_4100_GELKAK_GYROMAST",
-                "KILL_THRESHWACKONATOR_4100_TURNS_HOSTILE",
+                "FOREVER_THRESHWACKONATOR_ESCORT_GELKAK",
+                "FOREVER_THRESHWACKONATOR_TURNS_HOSTILE",
                 "QUEST_DIFFICULT",
                 "KITE_RANGED_ATTACKS_AVOID_MELEE",
                 "ROOT_TARGET_TURNS_HOSTILE_KITE_INSTANT_SPELLS",
-                "UNABLE_KILL_THRESHWACKONATOR_4100_SKIP_STEP",
+                "FOREVER_THRESHWACKONATOR_SKIP_IF_UNABLE",
             },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 56.654, 13.484),
             Range = 30,
@@ -861,7 +861,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
                 "CHECK_MURKDEEP_ALREADY_UP_WATER_SOMEONE_PREVIOUSLY",
                 "KILL_GREYMIST_WARRIORS_GREYMIST_HUNTERS_CAMP",
                 "MOVE_BONFIRE_CENTER_CAMP_START_MURKDEEP_ENCOUNTER",
-                "3_WAVES_SPAWN_WATER_KILLING_PREVIOUS_WAVE",
+                "FOREVER_WATER_AMBUSH_WAVES",
             },
             Coord = APR.worldCoordinateConverter:GetMixedAreaCenter(
                 1439,
@@ -962,7 +962,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
         {
             Qpart = { [98042] = { 1 } },
             DroppableQuest = { Qid = 968, MobId = 2338, Text = "Twilight Disciple" },
-            Note = { "CAREFUL_TWILIGHT_THUGS_DISARM_6_SECONDS", "CAREFUL_TWILIGHT_DISCIPLES_CAST_RENEW_3_SECOND" },
+            Note = { "FOREVER_TWILIGHT_THUGS_DISARM", "FOREVER_TWILIGHT_DISCIPLES_RENEW" },
             Coord = { x = 414.95, y = 4564.81 },
             Range = 30,
             Class = { "PALADIN", "ROGUE", "SHAMAN", "WARRIOR" },
@@ -972,7 +972,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
         {
             Qpart = { [98042] = { 1 } },
             DroppableQuest = { Qid = 968, MobId = 2338, Text = "Twilight Disciple" },
-            Note = { "CAREFUL_TWILIGHT_DISCIPLES_CAST_RENEW_3_SECOND" },
+            Note = { "FOREVER_TWILIGHT_DISCIPLES_RENEW" },
             Coord = { x = 414.95, y = 4564.81 },
             Range = 30,
             Class = { "DRUID", "HUNTER", "MAGE", "PRIEST", "WARLOCK" },
@@ -1052,7 +1052,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
         },
         {
             PickUp = { 5321 },
-            Note = { "SKIP_STEP_NOT_TAKE_25_MINUTES_RESPAWN", "COMPLETE_ESCORT_WITHIN_20_MINUTES" },
+            Note = { "FOREVER_SKIP_LONG_RESPAWN", "FOREVER_TIMED_ESCORT_DEADLINE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 44.401, 76.425),
             IsQuestCompleted = 731,
             Zone = 1439,
@@ -1070,7 +1070,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
         },
         {
             PickUp = { 5321 },
-            Note = { "SKIP_STEP_NOT_TAKE_25_MINUTES_RESPAWN", "COMPLETE_ESCORT_WITHIN_20_MINUTES" },
+            Note = { "FOREVER_SKIP_LONG_RESPAWN", "FOREVER_TIMED_ESCORT_DEADLINE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 44.401, 76.425),
             ItemCount = { operator = "<", count = 1, itemID = 13536 },
             Zone = 1439,
@@ -1143,7 +1143,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore-Ashenvale"] = {
         },
         {
             Grind = { level = 20, xp = -1650 },
-            Note = { "KEEP_KILLING_DARK_STRAND_MOBS_XP_REACH_LEVEL_20" },
+            Note = { "FOREVER_DARK_STRAND_EXPERIENCE" },
             Coord = { x = -102.08, y = 3492.89 },
             Zone = 1440,
             _index = 130,

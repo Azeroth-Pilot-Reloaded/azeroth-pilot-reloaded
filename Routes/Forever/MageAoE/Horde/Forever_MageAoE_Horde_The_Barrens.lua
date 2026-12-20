@@ -559,7 +559,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-The-Barrens"] = {
         },
         {
             Grind = 16,
-            Note = { "GRINDING_LEVEL_16_IMPORTANT_NEXT_3_QUESTS" },
+            Note = { "FOREVER_GRIND_BEFORE_DIFFICULT_QUESTS" },
             IsQuestUncompleted = 858,
             _index = 75,
         },

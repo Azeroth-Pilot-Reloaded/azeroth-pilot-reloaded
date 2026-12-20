@@ -778,7 +778,7 @@ APR.RouteQuestStepList["Forever-Alliance-Un-Goro-Crater"] = {
         },
         {
             LootItems = { { itemID = 11018, quantity = 25 } },
-            Note = { "KEEP_25_SOIL_5_FIRST_QUEST_20" },
+            Note = { "FOREVER_UN_GORO_SOIL_TURN_INS" },
             Coord = { x = -1150.17, y = -6571.0 },
             IsOneOfQuestsUncompleted = { 3764, 4496 },
             Zone = 1449,

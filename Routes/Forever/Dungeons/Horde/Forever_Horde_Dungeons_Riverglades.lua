@@ -2809,7 +2809,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Riverglades-II"] = {
         },
         {
             Qpart = { [992] = { 1 } },
-            Note = { "FOREVER_TANARIS_DOWSING_WIDGET_POOL", "CAREFUL_TWO_CENTIPAAR_TUNNELERS_LEVEL_48_SPAWN" },
+            Note = { "FOREVER_TANARIS_DOWSING_WIDGET_POOL", "FOREVER_CENTIPAAR_TUNNELER_AMBUSH_WARNING" },
             Coord = { x = -2916.65, y = -7222.8 },
             Button = { ["992-1"] = 8584 },
             Hardcore = false,

@@ -650,7 +650,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Wailing-Caverns"] = {
             Qpart = { [962] = { 1 } },
             Note = {
                 "LOOT_SERPENTBLOOM_GROUND",
-                "RECOMMENDED_MAXIMUM_3_PLAYERS_ATTEMPT_COMPLETE",
+                "FOREVER_QUEST_GROUP_SIZE_ADVICE",
                 "FIND_HERBS_ENABLED_SEE_MINIMAP",
             },
             NoArrow = true,
@@ -663,7 +663,7 @@ APR.RouteQuestStepList["Forever-Shared-Dungeons-Wailing-Caverns"] = {
         },
         {
             Qpart = { [962] = { 1 } },
-            Note = { "LOOT_SERPENTBLOOM_GROUND", "RECOMMENDED_MAXIMUM_3_PLAYERS_ATTEMPT_COMPLETE" },
+            Note = { "LOOT_SERPENTBLOOM_GROUND", "FOREVER_QUEST_GROUP_SIZE_ADVICE" },
             NoArrow = true,
             Dungeon = "WC",
             InstanceQuest = true,

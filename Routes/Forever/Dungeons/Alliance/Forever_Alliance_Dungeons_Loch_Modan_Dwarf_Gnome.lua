@@ -711,7 +711,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             Done = { 86667 },
-            Note = { "QUEST_TURNIN_TIMER_10_MINUTES", "JAR_SNOW_EXPIRES_10_MINUTES_HAND" },
+            Note = { "FOREVER_QUEST_TURN_IN_DEADLINE", "FOREVER_JAR_OF_SNOW_EXPIRATION" },
             Coord = { x = -3146.73, y = -4837.02 },
             Zone = 1432,
             _index = 65,
@@ -1486,7 +1486,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             BuyMerchant = { { itemID = 4470, quantity = 1 }, { itemID = 4471, quantity = 1 } },
-            Note = { "MAKE_CAMPFIRES_ON_BOATS_TO_LEVEL_COOKING", "YOU_NEED_50_COOKING" },
+            Note = { "MAKE_CAMPFIRES_ON_BOATS_TO_LEVEL_COOKING", "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = -2952.46, y = -5381.87 },
             AnyOf = {
                 {
@@ -2088,7 +2088,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             Waypoint = 36,
-            Note = { "BUY_GRIMOIRES_CONSUME_SHADOWS_SACRIFICE_RANK_1" },
+            Note = { "FOREVER_BUY_VOIDWALKER_GRIMOIRES" },
             Coord = { x = -1130.26, y = -4601.27 },
             Range = 5,
             RaidIcon = { { npcID = 6382 } },
@@ -2159,7 +2159,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             Tram = true,
-            Note = { "LEVEL_FIRST_AID_WAITING_TRAM_STORMWIND_CITY", "FIRST_AID_80_NEEDED_QUEST_LEVEL_24" },
+            Note = { "LEVEL_FIRST_AID_WAITING_TRAM_STORMWIND_CITY", "FOREVER_FIRST_AID_QUEST_REQUIREMENT" },
             Coord = { x = -1330.28, y = -4840.43 },
             Range = 5,
             ZoneStepTrigger = { x = 522, y = -8352.101, mapID = 1453, Range = 15 },

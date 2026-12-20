@@ -448,7 +448,7 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
             _index = 36,
         },
         {
-            Note = { "CREATE_WOOL_BANDAGES_SKILL_115_SKIP_OPTIONAL" },
+            Note = { "FOREVER_FIRST_AID_WOOL_OPTIONAL" },
             AnyOf = { { Race = { "Orc", "Skyborne", "Tauren", "Troll" }, Class = "SHAMAN", IsQuestUncompleted = 1534 }, { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" }, IsQuestUncompleted = 857 } },
             HasSpell = 3273,
             Skill = { skill = "firstaid", rank = 115, operator = "<" },
@@ -465,7 +465,7 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
             _index = 38,
         },
         {
-            Note = { "CREATE_HEAVY_WOOL_BANDAGES_SKILL_150_SKIP" },
+            Note = { "FOREVER_FIRST_AID_HEAVY_WOOL_OPTIONAL" },
             AnyOf = { { Race = { "Orc", "Skyborne", "Tauren", "Troll" }, Class = "SHAMAN", IsQuestUncompleted = 1534 }, { Class = { "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" }, IsQuestUncompleted = 857 } },
             HasSpell = 3273,
             Skill = { skill = "firstaid", rank = 150, operator = "<" },
@@ -989,7 +989,7 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         {
             Qpart = { [1197] = { 1 } },
             Fillers = { [4841] = { 1, 2, 3 } },
-            Note = { "RIGHT_CLICK", "CAREFUL_BRAZIER_DEFENDED_TWO_LEVEL_30_GALAK" },
+            Note = { "RIGHT_CLICK", "FOREVER_GALAK_BRAZIER_GUARDS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1441, 42.01, 31.47),
             Zone = 1441,
             _index = 99,
@@ -1244,13 +1244,13 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
             _index = 128,
         },
         {
-            Note = { "CAREFUL_SCREECHING_WINDCALLERS_CAST_GUST_WIND_4" },
+            Note = { "FOREVER_WINDCALLER_GUST_OF_WIND" },
             Class = { "HUNTER", "PALADIN", "ROGUE", "WARRIOR" },
             IsQuestUncompleted = 4881,
             _index = 129,
         },
         {
-            Note = { "CAREFUL_SCREECHING_WINDCALLERS_CAST_GUST_WIND_4", "SCREECHING_HARPIES_CAST_DEAFENING_SCREECH_8_SECOND" },
+            Note = { "FOREVER_WINDCALLER_GUST_OF_WIND", "FOREVER_HARPY_DEAFENING_SCREECH" },
             Class = { "DRUID", "MAGE", "PRIEST", "SHAMAN", "WARLOCK" },
             IsQuestUncompleted = 4881,
             _index = 130,
@@ -1385,7 +1385,7 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
         {
             PickUp = { 4770 },
             Fillers = { [4767] = { 1 } },
-            Note = { "CAREFUL_HEARTRAZOR_UP_LEVEL_32_RARE_ELITE" },
+            Note = { "FOREVER_HEARTRAZOR_RARE_ELITE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1441, 17.89, 40.57),
             NoAutoAccept = true,
             RaidIcon = { { npcID = 10427, questID = 4770 } },
@@ -1959,7 +1959,7 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-First-Visit"] = {
             _index = 209,
         },
         {
-            Note = { "CREATE_HEAVY_WOOL_BANDAGES_SKILL_150_SKIP" },
+            Note = { "FOREVER_FIRST_AID_HEAVY_WOOL_OPTIONAL" },
             HasSpell = 3273,
             IsQuestUncompleted = 1153,
             Skill = { skill = "firstaid", rank = 150, operator = "<" },
@@ -3286,7 +3286,7 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-Second-Visit"] = {
         },
         {
             Done = { 1531 },
-            Note = { "TURN_GRANTS_1_HOUR_BUFF_40_MOVE" },
+            Note = { "FOREVER_TURN_IN_SPEED_BUFF" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1441, 53.5, 42.7),
             Class = "SHAMAN",
             Zone = 1441,
@@ -3436,7 +3436,7 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-Second-Visit"] = {
             _index = 29,
         },
         {
-            Note = { "STAY_ABOVE_20_HEALTH_EXECUTE" },
+            Note = { "FOREVER_AVOID_EXECUTE_THRESHOLD" },
             IsQuestUncompleted = 1147,
             _index = 30,
         },
@@ -3751,7 +3751,7 @@ APR.RouteQuestStepList["Forever-Horde-Thousand-Needles-Second-Visit"] = {
             _index = 70,
         },
         {
-            Note = { "MANUALLY_DEPOSIT_EXACTLY_15_SILK_CLOTH_LATER" },
+            Note = { "FOREVER_BANK_SILK_CLOTH_MANUALLY" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1413, 62.68, 37.42),
             ItemCount = { operator = ">=", count = 15, itemID = 4306, includeBank = false },
             Zone = 1413,

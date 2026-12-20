@@ -1130,7 +1130,7 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Second-Visit"] = {
         {
             Qpart = { [992] = { 1 } },
             Fillers = { [1452] = { 1 } },
-            Note = { "AVOID_NEARBY_ELITE_ENEMIES", "TWO_LEVEL_47_48_CENTIPAAR_TUNNELERS_SPAWN" },
+            Note = { "AVOID_NEARBY_ELITE_ENEMIES", "FOREVER_CENTIPAAR_TUNNELER_SPAWN" },
             Coord = { x = -2910.85, y = -7220.22 },
             Range = 30,
             Button = { ["992-1"] = 8584 },
@@ -1156,7 +1156,7 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Second-Visit"] = {
         {
             Qpart = { [82] = { 1 } },
             Fillers = { [1452] = { 1 } },
-            Note = { "THRASH_PREPARES_2_EXTRA_ATTACKS_EVERY_10", "CENTIPAAR_ABILITIES" },
+            Note = { "FOREVER_THRASH_EXTRA_ATTACKS", "CENTIPAAR_ABILITIES" },
             Coord = { x = -2680.67, y = -7704.88 },
             Range = 30,
             RaidIcon = { { npcID = 5455, questID = 82, objectiveIndex = 1 }, { npcID = 5456, questID = 82, objectiveIndex = 1 }, { npcID = 5457, questID = 82, objectiveIndex = 1 }, { npcID = 5458, questID = 82, objectiveIndex = 1 }, { npcID = 5460, questID = 82, objectiveIndex = 1 }, { npcID = 5459, questID = 82, objectiveIndex = 1 } },
@@ -1624,7 +1624,7 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Second-Visit"] = {
         {
             Grind = 44,
             Fillers = { [1452] = { 1 } },
-            Note = { "THRASH_PREPARES_2_EXTRA_ATTACKS_EVERY_10", "CENTIPAAR_ABILITIES" },
+            Note = { "FOREVER_THRASH_EXTRA_ATTACKS", "CENTIPAAR_ABILITIES" },
             Coord = { x = -2680.67, y = -7704.88 },
             Range = 30,
             RaidIcon = { { npcID = 5455, questID = 1452, objectiveIndex = 1 }, { npcID = 5456, questID = 1452, objectiveIndex = 1 }, { npcID = 5457, questID = 1452, objectiveIndex = 1 }, { npcID = 5458, questID = 1452, objectiveIndex = 1 }, { npcID = 5460, questID = 1452, objectiveIndex = 1 }, { npcID = 5459, questID = 1452, objectiveIndex = 1 } },
@@ -1693,7 +1693,7 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Second-Visit"] = {
         {
             Qpart = { [2781] = { 1 } },
             Fillers = { [1691] = { 1, 2, 3 } },
-            Note = { "CALIPH_SCORPIDSTING_PATROLS_WATERSPRING_FIELD_ACCOMPANIED_2" },
+            Note = { "FOREVER_CALIPH_SCORPIDSTING_PATROL" },
             Coord = { x = -4317.35, y = -7765.6 },
             Range = 30,
             RaidIcon = { { npcID = 7847, questID = 2781, objectiveIndex = 1 } },
@@ -2145,7 +2145,7 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Second-Visit"] = {
         {
             Grind = 45,
             Fillers = { [1452] = { 1 } },
-            Note = { "THRASH_PREPARES_2_EXTRA_ATTACKS_EVERY_10", "CENTIPAAR_ABILITIES" },
+            Note = { "FOREVER_THRASH_EXTRA_ATTACKS", "CENTIPAAR_ABILITIES" },
             Coord = { x = -2680.67, y = -7704.88 },
             Range = 30,
             RaidIcon = { { npcID = 5455, questID = 1452, objectiveIndex = 1 }, { npcID = 5456, questID = 1452, objectiveIndex = 1 }, { npcID = 5457, questID = 1452, objectiveIndex = 1 }, { npcID = 5458, questID = 1452, objectiveIndex = 1 }, { npcID = 5460, questID = 1452, objectiveIndex = 1 }, { npcID = 5459, questID = 1452, objectiveIndex = 1 } },
@@ -2403,7 +2403,7 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Second-Visit"] = {
         },
 
         {
-            Note = { "COLLECT_UN_GORO_SOIL_QUESTING_KEEP_25" },
+            Note = { "FOREVER_COLLECT_UN_GORO_SOIL" },
             Coord = { x = -1930.9, y = -7612.6 },
             Zone = 1449,
             _index = 157,
@@ -3506,7 +3506,7 @@ APR.RouteQuestStepList["Forever-Alliance-Tanaris-Warlock"] = {
             _index = 59,
         },
         {
-            Note = { "LEVEL_40_ELITE_SPAWNS_FOLLOW_UP_AVOID", "CLEAR_NEARBY_ENEMIES_STARTING_QUEST" },
+            Note = { "FOREVER_FOLLOW_UP_ELITE_SPAWN", "CLEAR_NEARBY_ENEMIES_STARTING_QUEST" },
             IsQuestUncompleted = 1799,
             _index = 60,
         },

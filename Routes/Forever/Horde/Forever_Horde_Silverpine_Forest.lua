@@ -1652,13 +1652,13 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
             _index = 172,
         },
         {
-            Note = { "CAREFUL_SON_ARUGAL_AREA_LEVEL_25_ELITE" },
+            Note = { "FOREVER_SON_OF_ARUGAL_ELITE" },
             AnyOf = { { Class = { "MAGE", "PALADIN", "PRIEST", "WARLOCK", "WARRIOR" }, Race = "Scourge" }, { Race = { "Orc", "Troll" } } },
             IsQuestUncompleted = 422,
             _index = 173,
         },
         {
-            Note = { "CAREFUL_SON_ARUGAL_AREA_LEVEL_25_ELITE" },
+            Note = { "FOREVER_SON_OF_ARUGAL_ELITE" },
             Fillers = { [1886] = { 1 } },
             Class = "ROGUE",
             IsQuestUncompleted = 422,
@@ -1666,7 +1666,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
             _index = 174,
         },
         {
-            Note = { "CAREFUL_SON_ARUGAL_AREA_LEVEL_25_ELITE" },
+            Note = { "FOREVER_SON_OF_ARUGAL_ELITE" },
             IsQuestUncompleted = 422,
             Race = "Skyborne",
             _index = 175,
@@ -1751,7 +1751,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             Qpart = { [447] = { 2 } },
-            Note = { "CAREFUL_KRETHIS_SHADOWSPINNER_DIFFICULT_DOABLE_130_DAMAGE" },
+            Note = { "FOREVER_KRETHIS_SHADOWSPINNER_DAMAGE" },
             Coord = { x = 1953.96, y = 1231.69 },
             Range = 134,
             RaidIcon = { { npcID = 1780, questID = 447, objectiveIndex = 2 } },
@@ -2425,13 +2425,13 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
             _index = 253,
         },
         {
-            Note = { "CAREFUL_SON_ARUGAL_AREA_LEVEL_25_ELITE" },
+            Note = { "FOREVER_SON_OF_ARUGAL_ELITE" },
             AnyOf = { { Class = { "MAGE", "PALADIN", "PRIEST", "WARLOCK", "WARRIOR" }, Race = "Scourge" }, { Race = { "Orc", "Troll" } } },
             IsQuestUncompleted = 91921,
             _index = 254,
         },
         {
-            Note = { "CAREFUL_SON_ARUGAL_AREA_LEVEL_25_ELITE" },
+            Note = { "FOREVER_SON_OF_ARUGAL_ELITE" },
             Fillers = { [1886] = { 1 } },
             Class = "ROGUE",
             IsQuestUncompleted = 91921,
@@ -2439,7 +2439,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
             _index = 255,
         },
         {
-            Note = { "CAREFUL_SON_ARUGAL_AREA_LEVEL_25_ELITE" },
+            Note = { "FOREVER_SON_OF_ARUGAL_ELITE" },
             IsQuestUncompleted = 91921,
             Race = "Skyborne",
             _index = 256,
@@ -2757,7 +2757,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             Qpart = { [423] = { 1, 2 } },
-            Note = { "CAREFUL_MOONRAGE_DARKSOULS_ENRAGE_BELOW_25_HEALTH" },
+            Note = { "FOREVER_MOONRAGE_DARKSOULS_ENRAGE" },
             Coord = { x = 1079.0, y = 375.0 },
             Range = 133,
             RaidIcon = { { npcID = 1782, questID = 423, objectiveIndex = 2 }, { npcID = 1779, questID = 423, objectiveIndex = 1 } },
@@ -2768,7 +2768,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         {
             Qpart = { [423] = { 1, 2 } },
             Fillers = { [1886] = { 1 } },
-            Note = { "CAREFUL_MOONRAGE_DARKSOULS_ENRAGE_BELOW_25_HEALTH" },
+            Note = { "FOREVER_MOONRAGE_DARKSOULS_ENRAGE" },
             Coord = { x = 1079.0, y = 375.0 },
             Range = 133,
             RaidIcon = { { npcID = 1782, questID = 423, objectiveIndex = 2 }, { npcID = 1779, questID = 423, objectiveIndex = 1 } },
@@ -2779,7 +2779,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             Qpart = { [423] = { 1, 2 } },
-            Note = { "CAREFUL_MOONRAGE_DARKSOULS_ENRAGE_BELOW_25_HEALTH" },
+            Note = { "FOREVER_MOONRAGE_DARKSOULS_ENRAGE" },
             Coord = { x = 1079.0, y = 375.0 },
             Range = 133,
             RaidIcon = { { npcID = 1782, questID = 423, objectiveIndex = 2 }, { npcID = 1779, questID = 423, objectiveIndex = 1 } },
@@ -3619,7 +3619,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             Waypoint = 97891,
-            Note = { "CREATE_LINEN_BANDAGES_SKILL_40_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             AnyOf = { { Class = "WARRIOR", Race = "Scourge" }, { Class = { "ROGUE", "WARRIOR" }, Race = { "Orc", "Troll" } } },
@@ -3631,7 +3631,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         {
             Waypoint = 1886,
             Fillers = { [1886] = { 1 } },
-            Note = { "CREATE_LINEN_BANDAGES_SKILL_40_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             Class = "ROGUE",
@@ -3643,7 +3643,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             Waypoint = 97891,
-            Note = { "CREATE_LINEN_BANDAGES_SKILL_40_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             Class = { "ROGUE", "WARRIOR" },
@@ -3685,7 +3685,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             Waypoint = 97891,
-            Note = { "CREATE_HEAVY_LINEN_BANDAGES_SKILL_50_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_HEAVY_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             AnyOf = { { Class = "WARRIOR", Race = "Scourge" }, { Class = { "ROGUE", "WARRIOR" }, Race = { "Orc", "Troll" } } },
@@ -3697,7 +3697,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         {
             Waypoint = 1886,
             Fillers = { [1886] = { 1 } },
-            Note = { "CREATE_HEAVY_LINEN_BANDAGES_SKILL_50_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_HEAVY_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             Class = "ROGUE",
@@ -3709,7 +3709,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             Waypoint = 97891,
-            Note = { "CREATE_HEAVY_LINEN_BANDAGES_SKILL_50_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_HEAVY_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             Class = { "ROGUE", "WARRIOR" },
@@ -4187,7 +4187,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             Waypoint = 840,
-            Note = { "CREATE_LINEN_BANDAGES_SKILL_40_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             Class = { "MAGE", "PALADIN", "PRIEST", "WARLOCK" },
@@ -4198,7 +4198,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             Waypoint = 94913,
-            Note = { "CREATE_LINEN_BANDAGES_SKILL_40_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             Class = "DRUID",
@@ -4229,7 +4229,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             Waypoint = 840,
-            Note = { "CREATE_HEAVY_LINEN_BANDAGES_SKILL_50_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_HEAVY_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             Class = { "MAGE", "PALADIN", "PRIEST", "WARLOCK" },
@@ -4240,7 +4240,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             Waypoint = 94913,
-            Note = { "CREATE_HEAVY_LINEN_BANDAGES_SKILL_50_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_HEAVY_LINEN_TRAINING" },
             Coord = { x = 171.03, y = 1524.8 },
             Range = 5,
             Class = "DRUID",
@@ -4635,7 +4635,7 @@ APR.RouteQuestStepList["Forever-Horde-Silverpine-Forest"] = {
         },
         {
             Done = { 926 },
-            Note = { "LOOT_FLAWED_POWER_STONE_ITEM_HAS_30_MIN_TIMER" },
+            Note = { "FOREVER_LOOT_FLAWED_POWER_STONE_TIMER" },
             Coord = { x = -3694.2, y = 259.22 },
             IsQuestOnQuest = 924,
             Race = { "Orc", "Troll" },

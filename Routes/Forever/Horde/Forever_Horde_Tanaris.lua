@@ -1314,7 +1314,7 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             Qpart = { [992] = { 1 } },
-            Note = { "CAREFUL_TWO_CENTIPAAR_TUNNELERS_LEVEL_48_SPAWN" },
+            Note = { "FOREVER_CENTIPAAR_TUNNELER_AMBUSH_WARNING" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 39.1, 29.3),
             Button = { ["992-1"] = 8584 },
             Zone = 1446,
@@ -1705,7 +1705,7 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             Qpart = { [82] = { 1 } },
-            Note = { "CAREFUL_CENTIPAAR_SWARMERS_SPAWN_MANY_MINIONS_SOCIAL", "THRASH_PREPARES_2_EXTRA_ATTACKS_EVERY_10" },
+            Note = { "CAREFUL_CENTIPAAR_SWARMERS_SPAWN_MANY_MINIONS_SOCIAL", "FOREVER_THRASH_EXTRA_ATTACKS" },
             Coord = { x = -2680.67, y = -7704.88 },
             Range = 30,
             RaidIcon = { { npcID = 5455, questID = 82, objectiveIndex = 1 }, { npcID = 5456, questID = 82, objectiveIndex = 1 }, { npcID = 5457, questID = 82, objectiveIndex = 1 }, { npcID = 5458, questID = 82, objectiveIndex = 1 }, { npcID = 5460, questID = 82, objectiveIndex = 1 }, { npcID = 5459, questID = 82, objectiveIndex = 1 } },
@@ -1807,7 +1807,7 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             Qpart = { [1560] = { 1 } },
-            Note = { "KEEP_ESCORT_NPC_RENDER_RANGE_QUEST_FAIL", "QUEST_30_MINUTE_TIMER" },
+            Note = { "KEEP_ESCORT_NPC_RENDER_RANGE_QUEST_FAIL", "FOREVER_TIMED_QUEST_DEADLINE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 66.58, 25.64),
             IsQuestOnQuest = 1560,
             Zone = 1446,
@@ -2110,7 +2110,7 @@ APR.RouteQuestStepList["Forever-Horde-Tanaris-Second-Visit"] = {
         },
         {
             Qpart = { [648] = { 1 } },
-            Note = { "PACK_3_LEVEL_46_47_SCORPIONS_SPAWN", "PACK_3_LEVEL_43_45_WASTEWANDER_MOBS" },
+            Note = { "FOREVER_SCORPION_AMBUSH", "FOREVER_WASTEWANDER_PACK" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1446, 67.09, 23.18),
             IsQuestOnQuest = 648,
             Zone = 1446,

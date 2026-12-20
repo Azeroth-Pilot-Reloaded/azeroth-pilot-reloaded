@@ -54,7 +54,7 @@ APR.RouteQuestStepList["Forever-Alliance-Searing-Gorge"] = {
         },
         {
             PickUp = { 7723, 7724, 7727 },
-            Note = { "KEEP_15_SILK_CLOTH_BAGS_LATER_QUEST" },
+            Note = { "FOREVER_KEEP_SILK_CLOTH_FOR_QUEST" },
             Coord = { x = -1183.78, y = -6513.63 },
             RaidIcon = { { npcID = 14627 } },
             Zone = 1427,
@@ -258,7 +258,7 @@ APR.RouteQuestStepList["Forever-Alliance-Searing-Gorge"] = {
         },
         {
             Qpart = { [7722] = { 1 } },
-            Note = { "QUEST_OBJECT_TABLE", "BUILD_UP_25_RAGE_CAST_INTIMIDATING_SHOUT", "LOOTING_JUMP_DOWN_BELOW_MAIN_FLOOR_LEDGE", "HARD_STEP_GROUP" },
+            Note = { "QUEST_OBJECT_TABLE", "FOREVER_INTIMIDATING_SHOUT_POOL_RAGE", "LOOTING_JUMP_DOWN_BELOW_MAIN_FLOOR_LEDGE", "HARD_STEP_GROUP" },
             Coord = { x = -1225.39, y = -6631.62 },
             Class = "WARRIOR",
             IsQuestOnQuest = 7722,
@@ -276,7 +276,7 @@ APR.RouteQuestStepList["Forever-Alliance-Searing-Gorge"] = {
         },
         {
             Qpart = { [7722] = { 1 } },
-            Note = { "QUEST_OBJECT_TABLE", "USE_POLYMORPH_MALTORIUS_FROSTNOVA_OTHER_2_ELITES", "LOOTING_JUMP_DOWN_BELOW_MAIN_FLOOR_LEDGE", "HARD_STEP_GROUP" },
+            Note = { "QUEST_OBJECT_TABLE", "FOREVER_MALTORIUS_POLYMORPH_FROST_NOVA", "LOOTING_JUMP_DOWN_BELOW_MAIN_FLOOR_LEDGE", "HARD_STEP_GROUP" },
             Coord = { x = -1225.39, y = -6631.62 },
             Class = "MAGE",
             IsQuestOnQuest = 7722,
@@ -285,7 +285,7 @@ APR.RouteQuestStepList["Forever-Alliance-Searing-Gorge"] = {
         },
         {
             Qpart = { [7722] = { 1 } },
-            Note = { "QUEST_OBJECT_TABLE", "ONLY_ATTEMPT_SOLO_3_3_IMPROVED_GOUGE", "CAST_SAP_ONE_GUARD_POSITION_SELF_RIGHT", "LOOTING_JUMP_DOWN_BELOW_MAIN_FLOOR_LEDGE", "HARD_STEP_GROUP" },
+            Note = { "QUEST_OBJECT_TABLE", "FOREVER_ROGUE_SOLO_IMPROVED_GOUGE", "CAST_SAP_ONE_GUARD_POSITION_SELF_RIGHT", "LOOTING_JUMP_DOWN_BELOW_MAIN_FLOOR_LEDGE", "HARD_STEP_GROUP" },
             Coord = { x = -1225.39, y = -6631.62 },
             Class = "ROGUE",
             IsQuestOnQuest = 7722,
@@ -294,7 +294,7 @@ APR.RouteQuestStepList["Forever-Alliance-Searing-Gorge"] = {
         },
         {
             Qpart = { [7722] = { 1 } },
-            Note = { "QUEST_OBJECT_TABLE", "PULL_3_MOBS_CAST_PSYCHIC_SCREAM_LOOT", "LOOTING_JUMP_DOWN_BELOW_MAIN_FLOOR_LEDGE", "HARD_STEP_GROUP" },
+            Note = { "QUEST_OBJECT_TABLE", "FOREVER_PSYCHIC_SCREAM_LOOT", "LOOTING_JUMP_DOWN_BELOW_MAIN_FLOOR_LEDGE", "HARD_STEP_GROUP" },
             Coord = { x = -1225.39, y = -6631.62 },
             Class = "PRIEST",
             IsQuestOnQuest = 7722,
@@ -303,7 +303,7 @@ APR.RouteQuestStepList["Forever-Alliance-Searing-Gorge"] = {
         },
         {
             Qpart = { [7722] = { 1 } },
-            Note = { "QUEST_OBJECT_TABLE", "PULL_3_VOIDWALKER_SUCCUBUS_SEDUCE_ONE_USING", "LOOTING_JUMP_DOWN_BELOW_MAIN_FLOOR_LEDGE", "HARD_STEP_GROUP" },
+            Note = { "QUEST_OBJECT_TABLE", "FOREVER_SUCCUBUS_SEDUCE_PULL", "LOOTING_JUMP_DOWN_BELOW_MAIN_FLOOR_LEDGE", "HARD_STEP_GROUP" },
             Coord = { x = -1225.39, y = -6631.62 },
             Class = "WARLOCK",
             IsQuestOnQuest = 7722,

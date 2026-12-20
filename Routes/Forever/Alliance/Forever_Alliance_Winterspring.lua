@@ -2314,7 +2314,7 @@ APR.RouteQuestStepList["Forever-Alliance-Winterspring-Silithus"] = {
         {
             Qpart = { [8283] = { 1 } },
             Fillers = { [8278] = { 1, 2, 3 } },
-            Note = { "DEATHCLASP_KNOCKBACK_ABILITIY_WELL_8_SECOND_STUN" },
+            Note = { "FOREVER_DEATHCLASP_KNOCKBACK_STUN" },
             Coord = { x = 986.89, y = -8083.34 },
             Range = 30,
             Zone = 1451,

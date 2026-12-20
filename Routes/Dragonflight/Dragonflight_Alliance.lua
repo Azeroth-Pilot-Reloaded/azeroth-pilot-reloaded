@@ -358,7 +358,7 @@ APR.RouteQuestStepList["2022-DF03A-WakingShores"] = {
         },
         {
             Qpart = { [66101] = { 2 } },
-            ExtraLineText = "PRESS_1",
+            ExtraLineText = "DRAGONFLIGHT_PRESS_PRIMARY_ACTION",
             Coord = { x = -1401.7, y = 3587 },
             Range = 5,
             Zone = 2022,
@@ -366,7 +366,7 @@ APR.RouteQuestStepList["2022-DF03A-WakingShores"] = {
         },
         {
             Qpart = { [66101] = { 3 } },
-            ExtraLineText = "PRESS_2",
+            ExtraLineText = "DRAGONFLIGHT_PRESS_SECONDARY_ACTION",
             Coord = { x = -1401.7, y = 3587 },
             Range = 5,
             Zone = 2022,
@@ -374,7 +374,7 @@ APR.RouteQuestStepList["2022-DF03A-WakingShores"] = {
         },
         {
             Qpart = { [66101] = { 4 } },
-            ExtraLineText = "PRESS_3",
+            ExtraLineText = "DRAGONFLIGHT_PRESS_TERTIARY_ACTION",
             Coord = { x = -1401.7, y = 3587 },
             Range = 5,
             Zone = 2022,

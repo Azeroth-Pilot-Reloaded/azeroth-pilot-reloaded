@@ -986,7 +986,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Wetlands"] = {
             _index = 120,
         },
         {
-            Note = { "BANKDEPOSIT", "EVENTUALLY_NEED_12_STACKS_WOOL_SILK_MAGEWEAVE" },
+            Note = { "BANKDEPOSIT", "FOREVER_REPUTATION_STOCKPILE_CLOTH" },
             IsQuestUncompleted = 1938,
             _index = 121,
         },

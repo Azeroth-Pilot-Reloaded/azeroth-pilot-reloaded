@@ -3,7 +3,7 @@ local entrance = APR.worldCoordinateConverter:ConvertMapCoordinate(1427, 40.7, 9
 local den = APR.worldCoordinateConverter:ConvertMapCoordinate(1445, 54.37, 84.22)
 
 APR.RouteQuestStepList["Forever-Blackrock-Spire-Key"] = {
-    label = L["Forever - Dungeon - Blackrock Spire"] .. " - " .. (KEYRING or L["OPTIONAL_KEY_SIDE_QUEST"]),
+    label = L["Forever - Dungeon - Blackrock Spire Key"],
     expansion = APR.EXPANSIONS.Forever,
     gameVersion = APR.GAME_VERSIONS.Forever,
     category = APR.CATEGORIES.Dungeons,

@@ -710,7 +710,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Darkshore"] = {
         {
             Qpart = { [2139] = { 1 } },
             Fillers = { [1002] = { 1 } },
-            Note = { "BEWARE_MELEE_STUN_2_SECONDS", "GRIND_16_TRY_AGAIN_STRUGGLING" },
+            Note = { "FOREVER_MELEE_STUN", "GRIND_16_TRY_AGAIN_STRUGGLING" },
             Coord = { x = -466.95, y = 6697.8 },
             Range = 30,
             Zone = 1439,
@@ -1077,7 +1077,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Darkshore"] = {
         },
         {
             Qpart = { [945] = { 1 } },
-            Note = { "CRAFT_WAITING", "COOKING_50_NEEDED_ACCEPT_QUEST" },
+            Note = { "CRAFT_WAITING", "FOREVER_COOKING_QUEST_REQUIREMENT" },
             Range = 30,
             NoArrow = true,
             _index = 142,

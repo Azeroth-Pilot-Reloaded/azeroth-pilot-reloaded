@@ -218,15 +218,15 @@ APR.RouteQuestStepList["Forever-Alliance-Badlands"] = {
         },
         {
             BankWithdraw = { items = { 4611, 3404, 5827 } },
-            Note = { "9_BLUE_PEARLS" },
+            Note = { "FOREVER_OPTIONAL_BLUE_PEARLS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 35.9, 60.17),
             IsQuestUncompleted = 707,
             Zone = 1455,
             _index = 21,
         },
         {
-            Note = { "OPTIONAL_BUY_MISSING_QUEST_SUPPLIES_AUCTION_HOUSE", "9_BLUE_PEARLS_1_FROST_OIL_GYROCHRONATOM" },
-            SelfFoundNote = { "9_BLUE_PEARLS_1_FROST_OIL_GYROCHRONATOM" },
+            Note = { "OPTIONAL_BUY_MISSING_QUEST_SUPPLIES_AUCTION_HOUSE", "FOREVER_BADLANDS_OPTIONAL_ENGINEERING_SUPPLIES" },
+            SelfFoundNote = { "FOREVER_BADLANDS_OPTIONAL_ENGINEERING_SUPPLIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 24.2, 74.6),
             Zone = 1455,
             _index = 22,

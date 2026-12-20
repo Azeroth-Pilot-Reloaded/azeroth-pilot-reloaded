@@ -340,7 +340,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LootMoney = { copper = 200, junkOnly = true },
-            Note = { "GRIND_PLAINSTRIDERS_LOOT_2_SILVER_WORTH_GREY" },
+            Note = { "FOREVER_PLAINSTRIDER_JUNK_DRUID_WARRIOR" },
             Coord = { x = -371.59, y = -3363.465 },
             Range = 30,
             Class = { "DRUID", "WARRIOR" },
@@ -350,7 +350,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             LootMoney = { copper = 100, junkOnly = true },
-            Note = { "GRIND_PLAINSTRIDERS_LOOT_1_SILVER_WORTH_GREY" },
+            Note = { "FOREVER_PLAINSTRIDER_JUNK_HUNTER_SHAMAN" },
             Coord = { x = -371.59, y = -3363.465 },
             Range = 30,
             Class = { "HUNTER", "SHAMAN" },
@@ -524,14 +524,14 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             Done = { 755 },
-            Note = { "10_MINUTE_TIME_LIMIT" },
+            Note = { "FOREVER_QUEST_COMPLETION_DEADLINE" },
             Coord = { x = -139.63, y = -3430.08 },
             Zone = 1412,
             _index = 52,
         },
         {
             PickUp = { 757, 95805 },
-            Note = { "10_MINUTE_TIME_LIMIT" },
+            Note = { "FOREVER_QUEST_COMPLETION_DEADLINE" },
             Coord = { x = -139.63, y = -3430.08 },
             Race = "Tauren",
             Zone = 1412,
@@ -539,7 +539,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             PickUp = { 757 },
-            Note = { "10_MINUTE_TIME_LIMIT" },
+            Note = { "FOREVER_QUEST_COMPLETION_DEADLINE" },
             Coord = { x = -139.63, y = -3430.08 },
             Race = { "Orc", "Scourge", "Troll", "Skyborne" },
             Zone = 1412,
@@ -3467,7 +3467,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
             _index = 381,
         },
         {
-            Note = { "OPTIONAL_OBTAIN_12_LIGHT_LEATHER_MANUALLY_AUCTION" },
+            Note = { "FOREVER_OPTIONAL_LIGHT_LEATHER" },
             Coord = { x = 95.1, y = -1210.23 },
             HasSpell = 8613,
             IsQuestOnQuest = 768,
@@ -3703,7 +3703,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
             _index = 405,
         },
         {
-            Note = { "OPTIONAL_OBTAIN_1_RAW_BRILLIANT_SMALLFISH_MANUALLY" },
+            Note = { "FOREVER_OPTIONAL_RAW_BRILLIANT_SMALLFISH" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1456, 40.41, 51.78),
             Class = { "DRUID", "HUNTER", "SHAMAN" },
             IsQuestOnQuest = 76240,
@@ -3954,7 +3954,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Tauren"] = {
         },
         {
             Qpart = { [6002] = { 1 } },
-            Note = { "RITUAL_STONE", "THRASH_PREPARES_2_EXTRA_ATTACKS_EVERY_10", "AVOID_THUNDERHEADS", "DEFEATING_LUNACLAW_SPEAK_SPIRIT_COMPLETE_TRIAL" },
+            Note = { "RITUAL_STONE", "FOREVER_THRASH_EXTRA_ATTACKS", "AVOID_THUNDERHEADS", "DEFEATING_LUNACLAW_SPEAK_SPIRIT_COMPLETE_TRIAL" },
             Coord = { x = -1633.08, y = -2499.35 },
             Range = 30,
             Button = { ["6002-1"] = 15710 },

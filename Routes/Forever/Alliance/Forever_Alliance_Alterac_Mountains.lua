@@ -1379,7 +1379,7 @@ APR.RouteQuestStepList["Forever-Alliance-Alterac-Arathi"] = {
         },
         {
             Qpart = { [1713] = { 1 } },
-            Note = { "FOLLOW_BATH_RAH_WINDWATCHER_SUMMON_CYCLONIAN", "CYCLONIAN_LEVEL_40_ELITE_BRING_HELP_CANNOT" },
+            Note = { "FOLLOW_BATH_RAH_WINDWATCHER_SUMMON_CYCLONIAN", "FOREVER_CYCLONIAN_GROUP_ADVICE" },
             Coord = { x = -1474.87, y = 340.8 },
             Range = 10,
             ETA = 40,
@@ -1470,7 +1470,7 @@ APR.RouteQuestStepList["Forever-Alliance-Alterac-Arathi"] = {
         },
         {
             Done = { 652 },
-            Note = { "TURN_PARTY_LEVEL_42_ELITE_SPAWNS_SOLO" },
+            Note = { "FOREVER_PARTY_TURN_IN_ELITE_SPAWN" },
             Coord = { x = -2165.19, y = -1527.49 },
             Zone = 1417,
             _index = 153,

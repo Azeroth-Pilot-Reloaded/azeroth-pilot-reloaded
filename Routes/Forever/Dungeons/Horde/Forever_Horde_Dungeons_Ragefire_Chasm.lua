@@ -126,7 +126,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
             _index = 5,
         },
         {
-            Note = { "CREATE_LINEN_BANDAGES_SKILL_40_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_LINEN_TRAINING" },
             AnyOf = {
                 { Race = "Orc", HasSpell = 3273, Skill = { skill = "firstaid", rank = 40, operator = "<" } },
                 { Race = "Troll", HasSpell = 3273, Skill = { skill = "firstaid", rank = 40, operator = "<" } },
@@ -145,7 +145,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ragefire-Chasm"] = {
             _index = 7,
         },
         {
-            Note = { "CREATE_HEAVY_LINEN_BANDAGES_SKILL_50_HIGHER" },
+            Note = { "FOREVER_FIRST_AID_HEAVY_LINEN_TRAINING" },
             AnyOf = {
                 { Race = "Orc", HasSpell = 3273, Skill = { skill = "firstaid", rank = 50, operator = "<" } },
                 { Race = "Troll", HasSpell = 3273, Skill = { skill = "firstaid", rank = 50, operator = "<" } },

@@ -763,7 +763,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
         {
             PickUp = { 95204 },
             Fillers = { [92421] = { 1 } },
-            Note = { "LOOT_USE_CREST_LORDAERON_START_QUEST", "QUEST_5_POSSIBLE_SPAWN_LOCATIONS" },
+            Note = { "LOOT_USE_CREST_LORDAERON_START_QUEST", "FOREVER_QUEST_MULTIPLE_SPAWN_POINTS" },
             Button = { ["95204"] = 275521 },
             NoArrow = true,
             Dungeon = "ROL",
@@ -864,7 +864,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
         },
         {
             LootItems = { { itemID = 275521, quantity = 1, questID = 95204 } },
-            Note = { "LOOT_USE_CREST_LORDAERON_START_QUEST", "QUEST_5_POSSIBLE_SPAWN_LOCATIONS" },
+            Note = { "LOOT_USE_CREST_LORDAERON_START_QUEST", "FOREVER_QUEST_MULTIPLE_SPAWN_POINTS" },
             Button = { ["95204"] = 275521 },
             NoArrow = true,
             Dungeon = "ROL",
@@ -875,7 +875,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
         },
         {
             PickUp = { 95204 },
-            Note = { "LOOT_USE_CREST_LORDAERON_START_QUEST", "QUEST_5_POSSIBLE_SPAWN_LOCATIONS" },
+            Note = { "LOOT_USE_CREST_LORDAERON_START_QUEST", "FOREVER_QUEST_MULTIPLE_SPAWN_POINTS" },
             Button = { ["95204"] = 275521 },
             NoArrow = true,
             Dungeon = "ROL",
@@ -976,7 +976,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Ruins-of-Lordaeron"] = {
         },
         {
             LootItems = { { itemID = 275521, quantity = 1, questID = 95204 } },
-            Note = { "LOOT_USE_CREST_LORDAERON_START_QUEST", "QUEST_5_POSSIBLE_SPAWN_LOCATIONS" },
+            Note = { "LOOT_USE_CREST_LORDAERON_START_QUEST", "FOREVER_QUEST_MULTIPLE_SPAWN_POINTS" },
             NoArrow = true,
             Dungeon = "ROL",
             InstanceQuest = true,

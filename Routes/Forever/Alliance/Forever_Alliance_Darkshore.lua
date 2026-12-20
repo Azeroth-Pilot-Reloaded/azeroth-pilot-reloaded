@@ -356,9 +356,9 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
             _index = 28,
         },
         {
-            Note = { "LEVEL_HERBALISM_15_ABLE_HERB_EARTHROOT_IMPORTANT", "RATHER_PURCHASE_5_EARTHROOT_AUCTION_HOUSE_LATER" },
+            Note = { "FOREVER_HERBALISM_EARTHROOT_CLASS_QUEST", "FOREVER_OPTIONAL_AUCTION_EARTHROOT" },
             Fillers = { [2178] = { 1 }, [983] = { 1 } },
-            SelfFoundNote = { "LEVEL_HERBALISM_15_ABLE_HERB_EARTHROOT_IMPORTANT" },
+            SelfFoundNote = { "FOREVER_HERBALISM_EARTHROOT_CLASS_QUEST" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 36.371, 50.92),
             Class = "DRUID",
             IsQuestUncompleted = 983,
@@ -642,7 +642,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Qpart = { [4811] = { 1 } },
             Fillers = { [2118] = { 1 } },
-            Note = { "CAREFUL_2_GROUPS_2_RAGING_MOONKINS_WEST" },
+            Note = { "FOREVER_RAGING_MOONKIN_PACKS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 47.314, 48.676),
             Button = { ["2118-1"] = 7586 },
             Class = "DRUID",
@@ -919,7 +919,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             Qpart = { [2178] = { 1 } },
-            Note = { "CAREFUL_FLEE_30_HEALTH" },
+            Note = { "FOREVER_LOW_HEALTH_FLEE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 43.509, 33.207),
             IsQuestOnQuest = 2178,
             ItemCount = { operator = ">=", count = 5, itemID = 5469 },
@@ -1148,7 +1148,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Qpart = { [4811] = { 1 } },
             Fillers = { [2178] = { 1 } },
-            Note = { "CAREFUL_2_GROUPS_2_RAGING_MOONKINS_WEST" },
+            Note = { "FOREVER_RAGING_MOONKIN_PACKS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 47.314, 48.676),
             Zone = 1439,
             _index = 113,
@@ -1256,7 +1256,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             Done = { 4812 },
-            Note = { "CAREFUL_2_GROUPS_2_RAGING_MOONKINS_WEST" },
+            Note = { "FOREVER_RAGING_MOONKIN_PACKS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 47.314, 48.676),
             AnyOf = { { Class = { "DRUID", "HUNTER", "WARRIOR" } }, { Race = "NightElf" } },
             Zone = 1439,
@@ -1264,7 +1264,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             PickUp = { 4813 },
-            Note = { "CAREFUL_2_GROUPS_2_RAGING_MOONKINS_WEST" },
+            Note = { "FOREVER_RAGING_MOONKIN_PACKS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 47.314, 48.676),
             AnyOf = { { Class = { "DRUID", "HUNTER", "WARRIOR" } }, { Race = "NightElf" } },
             Zone = 1439,
@@ -1711,7 +1711,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Waypoint = 2178,
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Note = { "COOK_SKILL_10_HIGHER", "CONTINUE_LEVELING_COOKING_RUN_OUT_SMALL_EGGS", "COOKING_50_WAITING" },
+            Note = { "FOREVER_COOKING_APPRENTICE_PRACTICE", "CONTINUE_LEVELING_COOKING_RUN_OUT_SMALL_EGGS", "FOREVER_COOKING_PRACTICE_DURING_TRANSPORT" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 37.511, 41.67),
             Range = 5,
             ItemCount = { operator = ">=", count = 1, itemID = 6889 },
@@ -1732,7 +1732,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Qpart = { [2178] = { 1 } },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Note = { "CAREFUL_FLEE_30_HEALTH" },
+            Note = { "FOREVER_LOW_HEALTH_FLEE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 43.509, 33.207),
             IsQuestOnQuest = 2178,
             ItemCount = { operator = ">=", count = 5, itemID = 5469 },
@@ -2245,7 +2245,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Qpart = { [314] = { 1 } },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Note = { "KITE_TARGET_GUARDS", "DEAL_MORE_50_DAMAGE_YOURSELF_GET_CREDIT" },
+            Note = { "KITE_TARGET_GUARDS", "FOREVER_QUEST_CREDIT_PERSONAL_DAMAGE" },
             Coord = { x = -1290.8166, y = -5669.7833 },
             Range = 10.0,
             Race = "NightElf",
@@ -3016,7 +3016,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Qpart = { [257] = { 1 } },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Note = { "TIMED_QUEST_15_MINUTES_RETRY_FAILURE" },
+            Note = { "FOREVER_TIMED_QUEST_RETRY_AFTER_FAILURE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1432, 80.09, 64.16),
             Range = 30,
             RaidIcon = { { npcID = 1194, questID = 257, objectiveIndex = 1 } },
@@ -3398,7 +3398,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Done = { 4812 },
             Fillers = { [963] = { 1 }, [958] = { 1 }, [1002] = { 1 }, [2178] = { 1 } },
-            Note = { "CAREFUL_2_GROUPS_2_RAGING_MOONKINS_WEST" },
+            Note = { "FOREVER_RAGING_MOONKIN_PACKS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 47.314, 48.676),
             Zone = 1439,
             _index = 352,
@@ -3406,7 +3406,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             PickUp = { 4813 },
             Fillers = { [963] = { 1 }, [958] = { 1 }, [1002] = { 1 }, [2178] = { 1 } },
-            Note = { "CAREFUL_2_GROUPS_2_RAGING_MOONKINS_WEST" },
+            Note = { "FOREVER_RAGING_MOONKIN_PACKS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 47.314, 48.676),
             Zone = 1439,
             _index = 353,
@@ -3583,7 +3583,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
             _index = 372,
         },
         {
-            Note = { "10_COOKING_KEEP_FIVE_STRIDER_MEAT_LOOTED" },
+            Note = { "FOREVER_DARKSHORE_KEEP_STRIDER_MEAT" },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 51.113, 29.1865),
             Range = 30,
@@ -3811,7 +3811,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Qpart = { [2178] = { 1 } },
             Fillers = { [963] = { 1 }, [958] = { 1 } },
-            Note = { "CAREFUL_FLEE_30_HEALTH" },
+            Note = { "FOREVER_LOW_HEALTH_FLEE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 43.509, 33.207),
             IsQuestOnQuest = 2178,
             ItemCount = { operator = ">=", count = 5, itemID = 5469 },
@@ -4635,7 +4635,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Qpart = { [98042] = { 1 } },
             Fillers = { [1002] = { 1 } },
-            Note = { "CAREFUL_TWILIGHT_THUGS_DISARM_6_SECONDS", "ENEMIES_CAN_HEAL" },
+            Note = { "FOREVER_TWILIGHT_THUGS_DISARM", "ENEMIES_CAN_HEAL" },
             Coord = { x = 414.95, y = 4564.81 },
             Range = 30,
             RaidIcon = { { npcID = 2338, questID = 98042, objectiveIndex = 1 }, { npcID = 2339, questID = 98042, objectiveIndex = 1 } },
@@ -4734,7 +4734,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Qpart = { [1003] = { 1 } },
             Fillers = { [1002] = { 1 }, [986] = { 1 } },
-            Note = { "BEWARE_MELEE_STUN_2_SECONDS" },
+            Note = { "FOREVER_MELEE_STUN" },
             Coord = { x = 452.67, y = 4684.98 },
             Range = 30,
             RaidIcon = { { npcID = 2165, questID = 1003, objectiveIndex = 1 } },
@@ -4801,7 +4801,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Qpart = { [1003] = { 1 } },
             Fillers = { [1002] = { 1 }, [6123] = { 1 }, [986] = { 1 } },
-            Note = { "BEWARE_MELEE_STUN_2_SECONDS" },
+            Note = { "FOREVER_MELEE_STUN" },
             Coord = { x = 452.67, y = 4684.98 },
             Range = 30,
             RaidIcon = { { npcID = 2165, questID = 1003, objectiveIndex = 1 } },
@@ -4906,7 +4906,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             PickUp = { 731 },
             Fillers = { [1002] = { 1 }, [986] = { 1 } },
-            Note = { "ESCORTS_NPC", "SKIP_ENCOUNTER_RETURN_LEVEL_19" },
+            Note = { "ESCORTS_NPC", "FOREVER_SKIP_ENCOUNTER_RETURN_LATER" },
             Coord = { x = 602.01, y = 4678.87 },
             NoAutoAccept = true,
             RaidIcon = { { npcID = 2917, questID = 731 } },
@@ -4918,7 +4918,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Qpart = { [731] = { 1 } },
             Fillers = { [1002] = { 1 }, [986] = { 1 } },
-            Note = { "SKIP_ENCOUNTER_RETURN_LEVEL_19" },
+            Note = { "FOREVER_SKIP_ENCOUNTER_RETURN_LATER" },
             NoArrow = true,
             Class = "HUNTER",
             IsQuestOnQuest = 731,
@@ -5004,7 +5004,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Waypoint = 4740,
             Fillers = { [1002] = { 1 }, [1138] = { 1 } },
-            Note = { "CHECK_MURKDEEP_ALREADY_UP_WATER_SOMEONE_PREVIOUSLY", "MOVE_BONFIRE_CENTER_CAMP_START_MURKDEEP_ENCOUNTER", "3_WAVES_SPAWN_WATER_KILLING_PREVIOUS_WAVE" },
+            Note = { "CHECK_MURKDEEP_ALREADY_UP_WATER_SOMEONE_PREVIOUSLY", "MOVE_BONFIRE_CENTER_CAMP_START_MURKDEEP_ENCOUNTER", "FOREVER_WATER_AMBUSH_WAVES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 35.429, 76.566),
             Range = 20,
             Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR" },
@@ -5014,7 +5014,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Qpart = { [4740] = { 1 } },
             Fillers = { [1002] = { 1 }, [1138] = { 1 } },
-            Note = { "CHECK_MURKDEEP_ALREADY_UP_WATER_SOMEONE_PREVIOUSLY", "MOVE_BONFIRE_CENTER_CAMP_START_MURKDEEP_ENCOUNTER", "3_WAVES_SPAWN_WATER_KILLING_PREVIOUS_WAVE" },
+            Note = { "CHECK_MURKDEEP_ALREADY_UP_WATER_SOMEONE_PREVIOUSLY", "MOVE_BONFIRE_CENTER_CAMP_START_MURKDEEP_ENCOUNTER", "FOREVER_WATER_AMBUSH_WAVES" },
             Coord = { x = 541.75, y = 4991.52 },
             Range = 30,
             RaidIcon = { { npcID = 10323, questID = 4740, objectiveIndex = 1 } },
@@ -5025,7 +5025,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Waypoint = 4740,
             Fillers = { [1002] = { 1 }, [6123] = { 1 }, [1138] = { 1 } },
-            Note = { "CHECK_MURKDEEP_ALREADY_UP_WATER_SOMEONE_PREVIOUSLY", "MOVE_BONFIRE_CENTER_CAMP_START_MURKDEEP_ENCOUNTER", "3_WAVES_SPAWN_WATER_KILLING_PREVIOUS_WAVE" },
+            Note = { "CHECK_MURKDEEP_ALREADY_UP_WATER_SOMEONE_PREVIOUSLY", "MOVE_BONFIRE_CENTER_CAMP_START_MURKDEEP_ENCOUNTER", "FOREVER_WATER_AMBUSH_WAVES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 35.429, 76.566),
             Range = 20,
             Class = "DRUID",
@@ -5036,7 +5036,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Qpart = { [4740] = { 1 } },
             Fillers = { [1002] = { 1 }, [6123] = { 1 }, [1138] = { 1 } },
-            Note = { "CHECK_MURKDEEP_ALREADY_UP_WATER_SOMEONE_PREVIOUSLY", "MOVE_BONFIRE_CENTER_CAMP_START_MURKDEEP_ENCOUNTER", "3_WAVES_SPAWN_WATER_KILLING_PREVIOUS_WAVE" },
+            Note = { "CHECK_MURKDEEP_ALREADY_UP_WATER_SOMEONE_PREVIOUSLY", "MOVE_BONFIRE_CENTER_CAMP_START_MURKDEEP_ENCOUNTER", "FOREVER_WATER_AMBUSH_WAVES" },
             Coord = { x = 541.75, y = 4991.52 },
             Range = 30,
             RaidIcon = { { npcID = 10323, questID = 4740, objectiveIndex = 1 } },
@@ -5452,7 +5452,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Qpart = { [2139] = { 1 } },
             Fillers = { [1002] = { 1 } },
-            Note = { "BEWARE_MELEE_STUN_2_SECONDS" },
+            Note = { "FOREVER_MELEE_STUN" },
             Coord = { x = -430.27, y = 6662.65 },
             Range = 10,
             RaidIcon = { { npcID = 6788, questID = 2139, objectiveIndex = 1 } },
@@ -5484,7 +5484,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             Qpart = { [2139] = { 1 } },
             Fillers = { [1002] = { 1 }, [6123] = { 1 } },
-            Note = { "BEWARE_MELEE_STUN_2_SECONDS" },
+            Note = { "FOREVER_MELEE_STUN" },
             Coord = { x = -430.27, y = 6662.65 },
             Range = 10,
             RaidIcon = { { npcID = 6788, questID = 2139, objectiveIndex = 1 } },
@@ -5496,7 +5496,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LootItems = { { itemID = 12342, quantity = 1, questID = 4763 } },
             Fillers = { [4763] = { 1 }, [1002] = { 1 } },
-            Note = { "LOOTING_SPAWN_2_BLACKWOOD_FURBOLGS_AGGRO_RUN", "SEE_XABRAXXIS_YELL_CHAT_SEE_SOMEONE_FIGHTING" },
+            Note = { "FOREVER_BLACKWOOD_FURBOLG_LOOT_AMBUSH", "SEE_XABRAXXIS_YELL_CHAT_SEE_SOMEONE_FIGHTING" },
             Coord = { x = -376.56, y = 6807.62 },
             Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR" },
             ItemCount = { itemID = 12355, count = 1, operator = "<" },
@@ -5506,7 +5506,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LootItems = { { itemID = 12342, quantity = 1, questID = 4763 } },
             Fillers = { [4763] = { 1 }, [1002] = { 1 }, [6123] = { 1 } },
-            Note = { "LOOTING_SPAWN_2_BLACKWOOD_FURBOLGS_AGGRO_RUN", "SEE_XABRAXXIS_YELL_CHAT_SEE_SOMEONE_FIGHTING" },
+            Note = { "FOREVER_BLACKWOOD_FURBOLG_LOOT_AMBUSH", "SEE_XABRAXXIS_YELL_CHAT_SEE_SOMEONE_FIGHTING" },
             Coord = { x = -376.56, y = 6807.62 },
             Class = "DRUID",
             ItemCount = { itemID = 12355, count = 1, operator = "<" },
@@ -5517,7 +5517,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LootItems = { { itemID = 12343, quantity = 1, questID = 4763 } },
             Fillers = { [4763] = { 1 }, [1002] = { 1 } },
-            Note = { "LOOTING_SPAWN_2_BLACKWOOD_FURBOLGS_AGGRO_RUN", "SEE_XABRAXXIS_YELL_CHAT_SEE_SOMEONE_FIGHTING" },
+            Note = { "FOREVER_BLACKWOOD_FURBOLG_LOOT_AMBUSH", "SEE_XABRAXXIS_YELL_CHAT_SEE_SOMEONE_FIGHTING" },
             Coord = { x = -453.2, y = 6870.5 },
             Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR" },
             ItemCount = { itemID = 12355, count = 1, operator = "<" },
@@ -5527,7 +5527,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LootItems = { { itemID = 12343, quantity = 1, questID = 4763 } },
             Fillers = { [4763] = { 1 }, [1002] = { 1 }, [6123] = { 1 } },
-            Note = { "LOOTING_SPAWN_2_BLACKWOOD_FURBOLGS_AGGRO_RUN", "SEE_XABRAXXIS_YELL_CHAT_SEE_SOMEONE_FIGHTING" },
+            Note = { "FOREVER_BLACKWOOD_FURBOLG_LOOT_AMBUSH", "SEE_XABRAXXIS_YELL_CHAT_SEE_SOMEONE_FIGHTING" },
             Coord = { x = -453.2, y = 6870.5 },
             Class = "DRUID",
             ItemCount = { itemID = 12355, count = 1, operator = "<" },
@@ -5538,7 +5538,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LootItems = { { itemID = 12341, quantity = 1, questID = 4763 } },
             Fillers = { [4763] = { 1 }, [1002] = { 1 } },
-            Note = { "LOOTING_SPAWN_2_BLACKWOOD_FURBOLGS_AGGRO_RUN", "SEE_XABRAXXIS_YELL_CHAT_SEE_SOMEONE_FIGHTING" },
+            Note = { "FOREVER_BLACKWOOD_FURBOLG_LOOT_AMBUSH", "SEE_XABRAXXIS_YELL_CHAT_SEE_SOMEONE_FIGHTING" },
             Coord = { x = -520.66, y = 6874.43 },
             Class = { "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR" },
             ItemCount = { itemID = 12355, count = 1, operator = "<" },
@@ -5559,7 +5559,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             LootItems = { { itemID = 12341, quantity = 1, questID = 4763 } },
             Fillers = { [4763] = { 1 }, [1002] = { 1 }, [6123] = { 1 } },
-            Note = { "LOOTING_SPAWN_2_BLACKWOOD_FURBOLGS_AGGRO_RUN", "SEE_XABRAXXIS_YELL_CHAT_SEE_SOMEONE_FIGHTING" },
+            Note = { "FOREVER_BLACKWOOD_FURBOLG_LOOT_AMBUSH", "SEE_XABRAXXIS_YELL_CHAT_SEE_SOMEONE_FIGHTING" },
             Coord = { x = -520.66, y = 6874.43 },
             Class = "DRUID",
             ItemCount = { itemID = 12355, count = 1, operator = "<" },
@@ -6532,7 +6532,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             Waypoint = 741,
-            Note = { "COOKING_50_WAITING", "YOU_NEED_50_COOKING", "COOK_SMALL_EGGS_MILD_SPICES_HERB_BAKED" },
+            Note = { "FOREVER_COOKING_PRACTICE_DURING_TRANSPORT", "FOREVER_COOKING_SKILL_REQUIRED", "COOK_SMALL_EGGS_MILD_SPICES_HERB_BAKED" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 33.169, 40.179),
             Range = 15,
             Class = "HUNTER",
@@ -6544,7 +6544,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
             _index = 683,
         },
         {
-            Note = { "COOKING_50_WAITING", "YOU_NEED_50_COOKING", "COOK_SMALL_EGGS_MILD_SPICES_HERB_BAKED" },
+            Note = { "FOREVER_COOKING_PRACTICE_DURING_TRANSPORT", "FOREVER_COOKING_SKILL_REQUIRED", "COOK_SMALL_EGGS_MILD_SPICES_HERB_BAKED" },
             Boat = true,
             Coord = { x = 769.16, y = 6577.5 },
             Range = 5,
@@ -6929,7 +6929,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             BuyMerchant = { { itemID = 4470, quantity = 1 } },
-            Note = { "YOU_NEED_50_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = 488.69, y = 6564.83 },
             AllOf = { { ItemCount = { count = 1, itemID = 6889, operator = ">=" } } },
             AnyOf = { { AnyOf = { { Class = { "MAGE", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" } }, { Class = { "PALADIN", "PRIEST", "ROGUE", "WARRIOR" }, Race = "Dwarf" } }, IsQuestUncompleted = 399 }, { Race = "Human", Class = "PALADIN", IsQuestUncompleted = 1780 }, { Race = "Dwarf", Class = "SHAMAN", IsQuestUncompleted = 968 } },
@@ -6941,7 +6941,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             BuyMerchant = { { itemID = 4471, quantity = 1 } },
-            Note = { "YOU_NEED_50_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = 488.69, y = 6564.83 },
             AllOf = { { ItemCount = { count = 1, itemID = 6889, operator = ">=" } } },
             AnyOf = { { AnyOf = { { Class = { "MAGE", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" } }, { Class = { "PALADIN", "PRIEST", "ROGUE", "WARRIOR" }, Race = "Dwarf" } }, IsQuestUncompleted = 399 }, { Race = "Human", Class = "PALADIN", IsQuestUncompleted = 1780 }, { Race = "Dwarf", Class = "SHAMAN", IsQuestUncompleted = 968 } },
@@ -6954,7 +6954,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             BuyMerchant = { { itemID = 4470, quantity = 1 } },
             Fillers = { [6123] = { 1 }, [1138] = { 1 } },
-            Note = { "YOU_NEED_50_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = 488.69, y = 6564.83 },
             AllOf = { { ItemCount = { operator = ">=", count = 1, itemID = 6889 } } },
             Class = "DRUID",
@@ -6968,7 +6968,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             BuyMerchant = { { itemID = 4471, quantity = 1 } },
             Fillers = { [6123] = { 1 }, [1138] = { 1 } },
-            Note = { "YOU_NEED_50_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = 488.69, y = 6564.83 },
             AllOf = { { ItemCount = { operator = ">=", count = 1, itemID = 6889 } } },
             Class = "DRUID",
@@ -7088,7 +7088,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             UseSpell = { spellID = 2550, questID = 399 },
-            Note = { "YOU_NEED_50_COOKING", "COOK_SMALL_EGGS_MILD_SPICES_HERB_BAKED" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED", "COOK_SMALL_EGGS_MILD_SPICES_HERB_BAKED" },
             AnyOf = { { Class = { "MAGE", "PRIEST", "ROGUE", "WARLOCK", "WARRIOR" } }, { Class = { "PALADIN", "PRIEST", "ROGUE", "WARRIOR" }, Race = "Dwarf" } },
             ItemCount = { count = 1, itemID = 6889, operator = ">=" },
             Skill = { rank = 50, skill = "cooking", operator = "<" },
@@ -7097,7 +7097,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             UseSpell = { spellID = 2550, questID = 1780 },
-            Note = { "YOU_NEED_50_COOKING", "COOK_SMALL_EGGS_MILD_SPICES_HERB_BAKED" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED", "COOK_SMALL_EGGS_MILD_SPICES_HERB_BAKED" },
             Class = "PALADIN",
             ItemCount = { operator = ">=", count = 1, itemID = 6889 },
             Race = "Human",
@@ -7107,7 +7107,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             UseSpell = { spellID = 2550, questID = 968 },
-            Note = { "YOU_NEED_50_COOKING", "COOK_SMALL_EGGS_MILD_SPICES_HERB_BAKED" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED", "COOK_SMALL_EGGS_MILD_SPICES_HERB_BAKED" },
             Class = "SHAMAN",
             ItemCount = { operator = ">=", count = 1, itemID = 6889 },
             Race = "Dwarf",
@@ -7118,7 +7118,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         {
             UseSpell = { spellID = 2550, questID = 399 },
             Fillers = { [6123] = { 1 }, [1138] = { 1 } },
-            Note = { "YOU_NEED_50_COOKING", "COOK_SMALL_EGGS_MILD_SPICES_HERB_BAKED" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED", "COOK_SMALL_EGGS_MILD_SPICES_HERB_BAKED" },
             Class = "DRUID",
             ItemCount = { operator = ">=", count = 1, itemID = 6889 },
             Race = { "NightElf", "Skyborne" },
@@ -7249,7 +7249,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             Qpart = { [968] = { 1 } },
-            Note = { "CAREFUL_TWILIGHT_THUGS_DISARM_6_SECONDS", "ENEMIES_CAN_HEAL" },
+            Note = { "FOREVER_TWILIGHT_THUGS_DISARM", "ENEMIES_CAN_HEAL" },
             NoArrow = true,
             Class = "SHAMAN",
             IsQuestOnQuest = 968,
@@ -7297,7 +7297,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             PickUp = { 5321 },
-            Note = { "SKIP_ABSENT_NPC_LONG_RESPAWN", "COMPLETE_ESCORT_WITHIN_20_MINUTES" },
+            Note = { "SKIP_ABSENT_NPC_LONG_RESPAWN", "FOREVER_TIMED_ESCORT_DEADLINE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 44.401, 76.425),
             Class = "HUNTER",
             IsQuestCompleted = 731,
@@ -7455,7 +7455,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             Qpart = { [1003] = { 1 } },
-            Note = { "BEWARE_MELEE_STUN_2_SECONDS" },
+            Note = { "FOREVER_MELEE_STUN" },
             Coord = { x = 452.67, y = 4684.98 },
             Range = 30,
             RaidIcon = { { npcID = 2165, questID = 1003, objectiveIndex = 1 } },
@@ -7519,7 +7519,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             Waypoint = 994,
-            Note = { "CROSSING_3RD_TORCH_EXITING_CAVE_FURLBOG_SPAWN", "HALFWAY_ROAD_FURLBOGS_SPAWN_SIDES_ATTACK_VOLCOR" },
+            Note = { "FOREVER_CAVE_EXIT_FURBOLG_AMBUSH", "HALFWAY_ROAD_FURLBOGS_SPAWN_SIDES_ATTACK_VOLCOR" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 43.594, 84.489),
             Range = 15.0,
             Class = "HUNTER",
@@ -7530,7 +7530,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             Waypoint = 994,
-            Note = { "CROSSING_3RD_TORCH_EXITING_CAVE_FURLBOG_SPAWN", "HALFWAY_ROAD_FURLBOGS_SPAWN_SIDES_ATTACK_VOLCOR" },
+            Note = { "FOREVER_CAVE_EXIT_FURBOLG_AMBUSH", "HALFWAY_ROAD_FURLBOGS_SPAWN_SIDES_ATTACK_VOLCOR" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 42.576, 82.897),
             Range = 15.0,
             Class = "HUNTER",
@@ -7541,7 +7541,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             Qpart = { [994] = { 1 } },
-            Note = { "CROSSING_3RD_TORCH_EXITING_CAVE_FURLBOG_SPAWN", "HALFWAY_ROAD_FURLBOGS_SPAWN_SIDES_ATTACK_VOLCOR" },
+            Note = { "FOREVER_CAVE_EXIT_FURBOLG_AMBUSH", "HALFWAY_ROAD_FURLBOGS_SPAWN_SIDES_ATTACK_VOLCOR" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 42.004, 81.688),
             Class = "HUNTER",
             IsQuestCompleted = 993,
@@ -7560,7 +7560,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             PickUp = { 5321 },
-            Note = { "SKIP_ABSENT_NPC_LONG_RESPAWN", "COMPLETE_ESCORT_WITHIN_20_MINUTES" },
+            Note = { "SKIP_ABSENT_NPC_LONG_RESPAWN", "FOREVER_TIMED_ESCORT_DEADLINE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 44.401, 76.425),
             Class = "HUNTER",
             ItemCount = { operator = "<", count = 1, itemID = 13536 },
@@ -7990,7 +7990,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             Qpart = { [973] = { 1 } },
-            Note = { "ILKRUD_MAGTHRULL_CAST_ILKRUD_GUARDIANS_5_SECOND", "CLEAR_ESCAPE_PATH_FIGHT_SKIP_CANNOT_SAFELY" },
+            Note = { "FOREVER_ILKRUD_GUARDIANS_CAST", "CLEAR_ESCAPE_PATH_FIGHT_SKIP_CANNOT_SAFELY" },
             Coord = { x = 242.76, y = 2340.53 },
             Range = 10,
             RaidIcon = { { npcID = 3664, questID = 973, objectiveIndex = 1 } },
@@ -8144,7 +8144,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore"] = {
         },
         {
             Qpart = { [1023] = { 1 } },
-            Note = { "CAREFUL_ORACLES_HEAL_90_DAMAGE_INSTANT_CAST" },
+            Note = { "FOREVER_ORACLE_HEAL_AND_BURST" },
             Coord = { x = 528.79, y = 3045.86 },
             Range = 30,
             RaidIcon = { { npcID = 3737, questID = 1023, objectiveIndex = 1 }, { npcID = 3739, questID = 1023, objectiveIndex = 1 }, { npcID = 3742, questID = 1023, objectiveIndex = 1 }, { npcID = 3740, questID = 1023, objectiveIndex = 1 } },
@@ -8675,7 +8675,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore-Ashenvale"] = {
         },
         {
             Qpart = { [98042] = { 1 } },
-            Note = { "CAREFUL_TWILIGHT_THUGS_DISARM_6_SECONDS", "ENEMIES_CAN_HEAL" },
+            Note = { "FOREVER_TWILIGHT_THUGS_DISARM", "ENEMIES_CAN_HEAL" },
             Coord = { x = 414.95, y = 4564.81 },
             Range = 30,
             RaidIcon = { { npcID = 2338, questID = 98042, objectiveIndex = 1 }, { npcID = 2339, questID = 98042, objectiveIndex = 1 } },
@@ -8763,7 +8763,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore-Ashenvale"] = {
         {
             Waypoint = 4740,
             Fillers = { [1138] = { 1 } },
-            Note = { "CHECK_MURKDEEP_ALREADY_UP_WATER_SOMEONE_PREVIOUSLY", "MOVE_BONFIRE_CENTER_CAMP_START_MURKDEEP_ENCOUNTER", "3_WAVES_SPAWN_WATER_KILLING_PREVIOUS_WAVE" },
+            Note = { "CHECK_MURKDEEP_ALREADY_UP_WATER_SOMEONE_PREVIOUSLY", "MOVE_BONFIRE_CENTER_CAMP_START_MURKDEEP_ENCOUNTER", "FOREVER_WATER_AMBUSH_WAVES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 35.429, 76.566),
             Range = 20,
             Zone = 1439,
@@ -8772,7 +8772,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore-Ashenvale"] = {
         {
             Qpart = { [4740] = { 1 } },
             Fillers = { [1138] = { 1 } },
-            Note = { "CHECK_MURKDEEP_ALREADY_UP_WATER_SOMEONE_PREVIOUSLY", "MOVE_BONFIRE_CENTER_CAMP_START_MURKDEEP_ENCOUNTER", "3_WAVES_SPAWN_WATER_KILLING_PREVIOUS_WAVE" },
+            Note = { "CHECK_MURKDEEP_ALREADY_UP_WATER_SOMEONE_PREVIOUSLY", "MOVE_BONFIRE_CENTER_CAMP_START_MURKDEEP_ENCOUNTER", "FOREVER_WATER_AMBUSH_WAVES" },
             Coord = { x = 541.75, y = 4991.52 },
             Range = 30,
             RaidIcon = { { npcID = 10323, questID = 4740, objectiveIndex = 1 } },
@@ -8829,7 +8829,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore-Ashenvale"] = {
         },
         {
             Qpart = { [1003] = { 1 } },
-            Note = { "BEWARE_MELEE_STUN_2_SECONDS" },
+            Note = { "FOREVER_MELEE_STUN" },
             Coord = { x = 452.67, y = 4684.98 },
             Range = 30,
             RaidIcon = { { npcID = 2165, questID = 1003, objectiveIndex = 1 } },
@@ -8861,7 +8861,7 @@ APR.RouteQuestStepList["Forever-Alliance-Darkshore-Ashenvale"] = {
         },
         {
             PickUp = { 5321 },
-            Note = { "SKIP_ABSENT_NPC_LONG_RESPAWN", "COMPLETE_ESCORT_WITHIN_20_MINUTES" },
+            Note = { "SKIP_ABSENT_NPC_LONG_RESPAWN", "FOREVER_TIMED_ESCORT_DEADLINE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 44.401, 76.425),
             Zone = 1439,
             _index = 51,

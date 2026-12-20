@@ -286,7 +286,7 @@ APR.RouteQuestStepList["Forever-Horde-Swamp-of-Sorrows-First-Visit"] = {
         },
         {
             LootItems = { { itemID = 6196, quantity = 1, questID = 1392, includeBank = false } },
-            Note = { "FIND_NOBORU_CUDGEL_CENTRAL_PATROL_BETWEEN_32" },
+            Note = { "FOREVER_NOBORU_CENTRAL_PATROL" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 45.77, 36.75),
             Range = 30,
             RaidIcon = { { npcID = 5477 } },

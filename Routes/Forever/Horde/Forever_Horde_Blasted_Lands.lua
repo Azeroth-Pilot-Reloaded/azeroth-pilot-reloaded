@@ -74,7 +74,7 @@ APR.RouteQuestStepList["Forever-Horde-Blasted-Lands"] = {
         {
             DropQuest = 8552,
             DroppableQuest = { MobId = 1493, Qid = 8552, Text = "Mok'rash" },
-            Note = { "FEAR_MUCH_NOT_IMMUNE_FEAR_SLOWS", "60_HEALTH_USE_LEVITATE_KITE_ENEMY_BACK", "SKIP_ABSENT_NPC_LONG_RESPAWN" },
+            Note = { "FEAR_MUCH_NOT_IMMUNE_FEAR_SLOWS", "FOREVER_LEVITATE_KITE_TO_TOWN", "SKIP_ABSENT_NPC_LONG_RESPAWN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 23.6, 72),
             Class = "PRIEST",
             Zone = 1434,
@@ -388,7 +388,7 @@ APR.RouteQuestStepList["Forever-Horde-Blasted-Lands"] = {
         },
         {
             LootItems = { { quantity = 3, itemID = 8393, questID = 2585 }, { quantity = 2, itemID = 8396, questID = 2585 }, { quantity = 1, itemID = 8392, questID = 2585 } },
-            Note = { "PRIORITIZE_SCORPIDS_VULTURES_BOARS_RECEIVE_25_AGILITY", "KILL_SHARED_SPAWN_ENEMIES", "KEEP_IMPERFECT_DRAENETHYST_FRAGMENTS_FLAWLESS_DRAENETHYST" },
+            Note = { "FOREVER_AGILITY_BUFF_BEAST_PRIORITY", "KILL_SHARED_SPAWN_ENEMIES", "KEEP_IMPERFECT_DRAENETHYST_FRAGMENTS_FLAWLESS_DRAENETHYST" },
             Coord = { x = -3334.75, y = -11191.55 },
             Range = 30,
             RaidIcon = { { npcID = 5988 }, { npcID = 5982 }, { npcID = 5983 }, { npcID = 5992 }, { npcID = 5993 } },
@@ -421,7 +421,7 @@ APR.RouteQuestStepList["Forever-Horde-Blasted-Lands"] = {
         },
         {
             LootItems = { { quantity = 3, itemID = 8391, questID = 2581 }, { quantity = 2, itemID = 8392, questID = 2581 }, { quantity = 1, itemID = 8393, questID = 2581 } },
-            Note = { "PRIORITIZE_HYENAS_BOARS_SCORPIDS_RECEIVE_25_STRENGTH", "KILL_SHARED_SPAWN_ENEMIES", "KEEP_IMPERFECT_DRAENETHYST_FRAGMENTS_FLAWLESS_DRAENETHYST" },
+            Note = { "FOREVER_STRENGTH_BUFF_BEAST_PRIORITY", "KILL_SHARED_SPAWN_ENEMIES", "KEEP_IMPERFECT_DRAENETHYST_FRAGMENTS_FLAWLESS_DRAENETHYST" },
             Coord = { x = -3334.75, y = -11191.55 },
             Range = 30,
             RaidIcon = { { npcID = 5984 }, { npcID = 5985 }, { npcID = 5992 }, { npcID = 5993 }, { npcID = 5988 } },

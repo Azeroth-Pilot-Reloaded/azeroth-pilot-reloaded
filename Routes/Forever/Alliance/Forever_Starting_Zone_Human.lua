@@ -159,7 +159,7 @@ APR.RouteQuestStepList["Forever-Alliance-Elwynn-Forest"] = {
         {
             DropQuest = 123,
             DroppableQuest = { MobId = 97, Text = "Riverpaw Runt", Qid = 123 },
-            Note = { "OPTIONAL_QUEST_STARTER_RARE_DROP_SKIP_NOT", "GRUFF_SWIFTBITE_RARE_SPAWN_100_DROP_CHANCE" },
+            Note = { "OPTIONAL_QUEST_STARTER_RARE_DROP_SKIP_NOT", "FOREVER_GRUFF_SWIFTBITE_RARE_DROP" },
             Coord = { x = 629.53, y = -10029.65 },
             Range = 30,
             Class = "WARLOCK",
@@ -328,7 +328,7 @@ APR.RouteQuestStepList["Forever-Alliance-Elwynn-Forest"] = {
         },
         {
             Qpart = { [88] = { 1 } },
-            Note = { "TARGET_PULLS_ACCOMPANYING_ADDS", "TARGET_CHARGE_DEALS_HEAVY_DAMAGE", "POOL_100_RAGE_ENGAGING", "PREPARE_HEALING_POTION" },
+            Note = { "TARGET_PULLS_ACCOMPANYING_ADDS", "TARGET_CHARGE_DEALS_HEAVY_DAMAGE", "FOREVER_POOL_RAGE_BEFORE_COMBAT", "PREPARE_HEALING_POTION" },
             Coord = { x = -869.87, y = -9768.1 },
             Range = 10,
             Class = "WARRIOR",
@@ -2800,7 +2800,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             Qpart = { [5624] = { 1 } },
-            Note = { "HEAL_BUFF_QUEST_NPC_RANK_2" },
+            Note = { "FOREVER_HEAL_AND_BUFF_QUEST_NPC" },
             Coord = { x = -135.72, y = -9514.56 },
             Class = "PRIEST",
             Race = "Human",
@@ -4032,7 +4032,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             _index = 317,
         },
         {
-            Note = { "KITE_YOUNG_FOREST_BEAR_GUARD_THOMAS", "ACCEPT_QUEST_BEAST_DIES_RECEIVE_CREDIT", "DEAL_MORE_50_DAMAGE_YOURSELF_GET_CREDIT" },
+            Note = { "KITE_YOUNG_FOREST_BEAR_GUARD_THOMAS", "ACCEPT_QUEST_BEAST_DIES_RECEIVE_CREDIT", "FOREVER_QUEST_CREDIT_PERSONAL_DAMAGE" },
             Fillers = { [91775] = { 2 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 63.748, 64.71),
             Range = 30,
@@ -4108,7 +4108,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             Done = { 45 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 } },
-            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_NUKE", "REMEMBER_DURING_DIVINE_PROTECTION_UNABLE_ATTACK" },
+            Note = { "ENEMIES_CAN_HEAL", "FOREVER_MURLOC_HUT_BURST_DAMAGE", "REMEMBER_DURING_DIVINE_PROTECTION_UNABLE_ATTACK" },
             Coord = { x = -1234.31, y = -9224.18 },
             Class = "PALADIN",
             Hardcore = true,
@@ -4118,7 +4118,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             PickUp = { 71 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 } },
-            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_NUKE", "REMEMBER_DURING_DIVINE_PROTECTION_UNABLE_ATTACK" },
+            Note = { "ENEMIES_CAN_HEAL", "FOREVER_MURLOC_HUT_BURST_DAMAGE", "REMEMBER_DURING_DIVINE_PROTECTION_UNABLE_ATTACK" },
             Coord = { x = -1234.31, y = -9224.18 },
             Class = "PALADIN",
             Hardcore = true,
@@ -4128,7 +4128,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             Done = { 45 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "POOL_100_RAGE_PULL_2_MURLOCS_FRONT" },
+            Note = { "ENEMIES_CAN_HEAL", "FOREVER_POOL_RAGE_MURLOC_PULL" },
             Coord = { x = -1234.31, y = -9224.18 },
             Class = "WARRIOR",
             Zone = 1429,
@@ -4137,7 +4137,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             PickUp = { 71 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "POOL_100_RAGE_PULL_2_MURLOCS_FRONT" },
+            Note = { "ENEMIES_CAN_HEAL", "FOREVER_POOL_RAGE_MURLOC_PULL" },
             Coord = { x = -1234.31, y = -9224.18 },
             Class = "WARRIOR",
             Zone = 1429,
@@ -4164,7 +4164,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             Done = { 45 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_POLYMORPH" },
+            Note = { "ENEMIES_CAN_HEAL", "FOREVER_MURLOC_HUT_POLYMORPH" },
             Coord = { x = -1234.31, y = -9224.18 },
             Class = "MAGE",
             Zone = 1429,
@@ -4173,7 +4173,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             PickUp = { 71 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_POLYMORPH" },
+            Note = { "ENEMIES_CAN_HEAL", "FOREVER_MURLOC_HUT_POLYMORPH" },
             Coord = { x = -1234.31, y = -9224.18 },
             Class = "MAGE",
             Zone = 1429,
@@ -4182,7 +4182,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             Done = { 45 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_FOCUS" },
+            Note = { "ENEMIES_CAN_HEAL", "FOREVER_MURLOC_HUT_FOCUS_TARGET" },
             Coord = { x = -1234.31, y = -9224.18 },
             Class = "ROGUE",
             Zone = 1429,
@@ -4191,7 +4191,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             PickUp = { 71 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY_FOCUS" },
+            Note = { "ENEMIES_CAN_HEAL", "FOREVER_MURLOC_HUT_FOCUS_TARGET" },
             Coord = { x = -1234.31, y = -9224.18 },
             Class = "ROGUE",
             Zone = 1429,
@@ -4218,7 +4218,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             Done = { 45 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY" },
+            Note = { "ENEMIES_CAN_HEAL", "FOREVER_MURLOC_HUT_PULL" },
             Coord = { x = -1234.31, y = -9224.18 },
             Class = "WARLOCK",
             Zone = 1429,
@@ -4227,7 +4227,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             PickUp = { 71 },
             Fillers = { [91775] = { 2 }, [52] = { 1, 2 }, [5545] = { 1 } },
-            Note = { "ENEMIES_CAN_HEAL", "PULL_2_MURLOCS_FRONT_HUTS_MOVE_AWAY" },
+            Note = { "ENEMIES_CAN_HEAL", "FOREVER_MURLOC_HUT_PULL" },
             Coord = { x = -1234.31, y = -9224.18 },
             Class = "WARLOCK",
             Zone = 1429,
@@ -4308,7 +4308,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             Qpart = { [88] = { 1 } },
             Fillers = { [91775] = { 2 }, [83] = { 1 } },
-            Note = { "TARGET_PULLS_ACCOMPANYING_ADDS", "TARGET_CHARGE_DEALS_HEAVY_DAMAGE", "POOL_100_RAGE_ENGAGING", "PREPARE_HEALING_POTION" },
+            Note = { "TARGET_PULLS_ACCOMPANYING_ADDS", "TARGET_CHARGE_DEALS_HEAVY_DAMAGE", "FOREVER_POOL_RAGE_BEFORE_COMBAT", "PREPARE_HEALING_POTION" },
             Coord = { x = -869.87, y = -9768.1 },
             Range = 10,
             Class = "WARRIOR",
@@ -4549,7 +4549,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             _index = 375,
         },
         {
-            Note = { "CAREFUL_MONEY_NEED_SAVE_31S_85C_STORMWIND" },
+            Note = { "FOREVER_SAVE_MONEY_STORMWIND_IRONFORGE" },
             Fillers = { [91775] = { 2 } },
             Coord = { x = 16.2, y = -9462.65 },
             Range = 10,
@@ -4560,7 +4560,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             _index = 376,
         },
         {
-            Note = { "CAREFUL_MONEY_TRY_SAVE_32S_8C_STORMWIND" },
+            Note = { "FOREVER_SAVE_MONEY_STORMWIND" },
             Fillers = { [91775] = { 2 } },
             Coord = { x = 16.2, y = -9462.65 },
             Range = 10,
@@ -5173,7 +5173,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
             DropQuest = 123,
             DroppableQuest = { MobId = 97, Text = "Riverpaw Runt", Qid = 123 },
             Fillers = { [91775] = { 2 } },
-            Note = { "OPTIONAL_QUEST_STARTER_RARE_DROP_SKIP_NOT", "GRUFF_SWIFTBITE_RARE_SPAWN_100_DROP_CHANCE" },
+            Note = { "OPTIONAL_QUEST_STARTER_RARE_DROP_SKIP_NOT", "FOREVER_GRUFF_SWIFTBITE_RARE_DROP" },
             Coord = { x = 629.53, y = -10029.65 },
             Range = 30,
             Class = "WARLOCK",
@@ -5183,7 +5183,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             Qpart = { [176] = { 1 } },
             Fillers = { [91775] = { 2 }, [11] = { 1 } },
-            Note = { "MULTIPLE_SPAWN_LOCATIONS", "KEEP_TARGET_FEARED_DAMAGE_TIME_EFFECTS_KILL", "DEAL_MORE_50_DAMAGE_YOURSELF_GET_CREDIT" },
+            Note = { "MULTIPLE_SPAWN_LOCATIONS", "KEEP_TARGET_FEARED_DAMAGE_TIME_EFFECTS_KILL", "FOREVER_QUEST_CREDIT_PERSONAL_DAMAGE" },
             Coord = { x = 629.53, y = -10029.65 },
             Range = 30,
             Class = "WARLOCK",
@@ -6257,7 +6257,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         },
         {
             Tram = true,
-            Note = { "CRAFT_WAITING", "FIRST_AID_80_NEEDED_QUEST_LEVEL_24" },
+            Note = { "CRAFT_WAITING", "FOREVER_FIRST_AID_QUEST_REQUIREMENT" },
             Coord = { x = 522, y = -8352.101 },
             Range = 5,
             ZoneStepTrigger = { x = 40.0752, y = -19.6312, mapID = 499, Range = 20 },
@@ -6334,7 +6334,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             LearnSkill = { spellID = 2687 },
             Fillers = { [91775] = { 2 } },
-            Note = { "ENSURE_SAVE_20S_70C_LATER" },
+            Note = { "FOREVER_RESERVE_COIN_FOR_LATER" },
             Class = "WARRIOR",
             IsQuestUncompleted = 314,
             MinLevel = 10,
@@ -6560,7 +6560,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             BuyMerchant = { { quantity = 3, itemID = 3172, questID = 418 } },
             Fillers = { [91775] = { 2 } },
-            Note = { "YOU_NEED_50_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = -909.665, y = -4957.82 },
             Range = 13,
             IsQuestUncompleted = 418,
@@ -6573,7 +6573,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             BuyMerchant = { { quantity = 3, itemID = 3173, questID = 418 } },
             Fillers = { [91775] = { 2 } },
-            Note = { "YOU_NEED_50_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = -909.665, y = -4957.82 },
             Range = 13,
             IsQuestUncompleted = 418,
@@ -6586,7 +6586,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             BuyMerchant = { { quantity = 3, itemID = 3174, questID = 418 } },
             Fillers = { [91775] = { 2 } },
-            Note = { "YOU_NEED_50_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = -909.665, y = -4957.82 },
             Range = 13,
             IsQuestUncompleted = 418,
@@ -6696,7 +6696,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Human"] = {
         {
             Qpart = { [314] = { 1 } },
             Fillers = { [91775] = { 2 } },
-            Note = { "DEAL_MORE_50_DAMAGE_YOURSELF_GET_CREDIT" },
+            Note = { "FOREVER_QUEST_CREDIT_PERSONAL_DAMAGE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1426, 62.436, 50.393),
             Range = 30,
             Zone = 1426,

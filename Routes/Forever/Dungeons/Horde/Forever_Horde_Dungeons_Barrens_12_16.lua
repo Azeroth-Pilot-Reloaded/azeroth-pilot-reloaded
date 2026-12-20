@@ -697,7 +697,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-12-16"] = {
         {
             LootItems = { { itemID = 4986, quantity = 1, questID = 924 } },
             Fillers = { [869] = { 1 }, [844] = { 1 } },
-            Note = { "RIGHT_CLICK_ALTAR", "FLAWED_POWER_STONE_30_MINUTE_DURATION" },
+            Note = { "RIGHT_CLICK_ALTAR", "FOREVER_FLAWED_POWER_STONE_EXPIRATION" },
             Coord = { x = -2238.04, y = 324.08 },
             IsQuestOnQuest = 924,
             Race = { "Orc", "Troll" },
@@ -707,7 +707,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-12-16"] = {
         {
             Qpart = { [924] = { 1 } },
             Fillers = { [869] = { 1 }, [844] = { 1 } },
-            Note = { "RIGHT_CLICK_ALTAR", "FLAWED_POWER_STONE_30_MINUTE_DURATION" },
+            Note = { "RIGHT_CLICK_ALTAR", "FOREVER_FLAWED_POWER_STONE_EXPIRATION" },
             Coord = { x = -2238.04, y = 324.08 },
             IsQuestOnQuest = 924,
             Race = { "Orc", "Troll" },
@@ -2245,7 +2245,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-12-16"] = {
             _index = 188,
         },
         {
-            Note = { "CAREFUL_SUNSCALE_SCYTHECLAWS_AREA_UP_LEVEL_18" },
+            Note = { "FOREVER_SUNSCALE_SCYTHECLAW_LEVELS" },
             AnyOf = {
                 { Class = { "HUNTER", "SHAMAN" }, Race = { "Orc", "Troll" } },
                 { Race = "Tauren" },
@@ -2456,7 +2456,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-12-16"] = {
         },
         {
             Qpart = { [95621] = { 1 } },
-            Note = { "BEWARE_AGGRO_2_3_ENEMIES" },
+            Note = { "FOREVER_AVOID_PULLING_MULTIPLE_ENEMIES" },
             Coord = { x = -1611.5, y = 549.0 },
             Range = 10,
             AnyOf = {
@@ -2858,7 +2858,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-12-16"] = {
         },
         {
             Grind = 16,
-            Note = { "GRINDING_LEVEL_16_IMPORTANT_NEXT_3_QUESTS" },
+            Note = { "FOREVER_GRIND_BEFORE_DIFFICULT_QUESTS" },
             Coord = { x = -3102.42, y = 1105.78 },
             AnyOf = {
                 { Class = { "HUNTER", "SHAMAN" }, Race = { "Orc", "Troll" } },
@@ -2964,7 +2964,7 @@ APR.RouteQuestStepList["Forever-Horde-Dungeons-Barrens-12-16"] = {
         },
         {
             Qpart = { [896] = { 1 } },
-            Note = { "NOT_DROPPED_25_MOBS_FEEL_FREE_SKIP" },
+            Note = { "FOREVER_SKIP_AFTER_UNLUCKY_DROPS" },
             Coord = { x = -3619.22, y = 1310.83 },
             Range = 30,
             AnyOf = {

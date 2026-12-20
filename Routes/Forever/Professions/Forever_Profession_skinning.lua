@@ -95,7 +95,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 50 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_1_9_ELWYNN_FOREST_1_50_HUMAN" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_ELWYNN_FOREST_HUMAN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1429, 62.1, 77),
             Race = "Human",
             Zone = 1429,
@@ -103,7 +103,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 50 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_1_9_DUN_MOROGH_1_50_DWARF_GNOME" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_DUN_MOROGH_DWARF_GNOME" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1426, 60.1, 58),
             Race = { "Dwarf", "Gnome" },
             Zone = 1426,
@@ -111,7 +111,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 50 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_1_8_TELDRASSIL_1_50_NIGHTELF" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_TELDRASSIL_NIGHTELF" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1438, 62.8, 72),
             Race = "NightElf",
             Zone = 1438,
@@ -119,7 +119,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 50 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_1_10_ZEPHRAS_ISLE_1_50_SKYBORNE" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_ZEPHRAS_ISLE_SKYBORNE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 38.9, 54.3),
             Race = "Skyborne",
             Zone = 2521,
@@ -127,7 +127,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 50 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_1_9_DUROTAR_1_50_ORC_TROLL" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_DUROTAR_ORC_TROLL" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1411, 44.6, 62.1),
             Race = { "Orc", "Troll" },
             Zone = 1411,
@@ -135,7 +135,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 50 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_1_9_MULGORE_1_50_TAUREN" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_MULGORE_TAUREN" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1412, 46.8, 29),
             Race = "Tauren",
             Zone = 1412,
@@ -143,7 +143,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 50 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_1_9_TIRISFAL_GLADES_1_50_SCOURGE" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_TIRISFAL_GLADES_SCOURGE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1420, 44.3, 58.3),
             Race = "Scourge",
             Zone = 1420,
@@ -277,7 +277,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 100 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_10_16_WESTFALL_50_100_HUMAN_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_WESTFALL_HUMAN_SKYBORNE_ALLIANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1436, 60.7, 45.8),
             Faction = "Alliance",
             Race = { "Human", "Skyborne" },
@@ -286,7 +286,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 100 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_10_16_LOCH_MODAN_50_100_DWARF_GNOME" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_LOCH_MODAN_DWARF_GNOME" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1432, 35.6, 34.1),
             Race = { "Dwarf", "Gnome" },
             Zone = 1432,
@@ -294,7 +294,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 100 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_11_19_DARKSHORE_50_100_NIGHTELF" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_DARKSHORE_NIGHTELF" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 39.9, 36.5),
             Race = "NightElf",
             Zone = 1439,
@@ -302,7 +302,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 100 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_8_19_THE_BARRENS_50_100_ORC_TROLL_TAUREN_SKYBORNE_HORDE" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_THE_BARRENS_ORC_TROLL_TAUREN_SKYBORNE_HORDE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1413, 53.2, 35.8),
             Faction = "Horde",
             Race = { "Orc", "Troll", "Tauren", "Skyborne" },
@@ -311,7 +311,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 100 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_10_16_SILVERPINE_FOREST_50_100_SCOURGE" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_SILVERPINE_FOREST_SCOURGE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1421, 45.3, 49.2),
             Race = "Scourge",
             Zone = 1421,
@@ -319,7 +319,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 125 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_19_20_DUSKWOOD_100_125_HUMAN_DWARF_GNOME_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_DUSKWOOD_HUMAN_DWARF_GNOME_SKYBORNE_ALLIANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1431, 64.1, 19),
             Faction = "Alliance",
             Race = { "Human", "Dwarf", "Gnome", "Skyborne" },
@@ -328,7 +328,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 125 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_19_22_ASHENVALE_100_125_NIGHTELF" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_ASHENVALE_NIGHTELF" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 40.8, 42.5),
             Race = "NightElf",
             Zone = 1440,
@@ -336,7 +336,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 125 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_19_22_ASHENVALE_100_125_NIGHTELF" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_ASHENVALE_NIGHTELF" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 22.3, 30.1),
             Faction = "Horde",
             Race = { "Orc", "Troll", "Tauren", "Skyborne" },
@@ -345,7 +345,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 125 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_21_23_HILLSBRAD_FOOTHILLS_100_125_SCOURGE" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_HILLSBRAD_FOOTHILLS_SCOURGE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1424, 56, 13.3),
             Race = "Scourge",
             Zone = 1424,
@@ -367,7 +367,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 150 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_21_27_HILLSBRAD_FOOTHILLS_125_150_HUMAN_DWARF_GNOME_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_HILLSBRAD_FOOTHILLS_HUMAN_DWARF_GNOME_SKYBORNE_ALLIANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1424, 52.5, 46),
             Faction = "Alliance",
             Race = { "Human", "Dwarf", "Gnome", "Skyborne" },
@@ -376,7 +376,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 150 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_19_29_ASHENVALE_125_150_NIGHTELF" },
+            Note = { "FOREVER_PROF_SKINNING_ASHENVALE_ELDER_BEASTS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 41, 64.3),
             Race = "NightElf",
             Zone = 1440,
@@ -384,7 +384,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 150 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_19_29_ASHENVALE_125_150_NIGHTELF" },
+            Note = { "FOREVER_PROF_SKINNING_ASHENVALE_ELDER_BEASTS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 41, 64.3),
             Faction = "Horde",
             Race = { "Orc", "Troll", "Tauren", "Skyborne" },
@@ -393,7 +393,7 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 150 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_21_27_HILLSBRAD_FOOTHILLS_125_150_HUMAN_DWARF_GNOME_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_HILLSBRAD_FOOTHILLS_HUMAN_DWARF_GNOME_SKYBORNE_ALLIANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1424, 61.9, 34.9),
             Race = "Scourge",
             Zone = 1424,
@@ -401,14 +401,14 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 175 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_21_33_ALTERAC_MOUNTAINS_150_175" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_ALTERAC_MOUNTAINS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1416, 40.2, 92.3),
             Zone = 1416,
             _index = 43,
         },
         {
             SkillGoal = { skillID = 393, rank = 200 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_30_39_STRANGLETHORN_VALE_175_200" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_STRANGLETHORN_VALE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1434, 29.6, 13.6),
             Zone = 1434,
             _index = 44,
@@ -429,28 +429,28 @@ APR.RouteQuestStepList["Forever-Profession-skinning"] = {
         },
         {
             SkillGoal = { skillID = 393, rank = 225 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_35_41_SWAMP_OF_SORROWS_200_225" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_SWAMP_OF_SORROWS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1435, 82.3, 22.8),
             Zone = 1435,
             _index = 47,
         },
         {
             SkillGoal = { skillID = 393, rank = 250 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_42_49_THE_HINTERLANDS_225_250" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_THE_HINTERLANDS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1425, 62, 51.1),
             Zone = 1425,
             _index = 48,
         },
         {
             SkillGoal = { skillID = 393, rank = 275 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_48_54_UN_GORO_CRATER_250_275" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_UN_GORO_CRATER" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1449, 66.2, 16.2),
             Zone = 1449,
             _index = 49,
         },
         {
             SkillGoal = { skillID = 393, rank = 300 },
-            Note = { "FOREVER_PROF_SKINNING_BEASTS_51_55_WESTERN_PLAGUELANDS_275_300" },
+            Note = { "FOREVER_PROF_SKINNING_BEASTS_WESTERN_PLAGUELANDS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1422, 64.6, 49),
             Zone = 1422,
             _index = 50,

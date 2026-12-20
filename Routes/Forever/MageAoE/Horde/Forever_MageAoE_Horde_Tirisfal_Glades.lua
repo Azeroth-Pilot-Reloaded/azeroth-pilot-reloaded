@@ -898,7 +898,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Horde-Starting-Zone-Scourge"] = {
         {
             PickUp = { 99144 },
             Fillers = { [427] = { 1 } },
-            Note = { "ESCORTS_NPC", "BEWARE_AGGRO_2_3_ENEMIES" },
+            Note = { "ESCORTS_NPC", "FOREVER_AVOID_PULLING_MULTIPLE_ENEMIES" },
             Coord = { x = 1587.7, y = 2439.7 },
             NoAutoAccept = true,
             Race = { "Orc", "Scourge" },

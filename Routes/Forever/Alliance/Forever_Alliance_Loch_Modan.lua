@@ -650,7 +650,7 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Human"] = {
         {
             BuyMerchant = { { itemID = 4470, quantity = 1 } },
             Fillers = { [418] = { 1 } },
-            Note = { "YOU_NEED_50_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = 596.4, y = -8831.7 },
             Class = "HUNTER",
             HasSpell = 2550,
@@ -664,7 +664,7 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Human"] = {
         {
             BuyMerchant = { { itemID = 4471, quantity = 1 } },
             Fillers = { [418] = { 1 } },
-            Note = { "YOU_NEED_50_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = 596.4, y = -8831.7 },
             Class = "HUNTER",
             HasSpell = 2550,
@@ -1863,7 +1863,7 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Dwarf-Gnome"] = {
         {
             Done = { 86667 },
             Fillers = { [418] = { 1 } },
-            Note = { "JAR_SNOW_EXPIRES_10_MINUTES_HAND" },
+            Note = { "FOREVER_JAR_OF_SNOW_EXPIRATION" },
             Coord = { x = -3146.73, y = -4837.02 },
             Zone = 1432,
             _index = 66,
@@ -2071,7 +2071,7 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             BuyMerchant = { { itemID = 4470, quantity = 1 } },
-            Note = { "YOU_NEED_50_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = -2952.46, y = -5381.87 },
             HasSpell = 2550,
             IsQuestUncompleted = 36,
@@ -2083,7 +2083,7 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             BuyMerchant = { { itemID = 4471, quantity = 1 } },
-            Note = { "YOU_NEED_50_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = -2952.46, y = -5381.87 },
             HasSpell = 2550,
             IsQuestUncompleted = 36,
@@ -2698,7 +2698,7 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Dwarf-Gnome"] = {
         },
         {
             Tram = true,
-            Note = { "CRAFT_WAITING", "FIRST_AID_80_NEEDED_QUEST_LEVEL_24" },
+            Note = { "CRAFT_WAITING", "FOREVER_FIRST_AID_QUEST_REQUIREMENT" },
             Coord = { x = -1330.28, y = -4840.43 },
             Range = 5,
             ZoneStepTrigger = { mapID = 1453, x = 522, y = -8352.101, Range = 15 },
@@ -3223,7 +3223,7 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Hunter"] = {
         },
         {
             Done = { 86667 },
-            Note = { "10_MINUTE_TIME_LIMIT", "JAR_SNOW_EXPIRES_10_MINUTES_HAND" },
+            Note = { "FOREVER_QUEST_COMPLETION_DEADLINE", "FOREVER_JAR_OF_SNOW_EXPIRATION" },
             Coord = { x = -3146.73, y = -4837.02 },
             Zone = 1432,
             _index = 50,
@@ -3326,7 +3326,7 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Hunter"] = {
         },
         {
             Qpart = { [257] = { 1 } },
-            Note = { "TIMED_QUEST_15_MINUTES_RETRY_FAILURE" },
+            Note = { "FOREVER_TIMED_QUEST_RETRY_AFTER_FAILURE" },
             Coord = { x = -4202.9, y = -5667.78 },
             Range = 30,
             RaidIcon = { { npcID = 1194, questID = 257, objectiveIndex = 1 } },
@@ -3342,7 +3342,7 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Hunter"] = {
         },
         {
             BuyMerchant = { { itemID = 4470, quantity = 1 } },
-            Note = { "YOU_NEED_50_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = -4269.26, y = -5653.23 },
             IsQuestUncompleted = 298,
             ItemCount = { count = 1, itemID = 4470, operator = "<" },
@@ -3353,7 +3353,7 @@ APR.RouteQuestStepList["Forever-Alliance-Loch-Modan-Hunter"] = {
         },
         {
             BuyMerchant = { { itemID = 4471, quantity = 1 } },
-            Note = { "YOU_NEED_50_COOKING" },
+            Note = { "FOREVER_COOKING_SKILL_REQUIRED" },
             Coord = { x = -4269.26, y = -5653.23 },
             IsQuestUncompleted = 298,
             ItemCount = { count = 1, itemID = 4471, operator = "<" },

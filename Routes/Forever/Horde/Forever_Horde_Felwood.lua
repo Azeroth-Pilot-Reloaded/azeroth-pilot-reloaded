@@ -1264,7 +1264,7 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         {
             Qpart = { [5203] = { 1 } },
             Fillers = { [5165] = { 1, 4, 3, 2 } },
-            Note = { "ESCORT_EQUIPS_ARMOR_3_FELGUARDS_SPAWN_FINAL", "LET_ARKO_NARIN_TANK_EXTINGUISH_BRAZIERS_ADVANCE", "ARKO_NARIN_LEAVES_CAVE_SPIRIT_TREY_LIGHTFORGE", "CAREFUL_SURROUNDING_MOBS_500_DAMAGE_SHOCK_SPELL" },
+            Note = { "FOREVER_ESCORT_FELGUARD_AMBUSH", "LET_ARKO_NARIN_TANK_EXTINGUISH_BRAZIERS_ADVANCE", "ARKO_NARIN_LEAVES_CAVE_SPIRIT_TREY_LIGHTFORGE", "FOREVER_NEARBY_ENEMY_SHOCK_DAMAGE" },
             Coord = { x = -396.13, y = 4871.28 },
             Range = 30,
             IsQuestOnQuest = 5203,
@@ -1729,7 +1729,7 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         {
             Qpart = { [5054] = { 1 } },
             Fillers = { [3783] = { 1 }, [4521] = { 1 } },
-            Note = { "DEAL_51_DAMAGE_PULL_ENEMY_NEARBY_GUARDS", "HARD_STEP_GROUP" },
+            Note = { "FOREVER_GUARD_ASSIST_DAMAGE_THRESHOLD", "HARD_STEP_GROUP" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1452, 63.4, 27.04),
             Range = 30,
             RaidIcon = { { npcID = 10806, questID = 5054, objectiveIndex = 1 } },
@@ -2117,7 +2117,7 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             Qpart = { [5055] = { 1 } },
-            Note = { "KILL_BRUMERAN_58_ELITE", "HARD_STEP_GROUP", "PATROLS_AROUND_AREA" },
+            Note = { "FOREVER_BRUMERAN_ELITE", "HARD_STEP_GROUP", "PATROLS_AROUND_AREA" },
             Coord = { x = -4200.37, y = 6356.0 },
             Range = 30,
             RaidIcon = { { npcID = 10807, questID = 5055, objectiveIndex = 1 } },
@@ -3105,7 +3105,7 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         },
         {
             BankWithdraw = { items = { 8529 } },
-            ExtraLineText = "WITHDRAW_NOGGENFOGGER_ELIXIR_BANK_TRY_LEAST_40",
+            ExtraLineText = "FOREVER_EASTERN_PLAGUELANDS_WITHDRAW_NOGGENFOGGER",
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 49.57, 69.07),
             Class = { "DRUID", "HUNTER", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR" },
             IsQuestCompleted = 2641,
@@ -3116,7 +3116,7 @@ APR.RouteQuestStepList["Forever-Horde-Felwood-Winterspring"] = {
         {
             BankWithdraw = { items = { 8529 } },
             Note = { "ALTERNATIVELY_LIGHT_FEATHERS_WORK_SLOW_FALL" },
-            ExtraLineText = "WITHDRAW_NOGGENFOGGER_ELIXIR_BANK_TRY_LEAST_40",
+            ExtraLineText = "FOREVER_EASTERN_PLAGUELANDS_WITHDRAW_NOGGENFOGGER",
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1454, 49.57, 69.07),
             Class = "MAGE",
             IsQuestUncompleted = 5095,

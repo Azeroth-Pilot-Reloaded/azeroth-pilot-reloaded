@@ -14,7 +14,7 @@ local forest = {
         Qpart = { [98251] = { 1, 2 } },
         Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1440, 40.06, 66.16),
         Range = 140,
-        Note = { "CARE_URSANGOUS_STRONG_LVL_25_PATROLS_AREA" },
+        Note = { "FOREVER_ASHENVALE_URSANGOUS_PATROL" },
         RaidIcon = {
             { npcID = 3817, questID = 98251, objectiveIndex = 1 },
             { npcID = 3809, questID = 98251, objectiveIndex = 2 },

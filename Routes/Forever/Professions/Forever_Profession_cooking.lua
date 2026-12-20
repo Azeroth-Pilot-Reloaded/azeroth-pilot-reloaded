@@ -29,7 +29,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             SkillGoal = { skillID = 185, rank = 50 },
-            Note = { "FOREVER_PROF_COOKING_CHARRED_WOLF_MEAT", "FOREVER_PROF_COOKING_CHARRED_WOLF_MEAT_1_50_HUMAN" },
+            Note = { "FOREVER_PROF_COOKING_CHARRED_WOLF_MEAT", "FOREVER_PROF_COOKING_CHARRED_WOLF_MEAT_TRAINING_HUMAN" },
             Race = "Human",
             _index = 3,
         },
@@ -46,7 +46,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             SkillGoal = { skillID = 185, rank = 50 },
-            Note = { "FOREVER_PROF_COOKING_ROASTED_BOAR_MEAT", "FOREVER_PROF_COOKING_ROASTED_BOAR_MEAT_1_50_DWARF_GNOME" },
+            Note = { "FOREVER_PROF_COOKING_ROASTED_BOAR_MEAT", "FOREVER_PROF_COOKING_ROASTED_BOAR_MEAT_TRAINING_DWARF_GNOME" },
             Race = { "Dwarf", "Gnome" },
             _index = 5,
         },
@@ -74,7 +74,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             SkillGoal = { skillID = 185, rank = 50 },
-            Note = { "FOREVER_PROF_COOKING_HERB_BAKED_EGG", "FOREVER_PROF_COOKING_HERB_BAKED_EGG_1_50_NIGHTELF" },
+            Note = { "FOREVER_PROF_COOKING_HERB_BAKED_EGG", "FOREVER_PROF_COOKING_HERB_BAKED_EGG_TRAINING_NIGHTELF" },
             Race = "NightElf",
             _index = 8,
         },
@@ -90,7 +90,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             SkillGoal = { skillID = 185, rank = 50 },
-            Note = { "FOREVER_PROF_COOKING_CHARRED_WOLF_MEAT", "FOREVER_PROF_COOKING_CHARRED_WOLF_MEAT_1_50_SKYBORNE" },
+            Note = { "FOREVER_PROF_COOKING_CHARRED_WOLF_MEAT", "FOREVER_PROF_COOKING_CHARRED_WOLF_MEAT_TRAINING_SKYBORNE" },
             Race = "Skyborne",
             _index = 10,
         },
@@ -107,7 +107,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             SkillGoal = { skillID = 185, rank = 50 },
-            Note = { "FOREVER_PROF_COOKING_ROASTED_BOAR_MEAT", "FOREVER_PROF_COOKING_ROASTED_BOAR_MEAT_1_50_DWARF_GNOME" },
+            Note = { "FOREVER_PROF_COOKING_ROASTED_BOAR_MEAT", "FOREVER_PROF_COOKING_ROASTED_BOAR_MEAT_TRAINING_DWARF_GNOME" },
             Race = { "Orc", "Troll" },
             _index = 12,
         },
@@ -124,7 +124,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             SkillGoal = { skillID = 185, rank = 50 },
-            Note = { "FOREVER_PROF_COOKING_CHARRED_WOLF_MEAT", "FOREVER_PROF_COOKING_CHARRED_WOLF_MEAT_1_50_HUMAN" },
+            Note = { "FOREVER_PROF_COOKING_CHARRED_WOLF_MEAT", "FOREVER_PROF_COOKING_CHARRED_WOLF_MEAT_TRAINING_HUMAN" },
             Race = "Tauren",
             _index = 14,
         },
@@ -141,7 +141,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             SkillGoal = { skillID = 185, rank = 50 },
-            Note = { "FOREVER_PROF_COOKING_CHARRED_WOLF_MEAT", "FOREVER_PROF_COOKING_CHARRED_WOLF_MEAT_1_50_HUMAN" },
+            Note = { "FOREVER_PROF_COOKING_CHARRED_WOLF_MEAT", "FOREVER_PROF_COOKING_CHARRED_WOLF_MEAT_TRAINING_HUMAN" },
             Race = "Scourge",
             _index = 16,
         },
@@ -213,7 +213,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             LearnSkill = { spellID = 2541 },
-            Note = { "FOREVER_PROF_COOKING_COYOTE_STEAK_50_90_HUMAN_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_COOKING_COYOTE_STEAK_TRAINING_HUMAN_SKYBORNE_ALLIANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 78.18, 53.11),
             RaidIcon = 5482,
             Faction = "Alliance",
@@ -246,7 +246,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             SkillGoal = { skillID = 185, rank = 90 },
-            Note = { "FOREVER_PROF_COOKING_COYOTE_STEAK", "FOREVER_PROF_COOKING_COYOTE_STEAK_50_90_HUMAN_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_COOKING_COYOTE_STEAK", "FOREVER_PROF_COOKING_COYOTE_STEAK_TRAINING_HUMAN_SKYBORNE_ALLIANCE" },
             Faction = "Alliance",
             Race = { "Human", "Skyborne" },
             _index = 26,
@@ -264,7 +264,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             LearnSkill = { spellID = 2544 },
-            Note = { "FOREVER_PROF_COOKING_CRAB_CAKE_90_130_HUMAN_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_COOKING_CRAB_CAKE_TRAINING_HUMAN_SKYBORNE_ALLIANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 78.18, 53.11),
             RaidIcon = 5482,
             Faction = "Alliance",
@@ -275,7 +275,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             SkillGoal = { skillID = 185, rank = 130 },
-            Note = { "FOREVER_PROF_COOKING_CRAB_CAKE", "FOREVER_PROF_COOKING_CRAB_CAKE_90_130_HUMAN_SKYBORNE_ALLIANCE" },
+            Note = { "FOREVER_PROF_COOKING_CRAB_CAKE", "FOREVER_PROF_COOKING_CRAB_CAKE_TRAINING_HUMAN_SKYBORNE_ALLIANCE" },
             Faction = "Alliance",
             Race = { "Human", "Skyborne" },
             _index = 29,
@@ -316,7 +316,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             UseItem = { itemID = 6892 },
-            Note = { "FOREVER_PROF_COOKING_SMOKED_BEAR_MEAT_50_80_DWARF_GNOME" },
+            Note = { "FOREVER_PROF_COOKING_SMOKED_BEAR_MEAT_TRAINING_DWARF_GNOME" },
             DontHaveSpell = 8607,
             Race = { "Dwarf", "Gnome" },
             Skill = { skillID = 185, operator = "<", rank = 80 },
@@ -324,14 +324,14 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             LearnSkill = { spellID = 8607 },
-            Note = { "FOREVER_PROF_COOKING_SMOKED_BEAR_MEAT_50_80_DWARF_GNOME" },
+            Note = { "FOREVER_PROF_COOKING_SMOKED_BEAR_MEAT_TRAINING_DWARF_GNOME" },
             Race = { "Dwarf", "Gnome" },
             Skill = { skillID = 185, operator = "<", rank = 80 },
             _index = 34,
         },
         {
             SkillGoal = { skillID = 185, rank = 80 },
-            Note = { "FOREVER_PROF_COOKING_SMOKED_BEAR_MEAT", "FOREVER_PROF_COOKING_SMOKED_BEAR_MEAT_50_80_DWARF_GNOME" },
+            Note = { "FOREVER_PROF_COOKING_SMOKED_BEAR_MEAT", "FOREVER_PROF_COOKING_SMOKED_BEAR_MEAT_TRAINING_DWARF_GNOME" },
             Race = { "Dwarf", "Gnome" },
             _index = 35,
         },
@@ -348,7 +348,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             LearnSkill = { spellID = 2546 },
-            Note = { "FOREVER_PROF_COOKING_DRY_PORK_RIBS_80_130_DWARF_GNOME" },
+            Note = { "FOREVER_PROF_COOKING_DRY_PORK_RIBS_TRAINING_DWARF_GNOME" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1455, 60.07, 36.44),
             RaidIcon = 5159,
             Faction = "Alliance",
@@ -359,7 +359,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             SkillGoal = { skillID = 185, rank = 130 },
-            Note = { "FOREVER_PROF_COOKING_DRY_PORK_RIBS", "FOREVER_PROF_COOKING_DRY_PORK_RIBS_80_130_DWARF_GNOME" },
+            Note = { "FOREVER_PROF_COOKING_DRY_PORK_RIBS", "FOREVER_PROF_COOKING_DRY_PORK_RIBS_TRAINING_DWARF_GNOME" },
             Race = { "Dwarf", "Gnome" },
             _index = 38,
         },
@@ -376,7 +376,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             LearnSkill = { spellID = 6499 },
-            Note = { "FOREVER_PROF_COOKING_BOILED_CLAMS_50_90_NIGHTELF" },
+            Note = { "FOREVER_PROF_COOKING_BOILED_CLAMS_TRAINING_NIGHTELF" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1457, 49.03, 21.23),
             RaidIcon = 4210,
             Faction = "Alliance",
@@ -409,7 +409,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             SkillGoal = { skillID = 185, rank = 90 },
-            Note = { "FOREVER_PROF_COOKING_BOILED_CLAMS", "FOREVER_PROF_COOKING_BOILED_CLAMS_50_90_NIGHTELF" },
+            Note = { "FOREVER_PROF_COOKING_BOILED_CLAMS", "FOREVER_PROF_COOKING_BOILED_CLAMS_TRAINING_NIGHTELF" },
             Race = "NightElf",
             _index = 43,
         },
@@ -426,7 +426,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             LearnSkill = { spellID = 2544 },
-            Note = { "FOREVER_PROF_COOKING_CRAB_CAKE_90_130_NIGHTELF" },
+            Note = { "FOREVER_PROF_COOKING_CRAB_CAKE_TRAINING_NIGHTELF" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1457, 49.03, 21.23),
             RaidIcon = 4210,
             Faction = "Alliance",
@@ -437,7 +437,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             SkillGoal = { skillID = 185, rank = 130 },
-            Note = { "FOREVER_PROF_COOKING_CRAB_CAKE", "FOREVER_PROF_COOKING_CRAB_CAKE_90_130_NIGHTELF" },
+            Note = { "FOREVER_PROF_COOKING_CRAB_CAKE", "FOREVER_PROF_COOKING_CRAB_CAKE_TRAINING_NIGHTELF" },
             Race = "NightElf",
             _index = 46,
         },
@@ -474,7 +474,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             UseItem = { itemID = 5486 },
-            Note = { "FOREVER_PROF_COOKING_STRIDER_STEW_50_100_HORDE" },
+            Note = { "FOREVER_PROF_COOKING_STRIDER_STEW_TRAINING_HORDE" },
             DontHaveSpell = 6416,
             Faction = "Horde",
             Skill = { skillID = 185, operator = "<", rank = 100 },
@@ -482,14 +482,14 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             LearnSkill = { spellID = 6416 },
-            Note = { "FOREVER_PROF_COOKING_STRIDER_STEW_50_100_HORDE" },
+            Note = { "FOREVER_PROF_COOKING_STRIDER_STEW_TRAINING_HORDE" },
             Faction = "Horde",
             Skill = { skillID = 185, operator = "<", rank = 100 },
             _index = 51,
         },
         {
             SkillGoal = { skillID = 185, rank = 100 },
-            Note = { "FOREVER_PROF_COOKING_STRIDER_STEW", "FOREVER_PROF_COOKING_STRIDER_STEW_50_100_HORDE" },
+            Note = { "FOREVER_PROF_COOKING_STRIDER_STEW", "FOREVER_PROF_COOKING_STRIDER_STEW_TRAINING_HORDE" },
             Faction = "Horde",
             _index = 52,
         },
@@ -537,7 +537,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             UseItem = { itemID = 5488 },
-            Note = { "FOREVER_PROF_COOKING_CRISPY_LIZARD_TAIL_100_130_HORDE" },
+            Note = { "FOREVER_PROF_COOKING_CRISPY_LIZARD_TAIL_TRAINING_HORDE" },
             DontHaveSpell = 6418,
             Faction = "Horde",
             Skill = { skillID = 185, operator = "<", rank = 130 },
@@ -545,14 +545,14 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             LearnSkill = { spellID = 6418 },
-            Note = { "FOREVER_PROF_COOKING_CRISPY_LIZARD_TAIL_100_130_HORDE" },
+            Note = { "FOREVER_PROF_COOKING_CRISPY_LIZARD_TAIL_TRAINING_HORDE" },
             Faction = "Horde",
             Skill = { skillID = 185, operator = "<", rank = 130 },
             _index = 58,
         },
         {
             SkillGoal = { skillID = 185, rank = 130 },
-            Note = { "FOREVER_PROF_COOKING_CRISPY_LIZARD_TAIL", "FOREVER_PROF_COOKING_CRISPY_LIZARD_TAIL_100_130_HORDE" },
+            Note = { "FOREVER_PROF_COOKING_CRISPY_LIZARD_TAIL", "FOREVER_PROF_COOKING_CRISPY_LIZARD_TAIL_TRAINING_HORDE" },
             Faction = "Horde",
             _index = 59,
         },
@@ -662,7 +662,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             UseItem = { itemID = 3682 },
-            Note = { "FOREVER_PROF_COOKING_CURIOUSLY_TASTY_OMELET_130_175_ALLIANCE" },
+            Note = { "FOREVER_PROF_COOKING_CURIOUSLY_TASTY_OMELET_TRAINING_ALLIANCE" },
             DontHaveSpell = 3376,
             Faction = "Alliance",
             Skill = { skillID = 185, operator = "<", rank = 175 },
@@ -670,14 +670,14 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             LearnSkill = { spellID = 3376 },
-            Note = { "FOREVER_PROF_COOKING_CURIOUSLY_TASTY_OMELET_130_175_ALLIANCE" },
+            Note = { "FOREVER_PROF_COOKING_CURIOUSLY_TASTY_OMELET_TRAINING_ALLIANCE" },
             Faction = "Alliance",
             Skill = { skillID = 185, operator = "<", rank = 175 },
             _index = 72,
         },
         {
             SkillGoal = { skillID = 185, rank = 175 },
-            Note = { "FOREVER_PROF_COOKING_CURIOUSLY_TASTY_OMELET", "FOREVER_PROF_COOKING_CURIOUSLY_TASTY_OMELET_130_175_ALLIANCE" },
+            Note = { "FOREVER_PROF_COOKING_CURIOUSLY_TASTY_OMELET", "FOREVER_PROF_COOKING_CURIOUSLY_TASTY_OMELET_TRAINING_ALLIANCE" },
             Faction = "Alliance",
             _index = 73,
         },
@@ -704,7 +704,7 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             UseItem = { itemID = 3735 },
-            Note = { "FOREVER_PROF_COOKING_HOT_LION_CHOPS_130_175_HORDE" },
+            Note = { "FOREVER_PROF_COOKING_HOT_LION_CHOPS_TRAINING_HORDE" },
             DontHaveSpell = 3398,
             Faction = "Horde",
             Skill = { skillID = 185, operator = "<", rank = 175 },
@@ -712,14 +712,14 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             LearnSkill = { spellID = 3398 },
-            Note = { "FOREVER_PROF_COOKING_HOT_LION_CHOPS_130_175_HORDE" },
+            Note = { "FOREVER_PROF_COOKING_HOT_LION_CHOPS_TRAINING_HORDE" },
             Faction = "Horde",
             Skill = { skillID = 185, operator = "<", rank = 175 },
             _index = 77,
         },
         {
             SkillGoal = { skillID = 185, rank = 175 },
-            Note = { "FOREVER_PROF_COOKING_HOT_LION_CHOPS", "FOREVER_PROF_COOKING_HOT_LION_CHOPS_130_175_HORDE" },
+            Note = { "FOREVER_PROF_COOKING_HOT_LION_CHOPS", "FOREVER_PROF_COOKING_HOT_LION_CHOPS_TRAINING_HORDE" },
             Faction = "Horde",
             _index = 78,
         },
@@ -787,20 +787,20 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             UseItem = { itemID = 12228 },
-            Note = { "FOREVER_PROF_COOKING_ROAST_RAPTOR_175_225" },
+            Note = { "FOREVER_PROF_COOKING_ROAST_RAPTOR_TRAINING" },
             DontHaveSpell = 15855,
             Skill = { skillID = 185, operator = "<", rank = 225 },
             _index = 85,
         },
         {
             LearnSkill = { spellID = 15855 },
-            Note = { "FOREVER_PROF_COOKING_ROAST_RAPTOR_175_225" },
+            Note = { "FOREVER_PROF_COOKING_ROAST_RAPTOR_TRAINING" },
             Skill = { skillID = 185, operator = "<", rank = 225 },
             _index = 86,
         },
         {
             SkillGoal = { skillID = 185, rank = 225 },
-            Note = { "FOREVER_PROF_COOKING_ROAST_RAPTOR", "FOREVER_PROF_COOKING_ROAST_RAPTOR_175_225" },
+            Note = { "FOREVER_PROF_COOKING_ROAST_RAPTOR", "FOREVER_PROF_COOKING_ROAST_RAPTOR_TRAINING" },
             _index = 87,
         },
         {
@@ -993,20 +993,20 @@ APR.RouteQuestStepList["Forever-Profession-cooking"] = {
         },
         {
             UseItem = { itemID = 16110 },
-            Note = { "FOREVER_PROF_COOKING_MONSTER_OMELET_225_300" },
+            Note = { "FOREVER_PROF_COOKING_MONSTER_OMELET_TRAINING" },
             DontHaveSpell = 15933,
             Skill = { skillID = 185, operator = "<", rank = 300 },
             _index = 108,
         },
         {
             LearnSkill = { spellID = 15933 },
-            Note = { "FOREVER_PROF_COOKING_MONSTER_OMELET_225_300" },
+            Note = { "FOREVER_PROF_COOKING_MONSTER_OMELET_TRAINING" },
             Skill = { skillID = 185, operator = "<", rank = 300 },
             _index = 109,
         },
         {
             SkillGoal = { skillID = 185, rank = 300 },
-            Note = { "FOREVER_PROF_COOKING_MONSTER_OMELET", "FOREVER_PROF_COOKING_MONSTER_OMELET_225_300" },
+            Note = { "FOREVER_PROF_COOKING_MONSTER_OMELET", "FOREVER_PROF_COOKING_MONSTER_OMELET_TRAINING" },
             _index = 110,
         },
         {

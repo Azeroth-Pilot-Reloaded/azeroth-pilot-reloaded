@@ -1997,9 +1997,9 @@ APR.RouteQuestStepList["2248-TWW-The-Machines-March-to-War-storyline"] = {
         {
             Qpart = { [79028] = { 4 } },
             ExtraLineText = "OPEN_PIPES",
-            ExtraLineText2 = "STEP_1_TOP_AND_MIDDLE",
-            ExtraLineText3 = "STEP_3_TOP",
-            ExtraLineText4 = "STEP_2_BOTTOM",
+            ExtraLineText2 = "TWW_PUZZLE_TOP_AND_MIDDLE",
+            ExtraLineText3 = "TWW_PUZZLE_TOP",
+            ExtraLineText4 = "TWW_PUZZLE_BOTTOM",
             Coord = { x = -3375.4, y = 2052 },
             Range = 30,
             Zone = 2214,
@@ -2765,7 +2765,7 @@ APR.RouteQuestStepList["2248-TWW-Lingering-Shadow-Storyline"] = {
         },
         {
             QpartPart = { [82701] = { 2 } },
-            ExtraLineText = "UNDER_4_POST_BUILDING",
+            ExtraLineText = "TWW_UNDER_PILLARED_BUILDING",
             TrigText = "3/4",
             Coord = { x = -3928.7, y = 39 },
             Range = 5,

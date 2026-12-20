@@ -285,7 +285,7 @@ APR.RouteQuestStepList["Forever-Horde-Dustwallow-Marsh"] = {
         },
         {
             Qpart = { [1270] = { 1 } },
-            Note = { "CAREFUL_BLOODFEN_SCREECHERS_CALL_HELP_33_HEALTH" },
+            Note = { "FOREVER_BLOODFEN_SCREECHERS_CALL_HELP" },
             NoArrow = true,
             IsQuestOnQuest = 1270,
             _index = 23,

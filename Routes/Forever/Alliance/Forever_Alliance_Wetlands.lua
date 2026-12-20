@@ -825,7 +825,7 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Alternative"] = {
         {
             Qpart = { [279] = { 2 } },
             Fillers = { [484] = { 1 }, [470] = { 1 } },
-            Note = { "PATROLS_3_DIFFERENT_SPAWNPOINTS_AROUND_BLUEGILL_MARSH" },
+            Note = { "FOREVER_BLUEGILL_MARSH_PATROL" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1437, 16.2405, 40.8765),
             Range = 30,
             RaidIcon = { { npcID = 1259, questID = 279, objectiveIndex = 2 } },
@@ -1471,7 +1471,7 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Alternative"] = {
         },
         {
             Tram = true,
-            Note = { "CRAFT_WAITING", "FIRST_AID_80_NEEDED_QUEST_LEVEL_24" },
+            Note = { "CRAFT_WAITING", "FOREVER_FIRST_AID_QUEST_REQUIREMENT" },
             Coord = { x = -1330.28, y = -4840.43 },
             Range = 5,
             ZoneStepTrigger = { x = 522, y = -8352.101, Range = 15, mapID = 1453 },
@@ -2549,7 +2549,7 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
         {
             Qpart = { [296] = { 1 } },
             Fillers = { [299] = { 1, 2, 3, 4 } },
-            Note = { "THRASH_HIT_3_TIMES" },
+            Note = { "FOREVER_THRASH_MULTIPLE_HITS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1437, 31.41, 49.518),
             Range = 30,
             RaidIcon = { { npcID = 1353, questID = 296, objectiveIndex = 1 } },
@@ -2673,7 +2673,7 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
         {
             Qpart = { [290] = { 1 } },
             Fillers = { [471] = { 1 } },
-            Note = { "RUN_UP_RUDDER_SHIP", "WARD_EYE_REFLECTS_SINGLE_TARGET_SPELLS_6" },
+            Note = { "RUN_UP_RUDDER_SHIP", "FOREVER_WARD_OF_THE_EYE_REFLECTION" },
             Coord = { x = -1039.34, y = -2791.65 },
             Range = 30,
             RaidIcon = { { npcID = 1160, questID = 290, objectiveIndex = 1 } },
@@ -3464,7 +3464,7 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
             _index = 185,
         },
         {
-            Note = { "CAREFUL_ENTERING_SOUTHSHORE_EVERY_NOW_LEVEL_37", "MANAGE_KILL_ONE_ABLE_LOOT_ITEM_STARTS", "COLLECT_QUEST_NO_SEPARATE_FARMING_TRIP_NEEDED" },
+            Note = { "FOREVER_SOUTHSHORE_ENTRANCE_PATROL", "MANAGE_KILL_ONE_ABLE_LOOT_ITEM_STARTS", "COLLECT_QUEST_NO_SEPARATE_FARMING_TRIP_NEEDED" },
             IsQuestUncompleted = 647,
             _index = 186,
         },
@@ -3524,7 +3524,7 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
         },
         {
             UseHS = 292,
-            Note = { "LOOT_TURTLE_MEAT_NEED_10_QUEST_LATER" },
+            Note = { "FOREVER_KEEP_TURTLE_MEAT" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1424, 65.43, 39.35),
             UseHSIfAvailable = true,
             Class = "HUNTER",
@@ -3532,7 +3532,7 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hillsbrad-Foothills"] = {
             _index = 194,
         },
         {
-            Note = { "LOOT_TURTLE_MEAT_NEED_10_QUEST_LATER" },
+            Note = { "FOREVER_KEEP_TURTLE_MEAT" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1424, 65.43, 39.35),
             Class = { "DRUID", "MAGE", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR" },
             IsQuestUncompleted = 292,
@@ -3964,7 +3964,7 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hunter"] = {
         },
         {
             Qpart = { [296] = { 1 } },
-            Note = { "USUALLY_HILL_ABOVE_MAIN_EXCAVATION_SITE_SOMETIMES", "THRASH_HIT_3_TIMES", "LEVEL_29_TARGET_KITED_USING_PREVIOUS_QUEST" },
+            Note = { "USUALLY_HILL_ABOVE_MAIN_EXCAVATION_SITE_SOMETIMES", "FOREVER_THRASH_MULTIPLE_HITS", "FOREVER_KITE_PREVIOUS_QUEST_SPOT" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1437, 31.41, 49.518),
             Range = 30,
             RaidIcon = { { npcID = 1353, questID = 296, objectiveIndex = 1 } },
@@ -4107,7 +4107,7 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hunter"] = {
         },
         {
             Waypoint = 968,
-            Note = { "MIND_SINGLE_LEVEL_20_DRAGONMAW_GRUNT_STANDS" },
+            Note = { "FOREVER_DRAGONMAW_GRUNT_GUARD" },
             Coord = { x = -2374.9, y = -4011.6 },
             Range = 15,
             Race = "NightElf",
@@ -4116,7 +4116,7 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hunter"] = {
         },
         {
             Waypoint = 968,
-            Note = { "MIND_SINGLE_LEVEL_20_DRAGONMAW_GRUNT_STANDS" },
+            Note = { "FOREVER_DRAGONMAW_GRUNT_GUARD" },
             Coord = { x = -2462.6, y = -4119.4 },
             Range = 5,
             Race = "NightElf",
@@ -4134,7 +4134,7 @@ APR.RouteQuestStepList["Forever-Alliance-Wetlands-Hunter"] = {
         },
         {
             Waypoint = 968,
-            Note = { "MIND_LVL_19_20_DRAGONMAW_SCOUTS_PATROLLING", "ENTER_THIRD_TUNNEL" },
+            Note = { "FOREVER_DRAGONMAW_SCOUT_PATROLS", "ENTER_THIRD_TUNNEL" },
             Coord = { x = -2480.4, y = -4423.4 },
             Range = 5,
             Race = "NightElf",

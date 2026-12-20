@@ -207,7 +207,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Deadmines"] = {
             Note = {
                 "REQUIRED_LATER_POISONS_QUEST",
                 "STAND_WAYPOINT_LOCATION_POSITION_CAMERA_CURSOR_CLICK",
-                "PRACTICE_LOCKPICKING_GROUND_LOCKBOXES_SKILL_80",
+                "FOREVER_LOCKBOXES_PRACTICE_LOCKPICKING",
             },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1433, 51.846, 45.116),
             Range = 5,
@@ -1059,7 +1059,7 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Deadmines"] = {
         {
             Qpart = { [2359] = { 1 } },
             Note = {
-                "TRAVEL_UP_2ND_TOP_FLOOR_TOWER_WHILST",
+                "FOREVER_TOWER_UPPER_FLOOR",
                 "UNSTEALTH_BEFORE_OPENING_CHEST",
                 "NOTE_STEALTH_TEMPORARILY_STOP_WORKING_LOOTING_KLAVEN",
                 "PREPARED_RUN_NOT_KILL_DEFIAS_TOWER_SENTRIES",

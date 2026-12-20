@@ -315,7 +315,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
             Qpart = { [92474] = { 1 } },
             Note = { "JUMP_USE_WALK_AIR", "JUMP_PRESS_BUTTON_REPEATEDLY_GROUND" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 42.06, 23.48),
-            SpellButton = { ["92474-1"] = "Walk on Air" },
+            SpellButton = { ["92474-1"] = 1259416 },
             Race = "Skyborne",
             Zone = 2521,
             _index = 33,
@@ -420,7 +420,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         {
             Qpart = { [92597] = { 1 } },
             Fillers = { [93552] = { 1 }, [92465] = { 1, 2 } },
-            Note = { "CAST_NEAR_BLUE_RIFT_15_MINUTE_REGENERATION", "FOUND_THROUGHOUT_ZONE_USE_READ_LEY_LINE" },
+            Note = { "FOREVER_BLUE_RIFT_REGENERATION", "FOUND_THROUGHOUT_ZONE_USE_READ_LEY_LINE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 47.105, 19.615),
             Range = 30,
             SpellButton = { ["92597-1"] = 1259705 },
@@ -442,7 +442,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             Qpart = { [93552] = { 1 } },
-            Note = { "EXPECT_BREAK_10_STONES_NEED_UP_15", "AREA_ABNORMALLY_CROWDED_CAMP_ONE_SPAWN_POINT" },
+            Note = { "FOREVER_BREAK_STONES_ESTIMATE", "AREA_ABNORMALLY_CROWDED_CAMP_ONE_SPAWN_POINT" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 47.395, 21.15),
             Range = 30,
             PreviewImages = { "routeHelper\\93552.jpg" },
@@ -655,18 +655,18 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             UseSpell = { questID = 92473, spellID = 2383 },
-            Note = { "OPTIONAL_GATHER_HERBS_HERBALISM_20_LATER_QUEST" },
+            Note = { "FOREVER_OPTIONAL_HERBALISM_TRAINING" },
             HasSpell = 2366,
             _index = 74,
         },
         {
             UseSpell = { questID = 92473, spellID = 2580 },
-            Note = { "OPTIONAL_MINE_ORE_MINING_20_LATER_QUEST" },
+            Note = { "FOREVER_OPTIONAL_MINING_TRAINING" },
             HasSpell = 2656,
             _index = 75,
         },
         {
-            Note = { "OPTIONAL_SKIN_ENEMIES_SKINNING_20_LATER_QUEST" },
+            Note = { "FOREVER_OPTIONAL_SKINNING_TRAINING" },
             HasSpell = 8613,
             IsQuestUncompleted = 92470,
             _index = 76,
@@ -1026,7 +1026,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
             _index = 120,
         },
         {
-            Note = { "MOST_BUFF_FOOD_GRANTS_5_INCREASED_EXPERIENCE" },
+            Note = { "FOREVER_FOOD_EXPERIENCE_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.86, 43.85),
             SpellButton = { ["92517"] = "Cooking\\n/run local count=C_Item.GetItemCount(6889);if count and count > 0 then C_TradeSkillUI.CraftRecipe(8604,count) end" },
             HasSpell = 2550,
@@ -1048,7 +1048,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
             _index = 122,
         },
         {
-            Note = { "MOST_BUFF_FOOD_GRANTS_5_INCREASED_EXPERIENCE" },
+            Note = { "FOREVER_FOOD_EXPERIENCE_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.86, 43.85),
             SpellButton = { ["92553"] = "Cooking\\n/run C_TradeSkillUI.CraftRecipe(8604,1)" },
             AllOf = { { Not = { IsQuestReadyForTurnIn = 92553, IsQuestUncompleted = 92553 } }, { ItemCount = { itemID = 6889, count = 1, operator = ">=" } } },
@@ -1073,7 +1073,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
             _index = 124,
         },
         {
-            Note = { "KEEP_LEAST_3_SMALL_EGGS_LATER_QUEST", "MOST_BUFF_FOOD_GRANTS_5_INCREASED_EXPERIENCE" },
+            Note = { "FOREVER_KEEP_SMALL_EGGS", "FOREVER_FOOD_EXPERIENCE_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.86, 43.85),
             SpellButton = { ["92553"] = "Cooking\\n/run local count=C_Item.GetItemCount(6889);if count and count > 3 then C_TradeSkillUI.CraftRecipe(8604, min(5, count - 3)) end" },
             AllOf = { { Not = { IsQuestReadyForTurnIn = 92553, IsQuestUncompleted = 92553 } } },
@@ -1260,7 +1260,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
             _index = 143,
         },
         {
-            Note = { "MOST_BUFF_FOOD_GRANTS_5_INCREASED_EXPERIENCE" },
+            Note = { "FOREVER_FOOD_EXPERIENCE_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.86, 43.85),
             SpellButton = { ["94413"] = "Cooking\\n/run local count=C_Item.GetItemCount(6889);if count and count > 0 then C_TradeSkillUI.CraftRecipe(8604,count) end" },
             HasSpell = 2550,
@@ -1284,7 +1284,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
             _index = 145,
         },
         {
-            Note = { "MOST_BUFF_FOOD_GRANTS_5_INCREASED_EXPERIENCE" },
+            Note = { "FOREVER_FOOD_EXPERIENCE_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.86, 43.85),
             SpellButton = { ["92553"] = "Cooking\\n/run C_TradeSkillUI.CraftRecipe(8604,1)" },
             AllOf = { { Not = { IsQuestReadyForTurnIn = 94413 } }, { ItemCount = { itemID = 6889, count = 1, operator = ">=" } } },
@@ -1309,7 +1309,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
             _index = 147,
         },
         {
-            Note = { "KEEP_LEAST_3_SMALL_EGGS_LATER_QUEST", "MOST_BUFF_FOOD_GRANTS_5_INCREASED_EXPERIENCE" },
+            Note = { "FOREVER_KEEP_SMALL_EGGS", "FOREVER_FOOD_EXPERIENCE_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.86, 43.85),
             SpellButton = { ["92553"] = "Cooking\\n/run local count=C_Item.GetItemCount(6889);if count and count > 3 then C_TradeSkillUI.CraftRecipe(8604, min(5, count - 3)) end" },
             AllOf = { { Not = { IsQuestReadyForTurnIn = 94413 } } },
@@ -1573,7 +1573,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         {
             Qpart = { [93318] = { 1 } },
             Fillers = { [92553] = { 2, 1 }, [92515] = { 1 } },
-            Note = { "LEVEL_8_ELITE_MOUNTAIN", "HARD_STEP_GROUP" },
+            Note = { "FOREVER_MOUNTAIN_ELITE", "HARD_STEP_GROUP" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 42.9145, 51.854),
             Range = 30,
             RaidIcon = { { npcID = 254589, questID = 93318, objectiveIndex = 1 } },
@@ -1659,7 +1659,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
             _index = 186,
         },
         {
-            Note = { "MOST_BUFF_FOOD_GRANTS_5_INCREASED_EXPERIENCE" },
+            Note = { "FOREVER_FOOD_EXPERIENCE_BONUS" },
             Fillers = { [92553] = { 2, 1 }, [92515] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.86, 43.85),
             SpellButton = { ["92516"] = "Cooking\\n/run local count=C_Item.GetItemCount(6889);if count and count > 0 then C_TradeSkillUI.CraftRecipe(8604,count) end" },
@@ -1683,7 +1683,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
             _index = 188,
         },
         {
-            Note = { "MOST_BUFF_FOOD_GRANTS_5_INCREASED_EXPERIENCE" },
+            Note = { "FOREVER_FOOD_EXPERIENCE_BONUS" },
             Fillers = { [92553] = { 2, 1 }, [92515] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.86, 43.85),
             SpellButton = { ["92553"] = "Cooking\\n/run C_TradeSkillUI.CraftRecipe(8604,1)" },
@@ -1710,7 +1710,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
             _index = 190,
         },
         {
-            Note = { "KEEP_LEAST_3_SMALL_EGGS_LATER_QUEST", "MOST_BUFF_FOOD_GRANTS_5_INCREASED_EXPERIENCE" },
+            Note = { "FOREVER_KEEP_SMALL_EGGS", "FOREVER_FOOD_EXPERIENCE_BONUS" },
             Fillers = { [92553] = { 2, 1 }, [92515] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.86, 43.85),
             SpellButton = { ["92553"] = "Cooking\\n/run local count=C_Item.GetItemCount(6889);if count and count > 3 then C_TradeSkillUI.CraftRecipe(8604, min(5, count - 3)) end" },
@@ -1997,7 +1997,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         {
             Qpart = { [92528] = { 1 } },
             Fillers = { [92553] = { 2, 1 }, [92515] = { 1 } },
-            Note = { "WAIT_FOR_NPC_END_RP", "SPOT_TORNADO_APPROACH_GAIN_40_INCREASED_MOVEMENT" },
+            Note = { "WAIT_FOR_NPC_END_RP", "FOREVER_TORNADO_MOVEMENT_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 47.52, 53.015),
             Range = 30,
             Zone = 2521,
@@ -2421,7 +2421,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
             _index = 268,
         },
         {
-            Note = { "MOST_BUFF_FOOD_GRANTS_5_INCREASED_EXPERIENCE" },
+            Note = { "FOREVER_FOOD_EXPERIENCE_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 43.86, 43.85),
             SpellButton = { ["92550"] = "Cooking\\n/run local count=C_Item.GetItemCount(6889);if count and count > 0 then C_TradeSkillUI.CraftRecipe(8604,count) end" },
             HasSpell = 2550,
@@ -2586,7 +2586,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             PickUp = { 93317 },
-            Note = { "SPOT_TORNADO_APPROACH_GAIN_40_INCREASED_MOVEMENT" },
+            Note = { "FOREVER_TORNADO_MOVEMENT_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 60.64, 72.664),
             GossipOptionIDs = { 96031, 98031 },
             RaidIcon = { { npcID = 257006, questID = 93317 } },
@@ -2594,7 +2594,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
             _index = 287,
         },
         {
-            Note = { "MOST_BUFF_FOOD_GRANTS_5_INCREASED_EXPERIENCE" },
+            Note = { "FOREVER_FOOD_EXPERIENCE_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 60.64, 72.664),
             SpellButton = { ["93948"] = "Cooking\\n/run local count=C_Item.GetItemCount(6889);if count and count > 0 then C_TradeSkillUI.CraftRecipe(8604,count) end" },
             AllOf = { { ItemCount = { count = 1, itemID = 6889, operator = ">=" } } },
@@ -3061,7 +3061,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             Done = { 92682, 92684, 92698, 92683 },
-            Note = { "SPOT_TORNADO_APPROACH_GAIN_40_INCREASED_MOVEMENT", "NPC_MOVES_BETWEEN_LOCATIONS_DURING_ROLEPLAY", "LOOK_NPC_DISTANCE_FOLLOW_DIALOGUE_ARROW_MARKS" },
+            Note = { "FOREVER_TORNADO_MOVEMENT_BONUS", "NPC_MOVES_BETWEEN_LOCATIONS_DURING_ROLEPLAY", "LOOK_NPC_DISTANCE_FOLLOW_DIALOGUE_ARROW_MARKS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 47.1105, 80.215),
             Range = 30,
             RaidIcon = { { npcID = 252800 } },
@@ -3070,7 +3070,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             PickUp = { 92685 },
-            Note = { "SPOT_TORNADO_APPROACH_GAIN_40_INCREASED_MOVEMENT", "NPC_MOVES_BETWEEN_LOCATIONS_DURING_ROLEPLAY", "LOOK_NPC_DISTANCE_FOLLOW_DIALOGUE_ARROW_MARKS" },
+            Note = { "FOREVER_TORNADO_MOVEMENT_BONUS", "NPC_MOVES_BETWEEN_LOCATIONS_DURING_ROLEPLAY", "LOOK_NPC_DISTANCE_FOLLOW_DIALOGUE_ARROW_MARKS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 47.1105, 80.215),
             Range = 30,
             RaidIcon = { { npcID = 252800, questID = 92685 } },
@@ -3088,7 +3088,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         {
             Waypoint = 92685,
             Fillers = { [92685] = { 1 } },
-            Note = { "SPOT_TORNADO_APPROACH_GAIN_40_INCREASED_MOVEMENT" },
+            Note = { "FOREVER_TORNADO_MOVEMENT_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 44.81, 74.4),
             Range = 30,
             Zone = 2521,
@@ -3365,7 +3365,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         {
             Waypoint = 97968,
             Fillers = { [92840] = { 1 } },
-            Note = { "SPOT_TORNADO_APPROACH_GAIN_40_INCREASED_MOVEMENT" },
+            Note = { "FOREVER_TORNADO_MOVEMENT_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 46.52, 70.33),
             Range = 30,
             Button = { ["92840-1"] = 254584 },
@@ -3667,7 +3667,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         {
             Done = { 93320 },
             Fillers = { [92834] = { 1 } },
-            Note = { "SPOT_TORNADO_APPROACH_GAIN_40_INCREASED_MOVEMENT" },
+            Note = { "FOREVER_TORNADO_MOVEMENT_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 69.64, 67.07),
             RaidIcon = { { npcID = 252378, questID = 93320 } },
             Race = "Skyborne",
@@ -3677,7 +3677,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         {
             PickUp = { 92642, 92645 },
             Fillers = { [92834] = { 1 } },
-            Note = { "SPOT_TORNADO_APPROACH_GAIN_40_INCREASED_MOVEMENT" },
+            Note = { "FOREVER_TORNADO_MOVEMENT_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 69.64, 67.07),
             RaidIcon = { { npcID = 252378 } },
             Race = "Skyborne",
@@ -3912,7 +3912,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             PickUp = { 98512 },
-            Note = { "SPOT_TORNADO_APPROACH_GAIN_40_INCREASED_MOVEMENT" },
+            Note = { "FOREVER_TORNADO_MOVEMENT_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 56.81, 61.11),
             RaidIcon = { { npcID = 273017, questID = 98512 } },
             Zone = 2521,
@@ -3988,7 +3988,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             Waypoint = 93159,
-            Note = { "SPOT_TORNADO_APPROACH_GAIN_40_INCREASED_MOVEMENT" },
+            Note = { "FOREVER_TORNADO_MOVEMENT_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 55.89, 56.12),
             Range = 40,
             IsQuestUncompleted = 93159,
@@ -3997,7 +3997,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             Waypoint = 93159,
-            Note = { "SPOT_TORNADO_APPROACH_GAIN_40_INCREASED_MOVEMENT" },
+            Note = { "FOREVER_TORNADO_MOVEMENT_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 57.17, 55.26),
             Range = 40,
             IsQuestUncompleted = 93159,
@@ -4006,7 +4006,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             Waypoint = 93159,
-            Note = { "SPOT_TORNADO_APPROACH_GAIN_40_INCREASED_MOVEMENT" },
+            Note = { "FOREVER_TORNADO_MOVEMENT_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 57.86, 54.69),
             Range = 40,
             IsQuestUncompleted = 93159,
@@ -4015,7 +4015,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             Waypoint = 93159,
-            Note = { "SPOT_TORNADO_APPROACH_GAIN_40_INCREASED_MOVEMENT" },
+            Note = { "FOREVER_TORNADO_MOVEMENT_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 58.61, 52.77),
             Range = 30,
             IsQuestUncompleted = 93159,
@@ -4941,7 +4941,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             Qpart = { [93065] = { 1 } },
-            Note = { "SPOT_TORNADO_APPROACH_GAIN_40_INCREASED_MOVEMENT" },
+            Note = { "FOREVER_TORNADO_MOVEMENT_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 61.15, 70.91),
             RaidIcon = { { npcID = 253844, questID = 93065, objectiveIndex = 1 } },
             Race = "Skyborne",
@@ -4950,7 +4950,7 @@ APR.RouteQuestStepList["Forever-MageAoE-Alliance-Starting-Zone-Skyborne"] = {
         },
         {
             Done = { 93065 },
-            Note = { "SPOT_TORNADO_APPROACH_GAIN_40_INCREASED_MOVEMENT" },
+            Note = { "FOREVER_TORNADO_MOVEMENT_BONUS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2521, 61.15, 70.91),
             RaidIcon = { { npcID = 253844, questID = 93065 } },
             Race = "Skyborne",

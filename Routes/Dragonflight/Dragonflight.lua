@@ -6453,7 +6453,7 @@ APR.RouteQuestStepList["2118-DracthyrStart-Evo"] = {
         },
         {
             Qpart = { [65098] = { 2 } },
-            ExtraLineText = "HEAL_HIM_ABOVE_90_HP",
+            ExtraLineText = "DRAGONFLIGHT_HEAL_TARGET_NEARLY_TO_FULL",
             Coord = { x = -3272.3, y = 6814.4 },
             Range = 1,
             SpellButton = { ["65098-2"] = 361469 },

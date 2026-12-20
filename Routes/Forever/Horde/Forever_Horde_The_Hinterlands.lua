@@ -217,7 +217,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Hinterlands"] = {
             _index = 18,
         },
         {
-            Note = { "OPTIONAL_OBTAIN_10_LONG_ELEGANT_FEATHERS_AUCTION" },
+            Note = { "FOREVER_OPTIONAL_AUCTION_LONG_ELEGANT_FEATHERS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 64.2, 49.6),
             IsQuestUncompleted = 7842,
             OnlyInZones = { 1458 },
@@ -338,7 +338,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Hinterlands"] = {
         },
         {
             Qpart = { [7840] = { 1 } },
-            Note = { "CLICK_LARD_PICNIC_BASKET_KILL_LEAST_ONE", "STAY_ABOVE_20_HEALTH_EXECUTE" },
+            Note = { "CLICK_LARD_PICNIC_BASKET_KILL_LEAST_ONE", "FOREVER_AVOID_EXECUTE_THRESHOLD" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1425, 84.4, 41.3),
             Range = 30,
             RaidIcon = { { npcID = 14748, questID = 7840, objectiveIndex = 1 } },
@@ -587,7 +587,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Hinterlands"] = {
         },
         {
             Qpart = { [7844] = { 1, 2 } },
-            Note = { "STAY_ABOVE_20_HEALTH_EXECUTE", "NOT_GO_TOP_HIGH_LEVEL_ELITES" },
+            Note = { "FOREVER_AVOID_EXECUTE_THRESHOLD", "NOT_GO_TOP_HIGH_LEVEL_ELITES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1425, 45.6, 63.4),
             Range = 30,
             RaidIcon = { { npcID = 4466, questID = 7844, objectiveIndex = 1 }, { npcID = 4467, questID = 7844, objectiveIndex = 2 } },
@@ -769,7 +769,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Hinterlands"] = {
         },
         {
             Qpart = { [7843] = { 1 } },
-            Note = { "PLACE_ITEM_BESIDE_WELL", "CAREFUL_USING_ITEM_PVP_FLAG_5_MINUTES" },
+            Note = { "PLACE_ITEM_BESIDE_WELL", "FOREVER_ITEM_FLAGS_FOR_PVP" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1425, 14.36, 48.03),
             Button = { ["7843-1"] = 19036 },
             Hardcore = false,
@@ -826,7 +826,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Hinterlands"] = {
         },
         {
             Qpart = { [836] = { 1 } },
-            Note = { "PACK_3_LEVEL_46_MARAUDING_OWLBEASTS_SPAWN", "PACK_3_LEVEL_47_VILEBRANCH_AMBUSHERS_SPAWN" },
+            Note = { "FOREVER_MARAUDING_OWLBEAST_AMBUSH", "FOREVER_VILEBRANCH_AMBUSHERS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1425, 79.47, 61.21),
             Range = 10,
             IsQuestCompleted = 485,
@@ -912,7 +912,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Hinterlands"] = {
         },
         {
             Qpart = { [2934] = { 1 } },
-            Note = { "QUEST_ITEM_EXPIRES_30_MINUTES_RETURN_PROMPTLY" },
+            Note = { "FOREVER_QUEST_ITEM_RETURN_BEFORE_EXPIRY" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1425, 33.47, 69.385),
             Range = 30,
             RaidIcon = { { npcID = 2686, questID = 2934, objectiveIndex = 1 } },
@@ -961,7 +961,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Hinterlands"] = {
         },
         {
             Done = { 2934 },
-            Note = { "QUEST_ITEM_EXPIRES_30_MINUTES_RETURN_PROMPTLY" },
+            Note = { "FOREVER_QUEST_ITEM_RETURN_BEFORE_EXPIRY" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1424, 61.53, 19.16),
             RaidIcon = { { npcID = 2216, questID = 2934 } },
             IsQuestOnQuest = 2934,
@@ -1011,7 +1011,7 @@ APR.RouteQuestStepList["Forever-Horde-The-Hinterlands"] = {
             _index = 109,
         },
         {
-            Note = { "OPTIONAL_AUCTION_HOUSE_SUPPLIES_BOAR_VITALITY_5" },
+            Note = { "FOREVER_OPTIONAL_BOAR_VITALITY_SUPPLIES" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 64.2, 49.6),
             IsQuestUncompleted = 2581,
             SelfFound = false,

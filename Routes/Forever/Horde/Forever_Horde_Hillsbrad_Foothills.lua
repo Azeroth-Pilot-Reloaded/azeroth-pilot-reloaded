@@ -1693,7 +1693,7 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad"] = {
         },
         {
             Qpart = { [527] = { 3 } },
-            Note = { "1ST_2ND_FLOOR_HOUSE_OUTSIDE_GRAPEVINE_HUT" },
+            Note = { "FOREVER_SEARCH_HOUSE_AND_GRAPEVINE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1424, 33.17, 35.045),
             Range = 30,
             RaidIcon = { { npcID = 232, questID = 527, objectiveIndex = 3 } },
@@ -1705,7 +1705,7 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad"] = {
         {
             Qpart = { [527] = { 3 } },
             Fillers = { [527] = { 1, 2 } },
-            Note = { "1ST_2ND_FLOOR_HOUSE_OUTSIDE_GRAPEVINE_HUT" },
+            Note = { "FOREVER_SEARCH_HOUSE_AND_GRAPEVINE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1424, 33.17, 35.045),
             Range = 30,
             RaidIcon = { { npcID = 232, questID = 527, objectiveIndex = 3 } },
@@ -3797,7 +3797,7 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         {
             Qpart = { [539] = { 1, 2 } },
             Fillers = { [546] = { 1 } },
-            Note = { "FOREMAN_BONDS_LOCATED_CENTER_MINE_LOWEST_FLOOR", "30_LESS_HEALTH_FOREMAN_BONDS_INSTANTLY_SUMMONS" },
+            Note = { "FOREMAN_BONDS_LOCATED_CENTER_MINE_LOWEST_FLOOR", "FOREVER_FOREMAN_BONDS_REINFORCEMENTS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1424, 31.21, 56.01),
             Range = 30,
             RaidIcon = { { npcID = 2305 }, { npcID = 2269 } },
@@ -3898,7 +3898,7 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             Qpart = { [533] = { 1 } },
-            Note = { "SOUTHSHORE_STOUT_TRADE_HENCHMAN_VALIK_57_17" },
+            Note = { "FOREVER_HENCHMAN_VALIK_SOUTHSHORE_STOUT" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1416, 48.86, 82.87),
             Range = 30,
             RaidIcon = { { npcID = 2240, questID = 533, objectiveIndex = 1 }, { npcID = 2241, questID = 533, objectiveIndex = 1 } },
@@ -4100,7 +4100,7 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             Qpart = { [676] = { 1, 2 } },
-            Note = { "CAREFUL_BUFF_THEMSELVES_FIST_STONE_100_DAMAGE" },
+            Note = { "FOREVER_FIST_OF_STONE_DAMAGE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1417, 33.305, 42.595),
             Range = 30,
             RaidIcon = { { npcID = 2562, questID = 676, objectiveIndex = 1 }, { npcID = 2564, questID = 676, objectiveIndex = 2 } },
@@ -4109,7 +4109,7 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             Qpart = { [1164] = { 2 } },
-            Note = { "USES_SHIELD_WALL_75_DAMAGE_10S_SHIELD" },
+            Note = { "FOREVER_SHIELD_WALL_DAMAGE_REDUCTION" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1417, 54.2, 38.2),
             Range = 10,
             RaidIcon = { { npcID = 4481, questID = 1164, objectiveIndex = 2 } },
@@ -4484,7 +4484,7 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             LootItems = { { itemID = 5810, quantity = 1 } },
-            Note = { "FRESH_CARCASS_DISAPPEARS_30_MINUTES" },
+            Note = { "FOREVER_FRESH_CARCASS_EXPIRATION" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1416, 35.975, 81.815),
             Range = 30,
             IsQuestOnQuest = 1136,
@@ -4494,7 +4494,7 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             Qpart = { [1136] = { 1 } },
-            Note = { "INSIDE_CAVE", "FROSTMAW_LEVEL_37_CLEAR_KITING_PATH_OUTSIDE", "USE_RETALIATION_UP_USE_INTIMIDATING_SHOUT_GET" },
+            Note = { "INSIDE_CAVE", "FOREVER_FROSTMAW_CLEAR_KITING_PATH", "USE_RETALIATION_UP_USE_INTIMIDATING_SHOUT_GET" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1416, 37.56, 68.22),
             Range = 30,
             Button = { ["1136-1"] = 5810 },
@@ -4506,7 +4506,7 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             Qpart = { [1136] = { 1 } },
-            Note = { "INSIDE_CAVE", "FROSTMAW_LEVEL_37_CLEAR_KITING_PATH_OUTSIDE", "PLACE_FROST_TRAP_OUTSIDE_KITING" },
+            Note = { "INSIDE_CAVE", "FOREVER_FROSTMAW_CLEAR_KITING_PATH", "PLACE_FROST_TRAP_OUTSIDE_KITING" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1416, 37.56, 68.22),
             Range = 30,
             Button = { ["1136-1"] = 5810 },
@@ -4519,7 +4519,7 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             Qpart = { [1136] = { 1 } },
-            Note = { "INSIDE_CAVE", "FROSTMAW_LEVEL_37_CLEAR_KITING_PATH_OUTSIDE", "KITE_RANK_1_FROSTBOLTS_MANA_BECOMES_ISSUE" },
+            Note = { "INSIDE_CAVE", "FOREVER_FROSTMAW_CLEAR_KITING_PATH", "FOREVER_FROSTBOLT_KITE_LOW_MANA" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1416, 37.56, 68.22),
             Range = 30,
             Button = { ["1136-1"] = 5810 },
@@ -4532,7 +4532,7 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             Qpart = { [1136] = { 1 } },
-            Note = { "INSIDE_CAVE", "FROSTMAW_LEVEL_37_CLEAR_KITING_PATH_OUTSIDE", "USE_KIDNEY_SHOT_GOUGE_RUN_AWAY_USE" },
+            Note = { "INSIDE_CAVE", "FOREVER_FROSTMAW_CLEAR_KITING_PATH", "USE_KIDNEY_SHOT_GOUGE_RUN_AWAY_USE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1416, 37.56, 68.22),
             Range = 30,
             Button = { ["1136-1"] = 5810 },
@@ -4545,7 +4545,7 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             Qpart = { [1136] = { 1 } },
-            Note = { "INSIDE_CAVE", "FROSTMAW_LEVEL_37_CLEAR_KITING_PATH_OUTSIDE", "USE_FEAR_OFTEN_TARGET_RESISTS_SPELLS_FREQUENTLY" },
+            Note = { "INSIDE_CAVE", "FOREVER_FROSTMAW_CLEAR_KITING_PATH", "USE_FEAR_OFTEN_TARGET_RESISTS_SPELLS_FREQUENTLY" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1416, 37.56, 68.22),
             Range = 30,
             Button = { ["1136-1"] = 5810 },
@@ -4558,7 +4558,7 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             Qpart = { [1136] = { 1 } },
-            Note = { "INSIDE_CAVE", "FROSTMAW_LEVEL_37_CLEAR_KITING_PATH_OUTSIDE", "NOT_WASTE_MANA_SHOCK_ABILITIES_RESIST_TOO" },
+            Note = { "INSIDE_CAVE", "FOREVER_FROSTMAW_CLEAR_KITING_PATH", "NOT_WASTE_MANA_SHOCK_ABILITIES_RESIST_TOO" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1416, 37.56, 68.22),
             Range = 30,
             Button = { ["1136-1"] = 5810 },
@@ -4571,7 +4571,7 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             Qpart = { [1136] = { 1 } },
-            Note = { "INSIDE_CAVE", "FROSTMAW_LEVEL_37_CLEAR_KITING_PATH_OUTSIDE", "SPEND_MANA_MAINLY_SHADOW_WORD_PAIN_HEALING" },
+            Note = { "INSIDE_CAVE", "FOREVER_FROSTMAW_CLEAR_KITING_PATH", "SPEND_MANA_MAINLY_SHADOW_WORD_PAIN_HEALING" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1416, 37.56, 68.22),
             Range = 30,
             Button = { ["1136-1"] = 5810 },
@@ -4584,7 +4584,7 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             Qpart = { [1136] = { 1 } },
-            Note = { "INSIDE_CAVE", "FROSTMAW_LEVEL_37_CLEAR_KITING_PATH_OUTSIDE", "STAY_BEAR_FORM_MUCH_POSSIBLE_ONLY_COME" },
+            Note = { "INSIDE_CAVE", "FOREVER_FROSTMAW_CLEAR_KITING_PATH", "STAY_BEAR_FORM_MUCH_POSSIBLE_ONLY_COME" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1416, 37.56, 68.22),
             Range = 30,
             Button = { ["1136-1"] = 5810 },
@@ -4597,7 +4597,7 @@ APR.RouteQuestStepList["Forever-Horde-Hillsbrad-Foothills-Arathi-Highlands"] = {
         },
         {
             Qpart = { [1136] = { 1 } },
-            Note = { "INSIDE_CAVE", "FROSTMAW_LEVEL_37_CLEAR_KITING_PATH_OUTSIDE" },
+            Note = { "INSIDE_CAVE", "FOREVER_FROSTMAW_CLEAR_KITING_PATH" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1416, 37.56, 68.22),
             Range = 30,
             Button = { ["1136-1"] = 5810 },

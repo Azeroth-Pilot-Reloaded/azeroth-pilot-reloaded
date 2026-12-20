@@ -222,7 +222,7 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         {
             LootItems = { { quantity = 1, itemID = 9370, questID = 2978 } },
             Fillers = { [2987] = { 1 }, [2975] = { 1, 2, 3 } },
-            Note = { "SEARCH_SCROLL_GROUND_OTHER_SPAWNS_75_2" },
+            Note = { "FOREVER_SEARCH_SCROLL_ALTERNATE_SPAWNS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 75.1, 29.8),
             Range = 5,
             Button = { ["2987-1"] = 9466, ["2978"] = 9370 },
@@ -232,7 +232,7 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         {
             PickUp = { 2978 },
             Fillers = { [2987] = { 1 }, [2975] = { 1, 2, 3 } },
-            Note = { "SEARCH_SCROLL_GROUND_OTHER_SPAWNS_75_2" },
+            Note = { "FOREVER_SEARCH_SCROLL_ALTERNATE_SPAWNS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 75.1, 29.8),
             Range = 5,
             Button = { ["2987-1"] = 9466, ["2978"] = 9370 },
@@ -611,7 +611,7 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
         },
         {
             Qpart = { [2767] = { 1 } },
-            Note = { "3_WAVES_MOBS_SPAWN_WAY_SAVE_LONG" },
+            Note = { "FOREVER_ESCORT_SAVE_COOLDOWNS_FOR_GNOLLS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1444, 45.04, 43.27),
             Range = 30,
             IsQuestOnQuest = 2767,
@@ -1155,8 +1155,8 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-First-Visit"] = {
             _index = 122,
         },
         {
-            Note = { "CHECK_BANK_MISSING_GREEN_HILLS_STRANGLETHORN_PAGES", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27", "BANKDEPOSIT" },
-            SelfFoundNote = { "BANK", "CHAPTER_1_REQUIRES_PAGES_1_4_6", "CHAPTER_2_REQUIRES_PAGES_10_11_14", "CHAPTER_3_REQUIRES_PAGES_18_20_21", "CHAPTER_4_REQUIRES_PAGES_25_26_27", "BANKDEPOSIT" },
+            Note = { "CHECK_BANK_MISSING_GREEN_HILLS_STRANGLETHORN_PAGES", "FOREVER_STRANGLETHORN_PAGES_OPENING_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_SECOND_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_THIRD_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_FINAL_CHAPTER", "BANKDEPOSIT" },
+            SelfFoundNote = { "BANK", "FOREVER_STRANGLETHORN_PAGES_OPENING_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_SECOND_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_THIRD_CHAPTER", "FOREVER_STRANGLETHORN_PAGES_FINAL_CHAPTER", "BANKDEPOSIT" },
             IsQuestUncompleted = 197,
             _index = 123,
         },
@@ -1858,7 +1858,7 @@ APR.RouteQuestStepList["Forever-Horde-Feralas-Second-Visit"] = {
         },
         {
             LootItems = { { quantity = 7, itemID = 11186, questID = 4284 }, { quantity = 7, itemID = 11188, questID = 4284 }, { quantity = 7, itemID = 11185, questID = 4284 }, { quantity = 7, itemID = 11184, questID = 4284 } },
-            Note = { "USE_WEST_NORTHWEST_NORTH_AREAS_LOWER_LEVEL", "SAVE_25_UN_GORO_SOIL_LOOTED_MOBS" },
+            Note = { "USE_WEST_NORTHWEST_NORTH_AREAS_LOWER_LEVEL", "FOREVER_SAVE_UN_GORO_SOIL_DROPS" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1449, 73.06, 51.57),
             Range = 30,
             Zone = 1449,

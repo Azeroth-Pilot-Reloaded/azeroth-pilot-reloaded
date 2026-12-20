@@ -4070,7 +4070,7 @@ APR.RouteQuestStepList["2395-ZulAman"] = {
         },
         {
             Grind = 90,
-            ExtraLineText = "MUST_BE_90_UNLOCK_FINAL_QUEST_CHAIN",
+            ExtraLineText = "MIDNIGHT_FINAL_CHAIN_LEVEL_REQUIREMENT",
             Coord = { x = -7093.6, y = 6963.2 },
             Zone = 2437,
             _index = 576,

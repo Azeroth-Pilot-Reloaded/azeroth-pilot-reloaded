@@ -242,7 +242,7 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
             _index = 25,
         },
         {
-            Note = { "ONLY_BUY_QUIVER_BOW_NEED_14_SLOTS" },
+            Note = { "FOREVER_QUIVER_PURCHASE_REQUIREMENT" },
             Coord = { x = -1200.21, y = -5041.09 },
             Class = "HUNTER",
             IsQuestUncompleted = 322,
@@ -375,7 +375,7 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
         },
         {
             LearnSkill = { allAvailable = true },
-            ExtraLineText = "HIT_LEVEL_30_TURNING_FEW_QUESTS_STORMWIND_REMEMBER",
+            ExtraLineText = "FOREVER_STORMWIND_TRAIN_AFTER_TURN_INS",
             Class = "HUNTER",
             IsQuestUncompleted = 1241,
             MinLevel = 1,
@@ -1242,7 +1242,7 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood"] = {
             _index = 141,
         },
         {
-            Note = { "CLEAR_WAY_2ND_FLOOR_HOUSE", "EQUIP_MORBENT_BANE_OFF_HAND", "EQUIP_WEAPON_OFF_HAND_WEAKENING_TARGET" },
+            Note = { "FOREVER_CLEAR_HOUSE_UPSTAIRS", "EQUIP_MORBENT_BANE_OFF_HAND", "EQUIP_WEAPON_OFF_HAND_WEAKENING_TARGET" },
             Fillers = { [335] = { 1 } },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1431, 16.9, 33.4),
             Range = 10,
@@ -2557,7 +2557,7 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             PickUp = { 90 },
-            Note = { "COOKING_50_NEEDED_ACCEPT_QUEST" },
+            Note = { "FOREVER_COOKING_QUEST_REQUIREMENT" },
             Coord = { x = -1160.08, y = -10509.57 },
             ItemCount = { operator = ">=", count = 10, itemID = 1015 },
             Skill = { skill = "cooking", rank = 50, operator = ">=" },
@@ -2566,7 +2566,7 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             Done = { 90 },
-            Note = { "COOKING_50_NEEDED_ACCEPT_QUEST" },
+            Note = { "FOREVER_COOKING_QUEST_REQUIREMENT" },
             Coord = { x = -1160.08, y = -10509.57 },
             ItemCount = { operator = ">=", count = 10, itemID = 1015 },
             Skill = { skill = "cooking", rank = 50, operator = ">=" },
@@ -2911,7 +2911,7 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             Qpart = { [2359] = { 1 } },
-            Note = { "TRAVEL_UP_2ND_TOP_FLOOR_TOWER_WHILST", "UNSTEALTH_BEFORE_OPENING_CHEST", "NOTE_STEALTH_TEMPORARILY_STOP_WORKING_LOOTING_KLAVEN", "PREPARED_RUN_NOT_KILL_DEFIAS_TOWER_SENTRIES", "DAGGER_BAGS_EQUIPPED_CAST_AMBUSH_DEFIAS_TOWER", "CAREFUL_MALFORMED_DEFIAS_DRONE_DEFIAS_DRONES_ENTRANCE" },
+            Note = { "FOREVER_TOWER_UPPER_FLOOR", "UNSTEALTH_BEFORE_OPENING_CHEST", "NOTE_STEALTH_TEMPORARILY_STOP_WORKING_LOOTING_KLAVEN", "PREPARED_RUN_NOT_KILL_DEFIAS_TOWER_SENTRIES", "DAGGER_BAGS_EQUIPPED_CAST_AMBUSH_DEFIAS_TOWER", "CAREFUL_MALFORMED_DEFIAS_DRONE_DEFIAS_DRONES_ENTRANCE" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1436, 70.421, 74.031),
             Range = 30,
             Class = "ROGUE",
@@ -3556,7 +3556,7 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             PickUp = { 90 },
-            Note = { "COOKING_50_NEEDED_ACCEPT_QUEST" },
+            Note = { "FOREVER_COOKING_QUEST_REQUIREMENT" },
             Coord = { x = -1160.08, y = -10509.57 },
             ItemCount = { operator = ">=", count = 10, itemID = 1015 },
             Skill = { skill = "cooking", rank = 50, operator = ">=" },
@@ -3565,7 +3565,7 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             Done = { 90 },
-            Note = { "COOKING_50_NEEDED_ACCEPT_QUEST" },
+            Note = { "FOREVER_COOKING_QUEST_REQUIREMENT" },
             Coord = { x = -1160.08, y = -10509.57 },
             ItemCount = { operator = ">=", count = 10, itemID = 1015 },
             Skill = { skill = "cooking", rank = 50, operator = ">=" },
@@ -4315,7 +4315,7 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             PickUp = { 90 },
-            Note = { "COOKING_50_NEEDED_ACCEPT_QUEST" },
+            Note = { "FOREVER_COOKING_QUEST_REQUIREMENT" },
             Coord = { x = -1160.08, y = -10509.57 },
             ItemCount = { operator = ">=", count = 10, itemID = 1015 },
             Skill = { skill = "cooking", rank = 50, operator = ">=" },
@@ -4324,7 +4324,7 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             Done = { 90 },
-            Note = { "COOKING_50_NEEDED_ACCEPT_QUEST" },
+            Note = { "FOREVER_COOKING_QUEST_REQUIREMENT" },
             Coord = { x = -1160.08, y = -10509.57 },
             ItemCount = { operator = ">=", count = 10, itemID = 1015 },
             Skill = { skill = "cooking", rank = 50, operator = ">=" },
@@ -4578,7 +4578,7 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         {
             Qpart = { [323] = { 1, 2, 3 } },
             Fillers = { [337] = { 1 } },
-            Note = { "ENTER_CRYPT", "MOR_LADIM_LEVEL_35_ELITE_PATROLS_AROUND" },
+            Note = { "ENTER_CRYPT", "FOREVER_MOR_LADIM_PATROL" },
             Coord = { x = 401.06, y = -10414.89 },
             Range = 30,
             RaidIcon = { { npcID = 1110, questID = 323, objectiveIndex = 1 }, { npcID = 787, questID = 323, objectiveIndex = 2 }, { npcID = 785, questID = 323, objectiveIndex = 3 } },
@@ -4690,7 +4690,7 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         {
             PickUp = { 90 },
             Fillers = { [337] = { 1 } },
-            Note = { "COOKING_50_NEEDED_ACCEPT_QUEST" },
+            Note = { "FOREVER_COOKING_QUEST_REQUIREMENT" },
             Coord = { x = -1160.08, y = -10509.57 },
             ItemCount = { operator = ">=", count = 10, itemID = 1015 },
             Skill = { skill = "cooking", rank = 50, operator = ">=" },
@@ -4700,7 +4700,7 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         {
             Done = { 90 },
             Fillers = { [337] = { 1 } },
-            Note = { "COOKING_50_NEEDED_ACCEPT_QUEST" },
+            Note = { "FOREVER_COOKING_QUEST_REQUIREMENT" },
             Coord = { x = -1160.08, y = -10509.57 },
             ItemCount = { operator = ">=", count = 10, itemID = 1015 },
             Skill = { skill = "cooking", rank = 50, operator = ">=" },
@@ -4906,7 +4906,7 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             Qpart = { [180] = { 1 } },
-            Note = { "LIEUTENANT_FANGORE_ENGAGE_2_ADDITIONAL_GNOLLS" },
+            Note = { "FOREVER_LIEUTENANT_FANGORE_ADDS" },
             Coord = { x = -3311.19, y = -9111.45 },
             Range = 10,
             RaidIcon = { { npcID = 703, questID = 180, objectiveIndex = 1 } },
@@ -4917,7 +4917,7 @@ APR.RouteQuestStepList["Forever-Alliance-Duskwood-Redridge-Mountains"] = {
         },
         {
             Qpart = { [180] = { 1 } },
-            Note = { "LIEUTENANT_FANGORE_ENGAGE_2_ADDITIONAL_GNOLLS", "LIEUTENANT_FANGORE_IMMUNE_SHADOW_DAMAGE_ENSURE_PARTY" },
+            Note = { "FOREVER_LIEUTENANT_FANGORE_ADDS", "LIEUTENANT_FANGORE_IMMUNE_SHADOW_DAMAGE_ENSURE_PARTY" },
             Coord = { x = -3311.19, y = -9111.45 },
             Range = 10,
             RaidIcon = { { npcID = 703, questID = 180, objectiveIndex = 1 } },

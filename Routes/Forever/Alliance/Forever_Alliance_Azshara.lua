@@ -64,7 +64,7 @@ APR.RouteQuestStepList["Forever-Alliance-Azshara"] = {
         },
         {
             BankWithdraw = { items = { 8529 } },
-            Note = { "OPTIONAL_WITHDRAW_15_20_NOGGENFOGGER_ELIXIRS_LATER" },
+            Note = { "FOREVER_OPTIONAL_WITHDRAW_NOGGENFOGGER" },
             Coord = { x = -3724.5, y = -915.76 },
             Range = 5,
             IsQuestCompleted = 2662,

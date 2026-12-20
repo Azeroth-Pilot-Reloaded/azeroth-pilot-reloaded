@@ -1132,7 +1132,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             Waypoint = 6394,
-            ExtraLineText = "JUMP",
+            ExtraLineText = "BINDING_NAME_JUMP",
             Coord = { x = -4235.9, y = -71 },
             Range = 10,
             Zone = 1411,
@@ -1147,7 +1147,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             Waypoint = 6394,
-            ExtraLineText = "JUMP",
+            ExtraLineText = "BINDING_NAME_JUMP",
             Coord = { x = -4249.1, y = -113.2 },
             Range = 5,
             Zone = 1411,
@@ -2988,7 +2988,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             SellItems = { junk = true, questID = 808 },
-            Note = { "JUMP", "IN_HUT" },
+            Note = { "BINDING_NAME_JUMP", "IN_HUT" },
             Coord = { x = -4948.88, y = -768.79 },
             Zone = 1411,
             _index = 346,
@@ -3496,7 +3496,7 @@ APR.RouteQuestStepList["Forever-Starting-Zone-Troll-Orc"] = {
         },
         {
             PickUp = { 812 },
-            Note = { "THIS_START_45_MIN_TIMER" },
+            Note = { "FOREVER_QUEST_TIMER_STAY_ONLINE" },
             Coord = { x = -4158.93, y = 1153.04 },
             Class = { "HUNTER", "SHAMAN" },
             Zone = 1411,

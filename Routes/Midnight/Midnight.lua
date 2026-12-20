@@ -2030,7 +2030,7 @@ APR.RouteQuestStepList["2395-The-War-of-Light-and-Shadow"] = {
     steps = {
         {
             Grind = 90,
-            ExtraLineText = "MUST_BE_90_UNLOCK_FINAL_QUEST_CHAIN",
+            ExtraLineText = "MIDNIGHT_FINAL_CHAIN_LEVEL_REQUIREMENT",
             Coord = { x = -4614.7, y = 8456.8 },
             Zone = 2395,
             _index = 1,
@@ -2460,7 +2460,7 @@ APR.RouteQuestStepList["2395-The-War-of-Light-and-Shadow"] = {
         },
         {
             Waypoint = 88705,
-            ExtraLineText = "JUMP",
+            ExtraLineText = "BINDING_NAME_JUMP",
             Coord = { x = -965.8, y = 1246.1 },
             Range = 10,
             IsCampaignQuest = true,
@@ -6678,7 +6678,7 @@ APR.RouteQuestStepList["2395-the-propose-of-Tomorrow"] = {
         },
         {
             Waypoint = 96707,
-            ExtraLineText = "JUMP",
+            ExtraLineText = "BINDING_NAME_JUMP",
             Coord = { x = -10477.3, y = 6322.9 },
             Range = 5,
             IsCampaignQuest = true,
@@ -7975,7 +7975,7 @@ APR.RouteQuestStepList["2393-Midnight-Crimson-Rogue"] = {
         },
         {
             Grind = 90,
-            ExtraLineText = "MUST_BE_90_UNLOCK_FINAL_QUEST_CHAIN",
+            ExtraLineText = "MIDNIGHT_FINAL_CHAIN_LEVEL_REQUIREMENT",
             Coord = { x = -4712.3, y = 8453.9 },
             Zone = 2395,
             _index = 19,
@@ -8193,7 +8193,7 @@ APR.RouteQuestStepList["2395-Midnight-Prey"] = {
     steps = {
         {
             Grind = 90,
-            ExtraLineText = "MUST_BE_90_UNLOCK_FINAL_QUEST_CHAIN",
+            ExtraLineText = "MIDNIGHT_FINAL_CHAIN_LEVEL_REQUIREMENT",
             _index = 1,
         },
         {
