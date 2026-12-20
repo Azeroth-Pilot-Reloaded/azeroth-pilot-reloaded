@@ -405,6 +405,7 @@ APR.RouteQuestStepList["107-BC-4-Alliance"] = {
         },
         {
             Qpart = { [9923] = { 1 } },
+            Fillers = { [9921] = { 1, 2 }, [10476] = { 1 } },
             Range = 40,
             Coord = { x = 6290.2, y = -2562.4 },
             Zone = 107,
