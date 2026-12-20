@@ -451,11 +451,6 @@ APR.RouteQuestStepList["107-BC-4-Alliance"] = {
         },
         {
             PickUp = { 9982 },
-            AnyOf = {
-                { MinLevel = 66 },
-                { IsQuestOnQuest = 9982 },
-                { IsQuestCompleted = 9982 },
-            },
             ExtraLineText = "PATROLS_AROUND_AREA",
             Coord = { x = 7301.3, y = -2536.7 },
             MapMarkers = {
@@ -482,15 +477,17 @@ APR.RouteQuestStepList["107-BC-4-Alliance"] = {
         },
         {
             Qpart = { [9800] = { 1 } },
+            Fillers = { [9858] = { 1 } },
             Range = 40,
-            Coord = { x = 7533.3, y = -1063.3 },
+            Coord = { x = 7389.7, y = -857.1 },
             Zone = 107,
             _index = 69,
         },
         {
             Qpart = { [9858] = { 1 } },
+            Fillers = { [9800] = { 1 } },
             Range = 40,
-            Coord = { x = 7533.3, y = -1063.3 },
+            Coord = { x = 7533.3, y = -805.5 },
             Zone = 107,
             _index = 70,
         },
@@ -503,15 +500,17 @@ APR.RouteQuestStepList["107-BC-4-Alliance"] = {
         },
         {
             Qpart = { [9800] = { 1 } },
+            Fillers = { [9858] = { 1 } },
             Range = 40,
-            Coord = { x = 7533.3, y = -1063.3 },
+            Coord = { x = 7389.7, y = -857.1 },
             Zone = 107,
             _index = 72,
         },
         {
             Qpart = { [9858] = { 1 } },
+            Fillers = { [9800] = { 1 } },
             Range = 40,
-            Coord = { x = 7533.3, y = -1063.3 },
+            Coord = { x = 7533.3, y = -805.5 },
             Zone = 107,
             _index = 73,
         },
@@ -1315,7 +1314,7 @@ APR.RouteQuestStepList["107-BC-4-Alliance"] = {
         {
             PickUp = { 9982 },
             AnyOf = {
-                { MinLevel = 66, IsQuestUncompleted = 9982, IsQuestNotOnQuest = 9982 },
+                { IsQuestUncompleted = 9982, IsQuestNotOnQuest = 9982 },
                 { IsQuestOnQuest = 9982 },
             },
             ExtraLineText = "PATROLS_AROUND_AREA",
@@ -1697,7 +1696,7 @@ APR.RouteQuestStepList["107-BC-4-Alliance"] = {
         {
             PickUp = { 10641 },
             AnyOf = {
-                { MinLevel = 68, IsQuestCompleted = 10011 },
+                { IsQuestCompleted = 10011 },
                 { IsQuestOnQuest = 10641 },
                 { IsQuestCompleted = 10641 },
             },
@@ -1708,7 +1707,7 @@ APR.RouteQuestStepList["107-BC-4-Alliance"] = {
         {
             PickUp = { 10668 },
             AnyOf = {
-                { MinLevel = 68, IsQuestCompleted = 10011 },
+                { IsQuestCompleted = 10011 },
                 { IsQuestOnQuest = 10668 },
                 { IsQuestCompleted = 10668 },
             },
@@ -1719,7 +1718,7 @@ APR.RouteQuestStepList["107-BC-4-Alliance"] = {
         {
             PickUp = { 10669 },
             AnyOf = {
-                { MinLevel = 68, IsQuestCompleted = 10011 },
+                { IsQuestCompleted = 10011 },
                 { IsQuestOnQuest = 10669 },
                 { IsQuestCompleted = 10669 },
             },
