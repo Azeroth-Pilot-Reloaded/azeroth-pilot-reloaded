@@ -1596,6 +1596,7 @@ APR.RouteQuestStepList["107-BC-4-Alliance"] = {
         {
             Qpart = { [10009] = { 1 } },
             IsQuestOnQuest = 10009,
+            GossipOptionIDs = { 33165 },
             Range = 15,
             Coord = { x = 5155.3, y = -1747.9 },
             Zone = 111,
@@ -1604,14 +1605,16 @@ APR.RouteQuestStepList["107-BC-4-Alliance"] = {
         {
             Qpart = { [10009] = { 2 } },
             IsQuestOnQuest = 10009,
+            GossipOptionIDs = { 32673 },
             Range = 15,
             Coord = { x = 5406.5, y = -1116.9 },
             Zone = 102,
             _index = 216,
         },
         {
-            Qpart = { [10009] = { 1 } },
+            Qpart = { [10009] = { 3 } },
             IsQuestOnQuest = 10009,
+            GossipOptionIDs = { 32719, 32718 },
             Range = 40,
             Coord = { x = 5618.3, y = -3083.3 },
             Zone = 108,
