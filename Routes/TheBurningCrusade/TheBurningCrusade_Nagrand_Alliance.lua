@@ -1712,7 +1712,7 @@ APR.RouteQuestStepList["107-BC-4-Alliance"] = {
         {
             PickUp = { 10641 },
             AnyOf = {
-                { IsQuestCompleted = 10011 },
+                { IsOneOfQuestsCompleted = { 10640, 10689 } },
                 { IsQuestOnQuest = 10641 },
                 { IsQuestCompleted = 10641 },
             },
@@ -1723,7 +1723,7 @@ APR.RouteQuestStepList["107-BC-4-Alliance"] = {
         {
             PickUp = { 10668 },
             AnyOf = {
-                { IsQuestCompleted = 10011 },
+                { IsOneOfQuestsCompleted = { 10640, 10689 } },
                 { IsQuestOnQuest = 10668 },
                 { IsQuestCompleted = 10668 },
             },
@@ -1734,7 +1734,7 @@ APR.RouteQuestStepList["107-BC-4-Alliance"] = {
         {
             PickUp = { 10669 },
             AnyOf = {
-                { IsQuestCompleted = 10011 },
+                { IsOneOfQuestsCompleted = { 10640, 10689 } },
                 { IsQuestOnQuest = 10669 },
                 { IsQuestCompleted = 10669 },
             },
