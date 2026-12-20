@@ -1567,6 +1567,7 @@ APR.RouteQuestStepList["107-BC-4-Alliance"] = {
         {
             Qpart = { [10004] = { 1 } },
             IsQuestOnQuest = 10004,
+            GossipOptionIDs = { 34273 },
             Range = 40,
             Coord = { x = 5126.4, y = -1776.1 },
             Zone = 111,
