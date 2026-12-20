@@ -1187,12 +1187,14 @@ APR.RouteQuestStepList["107-BC-4-Alliance"] = {
         },
         {
             Done = { 9954 },
+            Fillers = { [9956] = { 1 } },
             Coord = { x = 8804.1, y = -805.5 },
             Zone = 107,
             _index = 165,
         },
         {
             PickUp = { 9955 },
+            Fillers = { [9956] = { 1 } },
             Coord = { x = 8804.1, y = -805.5 },
             Zone = 107,
             _index = 166,
