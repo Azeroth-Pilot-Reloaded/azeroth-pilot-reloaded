@@ -1784,7 +1784,7 @@ APR.RouteQuestStepList["107-BC-4-Alliance"] = {
         {
             PickUp = { 10646 },
             AnyOf = {
-                { IsQuestCompleted = 10641, IsQuestCompleted = 10668, IsQuestCompleted = 10669 },
+                { IsQuestsCompleted = { 10641, 10668, 10669 } },
                 { IsQuestOnQuest = 10646 },
                 { IsQuestCompleted = 10646 },
             },
