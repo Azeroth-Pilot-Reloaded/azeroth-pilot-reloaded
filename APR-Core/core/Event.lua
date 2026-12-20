@@ -144,6 +144,7 @@ local lastIsInstanceWithUI = nil
 ---------------------------------------------------------------------------------------
 
 function APR.event:RegisterEvents()
+    if APR.EventRoutes then APR.EventRoutes:Start() end
     for tag, event in pairs(events) do
         local container = self.framePool[tag] or CreateFrame("Frame")
         container.tag = tag
@@ -237,6 +238,7 @@ APR.event.EventHandler = APRTrace("APR-Core/core/Event.lua:147:APR.event.EventHa
 
 -- Cleanup function to properly unregister events and clear handlers
 function APR.event:CleanupEvents()
+    if APR.EventRoutes then APR.EventRoutes:Stop() end
     self:CancelRouteValidation(true)
     APR.npcInteraction:Clear()
     if APR.CancelAutocompleteQuest then APR:CancelAutocompleteQuest() end
@@ -1831,6 +1833,10 @@ function APR.event.functions.scenario(event, ...)
 
         if step and step.DoScenario then
             local doScenarioMapID = type(step.DoScenario) == "table" and step.DoScenario.mapID or step.DoScenario
+            local route = APR.RouteQuestStepList and APR.RouteQuestStepList[APR.ActiveRoute]
+            if route and route.schedule and not APR.EventRoutes:MatchesScenario(APR.ActiveRoute, doScenarioMapID) then
+                return
+            end
             local doScenarioEntry = APR:GetScenarioZoneInfo(doScenarioMapID)
             local shouldTrackDoScenario = not (doScenarioEntry and doScenarioEntry.type == "DELVE")
             if shouldTrackDoScenario and not tContains(APRScenarioMapIDCompleted[APR.PlayerID], doScenarioMapID) then

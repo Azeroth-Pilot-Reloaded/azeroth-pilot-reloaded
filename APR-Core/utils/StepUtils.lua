@@ -847,6 +847,8 @@ end--[[APR_DIAG]]; APR.PreviousQuestStep = APRTrace("APR-Core/utils/StepUtils.lu
 -- top-level fields on the copy; nested route data must remain read-only.
 function APR:GetStep(index)
     if index and APR.RouteQuestStepList and APR.RouteQuestStepList[APR.ActiveRoute] then
+        local route = APR.RouteQuestStepList[APR.ActiveRoute]
+        if route.schedule and not APR.EventRoutes:IsActive(APR.ActiveRoute) then return nil end
         local steps = self:GetRouteSteps(APR.ActiveRoute)
         local source = steps[index]
         if not source then return nil end

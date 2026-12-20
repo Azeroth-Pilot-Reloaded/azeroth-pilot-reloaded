@@ -381,6 +381,7 @@ function APR:RenderCurrentStep()
             local function finalizeRouteCompletion()
                 if not APR:IsStepContextCurrent(context) then return end
                 tremove(APRCustomPath[APR.PlayerID], index)
+                if APR.EventRoutes then APR.EventRoutes:FinishRun(completedRouteKey) end
                 APR.routeconfig:CheckIsCustomPathEmpty()
                 APR.routeconfig:SendMessage("APR_Custom_Path_Update")
             end--[[APR_DIAG]]

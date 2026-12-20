@@ -866,9 +866,18 @@ local function FindRouteKeyForDisplayName(self, displayName, requireMetadata, ch
     -- evaluating every variant's dynamic predicates in that common case.
     if self:GetRouteVisibility(first) ~= "hidden" then return first end
     local visible, visibleDefinition
+    local fallback, fallbackDefinition = first, firstDefinition
+    local registered = firstDefinition.schedule and self.EventRoutes and self.EventRoutes.routes
     for index, routeKey in ipairs(matches or {}) do
         if not LookupCandidateIsCurrent(catalogue, routeKey, definitions[index], displayName, requireMetadata) then
             return nil, true
+        end
+        -- Until the calendar loads, both factions' guides are hidden. Only a
+        -- variant registered for this character can wake the blocked path.
+        if registered and registered[routeKey] == definitions[index]
+            and (registered[fallback] ~= fallbackDefinition or routeKey < fallback)
+        then
+            fallback, fallbackDefinition = routeKey, definitions[index]
         end
         if
             routeKey ~= first
@@ -883,7 +892,7 @@ local function FindRouteKeyForDisplayName(self, displayName, requireMetadata, ch
         end
     end
     if
-        not LookupCandidateIsCurrent(catalogue, first, firstDefinition, displayName, requireMetadata)
+        not LookupCandidateIsCurrent(catalogue, fallback, fallbackDefinition, displayName, requireMetadata)
         or (
             visible
             and not LookupCandidateIsCurrent(catalogue, visible, visibleDefinition, displayName, requireMetadata)
@@ -892,7 +901,7 @@ local function FindRouteKeyForDisplayName(self, displayName, requireMetadata, ch
         return nil, true
     end
     if checkpoint and visible and self:GetRouteVisibility(visible) == "hidden" then return nil, true end
-    return visible or first
+    return visible or fallback
 end--[[APR_DIAG]]
 FindRouteKeyForDisplayName =
     APRTrace("APR-Core/utils/RouteUtils.lua:666:FindRouteKeyForDisplayName#33", FindRouteKeyForDisplayName)--[[/APR_DIAG]]

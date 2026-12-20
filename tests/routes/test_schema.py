@@ -310,6 +310,7 @@ class RouteSchemaTests(unittest.TestCase):
                  "source": "community", "description": "A route description",
                  "mapID": 1, "conditions": {"Level": 10, "AnyOf": seq({"Hardcore": False})},
                  "legacyLabels": seq("Old name"), "levelRange": {"min": 12, "max": 18},
+                 "schedule": {"holidayID": 47, "reset": "daily"},
                  "autoStartOnMap": True, "notSkippable": True,
                  "hiddenFromSelection": True, "temporary": True, "sojournerAchievementID": 1, "delve": {},
                  "steps": seq({"Note": "Example"}), "scenarios": seq({"label": "Scenario", "scenarioID": 1,
@@ -320,10 +321,22 @@ class RouteSchemaTests(unittest.TestCase):
                  "prefab": {"leveling": 1, "speedrun": {"index": 2, "endLevel": 60, "conditions": {"MinLevel": 10}}}}
         self.assertEqual(set(route), set(self.schema.route_fields))
         self.schema.validate("test", route)
+        area = {**route, "schedule": {"areaPoiID": 12, "reset": "repeatable", "scenarioID": 8}}
+        self.schema.validate("test", area)
+        self.schema.validate("test", {**area, "schedule": {**area["schedule"], "locationIndex": 3}})
+        del area["mapID"]
+        with self.assertRaises(InvalidRoute):
+            self.schema.validate("test", area)
         for key in route:
             with self.subTest(field=key), self.assertRaises(InvalidRoute):
                 self.schema.validate("test", {**route, key: None})
         for patch in ({"extRoute": {}}, {"conditions": {"Not": {"HasSpell": 1}}},
+                      {"schedule": {"holidayID": 0, "reset": "weekly"}},
+                      {"schedule": {"holidayID": 3, "reset": "weekly", "locationIndex": 1}},
+                      {"schedule": {"areaPoiID": 12, "reset": "repeatable", "locationIndex": 0}},
+                      {"schedule": {"areaPoiID": 12, "reset": "repeatable", "locationIndex": 1.5}},
+                      {"schedule": {"areaPoiID": 12, "reset": "occurrence"}},
+                      {"schedule": {"holidayID": 3, "areaPoiID": 12, "reset": "daily"}},
                       {"prefab": {"leveling": {"index": 1, "conditons": {}}}},
                       {"prefab": {"speedrun": {"index": 1, "endLevel": 0}}},
                       {"prefab": {"speedrun": {"index": 1, "endLevel": "60"}}},

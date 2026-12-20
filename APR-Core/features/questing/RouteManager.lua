@@ -1576,6 +1576,7 @@ APR.MeetsRoutePrerequisites = APRTrace(
 function APR:CanStartRoute(routeKey, enforceCharacterConditions)
     local data = self:GetRouteData(routeKey)
     if not data then return false end
+    if data.schedule and (not self.EventRoutes or not self.EventRoutes:CanStart(routeKey)) then return false end
     local conditions = self:GetRouteSelectionConditions(routeKey, data, enforceCharacterConditions)
     if self:IsForeverStartingRoute(routeKey, data) and not self:AreConditionalFiltersMet(conditions) then
         return false
@@ -1956,6 +1957,7 @@ APR.GetUnmetConditions =
 function APR:GetRouteVisibility(routeKey, recommendationsOnly)
     local routeData = self:GetRouteData(routeKey)
     if not routeData then return "hidden" end
+    if routeData.schedule and (not self.EventRoutes or not self.EventRoutes:IsActive(routeKey)) then return "hidden" end
 
     if routeData.hiddenFromSelection or self:IsDelveRoute(routeKey) then
         return "hidden"
@@ -1972,6 +1974,8 @@ function APR:GetRouteVisibility(routeKey, recommendationsOnly)
     if not hardMet then
         return "hidden"
     end
+
+    if routeData.schedule and not self.EventRoutes:CanStart(routeKey) then return "disabled" end
 
     if self:IsForeverStartingRoute(routeKey, routeData) and not self:AreConditionalFiltersMet(conditions) then
         return "disabled"

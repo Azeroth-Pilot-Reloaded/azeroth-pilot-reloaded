@@ -83,6 +83,7 @@ APRInstrumentation.coverage = {
     ["APR-Core/features/player/Heirloom.lua"] = {instrumented = 26, diagnosticHelpers = 0},
     ["APR-Core/features/player/XPBuffOverlay.lua"] = {instrumented = 21, diagnosticHelpers = 0},
     ["APR-Core/features/questing/DelveRoutes.lua"] = {instrumented = 36, diagnosticHelpers = 0},
+    ["APR-Core/features/questing/EventRoutes.lua"] = {instrumented = 25, diagnosticHelpers = 0},
     ["APR-Core/features/questing/Gossip.lua"] = {instrumented = 8, diagnosticHelpers = 0},
     ["APR-Core/features/questing/NPCInteraction.lua"] = {instrumented = 22, diagnosticHelpers = 0},
     ["APR-Core/features/questing/QuestCache.lua"] = {instrumented = 8, diagnosticHelpers = 0},

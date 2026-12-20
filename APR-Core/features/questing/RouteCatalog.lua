@@ -34,6 +34,7 @@ function Catalog:GetLevelRange(key, data, maps)
     if (minimum or maximum) and not (minimum and maximum and minimum > maximum) then return minimum, maximum end
     local conditions = data.conditions or {}
     local required = ValidLevel(conditions.MinLevel)
+    if data.schedule then return required, ValidLevel(conditions.MaxLevel) end
     local level, exact = ValidLevel(conditions.Level), ValidLevel(conditions.BeLvl)
     if level then required = math.max(required or level, level) end
     if exact then required = math.max(required or exact, exact) end

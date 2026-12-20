@@ -316,6 +316,14 @@ class RouteSchema:
             "author": TEXT, "authors": array(TEXT, 1), "community": BOOL,
             "source": enum(("apr", "community")), "description": TEXT,
             "legacyLabels": array(TEXT, 1), "conditions": self.route_condition,
+            "schedule": union(*(
+                obj({source: ID, "reset": enum(resets), "titleMapID": ID, "titleAchievementID": ID,
+                     "titleType": enum(("transmog", "flight", "professions")), "scenarioID": ID,
+                     **({"locationIndex": ID} if source == "areaPoiID" else {})},
+                    required=(source, "reset"))
+                for source, resets in (("holidayID", ("occurrence", "daily", "weekly", "once")),
+                                       ("areaPoiID", ("repeatable", "weekly", "daily", "once")))
+            )),
             "levelRange": obj({"min": ID, "max": ID}, choices=(("min", "max"),)),
             "autoStartOnMap": BOOL, "notSkippable": BOOL, "hiddenFromSelection": BOOL, "temporary": BOOL,
             "sojournerAchievementID": ID, "delve": obj({}),
@@ -331,6 +339,8 @@ class RouteSchema:
     def validate(self, key, route):
         TEXT(key, "route key")
         self.route(route, key)
+        if "areaPoiID" in route.get("schedule", {}) and "mapID" not in route:
+            fail(key + ".mapID", "area events need a map to query the point of interest")
         levels = route.get("levelRange", {})
         if "min" in levels and "max" in levels and levels["min"] > levels["max"]:
             fail(key + ".levelRange", "minimum exceeds maximum")

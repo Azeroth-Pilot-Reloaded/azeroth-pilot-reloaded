@@ -109,7 +109,18 @@ function handlers.RenderScenarioTravel(step, currentStepIndex)
         elseif completedScenario or completedQuest or readyQuest then
             return APR:UpdateNextStep()
         end
-        step.NoArrow = inside
+        -- Outdoor events occupy a small part of a zone. Keep pointing to the site.
+        local route = APR.RouteQuestStepList and APR.RouteQuestStepList[APR.ActiveRoute]
+        if route and route.schedule and route.schedule.areaPoiID then
+            name = route.label
+            step.NoArrow = false
+            local poi = APR.EventRoutes.pois and APR.EventRoutes.pois[route.schedule.areaPoiID]
+            if not step.Coord and poi and poi.x and mapID == route.mapID then
+                step.Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(mapID, poi.x, poi.y)
+            end
+        else
+            step.NoArrow = inside
+        end
         APR.Arrow:SetCoord()
         APR.currentStep:AddQuestSteps(
             "COMPLETE_SOMETHING_" .. kind,
