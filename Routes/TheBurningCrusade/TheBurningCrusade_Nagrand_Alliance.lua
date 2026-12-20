@@ -873,6 +873,7 @@ APR.RouteQuestStepList["107-BC-4-Alliance"] = {
         },
         {
             Qpart = { [9914] = { 1 } },
+            ExtraLineText = "IVORY_TUSKS_DROP_FROM_WILD_ELEKK",
             Range = 40,
             Coord = { x = 8628.8, y = -2336.9 },
             Zone = 107,
