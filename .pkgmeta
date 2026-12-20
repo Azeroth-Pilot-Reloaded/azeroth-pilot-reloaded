@@ -4,6 +4,22 @@ enable-toc-creation: yes
 required-dependencies:
   - libtaxidata
 
+optional-dependencies:
+  - apr-terrain-kalimdor
+  - apr-terrain-eastern-kingdoms
+  - apr-terrain-the-burning-crusade
+  - apr-terrain-wrath-of-the-lich-king
+  - apr-terrain-cataclysm
+  - apr-terrain-mists-of-pandaria
+  - apr-terrain-warlords-of-draenor
+  - apr-terrain-legion
+  - apr-terrain-battle-for-azeroth
+  - apr-terrain-shadowlands
+  - apr-terrain-dragonflight
+  - apr-terrain-the-war-within
+  - apr-terrain-midnight
+  - apr-terrain-other-worlds
+
 ignore:
   # Repository metadata, local environments and developer tooling.
   - .github
