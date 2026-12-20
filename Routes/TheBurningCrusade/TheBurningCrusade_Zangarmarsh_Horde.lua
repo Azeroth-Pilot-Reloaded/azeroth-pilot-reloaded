@@ -89,6 +89,7 @@ APR.RouteQuestStepList["102-BC-2-Horde"] = {
             Fillers = { [9769] = { 1 } },
             Coord = { x = 5871.8, y = -111.2 },
             Range = 30,
+            Button = { ["9774-1"] = 25539 },
             Zone = 102,
             _index = 12,
         },

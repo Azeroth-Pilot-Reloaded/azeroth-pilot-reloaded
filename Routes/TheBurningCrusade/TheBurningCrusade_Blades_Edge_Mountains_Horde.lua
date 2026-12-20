@@ -10,7 +10,7 @@ APR.RouteQuestStepList["105-BC-5-Horde"] = {
     },
     mapID = 105,
     conditions = { Faction = "Horde", Level = 20 },
-    nextRoute = {},
+    nextRoute = { "104-BC-6-Horde" },
     steps = {
         {
             PickUp = { 9795 },
