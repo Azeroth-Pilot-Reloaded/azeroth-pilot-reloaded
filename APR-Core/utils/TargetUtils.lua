@@ -227,15 +227,16 @@ function APR:ScanUnitForNPC(unit, source)
     if not npcID then return end
 
     local name = APRSecret:SafeUnitName(unit, nil)
-    if not name or name == "" or name == UNKNOWN then return end
-
     if not self:RememberNPCName(npcID, name) then return end
 
     local current = self.GetCurrentStep and self:GetCurrentStep()
     if current and current.KillNPC and current.KillNPC.npcID == npcID then
         if self.event and self.event.QueueStepRefresh then self.event:QueueStepRefresh() end
     end
-    if RaidIconTargetIndex(self:NormalizeRaidIconTargets(self:GetStepRaidIconTargets(current)), npcID) then
+    -- TameBeast and Repair can add targets while rendering the action.
+    local buttons = self.RaidIconButtons
+    if (buttons and buttons.targets and RaidIconTargetIndex(buttons.targets, npcID))
+        or RaidIconTargetIndex(self:NormalizeRaidIconTargets(self:GetStepRaidIconTargets(current)), npcID) then
         if self.currentStep and self.currentStep.UpdateRaidIconButtonMacro then
             self.currentStep:UpdateRaidIconButtonMacro()
         end
@@ -266,17 +267,16 @@ end--[[APR_DIAG]]
 APR.PrepareNPCNameLocale =
     APRTrace("APR-Core/utils/TargetUtils.lua:194:APR:PrepareNPCNameLocale#14", APR.PrepareNPCNameLocale)--[[/APR_DIAG]]
 
+-- UnitName can return UNKNOWNOBJECT before the creature finishes loading.
+-- Reject placeholders from live units, tooltips and previous sessions alike.
+local function IsUsableNPCName(name)
+    return APRSecret:CanAccessValue(name) and type(name) == "string" and name ~= ""
+        and name ~= UNKNOWN and name ~= UNKNOWNOBJECT and not name:find("[\r\n|%[%];]")
+end--[[APR_DIAG]]; IsUsableNPCName = APRTrace("APR-Core/utils/TargetUtils.lua:251:IsUsableNPCName#16", IsUsableNPCName)--[[/APR_DIAG]]
+
 function APR:RememberNPCName(npcID, name)
     if not APRData or not APRSecret:CanAccessValue(npcID) or type(npcID) ~= "number" then return false end
-    if
-        not APRSecret:CanAccessValue(name)
-        or type(name) ~= "string"
-        or name == ""
-        or name == UNKNOWN
-        or name:find("[\r\n|%[%];]")
-    then
-        return false
-    end
+    if not IsUsableNPCName(name) then return false end
     self:PrepareNPCNameLocale()
     APRData.NPCList = APRData.NPCList or {}
     local changed = not APRSecret:CanAccessValue(APRData.NPCList[npcID]) or APRData.NPCList[npcID] ~= name
@@ -318,6 +318,7 @@ function APR:GetStepRaidIconTargets(step)
     if step.LearnSkill or step.LearnProfession then
         local owner = self.Services and self.Services.PeekTraining and self.Services:PeekTraining(step)
         local instructor = owner and owner.record and owner.record.npcID
+            or (type(step.LearnSkill) == "table" and step.LearnSkill.npcID)
         if instructor then
             if not step.RaidIcon then return instructor end
             local targets = { instructor }
@@ -345,18 +346,13 @@ function APR:GetRaidIconNpcName(npcID)
     end
     self:PrepareNPCNameLocale()
     local name = APRData and APRData.NPCList and APRData.NPCList[npcID]
-    if not APRSecret:CanAccessValue(name) then name = nil end
+    if not IsUsableNPCName(name) then name = nil end
     local version = self.GetGameVersion and self:GetGameVersion() or "forever"
     local journal = self.DungeonNPCJournal and self.DungeonNPCJournal[version]
     local entry = journal and journal[npcID]
     if not name and entry and EJ_GetCreatureInfo then
         local _, localized = EJ_GetCreatureInfo(entry[2], entry[1])
-        if
-            APRSecret:CanAccessValue(localized)
-            and type(localized) == "string"
-            and localized ~= ""
-            and localized ~= UNKNOWN
-        then
+        if IsUsableNPCName(localized) then
             name = localized
             self:RememberNPCName(npcID, name)
         end
@@ -366,12 +362,7 @@ function APR:GetRaidIconNpcName(npcID)
         local lines = APRSecret:CanAccessTable(tooltip) and tooltip.lines
         local first = APRSecret:CanAccessTable(lines) and lines[1]
         local localized = APRSecret:CanAccessTable(first) and first.leftText
-        if
-            APRSecret:CanAccessValue(localized)
-            and type(localized) == "string"
-            and localized ~= ""
-            and localized ~= UNKNOWN
-        then
+        if IsUsableNPCName(localized) then
             name = localized
             self:RememberNPCName(npcID, name)
         end
@@ -381,9 +372,7 @@ function APR:GetRaidIconNpcName(npcID)
         local step = self:GetCurrentStep()
         if step and step.KillNPC and step.KillNPC.npcID == npcID then name = step.KillNPC.name end
     end
-    if not APRSecret:CanAccessValue(name) or type(name) ~= "string" or name == "" or name:find("[\r\n|%[%];]") then
-        return nil
-    end
+    if not IsUsableNPCName(name) then return nil end
     return name, localized
 end--[[APR_DIAG]]
 APR.GetRaidIconNpcName =
@@ -415,10 +404,20 @@ IsLiveRaidIconUnit = APRTrace("APR-Core/utils/TargetUtils.lua:380:IsLiveRaidIcon
 
 local function RaidIconUnits()
     local units = { "target", "mouseover", "focus" }
-    local plates = C_NamePlate and C_NamePlate.GetNamePlates and C_NamePlate.GetNamePlates() or {}
+    local plates = C_NamePlate and C_NamePlate.GetNamePlates and C_NamePlate.GetNamePlates()
+    if not APRSecret:CanAccessTable(plates) then return units end
     for _, plate in ipairs(plates) do
-        local unit = plate and plate.namePlateUnitToken
-        if APRSecret:CanAccessValue(unit) and type(unit) == "string" then units[#units + 1] = unit end
+        if APRSecret:CanAccessTable(plate) and not (plate.IsForbidden and plate:IsForbidden()) then
+            -- A recycled plate may still carry an old token. Prefer the current mixin's unit.
+            local unit
+            if plate.GetUnit then
+                unit = plate:GetUnit()
+            else
+                unit = plate.unitToken
+                if APRSecret:CanAccessValue(unit) and unit == nil then unit = plate.namePlateUnitToken end
+            end
+            if APRSecret:CanAccessValue(unit) and type(unit) == "string" and unit ~= "" then units[#units + 1] = unit end
+        end
     end
     return units
 end--[[APR_DIAG]]
@@ -524,8 +523,10 @@ function APR:BuildRaidIconMacro(npcID, _, markerIndex)
     local targets = self:NormalizeRaidIconTargets(npcID)
     local visible = self:FindRaidIconUnitToken(targets)
     local preferred = visible and self:GetTargetID(visible)
+    if preferred and not RaidIconTargetIndex(targets, preferred) then preferred = nil end
     if preferred and UnitName then self:RememberNPCName(preferred, APRSecret:SafeUnitName(visible)) end
     local names = ResolveRaidIconNames(self, targets, preferred)
+    if #names == 0 then return "" end
     if SupportsSafeRaidIconMarkers(self) then
         local occupied, unknown = RaidIconOccupiedMarkers()
         for _, entry in ipairs(names) do

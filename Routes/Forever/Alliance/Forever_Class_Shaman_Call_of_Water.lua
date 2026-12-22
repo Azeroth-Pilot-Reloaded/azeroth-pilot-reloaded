@@ -148,7 +148,7 @@ APR.RouteQuestStepList["Forever-Alliance-Class-Shaman-Call-of-Water"] = {
             -- A previous completion can bypass the repeatable pickup and turn-in steps.
             LootItems = { { itemID = 6637, quantity = 1, includeBank = false } },
             Coord = norric,
-            RaidIcon = { { npcID = 258043, questID = 94616 } },
+            RaidIcon = { { npcID = 258043 } },
             AllOf = { needsSapta },
             Zone = 1432,
         },

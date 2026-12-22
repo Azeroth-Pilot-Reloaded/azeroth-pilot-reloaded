@@ -197,7 +197,8 @@ function handlers.RenderRequirements(step, showStepDetails, currentStepIndex)
             else
                 local itemName = C_Item.GetItemInfo(item.itemID)
                 local name = itemName or UNKNOWN
-                APR.currentStep:AddQuestSteps("BUY_ITEM_" .. name, format(L["BUY_ITEM"], quantity, name), name)
+                local row = APR.currentStep:AddQuestSteps("BUY_ITEM_" .. name, format(L["BUY_ITEM"], quantity, name), name)
+                if row then row.raidIconQuestID = item.questID end
             end
         end
         if
@@ -239,13 +240,16 @@ function handlers.RenderRequirements(step, showStepDetails, currentStepIndex)
         for _, item in ipairs(step.LootItems) do
             local required = APR:GetCollectionRequiredQuantity(item)
             local count = APR:GetCollectionItemCount(item.itemID, item.includeBank)
-            if count >= required or (item.questID and C_QuestLog.IsQuestFlaggedCompleted(item.questID)) then
+            local done = count >= required or (item.questID and C_QuestLog.IsQuestFlaggedCompleted(item.questID))
+            if done then
                 completed = completed + 1
             end
             local name = C_Item.GetItemInfo(item.itemID) or UNKNOWN
             local label = format(L["LOOT_ITEM"], name)
             if required > 1 then label = label .. " (" .. count .. "/" .. required .. ")" end
-            APR.currentStep:AddQuestSteps(item.itemID, label, item.itemID)
+            local row = APR.currentStep:AddQuestSteps(item.itemID, label, item.itemID)
+            -- The normal row key uses the item ID, which is not a quest ID.
+            if row then row.raidIconQuestID = not done and item.questID or false end
         end
         if completed == #step.LootItems then
             APR:NextQuestStep()

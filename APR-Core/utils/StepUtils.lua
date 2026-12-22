@@ -747,6 +747,14 @@ function APR:SkipQuestStep()
     return self:CommitManualSkip(targetIndex)
 end--[[APR_DIAG]]; APR.SkipQuestStep = APRTrace("APR-Core/utils/StepUtils.lua:710:APR:SkipQuestStep#24", APR.SkipQuestStep)--[[/APR_DIAG]]
 
+-- QpartDB uses a shared objective list, keyed by the authored quest or by
+-- the legacy placeholder 1. The accepted variant can have a different ID.
+function APR:GetQpartDBObjectives(step, questID)
+    local objectives = step.Qpart
+    local key = objectives[questID] and questID or (objectives[1] and 1) or next(objectives)
+    return objectives[key], key
+end--[[APR_DIAG]]; APR.GetQpartDBObjectives = APRTrace("APR-Core/utils/StepUtils.lua:752:APR:GetQpartDBObjectives#25", APR.GetQpartDBObjectives)--[[/APR_DIAG]]
+
 -- Read quest progress without rendering handlers, changing the cursor or starting actions.
 -- Unknown action state remains a stopping point for manual rollback.
 function APR:IsRollbackStepComplete(step)
@@ -781,7 +789,7 @@ function APR:IsRollbackStepComplete(step)
                 if accepted(id) then selected = id; break end
             end
             if not selected then return false end
-            objectives = { [selected] = objectives[1] }
+            objectives = { [selected] = self:GetQpartDBObjectives(step, selected) }
         end
         local any = step.QpartPart ~= nil
         for id, indices in pairs(objectives) do

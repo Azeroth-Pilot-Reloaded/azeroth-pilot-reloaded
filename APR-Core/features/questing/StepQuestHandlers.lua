@@ -23,6 +23,7 @@ function handlers.Qpart(step, showStepDetails, currentStepIndex)
     APR:Debug("Qpart step detected")
     local questIDs = step.Qpart
     local questToHighlight = nil
+    local authoredQuestID
 
     if step.QpartDB then
         APR:Debug("QpartDB detected")
@@ -36,9 +37,9 @@ function handlers.Qpart(step, showStepDetails, currentStepIndex)
                 break
             end
         end
-        local newList = questIDs[1]
-        questIDs = {}
-        questIDs[wantedQuestId] = newList
+        local indices
+        indices, authoredQuestID = APR:GetQpartDBObjectives(step, wantedQuestId)
+        questIDs = { [wantedQuestId] = indices }
         APR:Debug("QpartDB questIDs updated: " .. tostring(wantedQuestId))
     end
 
@@ -95,7 +96,8 @@ function handlers.Qpart(step, showStepDetails, currentStepIndex)
                             .. tostring(questText)
                     )
 
-                    APR.currentStep:AddQuestSteps(questID, questText, objectiveIndex)
+                    local row = APR.currentStep:AddQuestSteps(questID, questText, objectiveIndex)
+                    if row then row.raidIconQuestAlias = authoredQuestID end
                 end
                 questToHighlight = questToHighlight or questID
             elseif not questData then
@@ -146,7 +148,8 @@ function handlers.PickUp(step, showStepDetails, currentStepIndex)
             APR:NextQuestStep()
             return true
         elseif showStepDetails then
-            APR.currentStep:AddQuestStepsWithDetails("PickUp", L["PICK_UP_Q"], { myQuestID })
+            local row = APR.currentStep:AddQuestStepsWithDetails("PickUp", L["PICK_UP_Q"], { myQuestID })
+            if row then row.raidIconQuestAlias = questIDs[1] end
         end
     else
         local completedCount = 0
@@ -207,7 +210,8 @@ function handlers.Done(step, showStepDetails, currentStepIndex)
         end
         if showStepDetails then
             if questToHighlight then
-                APR.currentStep:AddQuestStepsWithDetails("Done", L["TURN_IN_Q"], { questToHighlight })
+                local row = APR.currentStep:AddQuestStepsWithDetails("Done", L["TURN_IN_Q"], { questToHighlight })
+                if row then row.raidIconQuestAlias = doneList[1] end
             elseif missingQuestID then
                 ShowMissingQuest(missingQuestID)
             end
