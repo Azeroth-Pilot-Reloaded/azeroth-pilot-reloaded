@@ -77,7 +77,7 @@ local function GetObjectives(self, source, ids, mapID)
     if not action then return end
     local matches, variants = {}, {}
     for _, id in ipairs(ids) do
-        local indices = source.QpartDB and HasQuest(source.QpartDB, id) and source.Qpart[1]
+        local indices = source.QpartDB and HasQuest(source.QpartDB, id) and self:GetQpartDBObjectives(source, id)
             or source[action][id] or source[action][tostring(id)]
         if indices then
             matches[#matches + 1] = id
@@ -94,7 +94,7 @@ local function GetObjectives(self, source, ids, mapID)
     end
     if source.QpartDB and #matches > 1 then
         local step = CopyStep(self, source, mapID)
-        step.Qpart, step.QpartDB = { [1] = source.Qpart[1] }, matches
+        step.Qpart, step.QpartDB = { [1] = self:GetQpartDBObjectives(source, matches[1]) }, matches
         return { step }
     end
     return variants

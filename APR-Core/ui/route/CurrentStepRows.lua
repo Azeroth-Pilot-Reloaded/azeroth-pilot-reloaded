@@ -213,6 +213,8 @@ CompleteActionText = APRTrace("APR-Core/ui/route/CurrentStepRows.lua:70:Complete
 -- retires it only after its replacement has been rendered, then lays out once.
 function CurrentStep:BeginContentUpdate()
     self.contentUpdateActive = true
+    -- A render may finish on guidance alone, before PrepareRaidIcon runs.
+    self.pendingRaidIconNpcId, self.raidIconAdded = nil, false
     self.pendingActionText = APR.settings.profile.arrowActionText and { primary = {}, secondary = {}, seenActions = {} }
         or nil
 end--[[APR_DIAG]]
@@ -363,6 +365,7 @@ function CurrentStep:RecycleRow(container, key)
     end
     if container.font and container.rowKind ~= "divider" then container.font:Show() end
     container.key, container.questID, container.objectiveIndex = nil, nil, nil
+    container.raidIconQuestID, container.raidIconQuestAlias = nil, nil
     container.objectiveText, container.isScenario, container.isQuestObjective = nil, nil, nil
     container.step, container.imagePaths, container.layoutOffset = nil, nil, nil
     container.extraContentHeight, container.progressBarOnly = nil, nil
@@ -596,6 +599,7 @@ local function AcquireRow(self, list, key, kind, text, extra, color, dash)
         list[key] = container
     end
     self:TouchRow(container)
+    container.raidIconQuestID, container.raidIconQuestAlias = nil, nil
     container.showLeadingDash = dash ~= false
     SetText(container.font, (container.showLeadingDash and "- " or "") .. (text or ""))
     if container.textRole ~= role then
@@ -644,6 +648,7 @@ function CurrentStep:AddQuestSteps(questID, text, objectiveIndex, isScenario, no
     self:UpdateQuestObjectiveProgressBar(container, questID, objectiveIndex)
     self:MaybeAttachRaidIconButton(key)
     self:ReOrderQuestSteps()
+    return container
 end--[[APR_DIAG]]
 CurrentStep.AddQuestSteps =
     APRTrace("APR-Core/ui/route/CurrentStepRows.lua:435:CurrentStep:AddQuestSteps#31", CurrentStep.AddQuestSteps)--[[/APR_DIAG]]
@@ -806,6 +811,7 @@ function CurrentStep:AddQuestStepsWithDetails(key, text, entries)
     MeasureRow(container)
     self:MaybeAttachRaidIconButton(key)
     self:ReOrderQuestSteps()
+    return container
 end--[[APR_DIAG]]
 CurrentStep.AddQuestStepsWithDetails = APRTrace(
     "APR-Core/ui/route/CurrentStepRows.lua:521:CurrentStep:AddQuestStepsWithDetails#36",
@@ -864,6 +870,7 @@ function CurrentStep:AddExtraLineText(key, text, color, dash)
     end
     self:MaybeAttachRaidIconButton(rowKey)
     self:ReOrderQuestSteps()
+    return container
 end--[[APR_DIAG]]; CurrentStep.AddExtraLineText = APRTrace("APR-Core/ui/route/CurrentStepRows.lua:702:CurrentStep:AddExtraLineText#43", CurrentStep.AddExtraLineText)--[[/APR_DIAG]]
 
 local function AddDivider(self, list, key)
