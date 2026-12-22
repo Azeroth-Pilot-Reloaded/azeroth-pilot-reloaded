@@ -105,9 +105,7 @@ function APR:RenderCurrentStep()
         APR:SetRouteProgress(APR.ActiveRoute, 1, "initialize")
     end
 
-    local context = APR:CaptureStepContext()
     local currentStepIndex = APRData[APR.PlayerID][APR.ActiveRoute]
-    local currentStepToken = APR:GetCurrentStepToken(APR.ActiveRoute, currentStepIndex)
 
     APR:ResetMissingQuests()
 
@@ -122,6 +120,10 @@ function APR:RenderCurrentStep()
         return
     end
 
+    if self.RouteSync and self.RouteSync:Render() then return end
+    -- Leaving the companion view invalidates callbacks from the previous step.
+    local context = APR:CaptureStepContext()
+    local currentStepToken = APR:GetCurrentStepToken(APR.ActiveRoute, currentStepIndex)
     if APR.navigation then
         APR.navigation:ScheduleRouteCheck(currentStepToken)
     end
@@ -376,6 +378,7 @@ function APR:RenderCurrentStep()
             -- successor. Its prerequisite gate must already see that result.
             if APR.announcements then APR.announcements:RouteCompleted(completedRouteKey) end
             APRZoneCompleted[APR.PlayerID][currentRouteName] = true
+            if APR.RouteSync and APR.RouteSync:FinishChapter() then return end
 
             -- Define the route completion finalization as a callback
             local function finalizeRouteCompletion()

@@ -301,8 +301,10 @@ local function CollectMapPins(self)
     -- markers need route resolution and live filtered numbering below.
     if (not showWorldPins or worldCount <= 0) and (not profile.minimapshowNextSteps or miniCount <= 0) then return end
     local worldUsed, miniUsed, filtered = 0, 0, 0
-    local route = APR:GetRouteSteps(APR.ActiveRoute)
-    local definition = APR.RouteQuestStepList[APR.ActiveRoute]
+    local waiting = APR.RouteSync and APR.RouteSync.waiting
+    local route = waiting and waiting.steps or APR:GetRouteSteps(APR.ActiveRoute)
+    if waiting then current = 1 end
+    local definition = APR.RouteQuestStepList[waiting and waiting.key or APR.ActiveRoute]
     local routeMapID = definition.mapID or tonumber(APR.ActiveRoute:match("^(%d+)"))
     local last = math.min(#route, current + math.max(worldCount, miniCount))
     local zoneHint = APR:GetPlayerParentMapID()

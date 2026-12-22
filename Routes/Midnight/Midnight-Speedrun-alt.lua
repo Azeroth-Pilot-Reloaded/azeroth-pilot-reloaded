@@ -10,6 +10,7 @@ APR.RouteQuestStepList["2393-Midnight-Speedrun-alt"] = {
     },
     mapID = 2393,
     conditions = { Level = 80, MaxLevel = 90, HasAchievement = 42045 },
+    syncFallback = "2393-Midnight-Speedrun",
     requiredRoute = {},
     nextRoute = { "2395-The-War-of-Light-and-Shadow" },
     parallelSteps = {

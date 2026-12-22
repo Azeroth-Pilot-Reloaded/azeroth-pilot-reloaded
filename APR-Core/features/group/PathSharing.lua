@@ -115,11 +115,13 @@ local function Fingerprint(definition)
     return job.digest
 end--[[APR_DIAG]]; Fingerprint = APRTrace("APR-Core/features/group/PathSharing.lua:107:Fingerprint#16", Fingerprint)--[[/APR_DIAG]]
 
-function Sharing:BuildPacket(kind, routeKey)
+function Sharing:BuildPacket(kind, routeKey, synchronizedKeys)
     local packet = { v = P.VERSION, kind = kind, client = APR:GetGameVersion(), path = {}, routes = {} }
     if kind == "route" then
         if not (APRData.CustomRoute and APRData.CustomRoute[routeKey]) then return end
         packet.path[1] = routeKey
+    elseif synchronizedKeys then
+        packet.path = synchronizedKeys
     else
         for _, label in ipairs(APRCustomPath[APR.PlayerID] or {}) do
             local key = APR:GetRouteKeyFromDisplayName(label)
@@ -145,7 +147,7 @@ function Sharing:BuildPacket(kind, routeKey)
         return true
     end--[[APR_DIAG]]; add = APRTrace("APR-Core/features/group/PathSharing.lua:127:add#18", add)--[[/APR_DIAG]]
     for _, key in ipairs(packet.path) do if not add(key) then return end end
-    if kind == "path" and APR.ActiveRoute and not APR:IsTemporaryRouteActive() then
+    if not synchronizedKeys and kind == "path" and APR.ActiveRoute and not APR:IsTemporaryRouteActive() then
         local context = APR:CaptureStepContext()
         local progress = APR:GetGroupRouteProgress(context.route, context.index)
         local fingerprint = progress and Fingerprint(APR:GetRouteData(context.route))
@@ -207,6 +209,7 @@ function Sharing:Decline(request)
 end--[[APR_DIAG]]; Sharing.Decline = APRTrace("APR-Core/features/group/PathSharing.lua:195:Sharing:Decline#24", Sharing.Decline)--[[/APR_DIAG]]
 
 function Sharing:ShowNext()
+    if APR.RouteSync and APR.RouteSync:Resume() then return end
     if self.prompt or InCombatLockdown() or not Enabled() then return end
     local active = APR.UI.selectionDialog
     if active and active:IsShown() and (active ~= self.dialog or active.dialogGeneration ~= self.dialogGeneration) then return end
@@ -279,10 +282,16 @@ function Sharing:ReceiveData(sender, id, index, total, data)
 end--[[APR_DIAG]]; Sharing.ReceiveData = APRTrace("APR-Core/features/group/PathSharing.lua:243:Sharing:ReceiveData#31", Sharing.ReceiveData)--[[/APR_DIAG]]
 
 function Sharing:OnAddonMessage(_, prefix, message, channel, sender)
+    if APR.CanAccessValue and (not APR:CanAccessValue(prefix) or not APR:CanAccessValue(channel)
+        or not APR:CanAccessValue(message) or not APR:CanAccessValue(sender)) then return end
     if prefix ~= P.PREFIX or not Enabled() or channel ~= Channel() or type(message) ~= "string" or #message > 255 then return end
     local peer = names.PlayerKey(sender)
     local roster = self:Roster()
     if not peer or not roster[peer] then return end
+    if APR.RouteSync and message:sub(1, 4) == "S|1|" then
+        APR.RouteSync:Receive(peer, message)
+        return
+    end
     if message == "H|1" or message == "h|1" then
         self.peers[peer] = true
         self.helloReplies = self.helloReplies or {}
@@ -328,6 +337,7 @@ function Sharing:OnAddonMessage(_, prefix, message, channel, sender)
 end--[[APR_DIAG]]; Sharing.OnAddonMessage = APRTrace("APR-Core/features/group/PathSharing.lua:277:Sharing:OnAddonMessage#32", Sharing.OnAddonMessage)--[[/APR_DIAG]]
 
 function Sharing:RefreshRoster()
+    if APR.RouteSync then APR.RouteSync:CheckRoster() end
     if self.RefreshShareControls then self:RefreshShareControls() end
     self:Sweep()
     if not Enabled() then self.rosterSignature = nil; self.lastOffer = {}; return end
@@ -351,6 +361,7 @@ function Sharing:OnEnable()
 end--[[APR_DIAG]]; Sharing.OnEnable = APRTrace("APR-Core/features/group/PathSharing.lua:338:Sharing:OnEnable#35", Sharing.OnEnable)--[[/APR_DIAG]]
 
 function Sharing:OnDisable()
+    if APR.RouteSync then APR.RouteSync:Stop() end
     self:UnregisterAllEvents()
     if self.sweep then self.sweep:Cancel(); self.sweep = nil end
     if self.helloTimer then self.helloTimer:Cancel(); self.helloTimer = nil end

@@ -210,6 +210,7 @@ end--[[APR_DIAG]]
 Rows.Columns = APRTrace("APR-Core/ui/route/RouteBrowserRows.lua:109:Rows:Columns#14", Rows.Columns)--[[/APR_DIAG]]
 
 function Rows:Bind(row, record, index, browser, path)
+    local canEdit = not APR.RouteSync or APR.RouteSync:CanEdit()
     local selected = browser.selectedKey == record.key
     UI:SetListRowState(row, selected)
     local width = row:GetWidth()
@@ -227,8 +228,9 @@ function Rows:Bind(row, record, index, browser, path)
         Place(row.up, row, width - 74, 24)
         Place(row.down, row, width - 50, 24)
         Place(row.remove, row, width - 26, 24)
-        row.up:SetEnabled(index > 1)
-        row.down:SetEnabled(index < #APR.RouteCatalog:GetPath())
+        row.remove:SetEnabled(canEdit)
+        row.up:SetEnabled(canEdit and index > 1)
+        row.down:SetEnabled(canEdit and index < #APR.RouteCatalog:GetPath())
     else
         -- Expansion names can use more room than types, even at the same window size.
         local columns = row.aprRouteColumns
@@ -254,7 +256,7 @@ function Rows:Bind(row, record, index, browser, path)
         row.status:SetShown(columns.status[2] > 0)
         row.status:SetText(record.status)
         APR:SetFontStringRole(row.status, progress and progress.role or "muted")
-        row.add:SetEnabled(record.visibility == "visible" and not record.queued)
+        row.add:SetEnabled(canEdit and record.visibility == "visible" and not record.queued)
     end
 end--[[APR_DIAG]]
 Rows.Bind = APRTrace("APR-Core/ui/route/RouteBrowserRows.lua:124:Rows:Bind#15", Rows.Bind)--[[/APR_DIAG]]

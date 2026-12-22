@@ -58,6 +58,13 @@ class RouteSyntaxTests(unittest.TestCase):
         for key, route in self.catalog.routes.items():
             with self.subTest(file=self.catalog.sources[key], route=key):
                 self.schema.validate(key, route)
+                seen = {key}
+                fallback = route.get("syncFallback")
+                while fallback is not None:
+                    self.assertIn(fallback, self.catalog.routes)
+                    self.assertNotIn(fallback, seen, "Cyclic synchronization fallback")
+                    seen.add(fallback)
+                    fallback = self.catalog.routes[fallback].get("syncFallback")
                 steps = route.get("steps")
                 if steps is not None and (not steps or "steps" not in steps.get(1, {})):
                     self.assertTrue(steps and steps[len(steps)].get("RouteCompleted") is True,

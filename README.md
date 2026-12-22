@@ -158,6 +158,7 @@ See [controller controls and in-game checks](docs/gamepad.md) for setup, combat 
       <h3>🤝 &nbsp; Playing together</h3>
       <ul>
         <li><strong>Party progress panel</strong> showing route and step information shared by other APR users.</li>
+        <li><strong>Route sync</strong> lets party members opt into the inviter's path and use shortcuts everyone has unlocked. Choose Accompany to wait for the player furthest behind or Personal progress to go at your own pace. Leaving restores your path.</li>
         <li><strong>Automatic quest sharing</strong> with friends in your group when enabled.</li>
         <li><strong>Group quest prompts</strong> and scenario guidance where the selected route provides them.</li>
         <li><strong>Group display controls</strong> for received party data, panel visibility, scale, position, and text appearance.</li>
