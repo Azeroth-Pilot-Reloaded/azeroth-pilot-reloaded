@@ -411,6 +411,11 @@ checks continue to communicate with older APR releases.
 `party_group_sync_test.lua` also checks world-entry handshakes without a roster
 event, a receiver becoming ready after the first exchange, request cooldowns,
 unchanged progress, current group channels and cancellation without idle traffic.
+`route_sync_test.lua` connects isolated clients through a simulated party channel.
+It covers opt-in, compatible participants, preset changes, late positions, companion
+guidance, custom imports, temporary routes and restoration of personal queues.
+`route_sync_rules_test.lua` checks shared unlocks, conditional branches and local
+progress. `route_sync_ui_test.lua` covers the group header and dialog ownership.
 Regional-name fixtures also cover Forever surnames in roster, wire and display
 identities, legacy first-name payloads, namesakes and unchanged SavedVariables keys.
 UI tests use placeholder labels and do not validate localized wording or load

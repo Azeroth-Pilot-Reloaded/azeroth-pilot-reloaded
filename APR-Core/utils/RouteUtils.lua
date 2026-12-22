@@ -597,6 +597,47 @@ end--[[APR_DIAG]]
 APR.IsExactInterfaceVersion =
     APRTrace("APR-Core/utils/RouteUtils.lua:506:APR:IsExactInterfaceVersion#27", APR.IsExactInterfaceVersion)--[[/APR_DIAG]]
 
+-- An account predicate is a single permission. Two players may satisfy an
+-- "any of" list by completing different quests and still share its shortcut.
+function APR:RouteUnlockKey(kind, value)
+    if kind == "a" then
+        if type(value) == "number" then return kind .. value end
+        return
+    end
+    if type(value) ~= "table" or #value == 0 then return end
+    for i = 1, #value do
+        local id = value[i]
+        if type(id) ~= "number" or id < 1 or id % 1 ~= 0 then return end
+    end
+    local key = kind .. table.concat(value, ",")
+    if #key <= 1024 then return key end
+end--[[APR_DIAG]]; APR.RouteUnlockKey = APRTrace("APR-Core/utils/RouteUtils.lua:560:APR:RouteUnlockKey#29", APR.RouteUnlockKey)--[[/APR_DIAG]]
+
+-- Only route gates use the snapshot. Achievement actions, XP and native quest
+-- completion keep reading the actual character throughout the session.
+local function HasRouteUnlock(self, kind, value)
+    if self.routeSyncFlags then
+        return self.routeSyncFlags[self:RouteUnlockKey(kind, value)] == true
+    end
+    if kind == "a" then return self:HasAchievement(value) end
+    if not C_QuestLog or not C_QuestLog.IsQuestFlaggedCompletedOnAccount then return false end
+    if kind == "o" then return self:IsOneOfQuestsCompletedOnAccount(value) end
+    return self:IsQuestsCompletedOnAccount(value)
+end--[[APR_DIAG]]; HasRouteUnlock = APRTrace("APR-Core/utils/RouteUtils.lua:575:HasRouteUnlock#30", HasRouteUnlock)--[[/APR_DIAG]]
+
+function APR:MeetsRouteUnlocks(conditions)
+    return (not conditions.HasAchievement or HasRouteUnlock(self, "a", conditions.HasAchievement))
+        and (not conditions.DontHaveAchievement or not HasRouteUnlock(self, "a", conditions.DontHaveAchievement))
+        and (not conditions.IsOneOfQuestsCompletedOnAccount
+            or HasRouteUnlock(self, "o", conditions.IsOneOfQuestsCompletedOnAccount))
+        and (not conditions.IsOneOfQuestsUncompletedOnAccount
+            or not HasRouteUnlock(self, "o", conditions.IsOneOfQuestsUncompletedOnAccount))
+        and (not conditions.IsQuestsCompletedOnAccount
+            or HasRouteUnlock(self, "q", conditions.IsQuestsCompletedOnAccount))
+        and (not conditions.IsQuestsUncompletedOnAccount
+            or not HasRouteUnlock(self, "q", conditions.IsQuestsUncompletedOnAccount))
+end--[[APR_DIAG]]; APR.MeetsRouteUnlocks = APRTrace("APR-Core/utils/RouteUtils.lua:585:APR:MeetsRouteUnlocks#31", APR.MeetsRouteUnlocks)--[[/APR_DIAG]]
+
 function APR:AreConditionalFiltersMet(conditions, levelPolicy)
     if not conditions then return true end
     -- Guard the entire tree before Not can invert an unknown quest predicate
@@ -704,8 +745,7 @@ function APR:AreConditionalFiltersMet(conditions, levelPolicy)
         and (not conditions.Event or (conditions.Event ~= APR.EVENTS.Remix or self:IsRemixCharacter()))
         and (not conditions.InterfaceVersion or self:IsInterfaceVersion(conditions.InterfaceVersion))
         and (not conditions.InterfaceVersionExact or self:IsExactInterfaceVersion(conditions.InterfaceVersionExact))
-        and (not conditions.HasAchievement or self:HasAchievement(conditions.HasAchievement))
-        and (not conditions.DontHaveAchievement or not self:HasAchievement(conditions.DontHaveAchievement))
+        and self:MeetsRouteUnlocks(conditions)
         and (not conditions.HasAura or self:HasAura(conditions.HasAura))
         and (not conditions.DontHaveAura or not self:HasAura(conditions.DontHaveAura))
         and (not conditions.HasSpell or self:IsSpellKnown(conditions.HasSpell))
@@ -721,21 +761,8 @@ function APR:AreConditionalFiltersMet(conditions, levelPolicy)
         and (not conditions.IsOneOfQuestsUncompleted or not self:IsOneOfQuestsCompleted(
             conditions.IsOneOfQuestsUncompleted
         ))
-        and (not conditions.IsOneOfQuestsCompletedOnAccount or self:IsOneOfQuestsCompletedOnAccount(
-            conditions.IsOneOfQuestsCompletedOnAccount
-        ))
-        and (not conditions.IsOneOfQuestsUncompletedOnAccount or not self:IsOneOfQuestsCompletedOnAccount(
-            conditions.IsOneOfQuestsUncompletedOnAccount
-        ))
         and (not conditions.IsQuestsCompleted or self:IsQuestsCompleted(conditions.IsQuestsCompleted))
         and (not conditions.IsQuestsUncompleted or not self:IsQuestsCompleted(conditions.IsQuestsUncompleted))
-        and (not conditions.IsQuestsCompletedOnAccount or self:IsQuestsCompletedOnAccount(
-            conditions.IsQuestsCompletedOnAccount
-        ))
-        and (
-            not conditions.IsQuestsUncompletedOnAccount
-            or not self:IsQuestsCompletedOnAccount(conditions.IsQuestsUncompletedOnAccount)
-        )
 end--[[APR_DIAG]]
 APR.AreConditionalFiltersMet =
     APRTrace("APR-Core/utils/RouteUtils.lua:512:APR:AreConditionalFiltersMet#28", APR.AreConditionalFiltersMet)--[[/APR_DIAG]]

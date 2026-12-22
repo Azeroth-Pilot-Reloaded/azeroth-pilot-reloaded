@@ -1409,6 +1409,7 @@ FindConditionBasedStartingRouteKey = APRTrace(
 )--[[/APR_DIAG]]
 
 function APR.routeconfig:GetSpeedRunPrefab(withDungeons)
+    if APR.RouteSync and APR.RouteSync:Preset("GetSpeedRunPrefab", withDungeons) then return true end
     if APR:GetGameVersion() == APR.GAME_VERSIONS.Forever then
         local plan = PlanForeverSpeedrun(withDungeons)
         if not plan then return false end
@@ -1460,6 +1461,7 @@ APR.routeconfig.GetSpeedRunPrefab = APRTrace(
 )--[[/APR_DIAG]]
 
 function APR.routeconfig:BuildAllQuestsPrefab(expansion)
+    if APR.RouteSync and APR.RouteSync:Preset("BuildAllQuestsPrefab", expansion) then return true end
     local definition = PREFAB_POPUP_DEFINITIONS.all_quests
     if not IsExpansionInPopupDefinition(definition, expansion) then
         APR.questionDialog:CreateMessagePopup(definition.unavailableMessage, OKAY)
@@ -1482,6 +1484,7 @@ APR.routeconfig.BuildAllQuestsPrefab = APRTrace(
 )--[[/APR_DIAG]]
 
 function APR.routeconfig:BuildDungeonPrefab(scope)
+    if APR.RouteSync and APR.RouteSync:Preset("BuildDungeonPrefab", scope) then return true end
     scope = scope or "forever_dungeons"
     local faction = UnitFactionGroup("player")
     if APR:GetGameVersion() ~= APR.GAME_VERSIONS.Forever or (faction ~= "Horde" and faction ~= "Alliance") then
@@ -1516,6 +1519,7 @@ APR.routeconfig.OpenDungeonPopup = APRTrace(
 )--[[/APR_DIAG]]
 
 function APR.routeconfig:BuildLevelingPrefab(expansion, scope, prefabType)
+    if APR.RouteSync and APR.RouteSync:Preset("BuildLevelingPrefab", expansion, scope, prefabType) then return true end
     scope = scope or (expansion == APR.EXPANSIONS.Forever and expansion or nil)
     prefabType = prefabType or APR.PREFAB_TYPES.Leveling
     if prefabType ~= APR.PREFAB_TYPES.Leveling and prefabType ~= APR.PREFAB_TYPES.Dungeons then return false end
@@ -1590,6 +1594,7 @@ APR.routeconfig.OpenLevelingPopup = APRTrace(
 )--[[/APR_DIAG]]
 
 function APR.routeconfig:GetStartingZonePrefab(suppressUpdate, prefabType)
+    if APR.RouteSync and APR.RouteSync:Preset("GetStartingZonePrefab", suppressUpdate, prefabType) then return true end
     local parentMapID = APR:GetPlayerParentMapID()
     prefabType = prefabType or APR.PREFAB_TYPES.StartingZone
 

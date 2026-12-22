@@ -466,6 +466,7 @@ function APR.npcInteraction:HandleGossip(event, step, ...)
     end
 
     if event == "GOSSIP_SHOW" then
+        if APR.RouteSync and APR.RouteSync.waiting then return end
         -- Exit function if you press Ctrl/shift/alt key before the
         if IsModifierKeyDown() then
             return
@@ -521,6 +522,7 @@ APR.npcInteraction.HandleGossip = APRTrace(
 )--[[/APR_DIAG]]
 
 function APR.npcInteraction:HandleQuestGreeting(event, step, ...)
+    if APR.RouteSync and APR.RouteSync.waiting then return end
     if APR.routeValidationPending or APR.routeValidationFailed then return end
     local profile = APR:GetSettingsProfile()
     local autoAccept = profile and profile.autoAccept

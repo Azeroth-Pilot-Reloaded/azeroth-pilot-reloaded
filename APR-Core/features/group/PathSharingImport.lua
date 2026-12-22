@@ -147,7 +147,7 @@ function Sharing:CaptureImportContext(request)
 end--[[APR_DIAG]]; Sharing.CaptureImportContext = APRTrace("APR-Core/features/group/PathSharingImport.lua:142:Sharing:CaptureImportContext#4", Sharing.CaptureImportContext)--[[/APR_DIAG]]
 
 function Sharing:ImportContextCurrent(request)
-    return self:RequestCurrent(request) and not InCombatLockdown() and not APR.routeValidationPending
+    return not (request.kind == "path" and APR.routeSyncFlags) and self:RequestCurrent(request) and not InCombatLockdown() and not APR.routeValidationPending
         and not APR.routeValidationFailed and not APR:IsTemporaryRouteActive()
         and APRCustomPath == request.paths and APRCustomPath[APR.PlayerID] == request.path
         and P.Equal(request.path or {}, request.pathSnapshot)
@@ -155,6 +155,11 @@ function Sharing:ImportContextCurrent(request)
 end--[[APR_DIAG]]; Sharing.ImportContextCurrent = APRTrace("APR-Core/features/group/PathSharingImport.lua:149:Sharing:ImportContextCurrent#5", Sharing.ImportContextCurrent)--[[/APR_DIAG]]
 
 function Sharing:ShowImport(request)
+    if request.kind == "path" and APR.routeSyncFlags then
+        self:Status("GROUP_PATH_SHARE_BUSY")
+        self:Decline(request)
+        return
+    end
     if not self:RequestCurrent(request) then self.prompt = nil; return end
     local stage = self:Prepare(request.packet)
     if not stage or #stage.path == 0 then

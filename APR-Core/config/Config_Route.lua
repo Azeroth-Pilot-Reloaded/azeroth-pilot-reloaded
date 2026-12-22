@@ -60,6 +60,7 @@ function APR.routeconfig:InitRouteConfig()
                 self.levelResetBuild.pathUpdate = true
                 return
             end
+            if APR.RouteSync and APR.RouteSync:PathEdited() then return end
             self.levelResetRequest = nil
             -- to trigger the frame
             APR:Debug("Caller: APR.routeconfig:InitRouteConfig/Custom_Path_Update -> GetCurrentRouteMapIDsAndName")
@@ -115,6 +116,7 @@ function APR.routeconfig:SendCustomPathUpdate(suppressUpdate, preserveActiveRout
     if suppressUpdate or self._isBuildingSpeedrunPrefab then
         return
     end
+    if APR.RouteSync and APR.RouteSync:PathEdited() then return end
     -- Editing the queue only affects the engine when its selected route changes.
     -- Explicit resets and preset replacements keep the full refresh by default.
     if preserveActiveRoute and not self.levelResetBuild and APR.ActiveRoute then
@@ -176,6 +178,7 @@ APR.routeconfig.CheckIsCustomPathEmpty = APRTrace(
 ) --[[/APR_DIAG]]
 
 local function GetLevelResetPrompt(routeData)
+    if APR.routeSyncFlags then return end
     if routeData and routeData.notSkippable then return nil end
     if APR.Level == 10 or APR.Level == APR.PreviousMaxLvl then
         if

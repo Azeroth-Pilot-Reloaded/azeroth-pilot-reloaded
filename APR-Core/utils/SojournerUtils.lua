@@ -30,15 +30,17 @@ local sojournerPartySyncWarned = {}
 --- sojournerAchievementID and the player has earned that achievement.
 ---@return boolean eligible true when auto-skip CAN apply
 ---@return table|nil routeData the route table (for further inspection)
-function APR:IsSojournerSkipEligible()
-    local routeData = self.RouteQuestStepList and self.RouteQuestStepList[self.ActiveRoute]
+function APR:IsSojournerSkipEligible(route)
+    local routeData = self.RouteQuestStepList and self.RouteQuestStepList[route or self.ActiveRoute]
     if not routeData then return false, nil end
     if routeData.category ~= APR.CATEGORIES.Sojourner then return false, nil end
 
     local achievementID = routeData.sojournerAchievementID
     if not achievementID then return false, nil end
 
-    if not self:HasAchievement(achievementID) then return false, nil end
+    if self.routeSyncFlags then
+        if not self.routeSyncFlags["a" .. achievementID] then return false, nil end
+    elseif not self:HasAchievement(achievementID) then return false, nil end
 
     return true, routeData
 end--[[APR_DIAG]]
@@ -51,18 +53,14 @@ APR.IsSojournerSkipEligible =
 ---@param route string|nil route key (defaults to ActiveRoute)
 ---@return boolean
 function APR:IsSojournerSkipActive(route)
-    route = route or self.ActiveRoute
-    local profile = self:GetSettingsProfile()
-    if not profile or not profile.sojournerSkipCampaign then return false end
-
-    local routeData = self.RouteQuestStepList and self.RouteQuestStepList[route]
-    if not routeData then return false end
-    if routeData.category ~= APR.CATEGORIES.Sojourner then return false end
-
-    local achievementID = routeData.sojournerAchievementID
-    if not achievementID then return false end
-
-    return self:HasAchievement(achievementID)
+    if self.routeSyncFlags then
+        if not self.routeSyncFlags.skip then return false end
+    else
+        local profile = self:GetSettingsProfile()
+        if not profile or not profile.sojournerSkipCampaign then return false end
+    end
+    local eligible = self:IsSojournerSkipEligible(route)
+    return eligible
 end--[[APR_DIAG]]
 APR.IsSojournerSkipActive =
     APRTrace("APR-Core/utils/SojournerUtils.lua:51:APR:IsSojournerSkipActive#2", APR.IsSojournerSkipActive)--[[/APR_DIAG]]
@@ -72,15 +70,8 @@ APR.IsSojournerSkipActive =
 ---@param step table the current step
 ---@return boolean shouldSkip
 function APR:ShouldSojournerSkipStep(step)
-    if not step then return false end
-
-    local profile = self:GetSettingsProfile()
-    if not profile or not profile.sojournerSkipCampaign then return false end
-
-    if not self:IsStepCampaignQuest(step) then return false end
-
-    local eligible = self:IsSojournerSkipEligible()
-    return eligible
+    if not step or not self:IsSojournerSkipActive() then return false end
+    return self:IsStepCampaignQuest(step)
 end--[[APR_DIAG]]
 APR.ShouldSojournerSkipStep =
     APRTrace("APR-Core/utils/SojournerUtils.lua:70:APR:ShouldSojournerSkipStep#3", APR.ShouldSojournerSkipStep)--[[/APR_DIAG]]
@@ -94,6 +85,7 @@ APR.ShouldSojournerSkipStep =
 --- The popup is only shown once per route (tracked in char DB).
 ---@param step table the current step
 function APR:MaybeSojournerPrompt(step)
+    if self.routeSyncFlags then return end
     if not step then return end
     if not self:IsStepCampaignQuest(step) then return end
 
@@ -127,7 +119,8 @@ function APR:MaybeSojournerPrompt(step)
         APRTrace(
             "APR-Core/utils/SojournerUtils.lua:123:callback#5", --[[/APR_DIAG]]
             function() -- Accept: enable auto-skip
-                if APR.PlayerID ~= player or APR.ActiveRoute ~= route or APR:GetSettingsProfile() ~= profile then
+                if APR.routeSyncFlags or APR.PlayerID ~= player or APR.ActiveRoute ~= route
+                    or APR:GetSettingsProfile() ~= profile then
                     return
                 end
                 -- This is a profile preference, so advancing a step or refreshing
@@ -154,6 +147,7 @@ APR.MaybeSojournerPrompt =
 --- who are on the same Sojourner route. If there is a mismatch, show a
 --- warning popup listing each member and their state.
 function APR:CheckSojournerPartySync()
+    if self.routeSyncFlags then return end
     if not IsInGroup() then return end
 
     -- Only warn once per route per session

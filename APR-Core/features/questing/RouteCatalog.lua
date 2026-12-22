@@ -407,6 +407,7 @@ Catalog.ToggleFavorite =
     APRTrace("APR-Core/features/questing/RouteCatalog.lua:283:Catalog:ToggleFavorite#14", Catalog.ToggleFavorite)--[[/APR_DIAG]]
 
 local function AddRouteToPath(catalog, record, restart)
+    if APR.RouteSync and not APR.RouteSync:CanEdit() then return false end
     if APR:GetRouteVisibility(record.key) ~= "visible" then return false end
     for _, label in ipairs(catalog:GetPath()) do
         if label == record.label then return false end
@@ -423,6 +424,7 @@ end--[[APR_DIAG]]
 AddRouteToPath = APRTrace("APR-Core/features/questing/RouteCatalog.lua:291:AddRouteToPath#15", AddRouteToPath)--[[/APR_DIAG]]
 
 function Catalog:ChangePath(record, action, restart)
+    if APR.RouteSync and not APR.RouteSync:CanEdit() then return false end
     if not record then return false end
     local path, index = self:GetPath()
     for i, label in ipairs(path) do

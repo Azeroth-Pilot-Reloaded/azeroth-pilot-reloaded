@@ -167,6 +167,10 @@ APR-Core/features/group/PathSharingProtocol.lua
 APR-Core/features/group/PathSharing.lua
 APR-Core/features/group/PathSharingImport.lua
 APR-Core/features/group/PathSharingUI.lua
+APR-Core/features/group/RouteSyncRules.lua
+APR-Core/features/group/RouteSync.lua
+APR-Core/features/group/RouteSyncProgress.lua
+APR-Core/features/group/RouteSyncUI.lua
 APR-Core/features/group/PartyFinder.lua
 APR-Core/features/group/PartyFinderDirect.lua
 APR-Core/features/group/PartyFinderWorld.lua

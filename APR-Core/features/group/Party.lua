@@ -472,12 +472,12 @@ local AddTeamMate = --[[APR_DIAG]]
         end --[[APR_DIAG]]
     )--[[/APR_DIAG]]
 
-function APR.party:GetStepDescription(route, stepID)
+function APR.party:GetStepDescription(route, stepID, skipNote)
     if not route or not stepID then return "" end
     local step = APR:GetGroupRouteStep(route, stepID)
     if not step then return "" end
 
-    local stepText = APR:GetStepString(step)
+    local stepText = APR:GetStepString(step, skipNote)
     if step.KillNPC then stepText = APR:GetDungeonKillText(step.KillNPC) end
     local questIDs = {}
     local added = {}

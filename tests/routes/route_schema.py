@@ -173,6 +173,8 @@ class RouteSchema:
         route_conditions = {name: self.condition_fields[name] for name in (
             "AnyOf InterfaceVersion InterfaceVersionExact DontHaveSpell IsQuestReadyForTurnIn "
             "HasAchievement DontHaveAchievement Faction Race Class ClassNot Event AlliedRace "
+            "IsQuestsCompletedOnAccount IsQuestsUncompletedOnAccount AllOf Not "
+            "IsOneOfQuestsCompletedOnAccount IsOneOfQuestsUncompletedOnAccount "
             "IsQuestCompleted IsQuestUncompleted BeLvl ClassSpec Zones").split()}
         route_conditions.update(Level=number(1), MinLevel=number(1), MaxLevel=number(1))
         self.route_condition = obj(route_conditions)
@@ -329,7 +331,7 @@ class RouteSchema:
             "sojournerAchievementID": ID, "delve": obj({}),
             "steps": union(steps, array(scenario, 1)), "scenarios": array(scenario),
             "parallelSteps": array(obj({"conditions": condition, "steps": array(declared_step, 1), "repeatable": BOOL}, required=("steps",))),
-            "requiredRoute": array(TEXT),
+            "requiredRoute": array(TEXT), "syncFallback": TEXT,
             "nextRoute": array(union(TEXT, obj({"route": TEXT, "conditions": condition}, required=("route",)))),
             "prefab": mapping(constants("PREFAB_TYPES"), union(NUMBER,
                               obj({"index": NUMBER, "conditions": condition, "endLevel": ID}, required=("index",)))),

@@ -109,6 +109,7 @@ function APR:OnInitialize()
     APRScenarioCompleted[self.PlayerID] = APRScenarioCompleted[self.PlayerID] or {}
     APRItemLooted[self.PlayerID] = APRItemLooted[self.PlayerID] or {}
 
+    if self.RouteSync then self.RouteSync:Restore(self.PlayerID) end
     if self.NormalizeSavedRouteLabels then self:NormalizeSavedRouteLabels() end
 
     APRGossipValidated = APRGossipValidated or {}

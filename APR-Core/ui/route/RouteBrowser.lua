@@ -125,7 +125,7 @@ function Browser:Refresh(rebuild, resetScroll)
     local scope, scopeCount = self.selectedScope.label, self.selectedScope.count
     self.count:SetText(scope .. " (" .. #records .. (#records ~= scopeCount and " / " .. scopeCount or "") .. ")")
     self.pathTitle:SetText(L["CUSTOM_PATH"] .. " (" .. #APR.RouteCatalog:GetPath() .. ")")
-    self.clearPath:SetEnabled(#APR.RouteCatalog:GetPath() > 0)
+    self.clearPath:SetEnabled(#APR.RouteCatalog:GetPath() > 0 and (not APR.RouteSync or APR.RouteSync:CanEdit()))
     self:RefreshShareButton()
     self.empty:SetShown(#records == 0)
     self.pathEmpty:SetShown(#APR.RouteCatalog:GetPath() == 0)
@@ -212,7 +212,7 @@ function Browser:Create(parent)
             tooltip = "SPEEDRUN_TOOLTIPS",
             --[[APR_DIAG]]
             action = APRTrace("APR-Core/ui/route/RouteBrowser.lua:130:callback#10", --[[/APR_DIAG]] function()
-                if APR:GetGameVersion() ~= APR.GAME_VERSIONS.Forever then APRCustomPath[APR.PlayerID] = {} end
+                if not APR.routeSyncFlags and APR:GetGameVersion() ~= APR.GAME_VERSIONS.Forever then APRCustomPath[APR.PlayerID] = {} end
                 APR.routeconfig:GetSpeedRunPrefab()
             end--[[APR_DIAG]]) --[[/APR_DIAG]],
         },
@@ -389,6 +389,7 @@ function Browser:Create(parent)
             UI:ShowConfirmationDialog(
                 L["CLEAR_CUSTOM_PATH"], --[[APR_DIAG]]
                 APRTrace("APR-Core/ui/route/RouteBrowser.lua:195:callback#24", --[[/APR_DIAG]] function()
+                    if APR.RouteSync and not APR.RouteSync:CanEdit() then return end
                     APRCustomPath[APR.PlayerID] = {}
                     APR.routeconfig:SendCustomPathUpdate()
                 end--[[APR_DIAG]]) --[[/APR_DIAG]],
@@ -464,7 +465,8 @@ function Browser:RefreshPrefabs()
         local journal = button.prefabKind == "quest_log"
         local supported = journal or APR.routeconfig:HasPrefab(button.prefabKind, true)
         button:SetShown(supported)
-        button:SetEnabled(journal or (supported and APR.routeconfig:HasPrefab(button.prefabKind)))
+        button:SetEnabled((not APR.RouteSync or APR.RouteSync:CanEdit())
+            and (journal or (supported and APR.routeconfig:HasPrefab(button.prefabKind))))
         if supported then self.prefabs[#self.prefabs + 1] = button end
     end
     self.prefabPanel:SetShown(#self.prefabs > 0)

@@ -738,7 +738,8 @@ function APR:ClearTemporaryRoute(options)
     end
 
     local recoveringQuest = state.kind == "quest_recovery"
-    local previousRouteKey = (not recoveringQuest or self:IsQuestRecoveryParentCurrent()) and state.previousRouteKey
+    local previousRouteKey = not state.resumePrimaryPath
+        and (not recoveringQuest or self:IsQuestRecoveryParentCurrent()) and state.previousRouteKey
     local restoredRouteKey = previousRouteKey or self:GetPrimaryCustomPathRouteKey()
     if restoredRouteKey and (not self:GetRouteData(restoredRouteKey)
         or (recoveringQuest and not self:CanStartRoute(restoredRouteKey)))

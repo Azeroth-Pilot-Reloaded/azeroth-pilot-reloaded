@@ -7,6 +7,7 @@ local Sharing = APR.PathSharing
 local L = LibStub("AceLocale-3.0"):GetLocale("APR")
 
 function Sharing:RefreshShareControls()
+    if APR.RouteSync then APR.RouteSync:RefreshButton() end
     if PartyFrameHeader and PartyFrameHeader.SharePathButton then
         PartyFrameHeader.SharePathButton:SetEnabled(self:IsAvailable() == true)
     end

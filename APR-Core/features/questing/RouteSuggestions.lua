@@ -300,6 +300,7 @@ getRouteDisplayName =
     APRTrace("APR-Core/features/questing/RouteSuggestions.lua:241:getRouteDisplayName#12", getRouteDisplayName)--[[/APR_DIAG]]
 
 function APR:ActivateRouteFromTemporaryTrigger(routeKey)
+    if self.routeSyncFlags then return end
     if not routeKey then
         return
     end
@@ -325,7 +326,7 @@ APR.ActivateRouteFromTemporaryTrigger = APRTrace(
 canSuggestTemporaryRoute = --[[APR_DIAG]]
     APRTrace("APR-Core/features/questing/RouteSuggestions.lua:275:callback#14", --[[/APR_DIAG]] function(self)
         local profile = self.GetSettingsProfile and self:GetSettingsProfile()
-        if profile and profile.enableAddon == false then return false end
+        if self.routeSyncFlags or (profile and profile.enableAddon == false) then return false end
         if APR.GetRouteSuggestionDontAsk and APR:GetRouteSuggestionDontAsk() then
             return false
         end
