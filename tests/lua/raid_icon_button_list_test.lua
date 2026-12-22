@@ -226,3 +226,50 @@ assert(#ui.raidIconButtons == 0,
 renderInferred("synthetic-step-b", false)
 assert(#ui.raidIconButtons == 1 and ui.raidIconButtons[1].questID == 10,
     "A new step discards inferred associations and retains the ordinary unmatched-target fallback")
+
+-- Pickup and turn-in rows store quest IDs on their visible details, not the header.
+for _, action in ipairs({ "PickUp", "Done" }) do
+    local function renderDetails(ids)
+        ui:BeginContentUpdate()
+        ui:Reset()
+        ui:PrepareRaidIcon({ RaidIcon = {
+            { npcID = 101, questID = 10 },
+            { npcID = 202, questID = 20 },
+            { npcID = 303, questID = 20, objectiveIndex = 1 },
+        } })
+        ui:AddQuestStepsWithDetails(action, "Quest list", ids)
+        APR.fillersFrame:AddFillerStep(40, "Unrelated item", 1)
+        ui:EndContentUpdate(true)
+    end
+    renderDetails({ 10, 20 })
+    local buttons = ui.raidIconButtons
+    assert(#buttons == 2 and buttons[1].questHost == ui.questsList[action] and buttons[2].questHost == ui.questsList[action],
+        "Each listed quest can own a target, but a header cannot satisfy an objective binding")
+    assert(buttons[1].questID == 10 and buttons[2].questID == 20)
+    renderDetails({ 20 })
+    assert(#buttons == 1 and buttons[1].npcID == 202 and buttons[1]:GetAttribute("macrotext"):find("Second", 1, true),
+        "Reusing a header must replace the old action with the remaining quest's target")
+    renderDetails({ 30 })
+    assert(#buttons == 0, "A removed detail cannot keep its target on the next quest")
+end
+
+local function sharedTarget(firstQuest, secondQuest)
+    ui:BeginContentUpdate()
+    ui:Reset()
+    ui:PrepareRaidIcon({ RaidIcon = {
+        { npcID = 101, questID = 10, objectiveIndex = 1 },
+        { npcID = 101, questID = 20, objectiveIndex = 1 },
+    } })
+    if firstQuest then ui:AddQuestSteps(10, "Collect hides", 1) end
+    if secondQuest then ui:AddQuestSteps(20, "Collect claws", 1) end
+    ui:AddQuestSteps(30, "Unrelated quest", 1)
+    ui:EndContentUpdate(true)
+end
+sharedTarget(true, true)
+assert(#ui.raidIconButtons == 1 and ui.raidIconButton.questID == 10, "The first active binding owns the shared target")
+sharedTarget(false, true)
+assert(ui.raidIconButton.questID == 20, "The target moves to the remaining quest")
+sharedTarget(true, false)
+assert(ui.raidIconButton.questID == 10, "The last authored binding must not overwrite an earlier one")
+sharedTarget(false, false)
+assert(not ui.raidIconButton, "The target disappears after its last objective")

@@ -246,7 +246,8 @@ function handlers.Waypoint(step, showStepDetails, currentStepIndex)
         APR:NextQuestStep()
         return true
     elseif showStepDetails then
-        APR.currentStep:AddExtraLineText("Waypoint" .. questID, APR:CheckWaypointText())
+        local row = APR.currentStep:AddExtraLineText("Waypoint" .. questID, APR:CheckWaypointText())
+        if row then row.raidIconQuestID = questID end
     end
 end--[[APR_DIAG]]
 handlers.Waypoint =

@@ -10,31 +10,82 @@ local Rail = APR.RaidIconButtons
 APR.currentStep.raidIconButtons = Rail.buttons
 
 local function ShowTargetTooltip(button)
+    local name = APR:GetRaidIconNpcName(button.npcID)
+    -- The tooltip may be the first successful lookup after a cold cache.
+    if name and not button:GetAttribute("type1") then Rail:RefreshMacros() end
     if not APR:BeginGameTooltip(button, "ANCHOR_BOTTOM") then return end
     APR:AddTooltipLine(GameTooltip, TARGET, "currentStep", "accent")
-    APR:AddTooltipLine(GameTooltip, APR:GetRaidIconNpcName(button.npcID) or tostring(button.npcID),
-        "currentStep", "base", true)
+    APR:AddTooltipLine(GameTooltip, name or tostring(button.npcID), "currentStep", "base", true)
     GameTooltip:Show()
 end--[[APR_DIAG]]; ShowTargetTooltip = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:12:ShowTargetTooltip#1", ShowTargetTooltip)--[[/APR_DIAG]]
 
-local function HideTargetTooltip() APR:HideGameTooltip() end--[[APR_DIAG]]; HideTargetTooltip = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:20:HideTargetTooltip#2", HideTargetTooltip)--[[/APR_DIAG]]
+local function HideTargetTooltip() APR:HideGameTooltip() end--[[APR_DIAG]]; HideTargetTooltip = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:22:HideTargetTooltip#2", HideTargetTooltip)--[[/APR_DIAG]]
 
 local function SetAttribute(button, key, value)
     if button:GetAttribute(key) ~= value then button:SetAttribute(key, value) end
-end--[[APR_DIAG]]; SetAttribute = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:22:SetAttribute#3", SetAttribute)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; SetAttribute = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:24:SetAttribute#3", SetAttribute)--[[/APR_DIAG]]
+
+-- A creature hyperlink can return no data until the client has loaded its name.
+-- Share one bounded retry across buttons, even if the same step renders again.
+local retryDelays = { 0.2, 0.5, 1, 2, 4 }
+local retryKey, retryTimer, retryIndex
+local function UpdateNameRetry(key)
+    if key ~= retryKey then
+        if retryTimer then retryTimer:Cancel() end
+        retryKey, retryTimer, retryIndex = key, nil, 1
+    end
+    if not key or retryTimer or not retryDelays[retryIndex] or not (C_Timer and C_Timer.NewTimer) then return end
+    local timer
+    timer = C_Timer.NewTimer(retryDelays[retryIndex], --[[APR_DIAG]]APRTrace("APR-Core/ui/route/RaidIconButtons.lua:39:callback#5", --[[/APR_DIAG]]function()
+        if retryTimer ~= timer then return end
+        retryTimer = nil
+        retryIndex = retryIndex + 1
+        Rail:RefreshMacros()
+    end--[[APR_DIAG]])--[[/APR_DIAG]])
+    retryTimer = timer
+end--[[APR_DIAG]]; UpdateNameRetry = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:32:UpdateNameRetry#4", UpdateNameRetry)--[[/APR_DIAG]]
 
 function Rail:RefreshMacros()
-    if not self.buttons[1] then self.pendingMacros = nil; return end
+    if not self.buttons[1] then
+        UpdateNameRetry(nil)
+        self.pendingMacros = nil
+        return
+    end
     if InCombatLockdown() then self.pendingMacros = true return end
     self.pendingMacros = nil
-    local all = APR:BuildRaidIconMacro(self.targets, nil, self.markerIndices)
-    for index, button in ipairs(self.buttons) do
+    local missing, rematch
+    for _, button in ipairs(self.buttons) do
         local macro = APR:BuildRaidIconMacro(button.npcID, nil, button.targetIndex)
+        local ready = macro ~= ""
+        if not ready then
+            missing = true
+        elseif button.awaitingTargetName and select(2, APR:GetRaidIconNpcName(button.npcID)) then
+            button.awaitingTargetName = nil
+            rematch = true
+        end
+        if button.targetReady ~= ready then
+            button.targetReady = ready
+            button:SetAlpha(ready and 1 or 0.5)
+        end
         SetAttribute(button, "macrotext", macro)
-        SetAttribute(button, "apr-target-all-macro", all)
-        SetAttribute(button, "type1", macro ~= "" and "macro" or nil)
+        SetAttribute(button, "type1", ready and "macro" or nil)
     end
-end--[[APR_DIAG]]; Rail.RefreshMacros = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:26:Rail:RefreshMacros#4", Rail.RefreshMacros)--[[/APR_DIAG]]
+    local all = #self.buttons == 1 and self.buttons[1]:GetAttribute("macrotext")
+        or APR:BuildRaidIconMacro(self.targets, nil, self.markerIndices)
+    for _, button in ipairs(self.buttons) do SetAttribute(button, "apr-target-all-macro", all) end
+    UpdateNameRetry(missing and table.concat(self.targets, ","))
+    -- Resolve the row on the next render, without moving a button under a click.
+    if rematch and APR.event and APR.event.QueueStepRefresh then APR.event:QueueStepRefresh() end
+end--[[APR_DIAG]]; Rail.RefreshMacros = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:48:Rail:RefreshMacros#6", Rail.RefreshMacros)--[[/APR_DIAG]]
+
+-- The pointer can stay over a pooled button across steps. A late name then has
+-- no OnEnter to arm the action before the secure template handles the click.
+local function PrepareTargetClick(button, mouseButton, down)
+    if mouseButton ~= "LeftButton" or not button.npcID then return end
+    -- Check cached names against live units on press. Retry on release only
+    -- if still unresolved. RefreshMacros defers all protected writes in combat.
+    if down or not button.targetReady then Rail:RefreshMacros() end
+end--[[APR_DIAG]]; PrepareTargetClick = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:83:PrepareTargetClick#7", PrepareTargetClick)--[[/APR_DIAG]]
 
 local function AcquireButton(index, parent)
     local button = Rail.pool[index]
@@ -44,6 +95,7 @@ local function AcquireButton(index, parent)
         button:SetNormalTexture("Interface\\TargetingFrame\\UI-RaidTargetingIcon_8")
         button:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight")
         button:RegisterForClicks("AnyUp", "AnyDown")
+        button:SetScript("PreClick", PrepareTargetClick)
         button:SetScript("OnEnter", ShowTargetTooltip)
         button:SetScript("OnLeave", HideTargetTooltip)
         if APR.RegisterSkinTarget then
@@ -54,7 +106,7 @@ local function AcquireButton(index, parent)
         button:SetParent(parent)
     end
     return button
-end--[[APR_DIAG]]; AcquireButton = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:38:AcquireButton#5", AcquireButton)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; AcquireButton = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:90:AcquireButton#8", AcquireButton)--[[/APR_DIAG]]
 
 -- Use the same stable key ordering as CurrentStepRows.
 local function VisibleRows(list, fillers)
@@ -62,7 +114,7 @@ local function VisibleRows(list, fillers)
     for key, row in pairs(list or {}) do
         if not row.stale and not row.hiddenInCombat then keys[#keys + 1] = key end
     end
-    table.sort(keys, --[[APR_DIAG]]APRTrace("APR-Core/ui/route/RaidIconButtons.lua:64:callback#7", --[[/APR_DIAG]]function(a, b)
+    table.sort(keys, --[[APR_DIAG]]APRTrace("APR-Core/ui/route/RaidIconButtons.lua:117:callback#10", --[[/APR_DIAG]]function(a, b)
         if fillers then
             local left, right = list[a], list[b]
             local leftID, rightID = tonumber(left.questID), tonumber(right.questID)
@@ -75,15 +127,38 @@ local function VisibleRows(list, fillers)
     end--[[APR_DIAG]])--[[/APR_DIAG]])
     for _, key in ipairs(keys) do rows[#rows + 1] = list[key] end
     return rows
-end--[[APR_DIAG]]; VisibleRows = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:59:VisibleRows#6", VisibleRows)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; VisibleRows = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:112:VisibleRows#9", VisibleRows)--[[/APR_DIAG]]
 
 local function ResolveHost(id, rows, extras, objectives)
-    local binding = (APR.currentStep.raidIconQuestBindings or {})[id]
+    local bindings = (APR.currentStep.raidIconQuestBindings or {})[id]
         or (APR.currentStep.raidIconInferredBindings or {})[id]
-    if binding then
-        for _, row in ipairs(rows) do
-            if row.questID == binding.questID and
-                (not binding.objectiveIndex or tonumber(row.objectiveIndex) == binding.objectiveIndex) then return row end
+    if bindings then
+        for _, binding in ipairs(bindings) do
+            for _, row in ipairs(rows) do
+                -- Item and waypoint rows have their own UI keys. Quest variants
+                -- can display a different ID from the one used by the guide.
+                if row.raidIconQuestID ~= nil then
+                    if not binding.objectiveIndex and row.raidIconQuestID == binding.questID then
+                        return row, binding.questID
+                    end
+                elseif row.questID and (row.questID == binding.questID or row.raidIconQuestAlias == binding.questID)
+                    and (not binding.objectiveIndex or tonumber(row.objectiveIndex) == binding.objectiveIndex) then
+                    return row
+                end
+                -- Pickup and turn-in headers group the remaining quests in their detail lines.
+                if not binding.objectiveIndex and row.rowKind == "details" then
+                    for _, detail in ipairs(row.subTexts) do
+                        if detail.questID == binding.questID or row.raidIconQuestAlias == binding.questID then
+                            return row, detail.questID
+                        end
+                    end
+                end
+            end
+            if not binding.objectiveIndex then
+                for _, row in ipairs(extras) do
+                    if row.raidIconQuestID == binding.questID then return row, binding.questID end
+                end
+            end
         end
         return false -- An explicit objective that vanished must never fall back to another row.
     else
@@ -91,7 +166,8 @@ local function ResolveHost(id, rows, extras, objectives)
         local match
         if localized and type(name) == "string" and name ~= "" then
             for _, row in ipairs(rows) do
-                if type(row.questID) == "number" and tonumber(row.objectiveIndex) and not row.isScenario then
+                if row.raidIconQuestID == nil and type(row.questID) == "number"
+                    and tonumber(row.objectiveIndex) and not row.isScenario then
                     local data = objectives[row.questID]
                     if data == nil then
                         data = C_QuestLog and C_QuestLog.GetQuestObjectives and C_QuestLog.GetQuestObjectives(row.questID) or false
@@ -110,13 +186,13 @@ local function ResolveHost(id, rows, extras, objectives)
         if match then
             APR.currentStep.raidIconInferredBindings = APR.currentStep.raidIconInferredBindings or {}
             APR.currentStep.raidIconInferredBindings[id] = {
-                questID = match.questID, objectiveIndex = tonumber(match.objectiveIndex),
+                { questID = match.questID, objectiveIndex = tonumber(match.objectiveIndex) },
             }
             return match
         end
+        return rows[1] or extras[#extras], nil, not localized and #rows > 0
     end
-    return rows[1] or extras[#extras]
-end--[[APR_DIAG]]; ResolveHost = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:69:ResolveHost#8", ResolveHost)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; ResolveHost = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:132:ResolveHost#11", ResolveHost)--[[/APR_DIAG]]
 
 function Rail:Flush(deferHostLayout)
     if InCombatLockdown() then return end
@@ -140,9 +216,11 @@ function Rail:Flush(deferHostLayout)
     local previous, objectives, active = {}, {}, {}
     self.markerIndices = {}
     for targetIndex, id in ipairs(targets) do
-        local host = ResolveHost(id, rows, extras, objectives)
+        local host, detailQuestID, awaitingName = ResolveHost(id, rows, extras, objectives)
         if host ~= false then
-            active[#active + 1] = { id = id, host = host, targetIndex = targetIndex }
+            active[#active + 1] = {
+                id = id, host = host, targetIndex = targetIndex, detailQuestID = detailQuestID, awaitingName = awaitingName,
+            }
             self.markerIndices[id] = targetIndex
         end
     end
@@ -180,7 +258,9 @@ function Rail:Flush(deferHostLayout)
         end
         button.anchorHost, button.anchorAdjacent = host or parent, adjacent
         previous[host or parent] = button
-        button.npcID, button.questID, button.objectiveIndex = id, host and host.questID, host and host.objectiveIndex
+        button.npcID, button.questID = id, entry.detailQuestID or (host and host.questID)
+        button.awaitingTargetName = entry.awaitingName
+        button.objectiveIndex = host and host.objectiveIndex
         button.railRight, button.railParent, button.questHost = right, parent, host
         self.buttons[index] = button
         button.targetIndex = targetIndex
@@ -211,9 +291,9 @@ function Rail:Flush(deferHostLayout)
     elseif APR.fillersFrame.RefreshFillersFrame then
         APR.fillersFrame:RefreshFillersFrame(true)
     end
-end--[[APR_DIAG]]; Rail.Flush = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:100:Rail:Flush#9", Rail.Flush)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Rail.Flush = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:181:Rail:Flush#12", Rail.Flush)--[[/APR_DIAG]]
 
 function Rail:SetTargets(value, deferHostLayout)
     self.pendingTargets = APR:NormalizeRaidIconTargets(APR.settings.profile.currentStepShow and value or nil)
     self:Flush(deferHostLayout)
-end--[[APR_DIAG]]; Rail.SetTargets = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:158:Rail:SetTargets#10", Rail.SetTargets)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; Rail.SetTargets = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:280:Rail:SetTargets#13", Rail.SetTargets)--[[/APR_DIAG]]

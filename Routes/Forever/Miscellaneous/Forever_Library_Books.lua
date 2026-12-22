@@ -668,7 +668,7 @@ APR.RouteQuestStepList["Forever-Library-Books"] = {
 
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 48.94, 86.54),
             Range = 5,
-            RaidIcon = { { npcID = 211033, questID = 78150 } },
+            RaidIcon = { { npcID = 211033 } },
             Faction = "Alliance",
             IsQuestNotOnQuest = 78150,
             IsQuestUncompleted = 78150,
@@ -691,7 +691,7 @@ APR.RouteQuestStepList["Forever-Library-Books"] = {
             Note = { "FOREVER_MISC_LIBRARY_OPTIONAL_NECKLACE_QUEST" },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1458, 73.4, 33),
             Range = 5,
-            RaidIcon = { { npcID = 211022, questID = 78150 } },
+            RaidIcon = { { npcID = 211022 } },
             Faction = "Horde",
             IsQuestNotOnQuest = 78150,
             IsQuestUncompleted = 78150,
@@ -1122,7 +1122,7 @@ APR.RouteQuestStepList["Forever-Library-Books"] = {
 
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 48.94, 86.54),
             Range = 5,
-            RaidIcon = { { npcID = 211033, questID = 79536 } },
+            RaidIcon = { { npcID = 211033 } },
             Faction = "Alliance",
             IsQuestNotOnQuest = 79536,
             IsQuestUncompleted = 79536,
@@ -1453,7 +1453,7 @@ APR.RouteQuestStepList["Forever-Library-Books"] = {
 
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1453, 48.94, 86.54),
             Range = 5,
-            RaidIcon = { { npcID = 211033, questID = 82208 } },
+            RaidIcon = { { npcID = 211033 } },
             Faction = "Alliance",
             IsQuestNotOnQuest = 82208,
             IsQuestUncompleted = 82208,

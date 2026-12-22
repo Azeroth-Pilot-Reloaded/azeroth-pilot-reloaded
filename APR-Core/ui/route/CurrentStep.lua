@@ -1150,7 +1150,10 @@ function APR.currentStep:PrepareRaidIcon(step, bindingContext)
     local entries = type(value) == "table" and (value.npcID and { value } or value) or {}
     for _, entry in ipairs(entries) do
         if type(entry) == "table" and entry.npcID and entry.questID then
-            self.raidIconQuestBindings[entry.npcID] = entry
+            -- One NPC can serve several quests, even though it has just one button.
+            local bindings = self.raidIconQuestBindings[entry.npcID] or {}
+            bindings[#bindings + 1] = entry
+            self.raidIconQuestBindings[entry.npcID] = bindings
         end
     end
     local targets = APR:NormalizeRaidIconTargets(value)
@@ -1407,12 +1410,15 @@ function APR.currentStep:ProcessPendingStepButtons()
         or next(self.pendingRaidIconRequests)
     self:ProcessPendingButtonResets()
     self:RecycleCombatRows()
-    APR.RaidIconButtons:Flush(needsLayout)
 
     for questsListKey, data in pairs(self.pendingButtonRequests) do
         self:CreateSecureStepButton(questsListKey, data.itemID, data.attribute, data.equipSlot, data.itemTarget)
         self.pendingButtonRequests[questsListKey] = nil
     end
+
+    -- The target sits beside the final item/spell action. Resolving its anchor
+    -- before creating that action would leave both controls on the same spot.
+    APR.RaidIconButtons:Flush(needsLayout)
 
     for questsListKey, npcID in pairs(self.pendingRaidIconRequests) do
         self:CreateSecureRaidIconButton(questsListKey, npcID)

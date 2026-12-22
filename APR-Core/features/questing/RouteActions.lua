@@ -623,7 +623,7 @@ function APR:HandleRouteAction(step)
                 self.currentStep:AddQuestSteps(key, self:GetRouteActionText(key, rule, true, state, step), key, false, true)
             end
             if self.currentStep and key == "TameBeast" then
-                self.currentStep:AddStepButton(key .. "-spell", rule.spellID or 1515, "spell")
+                self.currentStep:AddStepButton(key .. "-" .. key, rule.spellID or 1515, "spell")
                 if rule.npcID then self.currentStep:AddRaidIconButton(key .. "-target", rule.npcID) end
             elseif self.currentStep and key == "Repair" and rule.npcID then
                 self.currentStep:AddRaidIconButton(key .. "-target", rule.npcID)

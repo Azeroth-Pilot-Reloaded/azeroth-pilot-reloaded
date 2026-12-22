@@ -3807,7 +3807,7 @@ APR.RouteQuestStepList["Forever-Horde-Stranglethorn-Vale-Third-Visit"] = {
         {
             BuyMerchant = { { itemID = 4595, quantity = 5, targetStock = true, optional = true } },
             Coord = { x = 495.34, y = -14451.69 },
-            RaidIcon = { { npcID = 2832, questID = 8554 } },
+            RaidIcon = { { npcID = 2832 } },
             AllOf = {
                 { ItemCount = { itemID = 4457, count = 10, operator = ">=" } },
                 { ItemCount = { itemID = 4595, count = 5, operator = "<" } },
