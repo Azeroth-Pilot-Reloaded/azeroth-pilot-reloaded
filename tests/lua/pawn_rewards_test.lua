@@ -11,6 +11,7 @@ local function newEnvironment(saved, pawnScales, client)
         combat = false,
         class = "MAGE",
         classID = 8,
+        catalogReads = 0,
         statsReads = 0,
         itemCalls = {},
     }
@@ -161,16 +162,19 @@ local function newEnvironment(saved, pawnScales, client)
     }
     function PawnIsReady() return env.ready end
     function PawnGetAllScalesEx()
+        env.catalogReads = env.catalogReads + 1
         local list = {}
         for name, scale in pairs(PawnCommon.Scales) do
             local visible = scale.Visible
             if visible == nil then visible = name ~= "Hidden" end
-            list[#list + 1] = {
-                Name = name,
-                LocalizedName = name .. " label",
-                IsVisible = visible,
-                IsProvider = scale.Provider ~= nil,
-            }
+            if not scale.Provider or scale.ProviderActive ~= false then
+                list[#list + 1] = {
+                    Name = name,
+                    LocalizedName = name .. " label",
+                    IsVisible = visible,
+                    IsProvider = scale.Provider ~= nil,
+                }
+            end
         end
         return list
     end
@@ -678,6 +682,9 @@ scorer = module:GetScorer()
 local visibleAPI = PawnIsScaleVisible
 PawnIsScaleVisible = nil
 assert(module:GetSelectedScale() == "pawn:Untagged", "Older Pawn APIs retain the filtered snapshot fallback")
+PawnCommon.Scales.Untagged.Visible = false
+assert(select(2, scorer("item:700006")) == false, "A catalog-only visibility change also suspends an untagged choice")
+PawnCommon.Scales.Untagged.Visible = true
 PawnIsScaleVisible = visibleAPI
 PawnSetScaleVisible("Untagged", false)
 assert(pending(module, "pawn:Untagged"), "A hidden untagged scale stops before the visibility debounce")
@@ -916,6 +923,77 @@ do
     assert(not e.visible and select(2, e.module:GetScorer()) == "apr", "Another build cannot override the refusal")
     local other = newEnvironment({}, scales, "forever")
     assert(not other.visible and other.module:GetScorer()("item:700010") == 90, "Decisions stay on the character")
+end
+
+-- A batch checks only its active weights, even with many hidden contenders.
+for _, client in ipairs({ "retail", "forever" }) do
+    for _, explicit in ipairs({ false, true }) do
+        local scales = { Active = { ClassID = 8, SpecID = 1, Values = { Intellect = 2 } } }
+        for i = 1, 49 do
+            scales["Unused" .. i] = { ClassID = 8, SpecID = 1, Visible = false, Values = { Intellect = i + 2 } }
+        end
+        local e = newEnvironment({}, scales, client)
+        local m = e.module
+        if explicit then assert(m:SetSelectedScale("Active")) end
+        e.statsReads, e.catalogReads = 0, 0
+        local batch = assert(m:GetScorer())
+        assert(e.catalogReads == 1 and e.statsReads == 50, "One snapshot starts a batch")
+        e.statsReads, e.catalogReads = 0, 0
+        for i = 1, 100 do
+            local value, known = batch("item:" .. i)
+            assert(value == 20 and known)
+        end
+        assert(e.statsReads == 100 and e.catalogReads == 0, "Only the active version is read once per item")
+
+        scales.Unused1.Values.Intellect = 100
+        assert(batch("item:101") == 20, "An unrelated edit leaves the active score intact")
+        scales.Unused1.Visible = true
+        if explicit then
+            assert(batch("item:102") == 20, "An explicit choice disambiguates competing scales")
+        else
+            assert(select(2, batch("item:102")) == false and #e.itemCalls == 101,
+                "A direct visibility change stops scoring before the next item")
+        end
+        scales.Unused1.Visible = false
+        batch = assert(m:GetScorer())
+        scales.Active.Values.Intellect = 9
+        assert(select(2, batch("item:103")) == false and pending(m, "pawn:Active"),
+            "An in-place edit without a notification cannot score until approved")
+        assert(m:SetSelectedScale("Active") and m:GetScorer()("item:104") == 90)
+        assert(select(2, batch("item:105")) == false, "Later approval cannot change an old batch's weights")
+        batch = assert(m:GetScorer())
+        assert(m:SetSelectedScale("Unused1") and select(2, batch("item:106")) == false)
+        assert(m:GetScorer()("item:107") == 1000)
+    end
+end
+
+-- Catalog membership, a legacy auto record and a newly visible competitor
+-- must be checked before scoring, including without a visibility helper.
+for _, legacy in ipairs({ false, true }) do
+    local scales = {
+        Active = { ClassID = 8, SpecID = 1, Provider = "Fixture", ProviderActive = true, Values = { Intellect = 2 } },
+        Retired = { ClassID = 8, SpecID = 1, Provider = "Fixture", ProviderActive = false, Values = { Intellect = 3 } },
+    }
+    local e = newEnvironment({}, scales)
+    if legacy then PawnIsScaleVisible = nil end
+    local m = e.module
+    local batch = assert(m:GetScorer())
+    APR.settings.db.char.rewardPawnScales["spec:101"] = { mode = "auto" }
+    e.statsReads = 0
+    assert(batch("item:201") == 20 and e.statsReads == 1, "An inactive provider is not a second choice")
+    scales.New = { ClassID = 8, SpecID = 1, Values = { Intellect = 5 } }
+    assert(select(2, batch("item:202")) == false and #e.itemCalls == 1,
+        "A new matching scale interrupts the batch without waiting for a refresh")
+    scales.New = nil
+    batch = assert(m:GetScorer())
+    assert(batch("item:203") == 20, "A fresh batch can recover after the ambiguity is resolved")
+    scales.Active.ProviderActive = false
+    assert(select(2, batch("item:204")) == false, "Saved values cannot keep a retired provider active")
+    scales.Active.ProviderActive = true
+    assert(m:SetSelectedScale("Active"))
+    batch = assert(m:GetScorer())
+    scales.Active.ProviderActive = false
+    assert(select(2, batch("item:205")) == false and pending(m, "pawn:Active"))
 end
 
 -- Automatic selection uses metadata, never the order or display name of scales.

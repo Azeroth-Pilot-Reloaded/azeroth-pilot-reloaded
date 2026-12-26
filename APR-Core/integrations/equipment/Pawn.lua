@@ -198,11 +198,16 @@ local function matchesCharacterClass(name, row, classID)
 end--[[APR_DIAG]]
 matchesCharacterClass = APRTrace("APR-Core/integrations/equipment/Pawn.lua:132:matchesCharacterClass#14", matchesCharacterClass)--[[/APR_DIAG]]
 
-function PawnRewards:ReadScales()
-    if not pawnReady() then return end
+local function scaleRows()
     local ok, list = --[[APR_DIAG]]
         APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](PawnGetAllScalesEx)
-    if not ok or type(list) ~= "table" then return end
+    if ok and type(list) == "table" then return list end
+end--[[APR_DIAG]]; scaleRows = APRTrace("APR-Core/integrations/equipment/Pawn.lua:182:scaleRows#17", scaleRows)--[[/APR_DIAG]]
+
+function PawnRewards:ReadScales()
+    if not pawnReady() then return end
+    local list = scaleRows()
+    if not list then return end
     local scales = {}
     local classID = UnitClass and select(3, UnitClass("player"))
     for _, row in ipairs(list) do
@@ -214,7 +219,8 @@ function PawnRewards:ReadScales()
             and matchesCharacterClass(row.Name, row, classID)
         then
             local signature = fingerprint(row.Name)
-            if signature then
+            local live = PawnCommon and PawnCommon.Scales and PawnCommon.Scales[row.Name]
+            if signature and type(live) == "table" then
                 local label = ordinary(row.LocalizedName) and type(row.LocalizedName) == "string" and row.LocalizedName
                     or row.Name
                 scales[row.Name] = {
@@ -222,6 +228,7 @@ function PawnRewards:ReadScales()
                     label = label,
                     fingerprint = signature,
                     custom = not row.IsProvider,
+                    providerActive = live.ProviderActive,
                     visible = ordinary(row.IsVisible) and row.IsVisible == true,
                 }
             end
@@ -428,21 +435,23 @@ function PawnRewards:GetPreference()
 end--[[APR_DIAG]]; PawnRewards.GetPreference = APRTrace("APR-Core/integrations/equipment/Pawn.lua:6:PawnRewards:GetPreference#1", PawnRewards.GetPreference)--[[/APR_DIAG]]
 
 local function matchesAutomaticBuild(scale, context)
-    if not context.classID or scale.ClassID ~= context.classID then return false end
+    if type(scale) ~= "table" or not context.classID or not ordinary(scale.ClassID) or scale.ClassID ~= context.classID then
+        return false
+    end
     if not ordinary(scale.Role) then return false end
     if context.role and scale.Role and scale.Role ~= context.role then return false end
-    if context.pawnSpec then return scale.SpecID == context.pawnSpec end
+    if context.pawnSpec then return ordinary(scale.SpecID) and scale.SpecID == context.pawnSpec end
     -- Forever's native class spec is not a talent build. A single visible
     -- class scale is instead an unambiguous, per-character Pawn choice.
     return context.client == "forever"
 end--[[APR_DIAG]]; matchesAutomaticBuild = APRTrace("APR-Core/integrations/equipment/Pawn.lua:435:matchesAutomaticBuild#328", matchesAutomaticBuild)--[[/APR_DIAG]]
 
-function PawnRewards:GetAutomaticScale()
+function PawnRewards:GetAutomaticScale(snapshot)
     if self.active == false or not pawnReady() then return end
     local char, context = character()
     if not char then return end
     local candidate
-    for name, record in pairs(self:ReadScales() or {}) do
+    for name, record in pairs(snapshot or self:ReadScales() or {}) do
         local scale = PawnCommon.Scales[name]
         if record.visible and matchesAutomaticBuild(scale, context) then
             if candidate then return end -- No arbitrary tie-break between different weights.
@@ -462,36 +471,43 @@ function PawnRewards:GetAutomaticScale()
     return candidate.name
 end--[[APR_DIAG]]; PawnRewards.GetAutomaticScale = APRTrace("APR-Core/integrations/equipment/Pawn.lua:13:PawnRewards:GetAutomaticScale#2", PawnRewards.GetAutomaticScale)--[[/APR_DIAG]]
 
-function PawnRewards:GetSelectedScale()
-    if not self.ready and pawnReady() then self:UpdateSnapshot() end
+local function explicitChoice(record)
+    return type(record) == "table" and type(record.name) == "string" and type(record.fingerprint) == "string"
+end--[[APR_DIAG]]; explicitChoice = APRTrace("APR-Core/integrations/equipment/Pawn.lua:435:explicitChoice#31", explicitChoice)--[[/APR_DIAG]]
+
+local function explicitScaleAvailable(scale)
+    local live = PawnCommon and PawnCommon.Scales and PawnCommon.Scales[scale.name]
+    if type(live) ~= "table" or live.ProviderActive ~= scale.providerActive then return false end
+    if not scale.custom or live.ClassID ~= nil then return true end
+    if type(PawnIsScaleVisible) ~= "function" then
+        for _, row in ipairs(scaleRows() or {}) do
+            if type(row) == "table" and ordinary(row.Name) and row.Name == scale.name then
+                return matchesCharacterClass(scale.name, row)
+            end
+        end
+        return false
+    end
+    local ok, visible = --[[APR_DIAG]]APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](PawnIsScaleVisible, scale.name)
+    return ok and ordinary(visible) and visible == true
+end--[[APR_DIAG]]; explicitScaleAvailable = APRTrace("APR-Core/integrations/equipment/Pawn.lua:439:explicitScaleAvailable#32", explicitScaleAvailable)--[[/APR_DIAG]]
+
+function PawnRewards:GetSelectedScale(snapshot)
+    if not snapshot and not self.ready and pawnReady() then self:UpdateSnapshot() end
     local char, context = character()
     local record = char and char.rewardPawnScales[context.key]
-    if type(record) ~= "table" or type(record.name) ~= "string" or type(record.fingerprint) ~= "string" then
+    if not explicitChoice(record) then
         if type(record) == "table" and record.mode == "apr" then return "apr", true end
-        local automatic, pending = self:GetAutomaticScale()
+        local automatic, pending = self:GetAutomaticScale(snapshot)
         if pending then return "pawn:" .. pending, false end
         return automatic and ("pawn:" .. automatic) or "apr", true
     end
     -- Choice and availability are independent: an unresolved explicit choice
     -- must never authorize the default scorer, even during the debounce interval.
     local choice = "pawn:" .. record.name
-    if self.active == false or not pawnReady() or fingerprint(record.name) ~= record.fingerprint then
-        return choice, false
-    end
     local scale = self.scales and self.scales[record.name]
-    if not scale then return choice, false end
-    local pawnScale = PawnCommon and PawnCommon.Scales and PawnCommon.Scales[record.name]
-    if
-        scale.custom
-        and type(pawnScale) == "table"
-        and pawnScale.ClassID == nil
-        and type(PawnIsScaleVisible) == "function"
-    then
-        local ok, visible = --[[APR_DIAG]]
-            APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](PawnIsScaleVisible, record.name)
-        if not ok or not ordinary(visible) or visible ~= true then return choice, false end
-    end
-    return choice, true
+    if self.active == false or not pawnReady() or not scale then return choice, false end
+    local signature = snapshot and scale.fingerprint or fingerprint(record.name)
+    return choice, signature == record.fingerprint and explicitScaleAvailable(scale)
 end--[[APR_DIAG]]
 PawnRewards.GetSelectedScale =
     APRTrace("APR-Core/integrations/equipment/Pawn.lua:305:PawnRewards:GetSelectedScale#26", PawnRewards.GetSelectedScale)--[[/APR_DIAG]]
@@ -570,27 +586,78 @@ local function canRecommend(item, name, slot)
 end--[[APR_DIAG]]
 canRecommend = APRTrace("APR-Core/integrations/equipment/Pawn.lua:461:canRecommend#30", canRecommend)--[[/APR_DIAG]]
 
+-- Older versions expose visibility only in catalog rows. This list also
+-- disambiguates inactive providers, which can remain in the saved scales.
+local function uniqueInCatalog(name, context, scales)
+    local found = false
+    for _, row in ipairs(scaleRows() or {}) do
+        if type(row) == "table" and ordinary(row.Name) and type(row.Name) == "string" and row.Name ~= ""
+            and ordinary(row.IsVisible) and row.IsVisible == true and matchesAutomaticBuild(scales[row.Name], context) then
+            if row.Name ~= name then return false end
+            found = true
+        end
+    end
+    return found
+end--[[APR_DIAG]]; uniqueInCatalog = APRTrace("APR-Core/integrations/equipment/Pawn.lua:546:uniqueInCatalog#37", uniqueInCatalog)--[[/APR_DIAG]]
+
+-- A competitor can appear or change build/visibility without a hook. Check
+-- eligibility live without sorting a catalog or fingerprinting unused scales.
+local function stillUnique(candidate, context)
+    local scales = PawnCommon and PawnCommon.Scales
+    if type(scales) ~= "table" then return false end
+    local name = candidate.name
+    if type(PawnIsScaleVisible) ~= "function" then return uniqueInCatalog(name, context, scales) end
+    local found = false
+    for other, scale in pairs(scales) do
+        if ordinary(other) and type(other) == "string" and other ~= "" and matchesAutomaticBuild(scale, context) then
+            local ok, visible = --[[APR_DIAG]]APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](PawnIsScaleVisible, other)
+            if not ok or not ordinary(visible) then return false end
+            if visible == true then
+                if other == name then
+                    if scale.ProviderActive ~= candidate.providerActive then return false end
+                    found = true
+                elseif scale.Provider and not scale.ProviderActive then
+                    return uniqueInCatalog(name, context, scales)
+                else
+                    return false
+                end
+            end
+        end
+    end
+    return found
+end--[[APR_DIAG]]; stillUnique = APRTrace("APR-Core/integrations/equipment/Pawn.lua:560:stillUnique#38", stillUnique)--[[/APR_DIAG]]
+
+local function currentSelection(scale, key)
+    local char, context = character()
+    if not char or context.key ~= key then return false end
+    local record = char.rewardPawnScales[key]
+    if explicitChoice(record) then
+        return record.name == scale.name and record.fingerprint == scale.fingerprint and explicitScaleAvailable(scale)
+    end
+    if type(record) == "table" and record.mode == "apr" then return false end
+    return scaleDecision(char, buildDecisions(char, key), scale) == "confirmed" and stillUnique(scale, context)
+end--[[APR_DIAG]]; currentSelection = APRTrace("APR-Core/integrations/equipment/Pawn.lua:585:currentSelection#39", currentSelection)--[[/APR_DIAG]]
+
 function PawnRewards:GetScorer()
     self:UpdateSnapshot()
-    local choice, ready = self:GetSelectedScale()
+    local choice, ready = self:GetSelectedScale(self.scales)
     local key = specializationKey()
     -- Contract for every scoring consumer: source state distinguishes an APR
     -- choice from pending Pawn; identity pins a decision to its confirmed weights.
     if choice == "apr" then return nil, "apr", "apr:" .. key end
     if not ready then return nil, "pending" end
     local name = choice:sub(6)
-    local signature = self.scales[name].fingerprint
+    local scale = self.scales[name]
+    local signature = scale.fingerprint
     local recommendations = recommendationContext(name)
     if not recommendations then return nil, "pending" end
     local identity = key .. "\031" .. choice .. "\031" .. signature .. "\031" .. recommendations
     return  --[[APR_DIAG]]APRTrace("APR-Core/integrations/equipment/Pawn.lua:358:callback#29", --[[/APR_DIAG]] function(link, slot)
-        local currentChoice, currentReady = self:GetSelectedScale()
         if
             self.active == false
-            or not currentReady
             or not pawnReady()
-            or specializationKey() ~= key
-            or currentChoice ~= choice
+            or not self.scales[name]
+            or not currentSelection(scale, key)
             or fingerprint(name) ~= signature
             or recommendationContext(name) ~= recommendations
         then
