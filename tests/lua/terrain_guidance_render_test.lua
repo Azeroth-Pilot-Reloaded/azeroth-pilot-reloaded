@@ -58,10 +58,41 @@ nav._routedStepContext = {}
 nav._routeInputs = nav:CapturePlanningInputs(authored, path[1], nav._routedStepContext)
 for _, state in ipairs({"planning", "waiting_data", "no_path"}) do
     nav.state = state
-    APR.Arrow:SetCoord()
-    APR.Arrow:UpdatePosition()
+    APR.Arrow.lastTextureCell = nil
+    nav:Notify()
     assert(APR.Arrow.Active and APR.ArrowFrame:IsShown() and APR.Arrow.provisionalTarget
-        and APR.Arrow.x == final.y and APR.Arrow.y == final.x and advances == 0)
+        and APR.Arrow.x == final.y and APR.Arrow.y == final.x and advances == 0
+        and APR.Arrow.lastTextureCell, "Paint the bearing immediately, without an arrow tick or quest advancement")
+end
+-- A replan can outlive a retained bend. Either the arrow itself or a map
+-- consumer can be the first to discover that the old proof is gone.
+do
+    local originalProvider, originalPosition = APR.NavigationData.GetWalkingProvider, APR.GetNavigationPlayerPosition
+    local valid, walking = true, {}
+    function walking:CanFollowWalkingSegment() return valid end
+    function APR.NavigationData:GetWalkingProvider() return walking end
+    function APR:GetNavigationPlayerPosition() return path[1] end
+    nav.state = "planning"
+    for _, mapFirst in ipairs({false, true}) do
+        valid = true
+        nav.retainedArrow = {walkPoint=path[2], Coord={x=40,y=0}, instanceID=0,
+            context=nav._routedStepContext, inputs=nav._routeInputs}
+        nav:Notify()
+        for _ = 1, 64 do
+            now = now + .025
+            APR.Arrow:UpdatePosition()
+            assert(APR.Arrow.Active and APR.ArrowFrame:IsShown() and APR.Arrow.x == 40 and not APR.Arrow.provisionalTarget)
+        end
+        valid = false
+        APR.navigationGeometryRevision = (APR.navigationGeometryRevision or 0) + 1
+        if mapFirst then assert(not nav:GetRetainedArrow()) end
+        APR.Arrow.lastTextureCell = nil
+        APR.Arrow:UpdatePosition()
+        assert(APR.Arrow.Active and APR.ArrowFrame:IsShown() and APR.Arrow.provisionalTarget
+            and APR.Arrow.x == final.y and APR.Arrow.y == final.x and APR.Arrow.lastTextureCell and advances == 0,
+            "The same update must draw the replacement bearing without advancing the quest")
+    end
+    APR.NavigationData.GetWalkingProvider, APR.GetNavigationPlayerPosition = originalProvider, originalPosition
 end
 nav.start.isInstance = true
 APR.Arrow:SetCoord()

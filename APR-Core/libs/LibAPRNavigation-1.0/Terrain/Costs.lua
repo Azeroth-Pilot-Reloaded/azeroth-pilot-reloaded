@@ -68,8 +68,10 @@ end
 
 -- Integrate each traversed cell by its share of the segment. Height picks
 -- the walked floor at bridges and interiors when measuring a complete path.
-function runtime.SegmentRates(context, a, b)
+function Lib.GetTerrainSegmentRates(context, a, b, sample)
     if not context then return 0 end
+    local work = context.work
+    if not sample then sample, work = SurfaceAt, runtime.Work end
     local st = context.st
     local dx, dy = b.x - a.x, b.y - a.y
     if dx == 0 and dy == 0 and not context.land then return 0 end
@@ -84,19 +86,22 @@ function runtime.SegmentRates(context, a, b)
         stepY = st.unit / math.abs(dy)
         nextY = (dy > 0 and (math.floor(gy) + 1 - gy) or (gy - math.ceil(gy) + 1)) * stepY
     end
-    local position, hostile, landRate, swimRate, wet = 0, 0, 0, 0, 0
+    local position, hostile, landRate, swimRate, wet, initialHostile = 0, 0, 0, 0, 0, 0
     while position < 1 do
-        runtime.Work()
+        if work then work() end
         local limit = math.min(1, nextX, nextY)
         if limit > position then
             local midpoint = (position + limit) / 2
             local z = context.land and a.z and b.z and a.z + (b.z - a.z) * midpoint
-            local class, water = SurfaceAt(context, a.x + midpoint * dx, a.y + midpoint * dy, z)
+            local class, water, danger = sample(context, a.x + midpoint * dx, a.y + midpoint * dy, z)
             if class == nil then return nil end
             local share = limit - position
-            if context.enemy and math.floor(class / context.enemy) % 2 == 1 then hostile = hostile + share end
+            if context.enemy and math.floor(class / context.enemy) % 2 == 1 then
+                hostile = hostile + share
+                if initialHostile == position then initialHostile = limit end
+            end
             if context.land then
-                local rate = context.land[class] or 1
+                local rate = (context.land[class] or 1) * (danger or 1)
                 if water and not context.waterWalking then
                     wet, swimRate = wet + share, swimRate + rate * share
                 else
@@ -108,8 +113,10 @@ function runtime.SegmentRates(context, a, b)
         if nextY == limit then nextY = nextY + stepY end
         position = limit
     end
-    return hostile, landRate, swimRate, wet
+    return hostile, landRate, swimRate, wet, initialHostile
 end
+
+runtime.SegmentRates = Lib.GetTerrainSegmentRates
 
 function runtime.HostileFraction(context, a, b)
     return (runtime.SegmentRates(context, a, b))

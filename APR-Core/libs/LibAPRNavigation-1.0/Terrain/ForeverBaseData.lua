@@ -191,17 +191,24 @@ local function cache(st, cacheName, key, limit, read, work)
     if not page.absent then return page end
 end
 
-local function runs(bytes, size, work)
+local function runs(bytes, size, work, classTile)
     local values, length, value = {}, 0, nil
+    local hasRoads = false
     for i = 1, #bytes do
         work()
         local symbol = digit(bytes:byte(i))
         local count = 1
-        if symbol < 48 then value = symbol else count = symbol - 47 end
+        if symbol < 48 then
+            value = symbol
+            if classTile and not hasRoads then hasRoads = value % 8 == 1 end
+        else
+            count = symbol - 47
+        end
         assert(value and length + count <= size, "Invalid Forever navigation run")
         for n = length, length + count - 1 do values[n] = value end
         length = length + count
     end
+    if classTile then classTile.hasRoads = hasRoads end
     return values, length
 end
 
@@ -298,10 +305,35 @@ local function floors(st, grid, bytes, work)
     return node
 end
 
-local function arcs(grid, size, bytes, work)
+-- Contract just the grid intervals crossed by a short arc. This preserves the
+-- normal A* bound elsewhere, even when a single arc is free. Directed arcs use
+-- the same geometric bound in both searches, without adding a reciprocal edge.
+local function contract(axis, a, b, scale, work)
+    if b < a then a, b = b, a end
+    for i = a + 1, b do
+        if i > a + 1 then work() end
+        axis[i] = math.min(axis[i] or 1, scale)
+    end
+end
+
+local function accumulateBounds(x, y, cells, work)
+    -- Prefix sums make each estimate a pair of lookups, with no arc scan.
+    for i = 1, cells - 1 do
+        work()
+        x[i] = x[i - 1] + (x[i] or 1)
+        y[i] = y[i - 1] + (y[i] or 1)
+    end
+end
+
+local function arcs(st, grid, size, bytes, work)
     if not bytes then return end
     local count, pos = column(bytes, 1)
     local from, source, target = {}, 0, {}
+    local boundX, boundY
+    -- One more pair of axes covers both discounted road profiles.
+    local roadRate = grid.hasRoads and Lib.GetTerrainLandPrices("balanced")[1]
+    local roadX, roadY
+    local cells, diagonal = st.cells, math.sqrt(2) - 1
     for i = 1, count do
         work()
         local delta
@@ -314,6 +346,9 @@ local function arcs(grid, size, bytes, work)
         local delta
         delta, pos = column(bytes, pos)
         target[i] = from[i] + signed(delta)
+        -- Know all incoming arc endpoints before deriving the lower bounds.
+        local b = target[i]
+        if not grid.incoming[b] then grid.incoming[b] = {} end
     end
     for i = 1, count do
         work()
@@ -321,13 +356,51 @@ local function arcs(grid, size, bytes, work)
         quarterYards, pos = column(bytes, pos)
         local a, b = from[i], target[i]
         assert(a < size and b >= 0 and b < size)
-        local outgoing, incoming = grid.outgoing[a] or {}, grid.incoming[b] or {}
+        local outgoing, incoming = grid.outgoing[a] or {}, grid.incoming[b]
         local yards = quarterYards / 4
         outgoing[#outgoing + 1], outgoing[#outgoing + 2] = b, yards
         incoming[#incoming + 1], incoming[#incoming + 2] = a, yards
-        grid.outgoing[a], grid.incoming[b] = outgoing, incoming
+        grid.outgoing[a] = outgoing
+
+        -- Extra floors share their base cell's XY. Each interval can only
+        -- shrink, so the resulting octile distance never exceeds arc length.
+        local first, last = grid.base[a] or a, grid.base[b] or b
+        if first ~= last then
+            local x, y = floor(first / cells), first % cells
+            local u, v = floor(last / cells), last % cells
+            local dx, dy = abs(x - u), abs(y - v)
+            local span = (math.max(dx, dy) + diagonal * math.min(dx, dy)) * st.unit
+            if yards < span then
+                if not boundX then boundX, boundY = { [0] = 0 }, { [0] = 0 } end
+                contract(boundX, x, u, yards / span, work)
+                contract(boundY, y, v, yards / span, work)
+                if roadRate then
+                    -- An off-road landing costs at least the full land rate.
+                    -- A non-road departure with no incoming arc must itself
+                    -- be entered by a full grid step. Its surplus can cover
+                    -- part of this arc, provided the search subtracts that
+                    -- allowance at the departure itself (including a start).
+                    local paid = yards * ((grid.class[b] or 0) % 8 == 1 and roadRate or 1)
+                    if not grid.incoming[a] and (grid.class[a] or 0) % 8 ~= 1 then
+                        paid = paid + (1 - roadRate) * st.unit
+                    end
+                    local scale = paid / (roadRate * span)
+                    if scale < 1 then
+                        if not roadX then roadX, roadY = { [0] = 0 }, { [0] = 0 } end
+                        contract(roadX, x, u, scale, work)
+                        contract(roadY, y, v, scale, work)
+                    end
+                end
+            end
+        end
     end
     assert(pos == #bytes + 1, "Invalid Forever navigation arc length")
+    if boundX then
+        accumulateBounds(boundX, boundY, cells, work)
+        grid.boundX, grid.boundY = boundX, boundY
+        if roadX then accumulateBounds(roadX, roadY, cells, work) end
+        grid.roadRate, grid.roadX, grid.roadY = roadRate, roadX, roadY
+    end
 end
 
 local increments = { 1, -1, 0, 0, 1, 1, -1, -1 }
@@ -385,8 +458,8 @@ local function readGrid(st, key, work)
         links = {}, outgoing = {}, incoming = {} }
     heights(st, tile, height, work)
     local size = floors(st, tile, floorBytes, work)
-    tile.class = runs(classBytes or "", size, work)
-    arcs(tile, size, arcBytes, work)
+    tile.class = runs(classBytes or "", size, work, tile)
+    arcs(st, tile, size, arcBytes, work)
     return tile
 end
 

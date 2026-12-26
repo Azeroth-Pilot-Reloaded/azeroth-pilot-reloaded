@@ -484,6 +484,41 @@ do
     IsIndoors = originalIndoors
 end
 
+-- A missing cost page on an optional chord must not interrupt a warm path.
+for _, version in ipairs({"forever", "retail"}) do
+    local s = fixture(version)
+    APR.NavigationData.profile = version
+    function s.provider:HasWalkingCoverage() return true end
+    local originalIndoors = IsIndoors
+    function IsIndoors() return false end
+    local path = {point(0,0,12), point(24,16,12), point(50,0,12), walkingCosts = {style="roads"}}
+    local leg = s:route(path)
+    local warm, jobs, slices = false, 0, 0
+    function s.provider:CanShortcutWalkingPath(_, _, first, _, last)
+        if first == last or warm then return true end
+    end
+    function s.provider:CreateWalkingSegmentJob(from, to, options)
+        jobs = jobs + 1
+        assert(from.x == 0 and to == path[3] and options.steeringCosts == path.walkingCosts)
+        return {Step=function(_, operations, milliseconds)
+            assert(operations == 256 and milliseconds == 1)
+            slices = slices + 1
+            if slices == 1 then return "planning" end
+            warm = true
+            return "ready"
+        end}
+    end
+    s:poll(point(0,0,12))
+    assert(s.nav:GetGuidanceTarget() == path[2] and jobs == 0, "Display does not load terrain")
+    s:poll(point(0,0,12))
+    assert(s.nav:GetGuidanceTarget() == path[2] and leg.pathCursor == 2 and slices == 1)
+    s:poll(point(0,0,12))
+    assert(s.nav:GetGuidanceTarget() == path[3] and leg.pathCursor == 2 and jobs == 1 and slices == 2,
+        "A stationary player gets the newly proved shortcut without waiting for another movement")
+    assert(APRData.synthetic == 4 and s.timers == 0)
+    IsIndoors = originalIndoors
+end
+
 s=fixture()
 s:route({point(0,0,12),point(40,0,12),point(0,4,12),point(0,60,12)})
 s:poll(point(10,0,12))

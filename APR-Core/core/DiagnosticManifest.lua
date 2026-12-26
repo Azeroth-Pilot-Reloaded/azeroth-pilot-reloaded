@@ -64,7 +64,7 @@ APRInstrumentation.coverage = {
     ["APR-Core/features/navigation/controller/NavigationSearch.lua"] = {instrumented = 5, diagnosticHelpers = 0},
     ["APR-Core/features/navigation/controller/NavigationSearchLoop.lua"] = {instrumented = 2, diagnosticHelpers = 0},
     ["APR-Core/features/navigation/controller/NavigationTransitions.lua"] = {instrumented = 4, diagnosticHelpers = 0},
-    ["APR-Core/features/navigation/controller/NavigationWalking.lua"] = {instrumented = 15, diagnosticHelpers = 0},
+    ["APR-Core/features/navigation/controller/NavigationWalking.lua"] = {instrumented = 16, diagnosticHelpers = 0},
     ["APR-Core/features/navigation/controller/NavigationWaypointJourney.lua"] = {instrumented = 5, diagnosticHelpers = 0},
     ["APR-Core/features/navigation/converter/RouteCoordinateSerialization.lua"] = {instrumented = 14, diagnosticHelpers = 0},
     ["APR-Core/features/navigation/converter/RouteCoordinateWindow.lua"] = {instrumented = 20, diagnosticHelpers = 0},

@@ -116,24 +116,10 @@ local function KeepRangeArrowHidden(self, target, playerX, playerY, instanceID)
     return false
 end--[[APR_DIAG]]; KeepRangeArrowHidden = APRTrace("APR-Core/features/navigation/arrow/ArrowGuidance.lua:67:KeepRangeArrowHidden#3", KeepRangeArrowHidden)--[[/APR_DIAG]]
 
-local function UpdatePosition(self, playerX, playerY, facing, instanceID)
+local function UpdatePosition(self, playerX, playerY, facing, instanceID, retained)
     local navigation = APR.navigation
-    local retained
-    if navigation and navigation.retainedArrow then
-        retained = navigation:GetRetainedArrow()
-        if not retained and not navigation.retainedArrow then
-            self:SetCoord()
-            return
-        elseif not retained or (retained.instanceID ~= nil and instanceID ~= nil
-            and retained.instanceID ~= WorldInstanceID(instanceID, retained.instanceID)) then
-            self:SetArrowActive(false, 0, 0)
-            return
-        end
-        -- A pending replacement keeps only the last direction. It cannot
-        -- complete or skip the authored step while the new route is unknown.
-        if retained.Coord then
-            self.x, self.y = retained.Coord.x, retained.Coord.y
-        end
+    if retained and retained.Coord then
+        self.x, self.y = retained.Coord.x, retained.Coord.y
     end
     local guidance = not self.provisionalTarget and navigation and navigation:IsNavigating() and navigation:GetActiveStep()
     local action = retained and retained.displayAction or (guidance and guidance.sourceFree and guidance.action)
@@ -339,6 +325,19 @@ function APR.Arrow:UpdatePosition()
     then
         return
     end
+    -- A waypoint refresh can invalidate the retained walk before this tick.
+    -- Resolve the fallback before testing visibility and paint it immediately.
+    if APR.navigation and (retained or cache and cache.retained) then
+        retained = retained and APR.navigation:GetRetainedArrow()
+        if not retained and not APR.navigation.retainedArrow then
+            self:SetCoord()
+            if not self.provisionalTarget then return end
+        elseif not retained or (retained.instanceID ~= nil and instanceID ~= nil
+            and retained.instanceID ~= WorldInstanceID(instanceID, retained.instanceID)) then
+            self:SetArrowActive(false, 0, 0)
+            return
+        end
+    end
     -- Pet battles and instance visibility change on events, not every frame.
     -- Idle polls retry once per second; explicit visibility refreshes bypass it.
     if not CanShowArrow(instanceID) then
@@ -356,7 +355,7 @@ function APR.Arrow:UpdatePosition()
     cache.inZone, cache.pathStep, cache.currentStep = APR.IsInRouteZone, pathStep, self.currentStep
     cache.expires = now + Constants.IDLE_CHECK_INTERVAL
     local started = APR.StartPerformanceSample and APR:StartPerformanceSample()
-    UpdatePosition(self, playerX, playerY, facing, instanceID)
+    UpdatePosition(self, playerX, playerY, facing, instanceID, retained)
     if APR.FinishPerformanceSample then APR:FinishPerformanceSample("ArrowPositionUpdate", started) end
 end--[[APR_DIAG]]; APR.Arrow.UpdatePosition = APRTrace("APR-Core/features/navigation/arrow/ArrowGuidance.lua:241:APR.Arrow:UpdatePosition#5", APR.Arrow.UpdatePosition)--[[/APR_DIAG]]
 

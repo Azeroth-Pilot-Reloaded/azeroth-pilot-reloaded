@@ -509,8 +509,9 @@ function G.surfacePage(st, x, y, load, source)
     end
 end
 
-local function runs(s, limit)
+local function runs(s, limit, classTile)
     local values, length, last = {}, 0
+    local hasRoads = false
     for p = 1, #s do
         work()
         local symbol = digits[s:byte(p)]
@@ -520,6 +521,7 @@ local function runs(s, limit)
             assert(last, "terrain run without value")
         else
             last = symbol
+            if classTile and not hasRoads then hasRoads = last % 8 == 1 end
         end
         assert(length + count <= limit, "terrain run overflow")
         for i = length, length + count - 1 do
@@ -527,6 +529,7 @@ local function runs(s, limit)
         end
         length = length + count
     end
+    if classTile then classTile.hasRoads = hasRoads end
     return values, length
 end
 
@@ -656,7 +659,7 @@ local function readGrid(st, k, topologyOnly)
             t.support[node] = p + 3
         end
     end
-    t.class = runs(field(st, "class", k) or "", size)
+    t.class = runs(field(st, "class", k) or "", size, t)
     t.weight = size * 60 + (clearance and #clearance * 6 or 0) + (sub and #sub * 2 or 0)
         + (support and #support * 12 or 0)
     return t

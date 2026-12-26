@@ -5,7 +5,7 @@ local runtime = LibStub("LibAPRNavigation-1.0")._TerrainNamespace
 local grid, floor = runtime.PathGrid, math.floor
 local Data = {
     Position = grid.position, Number = grid.number, Digit = grid.digit, Nearest = grid.closest,
-    Layer = grid.layer, Step = runtime.CanStep, CenterHeight = grid.centerHeight,
+    Layer = grid.layer, Step = runtime.CanStep, CenterHeight = grid.centerHeight, Endpoint = grid.endpoint,
 }
 runtime.RetailBase = { Data = Data }
 
@@ -79,7 +79,7 @@ function Data.Trace(ctx, a, b, ceiling, mode)
     if ctx.work then
         proof = ctx.proof
         if not proof then
-            proof = {land = ctx.prices, water = ctx.prices}
+            proof = {land = ctx.land, water = ctx.land}
             ctx.proof = proof
         end
         proof.mode = mode

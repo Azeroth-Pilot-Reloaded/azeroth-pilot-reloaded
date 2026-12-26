@@ -78,18 +78,21 @@ local function routeOptions(st, from, to, options)
     return resolved
 end
 
+local function setRates(ctx, options)
+    ctx.profile = not options.homeHub and options.profile or nil
+    ctx.land, ctx.enemy = Lib.GetTerrainLandPrices(options.style, ctx.profile)
+    ctx.swim = options.waterWalking and 1 or ctx.st.data.swim
+    ctx.waterWalking, ctx.danger = options.waterWalking, Data.Zone and options.danger
+end
+
 local function context(st, options, work)
     options = options or {}
-    local profile = not options.homeHub and options.profile or nil
-    local prices, enemy = Lib.GetTerrainLandPrices(options.style, profile)
-    return {
-        st = st, work = work, prices = prices, enemy = enemy,
-        profileIndex = profile == "Alliance" and 3 or profile == "Horde" and 6 or 9,
-        minimum = min(1, prices[1]),
-        swim = options.waterWalking and 1 or st.data.swim, waterWalking = options.waterWalking,
-        danger = options.danger, allowLifts = options.allowLifts ~= false,
-        style = options.style, batch = options.batch,
-    }
+    local ctx = { st = st, work = work, homeHub = options.homeHub, allowLifts = options.allowLifts ~= false,
+        style = options.style, batch = options.batch }
+    setRates(ctx, options)
+    ctx.minimum = min(1, ctx.land[1])
+    ctx.profileIndex = ctx.profile == "Alliance" and 3 or ctx.profile == "Horde" and 6 or 9
+    return ctx
 end
 
 local function tileAt(ctx, key)
@@ -142,7 +145,7 @@ local function danger(ctx, key, cell)
 end
 
 local function price(ctx, tile, node)
-    return ctx.prices[tile.class[node] or 0] * danger(ctx, tile.key, base(tile, node))
+    return ctx.land[tile.class[node] or 0] * danger(ctx, tile.key, base(tile, node))
 end
 
 local function side(tile, a, other, b, d)
@@ -211,6 +214,54 @@ end
 
 local function at(st, p)
     return floor((p.x - st.x0) / st.unit), floor((p.y - st.y0) / st.unit)
+end
+
+-- Price only the floor under the line. A camp under a bridge must not
+-- penalize the deck. Without a worker even zone reads must already be warm.
+local function segmentSurface(ctx, x, y, z)
+    local st = ctx.st
+    local key, cell = Data.Locate(st, floor((x - st.x0) / st.unit), floor((y - st.y0) / st.unit))
+    if not key then return end
+    local tile = ctx.sampleTile
+    if not tile or tile.key ~= key then
+        tile = tileAt(ctx, key)
+        if not tile then return end
+        ctx.sampleTile = tile
+    end
+    local node = cell
+    if tile.layers[cell] then
+        if not z then return end
+        if Data.Endpoint then node = Data.Endpoint(st, tile, cell, z, x, y)
+        else node = Data.Nearest(tile, cell, z) end
+    end
+    if not tile.z[node] then return end
+    if ctx.danger and not ctx.work and not (st.zones and st.zones[key]) then return end
+    return tile.class[node] or 0, wet(tile, node), danger(ctx, key, cell)
+end
+
+local function segmentCost(ctx, a, b)
+    local hostile, land, swim, water, initial = Lib.GetTerrainSegmentRates(ctx, a, b, segmentSurface)
+    if not hostile then return end
+    local length = sqrt((b.x - a.x) ^ 2 + (b.y - a.y) ^ 2)
+    return length * (land + swim * ctx.swim), length * hostile, land, swim, water, length * initial
+end
+
+-- This measures preference only. The caller must also prove reachability.
+function Engine.SegmentCost(world, from, to, options, work)
+    local st = Data.State(world, work)
+    if not st then return end
+    local ctx
+    if work then
+        ctx = context(st, options, work)
+    else
+        -- Reuse live scratch space without retaining pages or character weights.
+        ctx = st.liveCosts
+        if not ctx then ctx = { st = st }; st.liveCosts = ctx end
+        setRates(ctx, options or {})
+    end
+    local cost, hostile, _, _, _, initial = segmentCost(ctx, from, to)
+    ctx.sampleTile, ctx.danger = nil, nil
+    return cost, hostile, initial
 end
 
 local function selectSurface(ctx, p, previous, goal, snap)
@@ -339,6 +390,13 @@ local function searchSurfaces(ctx, tile, node, requested, previous)
     return nearby
 end
 
+local function boundPosition(tile, node, cells, boundX, boundY)
+    local cell = base(tile, node)
+    local x, y = floor(cell / cells), cell % cells
+    if boundX then return boundX[x], boundY[y] end
+    return x, y
+end
+
 local function tileLifts(ctx, tile)
     if not ctx.allowLifts or not ctx.st.chokepoints then return end
     ctx.lifts = ctx.lifts or {}
@@ -361,6 +419,14 @@ local function tileLifts(ctx, tile)
                     toTop[#toTop + 1] = {node = last, seconds = seconds, boarding = bottom}
                     toBottom[#toBottom + 1] = {node = first, seconds = seconds, boarding = top}
                     byNode[first], byNode[last] = toTop, toBottom
+                    -- Rides have a fixed cost independent of the terrain profile.
+                    -- Use their snapped endpoints and leave vertical lifts free
+                    -- of any effect on the horizontal estimate.
+                    local x, y = boundPosition(tile, first, ctx.st.cells, tile.boundX, tile.boundY)
+                    local u, v = boundPosition(tile, last, ctx.st.cells, tile.boundX, tile.boundY)
+                    local width, depth = abs(x - u), abs(y - v)
+                    local span = max(width, depth) + (diagonal - 1) * min(width, depth)
+                    if span > 0 then byNode.rate = min(byNode.rate or huge, seconds * 7 / span) end
                 end
             end
         end
@@ -368,30 +434,47 @@ local function tileLifts(ctx, tile)
     return byNode
 end
 
+-- Keep one pending entry per vertex. A cheaper approach decreases its
+-- rank in place, so obsolete entries never consume a later search slice.
+-- Slot four holds the heap index while queued, then links reusable entries.
 local function push(heap, value, score, rank)
     rank = rank or score
-    local child = #heap + 1
+    local entry = heap.pending[value]
+    local child
+    if entry then
+        child = entry[4]
+    else
+        child = #heap + 1
+        entry = heap.free
+        if entry then heap.free = entry[4] else entry = {value, score, rank, child} end
+        heap.pending[value] = entry
+    end
     while child > 1 do
         local parent = floor(child / 2)
-        if heap[parent][3] <= rank then break end
-        heap[child], child = heap[parent], parent
+        local before = heap[parent]
+        if before[3] <= rank then break end
+        heap[child], before[4], child = before, child, parent
     end
-    heap[child] = { value, score, rank }
+    entry[1], entry[2], entry[3], entry[4] = value, score, rank, child
+    heap[child] = entry
 end
 
 local function pop(heap)
-    local root = heap[1]
-    local last = table.remove(heap)
-    if #heap > 0 then
+    local root, size = heap[1], #heap
+    local last = heap[size]
+    heap[size], heap.pending[root[1]] = nil, nil
+    if size > 1 then
         local parent = 1
-        while parent * 2 <= #heap do
+        while parent * 2 < size do
             local child = parent * 2
             if heap[child + 1] and heap[child + 1][3] < heap[child][3] then child = child + 1 end
-            if heap[child][3] >= last[3] then break end
-            heap[parent], parent = heap[child], child
+            local before = heap[child]
+            if before[3] >= last[3] then break end
+            heap[parent], before[4], parent = before, parent, child
         end
-        heap[parent] = last
+        heap[parent], last[4] = last, parent
     end
+    root[4], heap.free = heap.free, root
     return root[1], root[2], root[3]
 end
 
@@ -508,7 +591,7 @@ local function planPassages(st, from, to, options, work)
             end
         end
     end
-    local heap, scores, previous = {}, { [start] = 0 }, {}
+    local heap, scores, previous = { pending = {} }, { [start] = 0 }, {}
     push(heap, start, 0)
     while #heap > 0 do
         work()
@@ -558,43 +641,78 @@ local function planPassages(st, from, to, options, work)
 end
 
 local function localTree(ctx, tile, origins, target, reverse, searchLimit)
-    local heap, distance, parents, arc = {}, {}, {}, {}
+    local heap, distance, parents, arc = { pending = {} }, {}, {}, {}
     local st = ctx.st
     local cells = st.cells
     local lifts = tileLifts(ctx, tile)
-    local targets, coordinates
+    local land = tile.hasRoads == false and 1 or ctx.minimum
+    local minimum = land * min(1, ctx.swim or 1)
+    local baseMoves = not reverse and not next(tile.layers) and not next(tile.links) and Data.BaseMoves
+    local links = reverse and tile.incoming or tile.outgoing
+    local boundX, boundY, allowance = tile.boundX, tile.boundY
+    local targets, coordinates, rate
     if target then
+        -- Only roads can discount land travel. The class decoder checks every
+        -- layer, with omitted entries defaulting to the ordinary land rate.
+        rate = min(st.unit * minimum, lifts and lifts.rate or huge)
+        -- The road bound is conservative for any stronger road preference.
+        -- A lift can bypass the ordinary approach, so keep the geometric
+        -- bound when a ride is available or the search runs backwards.
+        if tile.roadRate and land <= tile.roadRate and not reverse and not (lifts and next(lifts)) then
+            boundX, boundY = tile.roadX, tile.roadY
+            allowance = rate * (1 - tile.roadRate) / tile.roadRate
+        end
         if type(target) == "number" then target = { target } end
         targets, coordinates = {}, {}
         for i, node in ipairs(target) do
-            local cell = base(tile, node)
-            targets[node], coordinates[i] = true, { floor(cell / cells), cell % cells }
+            targets[node] = true
+            coordinates[2 * i - 1], coordinates[2 * i] = boundPosition(tile, node, cells, boundX, boundY)
         end
     end
     local current, score
+    local prices, bits, classes = ctx.land, tile.bits, tile.class
     local function relax(node, length, offLattice, nx, ny, lift)
+        local known = distance[node]
+        if known and known <= score + length * minimum then return end
         local entered = reverse and current or node
-        local nextScore = score + (lift and lift.seconds * 7
-            or length * price(ctx, tile, entered) * (wet(tile, entered) and ctx.swim or 1))
-        if not distance[node] or nextScore < distance[node] then
+        local cost
+        if lift then
+            cost = lift.seconds * 7
+        else
+            local factor = prices[classes[entered] or 0]
+            if ctx.danger then factor = factor * danger(ctx, tile.key, base(tile, entered)) end
+            local surface = bits[entered]
+            cost = length * factor * (surface >= 32 and surface < 48 and ctx.swim or 1)
+        end
+        local nextScore = score + cost
+        if not known or nextScore < known then
             distance[node], parents[node], arc[node] = nextScore, current, lift or (offLattice and length or nil)
             local estimate = 0
-            if targets then
+            if targets and rate > 0 and coordinates[1] then
                 if not nx then
-                    local cell = base(tile, node)
-                    nx, ny = floor(cell / cells), cell % cells
+                    nx, ny = boundPosition(tile, node, cells, boundX, boundY)
+                elseif boundX then
+                    nx, ny = boundX[nx], boundY[ny]
                 end
-                estimate = huge
-                for _, targetPosition in ipairs(coordinates) do
-                    local dx, dy = abs(nx - targetPosition[1]), abs(ny - targetPosition[2])
+                local ax, ay = abs(nx - coordinates[1]), abs(ny - coordinates[2])
+                estimate = ax > ay and ax + (diagonal - 1) * ay or ay + (diagonal - 1) * ax
+                for i = 3, #coordinates, 2 do
+                    local dx, dy = abs(nx - coordinates[i]), abs(ny - coordinates[i + 1])
                     estimate = min(estimate, max(dx, dy) + (diagonal - 1) * min(dx, dy))
                 end
-                estimate = estimate * st.unit * ctx.minimum
+                estimate = estimate * rate
+                if allowance and tile.outgoing[node] and not tile.incoming[node] and (tile.class[node] or 0) % 8 ~= 1 then
+                    estimate = max(0, estimate - allowance)
+                end
             end
             push(heap, node, nextScore, nextScore + estimate)
         end
     end
     local function try(node, nx, ny, d, length)
+        -- All step costs are nonnegative. Avoid checking a floor link or
+        -- looking up its terrain price when even a free step cannot improve it.
+        local known = distance[node]
+        if known and known <= score then return end
         -- Both endpoints are inside this grid, so seam coordinates are unused.
         if reverse then
             if stepOpen(ctx, tile, node, tile, current, nil, nil, opposite[d]) then relax(node, length, nil, nx, ny) end
@@ -622,18 +740,34 @@ local function localTree(ctx, tile, origins, target, reverse, searchLimit)
             end
             local cell = base(tile, current)
             local x, y = floor(cell / cells), cell % cells
-            for d = 0, 7 do
-                local nx, ny = x + dx[d], y + dy[d]
-                if nx >= 0 and nx < cells and ny >= 0 and ny < cells then
-                    local c = nx * cells + ny
-                    local length = st.unit * (d >= 4 and diagonal or 1)
-                    if tile.z[c] then try(c, nx, ny, d, length) end
-                    local layers = tile.layers[c]
-                    for i = 1, layers and #layers or 0 do try(layers[i], nx, ny, d, length) end
+            if baseMoves then
+                -- On a single surface this mask already checks the tile
+                -- boundary, missing cells, walls and diagonal connections.
+                local mask = tile.moves[current] or baseMoves(st, tile, current)
+                for d = 0, 7 do
+                    if flags[d][mask] then
+                        local nx, ny = x + dx[d], y + dy[d]
+                        relax(nx * cells + ny, st.unit * (d >= 4 and diagonal or 1), nil, nx, ny)
+                    end
+                end
+            else
+                for d = 0, 7 do
+                    local nx, ny = x + dx[d], y + dy[d]
+                    if nx >= 0 and nx < cells and ny >= 0 and ny < cells then
+                        local c = nx * cells + ny
+                        local length = st.unit * (d >= 4 and diagonal or 1)
+                        if tile.z[c] then try(c, nx, ny, d, length) end
+                        local layers = tile.layers[c]
+                        for i = 1, layers and #layers or 0 do try(layers[i], nx, ny, d, length) end
+                    end
                 end
             end
-            local arcs = (reverse and tile.incoming or tile.outgoing)[current]
-            for i = 1, arcs and #arcs or 0, 2 do relax(arcs[i], arcs[i + 1], true) end
+            local arcs = links[current]
+            for i = 1, arcs and #arcs or 0, 2 do
+                -- A single hub can keep the worker busy past its deadline.
+                if i > 1 and i % 32 == 1 then ctx.work(true) end
+                relax(arcs[i], arcs[i + 1], true)
+            end
             local rides = lifts and lifts[current]
             for i = 1, rides and #rides or 0 do
                 local ride = rides[i]
@@ -809,34 +943,71 @@ local function inward(ctx, path, tile, tree, first)
     end
 end
 
+local function saveRates(p, cost, exposure, land, swim, water)
+    if not cost then return end
+    p.walkingCost, p.hostileDistance = cost, exposure > 1e-8 and exposure or nil
+    p.landRate, p.swimRate, p.swimFraction = land, swim, water > 0 and water or nil
+end
+
+local function pathCosts(ctx)
+    return { profile = ctx.profile, homeHub = ctx.homeHub, style = ctx.style,
+        danger = ctx.danger, waterWalking = ctx.waterWalking }
+end
+
 local function drawn(ctx, raw)
-    local path, cursor = { raw[1] }, 1
+    local path, cursor = { raw[1], walkingCosts = pathCosts(ctx) }, 1
+    local costs, exposure, ceilings = {}, {}, {}
+    local yards, wetYards = 0, 0
     while cursor < #raw do
         ctx.work()
         local last = cursor + 1
-        local mode = raw[last].mode
-        if not raw[last].discrete and raw[cursor].mode == mode then
-            local ceiling, hostile = 0, false
+        local anchor, immediate = raw[cursor], raw[last]
+        local mode = immediate.mode
+        if not immediate.walkingCost then saveRates(immediate, segmentCost(ctx, anchor, immediate)) end
+        if not immediate.discrete and anchor.mode == mode then
+            -- Measure each original edge once. Overlapping windows reuse the
+            -- incoming rates until the point itself becomes the new anchor.
+            local ceiling, total, risk, count = 0, 0, 0, 0
             for i = last, min(#raw, cursor + 20) do
                 local p = raw[i]
                 if p.mode ~= mode or p.discrete then break end
+                if i > last and not p.walkingCost then saveRates(p, segmentCost(ctx, raw[i - 1], p)) end
+                if not p.walkingCost then break end
                 local tile = tileAt(ctx, p.key)
-                local class = tile.class[p.node] or 0
+                if not tile then break end
                 ceiling = max(ceiling, price(ctx, tile, p.node))
-                hostile = hostile or (ctx.enemy ~= nil and floor(class / ctx.enemy) % 2 == 1)
-                if i > last and trace(ctx, raw[cursor], p, ceiling, mode, hostile) then last = i end
+                total, risk = total + p.walkingCost, risk + (p.hostileDistance or 0)
+                count = i - cursor
+                costs[count], exposure[count], ceilings[count] = total, risk, ceiling
+            end
+            -- In open terrain the farthest chord usually succeeds immediately.
+            -- Never trade additional hostile distance for a cheaper road.
+            for offset = count, 2, -1 do
+                local p = raw[cursor + offset]
+                if trace(ctx, anchor, p, ceilings[offset], mode, exposure[offset] > 0) then
+                    local cost, hostile, land, swim, water = segmentCost(ctx, anchor, p)
+                    if cost and cost <= costs[offset] + 1e-6 and hostile <= exposure[offset] + 1e-6 then
+                        saveRates(p, cost, hostile, land, swim, water)
+                        last = cursor + offset
+                        break
+                    end
+                end
             end
         end
-        path[#path + 1], cursor = raw[last], last
-    end
-    local yards, wetYards = 0, 0
-    for i = 2, #path do
-        ctx.work()
-        local a, b = path[i - 1], path[i]
-        local distance = b.arcYards or sqrt((b.x - a.x) ^ 2 + (b.y - a.y) ^ 2)
+        local b = raw[last]
+        path[#path + 1], cursor = b, last
+        if b.hostileDistance then
+            path.lastHostileIndex, b.terrainFaction = #path, ctx.profile
+        end
+        local distance = b.arcYards or passageDistance(anchor, b)
         yards = yards + distance
-        if b.mode == "swim" and not ctx.waterWalking then wetYards = wetYards + distance end
-        if b.mode == "swim" and ctx.waterWalking then b.mode = "walk" end
+        if b.swimFraction then wetYards = wetYards + distance * b.swimFraction end
+    end
+    if ctx.waterWalking then
+        for _, p in ipairs(path) do
+            ctx.work()
+            if p.mode == "swim" then p.mode = "walk" end
+        end
     end
     return path, yards, wetYards
 end
@@ -1017,7 +1188,7 @@ local function abstract(ctx, startTile, startNodes, endTile, finishNodes, reject
     end
     if not next(starts) or not next(ends) then return end
 
-    local heap, distance, parents, estimates = {}, {}, {}, {}
+    local heap, distance, parents, estimates = { pending = {} }, {}, {}, {}
     local targetX, targetY = Data.Position(st, endTile.key, base(endTile, finishNodes[1]))
     local function add(id, key, index, score)
         local estimate = estimates[id]
@@ -1207,6 +1378,7 @@ function Engine.Route(world, from, to, options, work)
         return coarse
     end
     local cost, yards = 0, 0
+    precise.walkingCosts = pathCosts(ctx)
     for i = 2, #precise do
         work()
         local a, b = precise[i - 1], precise[i]
@@ -1218,6 +1390,8 @@ function Engine.Route(world, from, to, options, work)
             b.class = tile.class[node] or 0
             factor = price(ctx, tile, node)
         end
+        saveRates(b, segmentCost(ctx, a, b))
+        if b.hostileDistance then precise.lastHostileIndex, b.terrainFaction = i, ctx.profile end
         cost, yards = cost + length * factor, yards + length
     end
     if options.passages then markPassages(st, precise, work, options.plannedPassages) end
@@ -1225,9 +1399,81 @@ function Engine.Route(world, from, to, options, work)
         startSurface = precise[1], goalSurface = precise[#precise] }
 end
 
-function Engine.Height(world, p, previous, work)
+-- Keep the possible ends of the observed walk, not a list of positions to
+-- retrace on each poll. Only a short sequence of neighbouring, dry indoor
+-- columns in one resident Forever tile can narrow the set.
+local function indoorTrail(ctx, tile, p, candidates, trail)
+    if #candidates > 4 then return end
+    for _, node in ipairs(candidates) do
+        if wet(tile, node) then return end
+    end
+    local cell = base(tile, candidates[1])
+    -- A small token distinguishes reloaded pages without pinning a retired grid.
+    tile.trailToken = tile.trailToken or {}
+    if trail == true or trail.token ~= tile.trailToken then
+        return { token = tile.trailToken, key = tile.key, cell = cell, nodes = candidates,
+            x = p.x, y = p.y, originX = p.x, originY = p.y, crossings = 0 }
+    end
+    if cell ~= trail.cell then
+        local cells = ctx.st.cells
+        local dx = floor(cell / cells) - floor(trail.cell / cells)
+        local dy = cell % cells - trail.cell % cells
+        -- A diagonal sample can straddle two different doors. Do not infer
+        -- which one was used, or try a search outside the planning budget.
+        if abs(dx) + abs(dy) ~= 1 then return end
+        local d = directions[(dx + 1) * 3 + dy + 1]
+        local reached = {}
+        for _, b in ipairs(candidates) do
+            for _, a in ipairs(trail.nodes) do
+                local open = stepOpen(ctx, tile, a, tile, b, nil, nil, d)
+                local arcs = tile.outgoing[a]
+                if not open and arcs then
+                    if #arcs > 16 then return end
+                    for i = 1, #arcs, 2 do
+                        if arcs[i] == b then open = true; break end
+                    end
+                end
+                if open then
+                    -- An abrupt drop or uncertain fine geometry cannot prove
+                    -- another floor by eliminating this one.
+                    if abs(tile.z[a] - tile.z[b]) > 3.5 then return end
+                    local from = { x = trail.x, y = trail.y, z = tile.z[a] }
+                    local to = { x = p.x, y = p.y, z = tile.z[b] }
+                    if Detail then
+                        local clear, missing = Detail.Sight(ctx.st, from, to)
+                        if missing or clear == false then return end
+                    end
+                    if solid(ctx, from, to) then return end
+                    reached[#reached + 1] = b
+                    break
+                end
+            end
+        end
+        if #reached == 0 then return end
+        trail.cell, trail.nodes, trail.crossings = cell, reached, trail.crossings + 1
+    end
+    trail.x, trail.y = p.x, p.y
+    -- Require two observed crossings and a net displacement of at least
+    -- one column. Oscillating on a boundary cannot identify a floor.
+    if #trail.nodes == 1 and trail.crossings >= 2
+        and (p.x - trail.originX)^2 + (p.y - trail.originY)^2 >= ctx.st.unit^2 then
+        trail.height = tile.z[trail.nodes[1]]
+    else
+        trail.height = nil
+    end
+    return trail
+end
+
+function Engine.Height(world, p, previous, work, trail)
     local st = Data.State(world, work)
     if not st then return end
+    -- A stationary retry need not rebuild the column, but a page eviction
+    -- or newly loaded recorded floor hint must still invalidate the result.
+    if type(trail) == "table" and p.x == trail.x and p.y == trail.y
+        and not st.floorHints and not previous and not work and p.z == nil and p.indoors == true then
+        local current = Data.Grid(st, trail.key)
+        if current and current.trailToken == trail.token then return nil, nil, trail end
+    end
     local ctx = context(st, nil, work)
     local tile, node, indoor = selectSurface(ctx, p, previous, false, false)
     if node then
@@ -1244,6 +1490,9 @@ function Engine.Height(world, p, previous, work)
             if prior.key and prior.node and not trace(ctx, prior, witness) then return end
         end
         return tile.z[node], witness
+    end
+    if trail and not previous and not work and p.indoors == true and indoor and #indoor > 1 then
+        return nil, nil, indoorTrail(ctx, tile, p, indoor, trail)
     end
     if Detail and not previous and not indoor then return Detail.Height(st, p, work) end
 end

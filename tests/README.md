@@ -539,6 +539,18 @@ are not copied and selected segments remain independent of catalogue inputs.
 custom instruction keys, eager API compatibility, cancellation and bounded
 publication work on synthetic Retail/Forever graphs.
 
+`terrain_walking_cost_test.lua` and `terrain_walking_aim_test.lua` use the same
+synthetic maps on both clients. They check the delivered path and the live
+arrow separately. Exposure is measured in horizontal yards, including partial
+cells. The arrow tests clip each bearing against a known rectangle without
+calling the planner's cost function to determine the expected result.
+`terrain_local_cost_test.lua` checks minimum costs on small directed graphs,
+counts expansions beside a road and suspends a search inside a busy junction.
+`terrain_guidance_render_test.lua` verifies that the arrow switches to a
+provisional bearing on the same update when a retained bend becomes invalid.
+`terrain_movement_floor_test.lua` checks when a sequence of indoor observations
+can guide a search and why it cannot confirm arrival on its own.
+
 `quest_cache_performance_test.lua` uses 150 synthetic objectives to check stable
 record identities, zero unchanged layouts, percentage-only updates and shrinking
 objective lists. `bank_refresh_performance_test.lua` checks burst coalescing,

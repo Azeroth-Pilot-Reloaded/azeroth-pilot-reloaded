@@ -475,9 +475,10 @@ assert(s.nav.lastPlanning.firstGuidanceMilliseconds==first and s.nav.lastPlannin
     "Complete planning retains both publication and completion timestamps")
 s.nav:Cancel("cleared")
 
-do
-    local background = fixture("forever")
-    APR.NavigationData.profile = "forever"
+for _, profile in ipairs({"forever", "retail"}) do
+    local background = fixture(profile)
+    APR.NavigationData.profile = profile
+    background.provider.HasWalkingCoverage = function() return true end
     background.pathYards = 650
     CALCULATING = "client calculation status"
     local calculations = 0

@@ -2,7 +2,7 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
 local Runtime = Lib._TerrainNamespace
 Lib._TerrainNamespace = nil
-if not Runtime or not Lib:BeginModule("Terrain", 48) then return end
+if not Runtime or not Lib:BeginModule("Terrain", 49) then return end
 if Runtime.VisitBuildings then Lib.buildingCollision = {worlds={}, meshes={}} end
 Lib.guideTerrainVersion = 1
 Lib.terrainPackVersion = 1
@@ -344,9 +344,9 @@ function Provider:GetGuidanceHeight(point)
     return GuidanceHeight(TerrainMap(point, SelectPhase(self.owner, point)), point, self.owner)
 end
 
-function Provider:GetWalkingObservationHeight(point, previous)
+function Provider:GetWalkingObservationHeight(point, previous, trail)
     if not Position(point) then return end
-    if self.base then return Base.engine.Height(point.instanceID, point, previous) end
+    if self.base then return Base.engine.Height(point.instanceID, point, previous, nil, trail) end
     local phase = SelectPhase(self.owner, point)
     local map = TerrainMap(point, phase)
     local height = GuidanceHeight(map, point, self.owner)
@@ -464,10 +464,10 @@ function Provider:GetStairHeight(point, step)
     return height
 end
 
-function Provider:CanFollowWalkingSegment(from, to, joining)
+function Provider:CanFollowWalkingSegment(from, to, joining, walkingCosts)
     if not Position(from) or not Position(to) or from.instanceID ~= to.instanceID then return nil end
     if self.base then
-        return Base.engine.Sight(from.instanceID, from, to, {
+        return Base.engine.Sight(from.instanceID, from, to, walkingCosts or {
             profile = WalkingFaction(self.owner), joining = joining,
         })
     end
@@ -495,6 +495,64 @@ function Provider:CanFollowWalkingSegment(from, to, joining)
     end
     return Runtime.Sight(map, from.x, from.y, from.z, to.x, to.y, to.z, nil, nil, nil,
         not crosses and RequiresNativeChord(from, to), shortJoin)
+end
+
+-- A line can be walkable and still cut across a camp or leave the road.
+-- Compare only the portion ahead of the player. Whole edges were measured
+-- by the planner. At most the two clipped ends need fresh surface samples.
+-- Only the planning job supplies work, so live queries never page in terrain.
+local function ShortcutAllowed(engine, map, position, path, first, fraction, last, target, work, via)
+    local options = path.walkingCosts
+    if not options then return true end
+    if not map or not engine or not engine.SegmentCost or not Finite(position.z) then return nil end
+    local a, b = path[first - 1], path[first]
+    if not a or not b or not Finite(a.z) or not Finite(b.z) or last < first then return nil end
+    local dx, dy = b.x - a.x, b.y - a.y
+    local x, y = a.x + fraction * dx, a.y + fraction * dy
+    local onEdge = (position.x - x)^2 + (position.y - y)^2 < .000001
+    if first == last and onEdge and not via then return true end
+    local measure = engine.SegmentCost
+    local cost, hostile = 0, 0
+    local start = position
+    if not onEdge then
+        start = { x = x, y = y, z = a.z + fraction * (b.z - a.z) }
+        local joinCost, joinHostile, initial = measure(map, position, start, options, work)
+        if not joinCost then return nil end
+        -- The projection is not part of the planned detour. Allow leaving
+        -- a camp the player is already in, never a new crossing on the join.
+        cost, hostile = joinCost, initial or 0
+        if not via and first == last and target.x == x and target.y == y and target.z == start.z then
+            if (joinHostile or 0) > hostile + 1e-6 then return false, "hostile" end
+            return true
+        end
+    end
+    for i = first, last do
+        local point = path[i]
+        local edgeCost, exposure = point.walkingCost, point.hostileDistance
+        if i == first and fraction > 0 or i == last and point ~= target then
+            local from = i == first and start or path[i - 1]
+            local to = i == last and target or point
+            edgeCost, exposure = measure(map, from, to, options, work)
+        end
+        if not edgeCost then return nil end
+        cost, hostile = cost + edgeCost, hostile + (exposure or 0)
+    end
+    local direct, danger = measure(map, position, via or target, options, work)
+    if not direct then return nil end
+    if via then
+        local onward, exposure = measure(map, via, target, options, work)
+        if not onward then return nil end
+        direct, danger = direct + onward, danger + exposure
+    end
+    if danger > hostile + 1e-6 then return false, "hostile" end
+    return direct <= cost + 1e-6
+end
+
+function Provider:CanShortcutWalkingPath(position, path, first, fraction, last, target, via)
+    if not path.walkingCosts then return true end
+    local map = self.base and position.instanceID or ChordMap(self.owner, position, target)
+    return ShortcutAllowed(self.base and Base.engine or Runtime.RetailBase, map, position, path,
+        first, fraction, last, target, nil, via)
 end
 
 -- Off the current leg, require two nearby, single-surface witnesses. On
@@ -724,6 +782,18 @@ local function Speed(context, from, to)
     return Finite(speed) and speed > 0 and speed or 7
 end
 
+local function SwimSpeed(context, a, b)
+    if context.walkSpeedFor then
+        if b.mode ~= "swim" then
+            b = Copy(b)
+            b.mode = "swim"
+        end
+        local speed, mode = context.walkSpeedFor(a, b)
+        if mode == "swim" and Finite(speed) and speed > 0 then return speed end
+    end
+    return 4.722222
+end
+
 local function Measure(points, context, factionCosts)
     local yards, seconds, weightedSeconds = 0, 0, nil
     for i = 2, #points do
@@ -731,39 +801,41 @@ local function Measure(points, context, factionCosts)
         local a, b = points[i - 1], points[i]
         local dz = Finite(a.z) and Finite(b.z) and b.z - a.z or 0
         local distance = math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2 + dz ^ 2)
-        local speed
+        local priced = points.foreverBase and points.walkingCosts and b.landRate
+        local speed, groundPoint = nil, b
         if points.foreverBase then
             if Finite(b.arcYards) and b.arcYards > 0 then distance = math.max(distance, b.arcYards) end
-            if b.mode == "swim" then
-                local mode
-                if context.walkSpeedFor then speed, mode = context.walkSpeedFor(a, b) end
-                if mode ~= "swim" or not Finite(speed) or speed <= 0 then speed = 4.722222 end
+            if b.mode == "swim" and (not priced or b.swimFraction == 1) then
+                speed = SwimSpeed(context, a, b)
+            elseif b.mode == "swim" then
+                groundPoint = Copy(b)
+                groundPoint.mode = "walk"
             end
         end
-        local groundSpeed = speed or Speed(context, a, b)
+        local groundSpeed = speed or Speed(context, a, groundPoint)
         local duration = distance / groundSpeed
-        if factionCosts then
-            local exposure, landRate, swimRate, wet = Runtime.SegmentRates(factionCosts, a, b)
-            b.hostileDistance = exposure > 0 and math.sqrt((a.x - b.x)^2 + (a.y - b.y)^2) * exposure or nil
+        local exposure, landRate, swimRate, wet
+        if priced then
+            landRate, swimRate, wet = b.landRate, b.swimRate, b.swimFraction or 0
+        elseif factionCosts then
+            exposure, landRate, swimRate, wet = Runtime.SegmentRates(factionCosts, a, b)
+            local length = math.sqrt((a.x - b.x)^2 + (a.y - b.y)^2)
+            b.hostileDistance = exposure * length > 1e-8 and length * exposure or nil
             if b.hostileDistance then points.lastHostileIndex = i end
             b.terrainFaction = context.faction
-            local score
             if factionCosts.land then
-                local swimSpeed = groundSpeed
+                b.walkingCost = length * (landRate + swimRate * factionCosts.st.data.swim)
                 b.swimFraction = wet > 0 and wet or nil
-                if wet > 0 then
-                    local swimPoint = Copy(b)
-                    swimPoint.mode = "swim"
-                    local observed, mode
-                    if context.walkSpeedFor then observed, mode = context.walkSpeedFor(a, swimPoint) end
-                    swimSpeed = mode == "swim" and Finite(observed) and observed > 0 and observed or 4.722222
-                    duration = distance * ((1 - wet) / groundSpeed + wet / swimSpeed)
-                end
-                score = distance * (landRate / groundSpeed + swimRate / swimSpeed)
-            else
-                score = Runtime.WithFactionCost(duration, exposure)
             end
-            weightedSeconds = (weightedSeconds or 0) + score
+        end
+        if priced or factionCosts and factionCosts.land then
+            local swimSpeed = speed or wet > 0 and SwimSpeed(context, a, b) or groundSpeed
+            if wet > 0 then duration = distance * ((1 - wet) / groundSpeed + wet / swimSpeed) end
+            weightedSeconds = (weightedSeconds or seconds) + distance * (landRate / groundSpeed + swimRate / swimSpeed)
+        elseif factionCosts then
+            weightedSeconds = (weightedSeconds or seconds) + Runtime.WithFactionCost(duration, exposure)
+        elseif weightedSeconds then
+            weightedSeconds = weightedSeconds + duration
         end
         yards, seconds = yards + distance, seconds + duration
     end
@@ -774,9 +846,12 @@ local function MeasureGround(job, points, st)
     local context = job.context
     local costs = Runtime.FactionCostContext(st, context.faction, true)
     if job.owner.profile == "retail" then
+        local options = points.walkingCosts or { profile = context.faction,
+            style = context.style, waterWalking = context.waterWalking }
         costs = costs or { st = st, load = true, tiles = {} }
-        costs.land, costs.enemy = Lib.GetTerrainLandPrices(context.style, context.faction)
-        costs.waterWalking = context.waterWalking
+        costs.land, costs.enemy = Lib.GetTerrainLandPrices(options.style, options.profile)
+        costs.waterWalking = options.waterWalking
+        points.walkingCosts = options
     end
     return Measure(points, context, costs)
 end
@@ -1072,7 +1147,7 @@ local function ExactRoute(job, from, target, refusedApproachAnchors)
         return reason == "unreachable" and "no_path" or "unavailable"
     end
     local corridor = Corridor(job, from, to)
-    local path = { baseGrid = points.baseGrid }
+    local path = { baseGrid = points.baseGrid, walkingCosts = Copy(points.walkingCosts) }
     local phase = map == job.phase and job.phase or nil
     for index, point in ipairs(points) do
         Work()
@@ -1430,20 +1505,23 @@ local function PrepareBaseJoin(job, path)
             target = { x = a.x + t * dx, y = a.y + t * dy, z = a.z + t * (target.z - a.z),
                 instanceID = origin.instanceID, uiMapID = target.uiMapID, region = target.region }
         end
-        if Base.engine.Sight(player.instanceID, player, target, options, Work) then
+        if Base.engine.Sight(player.instanceID, player, target, options, Work)
+            and ShortcutAllowed(Base.engine, player.instanceID, player, path, best, bestFraction, i, target, Work) then
             if displacement > 25 then
                 path.liveJoinIndex = i
                 path.liveJoinPoint = target ~= path[i] and target or nil
             end
             break
         end
+        if path[i].mandatory then break end
     end
 end
 
 local function BasePath(job, from, target, result)
     local path = result.path
     if type(path) ~= "table" or #path < 2 then return end
-    local route, common = { foreverBase = true }, Corridor(job, from, target)
+    local route, common = { foreverBase = true, walkingCosts = path.walkingCosts,
+        lastHostileIndex = path.lastHostileIndex }, Corridor(job, from, target)
     for i, original in ipairs(path) do
         Work()
         local point = Copy(original)
@@ -1504,8 +1582,10 @@ local function BaseRoute(job, from, target)
     local path = BasePath(job, from, target, result)
     if not path then return "unavailable", { reason = "unverified_geometry" } end
     result.path, result.geometryVerified = path, true
-    local yards, seconds = Measure(path, context)
-    if Finite(result.cost) and Finite(result.yards) then
+    local yards, seconds, weightedSeconds = Measure(path, context)
+    if weightedSeconds then
+        result.weightedSeconds = weightedSeconds
+    elseif Finite(result.cost) and Finite(result.yards) then
         -- The graph already prices swimming at a nominal multiplier. Remove
         -- that allowance before applying the routing preference to physical time.
         local nominal = result.yards + (result.wet or 0) * ((result.swimFactor or 1) - 1)
@@ -1716,6 +1796,7 @@ local function StaysOutside(st, result)
 end
 
 local function AppendWalkingPath(path, leg)
+    path.walkingCosts = path.walkingCosts or leg.walkingCosts
     for _, point in ipairs(leg) do
         Work()
         local last = path[#path]
@@ -1724,6 +1805,7 @@ local function AppendWalkingPath(path, leg)
         elseif point.phaseBoundary or point.mandatory then
             path[#path] = point
         end
+        if point.hostileDistance then path.lastHostileIndex = #path end
     end
 end
 
@@ -2340,14 +2422,14 @@ function Provider:CreateDepartureJob(from, to, context)
         job.context.quick, job.context.walkingGoal = true, target
         local status, result = ExactRoute(job, from, target)
         if status ~= "ready" or result.yards > 2 * departureLookahead then return "unavailable" end
-        local prefix = { result.path[1] }
-        local costs = Runtime.FactionCostContext(Grid.State(job.walkMap), job.context.faction, true)
+        local prefix = { result.path[1], baseGrid = result.path.baseGrid, walkingCosts = result.path.walkingCosts }
+        local costs = not prefix.walkingCosts and Runtime.FactionCostContext(Grid.State(job.walkMap), job.context.faction, true)
         for i = 2, #result.path do
             Work()
             local point = result.path[i]
             if owner:GetRemappedMapID(from.uiMapID, from.instanceID, point.x, point.y, point.z) ~= from.uiMapID
                 or not SameApproachAccess(job, from, from, point)
-                or costs and Runtime.HostileFraction(costs, prefix[#prefix], point) > 0 then break end
+                or point.hostileDistance or costs and Runtime.HostileFraction(costs, prefix[#prefix], point) > 0 then break end
             prefix[#prefix + 1] = point
             if (point.x - from.x)^2 + (point.y - from.y)^2 >= 12^2 then break end
         end
@@ -2456,13 +2538,16 @@ local function SurveyedExit(job, st, from)
                     if state == "ready" then approach = path end
                 end
                 if approach and exit then
-                    local yards, seconds = MeasureGround(job, exit, st)
+                    local yards, seconds, weightedSeconds = MeasureGround(job, exit, st)
                     approach.path.surveyIndex = #approach.path
+                    approach.path.walkingCosts = approach.path.walkingCosts or exit.walkingCosts
+                    if exit.lastHostileIndex then approach.path.lastHostileIndex = #approach.path + exit.lastHostileIndex - 1 end
                     for i = 2, #exit do
                         Work()
                         approach.path[#approach.path + 1] = exit[i]
                     end
                     return {path = approach.path, seconds = approach.seconds + seconds,
+                        weightedSeconds = (approach.weightedSeconds or approach.seconds) + (weightedSeconds or seconds),
                         yards = approach.yards + yards, exterior = true}
                 end
             end
@@ -2606,15 +2691,19 @@ end
 
 function Provider:CreateWalkingSegmentJob(from, to, context)
     local job = NewJob(self.owner, from, to, nil, context)
+    local costs = context and context.steeringCosts
     job.co = coroutine.create(function()
         if not Position(from) or not Position(to) or not from.z or not to.z or from.instanceID ~= to.instanceID then
             return "unavailable"
         end
         if self.base then
-            local clear = Base.engine.Sight(from.instanceID, from, to, {
+            local clear = Base.engine.Sight(from.instanceID, from, to, costs or {
                 profile = job.context.faction or WalkingFaction(job.owner), waterWalking = job.context.waterWalking,
             }, Work)
             if clear == nil then return "unavailable" end
+            if clear and costs and not Base.engine.SegmentCost(from.instanceID, from, to, costs, Work) then
+                return "unavailable"
+            end
             return clear and "ready" or "no_path"
         end
         local map, crosses = ChordMap(self.owner, from, to)
@@ -2624,6 +2713,9 @@ function Provider:CreateWalkingSegmentJob(from, to, context)
         local clear = Runtime.Sight(map, from.x, from.y, from.z, to.x, to.y, to.z, {},nil,nil,
             not crosses and RequiresNativeChord(from, to))
         if clear == nil then return "unavailable" end
+        if clear and costs and Runtime.RetailBase and not Runtime.RetailBase.SegmentCost(map, from, to, costs, Work) then
+            return "unavailable"
+        end
         return clear and "ready" or "no_path"
     end)
     return job

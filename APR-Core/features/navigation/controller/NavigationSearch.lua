@@ -81,11 +81,17 @@ function nav:Update(context)
             start.z = landing.z
         end
     end
+    -- A poll can identify a floor without changing the last native XY.
+    -- Recheck its evidence before the unchanged-request fast path.
+    local observed, inferred
+    if self.reason == "terrain_origin" and self.walkingObservation and self.walkingObservation.trail then
+        observed, inferred = self:ObserveWalkingPosition(start, WalkingProvider())
+    end
     if
         (not self.dirty or self._routeInputs and self._routeInputs.stoppedInRange
             or self.lastInvalidation == "world_transition" and HasWalkingPath(self:GetActiveStep()))
         and ContextCurrent(self._routedStepContext)
-        and not self:HasPlanningInputsChanged(start)
+        and not self:HasPlanningInputsChanged(observed or start)
     then
         self.dirty = false
         return
@@ -197,7 +203,8 @@ function nav:Update(context)
     if airborne then
         self.walkingObservation = nil
     else
-        start = self:ObserveWalkingPosition(start, walkingProvider)
+        if not observed then observed, inferred = self:ObserveWalkingPosition(start, walkingProvider) end
+        if not inferred then start = observed end
     end
     if step._service and start.z == nil then
         local provider, origin = walkingProvider, step.serviceOrigin
@@ -349,6 +356,9 @@ function nav:Update(context)
     if waypointLeg then
         keepPath, keepDirect, keepTakeoffGuidance = false, false, false
     end
+    -- Apply a movement-only estimate after all arrival checks, explicit
+    -- landing heights and confirmed waypoint resumptions.
+    if inferred and start.z == nil then start = observed end
     local coveredRetail = data.profile == "retail"
         and walkingProvider and (walkingProvider:HasWalkingCoverage(start) or walkingProvider:HasWalkingCoverage(goal))
     local terrainNavigation = data.profile == "forever" or coveredRetail
@@ -403,6 +413,8 @@ function nav:Update(context)
     self.recomputeKeepingDirect = keepDirect or seedDirect
     self._routeInputs = self:CapturePlanningInputs(step, start, context)
     self._routeInputs.hadGuidance = hadGuidance or nil
+    self._routeInputs.inferredWalkingStart = inferred and start == observed
+        or keepPath and previousInputs and previousInputs.inferredWalkingStart or nil
     self._directBaselinePending = coldDirect and not deferDirect and not seedDirect or nil
     if start.indoors == nil and (terrainNavigation or data.profile == "retail") and IsIndoors then
         local indoors = IsIndoors()

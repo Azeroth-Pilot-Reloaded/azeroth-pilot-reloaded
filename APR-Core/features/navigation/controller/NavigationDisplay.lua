@@ -132,7 +132,7 @@ function nav:CaptureRetainedArrow(position)
         or (active and active.sourceFree and active.action)
     local point
     if HasWalkingPath(active) then
-        if APR.NavigationData.profile ~= "forever" then return end
+        if active.path.flight then return end
         point = self:GetGuidanceTarget()
         if not point then return end
     elseif not displayAction and APR.NavigationData.profile == "forever" and TerrainRequired(position, self.destination) then
@@ -150,6 +150,11 @@ function nav:CaptureRetainedArrow(position)
     local target = {
         Coord = point and { x = point.y, y = point.x } or not displayAction and { x = arrow.x, y = arrow.y } or nil,
         walkPoint = point,
+        -- Keep a display-only cursor. Movement during the replacement
+        -- search must not advance the old itinerary or reuse a stale chord.
+        walk = point and active.path.walkingCosts and {
+            path = active.path, pathCursor = active.pathCursor or 2, walkingFollow = active.walkingFollow,
+        } or nil,
         displayAction = displayAction and { type = displayAction.type, data = displayAction.data } or nil,
         uiMapID = (self.retainedArrow and self.retainedArrow.uiMapID)
             or (active and active.uiMapID)
@@ -167,9 +172,20 @@ function nav:ConfirmRetainedWalk(target, position)
     local provider = WalkingProvider()
     if self.worldLoading or not provider or not provider.CanFollowWalkingSegment then return false end
     local observed = WalkingPosition(position, provider)
-    return observed and (not target.walkPoint.z or observed.z ~= nil)
-        and Shared.WalkingAccessReached(observed, target.walkPoint, false, provider)
-        and provider:CanFollowWalkingSegment(observed, target.walkPoint, true) == true
+    if not observed or target.walkPoint.z and observed.z == nil
+        or not Shared.WalkingAccessReached(observed, target.walkPoint, false, provider) then return false end
+    local walk = target.walk
+    if walk then
+        local cursor, aim, point = Shared.FollowOutdoorPath(walk, observed, provider, walk.pathCursor,
+            math.min(walk.pathCursor + 64, #walk.path))
+        if aim then
+            walk.pathCursor, target.walkPoint = cursor, point or walk.path[aim]
+            target.Coord.x, target.Coord.y = target.walkPoint.y, target.walkPoint.x
+            return true
+        end
+        if walk.walkingFollow then return false end
+    end
+    return provider:CanFollowWalkingSegment(observed, target.walkPoint, true) == true
 end--[[APR_DIAG]]; nav.ConfirmRetainedWalk = APRTrace("APR-Core/features/navigation/controller/NavigationDisplay.lua:165:nav:ConfirmRetainedWalk#7", nav.ConfirmRetainedWalk)--[[/APR_DIAG]]
 
 function nav:GetRetainedArrow(position)
@@ -227,7 +243,7 @@ function nav:Notify(steeringOnly)
         if
             APR.Arrow.Active
             and APR.Arrow.UpdatePosition
-            and (HasWalkingPath(self:GetActiveStep()) or self.retainedArrow and self.retainedArrow.serviceWaypoint)
+            and (APR.Arrow.provisionalTarget or HasWalkingPath(step) or self.retainedArrow and self.retainedArrow.Coord)
         then
             APR.Arrow:UpdatePosition()
         end

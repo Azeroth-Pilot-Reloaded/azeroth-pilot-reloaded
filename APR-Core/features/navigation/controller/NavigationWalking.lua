@@ -98,7 +98,7 @@ function nav:ObserveWalkingPosition(position, provider, landing)
         self.walkingObservation = nil
         return position
     end
-    local previous, moved
+    local previous, moved, trail
     local continuousSurface = provider.UsesBase and provider:UsesBase(position.instanceID)
     if
         (indoors or continuousSurface)
@@ -117,7 +117,11 @@ function nav:ObserveWalkingPosition(position, provider, landing)
                 and now - observation.sample <= Constants.WALK_OBSERVATION_GAP
             )
         then
-            previous, moved = observation.surface or observation.position, distance > 0
+            if observation.trail then
+                trail = observation.trail
+            else
+                previous, moved = observation.surface or observation.position, distance > 0
+            end
         end
     end
     if indoors and landing and landing.indoors == true and landing.z ~= nil and SameAccess(position, landing)
@@ -136,7 +140,35 @@ function nav:ObserveWalkingPosition(position, provider, landing)
                 probe = CopyLocation(position)
                 probe.indoors = indoors
             end
-            height, surface = provider:GetWalkingObservationHeight(probe, previous)
+            -- A movement hint can seed an indoor plan only. In particular it
+            -- cannot confirm arrival, override a corridor or become the next
+            -- trusted height observation.
+            local track = continuousSurface and indoors and not previous and not landing
+                and not (self.GetActiveStep and self:GetActiveStep())
+                and not (self._routeInputs and self._routeInputs.reachedWalkPoint)
+            local nextTrail
+            height, surface, nextTrail = provider:GetWalkingObservationHeight(probe, previous, track and (trail or true))
+            if track and not height and nextTrail then
+                local taxi = UnitOnTaxi and UnitOnTaxi("player")
+                local vehicle = UnitInVehicle and UnitInVehicle("player")
+                if not ReadableLocationValue(taxi) or not ReadableLocationValue(vehicle) or taxi or vehicle then
+                    self.walkingObservation = nil
+                    return position
+                end
+                if nextTrail == trail and observation.position.x == position.x and observation.position.y == position.y then
+                    observation.sample = now
+                else
+                    self.walkingObservation = {
+                        position = CopyLocation(position), trail = nextTrail, indoors = true,
+                        geometry = APR.navigationGeometryRevision, time = nextTrail == trail and observation.time or now,
+                        sample = now,
+                    }
+                end
+                if nextTrail.height == nil then return position end
+                local hint = CopyLocation(position)
+                hint.z = nextTrail.height
+                return hint, true
+            end
         end
     end
     if height == nil then
@@ -155,7 +187,7 @@ function nav:ObserveWalkingPosition(position, provider, landing)
         sample = now,
     }
     return observed
-end--[[APR_DIAG]]; nav.ObserveWalkingPosition = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:85:nav:ObserveWalkingPosition#4", nav.ObserveWalkingPosition)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; nav.ObserveWalkingPosition = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:89:nav:ObserveWalkingPosition#4", nav.ObserveWalkingPosition)--[[/APR_DIAG]]
 
 local function WalkingAccessReached(position, point, checkHeight, provider)
     if not position or not point or position.instanceID ~= point.instanceID then return false end
@@ -178,7 +210,7 @@ local function WalkingAccessReached(position, point, checkHeight, provider)
     if data and data.IsSameAccessRegion then return data:IsSameAccessRegion(position, point) == true end
     return (point.floor == nil or position.floor == point.floor)
         and (point.accessKey == nil or position.accessKey == point.accessKey)
-end--[[APR_DIAG]]; WalkingAccessReached = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:156:WalkingAccessReached#5", WalkingAccessReached)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; WalkingAccessReached = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:188:WalkingAccessReached#5", WalkingAccessReached)--[[/APR_DIAG]]
 
 local function WalkingPointReached(position, point, provider, radius)
     if
@@ -191,7 +223,7 @@ local function WalkingPointReached(position, point, provider, radius)
         return provider:CanFollowWalkingSegment(position, point, true) == true
     end
     return true
-end--[[APR_DIAG]]; WalkingPointReached = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:179:WalkingPointReached#6", WalkingPointReached)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; WalkingPointReached = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:211:WalkingPointReached#6", WalkingPointReached)--[[/APR_DIAG]]
 
 local function WalkingProjection(position, from, to)
     local dx, dy = to.x - from.x, to.y - from.y
@@ -201,7 +233,7 @@ local function WalkingProjection(position, from, to)
     fraction = math.max(0, math.min(fraction, 1))
     local x, y = from.x + fraction * dx, from.y + fraction * dy
     return fraction, (position.x - x) ^ 2 + (position.y - y) ^ 2
-end--[[APR_DIAG]]; WalkingProjection = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:192:WalkingProjection#7", WalkingProjection)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; WalkingProjection = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:224:WalkingProjection#7", WalkingProjection)--[[/APR_DIAG]]
 
 local function FollowingManualCrossing(step, position)
     -- Catalogued corridors and lifts remain valid while the player is between
@@ -249,9 +281,10 @@ local function FollowingManualCrossing(step, position)
             and (data:IsSameAccessRegion(position, step.from) or data:IsSameAccessRegion(position, step.to))
     end
     return false
-end--[[APR_DIAG]]; FollowingManualCrossing = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:202:FollowingManualCrossing#8", FollowingManualCrossing)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; FollowingManualCrossing = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:234:FollowingManualCrossing#8", FollowingManualCrossing)--[[/APR_DIAG]]
 
-local function WalkingPointPassed(position, previous, point, following, provider)
+local function WalkingPointPassed(position, path, index, provider)
+    local previous, point, following = path[index - 1], path[index], path[index + 1]
     -- Only the adjacent outgoing edge can release a missed turn. No nearest
     -- point search across other parts of a switchback or a different floor.
     if point.mandatory or not provider or not provider.CanFollowWalkingSegment or not following then return false end
@@ -280,8 +313,10 @@ local function WalkingPointPassed(position, previous, point, following, provider
     -- directed descent may be walkable even when the old turn cannot be reached.
     return provider:CanFollowWalkingSegment(point, following) == true
         and provider:CanFollowWalkingSegment(position, projection, true) == true
-        and provider:CanFollowWalkingSegment(position, following, true) == true
-end--[[APR_DIAG]]; WalkingPointPassed = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:243:WalkingPointPassed#9", WalkingPointPassed)--[[/APR_DIAG]]
+        and provider:CanFollowWalkingSegment(position, following, true, path.walkingCosts) == true
+        and (not path.walkingCosts or not provider.CanShortcutWalkingPath
+            or provider:CanShortcutWalkingPath(position, path, index + 1, fraction, index + 1, following) == true)
+end--[[APR_DIAG]]; WalkingPointPassed = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:282:WalkingPointPassed#9", WalkingPointPassed)--[[/APR_DIAG]]
 
 local function WalkingDestinationReached(step, position, provider)
     if not HasWalkingPath(step) or Distance(position, step.to) > 1 then return false end
@@ -293,19 +328,36 @@ local function WalkingDestinationReached(step, position, provider)
         if step.path[index].mandatory then return false end
     end
     return WalkingPointReached(position, endpoint, provider)
-end--[[APR_DIAG]]; WalkingDestinationReached = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:275:WalkingDestinationReached#10", WalkingDestinationReached)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; WalkingDestinationReached = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:314:WalkingDestinationReached#10", WalkingDestinationReached)--[[/APR_DIAG]]
 
-local function ProveOutdoorAim(position, from, to, fraction, provider)
+local function CanSteerTo(provider, position, path, first, last, target, follow, via)
+    local clear = provider:CanFollowWalkingSegment(position, via or target, follow and "outdoor" or true, path.walkingCosts)
+    if clear and via then clear = provider:CanFollowWalkingSegment(via, target, "outdoor", path.walkingCosts) end
+    if clear and path.walkingCosts and provider.CanShortcutWalkingPath then
+        local fraction = follow and follow.fraction or WalkingProjection(position, path[first - 1], path[first])
+        local reason
+        clear, reason = provider:CanShortcutWalkingPath(position, path, first, fraction, last, target, via)
+        if follow and reason == "hostile" then follow.exposed = true end
+    end
+    -- Keep looking for a nearer warm target now. The arrival worker can
+    -- prepare the missing line later without moving the route cursor.
+    if clear == nil and follow and path.walkingCosts and not via and not follow.coldTarget then follow.coldTarget = target end
+    return clear == true
+end--[[APR_DIAG]]; CanSteerTo = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:326:CanSteerTo#11", CanSteerTo)--[[/APR_DIAG]]
+
+local function ProveOutdoorAim(follow, path, first, last, fraction, provider)
+    local position = follow.position
+    local from, to = path[last - 1], path[last]
     local point = CopyLocation(to)
     point.mode = to.mode
     point.x, point.y = from.x + fraction * (to.x - from.x), from.y + fraction * (to.y - from.y)
     point.z = WalkingTerrainHeight(point, provider) or (from.z + fraction * (to.z - from.z))
     point.geometryVerified = from.geometryVerified and to.geometryVerified
     if Distance(position, point) <= Constants.WALK_OUTDOOR_JOIN_DISTANCE
-        and provider:CanFollowWalkingSegment(position, point, "outdoor") == true then
+        and CanSteerTo(provider, position, path, first, last, point, follow) then
         return point
     end
-end--[[APR_DIAG]]; ProveOutdoorAim = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:287:ProveOutdoorAim#11", ProveOutdoorAim)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; ProveOutdoorAim = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:338:ProveOutdoorAim#12", ProveOutdoorAim)--[[/APR_DIAG]]
 
 -- The base graph pins both ends of a short off-grid surface link. A live
 -- terrain trace may find an ordinary walk beside it. Keep drops, passages
@@ -326,7 +378,7 @@ local function RequiredOutdoorTurn(path, index)
     if not incoming and not outgoing and point.mode == following.mode then return true end
     return (incoming and (incoming > Constants.WALK_POINT_RADIUS or previous.z ~= point.z))
         or (outgoing and (outgoing > Constants.WALK_POINT_RADIUS or following.z ~= point.z))
-end--[[APR_DIAG]]; RequiredOutdoorTurn = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:302:RequiredOutdoorTurn#12", RequiredOutdoorTurn)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; RequiredOutdoorTurn = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:355:RequiredOutdoorTurn#13", RequiredOutdoorTurn)--[[/APR_DIAG]]
 
 local function FollowOutdoorPath(step, position, provider, cursor, limit)
     if
@@ -402,6 +454,10 @@ local function FollowOutdoorPath(step, position, provider, cursor, limit)
         if RequiredOutdoorTurn(path, index) or along > window then break end
     end
 
+    local follow = {
+        position = position, fraction = bestFraction, geometry = APR.navigationGeometryRevision,
+        off = bestDistance, missed = best > cursor,
+    }
     local aim, aimPoint
     if position.z ~= nil and bestDistance <= Constants.WALK_OUTDOOR_JOIN_DISTANCE then
         local farthest, ahead = best, remainingOnEdge
@@ -429,7 +485,7 @@ local function FollowOutdoorPath(step, position, provider, cursor, limit)
             -- player approaches and passes vertices of different spacing.
             local from, to = path[aimEdge - 1], path[aimEdge]
             local fraction = 1 - (ahead - Constants.WALK_LOOK_AHEAD) / Distance(from, to)
-            aimPoint = ProveOutdoorAim(position, from, to, fraction, provider)
+            aimPoint = ProveOutdoorAim(follow, path, best, aimEdge, fraction, provider)
             if aimPoint then aim = aimEdge end
         end
         -- Sample the remote part of the window and check every nearby bend.
@@ -440,7 +496,7 @@ local function FollowOutdoorPath(step, position, provider, cursor, limit)
         while not aim and index > best do
             if
                 Distance(position, path[index]) <= Constants.WALK_OUTDOOR_JOIN_DISTANCE
-                and provider:CanFollowWalkingSegment(position, path[index], "outdoor") == true
+                and CanSteerTo(provider, position, path, best, index, path[index], follow)
             then
                 aim = index
                 break
@@ -460,7 +516,7 @@ local function FollowOutdoorPath(step, position, provider, cursor, limit)
                     for _ = 1, 3 do
                         advance = advance / 2
                         if length * advance < 0.25 then break end
-                        aimPoint = ProveOutdoorAim(position, from, to, fraction + advance, provider)
+                        aimPoint = ProveOutdoorAim(follow, path, best, edge, fraction + advance, provider)
                         if aimPoint then
                             aim = edge
                             break
@@ -471,7 +527,7 @@ local function FollowOutdoorPath(step, position, provider, cursor, limit)
             end
         end
         if not aim and Distance(position, path[best]) <= Constants.WALK_OUTDOOR_JOIN_DISTANCE
-            and provider:CanFollowWalkingSegment(position, path[best], "outdoor") == true then
+            and CanSteerTo(provider, position, path, best, best, path[best], follow) then
             aim = best
         end
         if not aim and not path[best].discrete then
@@ -483,28 +539,51 @@ local function FollowOutdoorPath(step, position, provider, cursor, limit)
             local advance = math.min(remainingOnEdge / 2, Constants.WALK_POINT_RADIUS)
             for _ = 1, 3 do
                 if advance < 0.25 then break end
-                aimPoint = ProveOutdoorAim(position, from, to, bestFraction + advance / length, provider)
+                aimPoint = ProveOutdoorAim(follow, path, best, best, bestFraction + advance / length, provider)
                 if aimPoint then break end
                 advance = advance / 2
             end
-            if not aimPoint and bestDistance > 1 and bestFraction < 1 then
-                aimPoint = ProveOutdoorAim(position, from, to, bestFraction, provider)
+            if not aimPoint and bestDistance > (path.walkingCosts and .001 or 1) and bestFraction < 1 then
+                aimPoint = ProveOutdoorAim(follow, path, best, best, bestFraction, provider)
+            end
+            -- A player off the route can be separated from the closest
+            -- projection by a camp. Try two earlier joins on this same edge
+            -- before falling back to an old bend on the other side.
+            if not aimPoint and path.walkingCosts and bestDistance > .001 and bestFraction > 0 then
+                for portion = 1, 0, -1 do
+                    follow.fraction = bestFraction * .5 * portion
+                    aimPoint = ProveOutdoorAim(follow, path, best, best, follow.fraction, provider)
+                    if aimPoint then break end
+                end
+                follow.fraction = bestFraction
             end
             if aimPoint then aim = best end
+            -- On the opposite side of a camp, even the nearest point of
+            -- the detour can require crossing it. Try either corner of the
+            -- rectangle to the forward bend, proving and pricing both legs.
+            if not aim and follow.exposed and not path[farthest].discrete then
+                local bend = path[farthest]
+                if math.abs(position.x - bend.x) > .25 and math.abs(position.y - bend.y) > .25
+                    and Distance(position, bend) <= Constants.WALK_OUTDOOR_JOIN_DISTANCE then
+                    for axis = 1, 2 do
+                        local via = CopyLocation(bend)
+                        if axis == 1 then via.y = position.y else via.x = position.x end
+                        via.z = nil
+                        via.z = WalkingTerrainHeight(via, provider)
+                        if via.z and CanSteerTo(provider, position, path, best, farthest, bend, follow, via) then
+                            aim, aimPoint = farthest, via
+                            break
+                        end
+                    end
+                end
+            end
         end
     end
     local nextCursor = aim and best or cursor
-    step.walkingFollow = {
-        position = position,
-        cursor = nextCursor,
-        geometry = APR.navigationGeometryRevision,
-        aim = aim,
-        aimPoint = aimPoint,
-        off = bestDistance,
-        missed = best > cursor,
-    }
+    follow.cursor, follow.aim, follow.aimPoint = nextCursor, aim, aimPoint
+    step.walkingFollow = follow
     return aim and nextCursor or nil, aim, aimPoint
-end--[[APR_DIAG]]; FollowOutdoorPath = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:316:FollowOutdoorPath#13", FollowOutdoorPath)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; FollowOutdoorPath = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:373:FollowOutdoorPath#14", FollowOutdoorPath)--[[/APR_DIAG]]
 
 function nav:AdvanceWalkingPath(step, position, provider, beforePublication)
     if not HasWalkingPath(step) then return true, true end
@@ -549,7 +628,9 @@ function nav:AdvanceWalkingPath(step, position, provider, beforePublication)
     position = WalkingPosition(position, provider, step)
     local current = step.pathCursor or 2
     local cursor = current
-    local join = beforePublication and step.path.foreverBase and step.path.liveJoinIndex
+    -- On measured paths the prepared join warms terrain only. Re-project
+    -- the current position below before skipping any of the priced bends.
+    local join = beforePublication and step.path.foreverBase and not step.path.walkingCosts and step.path.liveJoinIndex
     local entry = join and (step.path.liveJoinPoint or step.path[join])
     if entry and join > cursor and position and position.z and not position.isInstance
         and not position.floor and not position.accessKey and IsIndoors and IsIndoors() == false
@@ -581,9 +662,9 @@ function nav:AdvanceWalkingPath(step, position, provider, beforePublication)
                     discreteDeparture
                     or not provider
                     or not provider.CanFollowWalkingSegment
-                    or provider:CanFollowWalkingSegment(position, following, true) == true
+                    or CanSteerTo(provider, position, step.path, cursor, cursor + 1, following)
                 )
-            ) or WalkingPointPassed(position, previous, point, following, provider)
+            ) or WalkingPointPassed(position, step.path, cursor, provider)
         then
             cursor = cursor + 1
             if aim then
@@ -612,7 +693,7 @@ function nav:AdvanceWalkingPath(step, position, provider, beforePublication)
                 then
                     break
                 end
-                if WalkingPointPassed(position, skipped, bend, step.path[index + 1], provider) then
+                if WalkingPointPassed(position, step.path, index, provider) then
                     recovered = index + 1
                     break
                 end
@@ -674,7 +755,7 @@ function nav:AdvanceWalkingPath(step, position, provider, beforePublication)
                 and WalkingPointReached(position, crossingDeparture, provider)))
     end
     return cursor >= #step.path and (not endpoint.mandatory or WalkingPointReached(position, endpoint, provider))
-end--[[APR_DIAG]]; nav.AdvanceWalkingPath = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:494:nav:AdvanceWalkingPath#14", nav.AdvanceWalkingPath)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; nav.AdvanceWalkingPath = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:548:nav:AdvanceWalkingPath#15", nav.AdvanceWalkingPath)--[[/APR_DIAG]]
 
 local function ReuseWalkingCursor(step, previous)
     if not HasWalkingPath(step) or not HasWalkingPath(previous) then return end
@@ -692,12 +773,13 @@ local function ReuseWalkingCursor(step, previous)
         end
     end
     step.pathCursor = cursor
-end--[[APR_DIAG]]; ReuseWalkingCursor = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:648:ReuseWalkingCursor#15", ReuseWalkingCursor)--[[/APR_DIAG]]
+end--[[APR_DIAG]]; ReuseWalkingCursor = APRTrace("APR-Core/features/navigation/controller/NavigationWalking.lua:720:ReuseWalkingCursor#16", ReuseWalkingCursor)--[[/APR_DIAG]]
 
 APR.navigation._helpers.WalkingAccessReached = WalkingAccessReached
 APR.navigation._helpers.WalkingPointReached = WalkingPointReached
 APR.navigation._helpers.WalkingDestinationReached = WalkingDestinationReached
 APR.navigation._helpers.WalkingProjection = WalkingProjection
+APR.navigation._helpers.FollowOutdoorPath = FollowOutdoorPath
 APR.navigation._helpers.WalkingPosition = WalkingPosition
 APR.navigation._helpers.FollowingManualCrossing = FollowingManualCrossing
 APR.navigation._helpers.ReuseWalkingCursor = ReuseWalkingCursor

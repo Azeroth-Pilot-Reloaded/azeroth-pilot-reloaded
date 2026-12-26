@@ -124,7 +124,8 @@ function nav:PollArrival()
         -- Comparing candidates may evict pages for a later corridor. Restore
         -- its next chords in bounded slices before using them for live floors.
         if
-            (step.path.foreverBase or step.walkingLanding or self.waypointApproach
+            (step.path.foreverBase or step.walkingLanding or self.waypointApproach or step.pathTerrainJob
+                or step.walkingFollow and step.walkingFollow.coldTarget
                 or self.destination and self.destination.indoors ~= nil)
             and position.instanceID == step.path[1].instanceID
             and walkingProvider.CreateWalkingSegmentJob
@@ -134,21 +135,44 @@ function nav:PollArrival()
             for index = cursor, math.min(cursor + 1, #step.path) do
                 local from, to = step.path[index - 1], step.path[index]
                 local pending = step.pathTerrainIndex == index and step.pathTerrainJob
-                if pending or walkingProvider:CanFollowWalkingSegment(from, to) == nil then
+                if pending or walkingProvider:CanFollowWalkingSegment(from, to, nil, step.path.walkingCosts) == nil then
                     local job = pending or walkingProvider:CreateWalkingSegmentJob(from, to, {})
                     if job and job:Step(256, 1) == "planning" then
                         step.pathTerrainJob, step.pathTerrainIndex = job, index
                         return
                     end
                     step.pathTerrainJob, step.pathTerrainIndex = nil, nil
+                    step.walkingFollow = nil
                     break
                 end
+            end
+            -- A speculative line gets at most one slice after the actual
+            -- corridor is warm. It never holds up movement or arrival.
+            local follow = step.walkingFollow
+            if follow and follow.coldTarget and follow.cursor == cursor
+                and follow.geometry == APR.navigationGeometryRevision and step.aimRetryCursor ~= cursor then
+                if step.aimJobCursor ~= cursor then step.aimJob = nil end
+                local job = step.aimJob or walkingProvider:CreateWalkingSegmentJob(follow.position,
+                    follow.coldTarget, { steeringCosts = step.path.walkingCosts })
+                local state = job and job:Step(256, 1)
+                if state == "planning" then
+                    step.aimJob, step.aimJobCursor = job, cursor
+                else
+                    step.aimJob, step.aimRetryCursor = nil, cursor
+                    if state == "ready" then step.walkingFollow = nil end
+                end
+            else
+                step.aimJob = nil
             end
         end
         local observed = self:ObserveWalkingPosition(position, walkingProvider)
         position = WalkingPosition(observed, walkingProvider, step)
         local target = step.path[step.pathCursor or 2]
+        -- A corridor planned from a movement hint can steer the arrow, but
+        -- it cannot independently confirm the height used to plan it.
+        if inputs and (observed.z ~= nil or step.walkingLanding) then inputs.inferredWalkingStart = nil end
         if observed.z == nil and position.z ~= nil and not step.path.baseGrid
+            and not (inputs and inputs.inferredWalkingStart)
             and not (target and target.surveyFrom) then
             -- A corridor attached to a confirmed landing can resolve this
             -- floor even when the previous free-standing sample was lost.
@@ -157,6 +181,10 @@ function nav:PollArrival()
     end
     local pathReached = self:AdvanceWalkingPath(step, position, walkingProvider)
         or (not flight and WalkingDestinationReached(step, position, walkingProvider))
+    if walkingProvider and inputs and inputs.inferredWalkingStart and self.cursor == #self.queue
+        and step ~= self.walkingPrefix and not self.travelPrefix then
+        pathReached = false
+    end
     if flight and self:IsAirborne() then
         step.airborneApproach = pathReached and Distance(position, step.to) <= 30
         return
@@ -239,6 +267,7 @@ function nav:PollArrival()
         if flight and self._routeInputs then self._routeInputs.flightAirborne = false end
         if step.kind ~= "walk" then
             self.walkingObservation = nil
+            if inputs then inputs.inferredWalkingStart = nil end
             if not coarseMap and step.to.indoors == true and step.to.z ~= nil
                 and (step.from.instanceID ~= step.to.instanceID or Distance(step.from, step.to) > 20) then
                 self:ObserveWalkingPosition(position, WalkingProvider(), step.to)
