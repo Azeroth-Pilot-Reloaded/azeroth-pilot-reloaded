@@ -1,5 +1,5 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("conditions", 18) then return end
+if not Lib:BeginModule("conditions", 19) then return end
 local Instance = Lib.Instance
 
 local function Contains(values, wanted)
@@ -173,7 +173,9 @@ end
 
 -- Three outcomes: true, false, or nil (the client cannot currently answer).
 -- Unknown requirements must never silently unlock a connection.
-function Instance:CheckRequirements(requirements, character)
+-- An optional evaluation records time dependencies across nested conditions
+-- without a separate traversal of the requirement tree.
+function Instance:CheckRequirements(requirements, character, evaluation)
     if requirements == nil then return true end
     if type(requirements) ~= "table" or type(character) ~= "table" then return false, "invalid_requirements" end
     local pending = false
@@ -184,7 +186,7 @@ function Instance:CheckRequirements(requirements, character)
             result = key == "all"
             local unknown = false
             for _, child in ipairs(value) do
-                local state, reason = self:CheckRequirements(child, character)
+                local state, reason = self:CheckRequirements(child, character, evaluation)
                 if reason then return false, reason end
                 if key == "all" and state == false then
                     result, unknown = false, false
@@ -199,7 +201,7 @@ function Instance:CheckRequirements(requirements, character)
             if unknown then result = nil end
         elseif key == "notCondition" then
             local reason
-            result, reason = self:CheckRequirements(value, character)
+            result, reason = self:CheckRequirements(value, character, evaluation)
             if reason then return false, reason end
             if result ~= nil then result = not result end
         elseif key == "faction" or key == "raceID" or key == "race" or key == "class" or key == "mapID" then
@@ -330,6 +332,7 @@ function Instance:CheckRequirements(requirements, character)
             if type(amount) == "number" then result = amount >= minimum end
         elseif key == "minTime" then
             if type(value) ~= "number" then return false, "invalid_requirements" end
+            if evaluation then evaluation.timeDependent = true end
             local now = self.env.getServerTime and self.env.getServerTime()
             if type(now) == "number" then result = now >= value end
         elseif key == "chromieTime" then

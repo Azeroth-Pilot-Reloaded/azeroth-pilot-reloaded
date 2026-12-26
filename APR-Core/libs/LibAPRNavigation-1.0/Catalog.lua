@@ -1,7 +1,7 @@
 -- Turn declarative connections into usable edges for one character snapshot.
 -- Each build owns its API cache and yields between connection directions.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("catalog", 30) then return end
+if not Lib:BeginModule("catalog", 31) then return end
 local Instance = Lib.Instance
 local EdgeBuild = {}
 EdgeBuild.__index = EdgeBuild
@@ -138,11 +138,21 @@ end
 
 local nilKey = {}
 local unknownResult = {}
+-- Only planning queries belong here. Clocks, random draws and execution-only
+-- checks such as getActionUsabilityIgnoringCooldown stay on the host.
 local snapshotQueries = {
     "isQuestCompleted",
     "isQuestCompletedOnAccount",
     "isQuestActive",
     "isAchievementCompleted",
+    "getCurrencyQuantity",
+    "getSkillLevel",
+    "getReputationStanding",
+    "getReputationAmount",
+    "getReputationProgressAmount",
+    "isSpellKnown",
+    "isChromieTimeActive",
+    "getChromieTimeID",
     "hasAura",
     "hasToy",
     "getGarrisonLevel",
@@ -162,55 +172,53 @@ local snapshotQueries = {
     "getHousingInitiative",
 }
 
+local resultCount = {}
+local noResults = { [resultCount] = 0 }
+local function StoreResult(row, key, ...)
+    local count = select("#", ...)
+    if count == 1 then
+        -- Avoid a tuple per quest, map or item in the common single-result case.
+        local value = ...
+        row[key] = value == nil and nilKey or value
+    elseif count == 0 then
+        row[key] = noResults
+    else
+        -- Preserve holes and trailing nils. The private key distinguishes a
+        -- tuple from a single table returned by the host.
+        row[key] = { [resultCount] = count, ... }
+    end
+    return ...
+end
+
 local function MemoizeQuery(callback)
     local cache = {}
-    return function(first, second)
-        local firstKey = first == nil and nilKey or first
-        if second == nil then
-            local values = cache.unary
-            if not values then
-                values = {}
-                cache.unary = values
-            end
-            local extras = cache.extraUnary
-            local result = values[firstKey]
-            if result == nil then
-                local extra
-                result, extra = callback(first, second)
-                -- Most queries take one argument. Store both answers directly
-                -- instead of allocating a row and a tuple for every quest/map.
-                values[firstKey] = result == nil and nilKey or result
-                -- A nested query may have created or populated this cache.
-                extras = cache.extraUnary
-                if extra ~= nil then
-                    if not extras then
-                        extras = {}
-                        cache.extraUnary = extras
-                    end
-                end
-                if extras then extras[firstKey] = extra end
-            end
-            if result == nilKey then result = nil end
-            return result, extras and extras[firstKey]
-        end
-        local binary = cache.binary
-        if not binary then
-            binary = {}
-            cache.binary = binary
-        end
-        local row = binary[firstKey]
+    return function(...)
+        -- Separate arities so an omitted argument differs from an explicit nil.
+        -- A unary query needs just one shared row, even for thousands of IDs.
+        local count, key = select("#", ...), ...
+        local row = cache[count]
         if not row then
             row = {}
-            binary[firstKey] = row
+            cache[count] = row
         end
-        local result = row[second]
-        if not result then
-            -- Keep nil and false answers too. A single build must not ask the
-            -- client repeatedly for the same unavailable spell, item or quest.
-            result = { callback(first, second) }
-            row[second] = result
+        for index = 2, count do
+            if key == nil then key = nilKey end
+            local child = row[key]
+            if not child then
+                child = {}
+                row[key] = child
+            end
+            row, key = child, select(index, ...)
         end
-        return result[1], result[2]
+        if key == nil then key = nilKey end
+        local result = row[key]
+        if result == nil then return StoreResult(row, key, callback(...)) end
+        if result == nilKey then return nil end
+        if type(result) == "table" then
+            local size = rawget(result, resultCount)
+            if size then return unpack(result, 1, size) end
+        end
+        return result
     end
 end
 
@@ -283,11 +291,15 @@ local function CreateDepartureCheck(owner, snapshot, requirements, character)
             if cached == unknownResult then return nil end
             return cached
         end
-        -- Character requirements vary only with the simulated departure map.
-        -- Reuse that answer when search explores another label on the same map.
+        -- Reuse stable decisions on the same map. A nested minTime clause
+        -- must still see the current server time on each departure check.
         departure.mapID = position.uiMapID
-        local allowed = snapshot:CheckRequirements(requirements, departure)
-        resultsByMap[mapKey] = allowed == nil and unknownResult or allowed
+        local allowed = snapshot:CheckRequirements(requirements, departure, resultsByMap)
+        if resultsByMap.timeDependent then
+            resultsByMap.timeDependent = nil
+        else
+            resultsByMap[mapKey] = allowed == nil and unknownResult or allowed
+        end
         return allowed
     end
 end
