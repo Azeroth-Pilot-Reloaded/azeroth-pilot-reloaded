@@ -244,20 +244,10 @@ local function PlanForeverSpeedrun(withDungeons)
         end
     end
 
-    local planned, visited = {}, {}
-    local function prerequisitesMet(candidate)
-        local keys = APR:GetRouteRequiredRouteKeys(candidate.key)
-        if #keys == 0 then return true end
-        for _, key in ipairs(keys) do
-            local required = APR:GetRouteData(key)
-            if
-                required
-                and required.label
-                and SpeedrunEntryLevel(required, nil, key)
-                and (planned[key] or completed[required.label])
-            then
-                return true
-            end
+    local function prerequisitesMet(candidate, planned)
+        if not candidate.required then return true end
+        for _, key in ipairs(candidate.required) do
+            if planned[key] then return true end
         end
         return false
     end--[[APR_DIAG]]
@@ -271,7 +261,7 @@ local function PlanForeverSpeedrun(withDungeons)
     -- Prune structurally impossible branches once, including dense cyclic
     -- components. Dependency-aware backtracking then visits only nodes that
     -- can reach a terminal; edge predicates and ordering are computed once.
-    local reachable = {}
+    local reachable, graphSize = {}, 0
     for _, candidate in pairs(candidates) do
         candidate.successors, candidate.parents = {}, {}
         if candidate.endLevel and candidate.endLevel >= 60 then
@@ -280,6 +270,22 @@ local function PlanForeverSpeedrun(withDungeons)
         end
     end
     for _, candidate in pairs(candidates) do
+        -- Forever accepts any one predecessor. Resolve eligibility and saved
+        -- completions once, keeping only the part that depends on the branch.
+        local keys = APR:GetRouteRequiredRouteKeys(candidate.key)
+        if #keys > 0 then
+            candidate.required = {}
+            for _, key in ipairs(keys) do
+                local required = APR:GetRouteData(key)
+                if required and required.label and SpeedrunEntryLevel(required, nil, key) then
+                    if completed[required.label] then
+                        candidate.required = nil
+                        break
+                    end
+                    candidate.required[#candidate.required + 1] = key
+                end
+            end
+        end
         local added = {}
         for _, entry in ipairs(candidate.data.nextRoute or {}) do
             local key = type(entry) == "table" and entry.route or entry
@@ -295,6 +301,8 @@ local function PlanForeverSpeedrun(withDungeons)
             end
         end
         table.sort(candidate.successors, before)
+        candidate.cost = 1 + #keys
+        graphSize = graphSize + candidate.cost + #candidate.successors
     end
     local cursor = 1
     while cursor <= #reachable do
@@ -367,100 +375,100 @@ local function PlanForeverSpeedrun(withDungeons)
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
     )
 
-    -- Try ranked branches in order, backtracking on cycles, missing chapters
-    -- and unsatisfied prerequisites. Only an authored terminal milestone can
-    -- prove a complete plan; display-only levelRange is never a progress gate.
-    local chain = {}
+    local chain, positions = {}, {}
+    local function filteredPath()
+        local first, entryLevel, resumed = 1, 0, nil
+        for i, chapter in ipairs(chain) do
+            if chapter.level <= level and chapter.level > entryLevel then
+                first, entryLevel = i, chapter.level
+            end
+            if
+                not completed[chapter.data.label]
+                and type(progress[chapter.key]) == "number"
+                and progress[chapter.key] > 1
+                and (not resumed or chapter.key == APR.ActiveRoute)
+            then
+                resumed = i
+            end
+        end
+        local starter = hasStarter and chain[1]
+        if resumed then
+            first = resumed
+        elseif starter and starter.available and starter.data.mapID == parentMapID then
+            first = 1
+        end
+        -- Keep the nearest prerequisite if level-based entry would omit it.
+        local i = #chain
+        while i >= first do
+            local required = chain[i].required
+            if required then
+                local preceding = 0
+                for _, key in ipairs(required) do
+                    local position = positions[key]
+                    if position and position < i then preceding = math.max(preceding, position) end
+                end
+                if preceding > 0 and preceding < first then first = preceding end
+            end
+            i = i - 1
+        end
+        -- Only retained chapters count toward the published plan. Discard
+        -- this branch's choices on failure so a sibling can retry the join.
+        local path, labels, planned = {}, {}, {}
+        for index = first, #chain do
+            local chapter = chain[index]
+            if chapter.available and not completed[chapter.data.label] and not labels[chapter.data.label] then
+                if not prerequisitesMet(chapter, planned) then return end
+                path[#path + 1] = chapter
+                labels[chapter.data.label], planned[chapter.key] = true, true
+            end
+        end
+        local last = path[#path]
+        if last and last.endLevel and last.endLevel >= 60 then return path end
+    end--[[APR_DIAG]]; filteredPath = APRTrace("APR-Core/config/Config_Route_Prefabs.lua:367:filteredPath#13", filteredPath)--[[/APR_DIAG]]
+
+    -- A cyclic graph can have exponentially many simple paths even after
+    -- structural pruning. Charge both edge visits and terminal path checks
+    -- against a fixed multiple of the graph per resume/ordinary search.
+    local remaining, chainCost
     local function connect(candidate, needsResume)
+        remaining = remaining - candidate.cost
         if
-            not candidate.reachesEnd
+            remaining < 0
+            or not candidate.reachesEnd
             or (needsResume and not candidate.reachesResume)
-            or visited[candidate.key]
-            or not prerequisitesMet(candidate)
+            or positions[candidate.key]
+            or not prerequisitesMet(candidate, positions)
         then
-            return false
+            return
         end
         needsResume = needsResume and candidate ~= preferredResume
-        visited[candidate.key], planned[candidate.key] = true, true
         chain[#chain + 1] = candidate
-        if not needsResume and candidate.endLevel and candidate.endLevel >= 60 then return true end
-        for _, successor in ipairs(candidate.successors) do
-            if connect(successor, needsResume) then return true end
+        positions[candidate.key] = #chain
+        chainCost = chainCost + candidate.cost
+        if not needsResume and candidate.endLevel and candidate.endLevel >= 60 then
+            remaining = remaining - chainCost
+            if remaining >= 0 then
+                local path = filteredPath()
+                if path then return path end
+            end
         end
-        chain[#chain] = nil
-        visited[candidate.key], planned[candidate.key] = nil, nil
-        return false
+        for _, successor in ipairs(candidate.successors) do
+            if remaining <= 0 then break end
+            local path = connect(successor, needsResume)
+            if path then return path end
+        end
+        chain[#chain], positions[candidate.key] = nil, nil
+        chainCost = chainCost - candidate.cost
     end--[[APR_DIAG]]
     connect = APRTrace("APR-Core/config/Config_Route_Prefabs.lua:286:connect#12", connect)--[[/APR_DIAG]]
-    local starter
     for attempt = 1, preferredResume and 2 or 1 do
+        remaining, chainCost = 32 * graphSize, 0
         for _, candidate in ipairs(starts) do
-            if connect(candidate, preferredResume and attempt == 1) then
-                starter = hasStarter and candidate
-                break
-            end
-        end
-        if #chain > 0 then break end
-    end
-    if #chain == 0 then return end
-    local positions = {}
-    for i, chapter in ipairs(chain) do
-        positions[chapter.key] = i
-    end
-
-    local first, entryLevel, resumed = 1, 0, nil
-    for i, chapter in ipairs(chain) do
-        if chapter.level <= level and chapter.level > entryLevel then
-            first, entryLevel = i, chapter.level
-        end
-        if
-            not completed[chapter.data.label]
-            and type(progress[chapter.key]) == "number"
-            and progress[chapter.key] > 1
-            and (not resumed or chapter.key == APR.ActiveRoute)
-        then
-            resumed = i
+            if remaining <= 0 then break end
+            local path = connect(candidate, preferredResume and attempt == 1)
+            if path then return path end
         end
     end
-    if resumed then
-        first = resumed
-    elseif starter and starter.available and starter.data.mapID == parentMapID then
-        first = 1
-    end
-    -- A queued future prerequisite is a plan, never a fabricated completion.
-    -- Keep the required predecessor if level-based entry would otherwise omit it.
-    local i = #chain
-    while i >= first do
-        local chapter = chain[i]
-        local keys, satisfied, preceding = APR:GetRouteRequiredRouteKeys(chapter.key), false, nil
-        for _, key in ipairs(keys) do
-            local required = APR:GetRouteData(key)
-            if required and SpeedrunEntryLevel(required, nil, key) then
-                if completed[required.label] or (positions[key] and positions[key] >= first and positions[key] < i) then
-                    satisfied = true
-                elseif positions[key] and positions[key] < first then
-                    preceding = math.max(preceding or 0, positions[key])
-                end
-            end
-        end
-        if not satisfied and preceding then first = preceding end
-        i = i - 1
-    end
-    local path, labels = {}, {}
-    for index = first, #chain do
-        local chapter = chain[index]
-        if chapter.available and not completed[chapter.data.label] and not labels[chapter.data.label] then
-            path[#path + 1] = chapter
-            labels[chapter.data.label] = true
-        end
-    end
-    planned = {}
-    for _, chapter in ipairs(path) do
-        if not prerequisitesMet(chapter) then return end
-        planned[chapter.key] = true
-    end
-    local last = path[#path]
-    if last and last.endLevel and last.endLevel >= 60 then return path end
 end--[[APR_DIAG]]
 PlanForeverSpeedrun =
     APRTrace("APR-Core/config/Config_Route_Prefabs.lua:156:PlanForeverSpeedrun#8", PlanForeverSpeedrun)--[[/APR_DIAG]]

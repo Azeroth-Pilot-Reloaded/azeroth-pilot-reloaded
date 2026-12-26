@@ -212,6 +212,67 @@ assert(not APR.routeconfig:HasPrefab("speedrun"))
 click()
 assert(APRCustomPath.test == preserved and updates == unchanged)
 
+-- A ranked predecessor can expire after the structural chain has been found.
+-- Revisit the shared terminal through its other prerequisite in that case.
+reset()
+root = route("origin", 1, 1)
+root.prefab[kind.StartingZone] = 1
+fast = route("early", 2, 10)
+fast.prefab[kind.Speedrun] = { index = 2, conditions = { SkipForLvl = 20 } }
+alternative = route("later", 3, 10)
+finish = route("joint", 4, 50)
+finish.prefab[kind.Speedrun] = { index = 4, endLevel = 60 }
+finish.requiredRoute = { "early", "later" }
+fast.nextRoute, alternative.nextRoute = { "joint" }, { "joint" }
+for _, linked in ipairs({ true, false }) do
+    root.nextRoute = linked and { "later", "early" } or { "early" }
+    for level = 19, 21 do
+        APR.Level = level
+        preserved, choices, unchanged = APRCustomPath.test, APRData.test.RouteChoices, updates
+        local available = level == 19 or linked
+        assert(APR.routeconfig:HasPrefab("speedrun") == available, "Unexpected availability at level " .. level)
+        click()
+        if available then
+            expect(level == 19 and "early" or "later", "joint")
+            assert(updates == unchanged + 1, "Publish only the final eligible branch")
+        else
+            assert(APRCustomPath.test == preserved and APRData.test.RouteChoices == choices and updates == unchanged)
+        end
+    end
+end
+
+-- A cycle and a failed resume must leave the branch state clean for a retry.
+root.nextRoute, fast.nextRoute = { "early", "later" }, { "origin", "joint" }
+APRData.test.early, APR.ActiveRoute = 2, "early"
+click()
+expect("later", "joint")
+assert(APRData.test.early == 2 and not checked.early and not APRZoneCompleted.test[fast.label])
+
+-- Every permutation of this cycle reaches a terminal structurally, but the
+-- expired predecessor never survives filtering. Bound work using real reads.
+APRData.test.early, APR.ActiveRoute = nil, nil
+root.nextRoute, fast.nextRoute = { "early" }, { "loop-1" }
+for i = 1, 10 do
+    local node = route("loop-" .. i, 5 + i, 30)
+    node.nextRoute = { "joint" }
+    for j = 1, 10 do
+        if j ~= i then node.nextRoute[#node.nextRoute + 1] = "loop-" .. j end
+    end
+end
+local reads = 0
+setmetatable(APRZoneCompleted.test, {
+    __index = function()
+        reads = reads + 1
+        assert(reads < 10000, "Do not enumerate all cyclic prefixes after filtering fails")
+    end,
+})
+preserved, choices, unchanged = APRCustomPath.test, APRData.test.RouteChoices, updates
+click()
+assert(APRCustomPath.test == preserved and APRData.test.RouteChoices == choices and updates == unchanged)
+APRZoneCompleted.test[fast.label] = true
+click()
+expect("loop-1", "joint")
+
 -- A dense dead-end graph cannot make a click enumerate every possible prefix.
 reset()
 root = route("dense-root", 1, 1)
