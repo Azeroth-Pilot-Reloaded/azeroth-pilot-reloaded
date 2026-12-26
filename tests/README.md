@@ -94,6 +94,9 @@ weight confirmations, consumer opt-outs, combat deferral and stale callbacks.
 The tests also check that automatic selection honors a refusal after reload,
 that the decision belongs to the character and build, and that an explicit
 choice can approve the same weights later.
+Batch tests count catalog and weight reads for 100 items across 50 synthetic
+scales. They change an unused scale, expose a competing scale and edit the
+active weights between items on each client.
 `pawn_recommendations_test.lua` checks synthetic Retail/Forever recommendation
 filters, equipped baselines, offhand destinations, live settings/level changes
 and stale scorers without loading external weights.
@@ -303,7 +306,8 @@ restricted instances on both profiles: real exit planning, local/exterior
 objectives, public instance identity without coordinates, stable work while
 restricted, loading and recovery. It never treats an entrance landing as the
 player's position. `arrow_visibility_test.lua` also rejects stale arrows during
-that restriction.
+that restriction. It toggles APR with both arrow preferences and checks that
+disabling guidance also stops a hidden range watcher.
 The same instance-position cases cover party, raid, scenario, battleground and
 arena types on Retail and Forever, plus an invented non-outdoor type to reject
 a closed whitelist. Each case checks local/exterior objectives, formatted exit
@@ -321,6 +325,9 @@ client/faction/language combinations; no expected inventory counts are frozen.
 `navigation_bind_candidates_test.lua` uses invented inns to verify localized
 area IDs, legacy numeric keys, budgeted lookup, ambiguous destinations and learned
 binds. The catalogue integrity suite validates every shipped bind position.
+`route_coordinate_export_test.lua` reloads the converted Lua for ordinary
+and parallel steps and both scenario formats. It checks projection counts,
+shared points on different maps, failures, cycles and unchanged input data.
 
 `merchant_sales_test.lua` exercises both auto-vendor and `SellItems` with native
 junk selling and the container fallback: large inventories, delayed/rejected
@@ -465,6 +472,8 @@ It also checks the shared-font adapter's current catalog and unprefixed saved na
 fonts, late registration, inheritance and missing-font resolution. Shared-media
 registration tests discover bundled audio files and validate their registrations
 and manifest order with the embedded library.
+`ui_asset_cache_test.lua` checks recovery after a failed or inconclusive
+file lookup, cached positive and negative results, and clients without a probe.
 `ui_foundations_test.lua` covers indexed catalogs without dense rows or offsets,
 including scrolling, source replacement and fallback to ordinary variable-height lists.
 `party_finder_lifecycle_test.lua` covers invisible idle operation, temporary manual/automatic
@@ -480,6 +489,11 @@ formatted Lua and selection preservation. `step_transitions_test.lua` checks
 rollback to unfinished steps, completed-skip recovery and unchanged progress when
 no destination remains. `performance_dashboard_test.lua`
 checks scaled graph hover, peak context, frozen timelines and bounded captures.
+`performance_scopes_test.lua` repeats a stop after 240 seconds and checks
+the recorded sample, exported duration and independent restart.
+`test_runtime_manifest.py` checks that each client loads its own dungeon
+data and NPC journal. The offline fixture still loads every catalog for
+integrity checks. Package tests reject missing or extra client catalogs.
 `tools/validation/check_package.py` still needs an unpacked release to validate a
 real package; its automated tests use a minimal package fixture.
 
