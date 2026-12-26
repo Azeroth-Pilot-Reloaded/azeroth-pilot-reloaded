@@ -1,6 +1,15 @@
 local fixture = dofile("tests/lua/navigation_fixture.lua")
 fixture.locale, fixture.faction, fixture.currentMap = "frFR", "Horde", 85
 
+local function loadClient(expected, catalog)
+    -- Simulate the game's XML choice independently of APR's client detection.
+    fixture.profile = expected == "forever" and "forever" or "retail"
+    local data = fixture:Load(catalog)
+    local profile = data:GetProfile()
+    assert((profile and profile.name or "unsupported") == expected, "Unexpected catalogue for " .. expected)
+    return data
+end
+
 -- Extra build fields must not become tonumber's optional base argument when
 -- the adapter loads. Exercise both numeric and string interface versions.
 local cases = {
@@ -16,13 +25,13 @@ for _, case in ipairs(cases) do
     GetBuildInfo = function()
         return case.version, "build", "date", case.interface, "extra", true
     end
-    local data = fixture:Load()
+    local data = loadClient(case.profile)
     assert(data.profile == case.profile, "Unexpected navigation profile for " .. case.version)
     assert(APR.NavigationEngine == LibStub("LibAPRNavigation-1.0").Engine)
 end
 
 GetBuildInfo = nil
-assert(fixture:Load().profile == "unsupported", "A missing build API must not select a client dataset")
+assert(loadClient("unsupported").profile == "unsupported", "A missing build API must not select a client dataset")
 
 -- Both clients belong to Mainline. A known game type identifies the client
 -- even before the interface is known, while unknown modes use the build.
@@ -43,7 +52,7 @@ for _, case in ipairs({
     local reads = 0
     GetGameType = function() reads = reads + 1; return case.native end
     GetBuildInfo = case.interface and function() return "", "", "", case.interface, "extra" end or nil
-    local data = fixture:Load({})
+    local data = loadClient(case.profile, {})
     assert(data.profile == case.profile, "Unexpected profile for " .. tostring(case.native))
     APR.interfaceVersion = case.interface
     local expected = case.profile == "unsupported" and "classic" or case.profile
@@ -53,9 +62,9 @@ end
 
 GetGameType = function() error("unavailable") end
 GetBuildInfo = function() return "", "", "", 16002 end
-assert(fixture:Load({}).profile == "forever", "An unavailable type must retain the interface fallback")
+assert(loadClient("forever", {}).profile == "forever", "An unavailable type must retain the interface fallback")
 GetGameType = function() return "standard" end
 issecretvalue = function(value) return value == "standard" end
-assert(fixture:Load({}).profile == "forever" and not APR.nativeGameType, "An inaccessible type must not reach reports")
+assert(loadClient("forever", {}).profile == "forever" and not APR.nativeGameType, "An inaccessible type must not reach reports")
 
 print("Navigation client detection tests passed")

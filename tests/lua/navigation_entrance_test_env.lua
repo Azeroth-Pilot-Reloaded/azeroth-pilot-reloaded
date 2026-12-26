@@ -30,7 +30,10 @@ return function(profile)
     end
     load("APR-Core/libs/HereBeDragons/LibStub/LibStub.lua")
     local root = "APR-Core/libs/LibAPRNavigation-1.0/"
-    dofile("tests/lua/manifest_fixture.lua")(root .. "LibAPRNavigation.xml", { load = load })
+    dofile("tests/lua/manifest_fixture.lua")(root .. "LibAPRNavigation.xml", {
+        game = profile == "forever" and "Camelot" or "Standard",
+        load = load,
+    })
     local environment = {
         getMapInfo = function(id)
             local observed = C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(id)

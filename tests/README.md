@@ -371,7 +371,9 @@ are rebound to the current content.
 
 `skill_api_test.lua` verifies structured `C_SkillInfo` results and prefers modern
 APIs even when legacy globals exist. `navigation_catalog_profiles_test.lua` also loads Forever
-with Retail's project ID and checks its pre-Cataclysm transport connections.
+with Retail's project ID and checks that only the active catalogue registers.
+`navigation_catalog_loading_test.lua` covers early action lookup, an absent
+profile, explicit multi-profile registration and independent mutable connections.
 `secret_compatibility_test.lua` rejects opaque aura payloads, unit names and NPC/cast
 values. Its sentinels cannot reproduce the client's native secret-value or taint rules.
 
@@ -491,11 +493,12 @@ no destination remains. `performance_dashboard_test.lua`
 checks scaled graph hover, peak context, frozen timelines and bounded captures.
 `performance_scopes_test.lua` repeats a stop after 240 seconds and checks
 the recorded sample, exported duration and independent restart.
-`test_runtime_manifest.py` checks that each client loads its own dungeon
-data and NPC journal. The offline fixture still loads every catalog for
-integrity checks. Package tests reject missing or extra client catalogs.
-`tools/validation/check_package.py` still needs an unpacked release to validate a
-real package; its automated tests use a minimal package fixture.
+`test_runtime_manifest.py` checks that each client loads its own navigation
+declarations, dungeon data and NPC journal. The offline dungeon fixture loads
+all catalogs together. Navigation and service integrity checks load each client
+in isolation. Package tests reject missing, foreign and duplicate navigation
+declarations. Run `python tools/validation/check_package.py PATH_TO_UNPACKED_APR`
+on the extracted release to check the shared and client-specific TOCs.
 
 `navigation_implicit_destination_test.lua` resolves unannotated world coordinates
 outside a guide's starting map on both clients. It checks shared zone/navigation

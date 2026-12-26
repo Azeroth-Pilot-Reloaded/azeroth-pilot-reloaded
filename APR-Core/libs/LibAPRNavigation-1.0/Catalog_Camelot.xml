@@ -1,0 +1,15 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <Script file="Data/forever/Training.lua" />
+  <Script file="Data/forever/Services.lua" />
+  <Script file="Data/forever/Geography.lua" />
+  <Script file="Data/forever/InstanceEntrances.lua" />
+  <Script file="Data/forever/Bindings.lua" />
+  <Script file="Data/forever/Boats.lua" />
+  <Script file="Data/forever/Zeppelins.lua" />
+  <Script file="Data/forever/Portals.lua" />
+  <Script file="Data/forever/Items.lua" />
+  <Script file="Data/forever/Spells.lua" />
+  <Script file="Data/forever/Passages.lua" />
+  <Script file="Data/forever/UnlockRoutes.lua" />
+  <Script file="Data/forever/RaidAccess.lua" />
+</Ui>

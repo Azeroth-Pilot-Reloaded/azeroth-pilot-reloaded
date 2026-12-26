@@ -63,6 +63,10 @@ class ReleasePackageTests(unittest.TestCase):
         marked = terrain + "marked.lua"
         plain = terrain + "plain.lua"
         files = {
+            f"{library}/LibAPRNavigation.xml": '<Ui><Include file="Catalog_[Game].xml"/></Ui>',
+            f"{library}/Catalog_Standard.xml": '<Ui><Script file="Data/retail/TerrainRules.lua"/></Ui>',
+            f"{library}/Catalog_Camelot.xml": '<Ui><Script file="Data/forever/Stops.lua"/></Ui>',
+            f"{library}/Data/forever/Stops.lua": "-- forever stops",
             f"{library}/Terrain_Standard.xml": '<Ui><Include file="Terrain/Runtime.xml"/><Script file="Terrain.lua"/></Ui>',
             index: '<Ui><Script file="maps/tile.lua"/></Ui>',
             tile: "-- map", marked: "-- @project-version@", plain: "-- raw",

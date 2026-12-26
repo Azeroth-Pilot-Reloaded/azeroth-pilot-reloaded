@@ -9,6 +9,18 @@ Only waypoint output resolves optional provider globals; environment callbacks
 can supply their APIs instead. Manual output and automatic
 target synchronization are both available.
 
+`LibAPRNavigation.xml` loads `Terrain_[Game].xml` followed by
+`Catalog_[Game].xml`. Standard registers the Retail catalogue and Camelot
+registers Forever. Both manifests ship in the same addon. An offline loader
+must resolve both selectors for its simulated client. Use separate Lua
+environments to simulate the two clients, including their walking providers.
+
+`New` builds an independent instance from the categories registered for the
+requested profile. An absent profile returns `nil` from `GetProfile()` and
+`unsupported_client` from edge preparation. Consumers can still use
+`RegisterData` for multiple profiles in one environment before creating their
+instances. Registering a new category leaves existing instances unchanged.
+
 `config.WorldInstanceOverrides` declares verified phased world spaces with
 identical coordinates (for example Draenor garrisons). `GetWorldInstanceID(id)`
 returns their canonical world ID; hosts use it for player/arrow/map observations

@@ -1,8 +1,7 @@
 local fixture = dofile("tests/lua/navigation_fixture.lua")
-fixture:Load()
 local allowed = {repair = true, auction = true, bank = true, stable = true, vendor = true,
     pet = true, trainer = true, class = true, weapon = true, inn = true, mailbox = true}
-for profile, records in pairs(LibStub("LibAPRNavigation-1.0").serviceLocations) do
+local function checkLocations(profile, records)
     local seen = {}
     for _, record in ipairs(records) do
         assert(allowed[record.service], "Unsupported service")
@@ -39,11 +38,29 @@ for profile, records in pairs(LibStub("LibAPRNavigation-1.0").serviceLocations) 
         seen[key] = true
     end
 end
-print("Service catalogs: common coordinate, identity, readable-name, specialization, faction and duplicate contracts passed")
+
+local function checkCurricula(records, training)
+    local instructors = {}
+    for _, record in ipairs(records) do
+        if record.npcID then instructors[record.npcID] = true end
+    end
+    for npcID, curriculum in pairs(training) do
+        assert(instructors[npcID], "A curriculum needs a registered location")
+        for spell, minimum in pairs(curriculum) do
+            assert(spell == "maxLevel" or (type(spell) == "number" and spell > 0 and spell % 1 == 0))
+            assert(minimum == true or (type(minimum) == "number" and minimum > 0))
+        end
+    end
+end
 
 for _, profile in ipairs({"forever", "retail"}) do
+    fixture.profile = profile
+    fixture:Load()
     local lib = LibStub("LibAPRNavigation-1.0")
     local data = lib:New({profile = profile, environment = {}})
+    local records = assert(lib.serviceLocations[profile])
+    assert(data:GetProfile().name == profile and #data:GetServiceLocations() == #records)
+    checkLocations(profile, records)
     local character = {class = "MAGE", level = 90, faction = "Alliance"}
     if profile == "retail" then
         local rank = 0
@@ -60,6 +77,7 @@ for _, profile in ipairs({"forever", "retail"}) do
         assert(data:ServiceMatches(instructor, query, character) == false)
         data.env.getSkillLevel = nil
     else
+        checkCurricula(records, lib.foreverTraining)
         local query = data:GetTrainingServiceQuery(197)
         local instructor = {service = "weapon", npcID = 9400001, spellIDs = {197}}
         instructor.skill = 172
@@ -70,15 +88,4 @@ for _, profile in ipairs({"forever", "retail"}) do
     end
 end
 
-local catalog = LibStub("LibAPRNavigation-1.0")
-local instructors = {}
-for _, record in ipairs(catalog.serviceLocations.forever) do
-    if record.npcID then instructors[record.npcID] = true end
-end
-for npcID, curriculum in pairs(catalog.foreverTraining) do
-    assert(instructors[npcID], "A curriculum needs a registered location")
-    for spell, minimum in pairs(curriculum) do
-        assert(spell == "maxLevel" or (type(spell) == "number" and spell > 0 and spell % 1 == 0))
-        assert(minimum == true or (type(minimum) == "number" and minimum > 0))
-    end
-end
+print("Service catalogs: common coordinate, identity, readable-name, specialization, faction and duplicate contracts passed")

@@ -22,6 +22,13 @@ def read_manifest(path):
     return ET.fromstring(text)
 
 
+def is_navigation_catalog_file(library, path):
+    # Data/<profile>/*.lua includes declarations loaded via the terrain selector.
+    # The generated packs under Data/<profile>/Terrain have their own checks.
+    return (path.parent == library and path.match('Catalog_*.xml')
+            or path.parent.parent == library / 'Data' and path.suffix == '.lua')
+
+
 def validate_runtime_files(root, toc, game):
     root = root.resolve()
     visited = set()
@@ -35,6 +42,8 @@ def validate_runtime_files(root, toc, game):
     def visit(path):
         assert path.is_file(), f'Missing runtime dependency: {path.relative_to(root)}'
         if path in visited:
+            assert not is_navigation_catalog_file(root / NAVIGATION_LIBRARY, path), \
+                f'Duplicate navigation catalog dependency: {path.relative_to(root)}'
             return
         visited.add(path)
         if path.suffix != '.xml':
@@ -62,6 +71,20 @@ def validate_dungeon_loading(root, files, game):
     loaded = {path for path in files if path.is_relative_to(directory) and path.suffix == '.lua'}
     assert loaded == {directory / f'Dungeons{profile}.lua'}, \
         f'{game} must load only the {profile} dungeon catalog, found {sorted(path.name for path in loaded)}'
+
+
+def validate_navigation_loading(root, files, game):
+    library = (root / NAVIGATION_LIBRARY).resolve()
+    profile = {'Standard': 'retail', 'Camelot': 'forever'}[game]
+    declarations = set((library / 'Data' / profile).glob('*.lua'))
+    assert declarations, f'Missing {profile} navigation catalog declarations'
+    expected = declarations | {library / f'Catalog_{game}.xml'}
+    loaded = {path for path in files if is_navigation_catalog_file(library, path)}
+    assert loaded == expected, (
+        f'{game} navigation catalog mismatch: '
+        f'missing {sorted(str(path.relative_to(library)) for path in expected - loaded)}, '
+        f'unexpected {sorted(str(path.relative_to(library)) for path in loaded - expected)}'
+    )
 
 
 def validate_terrain_loading(root, files, game):
@@ -158,6 +181,7 @@ def validate(root):
                       (root / 'APR.toc', 'Standard'), (root / 'APR.toc', 'Camelot')):
         files = validate_runtime_files(root, toc, game)
         validate_dungeon_loading(root, files, game)
+        validate_navigation_loading(root, files, game)
         validate_terrain_loading(root, files, game)
     manifests = [root/'Routes/RouteList_Standard.xml', root/'Routes/RouteList_Camelot.xml']
     scripts = []

@@ -50,8 +50,11 @@ local function fixture(interface)
     local aceLocale = LibStub:NewLibrary("AceLocale-3.0", 1)
     function aceLocale:GetLocale() return locale end
     local root = "APR-Core/libs/LibAPRNavigation-1.0/"
-    dofile("tests/lua/manifest_fixture.lua")(root .. "LibAPRNavigation.xml")
-    function GetBuildInfo() return "12.1.0", "1", "", interface or 120100 end
+    local forever = interface and interface >= 16000 and interface < 17000
+    function GetBuildInfo() return forever and "1.60.1" or "12.1.0", "1", "", interface or 120100 end
+    dofile("tests/lua/manifest_fixture.lua")(root .. "LibAPRNavigation.xml", {
+        game = forever and "Camelot" or "Standard",
+    })
     function GetLocale() return "enUS" end
     function GetTime() return 10 end
     function UnitIsDeadOrGhost() return t.dead end
@@ -190,6 +193,7 @@ local function fixture(interface)
     end
     dofile("APR-Core/utils/PlayerUtils.lua")
     dofile("APR-Core/features/navigation/NavigationAdapter.lua")
+    assert(APR.NavigationData:GetProfile(), "Load the catalogue for the simulated client")
     dofile("APR-Core/data/models/Enums.lua")
     t.integration = {}
     function t.integration:Refresh() APR.NavigationAdapter:RefreshWaypoints() end

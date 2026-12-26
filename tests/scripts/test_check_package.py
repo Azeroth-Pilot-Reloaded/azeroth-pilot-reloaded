@@ -7,6 +7,7 @@ import unittest
 from xml.sax.saxutils import quoteattr
 
 from tools.validation.check_package import (
+    NAVIGATION_LIBRARY,
     validate,
     validate_runtime_files,
 )
@@ -21,12 +22,17 @@ class PackageValidationTests(unittest.TestCase):
             self.write(name, f"## Interface: {interface}\nAPR-Core/libs/LibAPRNavigation-1.0/LibAPRNavigation.xml\n"
                              "APR-Core/data/Dungeons_[Game].xml\nRoutes/RouteList_[Game].xml\n")
         for game, flavor in (("Standard", "Retail"), ("Camelot", "Forever")):
+            profile = flavor.lower()
+            self.write(NAVIGATION_LIBRARY / f"Data/{profile}/Places.lua", "-- navigation fixture\n")
+            self.write(NAVIGATION_LIBRARY / f"Catalog_{game}.xml",
+                       f'<Ui><Script file="Data/{profile}/Places.lua"/></Ui>')
             self.write(f"APR-Core/data/Dungeons/Dungeons{flavor}.lua", "-- dungeon fixture\n")
             self.write(f"APR-Core/data/Dungeons_{game}.xml",
                        f'<Ui><Script file="Dungeons/Dungeons{flavor}.lua"/></Ui>')
             self.write(f"Routes/{game}.lua", "-- route fixture\n")
             self.write(f"Routes/RouteList_{game}.xml", f'<Ui><Script file="Routes/{game}.lua"/></Ui>')
-        self.write("APR-Core/libs/LibAPRNavigation-1.0/LibAPRNavigation.xml", '<Ui><Include file="Catalogue.xml"/></Ui>')
+        self.write(NAVIGATION_LIBRARY / "LibAPRNavigation.xml",
+                   '<Ui><Include file="Catalogue.xml"/><Include file="Catalog_[Game].xml"/></Ui>')
         self.write("APR-Core/libs/LibAPRNavigation-1.0/Catalogue.xml", '<Ui/>')
 
     def write(self, relative, content):
@@ -36,6 +42,26 @@ class PackageValidationTests(unittest.TestCase):
 
     def test_accepts_client_selected_manifests(self):
         validate(self.root)
+
+    def test_rejects_missing_foreign_or_repeated_navigation_data(self):
+        retail = '<Script file="Data/retail/Places.lua"/>'
+        forever = '<Script file="Data/forever/Places.lua"/>'
+        for scripts in ("", retail, retail + forever, forever * 2):
+            with self.subTest(scripts=scripts):
+                self.write(NAVIGATION_LIBRARY / "Catalog_Camelot.xml", f"<Ui>{scripts}</Ui>")
+                with self.assertRaisesRegex(AssertionError, "navigation catalog"):
+                    validate(self.root)
+
+    def test_rejects_navigation_data_outside_the_selected_catalog(self):
+        with (self.root / "APR_Mainline.toc").open("a", encoding="utf-8") as toc:
+            toc.write(f"{NAVIGATION_LIBRARY.as_posix()}/Data/forever/Places.lua\n")
+        with self.assertRaisesRegex(AssertionError, "navigation catalog"):
+            validate(self.root)
+
+    def test_rejects_unreferenced_navigation_declarations(self):
+        self.write(NAVIGATION_LIBRARY / "Data/retail/More.lua", "-- forgotten declaration\n")
+        with self.assertRaisesRegex(AssertionError, "More.lua"):
+            validate(self.root)
 
     def test_rejects_missing_or_foreign_dungeon_catalogs(self):
         retail = '<Script file="Dungeons/DungeonsRetail.lua"/>'

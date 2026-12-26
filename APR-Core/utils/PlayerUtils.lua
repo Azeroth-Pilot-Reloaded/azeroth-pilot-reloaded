@@ -99,18 +99,18 @@ function APR:GetHearthstoneItemID()
             return action.data
         end
         self._hearthstoneSelection = nil
-        local fallback = data:GetTravelAction("UseHS")
-        return fallback and fallback.data
     end
 
-    local action = LibStub("LibAPRNavigation-1.0"):GetTravelAction("retail", "UseHS")
+    local action = self:GetRouteTravelAction("UseHS")
     return action and action.data
 end--[[APR_DIAG]]; APR.GetHearthstoneItemID = APRTrace("APR-Core/utils/PlayerUtils.lua:70:APR:GetHearthstoneItemID#5", APR.GetHearthstoneItemID)--[[/APR_DIAG]]
 
 function APR:GetRouteTravelAction(key)
     local data = self.NavigationData
     if data and data.GetTravelAction then return data:GetTravelAction(key) end
-    return LibStub("LibAPRNavigation-1.0"):GetTravelAction("retail", key)
+    -- The adapter and GAME_VERSIONS may not be initialized yet.
+    local profile = self:GetGameVersion({ Forever = "forever", Retail = "retail", Classic = "unsupported" })
+    return LibStub("LibAPRNavigation-1.0"):GetTravelAction(profile, key)
 end--[[APR_DIAG]]; APR.GetRouteTravelAction = APRTrace("APR-Core/utils/PlayerUtils.lua:110:APR:GetRouteTravelAction#6", APR.GetRouteTravelAction)--[[/APR_DIAG]]
 
 function APR:IsTravelActionSpell(key, spellID)

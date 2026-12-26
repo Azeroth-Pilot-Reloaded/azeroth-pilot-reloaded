@@ -17,9 +17,14 @@ for _, profile in ipairs({ "retail", "forever" }) do
         }) do
             fixture.profile, fixture.faction, fixture.locale = profile, faction, locale
             local data = fixture:Load()
-            assert(data.profile == profile and #data:GetConnections() > 0)
+            local library = LibStub("LibAPRNavigation-1.0")
+            local inactive = profile == "retail" and "forever" or "retail"
+            assert(data.profile == profile and data:GetProfile().name == profile and #data:GetConnections() > 0)
+            assert(not library.datasets[inactive] and not library.serviceLocations[inactive],
+                "Only the selected client's catalogue may be registered")
+            assert((library.foreverTraining ~= nil) == (profile == "forever"))
             local registered = {}
-            for _, dataset in pairs(LibStub("LibAPRNavigation-1.0").datasets[profile]) do
+            for _, dataset in pairs(library.datasets[profile]) do
                 for _, connection in ipairs(dataset.connections or {}) do
                     registered[connection.id] = true
                 end

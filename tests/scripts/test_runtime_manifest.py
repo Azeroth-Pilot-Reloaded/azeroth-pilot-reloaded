@@ -5,10 +5,12 @@ import unittest
 
 from lupa.lua51 import LuaRuntime
 
-from tools.validation.check_package import DUNGEONS, manifest_references
+from tools.validation.check_package import (
+    DUNGEONS, NAVIGATION_LIBRARY, manifest_references, read_manifest, validate_navigation_loading,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
-TERRAIN_DATA = ROOT / "APR-Core/libs/LibAPRNavigation-1.0/Data"
+TERRAIN_DATA = ROOT / NAVIGATION_LIBRARY / "Data"
 CATALOGS = set((ROOT / DUNGEONS).glob("*.lua"))
 
 
@@ -39,6 +41,23 @@ def loaded_core_sources(toc, game):
 
 
 class RuntimeManifestTests(unittest.TestCase):
+    def test_navigation_catalog_selectors(self):
+        library = ROOT / NAVIGATION_LIBRARY
+        manifest = read_manifest(library / "LibAPRNavigation.xml")
+        includes = [node.get("file") for node in manifest if node.tag.rsplit("}", 1)[-1] == "Include"]
+        self.assertEqual(includes.count("Catalog_[Game].xml"), 1)
+        self.assertLess(includes.index("Terrain_[Game].xml"), includes.index("Catalog_[Game].xml"))
+        for game, profile in (("Standard", "retail"), ("Camelot", "forever")):
+            with self.subTest(game=game):
+                # Some profile declarations already belong to the walking provider.
+                terrain = set()
+                visit_manifest(library / f"Terrain_{game}.xml", terrain, game)
+                expected = set((TERRAIN_DATA / profile).glob("*.lua")) - terrain
+                catalog = read_manifest(library / f"Catalog_{game}.xml")
+                scripts = [library / node.attrib["file"].replace("\\", "/")
+                           for node in catalog if node.tag.rsplit("}", 1)[-1] == "Script"]
+                self.assertCountEqual(scripts, expected)
+
     def test_offline_dungeon_checks_cover_all_catalogs(self):
         runtime = LuaRuntime()
         with chdir(ROOT):
@@ -57,6 +76,7 @@ class RuntimeManifestTests(unittest.TestCase):
             for game, profile in (("Standard", "retail"), ("Camelot", "forever")):
                 with self.subTest(toc=toc.name, game=game):
                     reached = loaded_core_sources(toc, game)
+                    validate_navigation_loading(ROOT, reached, game)
                     self.assertEqual(sorted(p.relative_to(ROOT).as_posix() for p in shared - reached), [],
                                      "Owned runtime Lua files must be loaded by the TOC or its XML includes")
                     selected = reached & CATALOGS
