@@ -123,6 +123,16 @@ local function tick()
     end
 end
 function APR:RegisterSupportedEvent(frame, event) frame:RegisterEvent(event) end
+function env.methods:RegisterEvent(event)
+    self.events = self.events or {}
+    self.events[event] = true
+end
+function env.methods:UnregisterEvent(event) self.events[event] = nil end
+local routers = {}
+function RegisterStateDriver(frame, state)
+    assert(not InCombatLockdown(), "Secure input must wait until combat ends")
+    if state == "combat" then routers[#routers + 1] = frame end
+end
 function GetLocale() return "enUS" end
 GAMEOPTIONS_MENU, KEY_BINDINGS = "Options", "Key Bindings"
 local function defaultMenuBinding() return "PAD4" end
@@ -145,15 +155,43 @@ end
 local finderOpened = 0
 APR.PartyFinderPanel = { Show = function() finderOpened = finderOpened + 1 end }
 local workspace, pad = APR.Workspace, APR.Gamepad
+env.setCombat(true)
 workspace:Show("route")
 tick()
-pad = APR.Gamepad
-pad:DispatchInput(workspace.frame, "PADRTRIGGER", true)
+assert(#routers == 0 and not pad.inputHandlers[workspace.frame].router)
+env.setCombat(false)
+for _, frame in ipairs(created) do
+    if frame.events and frame.events.PLAYER_REGEN_ENABLED then
+        frame:GetScript("OnEvent")(frame, "PLAYER_REGEN_ENABLED")
+    end
+end
+tick()
+local router = routers[1]
+assert(router and router:IsShown(), "A workspace first opened in combat must gain trigger bindings after combat")
+for _ = 1, 2 do
+    workspace:Hide()
+    tick()
+    assert(not router:IsShown())
+    workspace:Show("route")
+    tick()
+    assert(#routers == 1 and router:IsShown(), "Reopening the workspace must reuse its input router")
+end
+-- Go through the configured click targets. Direct dispatch would bypass a missing router.
+local function trigger(key, down)
+    for index = 1, router:GetAttribute("keyCount") do
+        if router:GetAttribute("key" .. index) == key and router:GetAttribute("enabled" .. index) then
+            local button = _G[router:GetAttribute("button" .. index)]
+            return button:GetScript("OnClick")(button, "LeftButton", down)
+        end
+    end
+    error("Missing workspace binding for " .. key)
+end
+trigger("PADRTRIGGER", true)
 tick()
 assert(workspace.active == "status", "RT changes the main workspace tab")
-pad:DispatchInput(workspace.frame, "PADRTRIGGER", false)
+trigger("PADRTRIGGER", false)
 assert(workspace.active == "status")
-pad:DispatchInput(workspace.frame, "PADLTRIGGER", true)
+trigger("PADLTRIGGER", true)
 tick()
 assert(workspace.active == "route", "LT restores the preceding main workspace tab")
 assert(workspace.frame.gamepadMenu:IsShown(), "Enabled native gamepad UI exposes the controller menu")

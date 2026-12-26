@@ -25,26 +25,6 @@ function Pad:DispatchInput(owner, key, down)
 end--[[APR_DIAG]]
 Pad.DispatchInput = APRTrace("APR-Core/integrations/gamepad/GamepadInput.lua:17:Pad:DispatchInput#2", Pad.DispatchInput)--[[/APR_DIAG]]
 
-function Pad:RefreshInputOwner()
-    if InCombatLockdown() then return end
-    local owner = self:IsEnabled() and SmartNavigation:GetActiveFrame()
-    local chosen = owner and self.inputHandlers[owner]
-    if chosen and not owner:IsVisible() then chosen = nil end
-    for _, entry in pairs(self.inputHandlers) do
-        if entry.router and entry.router:IsShown() then entry.router:Hide() end
-        if entry ~= chosen and entry.active and entry.release then entry.release() end
-        entry.active = nil
-    end
-    if not chosen or not chosen.router then return end
-    for index, key in ipairs(chosen.keys) do
-        chosen.router:SetAttribute("enabled" .. index, not chosen.wantsKey or chosen.wantsKey(key))
-    end
-    chosen.active = true
-    chosen.router:Show()
-end--[[APR_DIAG]]
-Pad.RefreshInputOwner =
-    APRTrace("APR-Core/integrations/gamepad/GamepadInput.lua:24:Pad:RefreshInputOwner#3", Pad.RefreshInputOwner)--[[/APR_DIAG]]
-
 function Pad:QueueInputRefresh()
     if pending then return end
     pending = true
@@ -62,16 +42,8 @@ end--[[APR_DIAG]]
 Pad.QueueInputRefresh =
     APRTrace("APR-Core/integrations/gamepad/GamepadInput.lua:42:Pad:QueueInputRefresh#4", Pad.QueueInputRefresh)--[[/APR_DIAG]]
 
-function Pad:RegisterInputHandler(owner, settings)
-    if self.inputHandlers[owner] then return end
-    local entry = settings
-    entry.keys = {}
-    for key in pairs(entry.buttons) do
-        entry.keys[#entry.keys + 1] = key
-    end
-    table.sort(entry.keys)
-    self.inputHandlers[owner] = entry
-    if RegisterStateDriver and not InCombatLockdown() then
+local function EnsureInputRouter(self, owner, entry)
+    if not entry.router and RegisterStateDriver and not InCombatLockdown() then
         serial = serial + 1
         local name = "APRGamepadInput" .. serial
         local router = CreateFrame("Frame", name, UIParent, "SecureHandlerShowHideTemplate,SecureHandlerStateTemplate")
@@ -124,6 +96,41 @@ function Pad:RegisterInputHandler(owner, settings)
         end
         RegisterStateDriver(router, "combat", "[combat] 1; 0")
     end
+end--[[APR_DIAG]]; EnsureInputRouter = APRTrace("APR-Core/integrations/gamepad/GamepadInput.lua:40:EnsureInputRouter#5", EnsureInputRouter)--[[/APR_DIAG]]
+
+function Pad:RefreshInputOwner()
+    if InCombatLockdown() then return end
+    local owner = self:IsEnabled() and SmartNavigation:GetActiveFrame()
+    local chosen = owner and self.inputHandlers[owner]
+    if chosen and not owner:IsVisible() then chosen = nil end
+    for _, entry in pairs(self.inputHandlers) do
+        if entry.router and entry.router:IsShown() then entry.router:Hide() end
+        if entry ~= chosen and entry.active and entry.release then entry.release() end
+        entry.active = nil
+    end
+    if not chosen then return end
+    -- A first opening in combat registered the handler without its secure frame.
+    EnsureInputRouter(self, owner, chosen)
+    if not chosen.router then return end
+    for index, key in ipairs(chosen.keys) do
+        chosen.router:SetAttribute("enabled" .. index, not chosen.wantsKey or chosen.wantsKey(key))
+    end
+    chosen.active = true
+    chosen.router:Show()
+end--[[APR_DIAG]]
+Pad.RefreshInputOwner =
+    APRTrace("APR-Core/integrations/gamepad/GamepadInput.lua:24:Pad:RefreshInputOwner#3", Pad.RefreshInputOwner)--[[/APR_DIAG]]
+
+function Pad:RegisterInputHandler(owner, settings)
+    if self.inputHandlers[owner] then return end
+    local entry = settings
+    entry.keys = {}
+    for key in pairs(entry.buttons) do
+        entry.keys[#entry.keys + 1] = key
+    end
+    table.sort(entry.keys)
+    self.inputHandlers[owner] = entry
+    EnsureInputRouter(self, owner, entry)
     owner:HookScript(
         "OnShow", --[[APR_DIAG]]
         APRTrace(
