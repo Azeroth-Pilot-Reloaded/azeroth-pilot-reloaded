@@ -153,30 +153,6 @@ end--[[APR_DIAG]]
 isRouteActionComplete =
     APRTrace("APR-Core/ui/route/QuestOrderListRows.lua:102:isRouteActionComplete#7", isRouteActionComplete)--[[/APR_DIAG]]
 
-local function isObjectiveCompleted(questID, objectiveIndex, playerData, isMaxLevel)
-    -- 1- quest completed
-    if C_QuestLog.IsQuestFlaggedCompleted(questID) then return true end
-
-    -- 2- quest bonus or skipped
-    local questObjectiveId = questID .. "-" .. objectiveIndex
-    local bonusSkips = playerData and playerData.BonusSkips or nil
-    if
-        (isMaxLevel and APR.BonusObj and APR:Contains(APR.BonusObj, questObjectiveId))
-        or (bonusSkips and bonusSkips[questID])
-    then
-        return true
-    end
-
-    -- 3- quest objective completed
-    local quest = APR.ActiveQuests[questID]
-    if quest and quest.objectives and quest.objectives[objectiveIndex] then
-        return quest.objectives[objectiveIndex].status == APR.QUEST_STATUS.COMPLETE
-    end
-    return false
-end--[[APR_DIAG]]
-isObjectiveCompleted =
-    APRTrace("APR-Core/ui/route/QuestOrderListRows.lua:124:isObjectiveCompleted#8", isObjectiveCompleted)--[[/APR_DIAG]]
-
 -- Translate route entries into rows in the hidden render buffer. The window owns
 -- scheduling, cancellation and publishing; route-specific presentation stays here.
 function APR.questOrderList:CreateRouteRenderer(layout, activeRouteSteps, currentStepIndex, target)
@@ -187,7 +163,6 @@ function APR.questOrderList:CreateRouteRenderer(layout, activeRouteSteps, curren
     end--[[APR_DIAG]]
     isStepVisible = APRTrace("APR-Core/ui/route/QuestOrderListRows.lua:149:isStepVisible#10", isStepVisible)--[[/APR_DIAG]]
     local playerID = APR.PlayerID
-    local playerData = playerID and APRData and APRData[playerID] or nil
 
     local function safeTContains(list, value)
         return list ~= nil and tContains(list, value) or false
@@ -371,43 +346,24 @@ function APR.questOrderList:CreateRouteRenderer(layout, activeRouteSteps, curren
                     container, activeQuestId =
                         addStepFrameWithQuest(layout, displayStepIndex, questText, questInfo, color, isCurrentStep)
                 elseif step.Qpart then
-                    local idList = step.Qpart
-                    local dbList = step.QpartDB or {}
+                    local idList = APR:GetStepObjectives(step, checkpoint)
                     local questInfo = {}
-                    local flagged = 0
-                    local total = 0
-
-                    local isMaxLevel = UnitLevel("player") == APR.MaxLevel
+                    local isMaxLevel = APR.MaxLevel and UnitLevel("player") == APR.MaxLevel
 
                     for questID, objectives in pairs(idList) do
                         if checkpoint then checkpoint() end
                         for _, objectiveIndex in pairs(objectives) do
                             if checkpoint then checkpoint() end
-                            total = total + 1
-                            if isObjectiveCompleted(questID, objectiveIndex, playerData, isMaxLevel) then
-                                flagged = flagged + 1
-                            else
-                                for _, dbQuestID in pairs(dbList) do
-                                    if checkpoint then checkpoint() end
-                                    if
-                                        dbQuestID == questID
-                                        or isObjectiveCompleted(dbQuestID, objectiveIndex, playerData, isMaxLevel)
-                                    then
-                                        flagged = flagged + 1
-                                        break
-                                    end
-                                end
-                                if flagged == 0 then
-                                    table.insert(questInfo, {
-                                        questID = questID .. "-" .. objectiveIndex,
-                                        questName = getQuestName(questID),
-                                    })
-                                end
+                            if not APR:IsStepObjectiveComplete(step, questID, objectiveIndex, isMaxLevel) then
+                                table.insert(questInfo, {
+                                    questID = questID .. "-" .. objectiveIndex,
+                                    questName = getQuestName(questID),
+                                })
                             end
                         end
                     end
 
-                    if total == flagged then
+                    if #questInfo == 0 then
                         container, activeQuestId =
                             addStepFrame(layout, displayStepIndex, L["Q_PART"], "green", isCurrentStep)
                     else

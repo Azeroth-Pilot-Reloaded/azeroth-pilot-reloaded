@@ -756,46 +756,57 @@ function APR:GetQpartDBObjectives(step, questID)
     return objectives[key], key
 end--[[APR_DIAG]]; APR.GetQpartDBObjectives = APRTrace("APR-Core/utils/StepUtils.lua:752:APR:GetQpartDBObjectives#25", APR.GetQpartDBObjectives)--[[/APR_DIAG]]
 
+local function rewarded(id)
+    return id and C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted
+        and C_QuestLog.IsQuestFlaggedCompleted(tonumber(id)) or false
+end--[[APR_DIAG]]; rewarded = APRTrace("APR-Core/utils/StepUtils.lua:759:rewarded#26", rewarded)--[[/APR_DIAG]]
+
+-- Resolve one variant for the entire step. The first candidate can be displayed
+-- before acceptance, but rollback must stop when no variant is known.
+function APR:GetStepObjectives(step, checkpoint)
+    if not step.QpartDB then return step.Qpart or step.QpartPart, true end
+    for _, candidate in ipairs(step.QpartDB) do
+        if checkpoint then checkpoint() end
+        local id = tonumber(candidate)
+        if rewarded(id) or (self.ActiveQuests and self.ActiveQuests[id]) then
+            return { [id] = self:GetQpartDBObjectives(step, id) }, true
+        end
+    end
+    local first = tonumber(step.QpartDB[1])
+    if not first then return step.Qpart, false end
+    return { [first] = self:GetQpartDBObjectives(step, first) }, false
+end--[[APR_DIAG]]; APR.GetStepObjectives = APRTrace("APR-Core/utils/StepUtils.lua:766:APR:GetStepObjectives#27", APR.GetStepObjectives)--[[/APR_DIAG]]
+
+function APR:IsStepObjectiveComplete(step, id, index, isMaxLevel)
+    id, index = tonumber(id), tonumber(index)
+    local quest = self.ActiveQuests and self.ActiveQuests[id]
+    local objective = quest and quest.objectives and quest.objectives[index]
+    local data = APRData and APRData[self.PlayerID]
+    return rewarded(id)
+        or (step.Qpart and data and data.BonusSkips and data.BonusSkips[id])
+        or (step.Qpart and isMaxLevel and self:Contains(self.BonusObj, id))
+        or (objective and self.QUEST_STATUS and objective.status == self.QUEST_STATUS.COMPLETE)
+        or (step.QpartPart and objective and self.QpartPart_TrigTextMatch
+            and self:QpartPart_TrigTextMatch(step, id, objective.text))
+        or false
+end--[[APR_DIAG]]; APR.IsStepObjectiveComplete = APRTrace("APR-Core/utils/StepUtils.lua:780:APR:IsStepObjectiveComplete#28", APR.IsStepObjectiveComplete)--[[/APR_DIAG]]
+
 -- Read quest progress without rendering handlers, changing the cursor or starting actions.
 -- Unknown action state remains a stopping point for manual rollback.
 function APR:IsRollbackStepComplete(step)
     if self.startupQuestStatePending then return false end
     local quests = self.ActiveQuests or {}
-    local data = APRData and APRData[self.PlayerID] or {}
-    local function rewarded(id)
-        return id and C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted
-            and C_QuestLog.IsQuestFlaggedCompleted(tonumber(id)) or false
-    end--[[APR_DIAG]]; rewarded = APRTrace("APR-Core/utils/StepUtils.lua:756:rewarded#26", rewarded)--[[/APR_DIAG]]
     local function accepted(id)
         return rewarded(id) or quests[tonumber(id)] ~= nil
     end--[[APR_DIAG]]; accepted = APRTrace("APR-Core/utils/StepUtils.lua:760:accepted#27", accepted)--[[/APR_DIAG]]
-    local function objectiveComplete(id, index)
-        id, index = tonumber(id), tonumber(index)
-        local quest = quests[id]
-        local objective = quest and quest.objectives and quest.objectives[index]
-        return rewarded(id)
-            or (step.Qpart and data.BonusSkips and data.BonusSkips[id])
-            or (step.Qpart and self.MaxLevel and UnitLevel("player") == self.MaxLevel
-                and self:Contains(self.BonusObj or {}, id))
-            or (objective and self.QUEST_STATUS and objective.status == self.QUEST_STATUS.COMPLETE)
-            or (step.QpartPart and objective and self.QpartPart_TrigTextMatch
-                and self:QpartPart_TrigTextMatch(step, id, objective.text))
-            or false
-    end--[[APR_DIAG]]; objectiveComplete = APRTrace("APR-Core/utils/StepUtils.lua:763:objectiveComplete#28", objectiveComplete)--[[/APR_DIAG]]
     if step.Qpart or step.QpartPart then
-        local objectives = step.Qpart or step.QpartPart
-        if step.QpartDB then
-            local selected
-            for _, id in ipairs(step.QpartDB) do
-                if accepted(id) then selected = id; break end
-            end
-            if not selected then return false end
-            objectives = { [selected] = self:GetQpartDBObjectives(step, selected) }
-        end
+        local objectives, resolved = self:GetStepObjectives(step)
+        if not resolved then return false end
+        local isMaxLevel = step.Qpart and self.MaxLevel and UnitLevel("player") == self.MaxLevel
         local any = step.QpartPart ~= nil
         for id, indices in pairs(objectives) do
             for _, index in pairs(indices) do
-                local complete = objectiveComplete(id, index)
+                local complete = self:IsStepObjectiveComplete(step, id, index, isMaxLevel)
                 if any and complete then return true end
                 if not any and not complete then return false end
             end

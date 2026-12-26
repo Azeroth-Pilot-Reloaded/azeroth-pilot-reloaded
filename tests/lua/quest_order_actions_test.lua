@@ -37,6 +37,7 @@ APR = {
     GAME_VERSIONS = { Retail = "retail", Classic = "classic", Forever = "forever" },
     interfaceVersion = 16001,
 }
+dofile("APR-Core/utils/Utils.lua")
 dofile("APR-Core/utils/PlayerUtils.lua")
 dofile("APR-Core/utils/RouteConditions.lua")
 local skillInfo = { name = "Invented skill", rank = 24 }
@@ -47,7 +48,8 @@ end }
 APRData = { player = { test = 1 }, NPCList = { [54] = "Vendor" } }
 local known, equipped, onQuest = {}, {}, { [10] = true }
 function GetInventoryItemID(_, slot) return equipped[slot] end
-function UnitLevel() return 10 end
+local level = 10
+function UnitLevel() return level end
 function tContains(values, wanted)
     for _, value in ipairs(values) do
         if value == wanted then return true end
@@ -222,6 +224,54 @@ skillInfo = nil
 local missingSkillRow = render({ goal }).stepList[1]
 assert(missingSkillRow.title == "Unknown (8888) (0/25)" and missingSkillRow.color == "gray",
     "Unavailable skill data must produce a pending readable row")
+
+-- A preview observes the same variant and objective progress as the current step.
+do
+    local oldTrack, oldMissing = APR.TrackQuest, APR.HandleMissingQuest
+    APR.TrackQuest, APR.HandleMissingQuest = forbidden, forbidden
+    local function expect(step, pending, message)
+        local row = render({ step }).stepList[1]
+        if pending then
+            assert(row.color == "gray" and #row.quests == 1 and row.quests[1].questID == pending, message)
+            assert(row.quests[1].questName == "Quest " .. pending:match("^%d+"), "Use the resolved quest title")
+        else
+            assert(row.color == "green" and #row.quests == 0, message)
+        end
+        assert(APRData.player.test == 1 and APR.routeActionState == nil, "Preview leaves route progress untouched")
+    end
+    APR.BonusObj = { 41 }
+    local bonus = { Qpart = { [41] = { 2 } } }
+    level = 59
+    expect(bonus, "41-2", "Bonus objectives still count one level below the cap")
+    level = 60
+    expect(bonus, nil, "Bonus membership uses the numeric quest ID at the level cap")
+    expect({ Qpart = { [42] = { 2 } } }, "42-2", "Ordinary objectives still count at the cap")
+    level = 10
+    APRData.player.BonusSkips = { [41] = true }
+    expect(bonus, nil, "An explicit bonus skip also applies before the cap")
+    APRData.player.BonusSkips, APR.BonusObj = nil, nil
+
+    APR.ActiveQuests[43] = { objectives = { { status = 1 }, { status = 0 } } }
+    for _, indices in ipairs({ { 1, 2 }, { 2, 1 } }) do
+        expect({ Qpart = { [43] = indices } }, "43-2", "Only the pending objective appears, in either order")
+    end
+    local variant = { Qpart = { [43] = { 2 } }, QpartDB = { 43, 44 } }
+    expect(variant, "43-2", "Matching a variant ID does not complete an objective")
+    APR.ActiveQuests[44] = { objectives = { [2] = { status = 1 } } }
+    expect(variant, "43-2", "An unrelated completed variant cannot satisfy the first active variant")
+    APR.ActiveQuests[43] = nil
+    expect(variant, nil, "An active alternative uses the authored objective indices")
+    APR.ActiveQuests[44].objectives[2].status = 0
+    local placeholder = { Qpart = { [1] = { 2 } }, QpartDB = { 43, 44 } }
+    expect(placeholder, "44-2", "A placeholder renders the active variant and its pending objective")
+    APR.ActiveQuests[44] = nil
+    expect(placeholder, "43-2", "An unknown variant previews the first candidate without accepting it")
+    C_QuestLog.IsQuestFlaggedCompleted = function(id) return id == 44 end
+    expect(placeholder, nil, "A rewarded alternative completes the shared objective")
+    assert(placeholder.Qpart[1][1] == 2 and not placeholder.Qpart[44], "Variant resolution preserves the route")
+    C_QuestLog.IsQuestFlaggedCompleted = no
+    APR.TrackQuest, APR.HandleMissingQuest = oldTrack, oldMissing
+end
 APR.NextQuestStep, APR.UpdateNextStep = oldNext, oldUpdate
 
 local dungeon = render({
