@@ -160,10 +160,16 @@ Retail availability. Forever Speedrun metadata ranks successors by `index`;
 `endLevel` explicitly declares an authored terminal milestone. Recommended
 `levelRange` remains display-only and cannot certify a complete plan. These
 priorities describe the authored fast path, not measured completion times.
+The branch tests also cover expired prerequisites at a shared destination.
+They count reads on a cyclic graph to detect unbounded retries.
+`leveling_entry_advice_test.lua` checks negated thresholds on both clients,
+including projected levels for future chapters.
 `retail_prefab_test.lua` drives Speedrun, All Quests and the level-up prompt.
 It checks that stale offers and failed plans preserve the path and its variants,
 and that a complete replacement includes prerequisites and publishes once.
 `route_sync_test.lua` also checks restoration after a failed group selection.
+`path_sharing_test.lua` checks joining at the saved index, refusal of a
+different index and invalidation after edits to the selected path.
 `specialization_route_test.lua` changes the specialization and route eligibility
 while a prompt is open and checks both routes' progress after confirmation.
 `route_character_recommendations_test.lua` covers manual Forever entry with race
@@ -213,7 +219,9 @@ existing path and progress.
 `quest_log_suggestions_test.lua` covers the explicit journal search with synthetic
 routes: access and level prefilters, bounded slices, unique quest counts, local
 priority, objective entry instead of pickup, restart, cancellation, empty results
-and stale selections. `quest_log_prefab_test.lua` drives its real browser button.
+and stale selections. Variant tests check that the same quest at pickup and
+turn-in counts once and that the journal ignores placeholder IDs.
+`quest_log_prefab_test.lua` drives its real browser button.
 In both supported clients, also check native dialog wrapping, cancellation during
 a long search and route activation from each entry choice; offline widgets cannot
 certify rendering or actual frame times.
@@ -268,6 +276,10 @@ certify native font clipping, scaling data or actual client rendering.
 `next_route_suggestions_test.lua` covers explicit leveling/dungeon continuations
 on both clients, including level/XP boundaries, conditional branches, completion,
 prerequisites and popup callbacks. Unlisted routes never become implicit successors.
+`route_completion_popup_test.lua` follows the route selection button from a
+completed chapter into the catalogue and checks stale callbacks and queue edits.
+`quest_order_actions_test.lua` checks per-objective progress, variant selection
+and bonus completion at the level cap without advancing the route.
 `reward_groups_test.lua` varies group size and checks readiness, level/zone
 boundaries, fallback hand-ins and character/account separation.
 
@@ -334,8 +346,16 @@ merchant receives requests. It reverses offer order and checks required costs,
 reserves, missing prices, bundle sizes, limited stock and partial receipts.
 `pickup_lookahead_test.lua` changes conditions between NPC selection and quest
 acceptance, including duplicate quest IDs on different branches.
+`quest_share_queue_test.lua` changes group membership and sharing preferences
+between quest acceptance and the first log update outside combat.
+`adventure_map_retry_test.lua` changes the step, settings and modifier key
+while the map is waiting for quest offers.
 `taxi_discovery_test.lua` checks manual and automatic flights separately from
 timer visibility, node discovery and step advancement.
+
+`current_step_filler_buttons_test.lua` exercises protected action removal,
+replacement and row reuse across combat. `gamepad_interface_test.lua` opens
+the workspace in combat and exercises the trigger buttons after reopening.
 
 `memory_recycling_test.lua` covers changing current steps and actions, repeated
 combat transitions, image previews, route configuration lists and heirloom buttons.
