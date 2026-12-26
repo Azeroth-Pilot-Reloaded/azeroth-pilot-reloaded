@@ -33,17 +33,25 @@ local function Eligible(key, data, maps)
     return (not low or level >= low) and (not high or level <= high)
 end--[[APR_DIAG]]; Eligible = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:27:Eligible#2", Eligible)--[[/APR_DIAG]]
 
+-- Variant lists replace the base IDs, including the key of a shared Qpart list.
+local variantFields = { PickUp = "PickUpDB", Qpart = "QpartDB", Done = "DoneDB" }
+local empty = {}
+
 -- PickUp is evidence of a match, but an accepted quest resumes at its first
 -- remaining objective/turn-in, never at its already-completed acceptance.
 local function Match(steps, quests, checkpoint)
     local seen, count, first, pickup = {}, 0
     for index, step in ipairs(steps) do
         checkpoint()
-        if (step.PickUp or step.Qpart or step.QpartDB or step.Done) and APR:AreConditionalFiltersMet(step) then
-            for _, field in ipairs({ "PickUp", "Qpart", "QpartDB", "Done" }) do
-                for key, value in pairs(type(step[field]) == "table" and step[field] or {}) do
+        if (step.PickUp or step.PickUpDB or step.Qpart or step.QpartDB or step.Done or step.DoneDB)
+            and APR:AreConditionalFiltersMet(step)
+        then
+            for field, variantField in pairs(variantFields) do
+                local ids = step[variantField] or step[field]
+                local keyed = field == "Qpart" and not step[variantField]
+                for key, value in pairs(type(ids) == "table" and ids or empty) do
                     checkpoint()
-                    local id = tonumber(field == "Qpart" and key or value)
+                    local id = tonumber(keyed and key or value)
                     if id and quests[id] then
                         if not seen[id] then seen[id], count = true, count + 1 end
                         if field == "PickUp" then

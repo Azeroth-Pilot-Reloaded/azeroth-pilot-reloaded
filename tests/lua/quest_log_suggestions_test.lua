@@ -181,4 +181,37 @@ search:Run(101)
 results = drain()
 assert(#results.options > 0, "The journal can select routes again after synchronization ends")
 
+-- The base IDs are placeholders when variants supply the actual quest IDs.
+local variants = route("variants", "Variants", 7)
+variants.steps = {
+    { PickUp = { 1 }, PickUpDB = { 8801, 8802 } },
+    { Done = { 1 }, DoneDB = { 8801, 8802 } },
+    { Qpart = { [1] = { "1" } }, QpartDB = { 8803, 8804 } },
+    { PickUp = { 1 }, PickUpDB = { 8805, 8806 } },
+}
+journal = { { questID = 8802 }, { questID = 1 } }
+search:Run(8802)
+results = drain()
+assert(#results.options == 1 and results.options[1].result.key == "variants")
+assert(results.options[1].result.count == 1, "The same variant at pickup and turn-in counts once")
+results.select(results.options[1])
+assert(APR.ActiveRoute == "variants" and state.variants == 2, "Resume an accepted variant at its turn-in")
+search:Run(1)
+assert(#drain().options == 0, "A placeholder must not suggest the route")
+search:Run()
+results = drain()
+assert(#results.options == 1 and results.options[1].result.count == 1)
+
+journal = { { questID = 8804 }, { questID = 8806 } }
+search:Run(8804)
+results = drain()
+assert(#results.options == 1)
+results.select(results.options[1])
+assert(state.variants == 3, "The variant supplies the ID for a shared objective list")
+search:Run(8806)
+results = drain()
+assert(#results.options == 1)
+results.select(results.options[1])
+assert(state.variants == 4, "A pickup variant alone still supplies an entry point")
+
 print("Journal suggestions: prefilter, bounded search, ranking, unique matches, choices, cancellation and stale state")
