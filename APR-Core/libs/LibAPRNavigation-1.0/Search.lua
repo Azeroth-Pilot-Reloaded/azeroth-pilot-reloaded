@@ -2,7 +2,7 @@
 -- arrival can still be useful if it leaves enough resources to finish.
 -- Graph loading, candidate checks and result assembly all run through Step.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("search", 49) then return end
+if not Lib:BeginModule("search", 50) then return end
 Lib.Engine = {}
 local Engine = Lib.Engine
 local Search = {}
@@ -22,7 +22,7 @@ local function IsPosition(position)
     return type(position) == "table" and IsFinite(position.x) and IsFinite(position.y) and IsFinite(position.instanceID)
 end
 
-local function PositionKey(position, walkingProvider)
+local function PositionKey(position, walkingProvider, defaultZ)
     -- Nodes and walking proofs must distinguish map layers and phase access
     -- even when a shared observer and a restricted destination coincide.
     return string.format(
@@ -35,7 +35,8 @@ local function PositionKey(position, walkingProvider)
         tostring(position.accessKey or ""),
         tostring(not not position.phaseAgnostic),
         tostring(position.noAutoconnect or false),
-        tostring(position.z or (walkingProvider and "" or 0)),
+        -- Unknown height can remove a vertical cost even at the same XY as Z = 0.
+        tostring(position.z or defaultZ or ""),
         tostring(position.floor or ""),
         -- The indoor observation can distinguish surfaces only when Z is
         -- missing. A recorded endpoint with the same XYZ is already here.
@@ -72,7 +73,7 @@ local function Pop(heap)
 end
 
 local function DominatesOne(candidate, left, right, futureResources)
-    if left.seconds > right.seconds or left.copper > right.copper then
+    if left.observerOrigin ~= right.observerOrigin or left.seconds > right.seconds or left.copper > right.copper then
         candidate.resourceCursor, candidate.resourceCount = nil, nil
         return false
     end
@@ -203,18 +204,25 @@ function Search:GetWalkingBucket(position, create)
     return bucket
 end
 
-function Search:PrepareNodeSpeed(index)
-    if self.walkingSpeeds[index] then return end
-    local position = self.nodes[index]
+function Search:ObserveWalkSpeed(position, bucket)
     local speed = self.walkSpeedAt and self.walkSpeedAt(position) or self.walkSpeed
     if not IsFinite(speed) or speed <= 0 then speed = self.walkSpeed end
-    self.walkingSpeeds[index] = speed
-    local bucket = self:GetWalkingBucket(position, true)
-    if self.walkingComponents then self.walkingComponents[index] = bucket ~= EMPTY and bucket or index end
     if bucket ~= EMPTY then
-        if bucket.speed and bucket.speed ~= speed then bucket.mixedSpeed = true end
+        if bucket.speed and bucket.speed ~= speed then
+            bucket.mixedSpeed, self.mixedWalkingSpeeds = true, true
+        end
         bucket.speed = speed
     end
+    return speed
+end
+
+function Search:PrepareNodeSpeed(index, bucket, key)
+    if self.walkingSpeeds[index] then return end
+    local position = self.nodes[index]
+    bucket = bucket or self:GetWalkingBucket(position, true)
+    if self.walkingComponents then self.walkingComponents[index] = bucket ~= EMPTY and bucket or index end
+    self.walkingSpeeds[index] = (self.omittedSpeeds and self.omittedSpeeds[key])
+        or self:ObserveWalkSpeed(position, bucket)
 end
 
 function Search:AddNode(position, isGoal)
@@ -232,6 +240,12 @@ function Search:AddNode(position, isGoal)
     if index then return index end
     index = #self.nodes + 1
     self.nodes[index], self.nodeKeys[key] = position, index
+    -- Without terrain, a 2D start or destination still matches a transport
+    -- recorded at zero height. Intermediate points must retain their own Z.
+    if not self.walkingProvider and position.z == nil and (not self.startNode or isGoal) then
+        local flatKey = PositionKey(position, nil, 0)
+        self.nodeKeys[flatKey] = self.nodeKeys[flatKey] or index
+    end
     if self.evidenceKeys then self.evidenceKeys[index] = key end
     if not separate then self.nodeKeys[position] = index end
     local bucket = self:GetWalkingBucket(position, true)
@@ -239,13 +253,39 @@ function Search:AddNode(position, isGoal)
         bucket[#bucket + 1] = index
         if IsFinite(position.z) then
             bucket.withZ = bucket.withZ or {}
+            local first = bucket.withZ[1]
+            if first and self.nodes[first].z ~= position.z then
+                bucket.varyingHeights, self.varyingHeights = true, true
+            end
             bucket.withZ[#bucket.withZ + 1] = index
         end
     end
     -- Start and goal are inserted by CreateSearch. Defer their host callbacks
     -- to scheduled work just like walking permissions and edge ingestion.
-    if self.phase ~= "resources" then self:PrepareNodeSpeed(index) end
+    if self.phase ~= "resources" then self:PrepareNodeSpeed(index, bucket, key) end
     return index
+end
+
+-- A later edge can introduce a different speed or elevation in this bucket.
+-- Snapshot even deferred speeds once, without building nodes for uniform walks.
+function Search:DeferWalkPoint(position)
+    if position.noAutoconnect or self.nodeKeys[position] then return end
+    if not IsFinite(position.z) then self.omittedWithoutZ = true end
+    if not self.walkSpeedAt then return end
+    local key = PositionKey(position, self.walkingProvider)
+    self.omittedSpeeds = self.omittedSpeeds or {}
+    if not self.nodeKeys[key] and not self.omittedSpeeds[key] then
+        self.omittedSpeeds[key] = self:ObserveWalkSpeed(position, self:GetWalkingBucket(position, true))
+    end
+end
+
+function Search:RestoreWalkPoint(position)
+    -- At uniform speed only a heightless stop between two different known
+    -- heights can reduce the cost of a permitted direct walk.
+    local bucket = self:GetWalkingBucket(position)
+    if self.keepActionOrigins or bucket.mixedSpeed or (bucket.varyingHeights and not IsFinite(position.z)) then
+        self:AddNode(position)
+    end
 end
 
 function Search:IngestEdge(edge)
@@ -263,16 +303,17 @@ function Search:IngestEdge(edge)
         return
     end
     local tooSlow = self.directSeconds and edge.seconds > self.directSeconds
-    if tooSlow and self.walkingIsTransitive and not self.keepActionOrigins then
-        -- Keep references until every action has been read. A later action
-        -- might need one of these positions as its only usable departure.
+    if tooSlow and self.canPruneWalks and not self.keepActionOrigins then
+        -- Transitive access alone says nothing about the cost of a detour.
+        -- Wait for all walking costs and possible action origins before pruning.
+        self:DeferWalkPoint(edge.from)
+        self:DeferWalkPoint(edge.to)
         self.omittedEdges = self.omittedEdges or {}
         self.omittedEdges[#self.omittedEdges + 1] = edge
         return
     end
     local from, target = self:AddNode(edge.from), self:AddNode(edge.to)
-    -- A custom walking rule may require one of these points as a bridge even
-    -- when its transport loses. Only a transitive rule makes removal safe.
+    -- Keep possible walking bridges without admitting the slower transport.
     if tooSlow then return end
     if self.blockedTerrainGoal == target then self.hasTransportToTerrainGoal = true end
     -- Inputs are immutable for this search. Copy only the winning itinerary,
@@ -542,15 +583,14 @@ function Search:LoadOne()
         return
     end
 
-    if self.phase == "action_origins" then
+    if self.phase == "walk_points" then
         local edge = self.omittedEdges[self.omittedIndex]
         if edge then
-            self:AddNode(edge.from)
-            self:AddNode(edge.to)
+            self:RestoreWalkPoint(edge.from)
+            self:RestoreWalkPoint(edge.to)
             self.omittedIndex = self.omittedIndex + 1
             return
         end
-        self.omittedEdges = nil
         self:BeginSearch()
         return
     end
@@ -568,15 +608,16 @@ function Search:LoadOne()
     self.edgeGroup, self.edgeIndex = self.edgeGroup + 1, 1
     if self.edgeGroup <= #self.sourceGroups then return end
     self.sourceEdges, self.sourceGroups = nil, nil
-    if self.keepActionOrigins and self.omittedEdges then
-        self.phase, self.omittedIndex = "action_origins", 1
+    if self.omittedEdges and (self.keepActionOrigins or self.mixedWalkingSpeeds
+        or (self.omittedWithoutZ and self.varyingHeights)) then
+        self.phase, self.omittedIndex = "walk_points", 1
         return
     end
-    self.omittedEdges = nil
     self:BeginSearch()
 end
 
 function Search:BeginSearch()
+    self.omittedEdges, self.omittedSpeeds = nil, nil
     if self.boundedWalking and self.batchTerrainWork and self.walkingProvider.RequiresWalkingProof then
         self.lazyTerrain = true
     end
@@ -639,13 +680,21 @@ function Search:QueueCandidate(node, previous, edge, walkSeconds)
     local arrivals = self.walkArrivalLabels and walkSeconds ~= nil and self.walkArrivalLabels or self.labels
     local labels = arrivals[node]
     local best = labels and labels[1]
-    if best and not best.stale and best.seconds <= seconds and best.copper <= copper
+    -- Reaching a shared observer on foot can grant fewer onward walks than
+    -- arriving by transport. Keep the original access check across observers.
+    local observerOrigin
+    if walkSeconds and self.walkingIsTransitive and not self.defaultWalking and self.nodes[node].phaseAgnostic then
+        observerOrigin = previous.observerOrigin or previous.node
+    end
+    if best and not best.stale and best.observerOrigin == observerOrigin
+        and best.seconds <= seconds and best.copper <= copper
         and (best.used == used or self.futureResources == EMPTY) then return end
     local requirements = edge and edge.resources or EMPTY
     local consumes = next(requirements) ~= nil or (edge and edge.resourceKey ~= nil)
     self.candidate = {
         node = node,
         arrivals = arrivals,
+        observerOrigin = observerOrigin,
         previous = previous,
         edge = edge,
         walkSeconds = walkSeconds,
@@ -680,6 +729,7 @@ function Search:AcceptCandidate(candidate)
     self.serial = self.serial + 1
     local label = {
         node = candidate.node,
+        observerOrigin = candidate.observerOrigin,
         previous = previous,
         edge = edge,
         used = candidate.used,
@@ -942,6 +992,11 @@ function Search:CheckWalk(pending, target)
     local deferred = self.deferredWalks and self.deferredWalks[label.node]
     if deferred and deferred[target] then return end
     if self:WalkExcluded(label.node,target) then return end
+    if label.observerOrigin then
+        -- The cached walk from the observer does not prove access from this origin.
+        self.walkChecks = self.walkChecks + 1
+        if not self.canWalk(self.nodes[label.observerOrigin], self.nodes[target]) then return end
+    end
     local cache = pending.walkCache
     local seconds = cache[target]
     if seconds == nil then
@@ -1025,9 +1080,8 @@ function Search:ExpandOne()
         if
             label.walkSeconds ~= nil
             and pending.estimateWalks
-            and self.walkingIsTransitive
+            and self.canPruneWalks
             and not pending.walking.mixedSpeed
-            and (self.walkSpeedAt or not self.walkSpeedFor)
         then
             if IsFinite(self.nodes[label.previous.node].z) and not IsFinite(self.nodes[label.node].z) then
                 pending.walking = pending.walking.withZ or EMPTY
@@ -1641,7 +1695,7 @@ function Search:Cancel()
     self.heap, self.labels, self.pending, self.candidate, self.assembly = {}, {}, nil, nil, nil
     self.winner = nil
     self.sourceEdges, self.sourceGroups, self.sourceResources, self.sourceGoals = nil, nil, nil, nil
-    self.omittedEdges = nil
+    self.omittedEdges, self.omittedSpeeds = nil, nil
     self.nodes, self.nodeKeys, self.outgoing, self.actions, self.startActions = {}, {}, {}, {}, {}
     self.resourceEdges, self.futureResources = nil, nil
     self.componentIncoming, self.walkingComponents, self.canReachGoal, self.goalComponents = nil, nil, nil, nil
@@ -1716,6 +1770,10 @@ function Engine:CreateSearch(request)
         optimisticCursor = 1,
     }, Search)
     search.boundedWalking = not not search.walkingProvider and search.walkingSpeedCeiling ~= nil
+    -- Pair-dependent estimates have no triangle inequality. Endpoint speeds
+    -- take precedence over walkSpeedFor and are compared within each bucket.
+    local pairSpeed = search.walkSpeedFor and not search.walkSpeedAt
+    search.canPruneWalks = search.walkingIsTransitive and not request.flight and not pairSpeed
     if search.boundedWalking and request.goals == nil and (search.walkingRegionFor or search.defaultWalking) then
         search.walkingComponents, search.componentIncoming = {}, {}
     end
