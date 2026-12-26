@@ -364,7 +364,8 @@ function APR:RenderCurrentStep()
                 APR:ClearTemporaryRoute({ completed = true, preserveSessionKey = true })
                 return
             end
-            local index, currentRouteName = next(APRCustomPath[APR.PlayerID])
+            local path = APRCustomPath[APR.PlayerID]
+            local index, currentRouteName = next(path)
 
             -- Force reset heirloom to show heirloom taximap (not avalaible in exile reach)
             if currentRouteName == "01-10 Exile's Reach" then
@@ -383,7 +384,9 @@ function APR:RenderCurrentStep()
             -- Define the route completion finalization as a callback
             local function finalizeRouteCompletion()
                 if not APR:IsStepContextCurrent(context) then return end
-                tremove(APRCustomPath[APR.PlayerID], index)
+                -- The queue can change while the suggestion is open, even at the same step.
+                if APRCustomPath[APR.PlayerID] ~= path or path[index] ~= currentRouteName then return end
+                tremove(path, index)
                 if APR.EventRoutes then APR.EventRoutes:FinishRun(completedRouteKey) end
                 APR.routeconfig:CheckIsCustomPathEmpty()
                 APR.routeconfig:SendMessage("APR_Custom_Path_Update")

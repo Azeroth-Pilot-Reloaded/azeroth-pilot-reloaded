@@ -137,7 +137,10 @@ local function EnsureRouteTriggerPopup()
     frame.routeSelectionButton:SetScript(
         "OnClick", --[[APR_DIAG]]
         APRTrace("APR-Core/ui/route/QuestionPopUp.lua:128:callback#5", --[[/APR_DIAG]] function()
+            if not frame:IsShown() then return end
+            local callback = frame.onCancel
             frame:Hide()
+            if callback then callback() end
             if APR and APR.settings and APR.settings.OpenSettings then
                 APR.settings:OpenSettings(L["ROUTE"])
             end
