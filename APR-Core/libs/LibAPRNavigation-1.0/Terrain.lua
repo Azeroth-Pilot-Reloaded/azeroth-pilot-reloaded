@@ -2,7 +2,7 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
 local Runtime = Lib._TerrainNamespace
 Lib._TerrainNamespace = nil
-if not Runtime or not Lib:BeginModule("Terrain", 45) then return end
+if not Runtime or not Lib:BeginModule("Terrain", 46) then return end
 if Runtime.VisitBuildings then Lib.buildingCollision = {worlds={}, meshes={}} end
 Lib.guideTerrainVersion = 1
 Lib.terrainPackVersion = 1
@@ -38,9 +38,8 @@ end
 local addonName = ...
 --@end-do-not-package@
 
-function Lib:MatchesGeneratedTerrain(profile, build)
+local function MatchesClientBuild(profile, build)
     if profile ~= "retail" and profile ~= "forever" then return false end
-    if profile == "forever" and Base then return false end
     local getBuildInfo = rawget(_G, "GetBuildInfo")
     if type(getBuildInfo) ~= "function" then return false end
     local version, number, _, interface = getBuildInfo()
@@ -55,8 +54,18 @@ function Lib:MatchesGeneratedTerrain(profile, build)
 --@end-do-not-package@
     if not matches then return false end
     interface = tonumber(interface) or 0
-    if profile == "forever" and (interface < 16000 or interface >= 17000) then return false end
-    if profile == "retail" and interface < 100000 then return false end
+    if profile == "forever" then return interface >= 16000 and interface < 17000 end
+    return interface >= 100000
+end
+
+-- Quest points describe client objectives and never select a walking provider.
+function Lib:MatchesForeverQuestBuild(build)
+    return MatchesClientBuild("forever", build)
+end
+
+function Lib:MatchesGeneratedTerrain(profile, build)
+    if profile == "forever" and Base then return false end
+    if not MatchesClientBuild(profile, build) then return false end
     if activeProfile ~= profile and next(maps) then return false end
     activeProfile = profile
     return true

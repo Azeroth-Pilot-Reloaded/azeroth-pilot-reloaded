@@ -4,7 +4,7 @@ local Lib = LibStub("LibAPRNavigation-1.0")
 -- position agree. The walking provider still proves the approach to it.
 function Lib.Instance:GetForeverObjectiveHeight(step, goal, npcIDs)
     local anchors = Lib.foreverQuestPoints
-    if self.profile ~= "forever" or self.useTerrainNavigation == false or not anchors or goal.z ~= nil
+    if self.profile ~= "forever" or self.useTerrainNavigation == false or goal.z ~= nil
         or type(goal.x) ~= "number" or type(goal.y) ~= "number" then return end
     local low, high
     local function consider(x, y, z)
@@ -25,10 +25,12 @@ function Lib.Instance:GetForeverObjectiveHeight(step, goal, npcIDs)
             end
         end
     end
-    for _, id in ipairs(step.PickUp or {}) do quest(id, 32) end
-    for _, id in ipairs(step.Done or {}) do quest(id, 4294967295) end
-    for id, indices in pairs(step.Qpart or {}) do
-        if type(indices) == "table" then quest(id, nil, indices) end
+    if anchors then
+        for _, id in ipairs(step.PickUp or {}) do quest(id, 32) end
+        for _, id in ipairs(step.Done or {}) do quest(id, 4294967295) end
+        for id, indices in pairs(step.Qpart or {}) do
+            if type(indices) == "table" then quest(id, nil, indices) end
+        end
     end
     if npcIDs and #npcIDs > 0 and self.GetServiceLocations and self.env.mapToWorld then
         local records = self:GetServiceLocations()
