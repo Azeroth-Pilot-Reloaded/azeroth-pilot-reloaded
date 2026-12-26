@@ -1,7 +1,7 @@
 -- Native, declarative unlock guidance. No APR route registry, engine, globals,
 -- frames or saved variables are read. The consumer owns scheduling and storage.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("unlock_runner", 9) then return end
+if not Lib:BeginModule("unlock_runner", 10) then return end
 local Instance, Copy = Lib.Instance, Lib.Copy
 local MAX_STEPS = 4096
 local Session = {}
@@ -239,9 +239,28 @@ local function AccessPlans(data, blockers, checkpoint, overflow)
                     }
                 end
             end
+        else
+            -- Skipped edges never enter expand(), which normally yields.
+            checkpoint()
         end
     end
     return result
+end
+
+-- One allowance covers the entire session tree, including discovery. A
+-- positive grant always admits the first operation, even on a coarse clock.
+local function NewSlice(maxOperations, milliseconds, clock)
+    local limit = math.max(0, math.floor(maxOperations or 64))
+    milliseconds = math.max(0, milliseconds or 1)
+    if limit == 0 or milliseconds == 0 then return end
+    return { limit = limit, used = 0, clock = clock, deadline = clock and clock() + milliseconds }
+end
+
+local function TakeOperation(slice)
+    if slice.used >= slice.limit then return false end
+    if slice.used > 0 and slice.deadline and slice.clock() >= slice.deadline then return false end
+    slice.used = slice.used + 1
+    return true
 end
 
 -- A coroutine bounds catalogue scans, recipe copying and conjunction expansion.
@@ -541,15 +560,9 @@ function Instance:CreateUnlockBuild(blockers, options)
         end)
         return plans, missing
     end)
-    function job:Step(maxOperations, milliseconds)
-        if self.status ~= "planning" then return self.status, self.plans, self.missing end
+    function job:Advance(slice)
         self.workLastStep = 0
-        maxOperations = math.max(0, math.floor(maxOperations or 64))
-        milliseconds = math.max(0, milliseconds or 1)
-        if maxOperations == 0 or milliseconds == 0 then return self.status end
-        local deadline = self.clock and self.clock() + milliseconds
-        for operation = 1, maxOperations do
-            if operation > 1 and deadline and self.clock() >= deadline then break end
+        while slice and TakeOperation(slice) do
             self.workLastStep = self.workLastStep + 1
             local ok, plans, missing = coroutine.resume(self.worker)
             if not ok then
@@ -559,12 +572,18 @@ function Instance:CreateUnlockBuild(blockers, options)
                 self.status, self.worker = "failed", nil
                 error(plans, 0)
             end
+            -- An observation may have cancelled the running worker.
+            if self.status == "cancelled" then break end
             if coroutine.status(self.worker) == "dead" then
                 self.status, self.plans, self.missing, self.worker = "ready", plans, missing, nil
                 break
             end
         end
         return self.status, self.plans, self.missing
+    end
+    function job:Step(maxOperations, milliseconds)
+        if self.status ~= "planning" then return self.status, self.plans, self.missing end
+        return self:Advance(NewSlice(maxOperations, milliseconds, self.clock))
     end
     function job:Cancel()
         -- A cancelled coroutine may have only partly extended the dependency
@@ -720,7 +739,13 @@ function Instance:CreateUnlockSession(options)
     return session
 end
 
+local function InvalidateChecks(session)
+    session.blockerIndex, session.checksRemaining = nil, nil
+    session.gatePending, session.childCheck = nil, nil
+end
+
 function Session:Cancel()
+    InvalidateChecks(self)
     if self.build then self.build:Cancel() end
     if self.child then self.child:Cancel() end
     self.build, self.child, self.action, self.status = nil, nil, nil, "cancelled"
@@ -728,8 +753,15 @@ end
 
 function Session:Retry()
     if self.status == "cancelled" or self.status == "resume" then return end
+    InvalidateChecks(self)
     self.preflightCache.scoresByMap = nil
     if self.child then self.child:Retry() end
+    -- A finished worker can still be waiting for its final gate sweep.
+    -- Its unpublished result predates the new observations.
+    if self.build and self.build.status == "ready" then
+        self.build:Cancel()
+        self.build = nil
+    end
     -- Keep an acquisition already in progress: availability is a selection
     -- predicate, not an action guard (a rewarded source quest may be followed
     -- by using its item). Reconsider alternatives when the chosen path blocks.
@@ -770,10 +802,11 @@ function Session:BeginDetour(blockers, options)
     for _, edge in ipairs(blockers or {}) do
         if not edge.id or ancestors[edge.id] then return false, "cyclic_unlock" end
     end
+    InvalidateChecks(self)
     self.child = self.data:CreateUnlockSession({
         destination = self.plan.steps[self.cursor].position or self.destination,
         blockers = blockers,
-        clock = options and options.clock,
+        clock = options and options.clock or self.clock,
         observedSteps = self.observedSteps,
         exhaustedRecipes = self.exhaustedRecipes,
         selectedRecipes = self.selectedRecipes,
@@ -953,53 +986,128 @@ Complete = function(data, step, character)
     return false
 end
 
--- Return the next action and its observed position. Walking to it never accepts,
--- completes or rewards a quest. Only live observations advance quest actions.
-function Session:Step(maxOperations, milliseconds)
-    if self.status == "cancelled" or self.status == "resume" then
-        return self.status, self.action, Copy(self.destination)
-    end
-    if
-        self.plan
-        and self.data:CheckRequirements(self.plan.requirements, Character(self.data, self.plan.departureMapID))
-            == true
-    then
-        if self.child then
-            self.child:Cancel()
-            self.child = nil
+local function Discover(self, slice)
+    local build, count = self.build, #self.blockers
+    local before = slice.used
+    while true do
+        -- Sweep before discovery and before publishing its result. Between
+        -- worker slices, poll one gate in rotation so both sides make progress.
+        local remaining = self.checksRemaining or count
+        while remaining > 0 do
+            if not TakeOperation(slice) then return slice.used > before and "planning" or nil end
+            local index = self.blockerIndex or 1
+            local edge = self.blockers[index]
+            local open = edge.blockedRequirements
+                and not edge.blockedActions
+                and self.data:CheckRequirements(
+                    edge.blockedRequirements,
+                    Character(self.data, edge.from and edge.from.uiMapID)
+                )
+            if self.status == "cancelled" then return "cancelled", nil, Copy(self.destination) end
+            if open == true then
+                if build then build:Cancel() end
+                self.build, self.status, self.action = nil, "resume", nil
+                return "resume", nil, Copy(self.destination)
+            end
+            remaining = remaining - 1
+            self.blockerIndex, self.checksRemaining = index % count + 1, remaining
         end
-        self.status, self.action = "resume", nil
-        return "resume", nil, Copy(self.destination)
+        if not build or build.status ~= "planning" then break end
+        build:Advance(slice)
+        if self.status == "cancelled" then return "cancelled", nil, Copy(self.destination) end
+        if build.status == "planning" then
+            -- When the last check consumed the grant, leave zero checks due
+            -- so the next grant goes straight to the suspended worker.
+            if build.workLastStep > 0 then self.checksRemaining = math.min(count, 1) end
+            return slice.used > before and "planning" or nil
+        end
+        self.blockerIndex, self.checksRemaining = nil, nil
+    end
+    self.blockerIndex, self.checksRemaining = nil, nil
+    if not build then return self.status, nil, Copy(self.destination) end
+    self.build, self.missing = nil, build.missing
+    self.plan = build.plans and build.plans[1]
+    if not self.plan then
+        self.status = "missing_data"
+        for _, gap in ipairs(self.missing or {}) do
+            if gap.reason == "pending_availability" then
+                self.status = "waiting_data"
+                break
+            end
+        end
+        return self.status, nil, Copy(self.destination)
+    end
+    for _, id in ipairs(self.plan.recipeIDs) do
+        self.selectedRecipes[id] = true
+    end
+    return "planning"
+end
+
+local acceptChecks = {
+    function(env, step) return env.isQuestCompleted and env.isQuestCompleted(step.questID) end,
+    function(env, step) return env.isQuestActive and env.isQuestActive(step.questID) end,
+    function(env, step) return env.isQuestAvailable and env.isQuestAvailable(step.questID, step.acceptance) end,
+}
+
+-- A goal or a live quest offer can supersede an unfinished detour.
+local function ChildObsolete(self, slice, character)
+    local step = self.plan.steps[self.cursor]
+    if not step then return false end
+    if not self.childCheck then
+        if step._unlockGoal then
+            if not TakeOperation(slice) then return end
+            character = character or Character(self.data, self.plan.departureMapID)
+            if self.data:CheckRequirements(GoalRequirements(step._unlockGoal), character) == true then return true end
+        end
+        self.childCheck = 1
+    end
+    if step.kind == "accept" then
+        for i = self.childCheck, #acceptChecks do
+            if not TakeOperation(slice) then return end
+            if acceptChecks[i](self.data.env, step) == true then return true end
+            self.childCheck = i + 1
+        end
+    end
+    return false
+end
+
+-- A nil result means the slice ended on an ancestor check. Keep those
+-- checks across slices until the active child gets a turn, even at depth.
+local function AdvanceSession(self, slice)
+    if self.status == "cancelled" or self.status == "resume" then return self.status, self.action end
+    if not self.plan then return Discover(self, slice) end
+    local data, plan = self.data, self.plan
+    local character
+    -- nil until checked, then retain whether the gate was unknown or blocked
+    -- if the slice ended before the action or the child could run.
+    if self.gatePending == nil then
+        if not TakeOperation(slice) then return end
+        character = Character(data, plan.departureMapID)
+        local allowed = data:CheckRequirements(plan.requirements, character)
+        if self.status == "cancelled" then return "cancelled", nil, Copy(self.destination) end
+        if allowed == true then
+            if self.child then
+                self.child:Cancel()
+                self.child = nil
+            end
+            self.status, self.action = "resume", nil
+            return "resume", nil, Copy(self.destination)
+        end
+        self.gatePending = allowed == nil
     end
     if self.child then
-        local current = self.plan and self.plan.steps[self.cursor]
-        local env = self.data.env
-        local goalDone = current
-            and current._unlockGoal
-            and self.data:CheckRequirements(
-                    GoalRequirements(current._unlockGoal),
-                    Character(self.data, self.plan.departureMapID)
-                )
-                == true
-        if
-            goalDone
-            or (
-                current
-                and current.kind == "accept"
-                and (
-                    (env.isQuestCompleted and env.isQuestCompleted(current.questID) == true)
-                    or (env.isQuestActive and env.isQuestActive(current.questID) == true)
-                    or (env.isQuestAvailable and env.isQuestAvailable(current.questID, current.acceptance) == true)
-                )
-            )
-        then
+        local obsolete = ChildObsolete(self, slice, character)
+        if self.status == "cancelled" then return "cancelled", nil, Copy(self.destination) end
+        if obsolete == nil then return end
+        local status, action
+        if obsolete then
             self.child:Cancel()
-            self.child = nil
-            self.preflightCache.scoresByMap = nil
-            return "planning"
+        else
+            status, action = AdvanceSession(self.child, slice)
+            if not status then return end
         end
-        local status, action = self.child:Step(maxOperations, milliseconds)
-        if status ~= "resume" then
+        self.gatePending, self.childCheck = nil, nil
+        if status and status ~= "resume" then
             self.status = status
             return status, action, Copy(self.destination)
         end
@@ -1008,59 +1116,11 @@ function Session:Step(maxOperations, milliseconds)
         -- Resume the parent on the next slice so nested work shares its budget.
         return "planning"
     end
-    if not self.plan then
-        for _, edge in ipairs(self.blockers) do
-            if
-                edge.blockedRequirements
-                and not edge.blockedActions
-                and self.data:CheckRequirements(
-                        edge.blockedRequirements,
-                        Character(self.data, edge.from and edge.from.uiMapID)
-                    )
-                    == true
-            then
-                if self.build then self.build:Cancel() end
-                self.build, self.status, self.action = nil, "resume", nil
-                return "resume", nil, Copy(self.destination)
-            end
-        end
-        if not self.build then return self.status, nil, Copy(self.destination) end
-    end
-    if self.build then
-        local status, plans, missing = self.build:Step(maxOperations, milliseconds)
-        if status == "planning" then return "planning" end
-        self.build, self.missing = nil, missing
-        self.plan = plans and plans[1]
-        if not self.plan then
-            self.status = "missing_data"
-            for _, gap in ipairs(missing or {}) do
-                if gap.reason == "pending_availability" then
-                    self.status = "waiting_data"
-                    break
-                end
-            end
-            return self.status, nil, Copy(self.destination)
-        end
-        for _, id in ipairs(self.plan.recipeIDs) do
-            self.selectedRecipes[id] = true
-        end
-        -- Discovery and progression share one caller allowance, rather than
-        -- each spending another millisecond in the same frame.
-        return "planning"
-    end
-    local data, plan = self.data, self.plan
-    local character = Character(data, plan.departureMapID)
-    local allowed = data:CheckRequirements(plan.requirements, character)
-    if allowed == true then
-        self.status, self.action = "resume", nil
-        return "resume", nil, Copy(self.destination)
-    end
-    local deadline = self.clock and self.clock() + (milliseconds or 1)
-    for operation = 1, math.max(1, maxOperations or 64) do
-        if operation > 1 and deadline and self.clock() >= deadline then
-            self.status = "planning"
-            return self.status
-        end
+    if not TakeOperation(slice) then return end
+    local pending = self.gatePending
+    self.gatePending = nil
+    character = character or Character(data, plan.departureMapID)
+    repeat
         local step = plan.steps[self.cursor]
         if not step then
             local previous = plan.steps[#plan.steps]
@@ -1113,7 +1173,7 @@ function Session:Step(maxOperations, milliseconds)
                 self.status, self.action = "waiting_data", nil
                 return self.status, nil, Copy(self.destination)
             end
-            self.status, self.action = allowed == nil and "waiting_data" or "missing_data", nil
+            self.status, self.action = pending and "waiting_data" or "missing_data", nil
             return self.status, nil, Copy(self.destination)
         end
         -- Step restrictions refer to the live player, unlike the passage gate.
@@ -1245,9 +1305,24 @@ function Session:Step(maxOperations, milliseconds)
             end
             return self.status, self.action, Copy(self.destination)
         end
-    end
+    until not TakeOperation(slice)
     self.status = "planning"
     return self.status
+end
+
+-- Return the next action and its observed position. Walking to it never accepts,
+-- completes or rewards a quest. Only live observations advance quest actions.
+function Session:Step(maxOperations, milliseconds)
+    if self.status == "cancelled" or self.status == "resume" then
+        return self.status, self.action, Copy(self.destination)
+    end
+    -- A detour may supply the only clock in an otherwise untimed session.
+    local source = self
+    while not source.clock and source.child do source = source.child end
+    local slice = NewSlice(maxOperations, milliseconds, source.clock)
+    if not slice then return "planning" end
+    local status, action, destination = AdvanceSession(self, slice)
+    return status or "planning", action, destination
 end
 
 function Session:ExportState()

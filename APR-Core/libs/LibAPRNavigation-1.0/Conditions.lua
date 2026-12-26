@@ -1,5 +1,5 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("conditions", 17) then return end
+if not Lib:BeginModule("conditions", 18) then return end
 local Instance = Lib.Instance
 
 local function Contains(values, wanted)
@@ -454,7 +454,10 @@ function Instance:GetRequirementFailures(requirements, character, expected)
     table.sort(keys)
     for _, key in ipairs(keys) do
         local value = requirements[key]
-        local actual = self:CheckRequirements({ [key] = value }, character)
+        -- A single clause is the entire condition. Reuse its observation
+        -- even when the answer was false or unavailable.
+        local actual = state
+        if #keys > 1 then actual = self:CheckRequirements({ [key] = value }, character) end
         -- A table is an implicit conjunction. To make it false, any one
         -- satisfied clause may change; preserve that OR in the explanation.
         if actual ~= expected then
