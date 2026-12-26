@@ -1927,7 +1927,7 @@ APR.event.functions.setHS =
     APRTrace("APR-Core/core/Event.lua:1446:APR.event.functions.setHS#88", APR.event.functions.setHS)--[[/APR_DIAG]]
 
 function APR.event.functions.spec(event, unit)
-    if unit ~= "player" then return end
+    if unit ~= "player" or (APR.RouteSync and not APR.RouteSync:CanEdit()) then return end
 
     local currentSpec = APR:GetClassSpecName()
     if not currentSpec then return end
@@ -1938,8 +1938,10 @@ function APR.event.functions.spec(event, unit)
     local replacements = APR:ResolveSpecRouteReplacements(currentSpec, foundRoutes)
     if #replacements == 0 then return end
 
+    local path = APRCustomPath[APR.PlayerID]
     local i = 1
     local function ShowNextPopup()
+        if APRCustomPath[APR.PlayerID] ~= path or (APR.RouteSync and not APR.RouteSync:CanEdit()) then return end
         local data = replacements[i]
         if not data then
             if APR.routeconfig then
@@ -1953,8 +1955,10 @@ function APR.event.functions.spec(event, unit)
             string.format(L["SPEC_ROUTE_CHANGE_PROMPT"], data.oldDisplay, data.newDisplay),
             --[[APR_DIAG]]
             APRTrace("APR-Core/core/Event.lua:1486:callback#91", --[[/APR_DIAG]] function()
-                -- accept
-                APRCustomPath[APR.PlayerID][data.index] = data.newDisplay
+                -- A pending prompt can outlive a path replacement or a sync invitation.
+                if APRCustomPath[APR.PlayerID] ~= path or path[data.index] ~= data.oldDisplay
+                    or (APR.RouteSync and not APR.RouteSync:CanEdit()) then return end
+                path[data.index] = data.newDisplay
 
                 -- Reset route if is you active route
                 if data.index == 1 then

@@ -354,6 +354,7 @@ function Journal:RefreshDetails(details)
     if header and not self:CanLayout(header) then return end
     if not header or not details:IsVisible() or not profile or not profile.enableAddon
         or not IsQuestID(details.questID) or not APR.QuestLogSuggestions
+        or (APR.RouteSync and not APR.RouteSync:CanEdit())
     then
         if logo then logo:Hide() end
         return
@@ -368,6 +369,7 @@ function Journal:RefreshDetails(details)
         logo:SetScript("OnClick", --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestJournal.lua:368:callback#29", --[[/APR_DIAG]]function(button)
             local settings = APR:GetSettingsProfile()
             local questID = details.questID
+            if APR.RouteSync and not APR.RouteSync:CanEdit() then return end
             if button:IsVisible() and settings and settings.enableAddon and IsQuestID(questID) then
                 APR:HideGameTooltip(button)
                 APR.QuestLogSuggestions:Run(questID)

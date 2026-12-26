@@ -5,7 +5,7 @@ function wipe(values)
     end
 end
 function LibStub()
-    return { GetLocale = function() return {} end }
+    return { GetLocale = function() return { SPEC_ROUTE_CHANGE_PROMPT = "%s -> %s" } end }
 end
 local timers, errors = {}, {}
 C_Timer = {
@@ -155,4 +155,39 @@ local afterAllOf = APR.questOrderListSupport:GetReputationStateSignature(steps)
 assert(signature ~= afterAllOf)
 standings[2] = true
 assert(afterAllOf ~= APR.questOrderListSupport:GetReputationStateSignature(steps))
+
+-- A pending specialization prompt must never replace a newly shared path.
+local editable, choose, resets, updates = true, nil, 0, 0
+APR.RouteSync = { CanEdit = function() return editable end }
+APRCustomPath = { player = { "First" } }
+APR.GetClassSpecName = function() return "Second" end
+APR.FindAllSpecRoutesInCustomPath = function() return { { index = 1 } } end
+APR.ResolveSpecRouteReplacements = function()
+    return { { index = 1, oldDisplay = "First", newDisplay = "Second", newRouteKey = "replacement" } }
+end
+APR.questionDialog = { CreateQuestionPopup = function(_, _, _, accept) choose = accept end }
+APR.routeconfig = { SendMessage = function() updates = updates + 1 end }
+APR.ResetRoute = function() resets = resets + 1 end
+local spec = APR.event.functions.spec
+spec("PLAYER_SPECIALIZATION_CHANGED", "player")
+editable = false
+choose()
+assert(APRCustomPath.player[1] == "First" and APR.ActiveRoute == "route" and resets == 0 and updates == 0)
+choose = nil
+spec("PLAYER_SPECIALIZATION_CHANGED", "player")
+assert(not choose, "No specialization proposal for guests")
+editable = true
+spec("PLAYER_SPECIALIZATION_CHANGED", "player")
+APRCustomPath.player = { "First" }
+choose()
+assert(APRCustomPath.player[1] == "First" and resets == 0 and updates == 0)
+spec("PLAYER_SPECIALIZATION_CHANGED", "player")
+APRCustomPath.player[1] = "Changed"
+choose()
+assert(APRCustomPath.player[1] == "Changed" and resets == 0 and updates == 0)
+APRCustomPath.player[1] = "First"
+spec("PLAYER_SPECIALIZATION_CHANGED", "player")
+choose()
+assert(APRCustomPath.player[1] == "Second" and APR.ActiveRoute == "replacement" and resets == 1 and updates == 1)
+
 print("Events: supported registration, visible errors, timer cancellation and nested reputation invalidation passed")

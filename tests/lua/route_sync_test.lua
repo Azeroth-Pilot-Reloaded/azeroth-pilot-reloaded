@@ -35,7 +35,7 @@ local function party(...)
         self.messages[#self.messages + 1] = { sender = sender, payload = payload, channel = channel }
         timer(0, function()
             for _, client in ipairs(self.clients) do
-                if client.name ~= sender then
+                if client.name ~= sender and not (self.drop and self.drop(sender, client.name, payload)) then
                     client.APR.PathSharing:OnAddonMessage("CHAT_MSG_ADDON", prefix, payload, channel, sender .. "-Home")
                 end
             end
@@ -353,6 +353,71 @@ trio:run()
 assert(not second.sync.session and second.APRCustomPath.player[1] == "Original")
 assert(second.APR:ClearTemporaryRoute())
 assert(second.APR.ActiveRoute == "personal", "Leaving during a detour must restore the personal parent route")
+
+-- A host's explicit variant choice can change without altering a single label.
+local variants = party("Picker", "Follower")
+local picker, follower = client(variants, "Picker"), client(variants, "Follower")
+for _, c in ipairs(variants.clients) do
+    c:route("old", "Same label")
+    c:route("new", "Same label")
+end
+picker.data.RouteChoices = { ["Same label"] = "old" }
+picker:path("Same label")
+picker.sync:Open()
+variants:run()
+follower:choose("accept")
+variants:run()
+assert(picker.APR.ActiveRoute == "old" and follower.APR.ActiveRoute == "old")
+picker.data.RouteChoices["Same label"] = "new"
+picker.APR:ActivateRoute("new", "quest_log_suggestion")
+picker.APR.routeconfig:SendCustomPathUpdate()
+variants:run(1)
+assert(picker.APR.ActiveRoute == "new" and follower.APR.ActiveRoute == "new",
+    "The host must publish a new route key even when the path labels are identical")
+local revision = picker.sync.session.rev
+picker.APR.routeconfig:SendCustomPathUpdate()
+variants:run()
+assert(picker.sync.session.rev == revision, "An unchanged path does not restart the session")
+picker.sync:Stop()
+variants:run()
+assert(picker.APR.ActiveRoute == "old" and picker.data.RouteChoices["Same label"] == "old")
+
+-- Only one player stops receiving the slowest member's position updates.
+-- Losing contact as the host ends the session. A guest leaves individually.
+for _, observer in ipairs({ "Lead", "Companion" }) do
+    local lag = party("Lead", "Companion", "Learner")
+    local lead, companion, learner = client(lag, "Lead"), client(lag, "Companion"), client(lag, "Learner")
+    for _, c in ipairs(lag.clients) do guides(c) end
+    lead.data.walk, companion.data.walk = 2, 2
+    lead:path("Walk")
+    companion:path("Original")
+    learner:path("Final")
+    lead.sync:Open()
+    lag:run()
+    companion:choose("accept")
+    learner:choose("accept")
+    lag:run(1)
+    assert(lead.sync.waiting.peer == "Learner-Home" and companion.sync.waiting.peer == "Learner-Home")
+    lag.drop = function(sender, receiver, payload)
+        return sender == "Learner" and receiver == observer and payload:find("|P|", 1, true)
+    end
+    lag:run(59)
+    assert(lead.sync.waiting and companion.sync.waiting, "Allow a full heartbeat timeout")
+    lag:run(6)
+    if observer == "Companion" then
+        assert(not companion.sync.session and companion.APR.ActiveRoute == "personal")
+        assert(lead.sync.waiting.peer == "Learner-Home" and learner.sync.session,
+            "An isolated guest must not end the session for the other players")
+        assert(not lead.sync.session.members["Companion-Home"] and not learner.sync.session.members["Companion-Home"],
+            "The remaining players must both receive the guest's departure")
+        lead.sync:Stop()
+        lag:run()
+    end
+    assert(not lead.sync.session and not companion.sync.session and not learner.sync.session,
+        "The host must notify everyone when it loses contact with a current member")
+    assert(lead.APR.ActiveRoute == "walk" and companion.APR.ActiveRoute == "personal" and learner.APR.ActiveRoute == "last")
+    assert(not lead.sync.waiting and not companion.sync.waiting and lead.data.walk == 2 and learner.data.walk == 1)
+end
 
 -- Force the receiver's fingerprint job to yield after the host has already
 -- announced its position. Initial guidance must not wait for a heartbeat.
