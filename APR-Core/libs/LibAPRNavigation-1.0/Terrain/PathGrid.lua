@@ -212,12 +212,12 @@ local function cached(st, kind, k, read, budget)
         page = st[kind][k] or page
         if not st[kind][k] then
             local pool = residency[kind]
-            local total, oldest = page.weight, nil
+            local total = page.weight
             for _, entry in ipairs(pool) do
                 total = total + entry.weight
             end
             while #pool > 0 and (#pool >= 64 or total > budget) do
-                oldest = 1
+                local oldest = 1
                 for i = 2, #pool do
                     if pool[i].stamp < pool[oldest].stamp then oldest = i end
                 end

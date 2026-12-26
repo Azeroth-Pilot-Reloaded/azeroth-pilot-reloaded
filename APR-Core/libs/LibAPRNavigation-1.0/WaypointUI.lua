@@ -1,7 +1,7 @@
 -- Optional waypoint output. A consumer may publish explicitly or enable an
 -- observer of its current target; route progression always belongs to the host.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("waypoint-ui", 7) then return end
+if not Lib:BeginModule("waypoint-ui", 8) then return end
 local Instance = Lib.Instance
 local visualKeys = { "name", "iconTexture", "iconType", "r", "g", "b", "requestRecolor", "stripCoordinates" }
 
@@ -252,8 +252,8 @@ local function PublishWaypoint(self, position, options, automatic)
     for key, value in pairs(request) do
         savedRequest[key] = value
     end
-    local ok, point = pcall(api.NewUserNavigation, request)
-    if not ok then return nil, "waypoint_ui_error" end
+    local success, point = pcall(api.NewUserNavigation, request)
+    if not success then return nil, "waypoint_ui_error" end
     if type(point) ~= "table" then return nil, "waypoint_rejected" end
     self.waypointUI = {
         api = api,

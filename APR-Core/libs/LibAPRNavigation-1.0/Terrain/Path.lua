@@ -235,11 +235,11 @@ local function walk(ctx, startTile, source, target, reverse, crossing, entrances
                 for _, v in ipairs(links) do
                     work()
                     local surface = v % crossing.offset
-                    local cell = otherTile.cell[surface] or surface
+                    local otherCell = otherTile.cell[surface] or surface
                     local rates = otherTile.bits[surface] >= 32 and ctx.water or ctx.land
                     local nextCost = score + unit * rates[otherTile.class[surface] or 0]
                     if not checkX or clearsBuildingStep(ctx,tile,node,checkX,checkY,otherTile,surface) then
-                        relax(u, v, nextCost, floor(cell / c) + otherX, cell % c + otherY)
+                        relax(u, v, nextCost, floor(otherCell / c) + otherX, otherCell % c + otherY)
                     end
                 end
             end
@@ -2640,6 +2640,6 @@ function runtime.Sight(id, x, y, z, tx, ty, tz, ctx, ceiling, unbranched,nativeO
         end
         t, node, gx, gy, cell, key = dest, nextNode, xx, yy, v, nextKey
     end
-    local target, gap = G.endpoint(st, t, cell, tz, tx, ty)
-    return node == target and gap <= 10
+    local target, targetGap = G.endpoint(st, t, cell, tz, tx, ty)
+    return node == target and targetGap <= 10
 end

@@ -1,7 +1,7 @@
 -- Native, declarative unlock guidance. No APR route registry, engine, globals,
 -- frames or saved variables are read. The consumer owns scheduling and storage.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("unlock_runner", 10) then return end
+if not Lib:BeginModule("unlock_runner", 11) then return end
 local Instance, Copy = Lib.Instance, Lib.Copy
 local MAX_STEPS = 4096
 local Session = {}
@@ -375,7 +375,7 @@ function Instance:CreateUnlockBuild(blockers, options)
                     entry.base = available == nil and 100 or 10000
                 else
                     entry.guards[#entry.guards + 1] = failure(recipe.requirements)
-                    local pending = false
+                    local hasPendingStep = false
                     for index, step in ipairs(recipe.steps) do
                         checkpoint()
                         local remember = not step.completeWhen
@@ -396,7 +396,7 @@ function Instance:CreateUnlockBuild(blockers, options)
                             and Complete(self, step, character) ~= true
                             and Applicable(self, step.requirements, character)
                         then
-                            pending = true
+                            hasPendingStep = true
                             entry.guards[#entry.guards + 1] = failure(step.requirements)
                             if step.kind == "missing" then
                                 entry.base = 10000
@@ -412,7 +412,7 @@ function Instance:CreateUnlockBuild(blockers, options)
                             break
                         end
                     end
-                    if not pending then entry.base = recipe.guidanceQuestID and 100 or 10000 end
+                    if not hasPendingStep then entry.base = recipe.guidanceQuestID and 100 or 10000 end
                 end
                 entries[recipe.id] = entry
                 local seen = {}
@@ -484,11 +484,11 @@ function Instance:CreateUnlockBuild(blockers, options)
                 for _, recipe in ipairs(recipes[GoalIdentity(goal)] or {}) do
                     if RecipeMatches(recipe, goal) then
                         local available = self:CheckRequirements(recipe.availability, character)
-                        local selected = options.selectedRecipes and options.selectedRecipes[recipe.id] == true
-                        if available == nil and not selected then job.waitingData = true end
+                        local wasSelected = options.selectedRecipes and options.selectedRecipes[recipe.id] == true
+                        if available == nil and not wasSelected then job.waitingData = true end
                         if
                             not (options.exhaustedRecipes and options.exhaustedRecipes[recipe.id])
-                            and (available == true or selected)
+                            and (available == true or wasSelected)
                             and Applicable(self, recipe.requirements, character)
                         then
                             local score = scoreRecipe(recipe, character, {}, 0)
@@ -631,9 +631,9 @@ function Instance:GetUnlockStepText(step)
         end
     end
     local id = step.questID or step.npcID or (type(step.parameters) == "table" and step.parameters.npcID)
-    local getter = step.questID and self.env.getQuestName or self.env.getNPCName
-    local name = id and getter and getter(id)
-    local label = name and (name .. " [" .. id .. "]") or (id and tostring(id) or self:GetText("UNKNOWN"))
+    local getTargetName = step.questID and self.env.getQuestName or self.env.getNPCName
+    local targetName = id and getTargetName and getTargetName(id)
+    local label = targetName and (targetName .. " [" .. id .. "]") or (id and tostring(id) or self:GetText("UNKNOWN"))
     if
         customText
         and step.kind == "action"
@@ -1123,9 +1123,9 @@ local function AdvanceSession(self, slice)
     repeat
         local step = plan.steps[self.cursor]
         if not step then
-            local previous = plan.steps[#plan.steps]
-            if previous and previous._unlockGuidanceQuestID then
-                local questID = previous._unlockGuidanceQuestID
+            local lastStep = plan.steps[#plan.steps]
+            if lastStep and lastStep._unlockGuidanceQuestID then
+                local questID = lastStep._unlockGuidanceQuestID
                 self.status = "waiting_data"
                 self.action = {
                     kind = "interact",

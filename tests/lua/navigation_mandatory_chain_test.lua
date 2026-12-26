@@ -169,11 +169,11 @@ assert(route(edges).totalSeconds == 100, "An uncovered automatic station walk ca
 -- A side entrance is admitted according to the original departure, even if
 -- a traveller starting farther away could walk to its mouth.
 local mouth = { instanceID = 0, uiMapID = 101, x = 100, y = 50 }
-local landing = { instanceID = 0, uiMapID = 102, x = 120, y = 50 }
+local interior = { instanceID = 0, uiMapID = 102, x = 120, y = 50 }
 data = fixture:Load({
     config = { IsolatedAreas = { [102] = "interior" } },
     connections = {
-        { id = "side-entrance", kind = "passage", from = mouth, to = landing, seconds = 5, originRadius = 20 },
+        { id = "side-entrance", kind = "passage", from = mouth, to = interior, seconds = 5, originRadius = 20 },
     },
 })
 local function entranceCount(x, y, map)
@@ -184,3 +184,10 @@ assert(entranceCount(88, 66) == 1, "The radius includes its boundary")
 assert(entranceCount(88, 67) == 0, "A distant start cannot enable the side entrance")
 assert(entranceCount(100, 50, 102) == 0, "Overlapping coordinates on the other access layer do not qualify")
 assert(#data:BuildEdges({}) == 0)
+
+-- Supply invalid coordinates directly so NormalizeLocation cannot reject them before the radius check.
+local origin = data:NormalizeLocation(mouth)
+origin.x = 0 / 0
+assert(#data:BuildEdges({ playerPosition = origin }) == 0, "NaN cannot establish proximity to the entrance")
+origin.x = "100"
+assert(#data:BuildEdges({ playerPosition = origin }) == 0, "A numeric string is not a player coordinate")

@@ -2,7 +2,7 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
 local Runtime = Lib._TerrainNamespace
 Lib._TerrainNamespace = nil
-if not Runtime or not Lib:BeginModule("Terrain", 47) then return end
+if not Runtime or not Lib:BeginModule("Terrain", 48) then return end
 if Runtime.VisitBuildings then Lib.buildingCollision = {worlds={}, meshes={}} end
 Lib.guideTerrainVersion = 1
 Lib.terrainPackVersion = 1
@@ -1215,13 +1215,13 @@ local function RangeRoute(job, from, goal, radius,nativeOnly, nearbyOnly)
         if state == "ready" then return result end
     end
     for ring = 0, last do
-        for dx = -ring, ring do
-            local result = candidate(x + dx, y - ring)
-            if not result and ring > 0 then result = candidate(x + dx, y + ring) end
+        for offsetX = -ring, ring do
+            local result = candidate(x + offsetX, y - ring)
+            if not result and ring > 0 then result = candidate(x + offsetX, y + ring) end
             if result then return result end
         end
-        for dy = 1 - ring, ring - 1 do
-            local result = candidate(x - ring, y + dy) or candidate(x + ring, y + dy)
+        for offsetY = 1 - ring, ring - 1 do
+            local result = candidate(x - ring, y + offsetY) or candidate(x + ring, y + offsetY)
             if result then return result end
         end
     end

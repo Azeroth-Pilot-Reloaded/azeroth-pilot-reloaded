@@ -30,3 +30,7 @@ jobs:
 
       - name: Run Luacheck Routes
         run: luacheck ./Routes
+
+      - name: Run Luacheck LibAPRNavigation
+        working-directory: APR-Core/libs/LibAPRNavigation-1.0
+        run: luacheck --no-config --std lua51 --no-color --no-max-line-length *.lua Terrain/*.lua --ignore 1.. 212 213 43. 542
