@@ -1559,13 +1559,15 @@ function APR:ResolveSpecRouteReplacements(specName, foundRoutes)
     for _, entry in ipairs(foundRoutes or {}) do
         local newRouteKey = self:BuildSpecRouteKey(entry.prefix, specName)
 
-        if self.RouteQuestStepList and self.RouteQuestStepList[newRouteKey] then
+        local target = self.RouteQuestStepList and self.RouteQuestStepList[newRouteKey]
+        if target and newRouteKey ~= entry.oldRouteKey then
             table.insert(replacements, {
                 index = entry.index,
                 oldDisplay = entry.oldDisplay,
                 oldRouteKey = entry.oldRouteKey,
                 newRouteKey = newRouteKey,
-                newDisplay = L[newRouteKey],
+                newDefinition = target,
+                newDisplay = target.label or L[newRouteKey] or newRouteKey,
             })
         end
     end

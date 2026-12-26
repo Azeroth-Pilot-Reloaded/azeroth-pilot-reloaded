@@ -238,6 +238,7 @@ APR.event.EventHandler = APRTrace("APR-Core/core/Event.lua:147:APR.event.EventHa
 
 -- Cleanup function to properly unregister events and clear handlers
 function APR.event:CleanupEvents()
+    self.specPrompt = nil
     if APR.EventRoutes then APR.EventRoutes:Stop() end
     self:CancelRouteValidation(true)
     APR.npcInteraction:Clear()
@@ -1927,7 +1928,9 @@ APR.event.functions.setHS =
     APRTrace("APR-Core/core/Event.lua:1446:APR.event.functions.setHS#88", APR.event.functions.setHS)--[[/APR_DIAG]]
 
 function APR.event.functions.spec(event, unit)
-    if unit ~= "player" or (APR.RouteSync and not APR.RouteSync:CanEdit()) then return end
+    if unit ~= "player" then return end
+    APR.event.specPrompt = nil
+    if APR.RouteSync and not APR.RouteSync:CanEdit() then return end
 
     local currentSpec = APR:GetClassSpecName()
     if not currentSpec then return end
@@ -1938,44 +1941,82 @@ function APR.event.functions.spec(event, unit)
     local replacements = APR:ResolveSpecRouteReplacements(currentSpec, foundRoutes)
     if #replacements == 0 then return end
 
-    local path = APRCustomPath[APR.PlayerID]
+    local context = APR:CaptureStepContext()
+    local path = APRCustomPath[context.player]
+    local progress = APRData and APRData[context.player]
+    if not progress then return end
+    local session = APR.RouteSync and APR.RouteSync.session
+    local synchronized = session and session.active
+    local accepted = {}
+    local function IsCurrent()
+        return APR:IsStepContextCurrent(context) and APRData and APRData[context.player] == progress
+            and APRCustomPath and APRCustomPath[context.player]
+            and (APR.RouteSync and APR.RouteSync.session) == session
+            and (not session or session.active == synchronized)
+            and (not APR.RouteSync or APR.RouteSync:CanEdit())
+            and APR:GetClassSpecName() == currentSpec
+    end--[[APR_DIAG]]; IsCurrent = APRTrace("APR-Core/core/Event.lua:1824:IsCurrent#90", IsCurrent)--[[/APR_DIAG]]
+
+    local function CanReplace(data)
+        if APRCustomPath[context.player][data.index] ~= data.oldDisplay then return false end
+        if data.index == 1 and data.oldRouteKey and data.oldRouteKey ~= APR.ActiveRoute then return false end
+        -- A label can resolve to a different variant without the path itself changing.
+        if data.oldRouteKey and APR:GetRouteKeyFromDisplayName(data.oldDisplay) ~= data.oldRouteKey then return false end
+        if data.newDefinition and (not APR.RouteQuestStepList or APR.RouteQuestStepList[data.newRouteKey] ~= data.newDefinition
+            or (data.newDefinition.label and data.newDefinition.label ~= data.newDisplay)) then return false end
+        return not APR.CanStartRoute or APR:CanStartRoute(data.newRouteKey, true)
+    end--[[APR_DIAG]]; CanReplace = APRTrace("APR-Core/core/Event.lua:1832:CanReplace#91", CanReplace)--[[/APR_DIAG]]
+
+    -- The host's deferred builder runs on copies of the path and variant choices.
+    -- Only the group commit may activate that selection.
+    local function ApplyReplacements()
+        if synchronized and not IsCurrent() then return false end
+        local changed = false
+        for _, data in ipairs(accepted) do
+            local activate = data.index == 1 and not synchronized
+            if CanReplace(data) and (not activate or APR:ActivateRoute(data.newRouteKey)) then
+                APRCustomPath[context.player][data.index] = data.newDisplay
+                if type(progress.RouteChoices) ~= "table" then progress.RouteChoices = {} end
+                progress.RouteChoices[data.newDisplay] = data.newRouteKey
+                if activate then APR:ResetRoute(data.newRouteKey) end
+                changed = true
+            end
+        end
+        return changed
+    end--[[APR_DIAG]]; ApplyReplacements = APRTrace("APR-Core/core/Event.lua:1844:ApplyReplacements#92", ApplyReplacements)--[[/APR_DIAG]]
+
     local i = 1
     local function ShowNextPopup()
-        if APRCustomPath[APR.PlayerID] ~= path or (APR.RouteSync and not APR.RouteSync:CanEdit()) then return end
         local data = replacements[i]
         if not data then
-            if APR.routeconfig then
+            if #accepted == 0 then return end
+            if synchronized then
+                APR.RouteSync:Select(ApplyReplacements)
+            elseif ApplyReplacements() and APR.routeconfig then
                 APR.routeconfig:SendMessage("APR_Custom_Path_Update")
             end
             return
         end
+        APR.event.specPrompt = data
+        local function Answer(accept)
+            if APR.event.specPrompt ~= data then return end
+            APR.event.specPrompt = nil
+            if not IsCurrent() or APRCustomPath[context.player] ~= path then return end
+            if accept and CanReplace(data) then accepted[#accepted + 1] = data end
+            i = i + 1
+            ShowNextPopup()
+        end--[[APR_DIAG]]; Answer = APRTrace("APR-Core/core/Event.lua:1873:Answer#94", Answer)--[[/APR_DIAG]]
 
         APR.questionDialog:CreateQuestionPopup(
-            "SPEC_ROUTE_CHANGE_PROMPT" .. i,
+            "SPEC_ROUTE_CHANGE_PROMPT",
             string.format(L["SPEC_ROUTE_CHANGE_PROMPT"], data.oldDisplay, data.newDisplay),
             --[[APR_DIAG]]
             APRTrace("APR-Core/core/Event.lua:1486:callback#91", --[[/APR_DIAG]] function()
-                -- A pending prompt can outlive a path replacement or a sync invitation.
-                if APRCustomPath[APR.PlayerID] ~= path or path[data.index] ~= data.oldDisplay
-                    or (APR.RouteSync and not APR.RouteSync:CanEdit()) then return end
-                path[data.index] = data.newDisplay
-
-                -- Reset route if is you active route
-                if data.index == 1 then
-                    local newRouteKey = data.newRouteKey
-                    if newRouteKey then
-                        APR:ActivateRoute(newRouteKey)
-                        APR:ResetRoute(APR.ActiveRoute)
-                    end
-                end
-                i = i + 1
-                ShowNextPopup()
+                Answer(true)
             end--[[APR_DIAG]]) --[[/APR_DIAG]],
             --[[APR_DIAG]]
             APRTrace("APR-Core/core/Event.lua:1501:callback#92", --[[/APR_DIAG]] function()
-                -- cancel
-                i = i + 1
-                ShowNextPopup()
+                Answer(false)
             end--[[APR_DIAG]]) --[[/APR_DIAG]]
         )
     end--[[APR_DIAG]]
