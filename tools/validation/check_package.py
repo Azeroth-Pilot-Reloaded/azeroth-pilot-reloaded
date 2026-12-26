@@ -10,6 +10,7 @@ FOREVER_WALKING_RUNTIME = {
 }
 NAVIGATION_LIBRARY = Path('APR-Core/libs/LibAPRNavigation-1.0')
 FOREVER_BASE = Path('Data/forever/Terrain')
+DUNGEONS = Path('APR-Core/data/Dungeons')
 
 
 def read_manifest(path):
@@ -53,6 +54,14 @@ def manifest_references(path, game):
     for element in read_manifest(path).iter():
         if element.tag.rsplit('}', 1)[-1] in ('Include', 'Script') and 'file' in element.attrib:
             yield element.attrib['file'].replace('\\', '/').replace('[Game]', game)
+
+
+def validate_dungeon_loading(root, files, game):
+    directory = (root / DUNGEONS).resolve()
+    profile = {'Standard': 'Retail', 'Camelot': 'Forever'}[game]
+    loaded = {path for path in files if path.is_relative_to(directory) and path.suffix == '.lua'}
+    assert loaded == {directory / f'Dungeons{profile}.lua'}, \
+        f'{game} must load only the {profile} dungeon catalog, found {sorted(path.name for path in loaded)}'
 
 
 def validate_terrain_loading(root, files, game):
@@ -145,8 +154,10 @@ def validate(root):
     validate_navigation(root, retail, 'Standard')
     validate_navigation(root, forever, 'Camelot')
     validate_navigation(root, root / 'APR.toc', 'Standard')
-    for toc, game in ((retail, 'Standard'), (forever, 'Camelot'), (root / 'APR.toc', 'Standard')):
+    for toc, game in ((retail, 'Standard'), (forever, 'Camelot'),
+                      (root / 'APR.toc', 'Standard'), (root / 'APR.toc', 'Camelot')):
         files = validate_runtime_files(root, toc, game)
+        validate_dungeon_loading(root, files, game)
         validate_terrain_loading(root, files, game)
     manifests = [root/'Routes/RouteList_Standard.xml', root/'Routes/RouteList_Camelot.xml']
     scripts = []

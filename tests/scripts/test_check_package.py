@@ -18,8 +18,12 @@ class PackageValidationTests(unittest.TestCase):
         self.addCleanup(self.directory.cleanup)
         self.root = Path(self.directory.name) / "APR"
         for name, interface in (("APR.toc", 120105), ("APR_Mainline.toc", 120105), ("APR_Camelot.toc", "16001, 16002")):
-            self.write(name, f"## Interface: {interface}\nAPR-Core/libs/LibAPRNavigation-1.0/LibAPRNavigation.xml\nRoutes/RouteList_[Game].xml\n")
-        for game, flavor in (("Standard", "Standard"), ("Camelot", "Vanilla")):
+            self.write(name, f"## Interface: {interface}\nAPR-Core/libs/LibAPRNavigation-1.0/LibAPRNavigation.xml\n"
+                             "APR-Core/data/Dungeons_[Game].xml\nRoutes/RouteList_[Game].xml\n")
+        for game, flavor in (("Standard", "Retail"), ("Camelot", "Forever")):
+            self.write(f"APR-Core/data/Dungeons/Dungeons{flavor}.lua", "-- dungeon fixture\n")
+            self.write(f"APR-Core/data/Dungeons_{game}.xml",
+                       f'<Ui><Script file="Dungeons/Dungeons{flavor}.lua"/></Ui>')
             self.write(f"Routes/{game}.lua", "-- route fixture\n")
             self.write(f"Routes/RouteList_{game}.xml", f'<Ui><Script file="Routes/{game}.lua"/></Ui>')
         self.write("APR-Core/libs/LibAPRNavigation-1.0/LibAPRNavigation.xml", '<Ui><Include file="Catalogue.xml"/></Ui>')
@@ -32,6 +36,22 @@ class PackageValidationTests(unittest.TestCase):
 
     def test_accepts_client_selected_manifests(self):
         validate(self.root)
+
+    def test_rejects_missing_or_foreign_dungeon_catalogs(self):
+        retail = '<Script file="Dungeons/DungeonsRetail.lua"/>'
+        forever = '<Script file="Dungeons/DungeonsForever.lua"/>'
+        for scripts in ("", retail, retail + forever):
+            with self.subTest(scripts=scripts):
+                self.write("APR-Core/data/Dungeons_Camelot.xml", f"<Ui>{scripts}</Ui>")
+                with self.assertRaisesRegex(AssertionError, "Forever dungeon catalog"):
+                    validate(self.root)
+
+    def test_rejects_additional_catalog_outside_client_manifest(self):
+        self.write("APR-Core/data/Dungeons/DungeonsClassic.lua", "-- offline fixture\n")
+        with (self.root / "APR_Mainline.toc").open("a", encoding="utf-8") as toc:
+            toc.write("APR-Core/data/Dungeons/DungeonsClassic.lua\n")
+        with self.assertRaisesRegex(AssertionError, "Retail dungeon catalog"):
+            validate(self.root)
 
     def test_forever_package_preserves_both_interfaces_and_rejects_retail(self):
         path = self.root / "APR_Camelot.toc"
