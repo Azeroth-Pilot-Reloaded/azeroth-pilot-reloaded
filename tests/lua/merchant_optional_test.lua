@@ -15,6 +15,7 @@ function GetMerchantNumItems() return #goods end
 function GetMerchantItemID(i) return goods[i].itemID end
 function GetMerchantItemInfo(i)
     local g = goods[i]
+    if g.unknown then return end
     return "Item", nil, g.price or 100, g.bundle or 5, g.available or -1, true, true, g.extended or false
 end
 function BuyMerchantItem(i, quantity)
@@ -86,6 +87,46 @@ run({ { itemID = 1, quantityFromItemID = 2, targetStock = true } }, { [1] = 2, [
 assert(calls[1].quantity == 5, "Buy only the spices missing for the carried ingredients")
 run({ { itemID = 1, quantityFromItemID = 2, targetStock = true } }, {}, { { itemID = 1 } })
 assert(#calls == 0 and advances == 1, "No ingredients means no spice purchase")
+-- GetMoney still reports the opening balance until the server confirms the buys.
+local mixed = { { itemID = 81, quantity = 2, optional = true, reserveCopper = 100 }, { itemID = 82, quantity = 1 } }
+local required, extra = { itemID = 82, bundle = 1 }, { itemID = 81, bundle = 1 }
+for _, modern in ipairs({ false, true }) do
+    C_MerchantFrame = modern and {
+        GetItemInfo = function(index)
+            local item = goods[index]
+            if item.unknown then return end
+            return { price = 100, stackCount = item.bundle, numAvailable = item.available or -1, hasExtendedCost = false }
+        end,
+    } or nil
+    for _, offers in ipairs({ { required, extra }, { extra, required } }) do
+        run(mixed, {}, offers, 300)
+        assert(#calls == 2 and bags[82] == 1 and bags[81] == 1, "Keep 100 copper after both purchases")
+        APR:UpdatePurchaseTracking(82, 1)
+        assert(advances == 0, "Wait for the affordable optional quantity")
+        APR:UpdatePurchaseTracking(81, 1)
+        assert(advances == 1, "Do not wait for an optional item that was never requested")
+        run(mixed, {}, offers, 299)
+        assert(#calls == 1 and bags[82] == 1 and not bags[81], "One copper short excludes only the extra")
+        required.unknown = true
+        run(mixed, {}, offers, 300)
+        assert(#calls == 1 and bags[82] == 1 and not bags[81], "Unknown required cost cannot fund extras")
+        APR:UpdatePurchaseTracking(82, 1)
+        assert(advances == 1, "Only the required receipt remains due when its price was missing")
+        required.unknown = nil
+    end
+    run(
+        { { itemID = 81, quantity = 4, optional = true, reserveCopper = 100 }, { itemID = 82, quantity = 5 } },
+        {},
+        { { itemID = 81, bundle = 2, available = 2 }, { itemID = 82, bundle = 5 } },
+        350
+    )
+    assert(#calls == 2 and bags[82] == 5 and bags[81] == 2, "Charge one required bundle, then cap extras by stock")
+    APR:UpdatePurchaseTracking(81, 2)
+    APR:UpdatePurchaseTracking(82, 4)
+    assert(advances == 0, "Partial delivery of the required bundle keeps the visit open")
+    APR:UpdatePurchaseTracking(82, 1)
+    assert(advances == 1, "The remaining required unit completes the mixed order")
+end
 C_MerchantFrame = {
     GetItemInfo = function()
         return { price = 100, stackCount = 5, numAvailable = -1, hasExtendedCost = false }

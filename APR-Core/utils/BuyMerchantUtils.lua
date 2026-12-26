@@ -169,6 +169,41 @@ function APR:UpdatePurchaseTracking(itemID, quantity)
     end
 end--[[APR_DIAG]]; APR.UpdatePurchaseTracking = APRTrace("APR-Core/utils/BuyMerchantUtils.lua:163:APR:UpdatePurchaseTracking#10", APR.UpdatePurchaseTracking)--[[/APR_DIAG]]
 
+local function ApplyMerchantBudget(index, item, quantity, budget)
+    if quantity == 0 then return 0, budget end
+    local price, bundleSize, available, extendedCost
+    if C_MerchantFrame and C_MerchantFrame.GetItemInfo then
+        local info = C_MerchantFrame.GetItemInfo(index)
+        if info then
+            price, bundleSize, available, extendedCost =
+                info.price, info.stackCount, info.numAvailable, info.hasExtendedCost
+        end
+    elseif GetMerchantItemInfo then
+        local _, _, p, size, stock, _, _, extended = GetMerchantItemInfo(index)
+        price, bundleSize, available, extendedCost = p, size, stock, extended
+    end
+    local priced = type(price) == "number" and price >= 0 and type(bundleSize) == "number" and bundleSize > 0
+    -- If a required price is missing, keep the original request policy but
+    -- leave no known balance for later discretionary purchases.
+    if not priced or type(budget) ~= "number" then
+        if item.optional then return 0, budget end
+        if item.reserveCopper then return 0, nil end
+        return quantity, nil
+    end
+    if item.optional or item.reserveCopper then
+        -- Never spend another currency or dip into a trainer/quest reserve.
+        if extendedCost then return 0, budget end
+        if price > 0 then
+            local spendable = math.max(0, budget - (item.reserveCopper or 0))
+            quantity = math.min(quantity, math.floor(spendable * bundleSize / price))
+        end
+        if type(available) == "number" and available >= 0 then
+            quantity = math.min(quantity, available)
+        end
+    end
+    return quantity, budget - math.ceil(quantity * price / bundleSize)
+end--[[APR_DIAG]]; ApplyMerchantBudget = APRTrace("APR-Core/utils/BuyMerchantUtils.lua:172:ApplyMerchantBudget#11", ApplyMerchantBudget)--[[/APR_DIAG]]
+
 function APR:BuyItemFromMerchant(BuyMerchant)
     if
         not BuyMerchant
@@ -189,59 +224,35 @@ function APR:BuyItemFromMerchant(BuyMerchant)
     -- their existing policy, even in a mixed list.
     local autoBuySupplies = self.settings and self.settings.profile and self.settings.profile.autoBuySupplies == true
     local gameVersion = self.ClassName == "MAGE" and self:GetGameVersion()
-    local found, budget = {}, GetMoney and GetMoney()
+    local found, required, reserved, optional = {}, {}, {}, {}
     for i = 1, GetMerchantNumItems() do
         local id = GetMerchantItemID(i)
         for _, item in ipairs(BuyMerchant) do
             if tonumber(id) == item.itemID and (not item.isSupply or autoBuySupplies)
                 and not (gameVersion and CanConjureSupply(self, GetMageSupplyType(item), gameVersion)) then
                 found[item.itemID] = true
-                local tracked = currentPurchaseTracking[item.itemID]
-                local carried = self:GetCollectionItemCount(item.itemID, false)
-                local delivered = math.max(tracked.purchased, carried - tracked.initialCarried)
-                local quantity = math.max(0, tracked.required - delivered)
-                if item.targetStock then quantity = math.min(quantity, self:GetMerchantPurchaseQuantity(item)) end
-                if item.optional or item.reserveCopper then
-                    local price, bundleSize, available, extendedCost
-                    if C_MerchantFrame and C_MerchantFrame.GetItemInfo then
-                        local info = C_MerchantFrame.GetItemInfo(i)
-                        if info then
-                            price, bundleSize, available, extendedCost =
-                                info.price, info.stackCount, info.numAvailable, info.hasExtendedCost
-                        end
-                    elseif GetMerchantItemInfo then
-                        local _, _, p, size, stock, _, _, extended = GetMerchantItemInfo(i)
-                        price, bundleSize, available, extendedCost = p, size, stock, extended
-                    end
-                    -- Optional advice must never force a currency purchase or
-                    -- spend the money reserved for a later trainer/quest.
-                    if
-                        type(price) == "number"
-                        and type(bundleSize) == "number"
-                        and bundleSize > 0
-                        and type(budget) == "number"
-                        and not extendedCost
-                    then
-                        if price > 0 then
-                            quantity = math.min(
-                                quantity,
-                                math.floor(math.max(0, budget - (item.reserveCopper or 0)) / (price / bundleSize))
-                            )
-                        end
-                        if type(available) == "number" and available >= 0 then
-                            quantity = math.min(quantity, available)
-                        end
-                        budget = budget - quantity * price / bundleSize
-                    else
-                        quantity = 0
-                    end
-                    if item.optional then tracked.required = delivered + quantity end
-                end
-                if quantity > 0 then
-                    purchaseRequested = true
-                    BuyMerchantItem(i, quantity)
-                    APR:Debug("Purchase requested: itemID=" .. item.itemID .. ", quantity=" .. quantity)
-                end
+                local group = item.optional and optional or item.reserveCopper and reserved or required
+                group[#group + 1] = { item = item, index = i }
+            end
+        end
+    end
+    -- GetMoney may still reflect the opening balance until the server replies.
+    -- Charge required requests before extras regardless of merchant order.
+    local budget = GetMoney and GetMoney()
+    for _, group in ipairs({ required, reserved, optional }) do
+        for _, offer in ipairs(group) do
+            local item = offer.item
+            local tracked = currentPurchaseTracking[item.itemID]
+            local carried = self:GetCollectionItemCount(item.itemID, false)
+            local delivered = math.max(tracked.purchased, carried - tracked.initialCarried)
+            local quantity = math.max(0, tracked.required - delivered)
+            if item.targetStock then quantity = math.min(quantity, self:GetMerchantPurchaseQuantity(item)) end
+            quantity, budget = ApplyMerchantBudget(offer.index, item, quantity, budget)
+            if item.optional then tracked.required = delivered + quantity end
+            if quantity > 0 then
+                purchaseRequested = true
+                BuyMerchantItem(offer.index, quantity)
+                APR:Debug("Purchase requested: itemID=" .. item.itemID .. ", quantity=" .. quantity)
             end
         end
     end
