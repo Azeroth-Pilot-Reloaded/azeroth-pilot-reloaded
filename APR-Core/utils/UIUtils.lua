@@ -1032,8 +1032,11 @@ function APR:IsUIFileAssetKnown(asset)
     end
 
     local ok, isKnown = --[[APR_DIAG]]APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](C_UIFileAsset.IsKnownFile, asset)
-    knownUIAssetCache[asset] = ok and isKnown == true
-    return knownUIAssetCache[asset], true
+    if not ok or type(isKnown) ~= "boolean" then
+        return false, true
+    end
+    knownUIAssetCache[asset] = isKnown
+    return isKnown, true
 end--[[APR_DIAG]]; APR.IsUIFileAssetKnown = APRTrace("APR-Core/utils/UIUtils.lua:1021:APR:IsUIFileAssetKnown#60", APR.IsUIFileAssetKnown)--[[/APR_DIAG]]
 
 --- Validate a UI file and optionally fall back to another one.
