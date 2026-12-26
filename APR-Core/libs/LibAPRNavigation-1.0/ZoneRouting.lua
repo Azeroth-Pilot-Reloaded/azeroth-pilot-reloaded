@@ -1,7 +1,7 @@
 -- Preferred authored zone entrances bypass whole-world transport searches.
 -- The host opts in; the generic shortest-time engine keeps its existing API.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("zone_routing", 6) then return end
+if not Lib:BeginModule("zone_routing", 7) then return end
 local Instance = Lib.Instance
 local Job = {}
 Job.__index = Job
@@ -91,8 +91,65 @@ function Job:AdvanceLookup()
             selected[key] = value
         end
         selected.connectionID = id
+        self.bidirectional = definition.bidirectional
         self.active, self.phase = data:CreateEdgeBuild(selected), "entrance"
         return "planning"
+    end
+end
+
+local function SameEndpoint(data, from, to)
+    -- Exact mandatory endpoints need no automatic walk. Shared observers
+    -- and ordinary points are distinct even at identical coordinates.
+    return from.instanceID == to.instanceID and from.uiMapID == to.uiMapID
+        and from.x == to.x and from.y == to.y and from.z == to.z
+        and (not not from.phaseAgnostic) == (not not to.phaseAgnostic)
+        and (not not from.noAutoconnect) == (not not to.noAutoconnect)
+        and from.floor == to.floor and from.accessKey == to.accessKey
+        and data:GetPositionRegion(from) == data:GetPositionRegion(to)
+        and not data:RequiresJourneyCrossing(from, to)
+end
+
+function Instance:CanJoinZoneRoute(from, to)
+    local walkable, pending = self:CanWalkJourney(from, to)
+    if walkable or pending then return walkable end
+    return SameEndpoint(self, from, to)
+end
+
+local function FindEntrance(data, edges, start, goal)
+    for _, edge in ipairs(edges or {}) do
+        if data:CanJoinZoneRoute(start, edge.from) and data:CanJoinZoneRoute(edge.to, goal) then return edge end
+    end
+end
+
+local function TowardGoal(data, edge, goal, listedMap)
+    -- Walking may itself require the missing unlock. Match exact terminals
+    -- and the requested (or inherited) map before the broader walking region.
+    local from, to = edge.from, edge.to
+    if SameEndpoint(data, to, goal) then return true end
+    if SameEndpoint(data, from, goal) then return false end
+    if from.uiMapID ~= to.uiMapID then
+        if from.uiMapID == goal.uiMapID or to.uiMapID == goal.uiMapID then return to.uiMapID == goal.uiMapID end
+        if from.uiMapID == listedMap or to.uiMapID == listedMap then return to.uiMapID == listedMap end
+    end
+    return not to.noAutoconnect and not goal.noAutoconnect
+        and data:IsSameAccessRegion(to, goal) and not data:RequiresJourneyCrossing(to, goal)
+end
+
+function Job:FindBlocker(blockers, build)
+    for _, edge in ipairs(blockers or {}) do
+        if not self.bidirectional or TowardGoal(self.owner, edge, self.context.goal, self.mapID) then
+            -- Preparation can be pending before the catalogue reaches its
+            -- per-direction check. A known map mismatch still rules out this
+            -- departure, even if a different map is waiting for quest data.
+            if edge.pendingData and edge.blockedRequirements then
+                local departure = Lib.Copy(build.character)
+                departure.mapID = edge.from.uiMapID
+                if build.snapshot:CheckRequirements(edge.blockedRequirements, departure) == false then
+                    edge.pendingData = nil
+                end
+            end
+            return edge
+        end
     end
 end
 
@@ -125,28 +182,32 @@ function Job:Step(maxOperations, milliseconds)
         self.status = status
         return status
     end
+    local build = self.active
     self.active = nil
-    local blockers = metadata and metadata.blockedEdges
-    if blockers and #blockers > 0 then
-        self.status, self.metadata = "no_path", { blockers = blockers, waitingData = metadata.waitingData }
-    elseif metadata and metadata.waitingData then
-        self.status, self.metadata = "no_path", { waitingData = true }
-    else
-        local edge = edges and edges[1]
-        if not edge or (edge.copper or 0) > (context.budget or 0) then
-            self.status = "fallback"
-        elseif not data:CanWalkJourney(start, edge.from) or not data:CanWalkJourney(edge.to, goal) then
-            self.active, self.phase = data:CreateZoneGraphRoute(context, Walk), "graph"
+    -- Both directions share a build. A refusal or pending flag for the
+    -- opposite direction has no bearing on the requested crossing.
+    local edge = FindEntrance(data, edges, start, goal)
+    if not edge then
+        local blockers = metadata and metadata.blockedEdges
+        local blocked = self:FindBlocker(blockers, build)
+        if blocked then
+            self.status, self.metadata = "no_path", { blockers = { blocked }, waitingData = blocked.pendingData == true }
+        elseif metadata and metadata.waitingData and not blockers and not (edges and edges[1]) then
+            self.status, self.metadata = "no_path", { waitingData = true }
         else
-            local approach, arrival = Walk(context, start, edge.from), Walk(context, edge.to, goal)
-            self.result = {
-                segments = { approach, edge, arrival },
-                totalSeconds = approach.seconds + edge.seconds + arrival.seconds,
-                totalCopper = edge.copper or 0,
-                resourcesUsed = {},
-            }
-            self.status = "ready"
+            self.active, self.phase = data:CreateZoneGraphRoute(context, Walk), "graph"
         end
+    elseif (edge.copper or 0) > (context.budget or 0) then
+        self.status = "fallback"
+    else
+        local approach, arrival = Walk(context, start, edge.from), Walk(context, edge.to, goal)
+        self.result = {
+            segments = { approach, edge, arrival },
+            totalSeconds = approach.seconds + edge.seconds + arrival.seconds,
+            totalCopper = edge.copper or 0,
+            resourcesUsed = {},
+        }
+        self.status = "ready"
     end
     return self.status, self.result, self.metadata
 end

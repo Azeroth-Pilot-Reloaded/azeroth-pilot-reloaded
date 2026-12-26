@@ -2,7 +2,7 @@
 -- region, not every coordinate in that region. Character flags are never cached
 -- in this shared geometry index; each request owns a fresh condition snapshot.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("zone_graph", 7) then return end
+if not Lib:BeginModule("zone_graph", 8) then return end
 local Instance = Lib.Instance
 
 local function Encode(value)
@@ -72,6 +72,15 @@ local function IndexDefinition(graph, data, definition, context)
     AddDirection(graph, definition, from, to, source, target)
     if definition.bidirectional then AddDirection(graph, definition, to, from, target, source, true) end
     return true
+end
+
+local function InOriginRange(data, link, origin)
+    local radius, from = link.definition.originRadius, link.from
+    if not radius then return true end
+    -- As in the catalogue, a simulated start cannot establish proximity.
+    return origin and type(origin.x) == "number" and type(origin.y) == "number"
+        and (origin.x - from.x) ^ 2 + (origin.y - from.y) ^ 2 <= radius ^ 2
+        and data:IsSameAccessRegion(origin, from)
 end
 
 function Instance:CreateZoneGraphRoute(context, makeWalk)
@@ -149,19 +158,24 @@ function Instance:CreateZoneGraphRoute(context, makeWalk)
         if not start or not goal or start == goal then return "fallback" end
         local snapshot, character = self:CreatePlanningSnapshot(context)
         local conditions = {}
-        local function condition(link)
+        local function condition(link, source)
             local cached = conditions[link]
             if cached then return cached end
-            character.mapID = link.from.uiMapID
-            local requirements = snapshot:GetTravelRequirements(link.definition.requirements, link.from, link.to)
-            cached = {
-                requirements = requirements,
-                possible = not Lib.RequirementsApplicable
-                    or Lib.RequirementsApplicable(snapshot, requirements, character),
-            }
-            if cached.possible then cached.allowed = snapshot:CheckPlanningRequirements(requirements, character) end
+            cached = { possible = InOriginRange(self, link, context.playerPosition) }
             conditions[link] = cached
             job.checkedLinks = job.checkedLinks + 1
+            if not cached.possible then return cached end
+            -- Fixed departures have exactly one map. Planning predicates for
+            -- personal actions would also try unrelated departure maps.
+            character.mapID = link.from.uiMapID
+            local requirements = snapshot:GetTravelRequirements(link.definition.requirements, link.from, link.to)
+            cached.requirements = requirements
+            cached.possible = not Lib.RequirementsApplicable or Lib.RequirementsApplicable(snapshot, requirements, character)
+            if cached.possible then cached.allowed = snapshot:CheckRequirements(requirements, character) end
+            if cached.allowed then
+                cached.possible = (source ~= start or snapshot:CanJoinZoneRoute(context.start, link.from))
+                    and (link.target ~= goal or snapshot:CanJoinZoneRoute(link.to, context.goal))
+            end
             return cached
         end
         local function search(relaxed)
@@ -170,7 +184,7 @@ function Instance:CreateZoneGraphRoute(context, makeWalk)
             -- times instead of picking whichever record happened to load first.
             local directWinner, directSeconds
             for _, link in ipairs((graph.direct[start] or {})[goal] or {}) do
-                local state = condition(link)
+                local state = condition(link, start)
                 local definition, fare = link.definition, link.definition.copper or 0
                 if state.possible and (state.allowed == true or relaxed) and fare <= (context.budget or 0) then
                     local crossing = definition.seconds
@@ -199,7 +213,7 @@ function Instance:CreateZoneGraphRoute(context, makeWalk)
                 cursor = cursor + 1
                 if label.key == goal then return label end
                 for _, link in ipairs(graph.outgoing[label.key] or {}) do
-                    local state = condition(link)
+                    local state = condition(link, label.key)
                     local copper = label.copper + (link.definition.copper or 0)
                     -- BFS visits labels in nondecreasing transfer count. Keep
                     -- a later arrival only if it saves money for another leg.
@@ -234,7 +248,7 @@ function Instance:CreateZoneGraphRoute(context, makeWalk)
             local metadata = { blockers = {}, waitingData = false }
             for index = #path, 1, -1 do
                 local link = path[index]
-                local state = condition(link)
+                local state = conditions[link]
                 if state.allowed ~= true then
                     metadata.blockers[#metadata.blockers + 1] = {
                         id = self.profile .. ":" .. link.definition.id .. link.suffix,
@@ -242,6 +256,7 @@ function Instance:CreateZoneGraphRoute(context, makeWalk)
                         to = link.to,
                         kind = link.definition.kind,
                         blockedRequirements = state.requirements,
+                        pendingData = state.allowed == nil or nil,
                         instruction = self:GetInstruction(link.definition.kind, nil, link.to),
                     }
                     if state.allowed == nil then metadata.waitingData = true end
@@ -256,10 +271,10 @@ function Instance:CreateZoneGraphRoute(context, makeWalk)
             local link = path[index]
             local selected = setmetatable({ connectionID = link.definition.id }, { __index = context })
             job.active = self:CreateEdgeBuild(selected)
-            local status, edges, metadata
+            local status, edges
             repeat
                 local remaining = job.deadline and math.max(0, job.deadline - job.clock()) or 1
-                status, edges, metadata = job.active:Step(1, remaining)
+                status, edges = job.active:Step(1, remaining)
                 checkpoint()
             until status ~= "planning"
             job.active = nil
@@ -272,28 +287,9 @@ function Instance:CreateZoneGraphRoute(context, makeWalk)
                     break
                 end
             end
-            if not chosen then
-                local blocked = {}
-                for _, edge in ipairs(metadata and metadata.blockedEdges or {}) do
-                    if edge.id == id then
-                        blocked[1] = edge
-                        break
-                    end
-                end
-                return "no_path", nil, { blockers = blocked, waitingData = metadata and metadata.waitingData }
-            end
-            if
-                not self:CanWalkJourney(position, chosen.from)
-                and (
-                    position.instanceID ~= chosen.from.instanceID
-                    or position.x ~= chosen.from.x
-                    or position.y ~= chosen.from.y
-                    or position.z ~= chosen.from.z
-                    or position.uiMapID ~= chosen.from.uiMapID
-                )
-            then
-                return "fallback"
-            end
+            -- A late catalogue rejection invalidates this choice only. Let
+            -- the full planner compare alternatives with fresh observations.
+            if not chosen or not self:CanJoinZoneRoute(position, chosen.from) then return "fallback" end
             local walk = makeWalk(context, position, chosen.from)
             result.segments[#result.segments + 1] = walk
             result.segments[#result.segments + 1] = chosen
@@ -302,18 +298,7 @@ function Instance:CreateZoneGraphRoute(context, makeWalk)
             position = chosen.to
             checkpoint()
         end
-        if
-            not self:CanWalkJourney(position, context.goal)
-            and (
-                position.instanceID ~= context.goal.instanceID
-                or position.x ~= context.goal.x
-                or position.y ~= context.goal.y
-                or position.z ~= context.goal.z
-                or position.uiMapID ~= context.goal.uiMapID
-            )
-        then
-            return "fallback"
-        end
+        if not self:CanJoinZoneRoute(position, context.goal) then return "fallback" end
         local walk = makeWalk(context, position, context.goal)
         result.segments[#result.segments + 1] = walk
         result.totalSeconds = result.totalSeconds + walk.seconds
