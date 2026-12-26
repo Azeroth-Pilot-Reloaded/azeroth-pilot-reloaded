@@ -233,7 +233,11 @@ function Sharing:Apply(request, join, allowPartial)
                 end
             end
             if #path == 0 then error("empty import") end
-            if join and not APR:SetRouteProgress(joinKey, joinIndex, "shared_path") then error("progress refused") end
+            if join then
+                -- SetRouteProgress also returns false when the saved index already matches.
+                APR:SetRouteProgress(joinKey, joinIndex, "shared_path")
+                if request.playerData[joinKey] ~= joinIndex then error("progress refused") end
+            end
             request.playerData.RouteChoices, APRCustomPath[APR.PlayerID] = choices, path
             APR:ActivateRoute(join and joinKey or choices[path[1]], "shared_path")
         end

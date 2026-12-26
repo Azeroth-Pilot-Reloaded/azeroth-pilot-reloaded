@@ -173,6 +173,42 @@ choose({ value = "join" })
 assert(APRData.player.alpha == 3, "A sender step filtered for this character projects onto the following step")
 assert(APRData.player.beta == 2 and updates == 2)
 
+-- A real refusal must restore the selection, but an already matching cursor
+-- still needs the sender's path and active variant.
+do
+    local original = APR.SetRouteProgress
+    local prior, choices = { "Second" }, APRData.player.RouteChoices
+    APRCustomPath.player, APR.ActiveRoute = prior, "beta"
+    local incoming = P.Copy(packet)
+    incoming.position.id = "main:1"
+    local attemptedKey, attemptedIndex
+    function APR:SetRouteProgress(key, index)
+        attemptedKey, attemptedIndex = key, index
+        return false
+    end
+    request = deliver(incoming)
+    choose({ value = "join" })
+    assert(attemptedKey == "alpha" and attemptedIndex == 1)
+    assert(APRCustomPath.player == prior and APRData.player.RouteChoices == choices)
+    assert(updates == 2 and APR.ActiveRoute == "beta" and APRData.player.alpha == 3)
+    assert(not S.incoming[request.id] and sent[#sent].message == "X|" .. request.id)
+    APR.SetRouteProgress = original
+
+    APRData.player.alpha = 1
+    request = deliver(incoming)
+    prior[2] = "First"
+    assert(not S:Apply(request, true, true), "Even a matching cursor requires the original path context")
+    assert(updates == 2 and APR.ActiveRoute == "beta" and APRCustomPath.player == prior and prior[2] == "First")
+    S:Decline(request)
+
+    request = deliver(incoming)
+    choose({ value = "join" })
+    assert(updates == 3 and APR.ActiveRoute == "alpha", "Matching progress still activates the shared route")
+    assert(APRCustomPath.player[1] == "First" and APRCustomPath.player[2] == "Second")
+    assert(APRData.player.RouteChoices.First == "alpha" and APRData.player.alpha == 1 and APRData.player.beta == 2)
+    assert(not S.incoming[request.id] and sent[#sent].message == "A|" .. request.id)
+end
+
 -- Invalid/stale acceptance cannot replace a path edited while the dialog is open.
 request = deliver(packet)
 APRCustomPath.player = { "Second" }
