@@ -208,7 +208,6 @@ local function PrepareHost(s, common)
     local oldFlags = APR.routeSyncFlags
     local oldPath, data = APRCustomPath[s.player], APRData[s.player]
     local oldChoices = data.RouteChoices
-    local oldBuilder = APR.routeconfig._isBuildingSpeedrunPrefab
     APR.routeSyncFlags, s.building = common, true
     APRCustomPath[s.player], data.RouteChoices = P.Copy(oldPath), P.Copy(oldChoices or {})
     local ok, keys = --[[APR_DIAG]]APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](--[[APR_DIAG]]APRTrace("APR-Core/features/group/RouteSync.lua:206:callback#24", --[[/APR_DIAG]]function()
@@ -217,7 +216,6 @@ local function PrepareHost(s, common)
     end--[[APR_DIAG]])--[[/APR_DIAG]])
     APR.routeSyncFlags, s.building, s.build = oldFlags, nil, nil
     APRCustomPath[s.player], data.RouteChoices = oldPath, oldChoices
-    APR.routeconfig._isBuildingSpeedrunPrefab = oldBuilder
     if ok then return keys end
 end--[[APR_DIAG]]; PrepareHost = APRTrace("APR-Core/features/group/RouteSync.lua:199:PrepareHost#23", PrepareHost)--[[/APR_DIAG]]
 

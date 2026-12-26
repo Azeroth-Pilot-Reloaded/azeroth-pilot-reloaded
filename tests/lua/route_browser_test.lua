@@ -70,17 +70,20 @@ assert(#browser.legend.items == 3)
 local preset
 function APR.routeconfig:GetSpeedRunPrefab()
     preset = "speedrun"
-    assert(#APRCustomPath.test == 0)
+    assert(#APRCustomPath.test == 1 and APRCustomPath.test[1] == "Existing path",
+        "The builder must be able to refuse without losing the previous selection")
+    return false
 end
 function APR.routeconfig:OpenLevelingPopup() preset = "leveling" end
 function APR.routeconfig:OpenAllQuestsPopup() preset = "all" end
 APRCustomPath.test = { "Existing path" }
 browser.prefabs[1].scripts.OnClick()
-assert(preset == "speedrun")
+assert(preset == "speedrun" and APRCustomPath.test[1] == "Existing path" and notifications == 0)
 browser.prefabs[2].scripts.OnClick()
 assert(preset == "leveling")
 browser.prefabs[3].scripts.OnClick()
 assert(preset == "all")
+APRCustomPath.test = {}
 browser.list.active[1].scripts.OnClick(browser.list.active[1], "LeftButton")
 assert(#APRCustomPath.test == 0 and notifications == 0, "Selection alone must never activate a route")
 APRData.test.first = 4

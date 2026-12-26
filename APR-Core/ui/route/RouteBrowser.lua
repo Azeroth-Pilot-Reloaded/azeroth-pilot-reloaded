@@ -212,7 +212,6 @@ function Browser:Create(parent)
             tooltip = "SPEEDRUN_TOOLTIPS",
             --[[APR_DIAG]]
             action = APRTrace("APR-Core/ui/route/RouteBrowser.lua:130:callback#10", --[[/APR_DIAG]] function()
-                if not APR.routeSyncFlags and APR:GetGameVersion() ~= APR.GAME_VERSIONS.Forever then APRCustomPath[APR.PlayerID] = {} end
                 APR.routeconfig:GetSpeedRunPrefab()
             end--[[APR_DIAG]]) --[[/APR_DIAG]],
         },

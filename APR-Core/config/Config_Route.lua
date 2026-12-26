@@ -113,7 +113,7 @@ APR.routeconfig.InitRouteConfig =
     APRTrace("APR-Core/config/Config_Route.lua:37:APR.routeconfig:InitRouteConfig#3", APR.routeconfig.InitRouteConfig) --[[/APR_DIAG]]
 
 function APR.routeconfig:SendCustomPathUpdate(suppressUpdate, preserveActiveRoute)
-    if suppressUpdate or self._isBuildingSpeedrunPrefab then
+    if suppressUpdate then
         return
     end
     if APR.RouteSync and APR.RouteSync:PathEdited() then return end
@@ -245,14 +245,11 @@ local function AcceptLevelReset(config, request)
         return config:BuildLevelingPrefab(APR.EXPANSIONS.TheWarWithin)
     end
 
-    -- Retail speedrun only appends. Stage that builder so a refused/empty
-    -- build or error cannot delete the selection or expose a partial path.
+    -- Keep the replacement private until the level-up prompt is revalidated.
     local staged, build = {}, {}
-    local speedrunBuilding = config._isBuildingSpeedrunPrefab
     config.levelResetBuild = build
     APRCustomPath[request.player] = staged
     local ok, result = APRPCall(config.GetSpeedRunPrefab, config)
-    config._isBuildingSpeedrunPrefab = speedrunBuilding
     config.levelResetBuild = nil
     -- An unexpected replacement belongs to another selection; never overwrite
     -- it during rollback or treat it as a result of this append-only builder.
@@ -263,6 +260,7 @@ local function AcceptLevelReset(config, request)
         and not config.levelResetRequest
         and IsLevelResetContextCurrent(request)
     if ok and result ~= false and next(staged) and current then
+        if build.choices then APRData[request.player].RouteChoices = build.choices end
         request.paths[request.player] = staged
         config:SendMessage("APR_Custom_Path_Update")
     elseif

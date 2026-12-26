@@ -1178,8 +1178,9 @@ isLabelQueued = APRTrace("APR-Core/features/questing/RouteManager.lua:914:isLabe
 --- Add a route to custom path and automatically prepend unmet required routes.
 --- Required routes are read from routeData.requiredRoute.
 ---@param routeKey string
+---@param plan table|nil Private preset path and choices, including automatically inserted prerequisites.
 ---@return boolean addedAny
-function APR:AddRouteToCustomPathByKey(routeKey)
+function APR:AddRouteToCustomPathByKey(routeKey, plan)
     if self.RouteSync and not self.RouteSync:CanEdit() then return false end
     if not routeKey or not self.PlayerID then
         return false
@@ -1195,8 +1196,8 @@ function APR:AddRouteToCustomPathByKey(routeKey)
         if target and self:HasPendingStartupQuestConditions(target.conditions) then return false end
     end
 
-    APRCustomPath[self.PlayerID] = APRCustomPath[self.PlayerID] or {}
-    local customPath = APRCustomPath[self.PlayerID]
+    local customPath = plan and plan.path or APRCustomPath[self.PlayerID] or {}
+    if not plan then APRCustomPath[self.PlayerID] = customPath end
     -- Delay allocating an index until lookups have done enough actual work.
     -- Promotion never scans ahead: early hits must not visit an unrelated tail.
     local queueLookup
@@ -1255,10 +1256,11 @@ function APR:AddRouteToCustomPathByKey(routeKey)
             if deferPathWrites then
                 stagedPath, stagedLabels = stagedPath or {}, stagedLabels or {}
                 table.insert(stagedPath, label)
-                if label ~= nil then stagedLabels[label] = true end
+                if label ~= nil then stagedLabels[label] = targetRouteKey end
             else
                 local insertIndex = queuedLabels and (#customPath + 1)
                 table.insert(customPath, label)
+                if plan then plan.choices[label] = targetRouteKey end
                 if queuedLabels and label ~= nil then queuedLabels[label] = insertIndex end
             end
             addedAny = true
@@ -1281,13 +1283,14 @@ function APR:AddRouteToCustomPathByKey(routeKey)
             if not alreadyQueued then
                 local insertIndex = queuedLabels and (#customPath + 1)
                 table.insert(customPath, label)
+                if plan then plan.choices[label] = stagedLabels[label] end
                 if queuedLabels then queuedLabels[label] = insertIndex end
             end
         end
     end
     -- Paths keep their existing labels. Remember an explicit Forever choice so
     -- two newly selectable variants sharing a label still resume the chosen key.
-    local selected = addedAny and self:GetRouteData(routeKey)
+    local selected = not plan and addedAny and self:GetRouteData(routeKey)
     local playerData = APRData and APRData[self.PlayerID]
     if selected and IsForeverRoute(selected) and type(playerData) == "table" then
         if type(playerData.RouteChoices) ~= "table" then playerData.RouteChoices = {} end

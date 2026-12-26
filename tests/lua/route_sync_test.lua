@@ -542,6 +542,23 @@ presets:run()
 assert(not next(leader.APRCustomPath.player) and not next(member.APRCustomPath.player))
 assert(leader.data.personal == 2 and member.data.personal == 1)
 
+-- A refused Retail preset must not synchronize an empty replacement.
+presets:run(11) -- Let the previous invitation expire.
+member.achievements[17] = nil
+leader:path("Final")
+member:path("Original")
+assert(member.APR.ActiveRoute == "personal")
+leader.sync:Open()
+presets:run()
+member:choose("accept")
+presets:run()
+assert(leader.APR.ActiveRoute == "last" and member.APR.ActiveRoute == "last")
+leader.APR.RouteQuestStepList.fast.prefab, leader.APR.RouteQuestStepList.walk.prefab = nil, nil
+leader.APR.routeconfig:GetSpeedRunPrefab()
+presets:run(1)
+assert(leader.APRCustomPath.player[1] == "Final" and leader.APR.ActiveRoute == "last")
+assert(member.APRCustomPath.player[1] == "Original" and member.APR.ActiveRoute == "personal")
+
 -- Two consecutive actions in the same optional branch share a main-step
 -- anchor. The later action must still wait for the earlier one.
 local optional = party("Ahead", "Behind")

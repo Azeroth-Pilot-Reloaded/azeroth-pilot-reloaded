@@ -19,9 +19,6 @@ function Sync:Preset(method, ...)
     if self:CanEdit() then
         local params, n = { ... }, select("#", ...)
         self:Select(--[[APR_DIAG]]APRTrace("APR-Core/features/group/RouteSyncProgress.lua:21:callback#3", --[[/APR_DIAG]]function()
-            if method == "GetSpeedRunPrefab" and APR:GetGameVersion() == APR.GAME_VERSIONS.Retail then
-                APRCustomPath[s.player] = {}
-            end
             return APR.routeconfig[method](APR.routeconfig, unpack(params, 1, n))
         end--[[APR_DIAG]])--[[/APR_DIAG]])
     end

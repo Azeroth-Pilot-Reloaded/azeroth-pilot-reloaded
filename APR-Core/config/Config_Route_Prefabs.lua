@@ -8,25 +8,25 @@ local APRPCall = APRInstrumentation and APRInstrumentation.PCall or pcall
 
 local L = LibStub("AceLocale-3.0"):GetLocale("APR")
 
-local function AddRouteToCustomPath(routeName, routeFileName, queueDungeonChapter)
-    if not routeName or not APR.PlayerID then
-        return
+local function CheckSavedRoute(routeFileName)
+    local playerData = APRData[APR.PlayerID]
+    if routeFileName and playerData and (
+        playerData[routeFileName] or playerData[routeFileName .. "-TotalSteps"] or playerData[routeFileName .. "-SkippedStep"]
+    ) then
+        APR:CheckRouteChanges(routeFileName)
+    end
+end--[[APR_DIAG]]; CheckSavedRoute = APRTrace("APR-Core/config/Config_Route_Prefabs.lua:11:CheckSavedRoute#1", CheckSavedRoute)--[[/APR_DIAG]]
+
+local function AddRouteToCustomPath(routeName, routeFileName, queueDungeonChapter, plan)
+    if not routeName or not APR.PlayerID then return end
+    if plan then
+        APR:AddRouteToCustomPathByKey(routeFileName, plan)
+        return plan.choices[routeName] == routeFileName
     end
 
     APRCustomPath[APR.PlayerID] = APRCustomPath[APR.PlayerID] or {}
-
     routeFileName = routeFileName or select(3, APR:GetRouteMapIDsAndName(routeName))
-    local playerData = APRData[APR.PlayerID]
-
-    if routeFileName and playerData then
-        if
-            playerData[routeFileName]
-            or playerData[routeFileName .. "-TotalSteps"]
-            or playerData[routeFileName .. "-SkippedStep"]
-        then
-            APR:CheckRouteChanges(routeFileName)
-        end
-    end
+    CheckSavedRoute(routeFileName)
 
     if routeFileName and queueDungeonChapter then
         -- Queue planned chapters; activation still checks starting-level limits
@@ -1041,7 +1041,7 @@ end--[[APR_DIAG]]
 GetOrderedPopupExpansions =
     APRTrace("APR-Core/config/Config_Route_Prefabs.lua:720:GetOrderedPopupExpansions#27", GetOrderedPopupExpansions)--[[/APR_DIAG]]
 
-local function BuildExpansionPrefabFromRoutes(routeConfig, expansionName, prefabType, suppressUpdate, scope)
+local function BuildExpansionPrefabFromRoutes(routeConfig, expansionName, prefabType, plan, scope)
     local routeCandidates = {}
     local parentMapID = APR:GetPlayerParentMapID()
     local startingPriority
@@ -1091,17 +1091,20 @@ local function BuildExpansionPrefabFromRoutes(routeConfig, expansionName, prefab
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
     )
 
+    local added = false
     for _, route in ipairs(routeCandidates) do
         if not APR:IsForeverStartingRoute(route.routeKey) or route.priority == startingPriority then
-            AddRouteToCustomPath(
+            added = AddRouteToCustomPath(
                 route.routeName,
                 route.routeKey,
-                prefabType == APR.PREFAB_TYPES.Dungeons or scope == "forever_mage_aoe"
-            )
+                prefabType == APR.PREFAB_TYPES.Dungeons or scope == "forever_mage_aoe",
+                plan
+            ) or added
         end
     end
 
-    routeConfig:SendCustomPathUpdate(suppressUpdate)
+    if plan then return added end
+    routeConfig:SendCustomPathUpdate(false)
     return true
 end--[[APR_DIAG]]
 BuildExpansionPrefabFromRoutes = APRTrace(
@@ -1143,7 +1146,9 @@ local function BuildPrefabPopupOptions(definition, catalogOnly)
                 for _, request in ipairs(expansionRequests) do
                     if not request.available and MatchesPrefabScope(routeKey, routeData, request.scope) then
                         local index, conditions = GetRoutePrefabEntry(routeData, request.prefabType)
-                        if index and IsPrefabRouteAvailable(routeKey, routeData, conditions, catalogOnly) then
+                        if index and IsPrefabRouteAvailable(routeKey, routeData, conditions, catalogOnly)
+                            and (catalogOnly or definition ~= PREFAB_POPUP_DEFINITIONS.all_quests
+                                or APR:CanStartRoute(routeKey)) then
                             request.available = true
                             remaining = remaining - 1
                         end
@@ -1200,8 +1205,73 @@ APR.routeconfig.GetPrefabOptions = APRTrace(
     APR.routeconfig.GetPrefabOptions
 )--[[/APR_DIAG]]
 
+-- The browser and the click handler use the same eligibility and dependency rules.
+-- Even a valid starter cannot substitute for a refused expansion selection.
+local function PlanRetailPreset(config, expansion)
+    if APR:GetGameVersion() ~= APR.GAME_VERSIONS.Retail or not APR.Level then return end
+    if not APR.PlayerID or not APRData or not APRData[APR.PlayerID] or not APRCustomPath then return end
+    local plan = { path = {}, choices = {} }
+    if expansion then
+        local definition = PREFAB_POPUP_DEFINITIONS.all_quests
+        local required = definition.requiredLevels[expansion]
+        if not IsExpansionInPopupDefinition(definition, expansion) or (required and APR.Level < required) then return end
+        config:GetStartingZonePrefab(true, nil, plan)
+        if not BuildExpansionPrefabFromRoutes(config, expansion, definition.prefabType, plan) then return end
+    else
+        config:GetStartingZonePrefab(true, nil, plan)
+        if APR.Faction ~= "Neutral" then
+            if APR.Level < (APR.MaxLevelChromie or 70) then
+                BuildExpansionPrefabFromRoutes(config, APR.EXPANSIONS.WarlordsOfDraenor, APR.PREFAB_TYPES.Leveling, plan)
+                BuildExpansionPrefabFromRoutes(config, APR.EXPANSIONS.Dragonflight, APR.PREFAB_TYPES.Leveling, plan)
+            end
+            if APR.Level < (APR.PreviousMaxLvl or 80) then
+                BuildExpansionPrefabFromRoutes(config, APR.EXPANSIONS.TheWarWithin, APR.PREFAB_TYPES.Leveling, plan)
+            end
+            BuildExpansionPrefabFromRoutes(config, APR.EXPANSIONS.Midnight, APR.PREFAB_TYPES.Speedrun, plan)
+        end
+    end
+    if #plan.path > 0 then return plan end
+end--[[APR_DIAG]]; PlanRetailPreset = APRTrace("APR-Core/config/Config_Route_Prefabs.lua:1160:PlanRetailPreset#35", PlanRetailPreset)--[[/APR_DIAG]]
+
+local function ReplaceRetailPreset(config, expansion)
+    local player, active = APR.PlayerID, APR.ActiveRoute
+    local path, data = APRCustomPath and APRCustomPath[player], APRData and APRData[player]
+    local plan = PlanRetailPreset(config, expansion)
+    if not plan or not data then return false end
+    local choices = {}
+    if type(data.RouteChoices) == "table" then
+        for label, key in pairs(data.RouteChoices) do choices[label] = key end
+    end
+    for _, label in ipairs(plan.path) do
+        local key = plan.choices[label]
+        if key then
+            CheckSavedRoute(key)
+            choices[label] = key
+        end
+    end
+    if APR.PlayerID ~= player or APR.ActiveRoute ~= active or APRData[player] ~= data or APRCustomPath[player] ~= path then
+        return false
+    end
+    if config.levelResetBuild then
+        -- The level-up confirmation owns its final context check and notification.
+        config.levelResetBuild.choices = choices
+        for _, label in ipairs(plan.path) do tinsert(path, label) end
+    else
+        data.RouteChoices, APRCustomPath[player] = choices, plan.path
+        config:SendCustomPathUpdate(false)
+    end
+    return true
+end--[[APR_DIAG]]; ReplaceRetailPreset = APRTrace("APR-Core/config/Config_Route_Prefabs.lua:1185:ReplaceRetailPreset#36", ReplaceRetailPreset)--[[/APR_DIAG]]
+
 function APR.routeconfig:HasPrefab(kind, catalogOnly)
-    if kind ~= "speedrun" then return #self:GetPrefabOptions(kind, catalogOnly) > 0 end
+    if kind ~= "speedrun" then
+        local options = self:GetPrefabOptions(kind, catalogOnly)
+        if catalogOnly or kind ~= "all_quests" then return #options > 0 end
+        for _, option in ipairs(options) do
+            if option.enabled then return true end
+        end
+        return false
+    end
     if APR:GetGameVersion() == APR.GAME_VERSIONS.Forever then
         if catalogOnly then
             return HasRouteForExpansionAndPrefab(
@@ -1213,6 +1283,7 @@ function APR.routeconfig:HasPrefab(kind, catalogOnly)
         end
         return PlanForeverSpeedrun() ~= nil
     end
+    if not catalogOnly then return PlanRetailPreset(self) ~= nil end
     for _, expansion in ipairs({
         APR.EXPANSIONS.WarlordsOfDraenor,
         APR.EXPANSIONS.Dragonflight,
@@ -1289,7 +1360,7 @@ end--[[APR_DIAG]]
 HasStartingZoneRouteForMap =
     APRTrace("APR-Core/config/Config_Route_Prefabs.lua:923:HasStartingZoneRouteForMap#37", HasStartingZoneRouteForMap)--[[/APR_DIAG]]
 
-local function BuildStartingZonePrefabFromRoutes(routeConfig, prefabType, parentMapID, suppressUpdate)
+local function BuildStartingZonePrefabFromRoutes(routeConfig, prefabType, parentMapID, suppressUpdate, plan)
     if not parentMapID then
         return false
     end
@@ -1341,7 +1412,7 @@ local function BuildStartingZonePrefabFromRoutes(routeConfig, prefabType, parent
     local addedIndices = {}
     for _, candidate in ipairs(routeCandidates) do
         if not addedRouteNames[candidate.routeName] and (not scope or not addedIndices[candidate.index]) then
-            AddRouteToCustomPath(candidate.routeName, candidate.routeKey)
+            AddRouteToCustomPath(candidate.routeName, candidate.routeKey, nil, plan)
             addedRouteNames[candidate.routeName] = true
             addedIndices[candidate.index] = true
             addedAny = true
@@ -1352,7 +1423,7 @@ local function BuildStartingZonePrefabFromRoutes(routeConfig, prefabType, parent
         return false
     end
 
-    routeConfig:SendCustomPathUpdate(suppressUpdate)
+    if not plan then routeConfig:SendCustomPathUpdate(suppressUpdate) end
     return true
 end--[[APR_DIAG]]
 BuildStartingZonePrefabFromRoutes = APRTrace(
@@ -1430,30 +1501,7 @@ function APR.routeconfig:GetSpeedRunPrefab(withDungeons)
         self:SendCustomPathUpdate(false)
         return true
     end
-    self._isBuildingSpeedrunPrefab = true
-
-    self:GetStartingZonePrefab()
-
-    -- Don't add other route if the player is neutral
-    if APR.Faction == "Neutral" then
-        self._isBuildingSpeedrunPrefab = nil
-        self:SendMessage("APR_Custom_Path_Update")
-        return
-    end
-
-    if APR.Level < APR.MaxLevelChromie then
-        BuildExpansionPrefabFromRoutes(self, APR.EXPANSIONS.WarlordsOfDraenor, APR.PREFAB_TYPES.Leveling, true)
-        BuildExpansionPrefabFromRoutes(self, APR.EXPANSIONS.Dragonflight, APR.PREFAB_TYPES.Leveling, true)
-    end
-
-    if APR.Level < APR.PreviousMaxLvl then
-        BuildExpansionPrefabFromRoutes(self, APR.EXPANSIONS.TheWarWithin, APR.PREFAB_TYPES.Leveling, true)
-    end
-
-    BuildExpansionPrefabFromRoutes(self, APR.EXPANSIONS.Midnight, APR.PREFAB_TYPES.Speedrun, true)
-
-    self._isBuildingSpeedrunPrefab = nil
-    self:SendMessage("APR_Custom_Path_Update")
+    return ReplaceRetailPreset(self)
 end--[[APR_DIAG]]
 APR.routeconfig.GetSpeedRunPrefab = APRTrace(
     "APR-Core/config/Config_Route_Prefabs.lua:1042:APR.routeconfig:GetSpeedRunPrefab#41",
@@ -1462,21 +1510,11 @@ APR.routeconfig.GetSpeedRunPrefab = APRTrace(
 
 function APR.routeconfig:BuildAllQuestsPrefab(expansion)
     if APR.RouteSync and APR.RouteSync:Preset("BuildAllQuestsPrefab", expansion) then return true end
-    local definition = PREFAB_POPUP_DEFINITIONS.all_quests
-    if not IsExpansionInPopupDefinition(definition, expansion) then
-        APR.questionDialog:CreateMessagePopup(definition.unavailableMessage, OKAY)
-        return
+    if not expansion or not ReplaceRetailPreset(self, expansion) then
+        APR.questionDialog:CreateMessagePopup(PREFAB_POPUP_DEFINITIONS.all_quests.unavailableMessage, OKAY)
+        return false
     end
-
-    APRCustomPath[APR.PlayerID] = {}
-    self:GetStartingZonePrefab(true)
-
-    if not BuildExpansionPrefabFromRoutes(self, expansion, definition.prefabType, true) then
-        APR.questionDialog:CreateMessagePopup(definition.unavailableMessage, OKAY)
-        return
-    end
-
-    self:SendCustomPathUpdate(false)
+    return true
 end--[[APR_DIAG]]
 APR.routeconfig.BuildAllQuestsPrefab = APRTrace(
     "APR-Core/config/Config_Route_Prefabs.lua:1087:APR.routeconfig:BuildAllQuestsPrefab#42",
@@ -1493,7 +1531,7 @@ function APR.routeconfig:BuildDungeonPrefab(scope)
     if scope == "forever_dungeons" then return self:GetSpeedRunPrefab(true) end
     if not HasRouteForExpansionAndPrefab(APR.EXPANSIONS.Forever, APR.PREFAB_TYPES.Dungeons, scope) then return false end
     APRCustomPath[APR.PlayerID] = {}
-    return BuildExpansionPrefabFromRoutes(self, APR.EXPANSIONS.Forever, APR.PREFAB_TYPES.Dungeons, false, scope)
+    return BuildExpansionPrefabFromRoutes(self, APR.EXPANSIONS.Forever, APR.PREFAB_TYPES.Dungeons, nil, scope)
 end--[[APR_DIAG]]
 APR.routeconfig.BuildDungeonPrefab = APRTrace(
     "APR-Core/config/Config_Route_Prefabs.lua:1105:APR.routeconfig:BuildDungeonPrefab#43",
@@ -1559,12 +1597,22 @@ APR.routeconfig.BuildLevelingPrefab = APRTrace(
 
 function APR.routeconfig:OpenAllQuestsPopup()
     local definition = PREFAB_POPUP_DEFINITIONS.all_quests
+    local player, active = APR.PlayerID, APR.ActiveRoute
+    local path, entries, variants = APRCustomPath[player], {}, {}
+    for i, label in ipairs(path or {}) do
+        entries[i], variants[i] = label, APR:GetSavedRouteChoice(label)
+    end
     return SelectPrefab(
         definition,
         BuildPrefabPopupOptions(definition), --[[APR_DIAG]]
         APRTrace(
             "APR-Core/config/Config_Route_Prefabs.lua:1155:callback#48", --[[/APR_DIAG]]
             function(option)
+                if APR.PlayerID ~= player or APR.ActiveRoute ~= active or APRCustomPath[player] ~= path
+                    or (path and #path ~= #entries) then return end
+                for i, label in ipairs(entries) do
+                    if path[i] ~= label or APR:GetSavedRouteChoice(label) ~= variants[i] then return end
+                end
                 self:BuildAllQuestsPrefab(option.expansion)
             end --[[APR_DIAG]]
         ) --[[/APR_DIAG]]
@@ -1593,14 +1641,14 @@ APR.routeconfig.OpenLevelingPopup = APRTrace(
     APR.routeconfig.OpenLevelingPopup
 )--[[/APR_DIAG]]
 
-function APR.routeconfig:GetStartingZonePrefab(suppressUpdate, prefabType)
-    if APR.RouteSync and APR.RouteSync:Preset("GetStartingZonePrefab", suppressUpdate, prefabType) then return true end
+function APR.routeconfig:GetStartingZonePrefab(suppressUpdate, prefabType, plan)
+    if not plan and APR.RouteSync and APR.RouteSync:Preset("GetStartingZonePrefab", suppressUpdate, prefabType) then return true end
     local parentMapID = APR:GetPlayerParentMapID()
     prefabType = prefabType or APR.PREFAB_TYPES.StartingZone
 
-    local isNewCharacterStartFlow = not (
-            C_QuestLog.IsQuestFlaggedCompleted(59926) or C_QuestLog.IsQuestFlaggedCompleted(56775)
-        ) and (APR.Level < APR.MinBoostLvl or APR.Level < 10)
+    local isNewCharacterStartFlow = APR.Level and (APR.Level < (APR.MinBoostLvl or 60) or APR.Level < 10)
+        and C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted
+        and not (C_QuestLog.IsQuestFlaggedCompleted(59926) or C_QuestLog.IsQuestFlaggedCompleted(56775))
 
     local shouldResolveStartingZone = HasStartingZoneRouteForMap(parentMapID, prefabType) or isNewCharacterStartFlow
 
@@ -1618,17 +1666,17 @@ function APR.routeconfig:GetStartingZonePrefab(suppressUpdate, prefabType)
         local routeKey = parentMapID and FindConditionBasedStartingRouteKey(parentMapID, true)
         local routeData = routeKey and APR:GetRouteData(routeKey)
         if routeData and routeData.label then
-            AddRouteToCustomPath(routeData.label, routeKey)
-            self:SendCustomPathUpdate(suppressUpdate)
+            AddRouteToCustomPath(routeData.label, routeKey, nil, plan)
+            if not plan then self:SendCustomPathUpdate(suppressUpdate) end
             return
         end
 
-        if BuildStartingZonePrefabFromRoutes(self, prefabType, parentMapID, suppressUpdate) then
+        if BuildStartingZonePrefabFromRoutes(self, prefabType, parentMapID, suppressUpdate, plan) then
             return
         end
     end
 
-    self:SendCustomPathUpdate(suppressUpdate)
+    if not plan then self:SendCustomPathUpdate(suppressUpdate) end
 end--[[APR_DIAG]]
 APR.routeconfig.GetStartingZonePrefab = APRTrace(
     "APR-Core/config/Config_Route_Prefabs.lua:1167:APR.routeconfig:GetStartingZonePrefab#51",
