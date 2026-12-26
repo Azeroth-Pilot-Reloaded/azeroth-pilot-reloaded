@@ -548,6 +548,17 @@ Drain()
 assert(detailsLogo.shown, "Route search is available for quests accepted by the player")
 detailsLogo:OnClick()
 assert(scannedQuest == 501, "The button reads the current detail quest")
+APR.RouteSync = { CanEdit = function() return false end }
+scannedQuest = nil
+detailsLogo:OnClick()
+assert(not scannedQuest, "An already visible button cannot start a guest search")
+journal:QueueRefresh()
+Drain()
+assert(not detailsLogo.shown, "Guests cannot select a route from the native journal")
+APR.RouteSync = nil
+journal:QueueRefresh()
+Drain()
+assert(detailsLogo.shown, "Leaving sync restores the shortcut even if the quest did not change")
 QuestMapFrame_ShowQuestDetails(502)
 Drain()
 profile.enableAddon = false

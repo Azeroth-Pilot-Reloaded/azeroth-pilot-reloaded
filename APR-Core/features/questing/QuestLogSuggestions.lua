@@ -68,6 +68,7 @@ end--[[APR_DIAG]]; Search.Cancel = APRTrace("APR-Core/features/questing/QuestLog
 
 local function Current(job)
     return Search.job == job and APR.PlayerID == job.player
+        and (not APR.RouteSync or APR.RouteSync:CanEdit())
         and APR:GetSettingsProfile() == job.profile and job.profile.enableAddon ~= false
         and APRCustomPath[APR.PlayerID] == job.path and APR.ActiveRoute == job.active
         and not APR.startupQuestStatePending and not APR.routeValidationPending and not APR.routeValidationFailed
@@ -163,6 +164,7 @@ end--[[APR_DIAG]]; Search.ShowResults = APRTrace("APR-Core/features/questing/Que
 
 function Search:Run(questID)
     self:Cancel()
+    if APR.RouteSync and not APR.RouteSync:CanEdit() then return end
     local profile = APR:GetSettingsProfile()
     if not profile or profile.enableAddon == false or APR.startupQuestStatePending
         or APR.routeValidationPending or APR.routeValidationFailed then return end
@@ -231,6 +233,7 @@ end--[[APR_DIAG]]; Search.Run = APRTrace("APR-Core/features/questing/QuestLogSug
 
 function Search:Open()
     self:Cancel()
+    if APR.RouteSync and not APR.RouteSync:CanEdit() then return end
     APR.questionDialog:CreateQuestionPopup("APR_QUEST_LOG_SEARCH", L["QUEST_LOG_ROUTES_SEARCH_WARNING"],
         --[[APR_DIAG]]APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:235:callback#21", --[[/APR_DIAG]]function() self:Run() end--[[APR_DIAG]])--[[/APR_DIAG]], nil, SEARCH, CANCEL)
 end--[[APR_DIAG]]; Search.Open = APRTrace("APR-Core/features/questing/QuestLogSuggestions.lua:232:Search:Open#20", Search.Open)--[[/APR_DIAG]]

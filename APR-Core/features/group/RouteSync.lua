@@ -93,11 +93,16 @@ function Sync:CheckRoster(departed)
     end
     local changed
     for name in pairs(s.members) do
-        local timedOut = not s.deadline and now - (s.seen[name] or now) > PEER_TIMEOUT
-        if name ~= s.me and (name == departed or not roster[name] or timedOut) then
-            if name == s.host then self:Stop("GROUP_ROUTE_SYNC_ENDED"); return end
-            s.members[name], s.positions[name], s.seen[name], changed = nil, nil, nil, true
-            if s.early then s.early[name] = nil end
+        if name ~= s.me then
+            if name == departed or not roster[name] then
+                if name == s.host then self:Stop("GROUP_ROUTE_SYNC_ENDED"); return end
+                s.members[name], s.positions[name], s.seen[name], changed = nil, nil, nil, true
+                if s.early then s.early[name] = nil end
+            elseif not s.deadline and now - (s.seen[name] or now) > PEER_TIMEOUT then
+                -- Only this client may be missing updates. Announce our departure
+                -- so the remaining members agree on whom to wait for.
+                return self:Stop("GROUP_ROUTE_SYNC_ENDED")
+            end
         end
     end
     if changed then self:RefreshButton() end

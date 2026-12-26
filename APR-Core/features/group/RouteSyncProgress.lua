@@ -33,7 +33,12 @@ function Sync:PathEdited()
     if not s or not s.active or s.publishing then return false end
     if s.building then return true end
     local path = APRCustomPath[s.player]
-    if P.Equal(path, s.remaining) then return false end
+    if P.Equal(path, s.remaining) then
+        -- A journal selection moves the chosen variant to the front, even
+        -- when its label is identical to the one already there.
+        local selected = path[1] and APR:GetSavedRouteChoice(path[1])
+        if not selected or selected == s.keys[s.slot] then return false end
+    end
     APRCustomPath[s.player] = P.Copy(s.remaining)
     if self:CanEdit() then
         self:Select(--[[APR_DIAG]]APRTrace("APR-Core/features/group/RouteSyncProgress.lua:39:callback#5", --[[/APR_DIAG]]function() APRCustomPath[s.player] = path end--[[APR_DIAG]])--[[/APR_DIAG]])
