@@ -120,15 +120,14 @@ function APR:MeetsExtendedRouteConditions(conditions, levelPolicy)
             if not self:AreConditionalFiltersMet(required, levelPolicy) then return false end
         end
     end
-    -- A negation cannot safely erase level predicates before inverting them.
-    -- Keep its authored levels strict even for manually selected leveling routes.
-    local negatedPolicy = levelPolicy ~= "route-all-levels" and levelPolicy or nil
     if conditions.Not then
         -- Unknown status must not authorize a trade-only branch through negation.
         if self:StepUsesAnyOption(conditions.Not, SELF_FOUND_CONDITION) and self:IsSelfFoundCharacter() == nil then
             return false
         end
-        if self:AreConditionalFiltersMet(conditions.Not, negatedPolicy) then return false end
+        -- Negated thresholds stay strict at the live or projected level, even during manual selection.
+        local projectedLevel = type(levelPolicy) == "number" and levelPolicy or nil
+        if self:AreConditionalFiltersMet(conditions.Not, projectedLevel) then return false end
     end
 
     local skill = conditions.Skill

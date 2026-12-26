@@ -1,3 +1,4 @@
+CLASS = "Class"
 local env = dofile("tests/lua/route_prefab_test_env.lua")
 dofile("APR-Core/utils/RouteConditions.lua")
 C_Map = { GetBestMapForUnit = function() return 1 end }
@@ -105,3 +106,33 @@ assert(APR.ActiveRoute == "standing" and not APR:AreConditionalFiltersMet({ MinL
 standing.gameVersion, standing.expansion = APR.GAME_VERSIONS.Retail, APR.EXPANSIONS.Custom
 env.gameVersion = APR.GAME_VERSIONS.Retail
 assert(not APR:CanStartRoute("standing") and APR:GetRouteVisibility("standing") == "disabled", "Retail keeps its entry policy")
+
+-- A manual recommendation cannot erase a threshold inside a negation.
+local ceiling = env.route("ceiling", "Synthetic ceiling", { Not = { MinLevel = 20 } })
+for _, client in ipairs({ APR.GAME_VERSIONS.Retail, APR.GAME_VERSIONS.Forever }) do
+    env.gameVersion, ceiling.gameVersion = client, client
+    ceiling.expansion = client == APR.GAME_VERSIONS.Retail and APR.EXPANSIONS.Custom or APR.EXPANSIONS.Forever
+    for _, category in ipairs({ APR.CATEGORIES.Class, APR.CATEGORIES.Leveling }) do
+        ceiling.category = category
+        APR.Level = 19
+        assert(APR:CanStartRoute("ceiling"), "A negated minimum still allows the preceding level")
+        assert(APR:GetRouteVisibility("ceiling") == "visible")
+        assert(not APR:AreConditionalFiltersMet(ceiling.conditions, 20), "Project forward at the requested level")
+        for _, level in ipairs({ 20, 21 }) do
+            APR.Level = level
+            assert(not APR:CanStartRoute("ceiling") and APR:GetRouteVisibility("ceiling") == "hidden")
+            assert(APR:AreConditionalFiltersMet(ceiling.conditions, 19), "Project back below the threshold")
+        end
+    end
+end
+
+local nested = { AllOf = {
+    { Not = { AnyOf = { { MinLevel = 20 }, { Faction = "Alliance" } } } },
+    { MinLevel = 30 },
+} }
+for _, policy in ipairs({ "route", "route-all-levels" }) do
+    APR.Level = 19
+    assert(APR:AreConditionalFiltersMet(nested, policy), "The sibling minimum remains advisory")
+    APR.Level = 20
+    assert(not APR:AreConditionalFiltersMet(nested, policy), "The nested negated minimum stays strict")
+end
