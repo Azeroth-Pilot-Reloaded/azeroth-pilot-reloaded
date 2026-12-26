@@ -1,6 +1,6 @@
 -- Reusable service discovery. All client observations and taxi data are injected.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("services", 15) then return end
+if not Lib:BeginModule("services", 16) then return end
 local Instance = Lib.Instance
 Lib.serviceLocations = Lib.serviceLocations or {}
 local PROFESSIONS = {
@@ -44,6 +44,56 @@ function Instance:GetServiceProgress(queue, cursor)
     return index, count, queue[index] and queue[index].label
 end
 
+local function Number(value)
+    return type(value) == "number" and value == value and value > -math.huge and value < math.huge
+end
+
+local function InteractionGround(self, provider, target)
+    if not provider.GetGuidanceHeight then return end
+    -- Retail can filter stacked surfaces by indoor status. Only a unique
+    -- surface in the whole column may adjust an explicit interaction height.
+    if self.profile == "retail" and target.z ~= nil and target.indoors ~= nil then
+        target = Lib.Copy(target)
+        target.indoors = nil
+    end
+    return provider:GetGuidanceHeight(target)
+end
+
+-- Only arrival has an interaction tolerance. Manual steps must reach the
+-- actual bend or boarding point, using the current walk to resolve a missing Z.
+local function CanFollowServiceSegment(self, position, target, heightTolerance, currentStep)
+    local provider = self.GetWalkingProvider and self:GetWalkingProvider()
+    if heightTolerance and target.sharedFloorChord then
+        return provider and provider.CanFollowWalkingSegment
+            and provider:CanFollowWalkingSegment(position, target) == true or false
+    end
+    if not (provider and provider.RequiresWalkingProof and provider:RequiresWalkingProof(position, target)) then
+        return not heightTolerance or target.z == nil
+            or (Number(target.z) and Number(position.z) and math.abs(position.z - target.z) <= heightTolerance)
+    end
+    if not provider.CanFollowWalkingSegment then return false end
+    if position.z == nil then
+        position = Lib.Copy(position)
+        position.z = currentStep and provider.GetServiceOriginHeight and provider:GetServiceOriginHeight(position, currentStep)
+            or (provider.GetGuidanceHeight and provider:GetGuidanceHeight(position))
+    end
+    if heightTolerance then
+        if not Number(position.z) then return false end
+        -- Both the interaction and its walkable floor must be within reach.
+        if target.z ~= nil and (not Number(target.z) or math.abs(position.z - target.z) > heightTolerance) then return false end
+        local ground = InteractionGround(self, provider, target)
+        if Number(ground) and ground ~= target.z and (target.z == nil or math.abs(ground - target.z) <= heightTolerance) then
+            target = Lib.Copy(target)
+            target.z = ground
+        end
+        if not Number(target.z) or math.abs(position.z - target.z) > heightTolerance then return false end
+    elseif target.z == nil and provider.GetGuidanceHeight then
+        target = Lib.Copy(target)
+        target.z = provider:GetGuidanceHeight(target)
+    end
+    return provider:CanFollowWalkingSegment(position, target) == true
+end
+
 function Instance:GetServiceStepCursor(queue, cursor, direction, position)
     if direction ~= 1 and direction ~= -1 then return end
     if not queue or not queue[cursor or 0] or not position then return end
@@ -60,23 +110,8 @@ function Instance:GetServiceStepCursor(queue, cursor, direction, position)
     if step.kind == "walk" then target = (step.path and step.path[step.pathCursor or 2]) or step.to end
     local canWalk = self.CanWalkJourney or self.CanWalk
     if not target or canWalk(self, position, target) ~= true then return end
-    local provider = self.profile == "forever" and self.GetWalkingProvider and self:GetWalkingProvider()
-    if provider and provider.RequiresWalkingProof and provider:RequiresWalkingProof(position, target) then
-        if position.z == nil then
-            position = Lib.Copy(position)
-            position.z = provider.GetServiceOriginHeight and provider:GetServiceOriginHeight(position, queue[cursor])
-                or (provider.GetGuidanceHeight and provider:GetGuidanceHeight(position))
-        end
-        if target.z == nil and provider.GetGuidanceHeight then
-            target = Lib.Copy(target)
-            target.z = provider:GetGuidanceHeight(target)
-        end
-        if not provider.CanFollowWalkingSegment or provider:CanFollowWalkingSegment(position, target) ~= true then return end
-    end
+    if not CanFollowServiceSegment(self, position, target, nil, queue[cursor]) then return end
     return index
-end
-local function Number(value)
-    return type(value) == "number" and value == value and value > -math.huge and value < math.huge
 end
 
 local function HorizontalSeconds(a, b, speed)
@@ -449,30 +484,7 @@ function Instance:IsServiceArrival(position, target, radius, heightTolerance)
     local canWalk = self.CanWalkJourney or self.CanWalk
     if canWalk(self, position, target) ~= true then return false end
     if self.IsSameAccessRegion and self:IsSameAccessRegion(position, target) ~= true then return false end
-    local provider = (target.sharedFloorChord or self.profile == "forever")
-        and self.GetWalkingProvider and self:GetWalkingProvider()
-    if target.sharedFloorChord then
-        return provider and provider.CanFollowWalkingSegment
-            and provider:CanFollowWalkingSegment(position, target) == true or false
-    end
-    if provider and provider.RequiresWalkingProof and provider:RequiresWalkingProof(position, target) then
-        if position.z == nil and provider.GetGuidanceHeight then
-            position = Lib.Copy(position)
-            position.z = provider:GetGuidanceHeight(position)
-        end
-        if not Number(position.z) then return false end
-        -- Interaction height can differ slightly from its walkable floor.
-        -- Keep the interaction tolerance and check the final physical link.
-        if target.z ~= nil and (not Number(target.z) or math.abs(position.z - target.z) > heightTolerance) then return false end
-        local ground = provider.GetGuidanceHeight and provider:GetGuidanceHeight(target)
-        if Number(ground) and (target.z == nil or math.abs(ground - target.z) <= heightTolerance) then
-            target = Lib.Copy(target)
-            target.z = ground
-        end
-        if not Number(target.z) or math.abs(position.z - target.z) > heightTolerance then return false end
-        return provider.CanFollowWalkingSegment and provider:CanFollowWalkingSegment(position, target) == true or false
-    end
-    return target.z == nil or (Number(target.z) and Number(position.z) and math.abs(position.z - target.z) <= heightTolerance)
+    return CanFollowServiceSegment(self, position, target, heightTolerance)
 end
 
 function Instance:CreateServiceSearch(options)
