@@ -4,8 +4,7 @@ local ui = APR.currentStep
 ui.UpdateStepButtonCooldowns, ui.UpdateStepButtonUsability = function() end, function() end
 ui:PreviousNextStepButton()
 function GetLocale() return "frFR" end
-function APR:BeginGameTooltip() return true end
-function APR:AddTooltipLine() end
+function APR:AddTooltipLine(tooltip, text) tooltip.lastLine = text end
 
 local names, timers = {}, {}
 C_TooltipInfo = {
@@ -82,8 +81,13 @@ for _, version in ipairs({ "forever", "retail" }) do
     assert(#timers == 0 and not button:GetAttribute("type1"), "A missing name must not create an endless worker")
     names[505] = "Cinquième"
     button.scripts.OnEnter(button)
+    local tooltip = APR.gameTooltip
+    assert(tooltip ~= GameTooltip and tooltip:GetOwner() == button and tooltip:IsShown())
+    assert(tooltip.lastLine == "Cinquième", "The private tooltip shows the newly resolved target name")
     assert(button:GetAttribute("type1") == "macro" and button:GetAttribute("macrotext"):find("Cinquième", 1, true),
         "A name first available on hover must work on the first click")
+    button.scripts.OnLeave(button)
+    assert(not tooltip:IsShown())
 
     render(606)
     render(nil)

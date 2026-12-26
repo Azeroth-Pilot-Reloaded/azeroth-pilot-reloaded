@@ -846,10 +846,11 @@ function UI:Tooltip(control, title, description)
                 return
             end
 
-            if not APR:BeginGameTooltip(self, "ANCHOR_RIGHT") then return end
-            if hasHeading then APR:SetTooltipText(GameTooltip, heading, "general", "accent") end
-            if hasBody then APR:AddTooltipLine(GameTooltip, body, "general", "base", true) end
-            GameTooltip:Show()
+            local tooltip = APR:BeginGameTooltip(self, "ANCHOR_RIGHT")
+            if not tooltip then return end
+            if hasHeading then APR:SetTooltipText(tooltip, heading, "general", "accent") end
+            if hasBody then APR:AddTooltipLine(tooltip, body, "general", "base", true) end
+            tooltip:Show()
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
     )
     control:HookScript(

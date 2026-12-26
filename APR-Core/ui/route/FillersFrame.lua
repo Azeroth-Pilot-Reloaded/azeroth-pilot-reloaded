@@ -154,14 +154,15 @@ end--[[APR_DIAG]]
 MeasureRow = APRTrace("APR-Core/ui/route/FillersFrame.lua:101:MeasureRow#10", MeasureRow)--[[/APR_DIAG]]
 
 local function ShowQuestTooltip(container)
-    if not APR:BeginGameTooltip(container, "ANCHOR_BOTTOM") then return end
-    APR:AddQuestTooltipDetails(GameTooltip, container.questID, {
+    local tooltip = APR:BeginGameTooltip(container, "ANCHOR_BOTTOM")
+    if not tooltip then return end
+    APR:AddQuestTooltipDetails(tooltip, container.questID, {
         objectiveIndex = container.objectiveIndex,
         objectiveText = container.objectiveText,
         includeCampaign = true,
         includeStoryline = true,
     })
-    GameTooltip:Show()
+    tooltip:Show()
 end--[[APR_DIAG]]
 ShowQuestTooltip = APRTrace("APR-Core/ui/route/FillersFrame.lua:114:ShowQuestTooltip#11", ShowQuestTooltip)--[[/APR_DIAG]]
 

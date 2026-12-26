@@ -61,11 +61,11 @@ function dashboard.plot:GetLeft() return 100 end
 function dashboard.plot:GetEffectiveScale() return 2 end
 local cursorX = (100 + 4 + 1195) * 2
 function GetCursorPosition() return cursorX, 0 end
-function APR:SetTooltipText(_, text)
-    GameTooltip.title, GameTooltip.lines = text, {}
+function APR:SetTooltipText(frame, text)
+    frame.title, frame.lines = text, {}
 end
-function APR:AddTooltipDoubleLine(_, label, value) GameTooltip.lines[label] = value end
-function APR:AddTooltipLine(_, text) GameTooltip.note = text end
+function APR:AddTooltipDoubleLine(frame, label, value) frame.lines[label] = value end
+function APR:AddTooltipLine(frame, text) frame.note = text end
 dashboard:RefreshGraph()
 dashboard.plot.scripts.OnEnter()
 assert(dashboard.hoverIndex == 120)
@@ -89,7 +89,7 @@ cursorX = (100 + 4 + 1195) * 2
 dashboard:UpdateGraphTooltip(true)
 assert(APR:GetPerformanceBucketDetails(dashboard.timeline[120], 1001).peakName == "Other")
 dashboard.plot.scripts.OnLeave()
-assert(not GameTooltip:IsShown() and not dashboard.hoverLine:IsShown())
+assert(not APR.gameTooltip:IsShown() and not dashboard.hoverLine:IsShown())
 APR.PerformanceDashboard.mode = "slow"
 APR.PerformanceDashboard:Refresh()
 assert(APR.PerformanceDashboard.list:GetCount() == 100)

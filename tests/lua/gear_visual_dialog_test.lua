@@ -12,8 +12,8 @@ function env.methods:Hide()
     hide(self)
     if changed and self.scripts.OnHide then self.scripts.OnHide(self) end
 end
-function APR:SetTooltipText(_, text) GameTooltip.title = text end
-function APR:AddTooltipLine(_, text) GameTooltip.description = text end
+function APR:SetTooltipText(frame, text) frame.title = text end
+function APR:AddTooltipLine(frame, text) frame.description = text end
 function APR:RegisterButtonText(button, group, options)
     self:RegisterFontString(button:GetFontString(), group, options)
 end
@@ -41,9 +41,8 @@ C_Item = { GetItemInfo = function(link) return nil, nil, nil, nil, nil, nil, nil
 APR.RewardScoring = { GetDefaultScale = function() return {} end }
 APR.PawnRewards = { GetScorer = function() return nil, nil, "fixture" end,
     GetStatusText = function() return "APR: Fixture" end }
-function GameTooltip:SetOwner(owner) self.owner = owner end
-function GameTooltip:SetBagItem(bag, slot) self.bag, self.bagSlot = bag, slot; self.link = bagLink end
-function GameTooltip:SetInventoryItem(_, slot) self.inventorySlot = slot; self.link = inventory[slot] end
+function env.methods:SetBagItem(bag, slot) self.bag, self.bagSlot = bag, slot; self.link = bagLink end
+function env.methods:SetInventoryItem(_, slot) self.inventorySlot = slot; self.link = inventory[slot] end
 function env.methods:SetTexture(texture) self.texture = texture end
 function env.methods:SetRotation(radians) self.rotation = radians end
 APR.Gamepad = {
@@ -90,46 +89,47 @@ assert(first.proposed.button.item.link == bagLink and first.current.button.item.
 assert(second.proposed.button.item.link == inventory[16] and second.current.button.item.link == inventory[17])
 assert(first.proposed.button.icon.texture == "icon:" .. bagLink)
 first.current.button.scripts.OnEnter(first.current.button)
-assert(GameTooltip.inventorySlot == 16 and GameTooltip.link == inventory[16],
+local tip = APR.gameTooltip
+assert(tip.inventorySlot == 16 and tip.link == inventory[16],
     "The left item keeps its native equipped source")
 first.current.button.scripts.OnLeave(first.current.button)
 first.proposed.button.scripts.OnEnter(first.proposed.button)
-assert(GameTooltip:IsShown() and GameTooltip.bag == 0 and GameTooltip.bagSlot == 3 and GameTooltip.link == bagLink)
+assert(tip:IsShown() and tip.bag == 0 and tip.bagSlot == 3 and tip.link == bagLink)
 first.proposed.button.scripts.OnLeave(first.proposed.button)
-assert(not GameTooltip:IsShown())
+assert(not tip:IsShown())
 second.proposed.button.scripts.OnEnter(second.proposed.button)
-assert(GameTooltip.inventorySlot == 16 and GameTooltip.link == inventory[16], "Moved objects retain their original native tooltip source")
+assert(tip.inventorySlot == 16 and tip.link == inventory[16], "Moved objects retain their original native tooltip source")
 module:CancelPrompt()
-assert(not GameTooltip:IsShown() and not module.dismissed[bagLink])
+assert(not tip:IsShown() and not module.dismissed[bagLink])
 assert(not second.proposed.button.item and not second.proposed.button.icon.texture)
 first.proposed.button.scripts.OnEnter(first.proposed.button)
-assert(not GameTooltip:IsShown(), "Closed cells cannot expose recycled links")
+assert(not tip:IsShown(), "Closed cells cannot expose recycled links")
 frame = open({slot=16, replacedSlots={16,17}})
 second = frame.list.active[2]
 assert(not second.proposed.button.item and not second.proposed.button.icon.texture, "Removed gear is an empty square")
 assert(not second.proposed.button.smartNavigationCanFocus, "Empty squares do not capture gamepad focus")
 second.proposed.button.scripts.OnEnter(second.proposed.button)
-assert(not GameTooltip:IsShown())
+assert(not tip:IsShown())
 first = frame.list.active[1]
 local snapshot = bagLink
 bagLink = "item:413:changed"
 first.proposed.button.scripts.OnEnter(first.proposed.button)
-assert(not GameTooltip:IsShown(), "A stale bag location never shows a different variant")
+assert(not tip:IsShown(), "A stale bag location never shows a different variant")
 bagLink = snapshot
 first.current.button.scripts.OnEnter(first.current.button)
-assert(GameTooltip.link == inventory[16])
+assert(tip.link == inventory[16])
 local original = inventory[16]
 local secret = {}
 function issecretvalue(value) return value == secret end
 inventory[16] = secret
 first.current.button.scripts.OnEnter(first.current.button)
-assert(not GameTooltip:IsShown(), "An opaque live link also clears an already-owned tooltip")
+assert(not tip:IsShown(), "An opaque live link also clears an already-owned tooltip")
 inventory[16] = original
 frame.close.scripts.OnClick()
-assert(module.dismissed[bagLink] == "refusal" and not GameTooltip:IsShown() and equips == 0)
+assert(module.dismissed[bagLink] == "refusal" and not tip:IsShown() and equips == 0)
 frame = open(plan)
 frame.acceptButton.scripts.OnClick()
-assert(equips == 1 and not frame:IsShown() and not GameTooltip:IsShown())
+assert(equips == 1 and not frame:IsShown() and not tip:IsShown())
 -- Simulated geometry: wrapping and viewport bounds, not a claim about native glyph rendering.
 UIParent:SetSize(800, 480)
 MAINHANDSLOT = string.rep("Long slot ", 15)

@@ -306,8 +306,8 @@ APR = {
     fillersFrame = { RemoveFillerSteps = noop },
     questOrderList = { ApplySnapAnchor = function() layouts = layouts + 1 end },
     GetQuestObjectiveProgressPercent = noop,
-    AddQuestTooltipDetails = function(_, _, id, data)
-        GameTooltip.questID, GameTooltip.details = id, data
+    AddQuestTooltipDetails = function(_, tooltip, id, data)
+        tooltip.questID, tooltip.details = id, data
     end,
     FindRaidIconUnitToken = noop,
     BuildRaidIconMacro = function() return "/target NPC" end,

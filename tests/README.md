@@ -680,6 +680,13 @@ shared and packaged TOCs. `reward_profiles_test.lua` exercises both sides of eac
 level cap. On each client, reload with a leveling character and verify that the
 addon reports the correct client and offers a score for a supported build.
 
+On Retail, reload and alternate between an APR pin and a world quest with
+tooltip widgets. Leave each pin, including a pin with no label, then repeat after
+hovering an APR item or spell. Check that the quest widgets still appear and
+close normally. Inspect Lua errors and the taint log for widget layout failures.
+The map pin and journal tests check ownership and cleanup offline. Only the
+client can verify native secret values and execution taint.
+
 In combat, hover a quest item link, leave it and hover again after combat.
 Check for blocked actions and confirm that ordinary tooltips still open.
 Check the tracker header and a settings confirmation after restrictions lift.

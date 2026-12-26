@@ -94,37 +94,39 @@ for _, client in ipairs({ "retail", "forever" }) do
     assert(reads == before, "Layout uses rendered text without native lookups")
     assert(writes == 0, "Unchanged notes do not rewrite the font string")
     row.scripts.OnHyperlinkEnter(row, "item:94001")
-    assert(GameTooltip.owner == row and GameTooltip.hyperlink == "item:94001" and GameTooltip:IsShown())
+    local tip = APR.gameTooltip
+    assert(GameTooltip:GetOwner() == nil, "Item links leave the native tooltip alone")
+    assert(tip.owner == row and tip.hyperlink == "item:94001" and tip:IsShown())
     row.scripts.OnHyperlinkLeave(row)
-    assert(not GameTooltip:IsShown())
+    assert(not tip:IsShown())
     row.scripts.OnHyperlinkEnter(row, "spell:94001")
-    assert(not GameTooltip:IsShown(), "Only item links open item tooltips")
+    assert(not tip:IsShown(), "Only item links open item tooltips")
 
     local allowed, other = false, {}
     env.setCombat(true)
     C_RestrictedActions = {
         CheckAllowProtectedFunctions = function(tooltip, silent)
-            assert(tooltip == GameTooltip and silent == true)
+            assert(tooltip == tip and silent == true)
             return allowed
         end,
     }
-    GameTooltip.owner, GameTooltip.hyperlink = other, "unrelated"
+    tip.owner, tip.hyperlink = other, "unrelated"
     row.scripts.OnHyperlinkEnter(row, "item:94001")
-    assert(GameTooltip.owner == other and GameTooltip.hyperlink == "unrelated" and not GameTooltip:IsShown())
+    assert(tip.owner == other and tip.hyperlink == "unrelated" and not tip:IsShown())
     allowed = true
     row.scripts.OnHyperlinkEnter(row, "item:94001")
-    assert(GameTooltip:IsShown() and GameTooltip.owner == row, "Public tooltips still work during combat")
+    assert(tip:IsShown() and tip.owner == row, "Public tooltips still work during combat")
     allowed = false
     row.scripts.OnHyperlinkLeave(row)
-    assert(GameTooltip:IsShown(), "The client can restrict a tooltip after it is shown")
+    assert(tip:IsShown(), "The client can restrict a tooltip after it is shown")
     C_RestrictedActions = nil
-    GameTooltip.IsProtected = function() return true end
+    tip.IsProtected = function() return true end
     row.scripts.OnHyperlinkLeave(row)
-    assert(GameTooltip:IsShown(), "Legacy protected frames are also left alone")
+    assert(tip:IsShown(), "Legacy protected frames are also left alone")
     env.setCombat(false)
     row.scripts.OnHyperlinkLeave(row)
-    assert(not GameTooltip:IsShown())
-    GameTooltip.IsProtected = nil
+    assert(not tip:IsShown())
+    tip.IsProtected = nil
 
     local variant = "item:94001:0:0:0:0:0:0:42:90"
     data[variant] = { name = "Variant", quality = 2 }
@@ -188,7 +190,7 @@ for _, client in ipairs({ "retail", "forever" }) do
     assert(pasted.font:GetText() == "Collect |T780:0|t |cffffffff|Hitem:94012|hLoaded pasted object|h|r.",
         "Pasted links participate in the same deferred data lifecycle")
     pasted.scripts.OnHyperlinkEnter(pasted, "item:94012")
-    assert(GameTooltip.hyperlink == "item:94012" and GameTooltip:IsShown())
+    assert(tip.hyperlink == "item:94012" and tip:IsShown())
     pasted.scripts.OnHyperlinkLeave(pasted)
 
     local changed = add("NOTE_CHANGE", "|Hitem:94008|hOld demand|h")
@@ -225,9 +227,9 @@ for _, client in ipairs({ "retail", "forever" }) do
     assert(combat.anchors == anchors, "Late item data cannot reposition a secure row during combat")
     step:ReleaseRow(step.questsExtraTextList, "NOTE_6")
     assert(combat.hiddenInCombat, "Secure row retirement uses the existing combat deferral")
-    GameTooltip:Hide()
+    tip:Hide()
     combat.scripts.OnHyperlinkEnter(combat, "item:94005")
-    assert(not GameTooltip:IsShown(), "A combat-retired row cannot open a ghost tooltip")
+    assert(not tip:IsShown(), "A combat-retired row cannot open a ghost tooltip")
     env.setCombat(false)
     step:RemoveQuestStepsAndExtraLineTexts()
     assert(not step.itemTextFrame.events.ITEM_DATA_LOAD_RESULT)

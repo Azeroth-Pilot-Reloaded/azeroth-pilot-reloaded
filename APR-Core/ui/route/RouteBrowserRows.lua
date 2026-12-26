@@ -13,50 +13,51 @@ local columnKeys = { "name", "levels", "category", "author", "status", "add" }
 function Rows:Tooltip(row, path)
     local record = row.item
     if not record then return end
-    if not APR:BeginGameTooltip(row, "ANCHOR_RIGHT") then return end
-    APR:SetTooltipText(GameTooltip, record.label, "general", "accent")
+    local tooltip = APR:BeginGameTooltip(row, "ANCHOR_RIGHT")
+    if not tooltip then return end
+    APR:SetTooltipText(tooltip, record.label, "general", "accent")
     if record.level and record.level ~= "" then
-        APR:AddTooltipLine(GameTooltip, LEVEL .. " " .. record.level, "general", "base", true)
+        APR:AddTooltipLine(tooltip, LEVEL .. " " .. record.level, "general", "base", true)
     end
     local author, community, description = APR:GetRouteAttribution(record.key)
-    APR:AddTooltipLine(GameTooltip, string.format(L["AUTHOR"], author), "general", "base", true)
+    APR:AddTooltipLine(tooltip, string.format(L["AUTHOR"], author), "general", "base", true)
     APR:AddTooltipLine(
-        GameTooltip,
+        tooltip,
         SOURCE .. " " .. (community and CLUB_FINDER_COMMUNITY_TYPE or "APR"),
         "general",
         "muted",
         true
     )
     if record.expansion ~= "" then
-        APR:AddTooltipLine(GameTooltip, record.expansion .. " · " .. record.category, "general", "base", true)
+        APR:AddTooltipLine(tooltip, record.expansion .. " · " .. record.category, "general", "base", true)
     end
     local progress = APR.RouteCatalog.progressStates[record.progressState]
-    if progress then APR:AddTooltipLine(GameTooltip, progress.label, "general", progress.role, true) end
+    if progress then APR:AddTooltipLine(tooltip, progress.label, "general", progress.role, true) end
     if record.status ~= "" and (not progress or record.status ~= progress.label) then
-        APR:AddTooltipLine(GameTooltip, record.status, "general", "base", true)
+        APR:AddTooltipLine(tooltip, record.status, "general", "base", true)
     end
-    if record.queued then APR:AddTooltipLine(GameTooltip, L["CUSTOM_PATH"], "general", "accent", true) end
-    if description then APR:AddTooltipLine(GameTooltip, description, "general", "base", true) end
+    if record.queued then APR:AddTooltipLine(tooltip, L["CUSTOM_PATH"], "general", "accent", true) end
+    if description then APR:AddTooltipLine(tooltip, description, "general", "base", true) end
     if record.visibility == "hidden" then
-        APR:AddTooltipLine(GameTooltip, UNAVAILABLE, "general", "warning", true)
+        APR:AddTooltipLine(tooltip, UNAVAILABLE, "general", "warning", true)
     else
         local shown = {}
         for _, condition in ipairs(APR:GetUnmetConditions(record.key)) do
             shown[condition] = true
-            APR:AddTooltipLine(GameTooltip, condition, "general", "warning", true)
+            APR:AddTooltipLine(tooltip, condition, "general", "warning", true)
         end
         for _, warning in ipairs(APR:GetRouteSelectionWarnings(record.key)) do
-            if not shown[warning] then APR:AddTooltipLine(GameTooltip, warning, "general", "warning", true) end
+            if not shown[warning] then APR:AddTooltipLine(tooltip, warning, "general", "warning", true) end
         end
     end
     APR:AddTooltipLine(
-        GameTooltip,
+        tooltip,
         L[path and "REMOVE_ZONE_FROM_CUSTOM_PATH" or "UI_ROUTE_SHORTCUTS"],
         "general",
         "muted",
         true
     )
-    GameTooltip:Show()
+    tooltip:Show()
 end--[[APR_DIAG]]
 Rows.Tooltip = APRTrace("APR-Core/ui/route/RouteBrowserRows.lua:13:Rows:Tooltip#1", Rows.Tooltip)--[[/APR_DIAG]]
 

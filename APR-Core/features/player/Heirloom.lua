@@ -276,9 +276,10 @@ local function CreateHeirloomButton(parentFrame, iconTexture)
     button:SetScript(
         "OnEnter", --[[APR_DIAG]]
         APRTrace("APR-Core/features/player/Heirloom.lua:220:callback#17", --[[/APR_DIAG]] function(self)
-            if not APR:BeginGameTooltip(self, "ANCHOR_BOTTOM") then return end
-            APR:SetTooltipText(GameTooltip, L["HEIRLOOM"], "heirloom", "base")
-            GameTooltip:Show()
+            local tooltip = APR:BeginGameTooltip(self, "ANCHOR_BOTTOM")
+            if not tooltip then return end
+            APR:SetTooltipText(tooltip, L["HEIRLOOM"], "heirloom", "base")
+            tooltip:Show()
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
     )
     button:SetScript(
@@ -307,9 +308,10 @@ local function CreateMapButton(parentFrame, itemID)
     button:SetScript(
         "OnEnter", --[[APR_DIAG]]
         APRTrace("APR-Core/features/player/Heirloom.lua:242:callback#20", --[[/APR_DIAG]] function(self)
-            if not APR:BeginGameTooltip(self, "ANCHOR_BOTTOM") then return end
-            GameTooltip:SetItemByID(itemID)
-            GameTooltip:Show()
+            local tooltip = APR:BeginGameTooltip(self, "ANCHOR_BOTTOM")
+            if not tooltip then return end
+            tooltip:SetItemByID(itemID)
+            tooltip:Show()
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
     )
     button:SetScript(
@@ -336,9 +338,10 @@ local function CreateSpellMapButton(parentFrame, spellID)
     button:SetScript(
         "OnEnter", --[[APR_DIAG]]
         APRTrace("APR-Core/features/player/Heirloom.lua:261:callback#23", --[[/APR_DIAG]] function(self)
-            if not APR:BeginGameTooltip(self, "ANCHOR_BOTTOM") then return end
-            GameTooltip:SetSpellByID(spellID)
-            GameTooltip:Show()
+            local tooltip = APR:BeginGameTooltip(self, "ANCHOR_BOTTOM")
+            if not tooltip then return end
+            tooltip:SetSpellByID(spellID)
+            tooltip:Show()
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
     )
     button:SetScript(
