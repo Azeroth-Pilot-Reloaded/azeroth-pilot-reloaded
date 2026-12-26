@@ -71,7 +71,8 @@ assert(APR:GetTaxiNodeName({ NodeID = 2, Name = "Fallback" }) == "Fallback")
 Enum = { FlightPathState = { Current = 0, Reachable = 1, Unreachable = 2 } }
 function GetTaxiMapID() return 1415 end
 function GetMoney() return 100 end
-function TaxiNodeCost() return 10 end
+local fare = 40
+function TaxiNodeCost() return fare end
 function APR:GetGameVersion() return "forever" end
 
 C_TaxiMap = {
@@ -83,10 +84,10 @@ C_TaxiMap = {
         }
     end,
 }
-local taken, advanced = nil, 0
-function IsModifierKeyDown() return false end
+local taken, requests, advanced, modifier = nil, 0, 0, false
+function IsModifierKeyDown() return modifier end
 
-function TakeTaxiNode(slot) taken = slot end
+function TakeTaxiNode(slot) taken, requests = slot, requests + 1 end
 
 function APR:NextQuestStep() advanced = advanced + 1 end
 
@@ -99,15 +100,51 @@ dofile("APR-Core/features/navigation/FlightPath.lua")
 local frame = APR.flightPath.eventFrame
 frame.callback(frame, "TAXIMAP_OPENED")
 assert(APR:HasTaxiNode(6) and APR:HasTaxiNode(7) and not APR:HasTaxiNode(8))
-assert(taken == 2 and advanced == 0, "Boolean discovery must preserve automatic flight selection")
+assert(taken == 2 and requests == 1 and advanced == 0, "Boolean discovery must preserve automatic flight selection")
 for _, playerNodes in pairs(APRTaxiNodes) do
     for _, value in pairs(playerNodes) do
         assert(type(value) == "boolean")
     end
 end
+-- Opening the map by hand must still teach the node without buying a flight.
+taken, APRTaxiNodes.player[7], step.NoAutoFlightMap = nil, nil, true
+frame.callback(frame, "TAXIMAP_OPENED")
+assert(not taken and APR:HasTaxiNode(7) and advanced == 0)
 step.NodeID = 6
 frame.callback(frame, "TAXIMAP_OPENED")
-assert(advanced == 1, "A flight step at its destination still completes")
+assert(advanced == 1 and not taken, "A manual flight step at its destination still completes")
+step.NodeID, step.NoAutoFlightMap, modifier = 7, false, true
+frame.callback(frame, "TAXIMAP_OPENED")
+assert(not taken, "A modifier suspends automatic flights")
+modifier, APR.settings.profile.autoFlight = false, false
+frame.callback(frame, "TAXIMAP_OPENED")
+assert(not taken, "A route cannot override disabled automatic flights")
+APR.settings.profile.autoFlight, fare = true, 101
+frame.callback(frame, "TAXIMAP_OPENED")
+assert(not taken and requests == 1, "An unaffordable flight must stay manual")
+fare, step.SpecialETAHide = 100, true
+frame.callback(frame, "TAXIMAP_OPENED")
+assert(taken == 2 and requests == 2, "A hidden timer still permits an affordable automatic flight")
+
+-- A manual boarding can advance the step independently of timer visibility.
+local departure, timers, boarded = nil, {}, 0
+C_Timer = { After = function(_, callback) departure = callback end }
+function UnitOnTaxi() return true end
+function APR:UpdateNextStep() boarded = boarded + 1 end
+APR.AFK = { SetAfkTimer = function(_, duration) timers[#timers + 1] = duration end }
+step.ETA, step.NoAutoFlightMap, step.SpecialETAHide = 42, true, true
+frame.callback(frame, "PLAYER_CONTROL_LOST")
+assert(departure)()
+assert(boarded == 1 and #timers == 0, "A hidden timer cannot suppress departure progress")
+departure, step.SpecialETAHide = nil, false
+frame.callback(frame, "PLAYER_CONTROL_LOST")
+assert(departure)()
+assert(boarded == 2 and #timers == 1 and timers[1] == 42, "Manual flights may still show their ETA")
+departure, step.SpecialETAHide, step.ZoneStepTrigger = nil, true, { x = 1, y = 2, Range = 3 }
+frame.callback(frame, "PLAYER_CONTROL_LOST")
+assert(not departure, "A hidden ETA with arrival-only progression needs no departure callback")
+step.ZoneStepTrigger = nil
+step.ETA, step.NoAutoFlightMap, step.SpecialETAHide = nil, nil, nil
 step.NodeID, taken = 8, nil
 frame.callback(frame, "TAXIMAP_OPENED")
 assert(taken == nil, "An unreachable destination must never be selected automatically")
@@ -141,6 +178,13 @@ beforeReplan = replans
 frame.callback(frame, "TAXIMAP_OPENED")
 assert(APR:HasTaxiNode(6) and not next(APR.taxiData.probeAttempts) and taken == nil and replans == beforeReplan + 1,
     "An incidental stop learns the node and resumes planning without offering or buying a flight")
+step.NoAutoFlightMap = true
+guidance = { kind = "taxi", fromNodeID = 6, toNodeID = 7 }
+frame.callback(frame, "TAXIMAP_OPENED")
+assert(taken == 2 and requests == 3 and guidance.departureSeen,
+    "Generated guidance uses its own flight instructions")
+frame.callback(frame, "PLAYER_CONTROL_LOST")
+assert(not departure and boarded == 2 and advanced == 1, "Generated flights never advance the route")
 APR.flightPath.unavailableNodes[8] = true
 APR.settings.profile.enableAddon = false
 frame.callback(frame, "TAXIMAP_CLOSED")

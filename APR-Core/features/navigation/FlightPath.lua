@@ -62,7 +62,9 @@ flight.eventFrame:SetScript(
                     then
                         APR:NextQuestStep()
                     end
-                elseif target and not IsModifierKeyDown() and APR.settings.profile.autoFlight then
+                elseif
+                    target and not step.NoAutoFlightMap and not IsModifierKeyDown() and APR.settings.profile.autoFlight
+                then
                     local affordable, slot = APR.taxiData:CanTake(target)
                     if affordable then
                         if generated then
@@ -81,9 +83,9 @@ flight.eventFrame:SetScript(
         elseif event == "PLAYER_CONTROL_LOST" then
             -- Most losses of control have no taxi departure work. Do not allocate
             -- a context, timer and diagnostic callback for those unrelated events.
-            if not step or not (step.ETA or (not generated and step.UseFlightPath and not step.ZoneStepTrigger)) then
-                return
-            end
+            if not step then return end
+            local advanceOnDeparture = not generated and step.UseFlightPath and not step.ZoneStepTrigger
+            if not advanceOnDeparture and (not step.ETA or step.SpecialETAHide) then return end
             local context = APR:CaptureStepContext()
             C_Timer.After(
                 Constants.DEPARTURE_CHECK_SECONDS, --[[APR_DIAG]]
@@ -91,10 +93,8 @@ flight.eventFrame:SetScript(
                     if not APR.settings.profile.enableAddon then return end
                     if APR.routeValidationPending or APR.routeValidationFailed then return end
                     if not UnitOnTaxi("player") or not APR:IsStepContextCurrent(context) then return end
-                    if step and step.ETA then APR.AFK:SetAfkTimer(step.ETA) end
-                    if not generated and step and step.UseFlightPath and not step.ZoneStepTrigger then
-                        APR:UpdateNextStep()
-                    end
+                    if step.ETA and not step.SpecialETAHide then APR.AFK:SetAfkTimer(step.ETA) end
+                    if advanceOnDeparture then APR:UpdateNextStep() end
                 end--[[APR_DIAG]]) --[[/APR_DIAG]]
             )
         end
