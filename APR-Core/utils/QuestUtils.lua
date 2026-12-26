@@ -164,11 +164,16 @@ end--[[APR_DIAG]]
 APR.UseDroppedQuestItem =
     APRTrace("APR-Core/utils/QuestUtils.lua:98:APR:UseDroppedQuestItem#8", APR.UseDroppedQuestItem)--[[/APR_DIAG]]
 
-local function AddQuestToPool(pool, questID)
+local function AddQuestToPool(pool, questID, step)
     questID = tonumber(questID)
-    if questID and not APR:Contains(pool.ids, questID) then
-        table.insert(pool.ids, questID)
+    if not questID then return end
+    local sources = pool.sources[questID]
+    if not sources then
+        sources = {}
+        pool.sources[questID] = sources
+        pool.ids[#pool.ids + 1] = questID
     end
+    sources[#sources + 1] = step
 end--[[APR_DIAG]]
 AddQuestToPool = APRTrace("APR-Core/utils/QuestUtils.lua:135:AddQuestToPool#9", AddQuestToPool)--[[/APR_DIAG]]
 
@@ -203,15 +208,15 @@ function APR:ResetQuestPool()
 end--[[APR_DIAG]]
 APR.ResetQuestPool = APRTrace("APR-Core/utils/QuestUtils.lua:160:APR:ResetQuestPool#11", APR.ResetQuestPool)--[[/APR_DIAG]]
 
---- Builds a quest pool for pickup based on the specified step index and lookahead distance.
+--- Index the pickup sources. Eligibility can change during an NPC interaction.
 ---
 --- @param stepIndex number The index of the current step in the quest sequence.
 --- @param lookahead number The number of steps to look ahead when building the quest pool.
----
---- @return table questPool A table containing the quests available for pickup.
-function APR:BuildQuestPoolForPickup(stepIndex, lookahead)
+--- @param stepList table|nil The effective steps already resolved for the current pickup.
+--- @return table questPool The candidate IDs and their source steps.
+function APR:BuildQuestPoolForPickup(stepIndex, lookahead, stepList)
     local activeRoute = self.ActiveRoute
-    local stepList = activeRoute and self:GetRouteSteps(activeRoute) or nil
+    stepList = stepList or (activeRoute and self:GetRouteSteps(activeRoute))
 
     if not stepList or not stepIndex then
         self:ResetQuestPool()
@@ -220,6 +225,8 @@ function APR:BuildQuestPoolForPickup(stepIndex, lookahead)
 
     local pool = {
         ids = {},
+        sources = {},
+        steps = stepList,
         route = activeRoute,
         stepIndex = stepIndex,
         lookahead = lookahead,
@@ -228,15 +235,11 @@ function APR:BuildQuestPoolForPickup(stepIndex, lookahead)
     local lastIndex = math.min(#stepList, stepIndex + lookahead)
     for i = stepIndex, lastIndex do
         local step = stepList[i]
-        if step then
-            local pickUp = step.PickUp or {}
-            for _, questID in ipairs(pickUp) do
-                AddQuestToPool(pool, questID)
-            end
-
-            local pickUpDB = step.PickUpDB or {}
-            for _, questID in ipairs(pickUpDB) do
-                AddQuestToPool(pool, questID)
+        -- PickUpDB replaces the base list, whose ID may just be a placeholder.
+        local ids = step and (step.PickUpDB or step.PickUp)
+        if ids then
+            for _, questID in ipairs(ids) do
+                AddQuestToPool(pool, questID, step)
             end
         end
     end
@@ -247,51 +250,40 @@ end--[[APR_DIAG]]
 APR.BuildQuestPoolForPickup =
     APRTrace("APR-Core/utils/QuestUtils.lua:175:APR:BuildQuestPoolForPickup#12", APR.BuildQuestPoolForPickup)--[[/APR_DIAG]]
 
---- Ensures that the quest pool is initialized and ready for use.
---- Initializes the quest pool if it hasn't been created yet, or validates
---- the existing quest pool structure. This should be called before performing
---- any quest-related operations to guarantee the pool exists.
----
---- @function EnsureQuestPool
---- @return table|nil questPool A table containing the quests available for pickup.
-function APR:EnsureQuestPool()
-    local activeRoute = self.ActiveRoute
-    local playerData = APRData and APRData[self.PlayerID] or nil
-    local stepIndex = playerData and activeRoute and playerData[activeRoute] or nil
-
-    if not activeRoute or not stepIndex then
+-- Callers that already resolved GetCurrentStep can reuse its effective list.
+function APR:EnsureQuestPool(step, stepIndex, steps)
+    if not step then step, stepIndex, steps = self:GetCurrentStep() end
+    if not self.ActiveRoute or not stepIndex or not step or step.NoAutoAccept or not (step.PickUp or step.PickUpDB) then
         self:ResetQuestPool()
         return nil
     end
 
-    if not self:IsPickupStep() then
-        self:ResetQuestPool()
-        return nil
-    end
-
-    local lookahead = tonumber(self.settings and self.settings.profile and self.settings.profile.pickupQuestLookahead)
-    if lookahead < 0 then
-        lookahead = 0
-    end
-
+    local profile = self.settings and self.settings.profile
+    local lookahead = math.max(0, tonumber(profile and profile.pickupQuestLookahead) or 0)
     local pool = self.QuestPool
-    if not pool or pool.route ~= activeRoute or pool.stepIndex ~= stepIndex or pool.lookahead ~= lookahead then
-        pool = self:BuildQuestPoolForPickup(stepIndex, lookahead)
+    if not pool or pool.route ~= self.ActiveRoute or pool.stepIndex ~= stepIndex
+        or pool.lookahead ~= lookahead or pool.steps ~= steps then
+        pool = self:BuildQuestPoolForPickup(stepIndex, lookahead, steps)
     end
 
     return pool
 end--[[APR_DIAG]]
 APR.EnsureQuestPool = APRTrace("APR-Core/utils/QuestUtils.lua:218:APR:EnsureQuestPool#13", APR.EnsureQuestPool)--[[/APR_DIAG]]
 
---- Determines if a quest is part of a quest pool.
---- @param questID number The ID of the quest to check
---- @return boolean true if the quest is in a pool, false otherwise
-function APR:IsQuestInPool(questID)
-    local pool = self.QuestPool
-    if not pool or not pool.ids or not questID then
-        return false
+-- A quest can appear on several mutually exclusive branches. Recheck just
+-- those sources when selecting the offer and again before accepting it.
+function APR:IsQuestInPool(questID, step, stepIndex, steps)
+    if not questID or not self.QuestPool or not self.QuestPool.route then return false end
+    local pool = self:EnsureQuestPool(step, stepIndex, steps)
+    local sources = pool and pool.sources[questID]
+    if not sources then return false end
+    for _, source in ipairs(sources) do
+        if not source.NoAutoAccept and self:StepFilterQoL(source)
+            and not (self.ShouldSojournerSkipStep and self:ShouldSojournerSkipStep(source)) then
+            return true
+        end
     end
-    return self:Contains(pool.ids, questID)
+    return false
 end--[[APR_DIAG]]
 APR.IsQuestInPool = APRTrace("APR-Core/utils/QuestUtils.lua:249:APR:IsQuestInPool#14", APR.IsQuestInPool)--[[/APR_DIAG]]
 

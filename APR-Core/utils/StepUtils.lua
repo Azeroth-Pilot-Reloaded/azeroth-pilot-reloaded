@@ -1166,15 +1166,14 @@ end--[[APR_DIAG]]; APR.GetStepCoord = APRTrace("APR-Core/utils/StepUtils.lua:105
 
 --- Determine if the provided quest id belongs to the current step.
 function APR:IsARouteQuest(questId)
-    local data = APRData and APRData[self.PlayerID]
-    local step = data and self.ActiveRoute and self:GetStep(data[self.ActiveRoute])
-    if not step or not questId then return false end
+    local step, index, steps = self:GetCurrentStep()
+    if not step or step.NoAutoAccept or not questId then return false end
 
     -- Item-started quests can be offered during an objective step, outside the pickup pool.
     if questId == step.DropQuest or (step.DroppableQuest and questId == step.DroppableQuest.Qid) then
         return true
     end
-    return self:IsQuestInPool(questId)
+    return self:IsQuestInPool(questId, step, index, steps)
 end--[[APR_DIAG]]; APR.IsARouteQuest = APRTrace("APR-Core/utils/StepUtils.lua:1154:APR:IsARouteQuest#45", APR.IsARouteQuest)--[[/APR_DIAG]]
 
 --- Quick check if the active step is a pickup step (for UI hints).
