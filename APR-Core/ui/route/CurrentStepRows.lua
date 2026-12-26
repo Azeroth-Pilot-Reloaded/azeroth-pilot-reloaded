@@ -395,7 +395,13 @@ function CurrentStep:ReleaseRow(list, key)
     self.pendingRemoval[key] = nil
     self.pendingButtonRequests[key] = nil
     self.pendingRaidIconRequests[key] = nil
-    self.pendingButtonResets[key] = nil
+    local pending = self.pendingButtonResets[key]
+    if pending then
+        for button, owner in pairs(pending) do
+            if owner == container then pending[button] = nil end
+        end
+        if not next(pending) then self.pendingButtonResets[key] = nil end
+    end
     self:RecycleRow(container, key)
     self.layoutDirty = true
     if list == self.fillersList and APR.fillersFrame then APR.fillersFrame.layoutDirty = true end

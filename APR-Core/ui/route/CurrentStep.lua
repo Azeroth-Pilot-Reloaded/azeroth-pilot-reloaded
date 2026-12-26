@@ -1037,18 +1037,24 @@ local function GetStepButtonIcon(attribute, itemID)
     end
 end--[[APR_DIAG]]; GetStepButtonIcon = APRTrace("APR-Core/ui/route/CurrentStep.lua:1013:GetStepButtonIcon#63", GetStepButtonIcon)--[[/APR_DIAG]]
 
-function APR.currentStep:ResetSecureStepButton(container, questsListKey, force)
+local function DeferButtonReset(self, key, container, button)
+    if not InCombatLockdown() or not button:IsProtected() then return false end
+    if key then
+        -- Keep the key for navigation cleanup, but only retire the requested control.
+        local pending = self.pendingButtonResets[key] or {}
+        pending[button] = container
+        self.pendingButtonResets[key] = pending
+    end
+    return true
+end--[[APR_DIAG]]; DeferButtonReset = APRTrace("APR-Core/ui/route/CurrentStep.lua:1040:DeferButtonReset#64", DeferButtonReset)--[[/APR_DIAG]]
+
+function APR.currentStep:ResetSecureStepButton(container, questsListKey)
     if not container or not container.IconButton then
         return
     end
 
     local button = container.IconButton
-    if InCombatLockdown() and button:IsProtected() and not force then
-        if questsListKey then
-            self.pendingButtonResets[questsListKey] = true
-        end
-        return
-    end
+    if DeferButtonReset(self, questsListKey, container, button) then return end
 
     button:Hide()
     button:ClearAllPoints()
@@ -1092,18 +1098,13 @@ function APR.currentStep:ResetSecureStepButton(container, questsListKey, force)
     if container.RaidIconButton then PositionStepButtons(container, container.RaidIconButton) end
 end--[[APR_DIAG]]; APR.currentStep.ResetSecureStepButton = APRTrace("APR-Core/ui/route/CurrentStep.lua:1025:APR.currentStep:ResetSecureStepButton#64", APR.currentStep.ResetSecureStepButton)--[[/APR_DIAG]]
 
-function APR.currentStep:ResetSecureRaidIconButton(container, questsListKey, force)
+function APR.currentStep:ResetSecureRaidIconButton(container, questsListKey)
     if not container or not container.RaidIconButton then
         return
     end
 
     local button = container.RaidIconButton
-    if InCombatLockdown() and button:IsProtected() and not force then
-        if questsListKey then
-            self.pendingButtonResets[questsListKey] = true
-        end
-        return
-    end
+    if DeferButtonReset(self, questsListKey, container, button) then return end
 
     button:Hide()
     button:ClearAllPoints()
@@ -1127,21 +1128,20 @@ function APR.currentStep:ResetSecureRaidIconButton(container, questsListKey, for
     end
 end--[[APR_DIAG]]; APR.currentStep.ResetSecureRaidIconButton = APRTrace("APR-Core/ui/route/CurrentStep.lua:1080:APR.currentStep:ResetSecureRaidIconButton#65", APR.currentStep.ResetSecureRaidIconButton)--[[/APR_DIAG]]
 
-function APR.currentStep:ResetSecureButtonsByKey(questsListKey, force)
-    local containerQuest = self.questsList[questsListKey]
-    local containerRaid = self.questsList[questsListKey] or self.questsExtraTextList[questsListKey]
-    self:ResetSecureStepButton(containerQuest, questsListKey, force)
-    self:ResetSecureRaidIconButton(containerRaid, questsListKey, force)
-end--[[APR_DIAG]]; APR.currentStep.ResetSecureButtonsByKey = APRTrace("APR-Core/ui/route/CurrentStep.lua:1115:APR.currentStep:ResetSecureButtonsByKey#66", APR.currentStep.ResetSecureButtonsByKey)--[[/APR_DIAG]]
-
 function APR.currentStep:ProcessPendingButtonResets()
     if InCombatLockdown() then
         return
     end
 
-    for questsListKey, _ in pairs(self.pendingButtonResets) do
-        self:ResetSecureButtonsByKey(questsListKey, true)
-        self.pendingButtonResets[questsListKey] = nil
+    for key, pending in pairs(self.pendingButtonResets) do
+        self.pendingButtonResets[key] = nil
+        for button, container in pairs(pending) do
+            if container.IconButton == button then
+                self:ResetSecureStepButton(container, key)
+            elseif container.RaidIconButton == button then
+                self:ResetSecureRaidIconButton(container, key)
+            end
+        end
     end
 end--[[APR_DIAG]]; APR.currentStep.ProcessPendingButtonResets = APRTrace("APR-Core/ui/route/CurrentStep.lua:1122:APR.currentStep:ProcessPendingButtonResets#67", APR.currentStep.ProcessPendingButtonResets)--[[/APR_DIAG]]
 
@@ -1393,7 +1393,15 @@ function APR.currentStep:AddStepButton(questsListKey, itemID, attribute, equipSl
 
     attribute = attribute or "item"
     local container = self.questsList[questsListKey] or self.fillersList[questsListKey]
-    if container then container.actionSeen = true end
+    if container then
+        container.actionSeen = true
+        -- A later render can reuse the same secure button before the queue drains.
+        local pending = self.pendingButtonResets[questsListKey]
+        if pending and container.IconButton then
+            pending[container.IconButton] = nil
+            if not next(pending) then self.pendingButtonResets[questsListKey] = nil end
+        end
+    end
     self:MaybeAttachRaidIconButton(questsListKey)
     if InCombatLockdown() then
         self.pendingButtonRequests[questsListKey] =
