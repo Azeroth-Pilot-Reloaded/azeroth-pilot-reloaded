@@ -99,11 +99,11 @@ function APR:NewModule(name)
     assert(name == "Settings")
     return self.settings
 end
-local ui = { HideFrame = noop, Hide = noop, SendGroupMessageDelete = noop,
+local ui = { HideFrame = noop, RefreshVisibility = noop, SendGroupMessageDelete = noop,
     SetCoord = noop, RequestData = noop, RefreshCurrentStepFrameAnchor = noop,
     RefreshFrameAnchor = noop, RefreshPartyFrameAnchor = noop, Refresh = noop,
     ToggleMapPins = noop }
-for _, key in ipairs({ "AFK", "ArrowFrame", "Arrow", "party", "currentStep", "questOrderList",
+for _, key in ipairs({ "AFK", "Arrow", "party", "currentStep", "questOrderList",
     "heirloom", "Buff", "XPBuffOverlay", "coordinate", "RouteSelection", "map" }) do
     APR[key] = ui
 end

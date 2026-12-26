@@ -1485,7 +1485,7 @@ function APR.settings:createBlizzOptions()
                                 disabled = APRTrace(
                                     "APR-Core/config/Config.lua:985:callback#89", --[[/APR_DIAG]]
                                     function()
-                                        return not self.profile.showArrow
+                                        return not self.profile.enableAddon or not self.profile.showArrow
                                     end --[[APR_DIAG]]
                                 ) --[[/APR_DIAG]],
                             },
@@ -1540,7 +1540,7 @@ function APR.settings:createBlizzOptions()
                                 disabled = APRTrace(
                                     "APR-Core/config/Config.lua:1022:callback#93", --[[/APR_DIAG]]
                                     function()
-                                        return not self.profile.showArrow
+                                        return not self.profile.enableAddon or not self.profile.showArrow
                                     end --[[APR_DIAG]]
                                 ) --[[/APR_DIAG]],
                             },
@@ -1571,7 +1571,7 @@ function APR.settings:createBlizzOptions()
                                 disabled = APRTrace(
                                     "APR-Core/config/Config.lua:1041:callback#96", --[[/APR_DIAG]]
                                     function()
-                                        return not self.profile.showArrow
+                                        return not self.profile.enableAddon or not self.profile.showArrow
                                     end --[[APR_DIAG]]
                                 ) --[[/APR_DIAG]],
                             },
@@ -1590,7 +1590,7 @@ function APR.settings:createBlizzOptions()
                                 disabled = APRTrace(
                                     "APR-Core/config/Config.lua:1056:callback#97", --[[/APR_DIAG]]
                                     function()
-                                        return not self.profile.showArrow
+                                        return not self.profile.enableAddon or not self.profile.showArrow
                                     end --[[APR_DIAG]]
                                 ) --[[/APR_DIAG]],
                             },
@@ -3292,16 +3292,14 @@ function APR.settings:ToggleAddon()
     if not self.profile.enableAddon then
         -- settings disable
         if APR.event and APR.event.CancelRouteValidation then APR.event:CancelRouteValidation(true) end
-        self.profile.showArrow = false
         APR.AFK:HideFrame()
-        APR.ArrowFrame:Hide()
+        APR.Arrow:RefreshVisibility()
         APR.party:SendGroupMessageDelete()
     else
         -- settings
         local startupRefreshPending = APR.startupQuestStatePending
             or (APR.event and APR.event.startupQuestStateRefreshPending)
         if APR.event and APR.event.ResumeRouteValidation then APR.event:ResumeRouteValidation() end
-        self.profile.showArrow = true
         APR.Arrow.currentStep = 0
         -- Startup owns its first snapshot and validated presentation. Ordinary
         -- reactivation must refresh events that were ignored while disabled.

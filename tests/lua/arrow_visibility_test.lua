@@ -52,9 +52,12 @@ function LibStub()
 end
 
 local playerX, playerY, facing, instanceID = -4272.50, -719.40, 0, 0
-local seconds = 0
+local seconds, positionReads = 0, 0
 function GetTime() return seconds end
-function UnitPosition() return playerY, playerX, 0, instanceID end
+function UnitPosition()
+    positionReads = positionReads + 1
+    return playerY, playerX, 0, instanceID
+end
 function GetPlayerFacing() return facing end
 local navigating, advanced, navigationUpdates = false, 0, 0
 local step = { LootMoney = { copper = 40 }, Coord = { x = -4281.07, y = -720.15 }, Range = 30 }
@@ -104,7 +107,59 @@ local function tick()
     end
 end
 
+-- Exercise the real settings toggle with both arrow frames, including the
+-- range watcher that can still be active while the artwork is hidden.
+local arrowProfile = APR.settings.profile
+dofile("APR-Core/config/Config.lua")
+APR.settings.profile = arrowProfile
+APR.AFK, APR.party = { HideFrame = noop }, {
+    SendGroupMessageDelete = noop, RequestData = noop, RefreshPartyFrameAnchor = noop,
+}
+APR.currentStep = { RefreshCurrentStepFrameAnchor = noop }
+APR.XPBuffOverlay, APR.map = { Refresh = noop }, { ToggleMapPins = noop }
+for _, key in ipairs({ "questOrderList", "heirloom", "Buff", "coordinate", "RouteSelection" }) do
+    APR[key] = { RefreshFrameAnchor = noop }
+end
+local function verifyToggle()
+    local profile, anchor = APR.settings.profile, APR.ArrowFrameM
+    step.NoArrow, step.Waypoint = nil, nil
+    for _, preference in ipairs({ false, true }) do
+        profile.enableAddon, profile.showArrow = true, preference
+        playerX, playerY = step.Coord.x + 8, step.Coord.y
+        refresh()
+        assert(not frame:IsShown() and (anchor.scripts.OnUpdate ~= nil) == preference)
+        anchor:Hide()
+        profile.enableAddon = false
+        APR.settings:ToggleAddon()
+        assert(profile.showArrow == preference, "Disabling APR preserves the player's arrow setting")
+        assert(not anchor.scripts.OnUpdate, "Disabling APR stops an already hidden range watcher")
+        anchor:Show()
+        refresh()
+        assert(not anchor.scripts.OnUpdate, "Refreshing in range cannot restart the disabled watcher")
+        local shows = frame.showCount
+        playerX = step.Coord.x + 60
+        refresh()
+        local reads = positionReads
+        arrow:RefreshVisibility()
+        assert(positionReads == reads, "Disabled visibility updates must not poll the player's position")
+        assert(not frame:IsShown() and not frame.scripts.OnUpdate and frame.showCount == shows,
+            "A refresh must not flash the arrow or wake disabled guidance")
+        profile.enableAddon = true
+        APR.settings:ToggleAddon()
+        assert(profile.showArrow == preference, "Enabling APR preserves the player's arrow setting")
+        assert(frame:IsShown() == preference and (frame.scripts.OnUpdate ~= nil) == preference)
+        profile.enableAddon = false
+        APR.settings:ToggleAddon()
+        assert(not frame:IsShown() and not frame.scripts.OnUpdate and not anchor.scripts.OnUpdate,
+            "Disabling APR outside range hides the arrow and stops both updates immediately")
+        profile.enableAddon = true
+        APR.settings:ToggleAddon()
+        assert(frame:IsShown() == preference and profile.showArrow == preference)
+    end
+end
+
 local function verifyNavigation()
+    verifyToggle()
     navigating, advanced, navigationUpdates = false, 0, 0
     playerX, playerY = -4272.50, -719.40
     step.NoArrow, step.Waypoint = nil, nil
@@ -330,7 +385,7 @@ assert(
 )
 arrow:Init()
 assert(profile.arrowTextScale == 1.25, "Reinitialization never repeats migration over a chosen text size")
-APR.settings.profile = { arrowScale = 1, arrowStyle = "apr" }
+APR.settings.profile = { enableAddon = true, arrowScale = 1, arrowStyle = "apr" }
 arrow:Init()
 assert(
     frame.distance:GetEffectiveScale() == 1 and APR.settings.profile.arrowTextScale == 1,

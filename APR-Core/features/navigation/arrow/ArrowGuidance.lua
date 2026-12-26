@@ -18,8 +18,8 @@ local mathAtan2 = Shared.mathAtan2
 local mathFloor = Shared.mathFloor
 
 local function CanShowArrow(instanceID)
-    if not APR.settings.profile.showArrow then return false end
-    if not APR.Arrow.Active then return false end
+    local profile = APR.settings.profile
+    if not profile.enableAddon or not profile.showArrow or not APR.Arrow.Active then return false end
     local navigation = APR.navigation
     local provisional = APR.Arrow.provisionalTarget
     if provisional then
@@ -280,11 +280,13 @@ local function UpdatePosition(self, playerX, playerY, facing, instanceID)
 end--[[APR_DIAG]]; UpdatePosition = APRTrace("APR-Core/features/navigation/arrow/ArrowGuidance.lua:114:UpdatePosition#4", UpdatePosition)--[[/APR_DIAG]]
 
 function APR.Arrow:UpdatePosition()
+    local profile = APR.settings.profile
     if
-        (not APR.ActiveRoute and not (APR.Services and APR.Services:GetStep()))
+        not self.Active
+        or not profile.enableAddon
+        or not profile.showArrow
+        or (not APR.ActiveRoute and not (APR.Services and APR.Services:GetStep()))
         or not APR.RouteQuestStepList
-        or not APR.settings.profile.showArrow
-        or not self.Active
     then
         self.positionCache = nil
         APR.ArrowFrame:Hide()

@@ -25,6 +25,7 @@ dofile("APR-Core/integrations/appearance/SkinRegistry.lua")
 dofile("APR-Core/ui/foundations/TextStyles.lua")
 dofile("APR-Core/features/navigation/Arrow.lua")
 local arrow, frame, profile = APR.Arrow, APR.ArrowFrame, APR.settings.profile
+profile.enableAddon = true
 profile.globalTextAppearance = APR:CreateTextAppearanceDefaults(false)
 profile.arrowTextAppearance = APR:CreateTextAppearanceDefaults(true)
 profile.arrowScale, profile.arrowTextScale, profile.arrowStyle = 1, 1.25, "classic"

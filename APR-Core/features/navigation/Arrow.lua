@@ -116,7 +116,8 @@ APR.ArrowFrame:SetScript("OnUpdate", nil)
 
 function APR.Arrow:RefreshActivity()
     local shown = APR.ArrowFrame:IsShown()
-    local active = self.Active and APR.settings.profile.showArrow
+    local profile = APR.settings.profile
+    local active = self.Active and profile.enableAddon and profile.showArrow
     local watchingRange = active and not shown and self.rangeTarget and APR.ActiveRoute and APR.RouteQuestStepList
     APR.ArrowFrame:SetScript("OnUpdate", active and shown and arrowPoll or nil)
     -- A hidden frame stops receiving OnUpdate. Its visible drag anchor can watch for a range exit.

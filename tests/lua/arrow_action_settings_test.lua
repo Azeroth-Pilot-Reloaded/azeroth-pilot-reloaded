@@ -42,12 +42,14 @@ assert(
     "Arrow option text must come directly from the imported CurseForge translations"
 )
 assert(caption.get({ "arrowActionText" }) == false)
-profile.enableAddon, profile.showArrow = true, true
-assert(not caption.disabled())
-profile.showArrow = false
-assert(caption.disabled(), "Caption controls require a visible arrow")
-profile.showArrow, profile.enableAddon = true, false
-assert(caption.disabled(), "Caption controls require APR to be enabled")
+for _, key in ipairs({ "arrowActionText", "lockArrow", "arrowScale", "arrowTextScale", "arrowFPS" }) do
+    profile.enableAddon, profile.showArrow = true, true
+    assert(not options[key].disabled())
+    profile.showArrow = false
+    assert(options[key].disabled(), key .. " requires a visible arrow")
+    profile.showArrow, profile.enableAddon = true, false
+    assert(options[key].disabled(), key .. " requires APR to be enabled")
+end
 profile.enableAddon = true
 local refreshes, sizes = {}, 0
 function APR:UpdateStep() refreshes[#refreshes + 1] = "step" end
