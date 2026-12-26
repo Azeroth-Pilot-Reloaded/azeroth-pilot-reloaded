@@ -2,7 +2,7 @@
 -- arrival can still be useful if it leaves enough resources to finish.
 -- Graph loading, candidate checks and result assembly all run through Step.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("search", 50) then return end
+if not Lib:BeginModule("search", 51) then return end
 Lib.Engine = {}
 local Engine = Lib.Engine
 local Search = {}
@@ -900,11 +900,13 @@ function Search:PrepareTerrainTargets(pending)
     local target = pending.walking[pending.index]
     pending.index = pending.index + 1
     if target then
+        if target == pending.label.node or pending.walkCache[target] ~= nil then return end
         if self.walkArrivalLabels and target ~= self.goalNode and not self.outgoing[target] and #self.actions == 0 then
+            -- The full search may need this landing as an intermediate walking point.
+            pending.filtered = true
             return
         end
-        if target ~= pending.label.node and target ~= self.blockedTerrainGoal and not self:WalkExcluded(pending.label.node,target) then
-            if pending.walkCache[target] ~= nil then return end
+        if target ~= self.blockedTerrainGoal and not self:WalkExcluded(pending.label.node, target) then
             local from, to = self.nodes[pending.label.node], self.nodes[target]
             self.walkChecks = self.walkChecks + 1
             if self.canWalk(from, to) then
