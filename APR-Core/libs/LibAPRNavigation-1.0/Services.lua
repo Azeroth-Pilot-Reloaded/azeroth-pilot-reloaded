@@ -1,6 +1,6 @@
 -- Reusable service discovery. All client observations and taxi data are injected.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("services", 16) then return end
+if not Lib:BeginModule("services", 17) then return end
 local Instance = Lib.Instance
 Lib.serviceLocations = Lib.serviceLocations or {}
 local PROFESSIONS = {
@@ -241,6 +241,8 @@ function ServiceRoute:Step(maxOperations, maxMilliseconds)
     if status == "cancelled" then self:Cancel(); return self.status end
     self.unresolvedSurface = self.unresolvedSurface or self.active.unresolvedSurface
     self.unresolvedStartSurface = self.unresolvedStartSurface or self.active.unresolvedStartSurface
+    -- Only a confirmed lack of an ordinary path can justify a last-resort recall.
+    if status == "no_path" and self.unresolvedSurface then status = "waiting_data" end
     if self.phase == "baseline" then
         self.baseline = result
         local threshold = self.options.hearthstoneThresholdSeconds or HEARTHSTONE_THRESHOLD_SECONDS
@@ -266,7 +268,6 @@ function ServiceRoute:Step(maxOperations, maxMilliseconds)
         result.withoutHearthstoneSeconds = self.baseline and self.baseline.totalSeconds or math.huge
         result.hearthstoneAllowed = self.phase == "recall"
     end
-    if status == "no_path" and self.unresolvedSurface then status = "waiting_data" end
     self.status, self.result, self.active = status, result, nil
     return status, result
 end
