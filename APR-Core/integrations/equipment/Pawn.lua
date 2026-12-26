@@ -69,9 +69,28 @@ local function character()
         end
         char.rewardPawnMigrated[context.legacyKey] = true
     end
-    return char
+    return char, context
 end--[[APR_DIAG]]
 character = APRTrace("APR-Core/integrations/equipment/Pawn.lua:37:character#4", character)--[[/APR_DIAG]]
+
+-- Keep the existing per-character discovery baseline. Decisions made after
+-- discovery apply only to the build that saw this version of the scale.
+local function buildDecisions(char, key)
+    local seen = char.rewardPawnSeen
+    if type(seen.byBuild) ~= "table" then seen.byBuild = {} end
+    if type(seen.byBuild[key]) ~= "table" then seen.byBuild[key] = {} end
+    return seen.byBuild[key]
+end--[[APR_DIAG]]; buildDecisions = APRTrace("APR-Core/integrations/equipment/Pawn.lua:73:buildDecisions#5", buildDecisions)--[[/APR_DIAG]]
+
+local function scaleDecision(char, decisions, scale)
+    local decision = decisions[scale.name]
+    if type(decision) == "table" then
+        if decision.fingerprint ~= scale.fingerprint then return "pending" end
+        return decision.declined and "declined" or "confirmed"
+    end
+    if scale.custom and char.rewardPawnSeen.fingerprints[scale.name] ~= scale.fingerprint then return "pending" end
+    return "confirmed"
+end--[[APR_DIAG]]; scaleDecision = APRTrace("APR-Core/integrations/equipment/Pawn.lua:80:scaleDecision#6", scaleDecision)--[[/APR_DIAG]]
 
 local function specializationKey()
     return APR:GetRewardBuildContext().key
@@ -214,7 +233,7 @@ PawnRewards.ReadScales =
     APRTrace("APR-Core/integrations/equipment/Pawn.lua:142:PawnRewards:ReadScales#15", PawnRewards.ReadScales)--[[/APR_DIAG]]
 
 function PawnRewards:UpdateSnapshot()
-    local char = character()
+    local char, context = character()
     local scales = self:ReadScales()
     self.scales, self.ready = scales or {}, scales ~= nil
     if not char or not scales then
@@ -241,14 +260,19 @@ function PawnRewards:UpdateSnapshot()
             char.rewardPawnScales[key] = nil
         end
     end
-    local key = specializationKey()
+    local key = context.key
     local selected = char.rewardPawnScales[key]
+    local decisions = buildDecisions(char, key)
     local pending = {}
     for name, scale in pairs(scales) do
-        local selectedChanged = selected and selected.name == name and selected.fingerprint ~= scale.fingerprint
-        if selected and selected.name == name and not selectedChanged then
-            if scale.custom then seen.fingerprints[name] = scale.fingerprint end
-        elseif selectedChanged or (scale.custom and seen.fingerprints[name] ~= scale.fingerprint) then
+        if selected and selected.name == name then
+            if selected.fingerprint ~= scale.fingerprint then
+                pending[name] = scale
+            elseif not decisions[name] then
+                -- Preserve a choice saved before decisions were tracked per build.
+                decisions[name] = { fingerprint = scale.fingerprint }
+            end
+        elseif scaleDecision(char, decisions, scale) == "pending" then
             pending[name] = scale
         end
     end
@@ -307,7 +331,8 @@ function PawnRewards:TryPrompt()
         if not current or current.fingerprint ~= prompt.fingerprint then return end
         local char = character()
         if not char then return end
-        char.rewardPawnSeen.fingerprints[prompt.name] = prompt.fingerprint
+        local decisions = buildDecisions(char, prompt.key)
+        decisions[prompt.name] = { fingerprint = prompt.fingerprint, declined = not accept }
         if accept then
             char.rewardPawnScales[prompt.key] = { name = prompt.name, fingerprint = prompt.fingerprint }
         else
@@ -414,25 +439,37 @@ end--[[APR_DIAG]]; matchesAutomaticBuild = APRTrace("APR-Core/integrations/equip
 
 function PawnRewards:GetAutomaticScale()
     if self.active == false or not pawnReady() then return end
-    local context = APR:GetRewardBuildContext()
+    local char, context = character()
+    if not char then return end
     local candidate
     for name, record in pairs(self:ReadScales() or {}) do
         local scale = PawnCommon.Scales[name]
         if record.visible and matchesAutomaticBuild(scale, context) then
             if candidate then return end -- No arbitrary tie-break between different weights.
-            candidate = name
+            candidate = record
         end
     end
-    return candidate
+    if not candidate then return end
+    -- Check the live fingerprint even before a queued refresh notices an edit.
+    local decisions = buildDecisions(char, context.key)
+    local state = scaleDecision(char, decisions, candidate)
+    if state == "declined" then return end
+    if state == "pending" then return nil, candidate.name end
+    -- Only a provider actually used for automatic scoring needs a baseline.
+    if not candidate.custom and not decisions[candidate.name] then
+        decisions[candidate.name] = { fingerprint = candidate.fingerprint }
+    end
+    return candidate.name
 end--[[APR_DIAG]]; PawnRewards.GetAutomaticScale = APRTrace("APR-Core/integrations/equipment/Pawn.lua:13:PawnRewards:GetAutomaticScale#2", PawnRewards.GetAutomaticScale)--[[/APR_DIAG]]
 
 function PawnRewards:GetSelectedScale()
     if not self.ready and pawnReady() then self:UpdateSnapshot() end
-    local char = character()
-    local record = char and char.rewardPawnScales[specializationKey()]
+    local char, context = character()
+    local record = char and char.rewardPawnScales[context.key]
     if type(record) ~= "table" or type(record.name) ~= "string" or type(record.fingerprint) ~= "string" then
         if type(record) == "table" and record.mode == "apr" then return "apr", true end
-        local automatic = self:GetAutomaticScale()
+        local automatic, pending = self:GetAutomaticScale()
+        if pending then return "pawn:" .. pending, false end
         return automatic and ("pawn:" .. automatic) or "apr", true
     end
     -- Choice and availability are independent: an unresolved explicit choice
@@ -461,9 +498,10 @@ PawnRewards.GetSelectedScale =
 
 function PawnRewards:SetSelectedScale(name)
     self:UpdateSnapshot()
-    local char = character()
+    local char, context = character()
     if not char then return false end
-    local key = specializationKey()
+    local key = context.key
+    local decisions = buildDecisions(char, key)
     if name == "apr" or name == "auto" then
         char.rewardPawnScales[key] = name == "apr" and { mode = "apr" } or nil
     else
@@ -473,12 +511,15 @@ function PawnRewards:SetSelectedScale(name)
         local scale = self.scales[name]
         if not self.ready or not scale then return false end
         char.rewardPawnScales[key] = { name = name, fingerprint = scale.fingerprint }
-        char.rewardPawnSeen.fingerprints[name] = scale.fingerprint
+        decisions[name] = { fingerprint = scale.fingerprint }
     end
     self:CancelPrompt()
-    -- An explicit settings choice resolves the currently offered alternatives.
+    -- Dismissing other offers via settings must not approve them for automatic use.
+    local selected = char.rewardPawnScales[key]
     for pendingName, scale in pairs(self.pending or {}) do
-        char.rewardPawnSeen.fingerprints[pendingName] = scale.fingerprint
+        if not selected or selected.name ~= pendingName then
+            decisions[pendingName] = { fingerprint = scale.fingerprint, declined = true }
+        end
     end
     self.pending = {}
     self:RefreshScoringContext()

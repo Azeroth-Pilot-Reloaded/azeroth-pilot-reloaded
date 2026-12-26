@@ -1,6 +1,6 @@
 -- Pawn is an optional scorer. Invented scales exercise its public contracts,
 -- explicit selection and mutation lifecycle without shipping external weights.
-local function newEnvironment(saved, pawnScales)
+local function newEnvironment(saved, pawnScales, client)
     local env = {
         now = 0,
         timers = {},
@@ -26,6 +26,8 @@ local function newEnvironment(saved, pawnScales)
         return { GetLocale = function() return strings end }
     end
     APR = {
+        GAME_VERSIONS = { Retail = "retail", Forever = "forever" },
+        GetGameVersion = function() return client or "retail" end,
         settings = {
             db = { char = saved or {} },
             profile = { enableAddon = true, autoHandIn = true, autoHandInChoice = true },
@@ -841,6 +843,80 @@ local combatOffer = env.prompts[2]
 module:OnDisable()
 combatOffer.accept()
 assert(module:GetSelectedScale() == "apr" and not next(module.events), "Disabling the integration retires bag-only callbacks")
+
+-- A uniquely matching scale cannot bypass a pending or refused weight change.
+for _, client in ipairs({ "retail", "forever" }) do
+    for _, explicit in ipairs({ false, true }) do
+        for _, provider in ipairs({ false, true }) do
+            local character, scales = {}, {
+                Unique = { Values = { Intellect = 2 }, ClassID = 8, SpecID = 1, Provider = provider and "Fixture" or nil },
+            }
+            local e = newEnvironment(character, scales, client)
+            local m = e.module
+            if explicit then assert(m:SetSelectedScale("Unique")) end
+            local old = m:GetScorer()
+            assert(old("item:700010") == 20)
+            PawnSetStatValue("Unique", "Intellect", 9)
+            assert(pending(m, "pawn:Unique"), "A uniquely matching edit must wait even before the refresh timer")
+            assert(select(2, old("item:700010")) == false)
+            e:Advance(0.25)
+            assert(e.visible and pending(m, "pawn:Unique"), "Automatic selection cannot bypass a live offer")
+            e.visible.cancel()
+            assert(m:GetSelectedScale() == "apr" and select(2, m:GetScorer()) == "apr",
+                "A refused scale cannot be reselected by its class/build match")
+            e = newEnvironment(character, scales, client)
+            m = e.module
+            assert(not e.visible and select(2, m:GetScorer()) == "apr", "The refusal survives a reload")
+            assert(m:SetSelectedScale("auto") and select(2, m:GetScorer()) == "apr",
+                "Automatic mode still honors the refusal")
+            assert(m:SetSelectedScale("pawn:Unique") and m:GetScorer()("item:700010") == 90,
+                "An explicit selection can approve the same version later")
+            assert(m:SetSelectedScale("auto") and m:GetScorer()("item:700010") == 90)
+            PawnSetStatValue("Unique", "Intellect", 4)
+            e:Advance(0.25)
+            assert(e.visible and pending(m, "pawn:Unique"), "A subsequent edit needs a new decision")
+            e.visible.accept()
+            assert(m:GetScorer()("item:700010") == 40)
+            e = newEnvironment(character, scales, client)
+            assert(not e.visible and e.module:GetScorer()("item:700010") == 40)
+            PawnImportScale("Other", 12)
+            e:Advance(0.25)
+            assert(e.visible and e.module:GetScorer()("item:700010") == 40)
+            e.visible.cancel()
+            assert(e.module:GetScorer()("item:700010") == 40, "An unrelated decline preserves the active choice")
+        end
+    end
+end
+
+-- Settings may retire a live offer without granting permission to use its weights.
+do
+    local e = newEnvironment(nil, { Unique = { Values = { Intellect = 2 }, ClassID = 8, SpecID = 1 } })
+    local m = e.module
+    PawnSetStatValue("Unique", "Intellect", 9)
+    e:Advance(0.25)
+    local retired = assert(e.visible)
+    assert(m:SetSelectedScale("apr") and m:SetSelectedScale("auto"))
+    retired.accept()
+    assert(not e.visible and select(2, m:GetScorer()) == "apr")
+    assert(m:SetSelectedScale("Unique") and m:GetScorer()("item:700010") == 90)
+end
+
+-- A decision only belongs to the build that received the offer.
+do
+    local scales = { Mage = { Values = { Intellect = 2 }, ClassID = 8, SpecID = 1 } }
+    local e = newEnvironment({}, scales, "forever")
+    PawnSetStatValue("Mage", "Intellect", 9)
+    e:Advance(0.25)
+    e.visible.cancel()
+    assert(APR:SetRewardBuild("1"))
+    assert(e.visible and pending(e.module, "pawn:Mage"))
+    e.visible.accept()
+    assert(e.module:GetScorer()("item:700010") == 90)
+    assert(APR:SetRewardBuild("auto"))
+    assert(not e.visible and select(2, e.module:GetScorer()) == "apr", "Another build cannot override the refusal")
+    local other = newEnvironment({}, scales, "forever")
+    assert(not other.visible and other.module:GetScorer()("item:700010") == 90, "Decisions stay on the character")
+end
 
 -- Automatic selection uses metadata, never the order or display name of scales.
 do
