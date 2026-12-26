@@ -2,7 +2,7 @@
 -- arrival can still be useful if it leaves enough resources to finish.
 -- Graph loading, candidate checks and result assembly all run through Step.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("search", 47) then return end
+if not Lib:BeginModule("search", 48) then return end
 Lib.Engine = {}
 local Engine = Lib.Engine
 local Search = {}
@@ -23,16 +23,17 @@ local function IsPosition(position)
 end
 
 local function PositionKey(position, walkingProvider)
-    -- Map identity matters even where two map layers share world coordinates:
-    -- an item may be usable on one layer and forbidden on another.
+    -- Nodes and walking proofs must distinguish map layers and phase access
+    -- even when a shared observer and a restricted destination coincide.
     return string.format(
-        "%s:%.5f:%.5f:%s:%s:%s:%s:%s:%s:%s",
+        "%s:%.5f:%.5f:%s:%s:%s:%s:%s:%s:%s:%s",
         tostring(position.instanceID),
         position.x,
         position.y,
         tostring(position.uiMapID or ""),
         tostring(position.region or ""),
         tostring(position.accessKey or ""),
+        tostring(not not position.phaseAgnostic),
         tostring(position.noAutoconnect or false),
         tostring(position.z or (walkingProvider and "" or 0)),
         tostring(position.floor or ""),
