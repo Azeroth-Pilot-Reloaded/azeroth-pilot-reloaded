@@ -1,7 +1,7 @@
 -- Project endpoints into world coordinates and identify their access regions.
 -- A shared position alone does not permit walking through a required entrance.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("geography", 29) then return end
+if not Lib:BeginModule("geography", 30) then return end
 local Instance = Lib.Instance
 -- These defaults are read-only, including CheckRequirements' character input.
 -- Reuse them across walking checks and retries of unavailable map ancestry.
@@ -32,9 +32,8 @@ function Instance:GetMapAncestryInfo(mapID)
     end
     -- Map ancestry is static within a client session. Missing records during
     -- loading must remain retryable; InvalidatePositionCache clears successes.
-    if info and type(info.mapType) == "number" and type(info.parentMapID) == "number" then
-        self.mapInfos[mapID] = info
-    end
+    if type(info) ~= "table" or not Finite(info.mapType) or not Finite(info.parentMapID) then return nil end
+    self.mapInfos[mapID] = info
     return info
 end
 
@@ -156,6 +155,8 @@ local function InPolygon(x, y, vertices)
     return inside
 end
 
+-- nil alone means outside all local regions. nil, true means that the
+-- first matching region cannot yet be determined, even for a world point.
 function Instance:GetLocationAccessKey(position)
     if position.accessKey then return position.accessKey end
     local regions = (self.config.LocalRegions or EMPTY)[position.uiMapID]
@@ -176,23 +177,23 @@ function Instance:GetLocationAccessKey(position)
             end
         end
         local geometry = self.localRegionGeometry[region]
-        if not geometry and self.env.mapToWorld and (region.center or region.polygon) then
+        if not geometry and (region.center or region.polygon) then
+            if not self.env.mapToWorld then return nil, true end
             geometry = { vertices = {} }
             for _, point in ipairs(region.polygon or { region.center }) do
                 local world, x, y = self.env.mapToWorld(position.uiMapID, point[1], point[2])
                 if
-                    world == nil
+                    not Finite(world)
                     or not Finite(x)
                     or not Finite(y)
                     or (geometry.instanceID ~= nil and geometry.instanceID ~= world)
                 then
-                    geometry = nil
-                    break
+                    return nil, true
                 end
                 geometry.instanceID = world
                 geometry.vertices[#geometry.vertices + 1] = { x = x, y = y }
             end
-            if geometry then self.localRegionGeometry[region] = geometry end
+            self.localRegionGeometry[region] = geometry
         end
         if
             geometry
@@ -265,7 +266,11 @@ function Instance:NormalizeLocation(location, hint)
     }
     if type(location.indoors) == "boolean" then position.indoors = location.indoors end
     if remap and remap.indoors ~= nil then position.indoors = remap.indoors end
-    position.accessKey = self:GetLocationAccessKey(position)
+    local key, pending = self:GetLocationAccessKey(position)
+    -- Search and zone indexes group endpoints by the stored access key.
+    -- An unresolved point must never enter the public bucket or its cache.
+    if pending then return nil, true end
+    position.accessKey = key
     position.region = self:GetPositionRegion(position)
     return position
 end
@@ -303,7 +308,7 @@ function Instance:GetPositionRegion(position)
         if not current or current == 0 or seen[current] then return nil end
         seen[current] = true
         local info = self:GetMapAncestryInfo(current)
-        if not info then return nil end
+        if not info then return nil, self.env.getMapInfo ~= nil end
         if isolation == nil then isolation = isolatedAreas[current] end
         local override = mapTypeOverrides[current]
         local mapType = override and override.mapType or info.mapType
@@ -349,9 +354,16 @@ function Instance:IsSameAccessRegion(from, to)
     if not from or not to or self:GetWorldInstanceID(from.instanceID) ~= self:GetWorldInstanceID(to.instanceID) then
         return false
     end
-    if self:GetLocationAccessKey(from) ~= self:GetLocationAccessKey(to) or from.floor ~= to.floor then return false end
-    local source, target = self:GetPositionRegion(from), self:GetPositionRegion(to)
-    return source ~= nil and source == target
+    if from.floor ~= to.floor then return false end
+    local fromKey, fromPending = self:GetLocationAccessKey(from)
+    if fromPending then return false, true end
+    local toKey, toPending = self:GetLocationAccessKey(to)
+    if toPending then return false, true end
+    if fromKey ~= toKey then return false end
+    local source, sourcePending = self:GetPositionRegion(from)
+    if not source then return false, sourcePending end
+    local target, targetPending = self:GetPositionRegion(to)
+    return source == target, targetPending
 end
 
 function Instance:GetExteriorWalkingMap(position)
@@ -370,10 +382,11 @@ end
 
 function Instance:CanWalk(from, to)
     if not from or not to or from.noAutoconnect or to.noAutoconnect then return false end
-    if not self:IsSameAccessRegion(from, to) then return false end
+    local same, pending = self:IsSameAccessRegion(from, to)
+    if not same then return false, pending end
     if self.config.MapRequirements then
-        local fromRule = not from.phaseAgnostic and self:GetMapAccessRequirements(from.uiMapID)
-        local toRule = not to.phaseAgnostic and self:GetMapAccessRequirements(to.uiMapID)
+        local fromRule, fromPending = self:GetEndpointAccessRequirements(from)
+        local toRule, toPending = self:GetEndpointAccessRequirements(to)
         if fromRule or toRule then
             local character = self.phaseCharacter or (self.env.getCharacter and self.env.getCharacter()) or EMPTY
             if fromRule and self:CheckRequirements(fromRule, character) ~= true then
@@ -386,6 +399,7 @@ function Instance:CanWalk(from, to)
             end
             if toRule and toRule ~= fromRule and self:CheckRequirements(toRule, character) ~= true then return false end
         end
+        if fromPending or toPending then return false, true end
     end
     return true
 end
@@ -466,8 +480,11 @@ function Instance:GetJourneyWalkingBucket(position)
     if not open or not open[zone] then return zone end
 end
 
+-- The second return is true while map data is missing. Zone routing must
+-- defer that join even when two endpoints have identical coordinates.
 function Instance:CanWalkJourney(from, to)
-    return not self:RequiresJourneyCrossing(from, to) and self:CanWalk(from, to)
+    if self:RequiresJourneyCrossing(from, to) then return false end
+    return self:CanWalk(from, to)
 end
 
 function Instance:IsHearthstoneTooClose(from, to)
@@ -574,13 +591,14 @@ function Instance:ResolvePosition(definition, context)
         if snapshot and snapshot[definition.dynamic] ~= nil then
             return snapshot[definition.dynamic] or nil
         end
-        local position
+        local position, pending
         if definition.dynamic == "player" then
             position = context.playerPosition or context.start
         elseif self.env.getDynamicPosition then
-            position = self.env.getDynamicPosition(definition.dynamic)
+            position, pending = self.env.getDynamicPosition(definition.dynamic)
         end
-        position = position and self:NormalizeLocation(position) or nil
+        if position then position, pending = self:NormalizeLocation(position) end
+        if pending == true then return nil, true end
         -- Only an edge builder supplies this cache. Ordinary API calls still
         -- read the current bind, house or player position.
         if snapshot then snapshot[definition.dynamic] = position or false end
@@ -588,8 +606,8 @@ function Instance:ResolvePosition(definition, context)
     end
     local cached = self.positions[definition]
     if cached then return cached end
-    local position = self:NormalizeLocation(definition)
+    local position, pending = self:NormalizeLocation(definition)
     -- Failed lookups during loading are deliberately not cached.
     if position and position.region then self.positions[definition] = position end
-    return position
+    return position, pending
 end

@@ -1,5 +1,5 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("conditions", 16) then return end
+if not Lib:BeginModule("conditions", 17) then return end
 local Instance = Lib.Instance
 
 local function Contains(values, wanted)
@@ -111,38 +111,54 @@ end
 
 -- Map-wide access rules apply to every transport type, including personal
 -- teleports and projected world coordinates. Geometry itself stays reusable.
+-- A second result of true means the outdoor ancestry is still loading.
+-- Without a map provider only explicit rules (including aliases) apply.
 function Instance:GetMapAccessRequirements(mapID)
     local rules = self.config.MapRequirements
-    if not rules or not mapID then return nil end
+    if not rules or not mapID or mapID == 0 then return nil end
+    if not self.env.getMapInfo then return rules[self:GetAccessMapID(mapID)] end
     self.mapAccessRequirements = self.mapAccessRequirements or {}
     local cached = self.mapAccessRequirements[mapID]
     if cached ~= nil then return cached or nil end
+    if not next(rules) then return nil end
     local original, seen = mapID, {}
     for _ = 1, 50 do
         mapID = self:GetAccessMapID(mapID)
-        if not mapID or mapID == 0 or seen[mapID] then
+        if not mapID or mapID == 0 then
             self.mapAccessRequirements[original] = false
             return nil
         end
+        if seen[mapID] then return nil, true end
         seen[mapID] = true
         if rules[mapID] then
             self.mapAccessRequirements[original] = rules[mapID]
             return rules[mapID]
         end
+        if self.entranceMaps and self.entranceMaps[mapID] then return nil end
         local info = self:GetMapAncestryInfo(mapID)
-        if not info then return nil end -- Retry incomplete ancestry later.
+        if not info then return nil, true end
         mapID = OutdoorParent(self, mapID, info)
     end
+    return nil, true
 end
 
+function Instance:GetEndpointAccessRequirements(point)
+    if not point or point.phaseAgnostic then return end
+    return self:GetMapAccessRequirements(point.uiMapID)
+end
+
+-- Carry incomplete ancestry in the conjunction so all callers (including
+-- ZoneGraph and entrances) get nil from CheckRequirements unless another
+-- clause already proves the link closed. Rebuild it on every new request.
 function Instance:GetTravelRequirements(requirements, from, to)
     if not self.config.MapRequirements then return requirements end
-    local fromRule = from and not from.phaseAgnostic and self:GetMapAccessRequirements(from.uiMapID)
-    local toRule = to and not to.phaseAgnostic and self:GetMapAccessRequirements(to.uiMapID)
+    local fromRule, fromPending = self:GetEndpointAccessRequirements(from)
+    local toRule, toPending = self:GetEndpointAccessRequirements(to)
+    local pending = fromPending or toPending
     if not fromRule then
         fromRule, toRule = toRule, nil
     end
-    if not fromRule then return requirements end
+    if not fromRule and not pending then return requirements end
     if not toRule or toRule == fromRule then toRule = nil end
     -- There are only two endpoints. Keep identity-based deduplication without
     -- temporary endpoint/seen tables, and allocate only when a rule is added.
@@ -152,7 +168,7 @@ function Instance:GetTravelRequirements(requirements, from, to)
     else
         additions = { fromRule, toRule }
     end
-    return { all = additions }
+    return { all = additions, pendingMapAccess = pending }
 end
 
 -- Three outcomes: true, false, or nil (the client cannot currently answer).
@@ -357,6 +373,8 @@ function Instance:CheckRequirements(requirements, character)
             if type(character.inRaid) == "boolean" then result = character.inRaid == value end
         elseif key == "housing" then
             if self.env.getDynamicPosition then result = self.env.getDynamicPosition("housing") ~= nil end
+        elseif key == "pendingMapAccess" and value == true then
+            result = nil
         else
             return false, "unknown_requirement:" .. tostring(key)
         end
@@ -424,6 +442,9 @@ end
 -- the same predicates as routing, including alternatives, negation and unknowns.
 function Instance:GetRequirementFailures(requirements, character, expected)
     if expected == nil then expected = true end
+    -- Map loading is reported by pendingData. Only the known clauses of a
+    -- travel conjunction can describe something the character must unlock.
+    if requirements and requirements.pendingMapAccess then requirements = { all = requirements.all } end
     local state = self:CheckRequirements(requirements, character)
     if state == expected then return nil end
     local children, keys = {}, {}

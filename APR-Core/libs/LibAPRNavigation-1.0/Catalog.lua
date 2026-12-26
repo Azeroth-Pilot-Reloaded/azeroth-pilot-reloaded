@@ -1,7 +1,7 @@
 -- Turn declarative connections into usable edges for one character snapshot.
 -- Each build owns its API cache and yields between connection directions.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("catalog", 29) then return end
+if not Lib:BeginModule("catalog", 30) then return end
 local Instance = Lib.Instance
 local EdgeBuild = {}
 EdgeBuild.__index = EdgeBuild
@@ -339,13 +339,14 @@ end
 function EdgeBuild:AddDirection(definition, prepared, source, destination, suffix)
     local blockedRequirements = prepared.blockedRequirements
     local pendingRequirements = prepared.pendingRequirements
-    local from = self.snapshot:ResolvePosition(source, self.context)
-    local to = self.snapshot:ResolvePosition(destination, self.context)
+    local from, fromPending = self.snapshot:ResolvePosition(source, self.context)
+    local to, toPending = self.snapshot:ResolvePosition(destination, self.context)
     if not from or not to then
         self.metadata.skipped = self.metadata.skipped + 1
         -- An unobserved bind or house is an unavailable optional shortcut.
-        -- A missing map projection may become available after loading.
-        if (not from and not IsUnknownOptionalPosition(source)) or (not to and not destination.dynamic) then
+        -- An observed shortcut can still be waiting for its local projection.
+        if fromPending or toPending or (not from and not IsUnknownOptionalPosition(source))
+            or (not to and not destination.dynamic) then
             self.metadata.waitingData = true
         end
         return
@@ -356,9 +357,12 @@ function EdgeBuild:AddDirection(definition, prepared, source, destination, suffi
     end
     if definition.originRadius then
         local origin = self.context.playerPosition
-        if not origin or type(origin.x) ~= "number" or type(origin.y) ~= "number"
-            or not self.owner:IsSameAccessRegion(origin, from)
-            or not ((origin.x - from.x)^2 + (origin.y - from.y)^2 <= definition.originRadius^2) then return end
+        if not origin or type(origin.x) ~= "number" or type(origin.y) ~= "number" then return end
+        local inRange = (origin.x - from.x)^2 + (origin.y - from.y)^2 <= definition.originRadius^2
+        if not inRange then return end
+        local same, pending = self.owner:IsSameAccessRegion(origin, from)
+        if pending then self.metadata.waitingData = true end
+        if not same then return end
     end
 
     local innRecall = destination.dynamic == "bind" or definition.routeAction == "UseHS"
@@ -521,6 +525,18 @@ function EdgeBuild:Cancel()
     self.edges, self.snapshot, self.prepared, self.preparation = nil, nil, nil, nil
 end
 
+local function PendingEndpointAccess(data, point)
+    if type(point) ~= "table" or not point.uiMapID then return end
+    if data.config.MapRequirements then
+        local _, pending = data:GetEndpointAccessRequirements(point)
+        if pending then return true end
+    end
+    if data.config.LocalRegions and point.instanceID ~= nil and type(point.x) == "number" and type(point.y) == "number" then
+        local _, projectionPending = data:GetLocationAccessKey(point)
+        return projectionPending
+    end
+end
+
 function EdgeBuild:Step(maxOperations, maxMilliseconds)
     if self.status == "planning" then
         maxOperations = maxOperations or 32
@@ -534,7 +550,16 @@ function EdgeBuild:Step(maxOperations, maxMilliseconds)
             self:Advance()
             operations = operations + 1
         end
-        if self.index > #self.definitions then self.status = "ready" end
+        if self.index > #self.definitions then
+            -- A missing first or last walk can disconnect even the diagnostic
+            -- graph. Only the requested endpoints justify a journey-wide wait.
+            local context = self.context
+            if not context.connectionID and context.start and context.goal and
+                (PendingEndpointAccess(self.snapshot, context.start) or PendingEndpointAccess(self.snapshot, context.goal)) then
+                self.metadata.waitingData, self.metadata.reason = true, "pending_map_access"
+            end
+            self.status = "ready"
+        end
     end
     local edges, metadata = self:GetResult()
     return self.status, edges, metadata
