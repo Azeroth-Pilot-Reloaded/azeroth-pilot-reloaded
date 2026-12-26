@@ -81,10 +81,8 @@ local function IndexUnlocks(catalogue, revision)
             if kind == "a" or field == "sojournerAchievementID" then
                 if P.Integer(child, 1, 100000000) then index["a" .. child] = child end
             elseif kind then
-                if P.Array(child, 10000) then
-                    local key = APR:RouteUnlockKey(kind, child)
-                    if key then index[key] = child end
-                end
+                local key = APR:RouteUnlockKey(kind, child)
+                if key then index[key] = child end
             elseif type(child) == "table" and (prefab or type(field) == "number" or containers[field]) then
                 scan(child, field == "prefab")
             end

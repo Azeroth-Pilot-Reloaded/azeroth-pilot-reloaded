@@ -56,6 +56,12 @@ quick.syncFallback = "normal"
 local optional = route("optional", "Optional", { IsQuestsCompletedOnAccount = { 21, 22 } })
 optional.category, optional.sojournerAchievementID = APR.CATEGORIES.Sojourner, 13
 local one = { IsOneOfQuestsCompletedOnAccount = { 23, 24 } }
+route("sparse", "Sparse", { IsOneOfQuestsCompletedOnAccount = { 23, 24, [10] = 25 } })
+-- 256 three-digit IDs plus the prefix and separators fill a 1024-byte key.
+local limit = {}
+for id = 100, 355 do limit[#limit + 1] = id end
+owner.account[100], guest.account[100] = true, true
+route("boundary", "Boundary", { IsOneOfQuestsCompletedOnAccount = limit })
 local mixed = { AllOf = {
     { HasAchievement = 12 }, { Not = { IsQuestsCompletedOnAccount = { 21, 22 } } },
     { AnyOf = { one, { Class = "MAGE" } } },
@@ -116,6 +122,16 @@ negotiate()
 assert(not APR:CanStartRoute("quick") and APR:GetRouteVisibility("normal") == "visible")
 assert(not APR:CanStartRoute("optional"))
 assert(APR:StepFilterQoL(mixed) and APR:StepFilterQoL(one), "Different alternatives satisfy the same gate")
+assert(not APR:CanStartRoute("sparse"), "Malformed lists cannot borrow a valid prefix's unlock")
+assert(APR:CanStartRoute("boundary"))
+local oversized = APR.PathSharingProtocol.Copy(limit)
+oversized[256] = 1000
+setmetatable(APR.routeSyncFlags, { __index = function() error("Invalid keys must not query the snapshot") end })
+for _, ids in ipairs({ {}, { 21, "22" }, { 23, 24, extra = 25 }, oversized }) do
+    assert(APR:MeetsRouteUnlocks({ IsQuestsCompletedOnAccount = ids }) == false)
+    assert(APR:StepFilterQoL({ IsOneOfQuestsCompletedOnAccount = ids }) == false)
+end
+setmetatable(APR.routeSyncFlags, nil)
 assert(APR:StepFilterQoL(normal.steps[1]) and not APR:StepFilterQoL(normal.steps[2]))
 assert(APR:AreConditionalFiltersMet({ DontHaveAchievement = 11, Class = "WARRIOR", IsQuestCompleted = 31 }))
 assert(not APR:AreConditionalFiltersMet({ DontHaveAchievement = 11, Class = "MAGE" }))
