@@ -91,6 +91,9 @@ selected providers retain their choice across reloads, and changed weights wait
 for confirmation; bag offers pin that identity through scanning and acceptance.
 All combinations of automatic quest rewards and character bag suggestions cover
 weight confirmations, consumer opt-outs, combat deferral and stale callbacks.
+The tests also check that automatic selection honors a refusal after reload,
+that the decision belongs to the character and build, and that an explicit
+choice can approve the same weights later.
 `pawn_recommendations_test.lua` checks synthetic Retail/Forever recommendation
 filters, equipped baselines, offhand destinations, live settings/level changes
 and stale scorers without loading external weights.
@@ -152,11 +155,17 @@ character eligibility, future chapters, popup scope and label/progress tests.
 `speedrun_prefab_test.lua` invokes the real browser button with invented Forever
 graphs. It checks ranked successor selection with fallback from dead ends,
 strict character/spec/quest predicates, future entry levels, prerequisite gates,
-completed/partial progress, cyclic or incomplete chains, atomic refusal and the
-unchanged Retail builder. Forever Speedrun metadata ranks successors by `index`;
+completed/partial progress, cyclic or incomplete chains, atomic refusal and
+Retail availability. Forever Speedrun metadata ranks successors by `index`;
 `endLevel` explicitly declares an authored terminal milestone. Recommended
 `levelRange` remains display-only and cannot certify a complete plan. These
 priorities describe the authored fast path, not measured completion times.
+`retail_prefab_test.lua` drives Speedrun, All Quests and the level-up prompt.
+It checks that stale offers and failed plans preserve the path and its variants,
+and that a complete replacement includes prerequisites and publishes once.
+`route_sync_test.lua` also checks restoration after a failed group selection.
+`specialization_route_test.lua` changes the specialization and route eligibility
+while a prompt is open and checks both routes' progress after confirmation.
 `route_character_recommendations_test.lua` covers manual Forever entry with race
 and class advice, live warnings and confirmation, strict factions/starters/Mage
 AoE, nested predicates, localized label fallbacks and unchanged step filters.
@@ -319,6 +328,14 @@ API variants. `merchant_supply_settings_test.lua` checks the disabled profile
 default, Automation visibility and immediate opt-in at an open merchant. In game,
 verify manual buying and skipping with the option off, then toggle it during a
 partial purchase on Retail and Forever; quest purchases must remain automatic.
+
+`merchant_optional_test.lua` holds the opening balance constant while the
+merchant receives requests. It reverses offer order and checks required costs,
+reserves, missing prices, bundle sizes, limited stock and partial receipts.
+`pickup_lookahead_test.lua` changes conditions between NPC selection and quest
+acceptance, including duplicate quest IDs on different branches.
+`taxi_discovery_test.lua` checks manual and automatic flights separately from
+timer visibility, node discovery and step advancement.
 
 `memory_recycling_test.lua` covers changing current steps and actions, repeated
 combat transitions, image previews, route configuration lists and heirloom buttons.
