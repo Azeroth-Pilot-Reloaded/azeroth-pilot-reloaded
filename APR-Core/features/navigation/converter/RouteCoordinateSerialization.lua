@@ -239,9 +239,29 @@ SerializeValue =
     return SerializeScalar(value, key, tableKind, warnings)
 end--[[APR_DIAG]])--[[/APR_DIAG]]
 
+-- Lua export writes each occurrence independently. A shared point may have
+-- different zones in two steps, so keep only cycles for SerializeTable to flag.
+local function CopyForExport(value, stack)
+    if type(value) ~= "table" then return value end
+    if stack[value] then return stack[value] end
+
+    local copy = {}
+    stack[value] = copy
+    for key, child in pairs(value) do
+        copy[key] = type(child) == "table" and CopyForExport(child, stack) or child
+    end
+    stack[value] = nil
+    return copy
+end--[[APR_DIAG]]; CopyForExport = APRTrace("APR-Core/features/navigation/converter/RouteCoordinateSerialization.lua:244:CopyForExport#10", CopyForExport)--[[/APR_DIAG]]
+
+local function TargetPath(target, field, blockIndex)
+    if not field then return target.path end
+    return string.format(".%s[%d].steps[%d]%s", field, blockIndex, target.stepIndex, target.path)
+end--[[APR_DIAG]]; TargetPath = APRTrace("APR-Core/features/navigation/converter/RouteCoordinateSerialization.lua:257:TargetPath#11", TargetPath)--[[/APR_DIAG]]
+
 function APR.worldCoordinateConverter:ConvertRoute(routeName)
     local route = APR.RouteQuestStepList and APR.RouteQuestStepList[routeName]
-    local convertedRoute = APR:DeepCopyTable(route)
+    local convertedRoute = CopyForExport(route, {})
     local steps = GetRouteSteps(convertedRoute)
     if not steps then
         return TEXT.noRoute, 0, 1
@@ -251,7 +271,7 @@ function APR.worldCoordinateConverter:ConvertRoute(routeName)
     local convertedCount = 0
     local errorCount = 0
 
-    for stepIndex, step in ipairs(steps) do
+    local function ConvertStep(stepIndex, step, field, blockIndex)
         if type(step) == "table" then
             local targets = GetCoordinateTargets(convertedRoute, step, stepIndex)
             for _, target in ipairs(targets) do
@@ -263,7 +283,7 @@ function APR.worldCoordinateConverter:ConvertRoute(routeName)
                     conversionErrors[#conversionErrors + 1] = string.format(
                         L["UI_CONVERTER_MISSING_ZONE"],
                         stepIndex,
-                        target.path,
+                        TargetPath(target, field, blockIndex),
                         coordinate.x,
                         coordinate.y
                     )
@@ -280,7 +300,7 @@ function APR.worldCoordinateConverter:ConvertRoute(routeName)
                         conversionErrors[#conversionErrors + 1] = string.format(
                             L["UI_CONVERTER_FAILED"],
                             stepIndex,
-                            target.path,
+                            TargetPath(target, field, blockIndex),
                             zone,
                             coordinate.x,
                             coordinate.y
@@ -289,7 +309,25 @@ function APR.worldCoordinateConverter:ConvertRoute(routeName)
                 end
             end
         end
-    end
+    end--[[APR_DIAG]]; ConvertStep = APRTrace("APR-Core/features/navigation/converter/RouteCoordinateSerialization.lua:274:ConvertStep#13", ConvertStep)--[[/APR_DIAG]]
+
+    -- Export every declaration, including inactive groups. Scenario blocks
+    -- can be declared under either steps or scenarios.
+    local function ConvertEntries(entries, field)
+        if type(entries) ~= "table" then return end
+        for index, entry in ipairs(entries) do
+            if type(entry) == "table" and type(entry.steps) == "table" then
+                for stepIndex, step in ipairs(entry.steps) do
+                    ConvertStep(stepIndex, step, field, index)
+                end
+            elseif field == "steps" then
+                ConvertStep(index, entry)
+            end
+        end
+    end--[[APR_DIAG]]; ConvertEntries = APRTrace("APR-Core/features/navigation/converter/RouteCoordinateSerialization.lua:316:ConvertEntries#14", ConvertEntries)--[[/APR_DIAG]]
+    ConvertEntries(steps, "steps")
+    ConvertEntries(convertedRoute.parallelSteps, "parallelSteps")
+    ConvertEntries(convertedRoute.scenarios, "scenarios")
 
     local serializationWarnings = {}
     local serializedRoute = SerializeValue(convertedRoute, 0, {}, nil, "route", serializationWarnings)
