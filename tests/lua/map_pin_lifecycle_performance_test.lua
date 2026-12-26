@@ -18,8 +18,10 @@ function APR:GetStepString(step) return "Instruction " .. step.id end
 function APR:AddStepTooltipDetails() return false end
 function APR:GetStepQuestIDs() return {} end
 local tooltip
-function APR:AddTooltipLine(_, text) tooltip = text end
-function env.methods:SetOwner() end
+function APR:AddTooltipLine(frame, text)
+    assert(frame ~= GameTooltip, "Map labels belong to APR's tooltip")
+    tooltip = text
+end
 local function count(values)
     local total = 0
     for _ in pairs(values) do
@@ -44,8 +46,27 @@ assert(
 )
 local first = fixture.worldPins()[1]
 assert(first.step.id == 203 and first.stepIndex == 202 and tostring(first.text:GetText()) == "202")
+-- World map task pins own Blizzard's tooltip. A late leave, even from a pin
+-- that never showed a label, must not start native widget teardown.
+local task = {}
+GameTooltip:SetOwner(task)
+GameTooltip:Show()
+local nativeHides = GameTooltip.hideCount
+first.scripts.OnLeave(first)
+assert(GameTooltip:IsShown() and GameTooltip.hideCount == nativeHides, "The task tooltip is still visible")
 first.scripts.OnEnter(first)
 assert(tooltip == "202 - Instruction 203", "A reused marker tooltip observes the latest step and filtered numbering")
+
+local private = APR.gameTooltip
+assert(private ~= GameTooltip and private:GetOwner() == first and private:IsShown())
+local second = fixture.worldPins()[2]
+second.scripts.OnEnter(second)
+first.scripts.OnLeave(first)
+assert(private:IsShown() and private:GetOwner() == second, "A stale leave preserves the newer pin's tooltip")
+second.scripts.OnLeave(second)
+assert(not private:IsShown())
+APR:HideGameTooltip()
+assert(GameTooltip:GetOwner() == task and GameTooltip:IsShown() and GameTooltip.hideCount == nativeHides)
 
 profile.mapshowNextStepsCount, profile.minimapshowNextStepsCount = 2, 1
 map:ToggleMapPins()
@@ -167,19 +188,21 @@ assert(waypointPin.registeredClicks[1] == "RightButtonUp" and waypointPin.regist
     and waypointPin.guidancePoint == waypoint)
 for _, pin in ipairs({ waypointPin, fixture.miniPins()[1] }) do
     pin.scripts.OnEnter(pin)
-    assert(GameTooltip:IsShown() and tooltip == "Selected destination")
+    assert(private:IsShown() and tooltip == "Selected destination")
     pin.scripts.OnLeave(pin)
 end
 waypoint.label = nil
 waypointPin.scripts.OnEnter(waypointPin)
-assert(GameTooltip:IsShown() and tooltip == "Walk to destination")
+assert(private:IsShown() and tooltip == "Walk to destination")
 waypointPin.scripts.OnLeave(waypointPin)
 waypoint.instruction = nil
 for _, pin in ipairs({ waypointPin, fixture.miniPins()[1] }) do
     tooltip = nil
     pin.scripts.OnEnter(pin)
-    assert(not GameTooltip:IsShown() and tooltip == nil, "An unlabeled navigation pin has no tooltip")
+    assert(not private:IsShown() and tooltip == nil, "An unlabeled navigation pin has no tooltip")
+    pin.scripts.OnLeave(pin)
 end
+assert(GameTooltip:GetOwner() == task and GameTooltip.hideCount == nativeHides, "No native widget cleanup")
 waypointPin.scripts.OnClick(waypointPin, "LeftButton")
 assert(waypoint, "A regular left click leaves the manual pin in place")
 local destination, activeDetour = waypoint, APR.Services.active

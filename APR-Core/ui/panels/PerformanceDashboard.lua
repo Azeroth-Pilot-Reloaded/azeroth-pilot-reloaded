@@ -11,8 +11,8 @@ APR.PerformanceDashboard = { mode = "summary", sort = "totalMs", query = "", gra
 local Dashboard, UI = APR.PerformanceDashboard, APR.UI
 local totalLabel = TOTAL .. " (" .. MILLISECONDS_ABBR .. ")"
 local maximumLabel = MAXIMUM .. " (" .. MILLISECONDS_ABBR .. ")"
-local function TooltipLine(label, value)
-    APR:AddTooltipDoubleLine(GameTooltip, label, tostring(value), "general", "muted", "base")
+local function TooltipLine(tooltip, label, value)
+    APR:AddTooltipDoubleLine(tooltip, label, tostring(value), "general", "muted", "base")
 end--[[APR_DIAG]]
 TooltipLine = APRTrace("APR-Core/ui/panels/PerformanceDashboard.lua:14:TooltipLine#1", TooltipLine)--[[/APR_DIAG]]
 local function MetricName(name)
@@ -47,31 +47,33 @@ function Dashboard:UpdateGraphTooltip(force)
     self.hoverLine:SetPoint("TOPLEFT", self.plot, "TOPLEFT", 4 + (index - 0.5) * width / 120, -4)
     self.hoverLine:SetHeight(math.max(1, self.plot:GetHeight() - 8))
     self.hoverLine:Show()
-    if not APR:BeginGameTooltip(self.plot, "ANCHOR_CURSOR") then return end
-    APR:SetTooltipText(GameTooltip, string.format(L["UI_PERF_SECOND"], details.offset), "general", "accent")
-    TooltipLine(L["UI_CALLS"], details.count)
-    TooltipLine(totalLabel, string.format("%.3f", details.totalMs))
-    TooltipLine(L["UI_AVERAGE"], string.format("%.3f", details.average))
-    TooltipLine(maximumLabel, string.format("%.3f", details.maxMs))
+    local tooltip = APR:BeginGameTooltip(self.plot, "ANCHOR_CURSOR")
+    if not tooltip then return end
+    APR:SetTooltipText(tooltip, string.format(L["UI_PERF_SECOND"], details.offset), "general", "accent")
+    TooltipLine(tooltip, L["UI_CALLS"], details.count)
+    TooltipLine(tooltip, totalLabel, string.format("%.3f", details.totalMs))
+    TooltipLine(tooltip, L["UI_AVERAGE"], string.format("%.3f", details.average))
+    TooltipLine(tooltip, maximumLabel, string.format("%.3f", details.maxMs))
     if details.count == 0 then
-        APR:AddTooltipLine(GameTooltip, L["UI_PERF_EMPTY_SECOND"], "general", "muted", true)
+        APR:AddTooltipLine(tooltip, L["UI_PERF_EMPTY_SECOND"], "general", "muted", true)
     else
         TooltipLine(
+            tooltip,
             L["UI_CALLS"] .. " ≥ " .. details.slowThresholdMs .. " " .. MILLISECONDS_ABBR,
             details.slowCount or 0
         )
-        TooltipLine(L["UI_PERF_PEAK_CALL"], MetricName(details.peakName) or UNAVAILABLE)
-        if details.route then APR:AddTooltipLine(GameTooltip, details.route, "general", "base", true) end
-        if details.step then TooltipLine(L["CURRENT_STEP"], details.step) end
+        TooltipLine(tooltip, L["UI_PERF_PEAK_CALL"], MetricName(details.peakName) or UNAVAILABLE)
+        if details.route then APR:AddTooltipLine(tooltip, details.route, "general", "base", true) end
+        if details.step then TooltipLine(tooltip, L["CURRENT_STEP"], details.step) end
     end
     APR:AddTooltipLine(
-        GameTooltip,
+        tooltip,
         self.frozenTimeline and L["UI_PERF_GRAPH_FROZEN"] or L["UI_PERF_GRAPH_LIVE"],
         "general",
         "muted",
         true
     )
-    GameTooltip:Show()
+    tooltip:Show()
 end--[[APR_DIAG]]
 Dashboard.UpdateGraphTooltip = APRTrace(
     "APR-Core/ui/panels/PerformanceDashboard.lua:32:Dashboard:UpdateGraphTooltip#4",
@@ -313,18 +315,19 @@ function Dashboard:CreateGroupFinder(parent)
                  --[[APR_DIAG]]APRTrace("APR-Core/ui/panels/PerformanceDashboard.lua:293:callback#15", --[[/APR_DIAG]]function(control)
                     local record = control.item
                     if not record then return end
-                    if not APR:BeginGameTooltip(control, "ANCHOR_RIGHT") then return end
-                    APR:SetTooltipText(GameTooltip, record.direction .. " · " .. record.kind, "general", "accent")
+                    local tooltip = APR:BeginGameTooltip(control, "ANCHOR_RIGHT")
+                    if not tooltip then return end
+                    APR:SetTooltipText(tooltip, record.direction .. " · " .. record.kind, "general", "accent")
                     APR:AddTooltipLine(
-                        GameTooltip,
+                        tooltip,
                         TrafficText(record.channel .. " / " .. record.peer),
                         "general",
                         "base",
                         true
                     )
-                    APR:AddTooltipLine(GameTooltip, TrafficText(record.result), "general", "base", true)
-                    APR:AddTooltipLine(GameTooltip, TrafficText(record.wire), "general", "muted", true)
-                    GameTooltip:Show()
+                    APR:AddTooltipLine(tooltip, TrafficText(record.result), "general", "base", true)
+                    APR:AddTooltipLine(tooltip, TrafficText(record.wire), "general", "muted", true)
+                    tooltip:Show()
                 end--[[APR_DIAG]])--[[/APR_DIAG]]
             )
             row:SetScript(
@@ -636,22 +639,23 @@ function Dashboard:Create(parent)
                     --[[APR_DIAG]]APRTrace("APR-Core/ui/panels/PerformanceDashboard.lua:612:callback#35", --[[/APR_DIAG]]function(control)
                         local record = control.item
                         if not record then return end
-                        if not APR:BeginGameTooltip(control, "ANCHOR_RIGHT") then return end
-                        APR:SetTooltipText(GameTooltip, MetricName(record.name), "general", "accent")
-                        if record.route then APR:AddTooltipLine(GameTooltip, record.route, "general", "base", true) end
+                        local tooltip = APR:BeginGameTooltip(control, "ANCHOR_RIGHT")
+                        if not tooltip then return end
+                        APR:SetTooltipText(tooltip, MetricName(record.name), "general", "accent")
+                        if record.route then APR:AddTooltipLine(tooltip, record.route, "general", "base", true) end
                         if record.step then
-                            APR:AddTooltipLine(GameTooltip, L["CURRENT_STEP"] .. ": " .. record.step, "general", "base")
+                            APR:AddTooltipLine(tooltip, L["CURRENT_STEP"] .. ": " .. record.step, "general", "base")
                         end
                         if record.parent then
-                            APR:AddTooltipLine(GameTooltip, SOURCE .. ": " .. record.parent, "general", "base", true)
+                            APR:AddTooltipLine(tooltip, SOURCE .. ": " .. record.parent, "general", "base", true)
                         end
                         if record.breadcrumb then
-                            APR:AddTooltipLine(GameTooltip, record.breadcrumb, "general", "muted", true)
+                            APR:AddTooltipLine(tooltip, record.breadcrumb, "general", "muted", true)
                         end
                         if record.kind then
                             local log = APRData and APRData.DebugLog
                             APR:AddTooltipLine(
-                                GameTooltip,
+                                tooltip,
                                 APR:FormatDiagnosticEntry(record, log and log.startedAt or record.time),
                                 "general",
                                 "base",
@@ -660,7 +664,7 @@ function Dashboard:Create(parent)
                         end
                         if record.average then
                             APR:AddTooltipDoubleLine(
-                                GameTooltip,
+                                tooltip,
                                 L["UI_AVERAGE"],
                                 string.format("%.3f ms", record.average),
                                 "general",
@@ -671,7 +675,7 @@ function Dashboard:Create(parent)
                         for index, range in ipairs({ "<1", "1–3", "3–10", "≥10" }) do
                             if record.histogram then
                                 APR:AddTooltipDoubleLine(
-                                    GameTooltip,
+                                    tooltip,
                                     range .. " " .. MILLISECONDS_ABBR,
                                     tostring(record.histogram[index]),
                                     "general",
@@ -680,7 +684,7 @@ function Dashboard:Create(parent)
                                 )
                             end
                         end
-                        GameTooltip:Show()
+                        tooltip:Show()
                     end--[[APR_DIAG]])--[[/APR_DIAG]]
             )
             row:SetScript(

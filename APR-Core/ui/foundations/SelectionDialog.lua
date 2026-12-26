@@ -29,13 +29,14 @@ local function ShowItemTooltip(button)
     end
     -- Never show a different variant after a bag/equipment update.
     if not Public(link) or link ~= item.link then return end
-    if not APR:BeginGameTooltip(button, "ANCHOR_RIGHT") then return end
+    local tooltip = APR:BeginGameTooltip(button, "ANCHOR_RIGHT")
+    if not tooltip then return end
     if item.inventorySlot then
-        GameTooltip:SetInventoryItem("player", item.inventorySlot)
+        tooltip:SetInventoryItem("player", item.inventorySlot)
     else
-        GameTooltip:SetBagItem(item.bag, item.bagSlot)
+        tooltip:SetBagItem(item.bag, item.bagSlot)
     end
-    GameTooltip:Show()
+    tooltip:Show()
 end--[[APR_DIAG]]; ShowItemTooltip = APRTrace("APR-Core/ui/foundations/SelectionDialog.lua:19:ShowItemTooltip#103", ShowItemTooltip)--[[/APR_DIAG]]
 
 local function CreateItemCell(parent, heading)

@@ -20,8 +20,9 @@ local function Drain()
     while #timers > 0 do table.remove(timers, 1)() end
 end
 
-local frame, CreateTexture
+local frame, CreateTexture, trackerTip
 function CreateFrame(kind, _, parent)
+    if kind == "GameTooltip" then return trackerTip end
     if parent then
         local widget = {
             GetPoint = function(self) return unpack(self.point or {}) end,
@@ -71,28 +72,29 @@ function hooksecurefunc(object, method, callback)
     end
 end
 
-local ownedRow, lines, lineColors, tipShown
 GameTooltip = {
-    IsOwned = function(_, row) return row == ownedRow end,
-    IsShown = function() return tipShown end,
+    IsOwned = function(self, row) return row == self.owner end,
+    IsShown = function(self) return self.shown end,
     SetOwner = function(self, owner, anchor)
         assert(anchor == "ANCHOR_LEFT")
-        ownedRow = owner
+        self.owner = owner
         self:ClearLines()
     end,
-    ClearLines = function() lines, lineColors = {}, {} end,
-    AddLine = function(_, value, r, g, b)
-        lines[#lines + 1] = value
-        lineColors[value] = { r, g, b }
+    ClearLines = function(self) self.lines, self.lineColors = {}, {} end,
+    AddLine = function(self, value, r, g, b)
+        self.lines[#self.lines + 1] = value
+        self.lineColors[value] = { r, g, b }
     end,
-    AddTexture = function(_, asset)
-        assert(lines[#lines] == " " and asset:match("UI%-TooltipDivider%-Transparent$"))
-        lines[#lines] = "divider"
+    AddTexture = function(self, asset)
+        assert(self.lines[#self.lines] == " " and asset:match("UI%-TooltipDivider%-Transparent$"))
+        self.lines[#self.lines] = "divider"
     end,
-    AddDoubleLine = function(_, label, value) lines[#lines + 1] = label .. " " .. value end,
-    Show = function() tipShown = true end,
-    Hide = function() ownedRow, tipShown = nil, false end,
+    AddDoubleLine = function(self, label, value) self.lines[#self.lines + 1] = label .. " " .. value end,
+    Show = function(self) self.shown = true end,
+    Hide = function(self) self.owner, self.shown = nil, false end,
 }
+trackerTip = {}
+for key, method in pairs(GameTooltip) do trackerTip[key] = method end
 local callback, owner
 EventRegistry = {
     RegisterCallback = function(_, event, fn, target)
@@ -101,9 +103,10 @@ EventRegistry = {
     end,
 }
 local function Hover(row)
-    ownedRow, lines, lineColors, tipShown = row, { "Native quest title" }, {}, true
+    GameTooltip.owner, GameTooltip.shown = row, true
+    GameTooltip.lines, GameTooltip.lineColors = { "Native quest title" }, {}
     callback(owner, row, row.questID)
-    return table.concat(lines, "|")
+    return table.concat(GameTooltip.lines, "|")
 end
 
 function CreateTexture(self)
@@ -300,9 +303,14 @@ assert(Hover(row) == "Native quest title| |APR Guides| |Active route|Active guid
 local logo = row.textures[1]
 local hudLogo = hudBlock.HeaderButton.hoverFrame
 assert(logo.shown and hudLogo.shown and not character.questJournalOrigins)
+local task = {}
+GameTooltip.owner, GameTooltip.lines = task, { "Map task" }
+callback(owner, row, row.questID)
 hudLogo:OnEnter()
-assert(table.concat(lines, "|") == "APR Guides| |Active route|Active guide|divider|Source Unknown")
+assert(table.concat(trackerTip.lines, "|") == "APR Guides| |Active route|Active guide|divider|Source Unknown")
 hudLogo:OnLeave()
+assert(GameTooltip:IsOwned(task) and GameTooltip:IsShown() and table.concat(GameTooltip.lines, "|") == "Map task",
+    "A stale journal event and tracker hover leave the world map tooltip alone")
 assert(select(1, journal:GetStatus(503)), "The active declaration includes parallel steps and item starters")
 
 -- A fresh snapshot belongs to the hovered quest. The native journal supplies its own tags.
@@ -337,11 +345,11 @@ do
     assert(Hover(row) == normal and reads == 1, "Skip the timer if the native display flag is restricted")
     match.questTimer = 5
     hudLogo:OnEnter()
-    assert(table.concat(lines, "|") == "APR Guides|Elite|Remaining: 5s| |Active route|Active guide|divider|Source Unknown")
+    assert(table.concat(trackerTip.lines, "|") == "APR Guides|Elite|Remaining: 5s| |Active route|Active guide|divider|Source Unknown")
     hudLogo:OnLeave()
     nativeTime, elite, match.questTimer = false, secret, secret
     hudLogo:OnEnter()
-    assert(table.concat(lines, "|") == "APR Guides| |Active route|Active guide|divider|Source Unknown")
+    assert(table.concat(trackerTip.lines, "|") == "APR Guides| |Active route|Active guide|divider|Source Unknown")
     hudLogo:OnLeave()
     for _, seconds in ipairs({ 0, -1, "68", secret }) do
         match.questTimer = seconds
@@ -370,8 +378,8 @@ title.lines = { { right = 212, top = 108, bottom = 94 }, { right = 85, top = 94,
 Drain()
 assert(Hover(row) ==
     "Native quest title| |APR Guides| |Active route|Active guide| |Other routes|Another guide|divider|APR provenance")
-assert(table.concat(lineColors["Active guide"], ",") == "1,1,1")
-local gray = lineColors["Another guide"]
+assert(table.concat(GameTooltip.lineColors["Active guide"], ",") == "1,1,1")
+local gray = GameTooltip.lineColors["Another guide"]
 assert(gray[1] > 0 and gray[1] < 1 and gray[1] == gray[2] and gray[2] == gray[3])
 local nativeAddTexture = GameTooltip.AddTexture
 GameTooltip.AddTexture = nil
@@ -399,19 +407,20 @@ assert(hudLogo.textures[1].fillsParent and hudLogo.textures[1].file == logo.file
 assert(hudLogo.mouseMotionEnabled and hudLogo.mouseClickEnabled == false and not hudLogo.OnClick)
 local expectedHUDTooltip = "APR Guides| |Active route|Active guide| |Other routes|Another guide|divider|APR provenance"
 hudLogo:OnEnter()
-assert(ownedRow == hudLogo and tipShown and table.concat(lines, "|") == expectedHUDTooltip)
+assert(trackerTip:IsOwned(hudLogo) and trackerTip:IsShown() and table.concat(trackerTip.lines, "|") == expectedHUDTooltip)
 hudLogo:OnLeave()
-assert(not tipShown, "Leaving the logo closes its tooltip")
+assert(not trackerTip:IsShown(), "Leaving the logo closes its tooltip")
 hudLogo:OnEnter()
 Hover(row)
 hudLogo:OnLeave()
-assert(ownedRow == row and tipShown, "Leaving the logo preserves another frame's tooltip")
+assert(GameTooltip:IsOwned(row) and GameTooltip:IsShown() and not trackerTip:IsShown(),
+    "Leaving the logo preserves another frame's tooltip")
 hudLogo:OnEnter()
 hudTitle.wrappedWidth = 128
 hudTitle:SetText("Tracked quest |A:marker:12:12|a")
 Drain()
 assert(hudLogo.point[4] == 132)
-assert(ownedRow == hudLogo and table.concat(lines, "|") == expectedHUDTooltip,
+assert(trackerTip:IsOwned(hudLogo) and table.concat(trackerTip.lines, "|") == expectedHUDTooltip,
     "Refreshing the logo does not append another copy of the tooltip")
 hudTitle.wrappedWidth = nil
 hudTitle:SetText("Tracked quest")
@@ -435,7 +444,7 @@ hudTitle.wrappedWidth, hudTitle.lines = nil, nil
 profile.currentStepShowQuestTrackerLogo = false
 journal:QueueRefresh()
 Drain()
-assert(not hudLogo.shown and logo.shown and not tipShown)
+assert(not hudLogo.shown and logo.shown and not trackerTip:IsShown())
 assert(hudTitle:GetWidth() == 210, "Disabling the logo returns its space to the title")
 profile.currentStepShowQuestTrackerLogo = true
 journal:QueueRefresh()
@@ -452,7 +461,7 @@ Drain()
 assert(not frame.registered.PLAYER_REGEN_ENABLED and hudLogo.point[4] == 124)
 hudLogo:OnEnter()
 QuestObjectiveTracker:OnFreeBlock(hudBlock)
-assert(not hudLogo.shown and not tipShown, "A pooled HUD block releases its logo and tooltip")
+assert(not hudLogo.shown and not trackerTip:IsShown(), "A pooled HUD block releases its logo and tooltip")
 CampaignQuestObjectiveTracker:EndLayout(hudBlock)
 Drain()
 assert(hudLogo.shown)
@@ -462,12 +471,12 @@ APR:AcceptQuest()
 hudBlock.id = 503
 CampaignQuestObjectiveTracker:EndLayout(hudBlock)
 Drain()
-assert(ownedRow == hudLogo and table.concat(lines, "|") == "APR Guides| |Active route|Active guide|divider|APR provenance",
+assert(trackerTip:IsOwned(hudLogo) and table.concat(trackerTip.lines, "|") == "APR Guides| |Active route|Active guide|divider|APR provenance",
     "The open tooltip follows the quest represented by the reused block")
 hudBlock.id = 515
 CampaignQuestObjectiveTracker:EndLayout(hudBlock)
 Drain()
-assert(not hudLogo.shown and not tipShown, "A reused HUD block reflects the new quest")
+assert(not hudLogo.shown and not trackerTip:IsShown(), "A reused HUD block reflects the new quest")
 assert(hudTitle:GetWidth() == 210, "A reused block for an unmarked quest recovers its title width")
 trackerVisible = false
 
@@ -504,11 +513,11 @@ local pooledLogo = pooledLine.hoverFrame
 assert(pooledLogo.shown and pooledLogo.point[2] == lineTitle and not objectiveLine.hoverFrame)
 assert(lineTitle.value == "Pooled title |A:quest-marker:14:14|a")
 pooledLogo:OnEnter()
-assert(table.concat(lines, "|") == expectedHUDTooltip, "The pooled title uses its own quest ID for hover")
+assert(table.concat(trackerTip.lines, "|") == expectedHUDTooltip, "The pooled title uses its own quest ID for hover")
 pooledLine.mode = "objective"
 lineTracker:UpdateFormatting()
 Drain()
-assert(not pooledLogo.shown and not tipShown, "Reusing a quest title for an objective clears its logo")
+assert(not pooledLogo.shown and not trackerTip:IsShown(), "Reusing a quest title for an objective clears its logo")
 pooledLine.mode, pooledLine.Quest = "quest", { Id = 515 }
 lineTracker:UpdateFormatting()
 Drain()
@@ -612,13 +621,13 @@ assert(APR:ActivateRoute("second"))
 Drain()
 assert(logo.shown and #row.textures == 1
     and Hover(row) == "Native quest title| |APR Guides| |Active route|Another guide")
-assert(table.concat(lineColors["Another guide"], ",") == "1,1,1", "Activating a route turns its label white")
+assert(table.concat(GameTooltip.lineColors["Another guide"], ",") == "1,1,1", "Activating a route turns its label white")
 assert(hudLogo.shown and character.questJournalOrigins[515] == "outside")
 hudLogo:OnEnter()
-assert(table.concat(lines, "|") == "APR Guides| |Active route|Another guide")
+assert(table.concat(trackerTip.lines, "|") == "APR Guides| |Active route|Another guide")
 assert(APR:ActivateRoute("first"))
 Drain()
-assert(not logo.shown and not hudLogo.shown and not tipShown, "Logos follow the active route on both surfaces")
+assert(not logo.shown and not hudLogo.shown and not trackerTip:IsShown(), "Logos follow the active route on both surfaces")
 trackerVisible = false
 Receive(516)
 assert(select(2, journal:GetStatus(516)) == nil, "Flat imported routes are part of the catalog")

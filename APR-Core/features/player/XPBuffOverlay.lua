@@ -111,9 +111,10 @@ local function SetDismissTooltip(button, message)
     button:SetScript(
         "OnEnter", --[[APR_DIAG]]
         APRTrace("APR-Core/features/player/XPBuffOverlay.lua:88:callback#8", --[[/APR_DIAG]] function(self)
-            if not APR:BeginGameTooltip(self, "ANCHOR_RIGHT") then return end
-            GameTooltip:SetText(L[message], nil, nil, nil, nil, true)
-            GameTooltip:Show()
+            local tooltip = APR:BeginGameTooltip(self, "ANCHOR_RIGHT")
+            if not tooltip then return end
+            tooltip:SetText(L[message], nil, nil, nil, nil, true)
+            tooltip:Show()
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
     )
     button:SetScript(
@@ -143,13 +144,14 @@ local function CreateRow(itemID)
     button:SetScript(
         "OnEnter", --[[APR_DIAG]]
         APRTrace("APR-Core/features/player/XPBuffOverlay.lua:110:callback#11", --[[/APR_DIAG]] function(self)
-            if not APR:BeginGameTooltip(self, "ANCHOR_RIGHT") then return end
+            local tooltip = APR:BeginGameTooltip(self, "ANCHOR_RIGHT")
+            if not tooltip then return end
             if itemID then
-                GameTooltip:SetItemByID(itemID)
+                tooltip:SetItemByID(itemID)
             else
-                GameTooltip:SetText(L["TURN_ON_WARMODE"])
+                tooltip:SetText(L["TURN_ON_WARMODE"])
             end
-            GameTooltip:Show()
+            tooltip:Show()
         end--[[APR_DIAG]]) --[[/APR_DIAG]]
     )
     button:SetScript(

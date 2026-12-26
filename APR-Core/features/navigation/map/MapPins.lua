@@ -46,15 +46,16 @@ function APR.map:CreatePin(index, step, size, color, textScope, textColorProfile
         end
         if not title or title == "" then return end
 
-        if not APR:BeginGameTooltip(self, "ANCHOR_BOTTOM") then return end
-        APR:AddTooltipLine(GameTooltip, title, textScope, "base")
-        if not generated and not (APR.AddStepTooltipDetails and APR:AddStepTooltipDetails(GameTooltip, step)) then
+        local tooltip = APR:BeginGameTooltip(self, "ANCHOR_BOTTOM")
+        if not tooltip then return end
+        APR:AddTooltipLine(tooltip, title, textScope, "base")
+        if not generated and not (APR.AddStepTooltipDetails and APR:AddStepTooltipDetails(tooltip, step)) then
             local ids = APR.GetStepQuestIDs and APR:GetStepQuestIDs(step) or {}
-            if #ids > 0 then APR:AddTooltipLine(GameTooltip, table.concat(ids, ", "), textScope, "base", true) end
+            if #ids > 0 then APR:AddTooltipLine(tooltip, table.concat(ids, ", "), textScope, "base", true) end
         end
-        GameTooltip:Show()
+        tooltip:Show()
     end--[[APR_DIAG]])--[[/APR_DIAG]])
-    pin:SetScript("OnLeave", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapPins.lua:58:callback#3", --[[/APR_DIAG]]function() APR:HideGameTooltip() end--[[APR_DIAG]])--[[/APR_DIAG]])
+    pin:SetScript("OnLeave", --[[APR_DIAG]]APRTrace("APR-Core/features/navigation/map/MapPins.lua:58:callback#3", --[[/APR_DIAG]]function(owner) APR:HideGameTooltip(owner) end--[[APR_DIAG]])--[[/APR_DIAG]])
     return pin
 end--[[APR_DIAG]]; APR.map.CreatePin = APRTrace("APR-Core/features/navigation/map/MapPins.lua:19:APR.map:CreatePin#1", APR.map.CreatePin)--[[/APR_DIAG]]
 

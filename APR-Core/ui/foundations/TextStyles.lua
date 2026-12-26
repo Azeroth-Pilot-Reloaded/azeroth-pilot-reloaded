@@ -312,6 +312,8 @@ end--[[APR_DIAG]]
 StyleTooltipRegion = APRTrace("APR-Core/ui/foundations/TextStyles.lua:261:StyleTooltipRegion#15", StyleTooltipRegion)--[[/APR_DIAG]]
 
 local function GetTooltipFontString(tooltip, side, line)
+    -- A broker may supply the shared tooltip. Never style its regions or hook its scripts.
+    if tooltip == GameTooltip then return end
     local name = tooltip and tooltip.GetName and tooltip:GetName()
     if not name then return nil end
     return _G[name .. "Text" .. side .. tostring(line)]

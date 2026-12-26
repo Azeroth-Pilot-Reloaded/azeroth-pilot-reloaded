@@ -70,20 +70,21 @@ IsRequest = APRTrace("APR-Core/ui/panels/PartyFinderPanel.lua:51:IsRequest#6", I
 local function ShowCandidateTooltip(row)
     local candidate = row.item
     if not candidate then return end
-    if not APR:BeginGameTooltip(row, "ANCHOR_RIGHT") then return end
-    APR:SetTooltipText(GameTooltip, PlainName(candidate.name or candidate.key), "party", "base")
-    APR:AddTooltipLine(GameTooltip, LANGUAGES_LABEL .. ": " .. LanguageNames(candidate), "party", "base", true)
+    local tooltip = APR:BeginGameTooltip(row, "ANCHOR_RIGHT")
+    if not tooltip then return end
+    APR:SetTooltipText(tooltip, PlainName(candidate.name or candidate.key), "party", "base")
+    APR:AddTooltipLine(tooltip, LANGUAGES_LABEL .. ": " .. LanguageNames(candidate), "party", "base", true)
     APR:AddTooltipLine(
-        GameTooltip,
+        tooltip,
         L[candidate.languageSource == "player" and "GF_LANG_SOURCE_PLAYER" or "GF_LANG_SOURCE_AUTO"],
         "party",
         "muted",
         true
     )
     if row.inviteReason and row.inviteReason ~= "" then
-        APR:AddTooltipLine(GameTooltip, row.inviteReason, "party", "muted", true)
+        APR:AddTooltipLine(tooltip, row.inviteReason, "party", "muted", true)
     end
-    GameTooltip:Show()
+    tooltip:Show()
 end--[[APR_DIAG]]
 ShowCandidateTooltip =
     APRTrace("APR-Core/ui/panels/PartyFinderPanel.lua:55:ShowCandidateTooltip#7", ShowCandidateTooltip)--[[/APR_DIAG]]

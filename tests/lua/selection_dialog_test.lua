@@ -12,8 +12,8 @@ function env.methods:Hide()
     hide(self)
     if changed and self.scripts.OnHide then self.scripts.OnHide(self) end
 end
-function APR:SetTooltipText(_, text) GameTooltip.title = text end
-function APR:AddTooltipLine(_, text) GameTooltip.description = text end
+function APR:SetTooltipText(frame, text) frame.title = text end
+function APR:AddTooltipLine(frame, text) frame.description = text end
 function APR:RegisterButtonText(button, group, options)
     self:RegisterFontString(button:GetFontString(), group, options)
 end
@@ -51,11 +51,11 @@ assert(not disabled:IsEnabled())
 disabled.scripts.OnClick()
 assert(selected == 0 and cancelled == 0 and frame:IsShown())
 disabled.scripts.OnEnter(disabled)
-assert(GameTooltip.title == options[2].label and GameTooltip.description == "Level restriction")
+assert(APR.gameTooltip.title == options[2].label and APR.gameTooltip.description == "Level restriction")
 frame.list.active[1].button.scripts.OnClick()
 assert(selected == 1 and chosen == options[1] and cancelled == 0 and not frame:IsShown())
 assert(not frame.onSelect and not frame.onCancel and not frame.options and #frame.list.items == 0)
-assert(not GameTooltip:IsShown())
+assert(not APR.gameTooltip:IsShown())
 open()
 frame.close.scripts.OnClick()
 assert(cancelled == 1 and selected == 1)

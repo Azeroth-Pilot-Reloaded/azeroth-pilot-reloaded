@@ -114,16 +114,17 @@ end--[[APR_DIAG]]
 SetIconEnabled = APRTrace("APR-Core/features/player/Buff.lua:97:SetIconEnabled#5", SetIconEnabled)--[[/APR_DIAG]]
 
 local function ShowTrackedBuffTooltip(icon)
-    if not APR:BeginGameTooltip(icon, "ANCHOR_BOTTOM") then return end
+    local tooltip = APR:BeginGameTooltip(icon, "ANCHOR_BOTTOM")
+    if not tooltip then return end
 
     if icon.auraId and icon.auraId ~= 0 then
-        GameTooltip:SetUnitBuffByAuraInstanceID(PLAYER_UNIT, icon.auraId)
-        APR:AddTooltipLine(GameTooltip, L[icon.tooltipMessage], "general", "muted")
+        tooltip:SetUnitBuffByAuraInstanceID(PLAYER_UNIT, icon.auraId)
+        APR:AddTooltipLine(tooltip, L[icon.tooltipMessage], "general", "muted")
     else
-        APR:AddTooltipLine(GameTooltip, L[icon.tooltipMessage], "general", "base")
+        APR:AddTooltipLine(tooltip, L[icon.tooltipMessage], "general", "base")
     end
 
-    GameTooltip:Show()
+    tooltip:Show()
 end--[[APR_DIAG]]
 ShowTrackedBuffTooltip =
     APRTrace("APR-Core/features/player/Buff.lua:101:ShowTrackedBuffTooltip#6", ShowTrackedBuffTooltip)--[[/APR_DIAG]]

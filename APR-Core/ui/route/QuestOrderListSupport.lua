@@ -183,21 +183,22 @@ APR.questOrderListSupport.CollapseStepDetails = APRTrace(
 )--[[/APR_DIAG]]
 
 local function showUncompletedStepTooltip(container)
-    if not APR:BeginGameTooltip(container, "ANCHOR_BOTTOM") then return end
+    local tooltip = APR:BeginGameTooltip(container, "ANCHOR_BOTTOM")
+    if not tooltip then return end
     for index, quest in ipairs(container.tooltipQuestInfo or {}) do
         local questID, objectiveIndex = APR:SplitQuestAndObjective(quest.questID)
         if index > 1 then
-            GameTooltip:AddLine(" ")
+            tooltip:AddLine(" ")
         end
         if questID then
-            APR:AddQuestTooltipDetails(GameTooltip, questID, {
+            APR:AddQuestTooltipDetails(tooltip, questID, {
                 objectiveIndex = objectiveIndex,
                 includeCampaign = true,
                 includeStoryline = true,
             })
         end
     end
-    GameTooltip:Show()
+    tooltip:Show()
 end--[[APR_DIAG]]
 showUncompletedStepTooltip =
     APRTrace("APR-Core/ui/route/QuestOrderListSupport.lua:156:showUncompletedStepTooltip#9", showUncompletedStepTooltip)--[[/APR_DIAG]]

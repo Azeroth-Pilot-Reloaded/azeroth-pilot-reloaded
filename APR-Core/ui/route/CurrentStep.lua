@@ -215,9 +215,10 @@ CurrentStepFrameSettingsButton:SetScript(
 CurrentStepFrameSettingsButton:SetScript(
     "OnEnter",
      --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:207:callback#14", --[[/APR_DIAG]]function(self)
-        if not APR:BeginGameTooltip(self, "ANCHOR_RIGHT") then return end
-        APR:SetTooltipText(GameTooltip, L["SHOW_MENU"], "currentStep", "base")
-        GameTooltip:Show()
+        local tooltip = APR:BeginGameTooltip(self, "ANCHOR_RIGHT")
+        if not tooltip then return end
+        APR:SetTooltipText(tooltip, L["SHOW_MENU"], "currentStep", "base")
+        tooltip:Show()
     end--[[APR_DIAG]])--[[/APR_DIAG]]
 )
 CurrentStepFrameSettingsButton:SetScript(
@@ -285,18 +286,19 @@ finderButton:SetScript(
 finderButton:SetScript(
     "OnEnter",
      --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:277:callback#20", --[[/APR_DIAG]]function(self)
-        if not APR:BeginGameTooltip(self, "ANCHOR_RIGHT") then return end
-        APR:SetTooltipText(GameTooltip, L["GF_HEADER_TOOLTIP"], "currentStep", "base")
+        local tooltip = APR:BeginGameTooltip(self, "ANCHOR_RIGHT")
+        if not tooltip then return end
+        APR:SetTooltipText(tooltip, L["GF_HEADER_TOOLTIP"], "currentStep", "base")
         if APR.AddTooltipLine and self.count and self.count > 0 then
             APR:AddTooltipLine(
-                GameTooltip,
+                tooltip,
                 string.format(L["GF_RESULTS_TOOLTIP"], self.count),
                 "currentStep",
                 "muted",
                 true
             )
         end
-        GameTooltip:Show()
+        tooltip:Show()
     end--[[APR_DIAG]])--[[/APR_DIAG]]
 )
 finderButton:SetScript(
@@ -337,9 +339,10 @@ nearestButton:SetScript("OnClick", --[[APR_DIAG]]APRTrace("APR-Core/ui/route/Cur
 end--[[APR_DIAG]])--[[/APR_DIAG]])
 nearestButton:SetScript("OnEnter", --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:328:callback#25", --[[/APR_DIAG]]function(self)
     if not APR.Services then return end
-    if not APR:BeginGameTooltip(self, "ANCHOR_RIGHT") then return end
-    APR:SetTooltipText(GameTooltip, APR.Services:GetText("FIND_NEAREST"), "currentStep", "base")
-    GameTooltip:Show()
+    local tooltip = APR:BeginGameTooltip(self, "ANCHOR_RIGHT")
+    if not tooltip then return end
+    APR:SetTooltipText(tooltip, APR.Services:GetText("FIND_NEAREST"), "currentStep", "base")
+    tooltip:Show()
 end--[[APR_DIAG]])--[[/APR_DIAG]])
 nearestButton:SetScript("OnLeave", --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:334:callback#26", --[[/APR_DIAG]]function() APR:HideGameTooltip() end--[[APR_DIAG]])--[[/APR_DIAG]])
 if APR.Gamepad and APR.Gamepad.PrepareButton and APR.Services then
@@ -724,9 +727,10 @@ local function CreateButton(name, parent, width, height, text, script)
     button:SetScript(
         "OnEnter",
          --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:715:callback#44", --[[/APR_DIAG]]function(self)
-            if not APR:BeginGameTooltip(self, "ANCHOR_BOTTOM") then return end
-            APR:AddTooltipLine(GameTooltip, text, "currentStep", "base")
-            GameTooltip:Show()
+            local tooltip = APR:BeginGameTooltip(self, "ANCHOR_BOTTOM")
+            if not tooltip then return end
+            APR:AddTooltipLine(tooltip, text, "currentStep", "base")
+            tooltip:Show()
         end--[[APR_DIAG]])--[[/APR_DIAG]]
     )
     button:SetScript(
@@ -1304,23 +1308,24 @@ function APR.currentStep:CreateSecureStepButton(questsListKey, itemID, attribute
     IconButton:SetScript(
         "OnEnter",
          --[[APR_DIAG]]APRTrace("APR-Core/ui/route/CurrentStep.lua:1292:callback#75", --[[/APR_DIAG]]function(self)
-            if not APR:BeginGameTooltip(self, "ANCHOR_BOTTOM") then return end
+            local tooltip = APR:BeginGameTooltip(self, "ANCHOR_BOTTOM")
+            if not tooltip then return end
             if attribute == "item" then
-                GameTooltip:SetItemByID(itemID)
+                tooltip:SetItemByID(itemID)
 
                 local targetContext = APR:GetTargetSpellItemContext(itemID)
                 if targetContext then
                     if targetContext.description and targetContext.description ~= "" then
-                        APR:AddTooltipLine(GameTooltip, targetContext.description, "currentStep", "muted", true)
+                        APR:AddTooltipLine(tooltip, targetContext.description, "currentStep", "muted", true)
                     end
                     if not targetContext.matches then
-                        APR:AddTooltipLine(GameTooltip, _G.SPELL_FAILED_BAD_TARGETS, "currentStep", "error", true)
+                        APR:AddTooltipLine(tooltip, _G.SPELL_FAILED_BAD_TARGETS, "currentStep", "error", true)
                     end
                 end
             elseif attribute == "spell" then
-                GameTooltip:SetSpellByID(itemID)
+                tooltip:SetSpellByID(itemID)
             elseif container.font then
-                APR:AddTooltipLine(GameTooltip, container.font:GetText(), "currentStep", "base", true)
+                APR:AddTooltipLine(tooltip, container.font:GetText(), "currentStep", "base", true)
             end
 
             local statusText
@@ -1330,9 +1335,9 @@ function APR.currentStep:CreateSecureStepButton(questsListKey, itemID, attribute
                 statusText = APR:GetRouteActionStatusText(self.actionReason)
             end
             if statusText then
-                APR:AddTooltipLine(GameTooltip, statusText, "currentStep", "error", true)
+                APR:AddTooltipLine(tooltip, statusText, "currentStep", "error", true)
             end
-            GameTooltip:Show()
+            tooltip:Show()
         end--[[APR_DIAG]])--[[/APR_DIAG]]
     )
 

@@ -255,24 +255,25 @@ APR.party.HandleReceiveGroupDataToggle = APRTrace(
 )--[[/APR_DIAG]]
 
 local function TeamContainerOnEnter(self)
-    if not APR:BeginGameTooltip(self, "ANCHOR_BOTTOM") then return end
+    local tooltip = APR:BeginGameTooltip(self, "ANCHOR_BOTTOM")
+    if not tooltip then return end
     local data = self.playerData
-    GameTooltip:ClearLines()
+    tooltip:ClearLines()
 
     if not data then
-        return GameTooltip:Show()
+        return tooltip:Show()
     end
 
-    APR:AddTooltipLine(GameTooltip, data.username or UNKNOWN, "party", "accent")
-    GameTooltip:AddLine(" ")
+    APR:AddTooltipLine(tooltip, data.username or UNKNOWN, "party", "accent")
+    tooltip:AddLine(" ")
 
     if data.noAddon then
-        APR:AddTooltipLine(GameTooltip, L["NO_ADDON"], "party", "error")
+        APR:AddTooltipLine(tooltip, L["NO_ADDON"], "party", "error")
     elseif not data.route then
-        APR:AddTooltipLine(GameTooltip, L["NO_ROUTE"], "party", "warning")
+        APR:AddTooltipLine(tooltip, L["NO_ROUTE"], "party", "warning")
     else
         APR:AddTooltipDoubleLine(
-            GameTooltip,
+            tooltip,
             string.format(L["ROUTE_LABEL"], " "),
             data.route,
             "party",
@@ -283,7 +284,7 @@ local function TeamContainerOnEnter(self)
         local currentStep, totalSteps = data.currentStep, data.totalSteps
         if currentStep and totalSteps then
             APR:AddTooltipDoubleLine(
-                GameTooltip,
+                tooltip,
                 string.format(L["CURRENT_STEP_LABEL"], " "),
                 currentStep .. " / " .. totalSteps,
                 "party",
@@ -292,40 +293,40 @@ local function TeamContainerOnEnter(self)
             )
         end
         if self.progressStatus then
-            APR:AddTooltipLine(GameTooltip, self.progressStatus, "party", self.progressRole, true)
+            APR:AddTooltipLine(tooltip, self.progressStatus, "party", self.progressRole, true)
         end
         if self.progressHasGap then
-            APR:AddTooltipLine(GameTooltip, L["GROUP_GAP_EXPLANATION"], "party", "muted", true)
+            APR:AddTooltipLine(tooltip, L["GROUP_GAP_EXPLANATION"], "party", "muted", true)
         elseif self.progressRole == "success" then
-            APR:AddTooltipLine(GameTooltip, L["GROUP_SYNC_EXPLANATION"], "party", "muted", true)
+            APR:AddTooltipLine(tooltip, L["GROUP_SYNC_EXPLANATION"], "party", "muted", true)
         end
 
         local stepText = APR.party:GetStepDescription(data.routeFileName, data.routeProgress and data.routeProgress.id)
         if stepText and stepText ~= "" then
-            GameTooltip:AddLine(" ")
-            APR:AddTooltipLine(GameTooltip, DESCRIPTION, "party", "accent")
-            APR:AddTooltipLine(GameTooltip, stepText, "party", "base", true)
+            tooltip:AddLine(" ")
+            APR:AddTooltipLine(tooltip, DESCRIPTION, "party", "accent")
+            APR:AddTooltipLine(tooltip, stepText, "party", "base", true)
         end
 
         if
             data.stepFrameDetails
             and (data.stepFrameDetails.extraLines or (data.stepFrameDetails.questSteps and not skipQuestSteps))
         then
-            GameTooltip:AddLine(" ")
-            APR:AddTooltipLine(GameTooltip, OBJECTIVES_LABEL, "party", "accent")
+            tooltip:AddLine(" ")
+            APR:AddTooltipLine(tooltip, OBJECTIVES_LABEL, "party", "accent")
 
             if data.stepFrameDetails.extraLines then
                 for _, extra in ipairs(data.stepFrameDetails.extraLines) do
-                    APR:AddTooltipLine(GameTooltip, extra.text, "party", "warning", true)
+                    APR:AddTooltipLine(tooltip, extra.text, "party", "warning", true)
                 end
             end
 
             if data.stepFrameDetails.questSteps then
                 for _, step in ipairs(data.stepFrameDetails.questSteps) do
-                    APR:AddTooltipLine(GameTooltip, step.text, "party", "muted", true)
+                    APR:AddTooltipLine(tooltip, step.text, "party", "muted", true)
                     if step.subSteps then
                         for _, sub in ipairs(step.subSteps) do
-                            APR:AddTooltipLine(GameTooltip, "" .. sub.text, "party", "muted", true)
+                            APR:AddTooltipLine(tooltip, "" .. sub.text, "party", "muted", true)
                         end
                     end
                 end
@@ -333,7 +334,7 @@ local function TeamContainerOnEnter(self)
         end
     end
 
-    GameTooltip:Show()
+    tooltip:Show()
 end--[[APR_DIAG]]
 TeamContainerOnEnter = APRTrace("APR-Core/features/group/Party.lua:230:TeamContainerOnEnter#13", TeamContainerOnEnter)--[[/APR_DIAG]]
 

@@ -657,8 +657,8 @@ function APR:AddTooltipLine() end
 function APR:AddTooltipDoubleLine(_, label, value)
     if label == "Step  " then tooltipProgress = value end
 end
-function GameTooltip:ClearLines() end
-function GameTooltip:AddLine() end
+function env.methods:ClearLines() end
+function env.methods:AddLine() end
 peer.routeProgress = { id = "main:107", step = 107, total = 1135 }
 receivePayload(peer, "Peer-Home")
 party.teamList.Peer.scripts.OnEnter(party.teamList.Peer)

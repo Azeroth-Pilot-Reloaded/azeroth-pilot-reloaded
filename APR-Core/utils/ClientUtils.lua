@@ -36,29 +36,35 @@ end--[[APR_DIAG]]; APR.CopyFrameStrata = APRTrace("APR-Core/utils/ClientUtils.lu
 
 -- A tooltip can be protected independently of the hovered button. Ask silently
 -- so a normal, unprotected tooltip still works during combat.
-function APR:CanUseGameTooltip()
-    local tooltip = GameTooltip
+function APR:CanUseGameTooltip(tooltip)
     if not tooltip or (tooltip.IsForbidden and tooltip:IsForbidden()) then return false end
     local check = C_RestrictedActions and C_RestrictedActions.CheckAllowProtectedFunctions
     if check then return check(tooltip, true) end
     return not (InCombatLockdown and InCombatLockdown() and tooltip.IsProtected and tooltip:IsProtected())
 end--[[APR_DIAG]]; APR.CanUseGameTooltip = APRTrace("APR-Core/utils/ClientUtils.lua:39:APR:CanUseGameTooltip#4", APR.CanUseGameTooltip)--[[/APR_DIAG]]
 
+-- Taking over or hiding GameTooltip can run Blizzard's active map widget
+-- layout in APR's execution context. Keep all APR-owned hovers on one frame.
 function APR:BeginGameTooltip(owner, anchor)
-    if not self:CanUseGameTooltip() then return false end
-    GameTooltip:SetOwner(owner, anchor)
-    return true
+    if not self.gameTooltip then
+        self.gameTooltip = CreateFrame("GameTooltip", "APRGameTooltip", UIParent, "GameTooltipTemplate")
+    end
+    local tooltip = self.gameTooltip
+    if not self:CanUseGameTooltip(tooltip) then return end
+    tooltip:SetOwner(owner, anchor)
+    return tooltip
 end--[[APR_DIAG]]; APR.BeginGameTooltip = APRTrace("APR-Core/utils/ClientUtils.lua:47:APR:BeginGameTooltip#5", APR.BeginGameTooltip)--[[/APR_DIAG]]
 
 function APR:HideGameTooltip(owner)
-    if not self:CanUseGameTooltip() then return end
+    local tooltip = self.gameTooltip
+    if not self:CanUseGameTooltip(tooltip) then return end
     if owner then
-        if GameTooltip.IsShown and not GameTooltip:IsShown() then return end
-        if GameTooltip.IsOwned then
-            if not GameTooltip:IsOwned(owner) then return end
-        elseif not GameTooltip.GetOwner or GameTooltip:GetOwner() ~= owner then
+        if tooltip.IsShown and not tooltip:IsShown() then return end
+        if tooltip.IsOwned then
+            if not tooltip:IsOwned(owner) then return end
+        elseif not tooltip.GetOwner or tooltip:GetOwner() ~= owner then
             return
         end
     end
-    GameTooltip:Hide()
+    tooltip:Hide()
 end--[[APR_DIAG]]; APR.HideGameTooltip = APRTrace("APR-Core/utils/ClientUtils.lua:53:APR:HideGameTooltip#6", APR.HideGameTooltip)--[[/APR_DIAG]]

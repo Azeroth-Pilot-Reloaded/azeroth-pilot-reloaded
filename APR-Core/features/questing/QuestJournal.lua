@@ -436,7 +436,8 @@ function Journal:RefreshTrackerLogo(row, title, questID)
         self.trackerLogos[row] = logo
         if logo then
             logo.questID = questID
-            if APR:CanUseGameTooltip() and GameTooltip:IsShown() and GameTooltip:IsOwned(logo) then
+            local tooltip = APR.gameTooltip
+            if APR:CanUseGameTooltip(tooltip) and tooltip:IsShown() and tooltip:IsOwned(logo) then
                 self:AppendTooltip(logo, questID, true)
             end
         end
@@ -551,13 +552,15 @@ local function AddQuestDetails(tooltip, questID, standalone)
 end--[[APR_DIAG]]; AddQuestDetails = APRTrace("APR-Core/features/questing/QuestJournal.lua:524:AddQuestDetails#40", AddQuestDetails)--[[/APR_DIAG]]
 
 function Journal:AppendTooltip(owner, questID, standalone)
-    local tooltip = GameTooltip
     local profile = APR:GetSettingsProfile()
-    if not APR:CanUseGameTooltip() or not IsQuestID(questID) or not profile or not profile.enableAddon then return end
+    if not IsQuestID(questID) or not profile or not profile.enableAddon then return end
+    local tooltip
     if standalone then
         if profile.currentStepShowQuestTrackerLogo == false or not owner:IsVisible() then return end
-    elseif not tooltip:IsOwned(owner) then
-        return
+    else
+        -- Only the native quest title event appends to Blizzard's existing tooltip.
+        tooltip = GameTooltip
+        if not APR:CanUseGameTooltip(tooltip) or not tooltip:IsOwned(owner) then return end
     end
     local active, origin = self:GetStatus(questID)
     if standalone and not active and origin ~= "apr" then return end
@@ -572,11 +575,8 @@ function Journal:AppendTooltip(owner, questID, standalone)
 
     local secondary = 0.82
     if standalone then
-        if tooltip:IsOwned(owner) then
-            tooltip:ClearLines()
-        else
-            tooltip:SetOwner(owner, "ANCHOR_LEFT")
-        end
+        tooltip = APR:BeginGameTooltip(owner, "ANCHOR_LEFT")
+        if not tooltip then return end
     else
         tooltip:AddLine(" ")
     end

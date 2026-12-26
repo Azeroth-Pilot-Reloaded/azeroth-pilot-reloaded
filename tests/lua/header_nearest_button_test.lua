@@ -47,9 +47,9 @@ assert(nativeMenus == 1 and picked == 1, "Controller clicks open APR's picker in
 local tooltip
 function APR:SetTooltipText(_, label) tooltip = label end
 pin.scripts.OnEnter(pin)
-assert(tooltip == "Nearest service" and GameTooltip:IsShown())
+assert(tooltip == "Nearest service" and APR.gameTooltip:IsShown())
 pin.scripts.OnLeave(pin)
-assert(not GameTooltip:IsShown())
+assert(not APR.gameTooltip:IsShown())
 CurrentStepFrame_StepHolder:Hide()
 assert(pin:IsShown(), "Search remains available when the current step is collapsed")
 

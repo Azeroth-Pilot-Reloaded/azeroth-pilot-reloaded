@@ -733,11 +733,12 @@ PreviewButtonClick =
     APRTrace("APR-Core/ui/route/CurrentStepImagePreview.lua:615:PreviewButtonClick#33", PreviewButtonClick)--[[/APR_DIAG]]
 
 local function PreviewButtonEnter(button)
-    if not APR:BeginGameTooltip(button, "ANCHOR_BOTTOM") then return end
+    local tooltip = APR:BeginGameTooltip(button, "ANCHOR_BOTTOM")
+    if not tooltip then return end
     local scope = button:GetParent().previewFillerQuestID and "fillers" or "currentStep"
-    APR:AddTooltipLine(GameTooltip, L["PREVIEW_IMG"], scope, "accent")
-    APR:AddTooltipLine(GameTooltip, L["ENLARGE_IMG"], scope, "muted", true)
-    GameTooltip:Show()
+    APR:AddTooltipLine(tooltip, L["PREVIEW_IMG"], scope, "accent")
+    APR:AddTooltipLine(tooltip, L["ENLARGE_IMG"], scope, "muted", true)
+    tooltip:Show()
 end--[[APR_DIAG]]
 PreviewButtonEnter =
     APRTrace("APR-Core/ui/route/CurrentStepImagePreview.lua:619:PreviewButtonEnter#34", PreviewButtonEnter)--[[/APR_DIAG]]

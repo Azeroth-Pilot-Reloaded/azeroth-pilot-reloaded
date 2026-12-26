@@ -18,54 +18,56 @@ local function Count(value) return value and (value >= 10000 and "10000+" or tos
 Count = APRTrace("APR-Core/ui/panels/PerformanceResources.lua:16:Count#2", Count)--[[/APR_DIAG]]
 local function Percent(value) return string.format("%.0f %%", value) end--[[APR_DIAG]]
 Percent = APRTrace("APR-Core/ui/panels/PerformanceResources.lua:17:Percent#3", Percent)--[[/APR_DIAG]]
-local function TooltipLine(label, value)
-    APR:AddTooltipDoubleLine(GameTooltip, label, tostring(value), "general", "muted", "base")
+local function TooltipLine(tooltip, label, value)
+    APR:AddTooltipDoubleLine(tooltip, label, tostring(value), "general", "muted", "base")
 end--[[APR_DIAG]]
 TooltipLine = APRTrace("APR-Core/ui/panels/PerformanceResources.lua:18:TooltipLine#4", TooltipLine)--[[/APR_DIAG]]
 
 function View:Tooltip(frame, point, key)
-    if not APR:BeginGameTooltip(frame, "ANCHOR_CURSOR") then return end
+    local tooltip = APR:BeginGameTooltip(frame, "ANCHOR_CURSOR")
+    if not tooltip then return end
     APR:SetTooltipText(
-        GameTooltip,
+        tooltip,
         key == "cpuPercent" and "CPU · APR" or L["UI_RESOURCE_MEMORY"],
         "general",
         "accent"
     )
     TooltipLine(
+        tooltip,
         L["UI_RESOURCE_TIME"],
         APR:FormatSeconds(point.from - self.view.finish) .. " – " .. APR:FormatSeconds(point.to - self.view.finish)
     )
     local sample = key == "cpuPercent" and point.cpuSample or point.memorySample
     if not sample or point[key] == nil then
-        APR:AddTooltipLine(GameTooltip, UNAVAILABLE, "general", "muted", true)
+        APR:AddTooltipLine(tooltip, UNAVAILABLE, "general", "muted", true)
     elseif key == "cpuPercent" then
-        TooltipLine(L["UI_RESOURCE_CPU_SHARE"], string.format("%.2f %%", sample.cpuPercent))
-        TooltipLine(L["UI_RESOURCE_CPU_TIME"], APR:FormatMilliseconds(sample.cpuMs, true))
-        TooltipLine(L["UI_RESOURCE_FRAME_TIME"], APR:FormatMilliseconds(sample.frameMs, true))
-        if sample.fps then TooltipLine(FRAMERATE_LABEL, string.format("%.0f", sample.fps)) end
+        TooltipLine(tooltip, L["UI_RESOURCE_CPU_SHARE"], string.format("%.2f %%", sample.cpuPercent))
+        TooltipLine(tooltip, L["UI_RESOURCE_CPU_TIME"], APR:FormatMilliseconds(sample.cpuMs, true))
+        TooltipLine(tooltip, L["UI_RESOURCE_FRAME_TIME"], APR:FormatMilliseconds(sample.frameMs, true))
+        if sample.fps then TooltipLine(tooltip, FRAMERATE_LABEL, string.format("%.0f", sample.fps)) end
     else
-        TooltipLine(L["UI_RESOURCE_MEMORY"], Memory(sample.memoryKB))
-        TooltipLine(L["UI_RESOURCE_MEMORY_AGE"], APR:FormatSeconds(sample.time - sample.memoryAt))
+        TooltipLine(tooltip, L["UI_RESOURCE_MEMORY"], Memory(sample.memoryKB))
+        TooltipLine(tooltip, L["UI_RESOURCE_MEMORY_AGE"], APR:FormatSeconds(sample.time - sample.memoryAt))
         if sample.memoryScanMs then
-            TooltipLine(L["UI_RESOURCE_SCAN_TIME"], APR:FormatMilliseconds(sample.memoryScanMs))
+            TooltipLine(tooltip, L["UI_RESOURCE_SCAN_TIME"], APR:FormatMilliseconds(sample.memoryScanMs))
         end
     end
     if key == "cpuPercent" and point.frameSample then
-        TooltipLine(L["UI_RESOURCE_FRAME_PEAK"], APR:FormatMilliseconds(point.frameSample.peakFrameMs, true))
-        TooltipLine(L["UI_RESOURCE_FRAME_SPIKES"], point.frameSpikes or 0)
+        TooltipLine(tooltip, L["UI_RESOURCE_FRAME_PEAK"], APR:FormatMilliseconds(point.frameSample.peakFrameMs, true))
+        TooltipLine(tooltip, L["UI_RESOURCE_FRAME_SPIKES"], point.frameSpikes or 0)
     end
     if sample then
-        if sample.route then APR:AddTooltipLine(GameTooltip, sample.route, "general", "base", true) end
-        if sample.step then TooltipLine(L["CURRENT_STEP"], sample.step) end
+        if sample.route then APR:AddTooltipLine(tooltip, sample.route, "general", "base", true) end
+        if sample.step then TooltipLine(tooltip, L["CURRENT_STEP"], sample.step) end
     end
     APR:AddTooltipLine(
-        GameTooltip,
+        tooltip,
         key == "cpuPercent" and L["UI_RESOURCE_CPU_HELP"] or L["UI_RESOURCE_MEMORY_HELP"],
         "general",
         "muted",
         true
     )
-    GameTooltip:Show()
+    tooltip:Show()
 end--[[APR_DIAG]]
 View.Tooltip = APRTrace("APR-Core/ui/panels/PerformanceResources.lua:22:View:Tooltip#5", View.Tooltip)--[[/APR_DIAG]]
 

@@ -13,10 +13,11 @@ local function ShowTargetTooltip(button)
     local name = APR:GetRaidIconNpcName(button.npcID)
     -- The tooltip may be the first successful lookup after a cold cache.
     if name and not button:GetAttribute("type1") then Rail:RefreshMacros() end
-    if not APR:BeginGameTooltip(button, "ANCHOR_BOTTOM") then return end
-    APR:AddTooltipLine(GameTooltip, TARGET, "currentStep", "accent")
-    APR:AddTooltipLine(GameTooltip, name or tostring(button.npcID), "currentStep", "base", true)
-    GameTooltip:Show()
+    local tooltip = APR:BeginGameTooltip(button, "ANCHOR_BOTTOM")
+    if not tooltip then return end
+    APR:AddTooltipLine(tooltip, TARGET, "currentStep", "accent")
+    APR:AddTooltipLine(tooltip, name or tostring(button.npcID), "currentStep", "base", true)
+    tooltip:Show()
 end--[[APR_DIAG]]; ShowTargetTooltip = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:12:ShowTargetTooltip#1", ShowTargetTooltip)--[[/APR_DIAG]]
 
 local function HideTargetTooltip() APR:HideGameTooltip() end--[[APR_DIAG]]; HideTargetTooltip = APRTrace("APR-Core/ui/route/RaidIconButtons.lua:22:HideTargetTooltip#2", HideTargetTooltip)--[[/APR_DIAG]]

@@ -60,7 +60,7 @@ assert(fillerPasses - passes == 100, "One filler layout/visibility update per co
 fillers:UpdateFillerStep(10, string.rep("Long bonus objective ", 8), 1)
 assert(first:GetHeight() > 22 and second.layoutOffset == first.layoutOffset + first:GetHeight())
 first.scripts.OnEnter(first)
-assert(GameTooltip.details.objectiveText == first.objectiveText, "Bonus tooltip uses updated text")
+assert(APR.gameTooltip.details.objectiveText == first.objectiveText, "Bonus tooltip uses updated text")
 
 fillers.FrameHeader.MinimizeButton.scripts.OnClick()
 renderFillers()
@@ -211,8 +211,9 @@ list.virtualList:ScrollTo(500)
 drainViewport()
 local visibleChild, rows, swaps = scroll.scrollChild, list.stepList, scroll.swaps
 local _, hovered = next(list.virtualList.active)
-GameTooltip:SetOwner(hovered)
-local tooltipHides = GameTooltip.hideCount
+local tip = APR:BeginGameTooltip(hovered, "ANCHOR_BOTTOM")
+tip:Show()
+local tooltipHides = tip.hideCount
 list:AddStepFromRoute(true)
 list.renderFrame.scripts.OnUpdate()
 assert(
@@ -224,7 +225,7 @@ assert(
     scroll.swaps == swaps and scroll:GetVerticalScroll() == 500,
     "An unchanged refresh neither swaps the view nor changes manual scroll"
 )
-assert(GameTooltip.hideCount == tooltipHides, "An unchanged refresh retains the hovered tooltip")
+assert(tip.hideCount == tooltipHides, "An unchanged refresh retains the hovered tooltip")
 local warmFrames, warmFonts = env.frames(), env.fonts()
 for _ = 1, 5 do
     list:AddStepFromRoute(true)
@@ -244,7 +245,7 @@ assert(
     scroll.swaps == swaps and list.stepList ~= rows and scroll:GetVerticalScroll() == 500,
     "Changed data publishes once without scroll jumps"
 )
-assert(GameTooltip.hideCount == tooltipHides + 1, "Publishing changed rows dismisses their old tooltip")
+assert(tip.hideCount == tooltipHides + 1, "Publishing changed rows dismisses their old tooltip")
 assert(list.rawStepContainers[20].stepText:find("Changed description"))
 local offset = 0
 for _, container in ipairs(list.stepList) do
