@@ -24,6 +24,7 @@ function APR:ResetPerformanceCapture()
 end
 
 function APR:SetPerformanceCapture(enabled)
+    if not enabled and not self.performanceLogging then return end
     self.performanceLogging = enabled == true
     if enabled then self:ResetPerformanceCapture() end
     if not enabled and self.SetPerformanceScopes then self:SetPerformanceScopes(false) end

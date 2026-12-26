@@ -171,3 +171,37 @@ assert(retained == 1, "Aggregation retains only live journal entries")
 print(
     "Diagnostic aggregation: 20,000 hot calls use two entries; events, timing windows, steps and slow calls preserved"
 )
+
+-- A repeated stop must not slide the 120-second window past its recorded samples.
+seconds = 200
+APR:SetPerformanceCapture(true)
+seconds = 203
+APR:RecordPerformanceDuration("marker", 8)
+seconds = 205.5
+APR:SetPerformanceCapture(false)
+local function checkStoppedCapture()
+    local timeline = APR:GetPerformanceTimeline()
+    assert(#timeline == 120 and timeline[120].second == 205 and timeline[1].second == 86)
+    assert(timeline[118].peakName == "marker" and timeline[118].count == 1 and timeline[118].totalMs == 8)
+    assert(APR:BuildDiagnosticReport():find("Capture: 5.500 s", 1, true))
+end
+checkStoppedCapture()
+seconds = seconds + 240
+APR:SetPerformanceCapture(false)
+checkStoppedCapture()
+APR:SetPerformanceCapture(true)
+assert(not APRData.PerformanceLog.stoppedAt and not APRData.PerformanceLog.summary.marker)
+seconds = 447
+APR:RecordPerformanceDuration("next", 2)
+APR:SetPerformanceCapture(false)
+assert(APR:GetPerformanceTimeline()[120].peakName == "next")
+assert(APR:BuildDiagnosticReport():find("Capture: 1.500 s", 1, true))
+
+-- After a reload, a saved capture without a stop time uses its last sample.
+APR.performanceLogging, APRData.PerformanceLog.stoppedAt = nil, nil
+APR:SetDebugCapture(true)
+seconds = 700
+APR:SetPerformanceCapture(false)
+assert(D.enabled and D.debug and not APR.performanceLogging)
+assert(APR:GetPerformanceTimeline()[120].peakName == "next")
+assert(APR:BuildDiagnosticReport():find("Capture: 1.500 s", 1, true))
