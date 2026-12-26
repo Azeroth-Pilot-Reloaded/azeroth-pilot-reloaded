@@ -2,7 +2,7 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
 local Runtime = Lib._TerrainNamespace
 Lib._TerrainNamespace = nil
-if not Runtime or not Lib:BeginModule("Terrain", 46) then return end
+if not Runtime or not Lib:BeginModule("Terrain", 47) then return end
 if Runtime.VisitBuildings then Lib.buildingCollision = {worlds={}, meshes={}} end
 Lib.guideTerrainVersion = 1
 Lib.terrainPackVersion = 1
@@ -12,6 +12,7 @@ local Base = Runtime.Base
 local maps, providers = {}, setmetatable({}, { __mode = "kv" })
 local activeProfile = "forever"
 local generation = 0
+local observers = {}
 local Provider, Job = {}, {}
 Provider.__index, Job.__index = Provider, Job
 Provider.proveCandidatePaths = true
@@ -86,9 +87,52 @@ function Lib:RegisterTerrainData(profile, mapID, data, revision, generated)
     -- Catalogue declarations contain immutable packed strings. The mutable field
     -- tables belong only to this runtime, never to the registering addon/global.
     local ok, private = pcall(Lib.Copy, data)
-    maps[mapID] = { data = ok and private or {}, revision = revision, generated = generated }
     generation = generation + 1
+    maps[mapID] = { data = ok and private or {}, revision = revision,
+        generated = generated, generation = generation }
+    local watching = observers[mapID]
+    if watching then
+        for snapshot in pairs(watching) do snapshot.stale = true end
+        observers[mapID] = nil
+    end
     Grid.Reset()
+end
+
+-- A full declaration can supersede a partial one at the same revision.
+-- Observe missing maps too: their first declaration retires estimates.
+local function MapGeneration(id, snapshot)
+    if snapshot then
+        local watching = observers[id]
+        if not watching then
+            watching = setmetatable({}, { __mode = "k" })
+            observers[id] = watching
+        end
+        watching[snapshot] = true
+    end
+    return maps[id] and maps[id].generation or 0
+end
+
+local function WorldGeneration(owner, world, snapshot)
+    if not Finite(world) or (Base and Base.Selected(owner)) then return 0 end
+    local current = MapGeneration(world, snapshot)
+    -- Phased tiles share the parent world's coordinates and walking edges.
+    local phases = owner.config and owner.config.GarrisonPhases
+    if phases and phases.world == world then
+        for _, family in pairs(phases) do
+            if type(family) == "table" and type(family.levels) == "table" then
+                for _, id in pairs(family.levels) do
+                    if Finite(id) then current = math.max(current, MapGeneration(id, snapshot)) end
+                end
+            end
+        end
+    end
+    return current
+end
+
+-- Weak subscriptions let a multi-world search check one flag per slice,
+-- without scanning the graph or keeping abandoned searches alive.
+function Provider:WatchTerrainRevision(world, snapshot)
+    return WorldGeneration(self.owner, world, snapshot)
 end
 
 function Lib.Instance:GetWalkingProvider()
@@ -164,7 +208,7 @@ local function SelectPhase(owner, point, faction)
     local frame = GetTime and GetTime()
     local cached = owner.terrainPhaseObservation
     if frame and cached and cached.frame == frame and (not faction or faction == cached.faction) then
-        return cached.phase
+        return maps[cached.phase] and cached.phase or nil
     end
     local env = owner.env
     if not faction and env.getCharacter then
@@ -174,9 +218,8 @@ local function SelectPhase(owner, point, faction)
     local family = faction and phases[faction]
     local level = family and env.getGarrisonLevel and env.getGarrisonLevel(phases.garrisonType)
     local phase = level and family.levels[level]
-    phase = maps[phase] and phase or nil
     owner.terrainPhaseObservation = frame and { frame = frame, faction = faction, phase = phase } or nil
-    return phase
+    return maps[phase] and phase or nil
 end
 
 local function TerrainMap(point, phase)
@@ -2245,7 +2288,8 @@ local function NewJob(owner, from, to, targets, context)
         originTree = targets and #targets > 1 and {} or nil, shareOrigin = context.shareWalkingOrigin and not context.quick,
         rejected = (context.walkingGoalApproach or context.walkingPartialGoal and not targets)
             and not context.serviceWalking and {} or nil,
-        clock = context.clock or Clock, status = "planning", workLastStep = 0, generation = generation,
+        clock = context.clock or Clock, status = "planning", workLastStep = 0,
+        generation = WorldGeneration(owner, type(from) == "table" and from.instanceID), checkedGeneration = generation,
         co = coroutine.create(Run) }, Job)
 end
 
@@ -2595,18 +2639,18 @@ function Job:Cancel()
     self.from, self.to, self.targets, self.context, self.owner = nil, nil, nil, nil, nil
 end
 
+local function InvalidateReplacedJob(job)
+    if job.checkedGeneration == generation then return false end
+    job.checkedGeneration = generation
+    if job.generation == WorldGeneration(job.owner, type(job.from) == "table" and job.from.instanceID) then return false end
+    job:Cancel()
+    job.status = "unavailable"
+    return true
+end
+
 function Job:Step(maxOperations, milliseconds)
     self.workLastStep = 0
-    if self.status ~= "planning" then return self.status, self.result end
-    if self.generation ~= generation then
-        self.surfacePages=nil
-        self.walkingPreview, self.waitingFor = nil, nil
-        self.baseBatch = nil
-        self.originTree, self.rejected = nil, nil
-        self.status, self.co = "unavailable", nil
-        self.from, self.to, self.targets, self.context, self.owner = nil, nil, nil, nil, nil
-        return self.status
-    end
+    if self.status ~= "planning" or InvalidateReplacedJob(self) then return self.status, self.result end
     maxOperations, milliseconds = maxOperations or 100, milliseconds or 1
     if not Finite(maxOperations) or not Finite(milliseconds) or maxOperations < 1 or milliseconds <= 0 then
         return self.status
@@ -2617,6 +2661,7 @@ function Job:Step(maxOperations, milliseconds)
     Runtime.active = self
     local ok, state, result = coroutine.resume(self.co, self)
     Runtime.active = previous
+    if InvalidateReplacedJob(self) then return self.status end
     if not ok then
         self.status, self.error = "unavailable", state
     elseif coroutine.status(self.co) == "dead" then
@@ -2626,6 +2671,10 @@ function Job:Step(maxOperations, milliseconds)
         self.surfacePages=nil
         self.waitingFor = nil
         self.baseBatch = nil
+        -- The host forwards early proofs and resumed exits by path identity.
+        if self.status == "ready" and type(result) == "table" and type(result.path) == "table" then
+            result.path.terrainRevision = self.generation
+        end
         if self.shareOrigin and self.status == "ready" and self.originTree and self.originTree.tile
             and TerrainMap(self.from, self.phase) == self.from.instanceID then
             maps[self.from.instanceID].originTree = self.originTree

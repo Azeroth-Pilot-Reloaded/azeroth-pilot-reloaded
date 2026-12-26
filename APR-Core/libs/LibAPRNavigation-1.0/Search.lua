@@ -2,7 +2,7 @@
 -- arrival can still be useful if it leaves enough resources to finish.
 -- Graph loading, candidate checks and result assembly all run through Step.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("search", 48) then return end
+if not Lib:BeginModule("search", 49) then return end
 Lib.Engine = {}
 local Engine = Lib.Engine
 local Search = {}
@@ -136,9 +136,24 @@ function Search:GetWalkSeconds(from, to, fromNode, toNode)
     return ground
 end
 
+function Search:ObserveTerrain(world)
+    local revisions = self.terrainRevisions
+    if not revisions then return end
+    if revisions[world] == nil then
+        revisions[world] = self.walkingProvider:WatchTerrainRevision(world, revisions)
+    end
+    return revisions[world]
+end
+
+function Search:RequiresWalkingProof(from, to)
+    if from.instanceID == to.instanceID then self:ObserveTerrain(from.instanceID) end
+    return self.walkingProvider:RequiresWalkingProof(from, to)
+end
+
 function Search:CanEstimateWalks(instanceID)
     local provider = self.walkingProvider
     if not provider then return true end
+    self:ObserveTerrain(instanceID)
     if self.strictWalking or not provider.HasMap then return false end
     -- An absent map rules out terrain for the whole walking bucket. Sparse
     -- coverage within a registered map still requires the usual terrain checks.
@@ -605,7 +620,7 @@ function Search:QueueCandidate(node, previous, edge, walkSeconds)
     local provider = self.walkingProvider
     if self.provenTimeUpperBound and edge and not proof and edge.kind == "walk" and edge.measureWalkingCost
         and edge.from.instanceID == edge.to.instanceID and provider and provider.CreatePassageJob
-        and provider:RequiresWalkingProof(edge.from, edge.to) then
+        and self:RequiresWalkingProof(edge.from, edge.to) then
         -- A measured passage can beat its catalogue estimate. Until its
         -- geometry is priced, keep its optimistic cost in the comparison.
         provisionalPassageSeconds = 0
@@ -827,7 +842,7 @@ function Search:WalkExcluded(from, to)
     if not (pages or self.closedWalkFrom[from] or self.closedWalkTo[to]) then return false end
     local a,b = self.nodes[from],self.nodes[to]
     if not self.strictWalking and not (self.walkingProvider.RequiresWalkingProof
-        and self.walkingProvider:RequiresWalkingProof(a,b)) then return false end
+        and self:RequiresWalkingProof(a, b)) then return false end
     return self.closedWalkFrom[from] or self.closedWalkTo[to] or (pages and not pages[self.walkingProvider:GetWalkingPage(a)])
 end
 
@@ -868,8 +883,8 @@ end
 function Search:NeedsTerrainData(from, to)
     local provider = self.walkingProvider
     local a, b = self.nodes[from], self.nodes[to]
-    local covered = provider.RequiresWalkingProof and (provider:RequiresWalkingProof(a, b)
-        or (self.protectWalkingCoverage and (provider:RequiresWalkingProof(a, a) or provider:RequiresWalkingProof(b, b))))
+    local covered = provider.RequiresWalkingProof and (self:RequiresWalkingProof(a, b)
+        or (self.protectWalkingCoverage and (self:RequiresWalkingProof(a, a) or self:RequiresWalkingProof(b, b))))
     if self.strictWalking or covered then
         self.terrainDataPending = true
         return true
@@ -1072,7 +1087,7 @@ function Search:AssembleOne()
             edge.seconds = proof and proof.score or label.provisionalPassageSeconds or edge.seconds
             local provider = self.walkingProvider
             if provider and provider.CreatePassageJob and edge.kind == "walk" and edge.from.instanceID == edge.to.instanceID
-                and provider:RequiresWalkingProof(edge.from,edge.to) then
+                and self:RequiresWalkingProof(edge.from, edge.to) then
                 assembly.passages = assembly.passages or {}
                 assembly.passages[edge] = label.edge
             end
@@ -1185,23 +1200,28 @@ function Search:GetWalkingEvidence(from, to)
     if from == self.startNode and to == self.goalNode and self.earlyWalkingProof then return self.earlyWalkingProof end
     local evidence, keys = self.walkingEvidence, self.evidenceKeys
     local row = evidence and evidence.rows[keys[from]]
-    return row and row[keys[to]]
+    local proof = row and row[keys[to]]
+    if proof and proof.terrainRevision == self:ObserveTerrain(self.nodes[from].instanceID) then return proof end
 end
 
 function Search:RecordWalkingEvidence(nodes, status, seconds, result)
     local evidence, keys = self.walkingEvidence, self.evidenceKeys
-    if evidence.count >= 32 or (result and (result.unresolvedSurface or result.unverifiedGeometry)) then return end
+    if result and (result.unresolvedSurface or result.unverifiedGeometry) then return end
     local path = result and type(result.path) == "table" and result.path
     local points = path and #path or 0
     if status ~= "no_path" and (status ~= "ready" or not seconds or points < 2 or result.partial) then return end
-    if evidence.points + points > 4096 then return end
     local from, to = keys[nodes.from], keys[nodes.to]
     local row = evidence.rows[from]
+    local revision = self:ObserveTerrain(self.nodes[nodes.from].instanceID)
+    local previous = row and row[to]
+    if previous and previous.terrainRevision == revision then return end
+    local count = evidence.count + (previous and 0 or 1)
+    local total = evidence.points + points - (previous and previous.path and #previous.path or 0)
+    if count > 32 or total > 4096 then return end
     if not row then row = {}; evidence.rows[from] = row end
-    if row[to] then return end
-    row[to] = { score = seconds, path = path, approach = result and result.approach,
+    row[to] = { terrainRevision = revision, score = seconds, path = path, approach = result and result.approach,
         weightedSeconds = result and result.weightedSeconds, seconds = result and result.seconds }
-    evidence.count, evidence.points = evidence.count + 1, evidence.points + points
+    evidence.count, evidence.points = count, total
 end
 
 local function ApplyWalkingDuration(pending, segment, proven)
@@ -1554,6 +1574,22 @@ function Search:AdvanceOne()
     end
 end
 
+local function TerrainChanged(search)
+    return search.terrainRevisions and search.terrainRevisions.stale
+        or search.boundRevisions and search.boundRevisions.stale
+end
+
+function Search:RestartForTerrain()
+    if self.terrainJob then self.terrainJob:Cancel() end
+    -- Coverage, refusals and prices can all change. Recreate only the fixed
+    -- search state here; input groups, goals and resources load through Step.
+    -- Keep the object the host is driving, including its cancellation handle.
+    local fresh = Engine:CreateSearch(self.terrainRequest)
+    fresh.provenTimeUpperBound, fresh.boundRevisions = nil, nil
+    for key in pairs(self) do self[key] = nil end
+    for key, value in pairs(fresh) do self[key] = value end
+end
+
 function Search:Step(maxOperations, maxMilliseconds)
     if self.status ~= "planning" then return self.status, self.result end
     maxOperations = tonumber(maxOperations)
@@ -1561,6 +1597,11 @@ function Search:Step(maxOperations, maxMilliseconds)
     maxMilliseconds = IsFinite(maxMilliseconds) and math.max(0, maxMilliseconds) or DEFAULT_SLICE_MS
     self.workLastStep = 0
     if maxOperations == 0 or maxMilliseconds == 0 then return self.status, self.result end
+    if TerrainChanged(self) then
+        self:RestartForTerrain()
+        self.workLastStep = 1
+        return self.status, self.result
+    end
     local deadline = self.clock and (self.clock() + maxMilliseconds)
     self.deadline, self.sliceMilliseconds, self.operationLimit = deadline, maxMilliseconds, maxOperations
     while self.workLastStep < maxOperations do
@@ -1571,11 +1612,24 @@ function Search:Step(maxOperations, maxMilliseconds)
         self:AdvanceOne()
         if self.status ~= "planning" then break end
     end
+    if TerrainChanged(self) then
+        -- A synchronous callback replaced terrain during this slice. Hide
+        -- unpublished results and charge the restart to the next grant.
+        self.status, self.result, self.incumbent, self.entryWalkPreview = "planning", nil, nil, nil
+    elseif self.status ~= "planning" then
+        -- The full search may prune candidates against this preview before
+        -- visiting any of the worlds that contributed to its time bound.
+        if self.previewRoute and self.walkingEvidence and self.result and self.terrainRevisions then
+            self.walkingEvidence.boundRevisions = self.terrainRevisions
+        end
+        self.terrainRequest, self.terrainRevisions, self.boundRevisions = nil, nil, nil
+    end
     return self.status, self.result
 end
 
 function Search:Cancel()
     if self.status == "planning" then self.status = "cancelled" end
+    self.terrainRequest, self.terrainRevisions, self.boundRevisions = nil, nil, nil
     if self.terrainJob then self.terrainJob:Cancel() end
     self.terrainJob, self.materialization = nil, nil
     self.entryWalkProof, self.entryWalkPreview = nil, nil
@@ -1661,14 +1715,6 @@ function Engine:CreateSearch(request)
         optimisticRows = request.allowIncumbent and {} or nil,
         optimisticCursor = 1,
     }, Search)
-    -- Only this request's measured remainder is a known passage. Other
-    -- walks, even between the same endpoints, still require terrain proof.
-    local exit = request.resumedExit
-    local score = exit and WalkingScore(exit)
-    if score and exit.kind == "walk" and exit.from == request.start and IsCompleteWalkingProof(exit.path, exit) then
-        search.passageProofs[exit] = { path = exit.path, score = score,
-            seconds = exit.seconds, weightedSeconds = exit.weightedSeconds }
-    end
     search.boundedWalking = not not search.walkingProvider and search.walkingSpeedCeiling ~= nil
     if search.boundedWalking and request.goals == nil and (search.walkingRegionFor or search.defaultWalking) then
         search.walkingComponents, search.componentIncoming = {}, {}
@@ -1699,13 +1745,41 @@ function Engine:CreateSearch(request)
         search.status, search.reason = "no_path", "invalid_position"
         return search
     end
+    if search.walkingProvider and type(search.walkingProvider.WatchTerrainRevision) == "function" then
+        local revisions = request.terrainRevisions
+        search.terrainRequest = request
+        search.terrainRevisions = revisions and not revisions.stale and revisions or {}
+        local early = search.earlyWalkingProof
+        if early and (type(early.path) ~= "table"
+            or early.path.terrainRevision ~= search:ObserveTerrain(request.start.instanceID)) then
+            search.earlyWalkingProof, search.provenTimeUpperBound = nil, nil
+        end
+        if search.provenTimeUpperBound and search.walkingEvidence then
+            search.boundRevisions = search.walkingEvidence.boundRevisions
+            if search.boundRevisions and search.boundRevisions.stale then
+                search.provenTimeUpperBound, search.boundRevisions = nil, nil
+            end
+        end
+    end
+    -- Only this request's measured remainder is a known passage. Other
+    -- walks, even between the same endpoints, still require terrain proof.
+    local exit = request.resumedExit
+    local score = exit and WalkingScore(exit)
+    if score and exit.kind == "walk" and exit.from == request.start and IsCompleteWalkingProof(exit.path, exit) then
+        if search.terrainRevisions and exit.path.terrainRevision ~= search:ObserveTerrain(request.start.instanceID) then
+            search.passageProofs[exit], search.provenTimeUpperBound = false, nil
+        else
+            search.passageProofs[exit] = { path = exit.path, score = score,
+                seconds = exit.seconds, weightedSeconds = exit.weightedSeconds }
+        end
+    end
     -- Keep creation independent of catalogue size. The caller owns these input
     -- tables and must leave them unchanged until the search finishes or cancels.
     search.startNode = search:AddNode(request.start)
     if search.walkingProvider and search.walkingProvider.RequiresWalkingProof and IsPosition(request.goal) then
         -- A covered journey cannot leave the pack via two estimated walks
         -- through an unrelated catalogue point and return to its covered goal.
-        search.strictWalking = search.strictWalking or search.walkingProvider:RequiresWalkingProof(request.start, request.goal)
+        search.strictWalking = search.strictWalking or search:RequiresWalkingProof(request.start, request.goal)
     end
     if type(request.goals) == "table" then
         search.sourceGoals, search.goalNodes, search.goalIndex = request.goals, {}, 1

@@ -30,6 +30,14 @@ end--[[APR_DIAG]]; ProviderJob = APRTrace("APR-Core/features/navigation/Navigati
 
 function Planner:Create(request)
     local provider = request.walkingProvider
+    -- A preview or queue can outlive the search that proved its walks.
+    -- Observe the local stages here and share the snapshot across graphs.
+    local revisions
+    if provider and type(provider.WatchTerrainRevision) == "function" then
+        revisions = {}
+        if request.start then provider:WatchTerrainRevision(request.start.instanceID, revisions) end
+        if request.goal then provider:WatchTerrainRevision(request.goal.instanceID, revisions) end
+    end
     local exit = request.previewBuildingExit and provider and provider.CreateExitJob
         and provider:CreateExitJob(request.start, request.goal, request)
     local baseWalk = not exit and request.previewBaseWalk and provider:CreatePathJob(request.start, request.goal, request)
@@ -37,6 +45,7 @@ function Planner:Create(request)
         and provider:CreateDepartureJob(request.start, request.goal, request)
     return setmetatable({
         request = request,
+        terrainRevisions = revisions,
         active = exit or baseWalk or departure or nil,
         phase = exit and "building_exit"
             or baseWalk and "base_walk"
@@ -211,6 +220,7 @@ function Job:BeginSearch(approachRadius, accessEdges, accessGoal, previewRoute, 
         walkSpeedFor = request.walkSpeedFor,
         walkSpeedAt = request.walkSpeedAt,
         walkingProvider = request.walkingProvider,
+        terrainRevisions = self.terrainRevisions,
         provenTimeUpperBound = not accessEdges and self.completePreview and self.completePreview.scoredSeconds or nil,
         allowIncumbent = not accessEdges and request.allowIncumbent and not self.waypointLeg,
         directWalkingLegs = not accessEdges and request.directWalkingLegs,
@@ -330,7 +340,16 @@ function Job:Step(maxOperations, maxMilliseconds)
         -- next constant-size job. The reported timing includes that overhead.
         remaining = math.max(0, maxMilliseconds * 0.9 - (clock() - started))
     end
-    if remaining > 0 then self:AdvancePhase(maxOperations, remaining) end
+    local revisions = self.terrainRevisions
+    if remaining > 0 and not (revisions and revisions.stale) then
+        self:AdvancePhase(maxOperations, remaining)
+    end
+    if revisions and revisions.stale then
+        -- The controller retries cancelled jobs with fresh inputs. Never
+        -- publish a superseded preview, even if a callback changed the map.
+        self:Cancel()
+        self.status, self.result, self.travelPreview, self.waypointPreview = "cancelled", nil, nil, nil
+    end
     self.slices = self.slices + 1
     if started then
         local finished = clock()
