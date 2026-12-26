@@ -125,9 +125,27 @@ local pendingQuestDataTimer
 local pendingWarModeTimer
 local pendingZoneRoutingTimer
 local questShareQueue = {}
-local questShareRetries = {}
+local questSharePrompt
+local QUEST_SHARE_PROMPT = "SHOW_GROUP_SHAREWITHFRIEND_FIRSTTIME"
 local QUEST_SHARE_MAX_RETRIES = 10
 local adventureMapRetryToken = 0
+
+local function CancelQuestShares()
+    wipe(questShareQueue)
+    if questSharePrompt then
+        questSharePrompt = nil
+        APR.questionDialog:HideQuestionPopup(QUEST_SHARE_PROMPT)
+    end
+end--[[APR_DIAG]]; CancelQuestShares = APRTrace("APR-Core/core/Event.lua:132:CancelQuestShares#2", CancelQuestShares)--[[/APR_DIAG]]
+
+local function CanShareWithGroup(profile)
+    return profile and profile.enableAddon and profile.autoShareQuestWithFriend
+        and IsInGroup() and APR.party:CheckIfPartyMemberIsFriend()
+end--[[APR_DIAG]]; CanShareWithGroup = APRTrace("APR-Core/core/Event.lua:140:CanShareWithGroup#3", CanShareWithGroup)--[[/APR_DIAG]]
+
+local function IsPushableQuest(questID)
+    return C_QuestLog and C_QuestLog.IsPushableQuest and C_QuestLog.IsPushableQuest(questID)
+end--[[APR_DIAG]]; IsPushableQuest = APRTrace("APR-Core/core/Event.lua:145:IsPushableQuest#4", IsPushableQuest)--[[/APR_DIAG]]
 
 local function CancelAdventureMapRetries()
     adventureMapRetryToken = adventureMapRetryToken + 1
@@ -184,6 +202,7 @@ function APR.event.EventHandler(self, event, ...)
     end
     local profile = APR:GetSettingsProfile()
     if not profile or not profile.enableAddon then
+        if self.tag == "group" then CancelQuestShares() end
         return
     end
     local profileStart = APR:StartPerformanceSample()
@@ -202,6 +221,7 @@ function APR.event.EventHandler(self, event, ...)
     if not isInstanceWithUI then
         local isInstance, instanceType = IsInInstance()
         if isInstance and (instanceType == "pvp" or instanceType == "arena") then
+            if self.tag == "group" then CancelQuestShares() end
             APR.performanceScope = parentScope
             APR:FinishPerformanceSample(event, profileStart, nil, parentScope)
             return
@@ -292,10 +312,7 @@ function APR.event:CleanupEvents()
         pendingQuestUpdateTimer = nil
     end
 
-    -- Clear quest share queue
-    wipe(questShareQueue)
-    wipe(questShareRetries)
-
+    CancelQuestShares()
     CancelAdventureMapRetries()
 end--[[APR_DIAG]]
 APR.event.CleanupEvents = APRTrace("APR-Core/core/Event.lua:208:APR.event:CleanupEvents#5", APR.event.CleanupEvents)--[[/APR_DIAG]]
@@ -896,37 +913,36 @@ function APR.event.functions.accept(event, ...)
         local profile = APR:GetSettingsProfile()
 
         local function queueQuestShare()
-            if not profile or not profile.autoShareQuestWithFriend or not IsInGroup() then
-                return
-            end
-            if not (C_QuestLog.IsPushableQuest and C_QuestLog.IsPushableQuest(questID)) then
-                return
-            end
-            if not APR.party:CheckIfPartyMemberIsFriend() then
-                return
-            end
-
+            if not CanShareWithGroup(profile) or not IsPushableQuest(questID) then return end
             for i = 1, #questShareQueue do
-                if questShareQueue[i] == questID then
+                if questShareQueue[i].questID == questID then
                     return
                 end
             end
-
-            table.insert(questShareQueue, questID)
-            questShareRetries[questID] = 0
+            table.insert(questShareQueue, { questID = questID, retries = 0 })
         end--[[APR_DIAG]]
         queueQuestShare = APRTrace("APR-Core/core/Event.lua:679:queueQuestShare#33", queueQuestShare)--[[/APR_DIAG]]
 
-        if profile and profile.firstAutoShareQuestWithFriend and IsInGroup() then
+        if profile and profile.firstAutoShareQuestWithFriend and not questSharePrompt and IsInGroup() then
+            local prompt = {}
+            questSharePrompt = prompt
             APR.questionDialog:CreateQuestionPopup(
-                "SHOW_GROUP_SHAREWITHFRIEND_FIRSTTIME",
-                L["SHOW_GROUP_SHAREWITHFRIEND_FIRSTTIME"], --[[APR_DIAG]]
+                QUEST_SHARE_PROMPT,
+                L[QUEST_SHARE_PROMPT], --[[APR_DIAG]]
                 APRTrace("APR-Core/core/Event.lua:702:callback#34", --[[/APR_DIAG]] function()
+                    if questSharePrompt ~= prompt then return end
+                    questSharePrompt = nil
+                    if profile ~= APR:GetSettingsProfile() or not profile.enableAddon or not IsInGroup() then return end
+                    profile.firstAutoShareQuestWithFriend = false
                     profile.autoShareQuestWithFriend = true
                     queueQuestShare()
-                end--[[APR_DIAG]]) --[[/APR_DIAG]]
+                end--[[APR_DIAG]]) --[[/APR_DIAG]],
+                --[[APR_DIAG]]APRTrace("APR-Core/core/Event.lua:910:callback#38", --[[/APR_DIAG]]function()
+                    if questSharePrompt ~= prompt then return end
+                    questSharePrompt = nil
+                    profile.firstAutoShareQuestWithFriend = false
+                end--[[APR_DIAG]])--[[/APR_DIAG]]
             )
-            profile.firstAutoShareQuestWithFriend = false
         end
         queueQuestShare()
 
@@ -1034,14 +1050,22 @@ APR.event.functions.achievement =
     APRTrace("APR-Core/core/Event.lua:732:APR.event.functions.achievement#37", APR.event.functions.achievement)--[[/APR_DIAG]]
 
 function APR.event.functions.adventureMapAccept(event, followerTypeID)
-    if APR.routeValidationPending or APR.routeValidationFailed then return end
-    if IsModifierKeyDown() then
-        return
-    end
-    if not autoAcceptRoute and not autoAccept then
-        return
-    end
+    -- Even an opening with automation suspended supersedes the previous map.
+    CancelAdventureMapRetries()
+    local retryToken, context = adventureMapRetryToken, APR:CaptureStepContext()
+    local function getActiveProfile()
+        if retryToken ~= adventureMapRetryToken or APR.routeValidationPending or APR.routeValidationFailed
+            or not IsModifierKeyDown or IsModifierKeyDown() or not APR:IsStepContextCurrent(context) then return end
+        if not C_AdventureMap or not C_AdventureMap.GetNumZoneChoices or not C_AdventureMap.GetZoneChoiceInfo
+            or not C_AdventureMap.StartQuest or not C_Timer or not C_Timer.After then return end
+        local profile = APR:GetSettingsProfile()
+        if profile and profile.enableAddon and (profile.autoAccept or profile.autoAcceptQuestRoute) then
+            return profile
+        end
+    end--[[APR_DIAG]]; getActiveProfile = APRTrace("APR-Core/core/Event.lua:1020:getActiveProfile#44", getActiveProfile)--[[/APR_DIAG]]
 
+    local openingProfile = getActiveProfile()
+    if not openingProfile then return end
     local isPickup = APR:IsPickupStep()
     local isAdventureMapStep = step and step.IsAdventureMap or false
     APR:Debug(
@@ -1054,10 +1078,9 @@ function APR.event.functions.adventureMapAccept(event, followerTypeID)
     )
 
     -- Block if the current step is not a pickup and not an adventure map step (unless autoAccept is on)
-    if APR.ActiveRoute and not autoAccept and not isPickup and not isAdventureMapStep then
+    if APR.ActiveRoute and not openingProfile.autoAccept and not isPickup and not isAdventureMapStep then
         APR:Debug("AdventureMap: step is not a pickup/adventureMap step and autoAccept is off, closing map")
-        C_AdventureMap.Close()
-        CancelAdventureMapRetries()
+        if C_AdventureMap.Close then C_AdventureMap.Close() end
         APR:NotYet()
         return
     end
@@ -1077,13 +1100,9 @@ function APR.event.functions.adventureMapAccept(event, followerTypeID)
     local RETRY_DELAY = 0.3
     local attempt = 0
 
-    local retryToken = adventureMapRetryToken
-
     local function tryAcceptAdventureMapQuests()
-        if retryToken ~= adventureMapRetryToken then
-            APR:Debug("AdventureMap: retry cancelled (token mismatch)")
-            return
-        end
+        local profile = getActiveProfile()
+        if not profile then return end
 
         attempt = attempt + 1
         -- Treat an unavailable choice count as empty so the existing retries can continue.
@@ -1092,22 +1111,26 @@ function APR.event.functions.adventureMapAccept(event, followerTypeID)
 
         local questStarted = false
         for choiceIndex = 1, numChoices do
-            local questID, textureKit, name, zoneDescription, normalizedX, normalizedY =
+            -- StartQuest can synchronously close the map or advance the route.
+            if choiceIndex > 1 then
+                profile = getActiveProfile()
+                if not profile then return end
+            end
+            local questID, _, name, _, normalizedX, normalizedY =
                 C_AdventureMap.GetZoneChoiceInfo(choiceIndex)
             APR:Debug(
                 "AdventureMap: choice " .. choiceIndex .. " questID=" .. tostring(questID) .. " name=" .. tostring(name)
             )
 
             -- Check if Blizzard's validation function exists before calling it
-            local isQuestValid = true
-            if AdventureMap_IsQuestValid then
-                isQuestValid = AdventureMap_IsQuestValid(questID, normalizedX, normalizedY)
+            questID = tonumber(questID)
+            local isQuestValid = questID and questID > 0
+            if isQuestValid and AdventureMap_IsQuestValid then
+                isQuestValid = normalizedX and normalizedY and AdventureMap_IsQuestValid(questID, normalizedX, normalizedY)
             end
 
             if isQuestValid then
-                local inPool = APR:IsQuestInPool(tonumber(questID))
-                -- Accept if quest is in the route pool, OR if autoAccept (accept all quests) is enabled
-                if inPool or autoAccept then
+                if profile.autoAccept or APR:IsQuestInPool(questID) then
                     APR:Debug("AdventureMap: starting quest " .. tostring(questID))
                     C_AdventureMap.StartQuest(questID)
                     questStarted = true
@@ -1120,7 +1143,7 @@ function APR.event.functions.adventureMapAccept(event, followerTypeID)
         end
 
         -- Retry if no choices were available or no quest was started
-        if not questStarted and attempt < MAX_RETRIES and retryToken == adventureMapRetryToken then
+        if not questStarted and attempt < MAX_RETRIES and getActiveProfile() then
             APR:Debug("AdventureMap: no quest started, scheduling retry " .. (attempt + 1))
             C_Timer.After(RETRY_DELAY, tryAcceptAdventureMapQuests)
         elseif questStarted then
@@ -1132,13 +1155,8 @@ function APR.event.functions.adventureMapAccept(event, followerTypeID)
     tryAcceptAdventureMapQuests =
         APRTrace("APR-Core/core/Event.lua:827:tryAcceptAdventureMapQuests#40", tryAcceptAdventureMapQuests)--[[/APR_DIAG]]
 
-    -- the frame is actually shown, so IsShown() returns false at this point.
-    -- The retry function checks it on each attempt once the frame has time to render.
-    if retryToken == adventureMapRetryToken then
-        C_Timer.After(RETRY_DELAY, tryAcceptAdventureMapQuests)
-    else
-        APR:Debug("AdventureMap: token mismatch at start, skipping")
-    end
+    -- Offers may arrive after ADVENTURE_MAP_OPEN.
+    C_Timer.After(RETRY_DELAY, tryAcceptAdventureMapQuests)
 end--[[APR_DIAG]]
 APR.event.functions.adventureMapAccept = APRTrace(
     "APR-Core/core/Event.lua:789:APR.event.functions.adventureMapAccept#39",
@@ -1475,6 +1493,11 @@ APR.event.functions.greeting =
     APRTrace("APR-Core/core/Event.lua:1123:APR.event.functions.greeting#65", APR.event.functions.greeting)--[[/APR_DIAG]]
 
 function APR.event.functions.group(event, category, partyGUID)
+    if event == "GROUP_JOINED" or event == "GROUP_LEFT" then
+        CancelQuestShares()
+    elseif #questShareQueue > 0 and not CanShareWithGroup(APR:GetSettingsProfile()) then
+        wipe(questShareQueue)
+    end
     APR.versionCheck:ScheduleBroadcast()
     if event == "GROUP_ROSTER_UPDATE" then
         APR.party:PopulateMissingGroupMembers()
@@ -2106,42 +2129,33 @@ end--[[APR_DIAG]]
 APR.event.functions.questData =
     APRTrace("APR-Core/core/Event.lua:1551:APR.event.functions.questData#96", APR.event.functions.questData)--[[/APR_DIAG]]
 
+local function FlushQuestShares()
+    if #questShareQueue == 0 or InCombatLockdown() then return end
+    if not CanShareWithGroup(APR:GetSettingsProfile()) then
+        wipe(questShareQueue)
+        return
+    end
+    for index = #questShareQueue, 1, -1 do
+        local request = questShareQueue[index]
+        local questID = request.questID
+        local questLogIndex = IsPushableQuest(questID) and C_QuestLog.GetLogIndexForQuestID(questID)
+        if not questLogIndex or questLogIndex <= 0 then
+            table.remove(questShareQueue, index)
+        else
+            request.retries = request.retries + 1
+            local ok = --[[APR_DIAG]]APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](QuestLogPushQuest, questLogIndex)
+            if ok or request.retries >= QUEST_SHARE_MAX_RETRIES then
+                if not ok then APR:Debug("Quest share max retries reached for questID: ", questID) end
+                table.remove(questShareQueue, index)
+            end
+        end
+    end
+end--[[APR_DIAG]]; FlushQuestShares = APRTrace("APR-Core/core/Event.lua:1995:FlushQuestShares#107", FlushQuestShares)--[[/APR_DIAG]]
+
 function APR.event.functions.updateQuest(event, ...)
     if event == "QUEST_LOG_UPDATE" then
         APR.event:ObserveStartupQuestState(event)
-        if not InCombatLockdown() then
-            for index = #questShareQueue, 1, -1 do
-                local questID = questShareQueue[index]
-                local retries = (questShareRetries[questID] or 0) + 1
-                questShareRetries[questID] = retries
-
-                if retries > QUEST_SHARE_MAX_RETRIES then
-                    -- Max retries reached; stop trying to share this quest
-                    APR:Debug("Quest share max retries reached for questID: ", questID)
-                    table.remove(questShareQueue, index)
-                    questShareRetries[questID] = nil
-                else
-                    local questLogIndex = C_QuestLog.GetLogIndexForQuestID(questID)
-                    if questLogIndex then
-                        -- Ensure the correct quest is selected before pushing
-                        C_QuestLog.SetSelectedQuest(questID)
-
-                        -- QuestLogPushQuest works on the currently selected quest
-                        -- It has no return value, so we remove after a successful pcall
-                        local ok = --[[APR_DIAG]]
-                            APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](QuestLogPushQuest)
-                        if ok then
-                            table.remove(questShareQueue, index)
-                            questShareRetries[questID] = nil
-                        end
-                    else
-                        -- Quest no longer in log; remove from queue
-                        table.remove(questShareQueue, index)
-                        questShareRetries[questID] = nil
-                    end
-                end
-            end
-        end
+        FlushQuestShares()
         APR.event:DebouncedUpdateQuest(0.2)
     elseif event == "UNIT_QUEST_LOG_CHANGED" then
         local unitTarget = ...
