@@ -144,4 +144,41 @@ assert(APRData.player["local"] == 3 and notifications == 3,
     "Another matching quest cannot substitute for a quest removed during the targeted search")
 search:Run(102)
 assert(#drain().options == 0, "A removed quest returns no focused results")
+
+-- The list may not change at all when two variants use the same label.
+-- Recheck permissions in the callback before changing even one saved value.
+local editable = true
+APR.RouteSync = { CanEdit = function() return editable end }
+local alternative = route("other", "Local", 7)
+local state = APRData.player
+state.other, state["other-SkippedStep"] = 9, 4
+APRZoneCompleted.player.Local = true
+search:Run()
+results = drain()
+local option
+for _, entry in ipairs(results.options) do
+    if entry.result.data == alternative then option = entry end
+end
+results.select(assert(option))
+choice = dialogs[#dialogs]
+editable = false
+choice.select(choice.options[1])
+assert(state.other == 9 and state["other-SkippedStep"] == 4 and not state.RouteSignatures.other)
+assert(APRZoneCompleted.player.Local and state.RouteChoices.Local == "local" and APR.ActiveRoute == "local")
+assert(#APRCustomPath.player == 1 and APRCustomPath.player[1] == "Local" and notifications == 3)
+before = #dialogs
+search:Open()
+search:Run(101)
+assert(not search.job and #timers == 0 and #dialogs == before, "Guests cannot start either route search")
+editable = true
+search:Run(101)
+tick()
+editable = false
+drain()
+assert(not search.job and notifications == 3, "A pending search stops when selection becomes locked")
+editable = true
+search:Run(101)
+results = drain()
+assert(#results.options > 0, "The journal can select routes again after synchronization ends")
+
 print("Journal suggestions: prefilter, bounded search, ranking, unique matches, choices, cancellation and stale state")

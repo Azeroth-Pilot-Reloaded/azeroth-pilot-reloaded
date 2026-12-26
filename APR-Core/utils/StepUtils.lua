@@ -708,6 +708,7 @@ end--[[APR_DIAG]]; APR.NextQuestStep = APRTrace("APR-Core/utils/StepUtils.lua:70
 
 --- Manually skip to the next visible step.
 function APR:SkipQuestStep()
+    if self.RouteSync and self.RouteSync.waiting then return false end
     local userData = APRData[APR.PlayerID]
     local activeRoute = APR.ActiveRoute
 
@@ -820,6 +821,7 @@ end--[[APR_DIAG]]; APR.IsRollbackStepComplete = APRTrace("APR-Core/utils/StepUti
 -- Prefer the skipped authored step only while it still applies and needs doing.
 -- Otherwise seek the nearest earlier visible, unfinished non-waypoint step.
 function APR:PreviousQuestStep()
+    if self.RouteSync and self.RouteSync.waiting then return false end
     local context = self:CaptureStepContext()
     if not context.route or not context.index then return false end
     local steps = self:GetRouteSteps(context.route)
@@ -871,6 +873,8 @@ end--[[APR_DIAG]]; APR.GetStep = APRTrace("APR-Core/utils/StepUtils.lua:848:APR:
 -- Resolve progress once for events, navigation and UI; startup/no route returns nil.
 -- Consumers share GetStep's runtime copy instead of changing the saved route definition.
 function APR:GetCurrentStep()
+    local waiting = self.RouteSync and self.RouteSync.waiting
+    if waiting then return waiting.step, 1, waiting.steps end
     local progress = APRData and APRData[self.PlayerID]
     local index = progress and self.ActiveRoute and progress[self.ActiveRoute]
     if not index then return nil end

@@ -527,7 +527,9 @@ function APR.questOrderList:AddStepFromRoute(forceRendering)
 
     APR:Debug("Function: APR.questOrderList:AddStepFromRoute - ", APR.ActiveRoute)
 
-    local currentStepIndex = APRData[APR.PlayerID][APR.ActiveRoute]
+    local waiting = APR.RouteSync and APR.RouteSync.waiting
+    local personalIndex = APRData[APR.PlayerID][APR.ActiveRoute]
+    local currentStepIndex = waiting and waiting.index or personalIndex
     if not currentStepIndex then
         return
     end
@@ -610,7 +612,8 @@ function APR.questOrderList:AddStepFromRoute(forceRendering)
             end
             if
                 APR.ActiveRoute ~= routeKey
-                or APRData[playerID][routeKey] ~= currentStepIndex
+                or APRData[playerID][routeKey] ~= personalIndex
+                or (APR.RouteSync and APR.RouteSync.waiting) ~= waiting
                 or FRAME_WIDTH ~= request.width
             then
                 self:DelayedUpdate(true)

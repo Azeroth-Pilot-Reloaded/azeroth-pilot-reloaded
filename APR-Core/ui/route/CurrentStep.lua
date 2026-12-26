@@ -1954,6 +1954,8 @@ function APR.currentStep:GetCurrentStepDetails(includeFillers, maxRows, maxBytes
         },
     }
 
+    -- Never publish another player's instructions as our own.
+    if APR.RouteSync and APR.RouteSync.waiting then return stepDetails end
     local budget
     if
         type(maxRows) == "number"

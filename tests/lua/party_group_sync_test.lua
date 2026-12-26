@@ -531,11 +531,13 @@ assert(
     "Different personal counts and effective indices still identify the same main step"
 )
 assert(party.teamList.Peer.fontStatus.text == "In sync")
-function APR:GetStepString(step) return step.Note or "Item action" end
+function APR:GetStepString(step, skipNote) return not skipNote and step.Note or "Item action" end
 assert(
     party:GetStepDescription("shared", peer.routeProgress.id) == "Main 107",
     "Remote descriptions must not resolve against our shifted effective index"
 )
+assert(party:GetStepDescription("shared", peer.routeProgress.id, true) == "Item action",
+    "The companion view renders notes separately from the action")
 
 APR.PlayerID, personalStep = "peer", 104
 APRData.peer.shared = 106
@@ -687,6 +689,7 @@ function APR:GetTemporaryRouteSteps(_, steps)
     return result
 end
 APR.ActiveRoute = "scenario"
+assert(APR:GetGroupRouteStepCount("scenario") == 3, "All scenario blocks contribute to the wire position")
 assert(not APR:GetGroupRouteProgress("scenario", 1), "Unmapped prefixes must not invent a common position")
 local scenarioProgress = APR:GetGroupRouteProgress("scenario", 2)
 assert(scenarioProgress.id == "main:2" and scenarioProgress.total == 3)

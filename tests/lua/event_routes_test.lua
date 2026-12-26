@@ -7,6 +7,7 @@ local client, secret = "retail", {}
 local player, completed, path = { ordinary = 7 }, { Ordinary = true }, {}
 APRData, APRZoneCompleted, APRCustomPath = { test = player }, { test = completed }, { test = path }
 APR = { PlayerID = "test", Faction = "Alliance", RouteQuestStepList = {}, routeconfig = {} }
+dofile("APR-Core/utils/RouteUtils.lua")
 function APR:GetGameVersion() return client end
 function APR:CanAccessValue(value) return value ~= secret end
 function APR:IsDelveRoute() return false end

@@ -589,7 +589,8 @@ function APR:BuildEffectiveRouteSteps(routeKey)
 
     self._effectiveRouteStepsCache = self._effectiveRouteStepsCache or {}
     local cached = self._effectiveRouteStepsCache[routeKey]
-    if EffectiveRouteCacheMatches(cached, baseSteps, groups, activeGroups) then
+    if cached and cached.syncFlags == self.routeSyncFlags
+        and EffectiveRouteCacheMatches(cached, baseSteps, groups, activeGroups) then
         if self.performanceLogging then self:CountPerformanceEvent("EffectiveRouteCacheHit") end
         return cached.steps
     end
@@ -631,19 +632,22 @@ function APR:BuildEffectiveRouteSteps(routeKey)
     for _, item in ipairs(orderedEntries) do
         local insertIndex =
             math.max(1, math.min(item.entry.effectiveBeforeIndex or (#effectiveSteps + 1), #effectiveSteps + 1))
+        local conditions = groups[item.groupIndex].conditions
+        -- Keep saved activation offsets stable if a new shared snapshot
+        -- disables this branch. Only the runtime copies are filtered.
+        local blocked = self.routeSyncFlags and conditions and not self.RouteSync:CanUseBranch(conditions)
         for offset, step in ipairs(item.steps) do
             local source = step
             -- Equipment/item eligibility can change after activation (loot, upgrades, combat).
             -- Keep it on the runtime copy so routes only declare it on the group.
             -- Multi-action groups retain their activation-only conditions: earlier
             -- actions may intentionally consume items needed to activate the group.
-            local conditions = groups[item.groupIndex].conditions
-            if #item.steps == 1 and (step.EquipItem or step.UseItem) and conditions and next(conditions) then
+            if blocked or #item.steps == 1 and (step.EquipItem or step.UseItem) and conditions and next(conditions) then
                 local inheritedStep = {}
                 for key, value in pairs(step) do
                     inheritedStep[key] = value
                 end
-                inheritedStep.AllOf = { conditions }
+                inheritedStep.AllOf = { blocked and Constants.falseConditions or conditions }
                 for _, condition in ipairs(step.AllOf or {}) do
                     inheritedStep.AllOf[#inheritedStep.AllOf + 1] = condition
                 end
@@ -665,6 +669,7 @@ function APR:BuildEffectiveRouteSteps(routeKey)
 
     local activations, activationGroupCount = CaptureEffectiveRouteActivations(activeGroups)
     self._effectiveRouteStepsCache[routeKey] = {
+        syncFlags = self.routeSyncFlags,
         baseSteps = baseSteps,
         baseCount = #baseSteps,
         groups = groups,
@@ -904,6 +909,12 @@ local function GetGroupBaseSteps(self, routeKey, routeData)
 end--[[APR_DIAG]]
 GetGroupBaseSteps = APRTrace("APR-Core/features/questing/RouteManager.lua:724:GetGroupBaseSteps#31", GetGroupBaseSteps)--[[/APR_DIAG]]
 
+-- Use the same flattened scenario definition for incoming and outgoing positions.
+function APR:GetGroupRouteStepCount(routeKey)
+    local data = self:GetRouteData(routeKey)
+    if data then return #GetGroupBaseSteps(self, routeKey, data) end
+end--[[APR_DIAG]]; APR.GetGroupRouteStepCount = APRTrace("APR-Core/features/questing/RouteManager.lua:839:APR:GetGroupRouteStepCount#32", APR.GetGroupRouteStepCount)--[[/APR_DIAG]]
+
 function APR:GetGroupRouteProgress(routeKey, stepIndex)
     if type(stepIndex) ~= "number" then return end
     local routeData = self:GetRouteData(routeKey)
@@ -1050,8 +1061,9 @@ IsRouteCompletedByKey =
 --- Return whether an unfinished required route still applies to this character.
 -- Soft conditions such as level and zone never waive a dependency: they can change during play.
 -- The second result distinguishes unknown eligibility from a waived dependency.
-function APR:IsRequiredRouteApplicable(routeKey)
-    if IsRouteCompletedByKey(routeKey) then
+-- A synchronized queue has already checked completion across participants.
+function APR:IsRequiredRouteApplicable(routeKey, includeCompleted)
+    if not includeCompleted and IsRouteCompletedByKey(routeKey) then
         return false
     end
 
@@ -1168,6 +1180,7 @@ isLabelQueued = APRTrace("APR-Core/features/questing/RouteManager.lua:914:isLabe
 ---@param routeKey string
 ---@return boolean addedAny
 function APR:AddRouteToCustomPathByKey(routeKey)
+    if self.RouteSync and not self.RouteSync:CanEdit() then return false end
     if not routeKey or not self.PlayerID then
         return false
     end
@@ -1327,12 +1340,7 @@ APRTrace(
         if conditions.IsQuestReadyForTurnIn and not APR:IsQuestReadyForTurnIn(conditions.IsQuestReadyForTurnIn) then
             return false
         end
-        if conditions.HasAchievement and not APR:HasAchievement(conditions.HasAchievement) then
-            return false
-        end
-        if conditions.DontHaveAchievement and APR:HasAchievement(conditions.DontHaveAchievement) then
-            return false
-        end
+        if not APR:MeetsRouteUnlocks(conditions) then return false end
 
         -- Faction
         if conditions.Faction then

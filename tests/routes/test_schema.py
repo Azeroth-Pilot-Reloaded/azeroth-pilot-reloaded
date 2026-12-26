@@ -316,7 +316,7 @@ class RouteSchemaTests(unittest.TestCase):
                  "steps": seq({"Note": "Example"}), "scenarios": seq({"label": "Scenario", "scenarioID": 1,
                      "index": 1, "steps": seq({"Note": "Example"})}),
                  "parallelSteps": seq({"conditions": {"Class": 1}, "steps": seq({"Note": "Example"})}),
-                 "requiredRoute": seq("previous"),
+                 "requiredRoute": seq("previous"), "syncFallback": "standard",
                  "nextRoute": seq("next", {"route": "branch", "conditions": {"Race": "Orc"}}),
                  "prefab": {"leveling": 1, "speedrun": {"index": 2, "endLevel": 60, "conditions": {"MinLevel": 10}}}}
         self.assertEqual(set(route), set(self.schema.route_fields))
@@ -330,7 +330,8 @@ class RouteSchemaTests(unittest.TestCase):
         for key in route:
             with self.subTest(field=key), self.assertRaises(InvalidRoute):
                 self.schema.validate("test", {**route, key: None})
-        for patch in ({"extRoute": {}}, {"conditions": {"Not": {"HasSpell": 1}}},
+        for patch in ({"extRoute": {}}, {"conditions": {"HasSpell": 1}},
+                      {"conditions": {"Not": {"Done": seq(1)}}}, {"syncFallback": ""},
                       {"schedule": {"holidayID": 0, "reset": "weekly"}},
                       {"schedule": {"holidayID": 3, "reset": "weekly", "locationIndex": 1}},
                       {"schedule": {"areaPoiID": 12, "reset": "repeatable", "locationIndex": 0}},
@@ -344,6 +345,18 @@ class RouteSchemaTests(unittest.TestCase):
                       {"nextRoute": seq({"route": "next", "conditions": {"Done": seq(1)}})}):
             with self.subTest(patch=patch), self.assertRaises(InvalidRoute):
                 self.schema.validate("test", {**route, **patch})
+
+    def test_account_conditions_in_route_selection(self):
+        route = {"label": "Example", "steps": {}}
+        for name in ("IsQuestsCompletedOnAccount", "IsQuestsUncompletedOnAccount",
+                     "IsOneOfQuestsCompletedOnAccount", "IsOneOfQuestsUncompletedOnAccount"):
+            with self.subTest(field=name):
+                condition = {name: seq(17, 18)}
+                self.schema.validate("example", {**route, "conditions": condition})
+                self.schema.validate("example", {**route, "conditions": {"AllOf": seq({"Not": condition})}})
+                for invalid in ({}, seq(0), seq("17"), True):
+                    with self.assertRaises(InvalidRoute):
+                        self.schema.validate("example", {**route, "conditions": {name: invalid}})
 
     def test_level_range_metadata(self):
         for levels in ({"min": 4, "max": 12}, {"min": 13}, {"max": 18}, {"min": 9, "max": 9}):

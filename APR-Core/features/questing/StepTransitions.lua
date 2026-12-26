@@ -32,6 +32,8 @@ local function InvalidateStep(self)
 end--[[APR_DIAG]]
 InvalidateStep = APRTrace("APR-Core/features/questing/StepTransitions.lua:15:InvalidateStep#2", InvalidateStep)--[[/APR_DIAG]]
 
+APR.InvalidateRouteStep = InvalidateStep
+
 local function RecordTransition(self, route, previous, destination, reason)
     local history = self.transitionHistory or { entries = {}, cursor = 0, count = 0 }
     self.transitionHistory = history
@@ -96,6 +98,7 @@ function APR:ActivateRoute(route, reason)
         validation.selectedRoute = route
     end
     local previous = self.ActiveRoute
+    if self.RouteSync then self.RouteSync.waiting = nil end
     self.ActiveRoute = route
     if self.IsQuestRecoveryRoute and self:IsQuestRecoveryRoute(previous) then self:DiscardQuestRecovery() end
     if self.QuestJournal then self.QuestJournal:QueueRefresh() end
@@ -179,6 +182,7 @@ APR.TransitionStep =
     APRTrace("APR-Core/features/questing/StepTransitions.lua:135:APR:TransitionStep#9", APR.TransitionStep)--[[/APR_DIAG]]
 
 function APR:AdvanceStep(refresh, context)
+    if self.RouteSync and self.RouteSync.waiting then return false end
     local progress = GetProgress(self)
     local index = progress and self.ActiveRoute and progress[self.ActiveRoute]
     if not index then return false end
