@@ -604,7 +604,10 @@ function APR:RouteUnlockKey(kind, value)
         if type(value) == "number" then return kind .. value end
         return
     end
-    if type(value) ~= "table" or #value == 0 then return end
+    -- Check the same array shape when collecting and reading unlocks. A sparse
+    -- list can otherwise share its prefix's key. Even one-digit IDs need two
+    -- bytes each once the prefix and separators are included.
+    if not self.PathSharingProtocol.Array(value, 512) or #value == 0 then return end
     for i = 1, #value do
         local id = value[i]
         if type(id) ~= "number" or id < 1 or id % 1 ~= 0 then return end
@@ -617,7 +620,8 @@ end--[[APR_DIAG]]; APR.RouteUnlockKey = APRTrace("APR-Core/utils/RouteUtils.lua:
 -- completion keep reading the actual character throughout the session.
 local function HasRouteUnlock(self, kind, value)
     if self.routeSyncFlags then
-        return self.routeSyncFlags[self:RouteUnlockKey(kind, value)] == true
+        local key = self:RouteUnlockKey(kind, value)
+        return key ~= nil and self.routeSyncFlags[key] == true
     end
     if kind == "a" then return self:HasAchievement(value) end
     if not C_QuestLog or not C_QuestLog.IsQuestFlaggedCompletedOnAccount then return false end
