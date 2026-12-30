@@ -838,6 +838,7 @@ APR.RouteQuestStepList["1670-Z1-Oribos-Story"] = {
         {
             Done = { 59773 },
             Coord = { x = -3922.2, y = -4260.9 },
+            Zone = 1533,
             _index = 48,
         },
         {
@@ -2552,11 +2553,13 @@ APR.RouteQuestStepList["1533-Z2-Bastion-Story"] = {
             Coord = { x = 1390.8, y = -1940.4 },
             Range = 0.61,
             Gossip = 1,
+            Zone = 1670,
             _index = 283,
         },
         {
             Done = { 60056 },
             Coord = { x = 1390.8, y = -1940.4 },
+            Zone = 1670,
             _index = 284,
         },
         {
@@ -2629,6 +2632,7 @@ APR.RouteQuestStepList["1670-Z3-Oribos-Story"] = {
         {
             Done = { 57386 },
             Coord = { x = -2542.7, y = 3078.5 },
+            Zone = 1536,
             _index = 10,
         },
         {
@@ -4102,11 +4106,13 @@ APR.RouteQuestStepList["1536-Z4-Maldraxxus-Story"] = {
             ExtraLineText = "USE_TELEPORT",
             Coord = { x = 1283.5, y = -1873.6 },
             Range = 5.29,
+            Zone = 1670,
             _index = 236,
         },
         {
             Done = { 59874 },
             Coord = { x = 1383, y = -1932 },
+            Zone = 1670,
             _index = 237,
         },
         {
@@ -4153,6 +4159,7 @@ APR.RouteQuestStepList["1670-Z5-Oribos-Story"] = {
         {
             Done = { 59897 },
             Coord = { x = 6806.3, y = 4602.2 },
+            Zone = 1960,
             _index = 5,
         },
         {
@@ -4358,6 +4365,7 @@ APR.RouteQuestStepList["1960-Z6-TheMaw-Story"] = {
         {
             Done = { 62654 },
             Coord = { x = 1383, y = -1932.5 },
+            Zone = 1670,
             _index = 33,
         },
         {
@@ -4402,11 +4410,13 @@ APR.RouteQuestStepList["1670-Z7-Oribos-Story"] = {
         {
             Done = { 59974 },
             Coord = { x = -1976.9, y = 2273.1 },
+            Zone = 1536,
             _index = 5,
         },
         {
             PickUp = { 59011 },
             Coord = { x = -1976.5, y = 2273.1 },
+            Zone = 1536,
             _index = 6,
         },
         {
@@ -4415,17 +4425,20 @@ APR.RouteQuestStepList["1670-Z7-Oribos-Story"] = {
             Range = 0.75,
             Gossip = 1,
             RaidIcon = { { npcID = 162801, questID = 59011, objectiveIndex = 1 } },
+            Zone = 1536,
             _index = 7,
         },
         {
             Qpart = { [59011] = { 2 } },
             Coord = { x = -1977, y = 2273 },
             Range = 0.75,
+            Zone = 1536,
             _index = 8,
         },
         {
             Done = { 59011 },
             Coord = { x = -2552.4, y = 1967.5 },
+            Zone = 1536,
             _index = 9,
         },
         {
@@ -4609,6 +4622,7 @@ APR.RouteQuestStepList["1670-Z9-Oribos-Story"] = {
         {
             Done = { 60338 },
             Coord = { x = -555.3, y = -5232.9 },
+            Zone = 1565,
             _index = 15,
         },
         {
@@ -7133,11 +7147,13 @@ APR.RouteQuestStepList["1565-Z10-Ardenweald-Story"] = {
             ExtraLineText = "USE_TELEPORT",
             Coord = { x = 1284.2, y = -1875.3 },
             Range = 7.39,
+            Zone = 1670,
             _index = 393,
         },
         {
             Done = { 58724 },
             Coord = { x = 1286.8, y = -1869.8 },
+            Zone = 1670,
             _index = 394,
         },
         {
@@ -7185,6 +7201,7 @@ APR.RouteQuestStepList["1670-Z11-Oribos-Story"] = {
         {
             Done = { 57025 },
             Coord = { x = 5478.8, y = -3443.2 },
+            Zone = 1525,
             _index = 5,
         },
         {
@@ -9067,6 +9084,7 @@ APR.RouteQuestStepList["1525-Z12-Revendreth-Story"] = {
         {
             Done = { 57689 },
             Coord = { x = 7067.1, y = 4949.7 },
+            Zone = 1543,
             _index = 312,
         },
         {
@@ -9151,6 +9169,7 @@ APR.RouteQuestStepList["1543-Z13-TheMaw-Story"] = {
         {
             Done = { 57693 },
             Coord = { x = 7753.7, y = -1943.8 },
+            Zone = 1525,
             _index = 12,
         },
         {
@@ -9300,11 +9319,13 @@ APR.RouteQuestStepList["1525-Z14-Revendreth-Story"] = {
             ExtraLineText = "USE_TELEPORT",
             Coord = { x = 1283.5, y = -1873.6 },
             Range = 5.29,
+            Zone = 1670,
             _index = 22,
         },
         {
             Done = { 57876 },
             Coord = { x = 1391.8, y = -1941.1 },
+            Zone = 1670,
             _index = 23,
         },
         {
