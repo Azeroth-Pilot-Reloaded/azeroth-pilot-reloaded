@@ -103,6 +103,13 @@ assert(not dialog:IsShown())
 env.setCombat(false)
 sync:Resume()
 assert(dialog:IsShown() and dialog.description:GetText() == "Join Guide?")
+C_NameUtil = { GetMaskedNameNumber = function() return 67890 end }
+C_CVar = { GetCVarBool = function() return true end }
+sync:RefreshPlayerNames()
+assert(dialog.description:GetText() == "Join 67890?" and guest.host == "Guide-Home")
+C_NameUtil, C_CVar = nil, nil
+sync:RefreshPlayerNames()
+assert(dialog.description:GetText() == "Join Guide?")
 assert(dialog.cancelButton:GetText() == "Decline" and #sent == 2)
 local stale = dialog.onAccept
 env.setCombat(true)

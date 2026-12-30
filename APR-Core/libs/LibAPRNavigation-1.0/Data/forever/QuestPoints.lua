@@ -1,6 +1,9 @@
 -- Generated from the client QuestPOIBlob and QuestPOIPoint tables.
 local L = LibStub("LibAPRNavigation-1.0")
-if not L:MatchesForeverQuestBuild("1.60.1.71139") then return end
+-- Each of these client exports contains the same objective IDs, maps and coordinates.
+if not (L:MatchesForeverQuestBuild("1.60.1.71139")
+    or L:MatchesForeverQuestBuild("1.60.1.71619")
+    or L:MatchesForeverQuestBuild("1.60.2.71567")) then return end
 L.foreverQuestPoints = {
     [91564] = {{1, 2482, 32, 5147, -1466, 1344}, {1, 2482, 4294967295, 5147, -1466, 1344}},
     [92742] = {{0, 1436, 0, -9836, 1035, 33}, {0, 1436, 1, -10290, 1404, 40}, {0, 1436, 32, -10636, 1180, 35}, {0, 1436, 4294967295, -10636, 1180, 35}},

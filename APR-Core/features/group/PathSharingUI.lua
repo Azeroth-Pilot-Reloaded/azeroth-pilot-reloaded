@@ -18,7 +18,8 @@ function Sharing:ChooseRecipient(routeKey)
     if InCombatLockdown() then return end
     local options = { { value = false, label = GROUP } }
     for key, name in pairs(self:Roster()) do
-        options[#options + 1] = { value = key, label = name, enabled = self.peers[key] == true,
+        options[#options + 1] = { value = key, aprRecipient = name, label = APR.PartyProtocol.VisibleName(name),
+            enabled = self.peers[key] == true,
             tooltip = not self.peers[key] and L["GROUP_PATH_SHARE_NO_PEERS"] or nil }
     end
     if #options == 1 then self:Status("GROUP_PATH_SHARE_NO_PEERS"); return end
@@ -83,3 +84,27 @@ if PartyFrameHeader and APR.UI then
 end
 
 Sharing:RefreshShareControls()
+
+function Sharing:RefreshPlayerNames()
+    local dialog = APR.UI.selectionDialog
+    if not dialog or not dialog:IsShown() then return end
+    local changed
+    for _, option in ipairs(dialog.options or {}) do
+        if type(option) == "table" and option.aprRecipient then
+            option.label = APR.PartyProtocol.VisibleName(option.aprRecipient)
+            changed = true
+        end
+    end
+    local request = self.prompt
+    if request and self.dialog == dialog and self.dialogGeneration == dialog.dialogGeneration then
+        local name = APR.PartyProtocol.VisibleName(request.name)
+        if request.state == "offered" then
+            dialog.description:SetText(string.format(L["GROUP_PATH_SHARE_OFFER"], name))
+            changed = true
+        elseif request.state == "ready" and request.importDetails then
+            dialog.description:SetText(name .. "\n\n" .. request.importDetails)
+            changed = true
+        end
+    end
+    if changed then dialog:Layout() end
+end--[[APR_DIAG]]; Sharing.RefreshPlayerNames = APRTrace("APR-Core/features/group/PathSharingUI.lua:88:Sharing:RefreshPlayerNames#9", Sharing.RefreshPlayerNames)--[[/APR_DIAG]]

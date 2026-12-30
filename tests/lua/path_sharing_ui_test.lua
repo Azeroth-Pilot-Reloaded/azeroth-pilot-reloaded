@@ -9,7 +9,9 @@ function APR.PathSharing:Roster() return { Peer = "Peer", Old = "Older peer" } e
 function APR.PathSharing:SharePath(target) shared, recipient = true, target end
 function APR.PathSharing:ShareRoute(key, target) route, recipient = key, target end
 local units = { party1 = "Peer", party2 = "Old" }
-APR.PartyProtocol = { PlayerKey = function(value) return value end, UnitName = function(unit) return units[unit] end }
+dofile("APR-Core/features/group/PartyProtocol.lua")
+function APR.PartyProtocol.PlayerKey(value) return value end
+function APR.PartyProtocol.UnitName(unit) return units[unit] end
 local nativeMenu = dofile("tests/lua/native_member_menu_test_env.lua")
 PartyScreenPanel = CreateFrame("Frame", nil, UIParent)
 PartyScreenPanel:SetWidth(250)
@@ -54,7 +56,12 @@ for _, option in ipairs(dialog.options) do
     if option.value == "Old" then old = option end
 end
 assert(peer and peer.enabled and old and old.enabled == false)
+C_NameUtil = { GetMaskedNameNumber = function() return 45678 end }
+C_CVar = { GetCVarBool = function() return true end }
+APR.PathSharing:RefreshPlayerNames()
+assert(peer.label == "45678" and peer.value == "Peer")
 dialog:Choose(peer)
+C_NameUtil, C_CVar = nil, nil
 assert(route == "recorded" and recipient == "Peer")
 
 -- Pooled catalogue rows retain their right-click add/remove contract.

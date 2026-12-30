@@ -764,6 +764,14 @@ Check the tracker header and a settings confirmation after restrictions lift.
 Try a cooldown-dependent step and a rotating minimap while position or timing
 data is unavailable. Neither should consume a hidden value as a number.
 
+On Forever, test automatic quest sharing with two characters who have the
+same first name. Only the complete friend identity should match. On clients
+with streamer mode, toggle both streamer mode and name masking with a group
+row, a finder invitation or a sharing prompt open. Check that the labels
+change immediately, that the selected recipient stays the same and that
+the traffic tab hides raw messages. Test a mixed-version group with one
+client that omits the sender GUID and one that supplies it.
+
 Test a party update, a shared channel and a direct whisper separately.
 When a channel is unavailable, confirm that no visible chat message replaces it.
 On a controller, test the menu binding, a modifier and reopening after combat.

@@ -58,7 +58,8 @@ end--[[APR_DIAG]]
 LanguageNames = APRTrace("APR-Core/ui/panels/PartyFinderPanel.lua:39:LanguageNames#4", LanguageNames)--[[/APR_DIAG]]
 
 local function PlainName(value)
-    return type(value) == "string" and value:gsub("|", "||") or UNKNOWN
+    local name = APR.PartyProtocol.VisibleName(value)
+    return (name:gsub("|", "||"))
 end--[[APR_DIAG]]
 PlainName = APRTrace("APR-Core/ui/panels/PartyFinderPanel.lua:47:PlainName#5", PlainName)--[[/APR_DIAG]]
 
@@ -468,6 +469,10 @@ end--[[APR_DIAG]]
 Panel.Layout = APRTrace("APR-Core/ui/panels/PartyFinderPanel.lua:259:Panel:Layout#26", Panel.Layout)--[[/APR_DIAG]]
 
 function Panel:Refresh()
+    local notice = self.inviteContext
+    if notice and notice:IsShown() then
+        notice.text:SetText(string.format(L["GF_INVITE_CONTEXT"], PlainName(notice.playerName), notice.description))
+    end
     if not self.frame or not self.frame:IsShown() or (self.frame.IsVisible and not self.frame:IsVisible()) then
         return
     end
@@ -710,7 +715,10 @@ function Panel:HideInviteContext()
         self.inviteTimer:Cancel()
         self.inviteTimer = nil
     end
-    if self.inviteContext then self.inviteContext:Hide() end
+    if self.inviteContext then
+        self.inviteContext:Hide()
+        self.inviteContext.playerName, self.inviteContext.description = nil, nil
+    end
 end--[[APR_DIAG]]
 Panel.HideInviteContext =
     APRTrace("APR-Core/ui/panels/PartyFinderPanel.lua:478:Panel:HideInviteContext#38", Panel.HideInviteContext)--[[/APR_DIAG]]
@@ -745,8 +753,9 @@ function Panel:ShowInviteContext(data)
     end
     local finder = Finder()
     local description = data.description or finder and finder:GetCandidateDescription(data) or L["GF_SAME_ZONE"]
+    self.inviteContext.playerName, self.inviteContext.description = data.name or data.sender, description
     self.inviteContext.text:SetText(
-        string.format(L["GF_INVITE_CONTEXT"], PlainName(data.name or data.sender), description)
+        string.format(L["GF_INVITE_CONTEXT"], PlainName(self.inviteContext.playerName), description)
     )
     self.inviteContext:Show()
     if C_Timer and C_Timer.NewTimer then

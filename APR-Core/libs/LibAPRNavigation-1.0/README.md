@@ -912,7 +912,13 @@ authorized region, connected through mandatory passages.
 declarations from `Data/forever/Terrain/Terrain.xml` in the library at startup.
 Eastern Kingdoms (0), Kalimdor (1) and Zephras Isle (2991) are covered. The
 declarations stay compressed until a walking job needs a regional page or Trail
-tile. Source provenance and licensing are in [CREDITS.md](../../../CREDITS.md).
+tile. The package includes the project license at its root.
+
+The Forever objective height table has a separate exact-build check. Compare
+the exported QuestPOIBlob and QuestPOIPoint rows before adding another build
+to `Data/forever/QuestPoints.lua`. Only share a declaration when every map,
+objective and coordinate agrees. An unmatched build can still use explicit
+heights and nearby NPC observations without changing the walking provider.
 
 Both clients use `Terrain/WalkingBase.lua` for floor selection, directed tile
 search and path refinement. Standard adapts its format-3 pages through

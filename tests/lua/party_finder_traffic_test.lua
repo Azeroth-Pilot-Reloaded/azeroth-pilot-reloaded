@@ -42,6 +42,12 @@ for _, client in ipairs({ "retail", "forever" }) do
     end
     assert(finder.traffic.count == 128 and finder.traffic.dropped == 872 and finder.traffic.received == 1000)
     assert(finder:GetTrafficRows()[1].wire == "bad?packet")
+    C_NameUtil = { GetMaskedNameNumber = function() return 89123 end }
+    C_CVar = { GetCVarBool = function() return true end }
+    local masked = finder:GetTrafficRows()[1]
+    assert(masked.peer == "89123" and masked.wire == "-")
+    C_NameUtil, C_CVar = nil, nil
+    assert(finder:GetTrafficRows()[1].peer == "Peer" and finder:GetTrafficRows()[1].wire == "bad?packet")
     finder:ClearTraffic()
     assert(#finder:GetTrafficRows() == 0)
     env = Fixture.New({ client = client })

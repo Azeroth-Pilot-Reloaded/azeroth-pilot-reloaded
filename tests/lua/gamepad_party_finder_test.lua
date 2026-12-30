@@ -46,6 +46,7 @@ APR.partyFinder = {
     SetLanguageFilter = function(_, key, value) settings.languages[key] = value or nil end,
     GetCandidateDescription = function() return "Synthetic objective" end,
 }
+dofile("APR-Core/features/group/PartyProtocol.lua")
 dofile("APR-Core/ui/panels/PartyFinderPanel.lua")
 pad:RunAction("partyfinder")
 tick()

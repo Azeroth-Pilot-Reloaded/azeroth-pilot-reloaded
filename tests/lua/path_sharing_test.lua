@@ -122,7 +122,21 @@ end
 APRInstrumentation.enabled = false
 receive("H|1", "Stranger-Home")
 assert(not next(S.peers), "Nonmembers cannot advertise or open a dialog")
-receive("H|1")
+do
+    local oldGUID, oldSafe = UnitGUID, APR.SafeUnitGUID
+    function UnitGUID(unit)
+        assert(unit == "party1")
+        return "Player-1-00000001"
+    end
+    function APR:SafeUnitGUID(unit) return UnitGUID(unit) end
+    local function hello(guid)
+        S:OnAddonMessage("CHAT_MSG_ADDON", P.PREFIX, "H|1", "PARTY", "Peer-Home", "", 0, 0, "", 77, guid)
+    end
+    hello("Player-1-00000002")
+    assert(not next(S.peers), "A mismatching sender GUID cannot enable path or route sharing")
+    hello("Player-1-00000001")
+    UnitGUID, APR.SafeUnitGUID = oldGUID, oldSafe
+end
 assert(S.peers["Peer-Home"] and sent[#sent].message == "h|1")
 assert(not S.peers["Peer-Away"], "Namesakes are distinct peers")
 assert(S:SharePath("Peer-Home"))

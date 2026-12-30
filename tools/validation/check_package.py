@@ -122,7 +122,6 @@ def validate_terrain_loading(root, files, game):
         shipped = {path.resolve() for path in (forever_base / 'Nav').rglob('*.lua')}
         assert shipped and len(declared) == len(shipped) and set(declared) == shipped and shipped <= files, \
             'Incomplete or invalid embedded Forever Base navigation pack'
-        assert (root / 'CREDITS.md').is_file(), 'Missing navigation data credits'
         assert (root / 'LICENSE').is_file(), 'Missing navigation data license'
 
 

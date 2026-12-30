@@ -171,7 +171,8 @@ function Sharing:ShowImport(request)
     if #stage.missing > 0 then
         details[#details + 1] = string.format(L["GROUP_PATH_SHARE_MISSING"], table.concat(stage.missing, ", "))
     end
-    local description = request.name .. "\n\n" .. table.concat(details, "\n")
+    request.importDetails = table.concat(details, "\n")
+    local description = APR.PartyProtocol.VisibleName(request.name) .. "\n\n" .. request.importDetails
     if request.kind == "route" then
         self:OwnDialog(APR.UI:ShowConfirmationDialog({ title = L["GROUP_ROUTE_SHARE_IMPORT"], description = description },
             --[[APR_DIAG]]APRTrace("APR-Core/features/group/PathSharingImport.lua:172:callback#7", --[[/APR_DIAG]]function() self:Apply(request, false, #stage.missing > 0) end--[[APR_DIAG]])--[[/APR_DIAG]],
@@ -186,6 +187,7 @@ function Sharing:ShowImport(request)
     }, --[[APR_DIAG]]APRTrace("APR-Core/features/group/PathSharingImport.lua:181:callback#9", --[[/APR_DIAG]]function(option)
         local function apply() self:Apply(request, option.value == "join", true) end--[[APR_DIAG]]; apply = APRTrace("APR-Core/features/group/PathSharingImport.lua:182:apply#10", apply)--[[/APR_DIAG]]
         if #stage.missing > 0 then
+            request.importDetails = nil
             self:OwnDialog(APR.UI:ShowConfirmationDialog({ title = L["GROUP_PATH_SHARE_PARTIAL"],
                 description = string.format(L["GROUP_PATH_SHARE_MISSING"], table.concat(stage.missing, ", ")) },
                 apply, --[[APR_DIAG]]APRTrace("APR-Core/features/group/PathSharingImport.lua:186:callback#11", --[[/APR_DIAG]]function() self:Decline(request) end--[[APR_DIAG]])--[[/APR_DIAG]]))

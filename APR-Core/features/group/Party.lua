@@ -19,7 +19,7 @@ local AceSerializer = _G.LibStub("AceSerializer-3.0")
 --Local constant
 
 local UpdateGroupStep
-local rosterMembers, rosterTimestamp, rosterRaid = {}, nil, nil
+local rosterMembers, rosterUnits, rosterTimestamp, rosterRaid = {}, {}, nil, nil
 
 -- Init list
 APR.party.teamList = {}
@@ -45,6 +45,7 @@ CanShareGroupProgress = APRTrace("APR-Core/features/group/Party.lua:49:CanShareG
 local function GetGroupRoster(refresh)
     if not IsInGroup() then
         wipe(rosterMembers)
+        wipe(rosterUnits)
         rosterTimestamp, rosterRaid = nil, nil
         return rosterMembers
     end
@@ -54,11 +55,16 @@ local function GetGroupRoster(refresh)
     -- Explicit roster notifications refresh immediately, even within that frame.
     if not refresh and rosterTimestamp == now and rosterRaid == isRaid then return rosterMembers end
     wipe(rosterMembers)
+    wipe(rosterUnits)
     for index = 1, isRaid and 40 or 4 do
-        local fullName = APR.PartyProtocol.UnitName((isRaid and "raid" or "party") .. index)
+        local unit = (isRaid and "raid" or "party") .. index
+        local fullName = APR.PartyProtocol.UnitName(unit)
         if fullName then
             local key = APR.PartyProtocol.PlayerKey(fullName)
-            if key then rosterMembers[key] = APR.PartyProtocol.DisplayName(fullName) end
+            if key then
+                rosterMembers[key] = APR.PartyProtocol.DisplayName(fullName)
+                rosterUnits[key] = unit
+            end
         end
     end
     rosterTimestamp, rosterRaid = now, isRaid
@@ -264,7 +270,7 @@ local function TeamContainerOnEnter(self)
         return tooltip:Show()
     end
 
-    APR:AddTooltipLine(tooltip, data.username or UNKNOWN, "party", "accent")
+    APR:AddTooltipLine(tooltip, APR.PartyProtocol.VisibleName(data.username), "party", "accent")
     tooltip:AddLine(" ")
 
     if data.noAddon then
@@ -444,7 +450,7 @@ local AddTeamMate = --[[APR_DIAG]]
             container = container or AcquireTeamContainer()
             container.playerData = playerData
 
-            local nameText = playerData.username or UNKNOWN
+            local nameText = APR.PartyProtocol.VisibleName(playerData.username)
             if container.nameText ~= nameText then
                 container.fontName:SetText(nameText)
                 container.nameText, container.layoutDirty = nameText, true
@@ -541,7 +547,7 @@ APR.party.GetStepDescription =
 
 function APR.party:UpdateTeamMate(playerData, status, role, hasGap)
     local username = playerData.username
-    APR:Debug("Function: APR.party:UpdateTeamMate() for", username)
+    APR:Debug("Function: APR.party:UpdateTeamMate()")
     local existingContainer = self.teamList[username]
 
     local container = AddTeamMate(playerData, status, role, hasGap, existingContainer)
@@ -600,6 +606,11 @@ APR.party.ReOrderTeam =
 
 function APR.party:RefreshTextLayout()
     for _, container in pairs(self.teamList) do
+        local name = APR.PartyProtocol.VisibleName(container.playerData.username)
+        if container.nameText ~= name then
+            container.fontName:SetText(name)
+            container.nameText = name
+        end
         container.layoutDirty = true
         container.layoutInset, container.layoutIndexWidth, container.layoutTitleHeight = nil, nil, nil
     end
@@ -640,6 +651,7 @@ function APR.party:RemoveTeam()
     wipe(self.fragmentExpiry)
     wipe(self.lastReceivedMessages)
     wipe(rosterMembers)
+    wipe(rosterUnits)
     rosterTimestamp, rosterRaid = nil, nil
     self.orderedNames, self.orderDirty, self.presentationDirty = nil, nil, nil
     self:CancelGroupSend()
@@ -749,11 +761,17 @@ function APR.party:CheckIfPartyMemberIsFriend()
 
     -- Quest bursts only need one match. Keep this lookup local so roster and
     -- friend changes are visible immediately without another listener/cache.
+    local regional = RegionalUniqueNamesEnabled and RegionalUniqueNamesEnabled()
     local partyNames = {}
-    for groupindex = 1, 5 do
-        local nameOfPartyMember = APR:SafeUnitName("party" .. groupindex)
-        if nameOfPartyMember then
-            partyNames[nameOfPartyMember] = true
+    for groupindex = 1, 4 do
+        local name, surname = APR:SafeUnitName("party" .. groupindex)
+        if name then
+            -- A first name alone cannot identify a regional friend if the surname is hidden.
+            if not regional then
+                partyNames[name] = true
+            elseif surname and surname ~= "" then
+                partyNames[name .. " " .. surname] = true
+            end
         end
     end
     if not next(partyNames) then return false end
@@ -1120,7 +1138,7 @@ end--[[APR_DIAG]]
 APR.party.UpdateGroupListing =
     APRTrace("APR-Core/features/group/Party.lua:916:APR.party:UpdateGroupListing#44", APR.party.UpdateGroupListing)--[[/APR_DIAG]]
 
-function APR.party:GroupUpdateHandler(prefix, message, channel, sender)
+function APR.party:GroupUpdateHandler(prefix, message, channel, sender, senderGUID)
     if
         prefix ~= "APRVersionCheck"
         and prefix ~= "APRPartyRequest"
@@ -1133,7 +1151,9 @@ function APR.party:GroupUpdateHandler(prefix, message, channel, sender)
     if channel ~= "PARTY" and channel ~= "RAID" and channel ~= "INSTANCE_CHAT" then return end
     local senderKey = APR.PartyProtocol.PlayerKey(sender)
     if not senderKey or senderKey == APR.PartyProtocol.PlayerKey(APR.PartyProtocol.LocalName()) then return end
-    if not GetGroupRoster()[senderKey] then return end
+    if not GetGroupRoster()[senderKey] or not APR.PartyProtocol.MatchesSenderGUID(rosterUnits[senderKey], senderGUID) then
+        return
+    end
 
     local allowIncomingData = APR.settings.profile.receiveGroupData
 
@@ -1148,13 +1168,13 @@ function APR.party:GroupUpdateHandler(prefix, message, channel, sender)
         if IsInRaid() then return end
 
         if prefix == "APRPartyRequest" then
-            APR:Debug("Received APRPartyRequestData, sending group data", message)
+            APR:Debug("Received APRPartyRequestData, sending group data")
             self:SendGroupMessage(true)
         end
 
         if prefix == "APRPartyData" then
             if not allowIncomingData then
-                APR:Debug("Ignoring APRPartyData because reception is disabled", sender)
+                APR:Debug("Ignoring APRPartyData because reception is disabled")
                 return
             end
             self:HandleMessageFragment(message, sender)
@@ -1162,10 +1182,10 @@ function APR.party:GroupUpdateHandler(prefix, message, channel, sender)
 
         if prefix == "APRPartyDelete" then
             if not allowIncomingData then
-                APR:Debug("Ignoring APRPartyDelete because reception is disabled", sender)
+                APR:Debug("Ignoring APRPartyDelete because reception is disabled")
                 return
             end
-            APR:Debug("Received APRPartyDelete, removing team member", message)
+            APR:Debug("Received APRPartyDelete, removing team member")
             local name = APR.PartyProtocol.DisplayName(sender)
             self.GroupListSteps[name] = nil
             self:RemoveMateByName(name, true)
@@ -1291,3 +1311,19 @@ function APR.party:RequestData()
 end--[[APR_DIAG]]
 APR.party.RequestData =
     APRTrace("APR-Core/features/group/Party.lua:1063:APR.party:RequestData#51", APR.party.RequestData)--[[/APR_DIAG]]
+
+-- Redraw existing labels without rebuilding membership or sending a new snapshot.
+local function RefreshGroupNames()
+    if APR.gameTooltip then APR:HideGameTooltip() end
+    if next(APR.party.teamList) then APR.party:RefreshTextLayout() end
+    if APR.PartyFinderPanel then APR.PartyFinderPanel:Refresh() end
+    if APR.PathSharing then APR.PathSharing:RefreshPlayerNames() end
+    if APR.RouteSync then APR.RouteSync:RefreshPlayerNames() end
+    local dashboard = APR.PerformanceDashboard
+    if dashboard and dashboard.frame and dashboard.frame:IsShown() then dashboard:QueueRefresh() end
+end--[[APR_DIAG]]; RefreshGroupNames = APRTrace("APR-Core/features/group/Party.lua:1220:RefreshGroupNames#53", RefreshGroupNames)--[[/APR_DIAG]]
+
+if C_NameUtil and C_NameUtil.GetMaskedNameNumber and CVarCallbackRegistry and CVarCallbackRegistry.RegisterCallback then
+    CVarCallbackRegistry:RegisterCallback("streamerMode", RefreshGroupNames, APR.party)
+    CVarCallbackRegistry:RegisterCallback("streamerNameMasking", RefreshGroupNames, APR.party)
+end

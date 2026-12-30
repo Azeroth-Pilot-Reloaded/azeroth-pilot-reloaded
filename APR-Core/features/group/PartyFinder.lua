@@ -542,8 +542,16 @@ Finder.TraceTraffic =
 function Finder:GetTrafficRows()
     local rows, log = {}, self.traffic
     if log then
+        local masked = APR.PartyProtocol.NameMaskingEnabled()
         for offset = 0, log.count - 1 do
-            rows[#rows + 1] = log.rows[(log.cursor - offset - 1) % 300 + 1]
+            local row = log.rows[(log.cursor - offset - 1) % 300 + 1]
+            if masked then
+                -- The diagnostic tooltip and report share this view. The wire may contain names.
+                row = Copy(row)
+                if row.peer ~= "-" and row.peer ~= "?" then row.peer = APR.PartyProtocol.VisibleName(row.peer) end
+                row.wire = "-"
+            end
+            rows[#rows + 1] = row
         end
     end
     return rows

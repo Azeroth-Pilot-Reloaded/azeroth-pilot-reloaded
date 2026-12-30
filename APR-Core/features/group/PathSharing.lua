@@ -25,13 +25,16 @@ end--[[APR_DIAG]]; Channel = APRTrace("APR-Core/features/group/PathSharing.lua:2
 
 local function LocalKey() return names.PlayerKey(names.LocalName()) end--[[APR_DIAG]]; LocalKey = APRTrace("APR-Core/features/group/PathSharing.lua:25:LocalKey#3", LocalKey)--[[/APR_DIAG]]
 
-function Sharing:Roster()
+function Sharing:Roster(senderKey, senderGUID)
     local result = {}
     if not Enabled() then return result end
     for index = 1, 4 do
-        local name = names.UnitName("party" .. index)
+        local unit = "party" .. index
+        local name = names.UnitName(unit)
         local key = name and names.PlayerKey(name)
-        if key and key ~= LocalKey() then result[key] = name end
+        if key and key ~= LocalKey() and (key ~= senderKey or names.MatchesSenderGUID(unit, senderGUID)) then
+            result[key] = name
+        end
     end
     return result
 end--[[APR_DIAG]]; Sharing.Roster = APRTrace("APR-Core/features/group/PathSharing.lua:27:Sharing:Roster#4", Sharing.Roster)--[[/APR_DIAG]]
@@ -218,7 +221,7 @@ function Sharing:ShowNext()
             self.prompt = request
             if request.state == "ready" then self:ShowImport(request); return end
             self:OwnDialog(APR.UI:ShowConfirmationDialog({ title = L["GROUP_PATH_SHARE_RECEIVED"],
-                description = string.format(L["GROUP_PATH_SHARE_OFFER"], request.name),
+                description = string.format(L["GROUP_PATH_SHARE_OFFER"], names.VisibleName(request.name)),
             }, --[[APR_DIAG]]APRTrace("APR-Core/features/group/PathSharing.lua:215:callback#26", --[[/APR_DIAG]]function()
                 self.prompt = nil
                 if not self:RequestCurrent(request) then return end
@@ -281,12 +284,12 @@ function Sharing:ReceiveData(sender, id, index, total, data)
     self:ShowNext()
 end--[[APR_DIAG]]; Sharing.ReceiveData = APRTrace("APR-Core/features/group/PathSharing.lua:243:Sharing:ReceiveData#31", Sharing.ReceiveData)--[[/APR_DIAG]]
 
-function Sharing:OnAddonMessage(_, prefix, message, channel, sender)
+function Sharing:OnAddonMessage(_, prefix, message, channel, sender, _, _, _, _, _, senderGUID)
     if APR.CanAccessValue and (not APR:CanAccessValue(prefix) or not APR:CanAccessValue(channel)
         or not APR:CanAccessValue(message) or not APR:CanAccessValue(sender)) then return end
     if prefix ~= P.PREFIX or not Enabled() or channel ~= Channel() or type(message) ~= "string" or #message > 255 then return end
     local peer = names.PlayerKey(sender)
-    local roster = self:Roster()
+    local roster = self:Roster(peer, senderGUID)
     if not peer or not roster[peer] then return end
     if APR.RouteSync and message:sub(1, 4) == "S|1|" then
         APR.RouteSync:Receive(peer, message)
@@ -331,7 +334,7 @@ function Sharing:OnAddonMessage(_, prefix, message, channel, sender)
         if kind == "R" and not request.index then request.index = 1; self:Pump(request)
         elseif kind ~= "R" then
             self.outgoing[id] = nil
-            self:Status(kind == "A" and "GROUP_PATH_SHARE_ACCEPTED" or "GROUP_PATH_SHARE_DECLINED", roster[peer])
+            self:Status(kind == "A" and "GROUP_PATH_SHARE_ACCEPTED" or "GROUP_PATH_SHARE_DECLINED", names.VisibleName(roster[peer]))
         end
     end
 end--[[APR_DIAG]]; Sharing.OnAddonMessage = APRTrace("APR-Core/features/group/PathSharing.lua:277:Sharing:OnAddonMessage#32", Sharing.OnAddonMessage)--[[/APR_DIAG]]

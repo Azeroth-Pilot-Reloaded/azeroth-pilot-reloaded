@@ -283,3 +283,30 @@ function protocol.SameDetails(a, b)
 end--[[APR_DIAG]]
 protocol.SameDetails =
     APRTrace("APR-Core/features/group/PartyProtocol.lua:246:protocol.SameDetails#13", protocol.SameDetails)--[[/APR_DIAG]]
+
+-- Only corroborate an already matched roster name. Older clients omit the GUID,
+-- and either side may be unreadable while unit identities are restricted.
+function protocol.MatchesSenderGUID(unit, senderGUID)
+    if issecretvalue and issecretvalue(senderGUID) then return true end
+    if senderGUID == nil or senderGUID == "" then return true end
+    if type(senderGUID) ~= "string" then return false end
+    if not APR.SafeUnitGUID or not UnitGUID then return true end
+    local guid = APR:SafeUnitGUID(unit)
+    return not guid or guid == senderGUID
+end--[[APR_DIAG]]; protocol.MatchesSenderGUID = APRTrace("APR-Core/features/group/PartyProtocol.lua:271:protocol.MatchesSenderGUID#14", protocol.MatchesSenderGUID)--[[/APR_DIAG]]
+
+-- Keep all roster keys, SavedVariables, invitation targets and wire data unmasked.
+function protocol.VisibleName(value)
+    if issecretvalue and issecretvalue(value) then return UNKNOWN end
+    if type(value) ~= "string" or value == "" then return UNKNOWN end
+    if not protocol.NameMaskingEnabled() then return value end
+    local mask = C_NameUtil.GetMaskedNameNumber
+    local ok, number = --[[APR_DIAG]]APRPCall--[=[--[[/APR_DIAG]]pcall--[[APR_DIAG]]]=]--[[/APR_DIAG]](mask, value)
+    if not ok or (issecretvalue and issecretvalue(number)) or type(number) ~= "number" then return UNKNOWN end
+    return tostring(number)
+end--[[APR_DIAG]]; protocol.VisibleName = APRTrace("APR-Core/features/group/PartyProtocol.lua:281:protocol.VisibleName#15", protocol.VisibleName)--[[/APR_DIAG]]
+
+function protocol.NameMaskingEnabled()
+    if not (C_NameUtil and C_NameUtil.GetMaskedNameNumber and C_CVar and C_CVar.GetCVarBool) then return false end
+    return C_CVar.GetCVarBool("streamerMode") and C_CVar.GetCVarBool("streamerNameMasking")
+end--[[APR_DIAG]]; protocol.NameMaskingEnabled = APRTrace("APR-Core/features/group/PartyProtocol.lua:291:protocol.NameMaskingEnabled#16", protocol.NameMaskingEnabled)--[[/APR_DIAG]]

@@ -1620,8 +1620,9 @@ APR.event.functions.merchant =
     APRTrace("APR-Core/core/Event.lua:1212:APR.event.functions.merchant#72", APR.event.functions.merchant)--[[/APR_DIAG]]
 
 function APR.event.functions.party(event, ...)
-    local prefix, text, channel, sender, target, zoneChannelID, localID, name, instanceID = ...
-    APR.party:GroupUpdateHandler(prefix, text, channel, sender)
+    -- Forever 1.60.2 and Retail 12.2 append the sender GUID after instanceID.
+    local prefix, text, channel, sender, _, _, _, _, _, senderGUID = ...
+    APR.party:GroupUpdateHandler(prefix, text, channel, sender, senderGUID)
 end--[[APR_DIAG]]
 APR.event.functions.party =
     APRTrace("APR-Core/core/Event.lua:1216:APR.event.functions.party#73", APR.event.functions.party)--[[/APR_DIAG]]

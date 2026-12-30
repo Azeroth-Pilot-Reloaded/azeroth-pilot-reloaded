@@ -22,7 +22,9 @@ local function loadCamelot(build, version, number, interface, compatible)
         skip = function(path) return path ~= questFile and path:find("/Data/", 1, true) end,
         load = function(path)
             if path == questFile then
-                local declaration = header:gsub("%d+%.%d+%.%d+%.%d+", build) .. rows
+                local declaration = header:gsub("%d+%.%d+%.%d+%.%d+", function(original)
+                    return type(build) == "table" and build[original] or build
+                end) .. rows
                 return assert(loadstring(declaration, "@" .. path))()
             end
             assert(loadfile(path))("APR")
@@ -30,7 +32,7 @@ local function loadCamelot(build, version, number, interface, compatible)
     })
     local lib = LibStub("LibAPRNavigation-1.0")
     assert(loaded[questFile], "Camelot must load the quest declaration")
-    assert(not lib:MatchesGeneratedTerrain("forever", build), "Base must reject legacy terrain packs")
+    assert(not lib:MatchesGeneratedTerrain("forever", version .. "." .. tostring(number)), "Base must reject legacy terrain packs")
     assert(type(lib.foreverQuestPoints) == (compatible and "table" or "nil"),
         "Unexpected quest data for " .. version .. "." .. tostring(number) .. " on interface " .. interface)
     local nav = lib:New({ profile = "forever", environment = {
@@ -46,6 +48,18 @@ local function loadCamelot(build, version, number, interface, compatible)
     }
     return nav
 end
+
+-- Different verified builds can share an export. Substitute synthetic versions
+-- without locking a test to any maintained build number or objective.
+local aliases, index = {}, 0
+for original in header:gmatch("%d+%.%d+%.%d+%.%d+") do
+    index = index + 1
+    aliases[original] = "1.60.2." .. (90000 + index)
+end
+for _, alias in pairs(aliases) do
+    loadCamelot(aliases, "1.60.2", alias:match("(%d+)$"), 16002, true)
+end
+loadCamelot(aliases, "1.60.2", "90000", 16002, false)
 
 local build = "1.60.2.12345"
 for _, compatible in ipairs({ true, false }) do

@@ -139,6 +139,12 @@ C_ChatInfo = {
 }
 dofile("APR-Core/utils/Utils.lua")
 dofile("APR-Core/features/group/PartyProtocol.lua")
+local maskSettings, maskCallbacks = {}, {}
+C_CVar = { GetCVarBool = function(key) return maskSettings[key] == true end }
+C_NameUtil = { GetMaskedNameNumber = function(name) return name == "Peer Brook" and 123456 or 456789 end }
+CVarCallbackRegistry = {
+    RegisterCallback = function(_, key, callback) maskCallbacks[key] = callback end,
+}
 dofile("APR-Core/features/group/Party.lua")
 local party = APR.party
 local function receivePayload(payload, sender, channel)
@@ -729,6 +735,42 @@ assert(
     #alerts == 0 and APRData.versionCheck[client] == "7.2.2",
     "Invalid senders/channels/payloads cannot affect version state"
 )
+do
+    local oldGUID, oldSecret, oldSafe = UnitGUID, issecretvalue, APR.SafeUnitGUID
+    local secret = {}
+    function issecretvalue(value) return rawequal(value, secret) end
+    dofile("APR-Core/utils/SecretUtils.lua")
+    function APR:SafeUnitGUID(unit) return APRSecret:SafeUnitGUID(unit) end
+    local actual = "Player-1-00000001"
+    function UnitGUID(unit)
+        assert(unit == "party1")
+        return actual
+    end
+    local function version(guid)
+        APR.event.functions.party("CHAT_MSG_ADDON", "APRVersionCheck", "7.2.3", "PARTY",
+            "Peer-Home", "", 0, 0, "", 77, guid)
+    end
+    local previous = APR.versionCheck.HandleVersionMessage
+    local accepted = 0
+    function APR.versionCheck:HandleVersionMessage(message)
+        assert(message == "7.2.3")
+        accepted = accepted + 1
+    end
+    version("Player-1-00000002")
+    assert(accepted == 0, "A matching name cannot override a contradictory sender GUID")
+    version(actual)
+    assert(accepted == 1, "The tenth event field corroborates the matched unit")
+    version(nil)
+    version(secret)
+    actual = secret
+    version("Player-1-00000002")
+    assert(accepted == 4, "An absent or hidden GUID keeps the roster identity check")
+    APR.event.functions.party("CHAT_MSG_ADDON", "APRVersionCheck", "7.2.3", "PARTY",
+        "Stranger-Home", "", 0, 0, "", 77, secret)
+    assert(accepted == 4, "Hidden GUIDs cannot bypass roster membership")
+    APR.versionCheck.HandleVersionMessage = previous
+    UnitGUID, issecretvalue, APR.SafeUnitGUID = oldGUID, oldSecret, oldSafe
+end
 local versionStart = #sent
 party:GroupUpdateHandler("APRVersionCheck", "7.2.1", "PARTY", "Peer-Home")
 assert(#sent == versionStart + 1 and sent[#sent].message == "7.2.2", "A legacy older client receives our version")
@@ -1002,6 +1044,22 @@ assert(
         and party.GroupListSteps["Local Brook"].currentStep == 6,
     "Native regional senders pass roster validation and same-first-name peers remain distinct"
 )
+do
+    local target = party.teamList["Peer Brook"]
+    local packets = #sent
+    maskSettings.streamerNameMasking = true
+    maskCallbacks.streamerNameMasking()
+    assert(target.fontName:GetText() == "Peer Brook")
+    maskSettings.streamerMode = true
+    maskCallbacks.streamerMode()
+    assert(target.fontName:GetText() == "123456" and target.playerData.username == "Peer Brook")
+    assert(party.teamList["Peer Brook"] == target and not party.teamList["123456"])
+    assert(party:BuildGroupPayload().username == "Local Meadow")
+    maskSettings.streamerNameMasking = false
+    maskCallbacks.streamerNameMasking()
+    assert(target.fontName:GetText() == "Peer Brook" and #sent == packets)
+    maskSettings.streamerMode = false
+end
 receive("Peer", "Peer Meadow", 9)
 assert(
     party.GroupListSteps["Peer Meadow"].currentStep == 9,
@@ -1033,3 +1091,39 @@ APR.SafeUnitName = shortUnitName
 print(
     "Party Forever names: full local/roster/wire identities, legacy peers, namesakes, spoof rejection, delete/rejoin and saved progress preservation passed"
 )
+
+-- Auto-sharing must match the same regional identity in both friend lists.
+do
+    tinsert = table.insert
+    local wowName, bnetName
+    C_FriendList = {
+        GetNumFriends = function() return wowName and 1 or 0 end,
+        GetFriendInfoByIndex = function() return { name = wowName } end,
+    }
+    function BNGetNumFriends()
+        local count = bnetName and 1 or 0
+        return count, count
+    end
+    C_BattleNet = {
+        GetFriendAccountInfo = function() return { gameAccountInfo = { characterName = bnetName } } end,
+    }
+
+    roster = { party1 = { "Peer", "Home" } }
+    wowName = "Peer"
+    assert(party:CheckIfPartyMemberIsFriend(), "Keep the local Retail friend lookup")
+    function RegionalUniqueNamesEnabled() return true end
+    roster = { party4 = { "Peer", "Brook" } }
+    assert(not party:CheckIfPartyMemberIsFriend(), "A first name is ambiguous on Forever")
+    wowName = "Peer Meadow"
+    assert(not party:CheckIfPartyMemberIsFriend(), "A different surname must not qualify")
+    wowName = "Peer Brook"
+    assert(party:CheckIfPartyMemberIsFriend(), "Recognize a full regional WoW friend name")
+    wowName, bnetName = nil, "Peer Brook"
+    assert(party:CheckIfPartyMemberIsFriend(), "Recognize the same character on Battle.net")
+    roster.party4 = { "Peer" }
+    assert(not party:CheckIfPartyMemberIsFriend(), "An unavailable surname must not authorize sharing")
+    bnetName = "Peer"
+    assert(not party:CheckIfPartyMemberIsFriend(), "Do not match two incomplete identities")
+    grouped = false
+    assert(not party:CheckIfPartyMemberIsFriend())
+end

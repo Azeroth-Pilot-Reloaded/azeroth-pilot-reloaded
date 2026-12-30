@@ -139,10 +139,11 @@ class PackageValidationTests(unittest.TestCase):
             self.write(relative, "runtime artwork or license")
         validate(self.root)
 
-    def test_embedded_pack_requires_credits(self):
+    def test_embedded_pack_without_credits_still_requires_license(self):
         self.terrain_manifests()
-        (self.root / "CREDITS.md").unlink()
-        with self.assertRaisesRegex(AssertionError, "Missing navigation data credits"):
+        validate(self.root)
+        (self.root / "LICENSE").unlink()
+        with self.assertRaisesRegex(AssertionError, "Missing navigation data license"):
             validate(self.root)
 
     def test_forever_base_runtime_requires_embedded_data_in_the_archive(self):
@@ -174,7 +175,6 @@ class PackageValidationTests(unittest.TestCase):
         self.write(f"{base}/Terrain.xml", index)
         if pack:
             self.write(f"{base}/Nav/Nav7/Nav7.lua", "-- synthetic navigation data")
-        self.write("CREDITS.md", "credits fixture")
         self.write("LICENSE", "license fixture")
         return library
 

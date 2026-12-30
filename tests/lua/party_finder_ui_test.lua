@@ -129,6 +129,7 @@ dofile("APR-Core/ui/foundations/Themes.lua")
 dofile("APR-Core/ui/foundations/Widgets.lua")
 dofile("APR-Core/ui/foundations/VirtualList.lua")
 dofile("APR-Core/ui/panels/Workspace.lua")
+dofile("APR-Core/features/group/PartyProtocol.lua")
 dofile("APR-Core/ui/panels/PartyFinderPanel.lua")
 local panel = APR.PartyFinderPanel
 
@@ -138,6 +139,11 @@ assert(panel.inviteContext:GetFrameStrata() == "FULLSCREEN_DIALOG", "Invitation 
 assert(panel.inviteContext:IsShown() and not APR.Workspace.frame)
 assert(panel.inviteContext.text:GetText() == "Inviter / Example step")
 local firstTimer = panel.inviteTimer
+C_NameUtil = { GetMaskedNameNumber = function() return 82937 end }
+C_CVar = { GetCVarBool = function() return true end }
+panel:Refresh()
+assert(panel.inviteContext.text:GetText() == "82937 / Example step" and panel.inviteTimer == firstTimer)
+C_NameUtil, C_CVar = nil, nil
 panel:ShowInviteContext({ name = "Other", description = "Second step" })
 assert(firstTimer.cancelled and panel.inviteTimer.delay == 30)
 panel:HideInviteContext()
@@ -246,8 +252,14 @@ assert(
     "Unknown languages have a neutral text fallback"
 )
 
+C_NameUtil = { GetMaskedNameNumber = function() return 82937 end }
+C_CVar = { GetCVarBool = function() return true end }
+panel:Refresh()
+assert(panel.list.active[1].name:GetText() == "82937")
 first.invite.scripts.OnClick(first.invite)
 assert(calls[#calls].kind == "invite" and calls[#calls].key == "Alpha-Realm")
+C_NameUtil, C_CVar = nil, nil
+panel:Refresh()
 panel.list.active[2].invite.scripts.OnClick(panel.list.active[2].invite)
 assert(calls[#calls].kind == "request" and calls[#calls].key == "Bravo-Realm")
 first.whisper.scripts.OnClick(first.whisper)

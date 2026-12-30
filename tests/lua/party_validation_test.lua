@@ -168,3 +168,17 @@ assert(protocol.LocalName() == "Violet", "Clients without the regional API retai
 print(
     "Party regional schema: complete names, namesake isolation, authoritative legacy claims and unavailable/restricted data passed"
 )
+
+do
+    local secret = {}
+    UNKNOWN = "Unknown"
+    function issecretvalue(value) return rawequal(value, secret) end
+    C_CVar = { GetCVarBool = function() return true end }
+    assert(protocol.VisibleName("Readable") == "Readable", "Older clients have no masking function")
+    C_NameUtil = { GetMaskedNameNumber = function() error("mask unavailable") end }
+    assert(protocol.VisibleName("Readable") == UNKNOWN, "Do not expose a name if masking fails")
+    C_NameUtil.GetMaskedNameNumber = function() return secret end
+    assert(protocol.VisibleName("Readable") == UNKNOWN)
+    C_NameUtil.GetMaskedNameNumber = function() return 12345 end
+    assert(protocol.VisibleName(secret) == UNKNOWN, "An opaque name cannot be passed to the masking API")
+end

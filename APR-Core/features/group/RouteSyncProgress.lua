@@ -215,7 +215,8 @@ function Sync:Render()
     end
     local ui = APR.currentStep
     ui:RemoveStepContentPreservingNavigationUi()
-    ui:AddQuestSteps("00_SYNC", string.format(L["GROUP_ROUTE_SYNC_WAIT"], APR.PartyProtocol.DisplayName(peer)), 0, nil, true)
+    local name = APR.PartyProtocol.VisibleName(APR.PartyProtocol.DisplayName(peer))
+    ui:AddQuestSteps("00_SYNC", string.format(L["GROUP_ROUTE_SYNC_WAIT"], name), 0, nil, true)
     local action = APR.party:GetStepDescription(key, pos.id, true)
     if action and action ~= "" then ui:AddExtraLineText("SYNC_ACTION", action) end
     local note = APR:GetStepNote(current.source)

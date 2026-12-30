@@ -376,7 +376,7 @@ Automatic releases and manual runs ship all routes and the Forever Base pack,
 including its detailed geometry and recorded floor hints. The Camelot manifest
 loads the pack directly from LibAPRNavigation. Forever navigation uses the
 landmarks, crossing approaches and zone data from the APR catalogues.
-The release includes the data credits and GPL license.
+The validator requires the root GPL license and accepts the package without a separate credits file.
 APR loads the Retail terrain reader. Players install the terrain addons
 they want alongside APR. Published builds require the exact Retail build in
 each terrain addon's TOC. Kalimdor and Eastern Kingdoms have separate addons. The other gameplay

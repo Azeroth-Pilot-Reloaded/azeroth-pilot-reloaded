@@ -11,11 +11,12 @@ local UI = APR.UI
 local function Description()
     local s = Sync.session
     if not s then return L["GROUP_ROUTE_SYNC_HELP"] end
-    local host = APR.PartyProtocol.DisplayName(s.host)
+    local host = APR.PartyProtocol.VisibleName(APR.PartyProtocol.DisplayName(s.host))
+    if s.prompt == "custom" then return host end
     if s.prompt == "invite" then return string.format(L["GROUP_ROUTE_SYNC_INVITE"], host) end
     local participants = {}
     for key in pairs(s.members) do
-        if key ~= s.host then participants[#participants + 1] = APR.PartyProtocol.DisplayName(key) end
+        if key ~= s.host then participants[#participants + 1] = APR.PartyProtocol.VisibleName(APR.PartyProtocol.DisplayName(key)) end
     end
     table.sort(participants)
     table.insert(participants, 1, host)
@@ -43,7 +44,7 @@ function Sync:RefreshButton()
     end
     local dialog = s and s.dialog
     if dialog and dialog == UI.selectionDialog and dialog.dialogGeneration == s.generation
-        and not dialog.confirming and dialog:IsShown() then
+        and (not dialog.confirming or s.prompt) and dialog:IsShown() then
         -- Keep the list of participants current while waiting for replies.
         local description = Description()
         if dialog.description:GetText() ~= description then
@@ -72,7 +73,6 @@ function Sync:Prompt(s)
     local settings = { title = L["GROUP_ROUTE_SYNC_TITLE"], description = Description(), cancelText = DECLINE }
     if custom then
         settings.title = L["GROUP_ROUTE_SHARE_IMPORT"]
-        settings.description = APR.PartyProtocol.DisplayName(s.host)
         -- Keep the action buttons visible even for a long list of custom routes.
         settings.details = {}
         for _, record in pairs(s.imports) do
@@ -147,3 +147,13 @@ if PartyFrameHeader and PartyFrameHeader.SharePathButton then
     end
     Sync:RefreshButton()
 end
+
+function Sync:RefreshPlayerNames()
+    if not self.session then return end
+    self:RefreshButton()
+    local ui = APR.currentStep
+    if self.waiting and self.waiting.peer and ui and ui.questsList and ui.questsList["00_SYNC-0"] then
+        local name = APR.PartyProtocol.VisibleName(APR.PartyProtocol.DisplayName(self.waiting.peer))
+        ui:AddQuestSteps("00_SYNC", string.format(L["GROUP_ROUTE_SYNC_WAIT"], name), 0, nil, true)
+    end
+end--[[APR_DIAG]]; Sync.RefreshPlayerNames = APRTrace("APR-Core/features/group/RouteSyncUI.lua:151:Sync:RefreshPlayerNames#13", Sync.RefreshPlayerNames)--[[/APR_DIAG]]
