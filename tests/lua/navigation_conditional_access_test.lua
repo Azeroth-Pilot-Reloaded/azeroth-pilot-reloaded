@@ -21,6 +21,7 @@ local data = fixture:Load({
                 sides = { { mapID = 101, artID = 11, phase = "past" }, { mapID = 104, artID = 22, phase = "present" } },
             },
             sharedArtwork = {
+                localMaps = { [102] = "past" },
                 sides = { { mapID = 105, artID = 33, phase = "past" }, { mapID = 105, artID = 44, phase = "present" } },
             },
         },
@@ -94,6 +95,25 @@ assert(
     "A simulated departure never changes the actual player's timeline"
 )
 assert(not data:CanWalk(street, city), "The underground city cannot connect through the surface")
+do
+    local config = data:GetConfig()
+    config.UnmappedInstances = { [71] = true }
+    config.SharedPhaseMaps[112], config.SharedPhaseMaps[109] = 112, 112
+    config.MapRequirements[112] = past
+    fixture.currentMap = 105
+    local inside = { instanceID = 71, x = 1, y = 2 }
+    local target = { instanceID = 71, uiMapID = 112, x = 3, y = 4 }
+    assert(data:CanWalk(inside, target), "Outdoor artwork cannot require a timeline change inside a mapless scenario")
+    target.instanceID = 0
+    assert(data:GetEndpointAccessRequirements(target) == past, "The surface remains gated")
+    target.instanceID, target.uiMapID = 71, 109
+    assert(data:GetEndpointAccessRequirements(target).faction == "Horde", "Combined restrictions remain intact")
+    target.uiMapID = 102
+    assert(data:GetEndpointAccessRequirements(target).phase.phase == "past", "Only shared artwork qualifies")
+    config.SharedPhaseMaps[112], config.SharedPhaseMaps[109] = nil, nil
+    config.UnmappedInstances = nil
+    fixture.currentMap = 101
+end
 
 local function search(start, goal, edges)
     local job = data:CreateSearch({
@@ -150,6 +170,10 @@ fixture.maps[116] = { mapID = 116, mapType = 5, parentMapID = 102 }
 fixture.maps[117] = { mapID = 117, mapType = 4, parentMapID = 102 }
 fixture.maps[118] = { mapID = 118, mapType = 6, parentMapID = 102 }
 fixture.maps[119] = { mapID = 119, mapType = 4, parentMapID = 102 }
+fixture.currentMap = 116
+assert(data:GetWorldPhase("sharedArtwork") == "past", "A local cave identifies its timeline without remote artwork")
+fixture.currentMap = 117
+assert(data:GetWorldPhase("sharedArtwork") == nil, "A separate instance cannot infer the outdoor timeline")
 assert(data:GetMapAccessRequirements(116), "A local floor inherits access from its outdoor parent")
 assert(not data:GetMapAccessRequirements(117) and not data:GetMapAccessRequirements(118),
     "A separate instance does not inherit outdoor access from its presentation parent")

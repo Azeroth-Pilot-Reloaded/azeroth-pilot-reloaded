@@ -983,6 +983,23 @@ function APR:GetStepZoneList(step, fallbackMapID)
     if not zones or #zones == 0 then
         zones = step and NormalizeZoneList(step.Zone) or nil
     end
+    -- A starting guide is selected by its parent zone. Within a verified
+    -- instance, resolve its local points before projecting onto that parent:
+    -- the same coordinates can be somewhere else entirely in the outdoor world.
+    local coord = step and step.Coord
+    local data = self.NavigationData
+    local parent = zones and zones[1] or fallbackMapID
+    local remaps = data and data.profile == "retail" and data.config and data.config.MapRemaps
+    if remaps and PublicCoordinateNumber(parent) and remaps[parent] and data.GetRemappedMapID and self.GetNavigationPlayerContext
+        and (not zones or #zones <= 1) and type(coord) == "table"
+        and coord.mapID == nil and coord.instanceID == nil
+        and PublicCoordinateNumber(coord.x) and PublicCoordinateNumber(coord.y) then
+        local context = self:GetNavigationPlayerContext()
+        if context and context.instanceID and context.uiMapID then
+            local map = data:GetRemappedMapID(parent, context.instanceID, coord.y, coord.x, nil, context.uiMapID)
+            if map ~= parent then zones = { map } end
+        end
+    end
     if not zones or #zones == 0 then
         zones = NormalizeZoneList(CoordinateMap(self, step, fallbackMapID) or fallbackMapID)
     end

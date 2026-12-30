@@ -9,6 +9,7 @@ fixture.maps[103] = { mapID = 103, mapType = 4, parentMapID = 13 }
 fixture.player = { x = 50, y = 50, instanceID = 7 }
 local available, reads = true, 0
 C_Map.GetWorldPosFromMapPos = function(map, p)
+    if map == 104 then return 8, { x = 1000 + p.x * 100, y = p.y * 100 } end
     return 7, { x = (map == 102 and 1000 or 0) + p.x * 100, y = p.y * 100 }
 end
 C_Map.GetMapPosFromWorldPos = function(instance, p, hint)
@@ -74,5 +75,49 @@ assert(select(2, APR:GetStepCoord({ Coord = { x = secret, y = 1050 } }, 101)) ==
 issecretvalue = nil
 step.Coord.y = 50
 assert(select(2, APR:GetStepCoord(step, 101)) == 101, "A changed coordinate invalidates its inferred map")
+
+-- A starting guide uses its parent zone for selection. Its instance can
+-- overlap an unrelated outdoor zone in the parent's coordinate system.
+fixture.maps[104] = { mapID = 104, mapType = 6, parentMapID = 101 }
+data:GetConfig().MapRemaps = {
+    [101] = {
+        { instanceID = 8, mapID = 104, minX = 1020, maxX = 1060, minY = 30, maxY = 60 },
+        { instanceID = 8, mapID = 105, minX = 1040, maxX = 1060, minY = 30, maxY = 60 },
+        { instanceID = 8, mapID = 106, minX = 2000, maxX = 2100, minY = 30, maxY = 60 },
+    },
+}
+local observed
+function APR:GetNavigationPlayerContext() return observed end
+local objective = { PickUp = { 2 }, Coord = { x = 30, y = 1060 } }
+assert(select(2, APR:GetStepCoord(objective, 101)) == 102)
+observed = { instanceID = 8, uiMapID = 104 }
+if profile == "retail" then
+    local destination = assert(nav:GetDestination(objective))
+    assert(destination.uiMapID == 104 and destination.instanceID == 8,
+        "A known instance takes precedence over a cached outdoor projection")
+    assert(destination.x == 1060 and destination.y == 30 and objective.Coord.mapID == nil)
+    objective.Zone = 101
+    observed.uiMapID = 101
+    assert(APR:GetStepZoneList(objective, 101)[1] == 104 and objective.Zone == 101,
+        "The parent can still be displayed on entry")
+    observed.uiMapID = 105
+    assert(APR:GetStepZoneList(objective, 101)[1] == 105, "The native floor wins when artwork overlaps")
+    observed.uiMapID = 106
+    assert(APR:GetStepZoneList(objective, 101)[1] == 104, "The next floor remains in the instance during transition")
+    observed.uiMapID = 101
+    objective.Coord.y = 1061
+    assert(select(2, APR:GetStepCoord(objective, 101)) == 101, "Outside the verified footprint")
+    objective.Coord.y = 1060
+    objective.Coord.instanceID = 7
+    assert(nav:GetDestination(objective).instanceID == 7, "An explicit world wins")
+    objective.Coord.instanceID, objective.Coord.mapID = nil, 102
+    assert(select(2, APR:GetStepCoord(objective, 101)) == 102, "An explicit coordinate map wins")
+    objective.Coord.mapID, observed.uiMapID = nil, 103
+    assert(select(2, APR:GetStepCoord(objective, 101)) == 101, "An unrelated interior cannot select the phase")
+    observed.uiMapID, observed.instanceID = 104, 7
+    assert(nav:GetDestination(objective).instanceID == 7, "Leaving the instance restores the outdoor world immediately")
+    objective.Zone = nil
+end
+assert(select(2, APR:GetStepCoord(objective, 101)) == 102, "No phase leaks into other worlds or clients")
 end
 print("Implicit destinations: cross-zone guides, explicit boundaries, caching and missing-data recovery passed")

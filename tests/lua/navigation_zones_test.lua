@@ -36,6 +36,45 @@ local other = point(2395)
 other.instanceID = 1
 ready, reason = APR:CheckNavigationZoneReady(other, { playerPosition = point(2395) })
 assert(not ready and reason == "different_instance")
+do
+    local original = config.AccessMapAliases
+    config.AccessMapAliases = { [8101] = 8100 }
+    fixture.maps[8100] = { mapID = 8100, parentMapID = 13, mapType = 3 }
+    fixture.maps[8101] = { mapID = 8101, parentMapID = 0, mapType = 6 }
+    local phase, goal = point(8101), point(8100, 4000)
+    ready, reason = APR:CheckNavigationZoneReady(goal, { playerPosition = phase })
+    assert(ready and reason == "same_zone", "Alternate artwork is local even beyond the proximity threshold")
+    goal.x = 115
+    assert(APR.NavigationData:IsHearthstoneTooClose(phase, goal), "A nearby phased objective excludes recall")
+    phase.floor = 2
+    ready, reason = APR:CheckNavigationZoneReady(goal, { playerPosition = phase })
+    assert(not ready and reason == "required_crossing", "Alternate artwork cannot bypass a floor change")
+    phase.floor, phase.instanceID = nil, 7
+    ready, reason = APR:CheckNavigationZoneReady(goal, { playerPosition = phase })
+    assert(not ready and reason == "different_instance" and not APR.NavigationData:IsHearthstoneTooClose(phase, goal))
+    config.AccessMapAliases = original
+end
+do
+    local original, native = config.MapRemaps, C_Map.GetBestMapForUnit
+    config.MapRemaps = { [8100] = {
+        { instanceID = 7, mapID = 8102, minX = 100, maxX = 150, minY = 200, maxY = 250 },
+        { instanceID = 7, mapID = 8103, minX = 300, maxX = 350, minY = 200, maxY = 250 },
+    } }
+    C_Map.GetBestMapForUnit = function() return nil end
+    fixture.player = { x = 100, y = 200, instanceID = 7 }
+    assert(APR:GetPlayerMapID() == 8102, "A world and observed position can precede the native map")
+    fixture.player.x = 350
+    assert(APR:GetNavigationPlayerPosition().uiMapID == 8103, "The same world can contain multiple interiors")
+    config.MapRemaps[8102] = { config.MapRemaps[8100][2] }
+    C_Map.GetBestMapForUnit = function() return 8102 end
+    assert(APR:GetNavigationPlayerPosition().uiMapID == 8103, "After teleporting, the previous floor can still be displayed")
+    C_Map.GetBestMapForUnit = function() return nil end
+    fixture.player.x = 351
+    assert(APR:GetPlayerMapID() == nil, "A missing map outside a known footprint must stay unresolved")
+    fixture.player.x, fixture.player.instanceID = 100, 8
+    assert(APR:GetPlayerMapID() == nil, "Other worlds cannot borrow a matching footprint")
+    fixture.player, config.MapRemaps, C_Map.GetBestMapForUnit = nil, original, native
+end
 fixture.maps[9001] = { mapID = 9001, parentMapID = 9001, mapType = 3 }
 assert(APR.NavigationData:GetPositionRegion(point(9001)) == nil, "Cyclic map parents fail closed")
 assert(

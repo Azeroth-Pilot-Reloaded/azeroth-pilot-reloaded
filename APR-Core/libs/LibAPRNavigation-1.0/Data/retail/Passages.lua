@@ -2770,6 +2770,14 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
             costMode = "ground",
         },
         {
+            id = "passage-coldridge-valley-to-frostmane-hovel",
+            kind = "passage",
+            bidirectional = true,
+            from = { space = "world", instanceID = 0, uiMapID = 427, x = -6494.9, y = 484.8 },
+            to = { space = "world", instanceID = 0, uiMapID = 428, x = -6535.9, y = 467.5 },
+            costMode = "ground",
+        },
+        {
             id = "passage-new-tinkertown-to-new-tinkertown",
             kind = "passage",
             bidirectional = true,
@@ -2831,4 +2839,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "passages", {
             costMode = "ground",
         },
     },
-}, 42)
+}, 43)

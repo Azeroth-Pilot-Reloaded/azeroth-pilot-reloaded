@@ -27,7 +27,10 @@ for _, profile in ipairs({ "retail", "forever" }) do
     )
     local data = f:Load({
         config = {
-            UnmappedInstances = { [73] = true, [75] = true },
+            UnmappedInstances = { [73] = true, [75] = true, [77] = true },
+            MapRemaps = { [2395] = {
+                { instanceID = 77, mapID = 83006, minX = 300, maxX = 400, minY = 30, maxY = 50 },
+            } },
             IndoorMapAreas = profile == "forever" and { [cityMap] = cityArea } or nil,
             ObservedAreaFloors = profile == "forever" and {
                 [cityMap] = { {
@@ -78,6 +81,24 @@ for _, profile in ipairs({ "retail", "forever" }) do
     assert(APR:GetPlayerMapID() == nil, "A world identity is never a fabricated UI map ID")
     local localGoal = data:NormalizeLocation({ instanceID = 73, x = 200, y = 40 })
     assert(localGoal.uiMapID == nil and data:CanWalk(position, localGoal))
+    local parentGoal = data:NormalizeLocation({ instanceID = 73, uiMapID = 2395, x = 200, y = 40 })
+    assert(parentGoal.uiMapID == 2395)
+    assert(not data:CanWalk(parentGoal, { instanceID = 0, uiMapID = 2395, x = 200, y = 40 }))
+    assert(not data:CanWalk(parentGoal, { instanceID = 73, x = 200, y = 40, floor = 1 }))
+    assert(not data:CanWalk(parentGoal, { instanceID = 73, x = 200, y = 40, region = "separate" }))
+    if profile == "retail" then
+        assert(data:CanWalk(position, parentGoal) and data:CanWalk(parentGoal, localGoal),
+            "A scenario retaining outdoor artwork is reachable from its world-only position")
+        local vault = data:NormalizeLocation({ instanceID = 77, uiMapID = 2395, x = 200, y = 40 })
+        assert(data:CanWalk(vault, { instanceID = 77, x = 200, y = 40 }))
+        f.maps[83006] = { mapID = 83006, mapType = 4, parentMapID = 2395 }
+        local room = data:NormalizeLocation({ instanceID = 77, uiMapID = 2395, x = 300, y = 40 })
+        assert(room.uiMapID == 83006 and not data:CanWalk(vault, room),
+            "A mapped interior stays separate from the unmapped part of the same instance")
+        assert(data:CanWalk(room, { instanceID = 77, x = 350, y = 40 }))
+    else
+        assert(not data:CanWalk(position, parentGoal), "A native Classic map keeps its own region")
+    end
     assert(not data:CanWalk(position, { instanceID = 75, x = 200, y = 40 }))
     assert(not data:CanWalk(position, { instanceID = 0, uiMapID = 2395, x = 200, y = 40 }))
     assert(not data:CanWalk(position, { instanceID = 73, x = 200, y = 40, accessKey = "locked" }))

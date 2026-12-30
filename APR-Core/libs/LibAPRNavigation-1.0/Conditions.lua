@@ -1,5 +1,5 @@
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("conditions", 19) then return end
+if not Lib:BeginModule("conditions", 20) then return end
 local Instance = Lib.Instance
 
 local function Contains(values, wanted)
@@ -144,7 +144,17 @@ end
 
 function Instance:GetEndpointAccessRequirements(point)
     if not point or point.phaseAgnostic then return end
-    return self:GetMapAccessRequirements(point.uiMapID)
+    local rule, pending = self:GetMapAccessRequirements(point.uiMapID)
+    -- A scenario borrowing outdoor artwork has its own world. A timeline
+    -- requirement for that artwork only governs the outdoor surface.
+    if rule and rule.phase and self.profile == "retail" and self.config.UnmappedInstances
+        and self.config.UnmappedInstances[point.instanceID] and self:GetSharedPhaseMapID(point.uiMapID) then
+        for key in pairs(rule) do
+            if key ~= "phase" then return rule, pending end
+        end
+        return nil, pending
+    end
+    return rule, pending
 end
 
 -- Carry incomplete ancestry in the conjunction so all callers (including

@@ -1,7 +1,7 @@
 -- Project endpoints into world coordinates and identify their access regions.
 -- A shared position alone does not permit walking through a required entrance.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("geography", 30) then return end
+if not Lib:BeginModule("geography", 31) then return end
 local Instance = Lib.Instance
 -- These defaults are read-only, including CheckRequirements' character input.
 -- Reuse them across walking checks and retries of unavailable map ancestry.
@@ -53,9 +53,17 @@ function Instance:GetGarrisonPhase(instanceID)
     end
 end
 
-function Instance:GetFallbackMapForInstance(instanceID)
+function Instance:GetFallbackMapForInstance(instanceID, x, y, z)
     for mapID, area in pairs(self.config.UnmappedAreas or EMPTY) do
         if self:GetWorldInstanceID(area.instanceID) == self:GetWorldInstanceID(instanceID) then return mapID end
+    end
+    -- On entry the world and position can arrive before the native map.
+    -- Different floors can share a world, so require a matching footprint.
+    if self.profile == "retail" and Finite(x) and Finite(y) then
+        for parent in pairs(self.config.MapRemaps or EMPTY) do
+            local child = self:GetRemappedMapID(parent, instanceID, x, y, z)
+            if child ~= parent then return child end
+        end
     end
 end
 
@@ -119,8 +127,14 @@ local function InHeightRange(z, bounds)
         or (Finite(z) and (not bounds.minZ or z >= bounds.minZ) and (not bounds.maxZ or z <= bounds.maxZ))
 end
 
-function Instance:GetRemappedMapID(mapID, instanceID, x, y, z)
+function Instance:GetRemappedMapID(mapID, instanceID, x, y, z, observedMapID)
+    -- For a guide point, an observed sibling floor confirms the instance.
+    -- Prefer the native floor where footprints overlap. Never project a
+    -- point through an unrelated interior with coincident coordinates.
+    local known = not observedMapID or observedMapID == mapID
+    local candidate
     for _, rect in ipairs((self.config.MapRemaps or EMPTY)[mapID] or EMPTY) do
+        if instanceID == rect.instanceID and observedMapID == rect.mapID then known = true end
         if
             instanceID == rect.instanceID
             and x >= rect.minX
@@ -129,9 +143,11 @@ function Instance:GetRemappedMapID(mapID, instanceID, x, y, z)
             and y <= rect.maxY
             and InHeightRange(z, rect)
         then
-            return rect.mapID, rect
+            if not observedMapID or observedMapID == rect.mapID then return rect.mapID, rect end
+            candidate = candidate or rect
         end
     end
+    if known and candidate then return candidate.mapID, candidate end
     return mapID
 end
 
@@ -228,7 +244,7 @@ function Instance:NormalizeLocation(location, hint)
     elseif not mapID and instanceID ~= nil then
         local phase = self:GetGarrisonPhase(instanceID)
         instanceID = self:GetWorldInstanceID(instanceID)
-        mapID = phase and phase.mapID or self:GetFallbackMapForInstance(instanceID)
+        mapID = phase and phase.mapID or self:GetFallbackMapForInstance(instanceID, x, y, location.z)
         if
             not mapID
             and not (self.config.UnmappedInstances and self.config.UnmappedInstances[instanceID])
@@ -279,13 +295,15 @@ function Instance:GetPositionRegion(position)
     if not position then return nil end
     local instanceID = self:GetWorldInstanceID(position.instanceID)
     if position.region then return WorldRegion(position.region, position.instanceID, instanceID) end
+    -- An instance without a dedicated map can display its outdoor parent
+    -- or no map at all. Both observations belong to the same instance.
     local mapID = position.uiMapID
-    if not mapID and position.instanceID ~= nil then
-        mapID = self:GetFallbackMapForInstance(instanceID)
-        if not mapID and self.config.UnmappedInstances and self.config.UnmappedInstances[instanceID] then
-            local region = self:GetUnmappedInstanceRegion(instanceID)
-            if region then return region end
-        end
+    if (not mapID or self.profile == "retail") and self.config.UnmappedInstances and self.config.UnmappedInstances[instanceID] then
+        -- A separately mapped room within the scenario retains its boundary.
+        mapID = self:GetFallbackMapForInstance(instanceID, position.x, position.y, position.z)
+        if not mapID then return self:GetUnmappedInstanceRegion(instanceID) end
+    elseif not mapID and position.instanceID ~= nil then
+        mapID = self:GetFallbackMapForInstance(instanceID, position.x, position.y, position.z)
         if not mapID and self.env.worldToMap then mapID = self.env.worldToMap(instanceID, position.x, position.y) end
     end
     if not mapID then return self:GetUnmappedInstanceRegion(instanceID) end

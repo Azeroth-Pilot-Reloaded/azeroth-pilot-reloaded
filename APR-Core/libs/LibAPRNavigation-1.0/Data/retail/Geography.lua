@@ -2,6 +2,11 @@
 -- The two halls overlap along this flat stretch. Its lower floor can only
 -- be followed from the independently identifiable foot of the stairs.
 local lowerGallery = {x1 = 1477, y1 = -4479, x2 = 1462.75, y2 = -4482, radius = 2.25}
+-- Icecrown Citadel (UiMapGroup 394). The two lower maps overlap each
+-- other, but neither overlaps the Frozen Throne after the teleport.
+local lowerAcherus = { instanceID = 2147, mapID = 1681, minX = -873.5, maxX = -480.5, minY = 1973.75, maxY = 2563.25 }
+local lowerCitadel = { instanceID = 2147, mapID = 1359, minX = -764.85, maxX = 138.81, minY = 1384.32, maxY = 2739.81 }
+local frozenThrone = { instanceID = 2147, mapID = 1360, minX = 410.29, maxX = 605.8, minY = -2271.56, maxY = -1978.28 }
 local function PortalRoomFloor(x1, y1, x2, y2, z, continuation)
     return {areaID = 11386, instanceID = 1, indoors = true, useMinimap = true,
         minX = x1, minY = y1, maxX = x2, maxY = y2, z = z, continuation = continuation}
@@ -9,6 +14,14 @@ end
 
 LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "geography", {
     config = {
+        -- Scenario areas without a dedicated UiMapAssignment retain exterior
+        -- art. Only part of the Nexus Vault lacks a map; The Beyond has one.
+        UnmappedInstances = {
+            [1539] = true, -- Tirisfal artifact acquisition
+            [1583] = true, -- The Nexus Vault
+            [1616] = true, -- Faronaar
+            [2713] = true, -- The Burrows
+        },
         TransportDestinations = {
             tram = {
                 { instanceID = 369, x = 69.22769927979, y = 10.39319992065, radius = 150, mapID = 87 },
@@ -33,7 +46,7 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "geography", {
             Alliance = { mapID = 582, levels = { 1158, 1331, 1159 } },
             Horde = { mapID = 590, levels = { 1152, 1330, 1153 } },
         },
-        HousingMaps = { [2351] = true, [2352] = true },
+        HousingMaps = { [2351] = true, [2352] = true, [2401] = true, [2402] = true },
         -- Client 12.1.7.71423. UiMapAssignment and WMOAreaTable distinguish
         -- some rooms by AreaTable ID or by the name of their map group member.
         -- Resolve all labels on the live client. The rows are keyed by parent.
@@ -130,16 +143,76 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "geography", {
         -- Alternate map art/ancestry for the same physical areas in the client.
         -- Keep their own projections, but share the canonical access rules.
         AccessMapAliases = {
-            [1266] = 90,   -- Undercity
+            -- Alternate continent maps. UiMapAssignment gives these zones
+            -- the same world, area and bounds as their native counterparts.
+            -- Broken Isles, Zandalar and Kul Tiras
+            [1187] = 630, [1188] = 641, [1189] = 650, [1190] = 634, [1191] = 680, [1192] = 646,
+            [1193] = 862, [1194] = 863, [1195] = 864, [1196] = 895, [1197] = 896, [1198] = 942,
+            -- Eastern Kingdoms
+            [1244] = 14, [1245] = 15, [1246] = 17, [1247] = 18, [1248] = 21, [1249] = 22,
+            [1250] = 23, [1251] = 25, [1252] = 26, [1253] = 27, [1254] = 32, [1255] = 36,
+            [1256] = 37, [1257] = 42, [1258] = 47, [1259] = 48, [1260] = 49, [1261] = 51,
+            [1262] = 52, [1263] = 56, [1264] = 84, [1265] = 87, [1266] = 90, [1267] = 94,
+            [1268] = 95, [1269] = 110, [1270] = 122, [1271] = 179, [1272] = 203, [1273] = 217,
+            [1274] = 224, [1275] = 241, [1276] = 244, [1277] = 245,
+            -- Kalimdor
+            [1305] = 1, [1306] = 7, [1307] = 10, [1308] = 57, [1309] = 62, [1310] = 63,
+            [1311] = 64, [1312] = 65, [1313] = 66, [1314] = 69, [1315] = 70, [1316] = 71,
+            [1317] = 76, [1318] = 77, [1319] = 78, [1320] = 80, [1321] = 81, [1322] = 83,
+            [1323] = 88, [1324] = 89, [1325] = 97, [1326] = 103, [1327] = 106, [1328] = 198,
+            [1329] = 199, [1330] = 249, [1331] = 775,
+            -- Northrend
+            [1396] = 114, [1397] = 115, [1398] = 116, [1399] = 117, [1400] = 118, [1401] = 119,
+            [1402] = 120, [1403] = 121, [1404] = 123, [1405] = 127, [1406] = 170,
+            -- Shadowlands campaign maps share the area's world, AreaID and
+            -- footprint in UiMapAssignment. Separate scenario worlds do not.
+            [1569] = 1533, -- Bastion
+            [1734] = 1525, -- Revendreth
+            [1738] = 1525,
+            [1739] = 1565, -- Ardenweald
+            [1740] = 1565,
+            [1741] = 1536, -- Maldraxxus
+            [1742] = 1525,
+            [1813] = 1533,
+            [1814] = 1536,
+            -- Dragon Isles
+            [2127] = 2022, [2128] = 2024, [2129] = 2023, [2130] = 2025, [2134] = 2112,
             [2175] = 2133, -- Zaralek Cavern
+            [2241] = 2200, -- Emerald Dream
+            [2268] = 2239, -- Amirdrassil
             [2270] = 2213, -- City of Threads (alternate Khaz Algar map)
             [2271] = 2248, -- Isle of Dorn
             [2272] = 2214, -- The Ringing Deeps
             [2273] = 2215, -- Hallowfall
             [2374] = 2346, -- Undermine
             [2398] = 2371, -- K'aresh
+            -- Housing shares the same world and area, with separate projections.
+            [2401] = 2352, -- Founder's Point
+            [2402] = 2351, -- Razorwind Shores
             [2479] = 2405, -- Voidstorm
             [2480] = 2413, -- Harandar
+            [2567] = 2395, [2568] = 2437, [2569] = 2424, -- Quel'Thalas
+        },
+        -- A parent or outdoor map can still be visible on entry. Only the
+        -- observed instance and its UiMapAssignment bounds identify the phase.
+        MapRemaps = {
+            [23] = {
+                { instanceID = 609, mapID = 124, minX = 979.16, maxX = 3087.5, minY = -7210.42, maxY = -4047.91 },
+            },
+            [114] = {
+                { instanceID = 1583, mapID = 736, minX = 3626.82, maxX = 4361.01, minY = 6656.60, maxY = 7757.90 },
+            },
+            [118] = {
+                lowerAcherus, lowerCitadel, frozenThrone,
+                { instanceID = 2297, mapID = 1602, minX = 410.29, maxX = 605.8, minY = -2271.56, maxY = -1978.28 },
+            },
+            [1681] = { frozenThrone },
+            [1359] = { frozenThrone },
+            [1360] = { lowerAcherus, lowerCitadel },
+            [1543] = {
+                { instanceID = 2364, mapID = 1648, minX = 2972.91, maxX = 5733.34, minY = 4527.08, maxY = 8666.67 },
+                { instanceID = 2456, mapID = 1960, minX = 2972.91, maxX = 5733.34, minY = 4527.08, maxY = 8666.67 },
+            },
         },
         ContinentMapOverrides = { [2509] = 13, [2537] = 13 },
         LocalRegions = {
@@ -383,6 +456,13 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "geography", {
         IsolatedContinents = { [2274] = true },
         MapTypeOverrides = {
             [125] = { mapType = 3 },
+            -- Outdoor subzones marked as Orphans in UiMap. Keep the parent
+            -- walking region, including its access rules and cave boundaries.
+            [218] = { mapType = 3 }, -- Ruins of Gilneas City
+            [427] = { mapType = 3 }, -- Coldridge Valley
+            [750] = { mapType = 3 }, -- Thunder Totem
+            [2199] = { mapType = 3 }, -- Tyrhold Reservoir
+            [2262] = { mapType = 3 }, -- Traitor's Rest
             -- The phased garrison maps are Orphans with outdoor access to their parent zones.
             [582] = { mapType = 3 }, -- Lunarfall
             [590] = { mapType = 3 }, -- Frostwall
@@ -406,4 +486,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "geography", {
         skyridingThreshold = 10000,
         threshold = 2000,
     },
-}, 44)
+}, 46)

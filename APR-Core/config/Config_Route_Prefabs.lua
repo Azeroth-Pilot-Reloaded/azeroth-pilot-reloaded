@@ -543,6 +543,24 @@ local function LevelingEntryLevel(data, prefabConditions, floor, ceiling, edgeCo
 end--[[APR_DIAG]]
 LevelingEntryLevel = APRTrace("APR-Core/config/Config_Route_Prefabs.lua:368:LevelingEntryLevel#14", LevelingEntryLevel)--[[/APR_DIAG]]
 
+-- Retail can report an interior starting map whose zone parent is also
+-- used by other starting guides. Preserve both identities for selection.
+local function MatchesStartingMap(routeData, parentMapID, currentMapID)
+    if not parentMapID then return false end
+    if routeData.mapID == parentMapID or (currentMapID and routeData.mapID == currentMapID) then return true end
+    local data = APR.NavigationData
+    if currentMapID and data and data.GetAccessMapID and routeData.mapID
+        and data:GetAccessMapID(parentMapID) == data:GetAccessMapID(routeData.mapID) then return true end
+    local conditions = routeData.conditions
+    if type(conditions) ~= "table" or type(conditions.Zones) ~= "table" then return false end
+    for _, mapID in ipairs(conditions.Zones) do
+        if mapID == parentMapID or mapID == currentMapID then return true end
+    end
+    return false
+end--[[APR_DIAG]]
+MatchesStartingMap =
+    APRTrace("APR-Core/config/Config_Route_Prefabs.lua:548:MatchesStartingMap#36", MatchesStartingMap)--[[/APR_DIAG]]
+
 local function PlanLevelingPrefab(expansion, scope, maps, prefabType)
     local progress = APRData and APRData[APR.PlayerID]
     if
@@ -770,12 +788,10 @@ local function PlanLevelingPrefab(expansion, scope, maps, prefabType)
     -- the current starting map remain sufficient without native scaling data.
     local starters = {}
     if not forever then
-        local map = APR:GetPlayerParentMapID()
+        local currentMapID = APR.GetPlayerMapID and APR:GetPlayerMapID()
         for key, data in pairs(APR.RouteQuestStepList or {}) do
             local index, conditions = GetRoutePrefabEntry(data, APR.PREFAB_TYPES.StartingZone)
-            local zones = type(data.conditions) == "table" and data.conditions.Zones
-            local onMap = map and (data.mapID == map or (type(zones) == "table" and APR:Contains(zones, map)))
-            if index and onMap then
+            if index and MatchesStartingMap(data, parentMapID, currentMapID) then
                 local item = candidate(key, data, index, conditions, 1)
                 local native = maps[data.mapID]
                 local nativeStart = native and native[1] >= 10 and math.floor(level) == math.floor(native[1])
@@ -1327,24 +1343,7 @@ local function SelectPrefab(definition, options, onSelect)
 end--[[APR_DIAG]]
 SelectPrefab = APRTrace("APR-Core/config/Config_Route_Prefabs.lua:896:SelectPrefab#35", SelectPrefab)--[[/APR_DIAG]]
 
-local function RouteHasZoneCondition(routeData, parentMapID)
-    local conditions = type(routeData) == "table" and routeData.conditions
-    if type(conditions) ~= "table" or type(conditions.Zones) ~= "table" or not parentMapID then
-        return false
-    end
-
-    for _, mapID in ipairs(conditions.Zones) do
-        if mapID == parentMapID then
-            return true
-        end
-    end
-
-    return false
-end--[[APR_DIAG]]
-RouteHasZoneCondition =
-    APRTrace("APR-Core/config/Config_Route_Prefabs.lua:908:RouteHasZoneCondition#36", RouteHasZoneCondition)--[[/APR_DIAG]]
-
-local function HasStartingZoneRouteForMap(parentMapID, prefabType)
+local function HasStartingZoneRouteForMap(parentMapID, prefabType, currentMapID)
     if not parentMapID then
         return false
     end
@@ -1356,7 +1355,7 @@ local function HasStartingZoneRouteForMap(parentMapID, prefabType)
             and routeData.autoStartOnMap
             and GetRoutePrefabEntry(routeData, prefabType or APR.PREFAB_TYPES.StartingZone)
             and MatchesPrefabScope(routeKey, routeData, scope)
-            and (routeData.mapID == parentMapID or RouteHasZoneCondition(routeData, parentMapID))
+            and MatchesStartingMap(routeData, parentMapID, currentMapID)
             and APR:GetRouteVisibility(routeKey, true) ~= "hidden"
         then
             return true
@@ -1368,7 +1367,7 @@ end--[[APR_DIAG]]
 HasStartingZoneRouteForMap =
     APRTrace("APR-Core/config/Config_Route_Prefabs.lua:923:HasStartingZoneRouteForMap#37", HasStartingZoneRouteForMap)--[[/APR_DIAG]]
 
-local function BuildStartingZonePrefabFromRoutes(routeConfig, prefabType, parentMapID, suppressUpdate, plan)
+local function BuildStartingZonePrefabFromRoutes(routeConfig, prefabType, parentMapID, suppressUpdate, plan, currentMapID)
     if not parentMapID then
         return false
     end
@@ -1382,7 +1381,7 @@ local function BuildStartingZonePrefabFromRoutes(routeConfig, prefabType, parent
             type(routeData) == "table"
             and routeData.label
             and MatchesPrefabScope(routeKey, routeData, scope)
-            and (routeData.mapID == parentMapID or RouteHasZoneCondition(routeData, parentMapID))
+            and MatchesStartingMap(routeData, parentMapID, currentMapID)
         then
             local index, conditions = GetRoutePrefabEntry(routeData, startingZonePrefabType)
             if
@@ -1439,7 +1438,7 @@ BuildStartingZonePrefabFromRoutes = APRTrace(
     BuildStartingZonePrefabFromRoutes
 )--[[/APR_DIAG]]
 
-local function FindConditionBasedStartingRouteKey(parentMapID, requireMapMatch)
+local function FindConditionBasedStartingRouteKey(parentMapID, currentMapID)
     local bestRouteKey = nil
     local bestScore = nil
     local scope = APR:GetGameVersion() == APR.GAME_VERSIONS.Forever and APR.EXPANSIONS.Forever
@@ -1457,12 +1456,9 @@ local function FindConditionBasedStartingRouteKey(parentMapID, requireMapMatch)
             local isStarter = routeData.notSkippable or hasStarterConditions
 
             if isStarter then
-                local mapMatch = parentMapID
-                        and (routeData.mapID == parentMapID or RouteHasZoneCondition(routeData, parentMapID))
-                    or false
-                if (not requireMapMatch or mapMatch) and APR:GetRouteVisibility(routeKey, true) ~= "hidden" then
+                if MatchesStartingMap(routeData, parentMapID, currentMapID)
+                    and APR:GetRouteVisibility(routeKey, true) ~= "hidden" then
                     local score = 0
-                    if mapMatch then score = score + 1000 end
                     if routeData.notSkippable then score = score + 300 end
                     if hasStarterConditions then score = score + 200 end
                     if conditions then
@@ -1658,7 +1654,8 @@ function APR.routeconfig:GetStartingZonePrefab(suppressUpdate, prefabType, plan)
         and C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted
         and not (C_QuestLog.IsQuestFlaggedCompleted(59926) or C_QuestLog.IsQuestFlaggedCompleted(56775))
 
-    local shouldResolveStartingZone = HasStartingZoneRouteForMap(parentMapID, prefabType) or isNewCharacterStartFlow
+    local currentMapID = APR:GetGameVersion() == APR.GAME_VERSIONS.Retail and APR.GetPlayerMapID and APR:GetPlayerMapID()
+    local shouldResolveStartingZone = HasStartingZoneRouteForMap(parentMapID, prefabType, currentMapID) or isNewCharacterStartFlow
 
     if shouldResolveStartingZone then
         -- Forever's generated starters are explicit; other race/class variants
@@ -1671,7 +1668,7 @@ function APR.routeconfig:GetStartingZonePrefab(suppressUpdate, prefabType, plan)
         end
 
         -- Race/class starts can share a map with generic routes and need priority.
-        local routeKey = parentMapID and FindConditionBasedStartingRouteKey(parentMapID, true)
+        local routeKey = parentMapID and FindConditionBasedStartingRouteKey(parentMapID, currentMapID)
         local routeData = routeKey and APR:GetRouteData(routeKey)
         if routeData and routeData.label then
             AddRouteToCustomPath(routeData.label, routeKey, nil, plan)
@@ -1679,7 +1676,7 @@ function APR.routeconfig:GetStartingZonePrefab(suppressUpdate, prefabType, plan)
             return
         end
 
-        if BuildStartingZonePrefabFromRoutes(self, prefabType, parentMapID, suppressUpdate, plan) then
+        if BuildStartingZonePrefabFromRoutes(self, prefabType, parentMapID, suppressUpdate, plan, currentMapID) then
             return
         end
     end

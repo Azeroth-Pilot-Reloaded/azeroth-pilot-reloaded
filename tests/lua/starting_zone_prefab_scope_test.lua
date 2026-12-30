@@ -75,6 +75,22 @@ assert(
     #APRCustomPath.player == 1 and APRCustomPath.player[1] == normal.label,
     "An ordinary map auto-start still works outside the new-character level range"
 )
+-- Retail starters may name either the initial interior or its outdoor zone.
+env.gameVersion = APR.GAME_VERSIONS.Retail
+APR.RouteQuestStepList = {}
+local indoor = env.route("interior", "Interior", { Race = "Orc" }, { [kind.StartingZone] = 1 }, APR.CATEGORIES.Leveling)
+indoor.expansion, indoor.mapID, indoor.autoStartOnMap = APR.EXPANSIONS.Vanilla, 80, true
+local current = 80
+function APR:GetPlayerMapID() return current end
+APRCustomPath.player = {}
+APR.routeconfig:GetStartingZonePrefab()
+assert(APRCustomPath.player[1] == indoor.label, "The native starting room is eligible even when its parent is a zone")
+current, APRCustomPath.player = 81, {}
+APR.routeconfig:GetStartingZonePrefab()
+assert(#APRCustomPath.player == 0, "A sibling room cannot select the interior guide")
+indoor.mapID = 1
+APR.routeconfig:GetStartingZonePrefab()
+assert(APRCustomPath.player[1] == indoor.label, "Parent-based starters remain eligible inside the room")
 print(
     "Starting prefab scope: ordinary/AoE isolation, hidden chapters, same-faction races, fallback and map auto-start passed"
 )

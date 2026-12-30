@@ -246,7 +246,7 @@ function APR:GetNavigationPlayerContext()
     local mapSource = "native"
     if not mapID or mapID <= 0 or mapID % 1 ~= 0 then
         mapID = garrison and garrison.mapID
-            or (data and data.GetFallbackMapForInstance and data:GetFallbackMapForInstance(world))
+            or (data and data.GetFallbackMapForInstance and data:GetFallbackMapForInstance(world, x, y, z))
         mapSource = mapID and "catalogue" or "unavailable"
     end
     -- UnitPosition can use the phased artwork's world after a portal.
@@ -1030,6 +1030,12 @@ function APR:CheckNavigationZoneReady(target, options)
     if not sourceRegion or not targetRegion then return false, "waiting_data" end
     local canWalk = data.CanWalkJourney or data.CanWalk
     if not canWalk(data, player, target) then return false, "required_crossing" end
+    -- Alternate artwork can have a different parent or no usable ancestry.
+    -- Only match it after verifying the world and all walking restrictions.
+    if player.uiMapID == target.uiMapID or (player.uiMapID and data.GetAccessMapID
+        and data:GetAccessMapID(player.uiMapID) == data:GetAccessMapID(target.uiMapID)) then
+        return true, "same_zone"
+    end
     local context = self:ResolvePlayerZoneContext()
     -- Explicit target maps take priority over the broad route map fallback.
     local zones = { target.uiMapID }

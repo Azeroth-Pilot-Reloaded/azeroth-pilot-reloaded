@@ -28,6 +28,9 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "availability", {
             },
             darkshore = {
                 sides = { { mapID = 62, artID = 67, phase = "past" }, { mapID = 62, artID = 1176, phase = "present" } },
+                -- Teldrassil, its caves and Darnassus identify the old timeline
+                -- even when the neighboring zone's artwork is unavailable.
+                localMaps = { [57] = "past", [89] = "past" },
             },
             blasted_lands = {
                 sides = { { mapID = 17, artID = 18, phase = "past" }, { mapID = 17, artID = 628, phase = "present" } },
@@ -332,4 +335,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "availability", {
             requirements = { faction = "Horde" },
         },
     },
-}, 3)
+}, 4)
