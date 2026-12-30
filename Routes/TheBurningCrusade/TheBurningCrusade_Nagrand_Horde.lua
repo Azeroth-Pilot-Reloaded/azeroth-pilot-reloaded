@@ -301,9 +301,9 @@ APR.RouteQuestStepList["107-BC-4-Horde"] = {
         },
         {
             Qpart = { [9804] = { 1 } },
-            Button = { ["9804-1"] = 24421 },
             Coord = { x = 7055.4, y = -1000.5 },
             Range = 30,
+            Button = { ["9804-1"] = 24421 },
             Zone = 107,
             _index = 46,
         },
@@ -606,9 +606,9 @@ APR.RouteQuestStepList["107-BC-4-Horde"] = {
         },
         {
             Qpart = { [9810] = { 1, 2 } },
-            Button = { ["9810-1"] = 24421 },
             Coord = { x = 8467.2, y = -1836.8 },
             Range = 5,
+            Button = { ["9810-1"] = 24421 },
             Zone = 107,
             _index = 91,
         },
@@ -661,10 +661,10 @@ APR.RouteQuestStepList["107-BC-4-Horde"] = {
         },
         {
             Qpart = { [9991] = { 1 } },
-            IsQuestOnQuest = 9991,
             Coord = { x = 8783.8, y = -1543.5 },
             GossipOptionIDs = { 34531 },
             NpcDismount = 18417,
+            IsQuestOnQuest = 9991,
             Zone = 107,
             _index = 99,
         },
