@@ -139,7 +139,9 @@ function APR:SetButton()
         if buttons then
             for questKey, value in pairs(buttons) do
                 local questID, objective = APR:SplitQuestAndObjective(questKey)
-                if not (questID and objective and C_QuestLog.ReadyForTurnIn(questID)) then
+                local objectiveDone = questID and objective
+                    and (C_QuestLog.IsQuestFlaggedCompleted(questID) or C_QuestLog.ReadyForTurnIn(questID))
+                if not objectiveDone then
                     local actionIDs = type(value) == "table" and value or { value }
                     for buttonIndex, actionID in ipairs(actionIDs) do
                         local key = questKey

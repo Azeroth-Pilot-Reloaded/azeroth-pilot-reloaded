@@ -165,6 +165,20 @@ assert(#buttons == 2 and buttons[1].key ~= buttons[2].key, "Supporting items and
 checkButtons({ Button = { ["10-1"] = 100 } })
 assert(#buttons == 0, "Completed quest objectives no longer need their action button")
 
+-- A filler handed in early is no longer ready for turn-in or present in the log.
+APR.ActiveQuests = {}
+current = {
+    UseItem = { itemID = 101 },
+    Fillers = { [99] = { 1 } },
+    Button = { ["99-1"] = 100 },
+    SpellButton = { ["99-1"] = 200 },
+}
+APR:UpdateStep()
+assert(
+    #buttons == 1 and buttons[1].id == 101 and advanced == 0,
+    "A turned-in filler must not reappear as standalone actions or affect the main step"
+)
+
 checkButtons({ SpellButton = { ["5648"] = { 2050, 1243 } } })
 assert(
     #buttons == 2 and buttons[1].id == 2050 and buttons[2].id == 1243,
