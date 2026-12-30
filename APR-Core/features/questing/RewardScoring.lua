@@ -97,7 +97,7 @@ local function defaultScore(link, scale, slot)
     return total, number(total)
 end--[[APR_DIAG]]; defaultScore = APRTrace("APR-Core/features/questing/RewardScoring.lua:79:defaultScore#7", defaultScore)--[[/APR_DIAG]]
 
--- APR estimates, not imported scales or simulated optima. See readme/reward-profiles.md.
+-- APR estimates, not imported scales or simulated optima. See tools/validation/quest-rewards.md.
 -- Each declaration is client/class/build specific; templates share only the model.
 local models = {
     strength = { Strength=1, Agility=0.35, AttackPower=0.4, WeaponDPS=3 },
@@ -111,37 +111,127 @@ local models = {
     protection = { Strength=1, Intellect=0.3, AttackPower=0.3, SpellPower=0.6, WeaponDPS=2 },
     hunter = { Agility=1, Intellect=0.25, AttackPower=0.4, WeaponDPS=3 },
 }
--- model, role. Indices are the shared context's Pawn build indices, never talent guesses.
+-- Model, role and leveling overrides in class-relative build order.
 Scoring.profiles = {
     forever = {
-        [1] = { {"strength","DAMAGER"}, {"strength","DAMAGER"}, {"strength","TANK"} },
-        [2] = { {"healer","HEALER"}, {"protection","TANK"}, {"retribution","DAMAGER"} },
-        [3] = { {"hunter","DAMAGER"}, {"hunter","DAMAGER"}, {"hunter","DAMAGER"} },
-        [4] = { {"agility","DAMAGER"}, {"agility","DAMAGER"}, {"agility","DAMAGER"} },
-        [5] = { {"healer","HEALER"}, {"healer","HEALER"}, {"caster","DAMAGER"} },
-        [7] = { {"caster","DAMAGER"}, {"enhancement","DAMAGER"}, {"healer","HEALER"} },
-        [8] = { {"caster","DAMAGER"}, {"caster","DAMAGER"}, {"caster","DAMAGER"} },
-        [9] = { {"caster","DAMAGER"}, {"caster","DAMAGER"}, {"caster","DAMAGER"} },
-        [11] = { {"caster","DAMAGER"}, {"feral","DAMAGER"}, {"bear","TANK"}, {"healer","HEALER"} },
+        [1] = { -- Warrior
+            {"strength", "DAMAGER", {Crit=0.35, Hit=0.4, WeaponDPS=3.5}},
+            {"strength", "DAMAGER", {Haste=0.3, Hit=0.5, Crit=0.35}},
+            {"strength", "TANK", {Block=0.35, Parry=0.3, Defense=0.45, WeaponDPS=2}},
+        },
+        [2] = { -- Paladin
+            {"healer", "HEALER", {Healing=1.05, ManaRegen=1.2, Crit=0.35}},
+            {"protection", "TANK", {Block=0.4, Parry=0.25, Defense=0.4, Hit=0.35}},
+            {"retribution", "DAMAGER", {Crit=0.35, Hit=0.4, SpellPower=0.4}},
+        },
+        [3] = { -- Hunter
+            {"hunter", "DAMAGER", {AttackPower=0.45, Hit=0.4, Crit=0.35, Intellect=0.3}},
+            {"hunter", "DAMAGER", {AttackPower=0.5, Hit=0.45, Crit=0.35, WeaponDPS=3.5}},
+            {"hunter", "DAMAGER", {Crit=0.35, Strength=0.35, Hit=0.4}},
+        },
+        [4] = { -- Rogue
+            {"agility", "DAMAGER", {Crit=0.4, Hit=0.45, Strength=0.4}},
+            {"agility", "DAMAGER", {Hit=0.5, Haste=0.35, Strength=0.45}},
+            {"agility", "DAMAGER", {Crit=0.35, Hit=0.4, AttackPower=0.5, Strength=0.4}},
+        },
+        [5] = { -- Priest
+            {"healer", "HEALER", {Spirit=0.55, ManaRegen=1.2, Crit=0.3}},
+            {"healer", "HEALER", {Spirit=0.6, Healing=1.35}},
+            {"caster", "DAMAGER", {SpellPower=1.05, Spirit=0.45, Hit=0.4}},
+        },
+        [7] = { -- Shaman
+            {"caster", "DAMAGER", {SpellPower=1.05, Crit=0.4, ManaRegen=1}},
+            {"enhancement", "DAMAGER", {Hit=0.45, Crit=0.4, Intellect=0.75, SpellPower=0.35, WeaponDPS=3.5}},
+            {"healer", "HEALER", {ManaRegen=1.3, Crit=0.3, Spirit=0.35}},
+        },
+        [8] = { -- Mage
+            {"caster", "DAMAGER", {SpellPower=1.05, ManaRegen=1.1, Hit=0.35}},
+            {"caster", "DAMAGER", {SpellPower=1.1, Crit=0.45, Hit=0.4}},
+            {"caster", "DAMAGER", {SpellPower=1.05, Crit=0.3, Hit=0.4}},
+        },
+        [9] = { -- Warlock
+            {"caster", "DAMAGER", {SpellPower=1.15, Hit=0.45, Crit=0.35, Haste=0.3}},
+            {"caster", "DAMAGER", {SpellPower=1.05, Stamina=0.25, Hit=0.4, Crit=0.35}},
+            {"caster", "DAMAGER", {SpellPower=1.1, Haste=0.4, Crit=0.35, Hit=0.45}},
+        },
+        [11] = { -- Druid
+            {"caster", "DAMAGER", {SpellPower=1.05, ManaRegen=1.1, Crit=0.4, Hit=0.45}},
+            {"feral", "DAMAGER", {Strength=0.9, Crit=0.35, Hit=0.4, WeaponDPS=3.5}},
+            {"bear", "TANK", {Dodge=0.45, Stamina=0.9, Armor=0.06}},
+            {"healer", "HEALER", {Spirit=0.55, ManaRegen=1.15, Healing=1.3}},
+        },
     },
     retail = {
-        [1] = { {"strength","DAMAGER"}, {"strength","DAMAGER"}, {"strength","TANK"} },
-        [2] = { {"healer","HEALER"}, {"strength","TANK"}, {"strength","DAMAGER"} },
-        [3] = { {"agility","DAMAGER"}, {"agility","DAMAGER"}, {"agility","DAMAGER"} },
-        [4] = { {"agility","DAMAGER"}, {"agility","DAMAGER"}, {"agility","DAMAGER"} },
-        [5] = { {"healer","HEALER"}, {"healer","HEALER"}, {"caster","DAMAGER"} },
-        [6] = { {"strength","TANK"}, {"strength","DAMAGER"}, {"strength","DAMAGER"} },
-        [7] = { {"caster","DAMAGER"}, {"agility","DAMAGER"}, {"healer","HEALER"} },
-        [8] = { {"caster","DAMAGER"}, {"caster","DAMAGER"}, {"caster","DAMAGER"} },
-        [9] = { {"caster","DAMAGER"}, {"caster","DAMAGER"}, {"caster","DAMAGER"} },
-        [10] = { {"agility","TANK"}, {"healer","HEALER"}, {"agility","DAMAGER"} },
-        [11] = { {"caster","DAMAGER"}, {"agility","DAMAGER", {Mastery=0.35, Haste=0.3, Crit=0.25, Versatility=0.2}}, {"agility","TANK"}, {"healer","HEALER"} },
-        [12] = { {"agility","DAMAGER"}, {"agility","TANK"}, {"caster","DAMAGER", {Mastery=0.35, Haste=0.3, Crit=0.25, Versatility=0.2}} },
-        [13] = { {"caster","DAMAGER"}, {"healer","HEALER"}, {"caster","DAMAGER"} },
+        [1] = { -- Warrior
+            {"strength", "DAMAGER", {Crit=0.33, Haste=0.32, Mastery=0.23, Versatility=0.22}},
+            {"strength", "DAMAGER", {Crit=0.23, Haste=0.32, Mastery=0.30, Versatility=0.25}},
+            {"strength", "TANK", {Crit=0.28, Haste=0.35, Mastery=0.20, Versatility=0.27}},
+        },
+        [2] = { -- Paladin
+            {"healer", "HEALER", {Crit=0.28, Haste=0.30, Mastery=0.32, Versatility=0.20}},
+            {"strength", "TANK", {Crit=0.20, Haste=0.35, Mastery=0.27, Versatility=0.28}},
+            {"strength", "DAMAGER", {Crit=0.25, Haste=0.32, Mastery=0.30, Versatility=0.23}},
+        },
+        [3] = { -- Hunter
+            {"agility", "DAMAGER", {Crit=0.28, Haste=0.30, Mastery=0.32, Versatility=0.20}},
+            {"agility", "DAMAGER", {Crit=0.33, Haste=0.22, Mastery=0.27, Versatility=0.28}},
+            {"agility", "DAMAGER", {Crit=0.32, Haste=0.27, Mastery=0.30, Versatility=0.22}},
+        },
+        [4] = { -- Rogue
+            {"agility", "DAMAGER", {Crit=0.33, Haste=0.32, Mastery=0.23, Versatility=0.22}},
+            {"agility", "DAMAGER", {Crit=0.32, Haste=0.32, Mastery=0.20, Versatility=0.27}},
+            {"agility", "DAMAGER", {Crit=0.23, Haste=0.28, Mastery=0.30, Versatility=0.28}},
+        },
+        [5] = { -- Priest
+            {"healer", "HEALER", {Crit=0.27, Haste=0.35, Mastery=0.27, Versatility=0.22}},
+            {"healer", "HEALER", {Crit=0.33, Haste=0.20, Mastery=0.32, Versatility=0.25}},
+            {"caster", "DAMAGER", {Crit=0.27, Haste=0.35, Mastery=0.28, Versatility=0.20}},
+        },
+        [6] = { -- Death Knight
+            {"strength", "TANK", {Crit=0.28, Haste=0.35, Mastery=0.27, Versatility=0.20}},
+            {"strength", "DAMAGER", {Crit=0.35, Haste=0.28, Mastery=0.27, Versatility=0.20}},
+            {"strength", "DAMAGER", {Crit=0.32, Haste=0.27, Mastery=0.32, Versatility=0.20}},
+        },
+        [7] = { -- Shaman
+            {"caster", "DAMAGER", {Crit=0.28, Haste=0.28, Mastery=0.30, Versatility=0.23}},
+            {"agility", "DAMAGER", {Crit=0.33, Haste=0.28, Mastery=0.28, Versatility=0.20}},
+            {"healer", "HEALER", {Crit=0.35, Haste=0.23, Mastery=0.22, Versatility=0.30}},
+        },
+        [8] = { -- Mage
+            {"caster", "DAMAGER", {Crit=0.28, Haste=0.30, Mastery=0.28, Versatility=0.23}},
+            {"caster", "DAMAGER", {Crit=0.20, Haste=0.35, Mastery=0.28, Versatility=0.27}},
+            {"caster", "DAMAGER", {Crit=0.27, Haste=0.25, Mastery=0.33, Versatility=0.25}},
+        },
+        [9] = { -- Warlock
+            {"caster", "DAMAGER", {Crit=0.30, Haste=0.35, Mastery=0.25, Versatility=0.20}},
+            {"caster", "DAMAGER", {Crit=0.32, Haste=0.32, Mastery=0.23, Versatility=0.23}},
+            {"caster", "DAMAGER", {Crit=0.32, Haste=0.33, Mastery=0.23, Versatility=0.22}},
+        },
+        [10] = { -- Monk
+            {"agility", "TANK", {Crit=0.33, Haste=0.20, Mastery=0.25, Versatility=0.32}},
+            {"healer", "HEALER", {Crit=0.30, Haste=0.35, Mastery=0.20, Versatility=0.25}},
+            {"agility", "DAMAGER", {Crit=0.32, Haste=0.30, Mastery=0.25, Versatility=0.23}},
+        },
+        [11] = { -- Druid
+            {"caster", "DAMAGER", {Crit=0.28, Haste=0.28, Mastery=0.33, Versatility=0.20}},
+            {"agility", "DAMAGER", {Crit=0.28, Haste=0.30, Mastery=0.30, Versatility=0.22}},
+            {"agility", "TANK", {Crit=0.20, Haste=0.35, Mastery=0.25, Versatility=0.30}},
+            {"healer", "HEALER", {Crit=0.22, Haste=0.35, Mastery=0.30, Versatility=0.23}},
+        },
+        [12] = { -- Demon Hunter
+            {"agility", "DAMAGER", {Crit=0.35, Haste=0.27, Mastery=0.27, Versatility=0.22}},
+            {"agility", "TANK", {Crit=0.23, Haste=0.35, Mastery=0.27, Versatility=0.25}},
+            {"caster", "DAMAGER", {Crit=0.25, Haste=0.32, Mastery=0.33, Versatility=0.20}},
+        },
+        [13] = { -- Evoker
+            {"caster", "DAMAGER", {Crit=0.35, Haste=0.28, Mastery=0.23, Versatility=0.23}},
+            {"healer", "HEALER", {Crit=0.30, Haste=0.23, Mastery=0.35, Versatility=0.22}},
+            {"caster", "DAMAGER", {Crit=0.30, Haste=0.25, Mastery=0.35, Versatility=0.20}},
+        },
     },
 }
 Scoring.profilePatches = {
-    [16001] = {client="forever", maximum=60, revision="2026-11-10"},
+    [16001] = {client="forever", maximum=60, revision="1.60.1"},
     [16002] = {client="forever", maximum=60, revision="1.60.2"},
     [110207] = {client="retail", maximum=80, revision="11.2.7"},
     [120000] = {client="retail", maximum=90, revision="12.0"},
@@ -184,13 +274,15 @@ function Scoring:ResolveProfile(context, level, race, interface)
     else
         weights.Hit = profile[2] == "HEALER" and 0 or 0.3
         if tank then weights.Dodge, weights.Defense = 0.3, 0.3 end
+    end
+    for stat, weight in pairs(profile[3] or {}) do weights[stat] = weight end
+    if context.client == "forever" then
         -- Leveling recovery has greater relative value before the full toolkit arrives.
         if level < 30 then weights.Stamina = weights.Stamina * 1.5 end
         -- Verified multiplicative racials only. Flat hit/crit/haste/pet bonuses aren't item stats.
         if race == "Human" and weights.Spirit then weights.Spirit = weights.Spirit * 1.1 end
         if race == "Tauren" then weights.Stamina = weights.Stamina * 1.05 end
     end
-    for stat, weight in pairs(profile[3] or {}) do weights[stat] = weight end
     return { weights=weights, classID=context.classID, primaryStat=primary, role=profile[2],
         profileKey=context.key, revision=patch.revision, levelBand=level < 30 and "early" or "leveling", slotAware=true }
 end--[[APR_DIAG]]; Scoring.ResolveProfile = APRTrace("APR-Core/features/questing/RewardScoring.lua:177:Scoring:ResolveProfile#8", Scoring.ResolveProfile)--[[/APR_DIAG]]

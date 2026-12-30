@@ -17,13 +17,28 @@ It never equips the item automatically.
 
 ## APR baseline
 
-`RewardScoring.lua` contains independently authored leveling weights. Every class
-has a fallback, while native specialization data supplies the main attribute and
-role when available. Secondary attributes and survival stats contribute smaller
-amounts; tanks value survival more, physical profiles value weapon DPS, and
-Forever profiles can value mana regeneration. These are general leveling
-estimates. Special effects, set bonuses, caps and encounter mechanics require a
-more specific scale or manual choice.
+`RewardScoring.lua` resolves the selected Forever build or active Retail
+specialization. Quest rewards and bag suggestions share the same estimates.
+The built-in profiles stop at the level cap. Eligible client versions share
+one snapshot per family, with Devourer excluded on 11.x.
+
+The December 2026 review used the general PvE priority lists for each
+specialization ([Retail 12.1.7 example](https://www.icy-veins.com/wow/feral-druid-pve-dps-stat-priority),
+[Forever example](https://www.icy-veins.com/wow-forever/feral-druid-melee-dps-and-tank-pve-stat-priority))
+and the [Forever tuning notes](https://worldofwarcraft.blizzard.com/en-us/news/24315281/wow-forever-hotfixes-december-18-2026).
+
+- Retail ranks Crit, Haste, Mastery and Versatility independently for each
+  specialization. Assign 0.35, 0.30, 0.25 and 0.20 in descending priority
+  order, counting repeated stats once at their first mention. Average two
+  parts guide ranking with one part default equipment scale ranking reviewed
+  in version 2.14.12, then round to two decimals. The primary stat stays at 1.
+- Forever uses hand-tuned adjustments to the role models for weapon damage,
+  hit, healing, mana recovery and mitigation. Apply the early leveling and
+  racial multipliers after build adjustments so they also affect overrides.
+
+These are leveling heuristics. The scorer only values stats exposed through
+its aliases. It does not simulate expertise, hit caps, diminishing returns,
+talent breakpoints, procs or set bonuses.
 
 The comparison rejects unusable equipment and accounts for the actual slots
 replaced: rings and trinkets, unique-equipped restrictions, main/off hand and
@@ -40,7 +55,7 @@ baseline gives offhand weapon DPS half its main-hand contribution; attributes,
 armor, shields and frills retain their full stat contribution. This models base
 weapon attacks, not talent modifiers or individual techniques. The existing
 client/capability checks still govern dual wield, Titan's Grip, two-handed pairs
-and Forever's independent ranged slot. No class weights are imported or revised.
+and Forever's independent ranged slot.
 
 Bag suggestions execute a permutation only when its first configuration cannot
 lower the original score. They verify all equipped slots after that action before

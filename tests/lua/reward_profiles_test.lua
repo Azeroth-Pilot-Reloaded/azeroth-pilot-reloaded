@@ -52,6 +52,10 @@ for patchID, patch in pairs(scoring.profilePatches) do
                 assert(p == nil)
             else
                 assert(p and p.role == declaration[2] and p.weights[p.primaryStat] > 0)
+                for stat in pairs(declaration[3] or {}) do
+                    local aliases = APR.QuestingConstants.RewardScoring
+                    assert(aliases.attributeAliases[stat] or aliases.aliases[stat], "Unscored override: " .. stat)
+                end
                 for stat, weight in pairs(p.weights) do
                     assert(type(stat)=="string" and type(weight)=="number" and weight >= 0 and weight < math.huge)
                 end
@@ -92,6 +96,33 @@ level = 60
 UNAVAILABLE = "Unavailable fixture"
 assert(scoring:GetProfileDescription():find(UNAVAILABLE, 1, true), "Unavailable APR must be visible in settings status")
 scoring.profiles.forever[91] = nil
+
+-- Apply build overrides before multiplying recovery and racial bonuses.
+scoring.profiles.forever[92] = {{"healer", "HEALER", {Spirit=2, Stamina=4}}}
+local custom = {client="forever", classID=92, pawnSpec=1, key="custom"}
+local young = assert(scoring:ResolveProfile(custom, 29, "Human", 16002))
+assert(young.weights.Spirit == 2.2 and young.weights.Stamina == 6)
+local mature = assert(scoring:ResolveProfile(custom, 30, "Tauren", 16002))
+assert(mature.weights.Spirit == 2 and mature.weights.Stamina == 4.2)
+scoring.profiles.forever[92] = nil
+
+-- Same primary and role, different priorities on otherwise identical items.
+scoring.profiles.retail[92] = {
+    {"caster", "DAMAGER", {Crit=0.4, Haste=0.2}},
+    {"caster", "DAMAGER", {Crit=0.2, Haste=0.4}},
+}
+stats.fast = {ITEM_MOD_HASTE_RATING_SHORT=10}
+stats.critical = {ITEM_MOD_CRIT_RATING_SHORT=10}
+local savedContext, savedLevel, savedInterface = context, level, interface
+context, level, interface = {client="retail", classID=92, pawnSpec=1, key="custom"}, 40, 120107
+local first = assert(scoring:GetDefaultScale())
+context.pawnSpec = 2
+local second = assert(scoring:GetDefaultScale())
+assert(first.score("critical") > first.score("fast"))
+assert(second.score("critical") < second.score("fast"))
+assert(first.identity ~= second.identity)
+context, level, interface = savedContext, savedLevel, savedInterface
+scoring.profiles.retail[92] = nil
 
 -- The real bag consumer pins prompts to the effective APR model, not just APR mode.
 function APR:NewModule() return {} end
