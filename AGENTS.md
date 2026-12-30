@@ -80,7 +80,6 @@ The Current Step Frame handles display of the localized name, icon, quality colo
 
 - Include the necessary code references.
 - Exclude `APR-Core/locales/*.lua`.
-- Do not include removed `tools/rxp-*` files.
 - Do not include other addon names in tracked files, comments or commit messages; keep comparisons in ignored local reports.
 
 ## WoW addon development essentials

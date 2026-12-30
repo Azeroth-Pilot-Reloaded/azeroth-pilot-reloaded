@@ -51,6 +51,7 @@ ignore:
   - Update-Libraries.cmd
 
   # Documentation is kept in the repository, not loaded by the addon.
+  - AGENTS.md
   - README.md
   - SECURITY.md
   - wiki.md
