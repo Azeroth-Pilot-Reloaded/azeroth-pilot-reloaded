@@ -7,6 +7,8 @@ import json
 import operator
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -37,6 +39,86 @@ def load_reader_runtime(lua):
     for file in ("../HereBeDragons/LibStub/LibStub.lua", "Core.lua", "Terrain/Namespace.lua",
                  "Terrain/Costs.lua", "Terrain/PathGrid.lua", "Terrain/Path.lua"):
         lua.execute((terrain.LIB / file).read_bytes())
+
+
+class TerrainPlanTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.git("init", "-q")
+        self.git("config", "user.name", "Terrain test")
+        self.git("config", "user.email", "test@example.invalid")
+        self.git("config", "commit.gpgsign", "false")
+        self.source = self.root / terrain.SOURCE.relative_to(terrain.ROOT)
+        for world in (7, 8, 9):
+            folder = self.source / str(world) / "Nav"
+            folder.mkdir(parents=True)
+            (folder / "data.lua").write_text("initial")
+        (self.source / "Terrain.xml").write_text(
+            '<Ui><Include file="7/Terrain.xml"/><Include file="8/Terrain.xml"/><Include file="9/Terrain.xml"/></Ui>')
+        config = self.root / terrain.CONFIG.relative_to(terrain.ROOT)
+        config.mkdir(parents=True)
+        self.script = config.parent / "terrain.py"
+        shutil.copyfile(terrain.__file__, self.script)
+        (self.root / "APR.toc").write_text("")
+        self.layout = config / terrain.LAYOUT_FILE
+        packs = {"APR_Terrain_C91": {"worlds": [7, 8]}, "APR_Terrain_E92": {"worlds": [8, 9]},
+                 "APR_Terrain_E93": {"worlds": [9]}}
+        self.layout.write_text(json.dumps({"build": "12.3.4.56789", "packs": packs}))
+        projects = {addon: dict.fromkeys(terrain.PLATFORMS) for addon in packs}
+        projects["APR_Terrain_C91"]["curseforge"] = 123
+        projects["APR_Terrain_E92"]["curseforge"] = 456
+        (config / "projects.json").write_text(json.dumps(projects))
+        self.commit("v1.0.0")
+
+    def git(self, *args):
+        subprocess.run(["git", *args], cwd=self.root, capture_output=True, check=True)
+
+    def commit(self, tag):
+        self.git("add", ".")
+        self.git("commit", "-qm", tag)
+        self.git("tag", tag)
+
+    def plan(self, tag):
+        output = subprocess.check_output([sys.executable, self.script, "matrix", "--release-tag", tag],
+                                         cwd=self.root, text=True)
+        values = dict(line.split("=", 1) for line in output.splitlines())
+        builds = json.loads(values["jobs"])["include"] if values["jobs"] else []
+        uploads = json.loads(values["publish"])["include"]
+        self.assertEqual(values["configured"], "true" if uploads else "false")
+        if not builds:
+            self.assertEqual(values["jobs"], "")
+        return [row["addon"] for row in builds], [row["addon"] for row in uploads]
+
+    def test_only_first_release_and_manual_build_include_unchanged_packs(self):
+        all_packs = (["APR_Terrain_C91", "APR_Terrain_E92", "APR_Terrain_E93"],
+                     ["APR_Terrain_C91", "APR_Terrain_E92"])
+        self.assertEqual(self.plan("v1.0.0"), all_packs)
+        (self.root / "APR.toc").write_text("## Version: 2")
+        self.commit("v1.0.1")
+        self.assertEqual(self.plan("v1.0.1"), ([], []))
+        self.assertEqual(self.plan(""), all_packs)
+
+    def test_only_affected_packs_are_built_and_configured_ones_published(self):
+        (self.source / "7/Nav/data.lua").write_text("updated")
+        self.commit("v1.0.1")
+        self.assertEqual(self.plan("v1.0.1"), (["APR_Terrain_C91"], ["APR_Terrain_C91"]))
+        (self.source / "8/Nav/data.lua").unlink()
+        (self.source / "8/Terrain.xml").write_text("<Ui/>")
+        self.commit("v1.0.2")
+        shared = ["APR_Terrain_C91", "APR_Terrain_E92"]
+        self.assertEqual(self.plan("v1.0.2"), (shared, shared))
+        (self.source / "9/Nav/more.lua").write_text("added")
+        self.commit("v1.0.3")
+        self.assertEqual(self.plan("v1.0.3"), (["APR_Terrain_E92", "APR_Terrain_E93"], ["APR_Terrain_E92"]))
+
+    def test_removing_a_shared_world_changes_only_the_pack_that_lost_it(self):
+        layout = json.loads(self.layout.read_bytes())
+        layout["packs"]["APR_Terrain_E92"]["worlds"] = [9]
+        self.layout.write_text(json.dumps(layout))
+        self.commit("v1.0.1")
+        self.assertEqual(self.plan("v1.0.1"), (["APR_Terrain_E92"], ["APR_Terrain_E92"]))
 
 
 class TerrainReleaseTests(unittest.TestCase):

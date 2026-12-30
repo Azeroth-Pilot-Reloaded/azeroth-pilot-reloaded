@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 from xml.etree import ElementTree
 import zipfile
@@ -24,14 +25,9 @@ PLATFORMS = {"curseforge": "X-Curse-Project-ID", "wago": "X-Wago-ID", "wowinterf
 BLOCK = re.compile(rb'"([A-Za-z0-9+/=]+)"')
 
 
-def catalogue():
-    layout = json.loads((CONFIG / LAYOUT_FILE).read_bytes())
-    projects = json.loads((CONFIG / "projects.json").read_bytes())
-    packs = layout["packs"]
-    if not re.fullmatch(r"\d+\.\d+\.\d+\.\d+", layout["build"]) or not packs.keys() <= projects.keys():
-        raise ValueError("Invalid build or mismatched terrain addon and project lists")
+def declared_worlds(index):
     declared = set()
-    for entry in ElementTree.parse(SOURCE / "Terrain.xml").getroot():
+    for entry in ElementTree.fromstring(index):
         name = entry.attrib["file"]
         if re.fullmatch(r"wow(?:t|xptr|_beta)/\d+/Terrain\.xml", name):
             continue
@@ -39,6 +35,16 @@ def catalogue():
         if not match or int(match[1]) in declared:
             raise ValueError(f"Unexpected Retail index entry {name}")
         declared.add(int(match[1]))
+    return declared
+
+
+def catalogue():
+    layout = json.loads((CONFIG / LAYOUT_FILE).read_bytes())
+    projects = json.loads((CONFIG / "projects.json").read_bytes())
+    packs = layout["packs"]
+    if not re.fullmatch(r"\d+\.\d+\.\d+\.\d+", layout["build"]) or not packs.keys() <= projects.keys():
+        raise ValueError("Invalid build or mismatched terrain addon and project lists")
+    declared = declared_worlds((SOURCE / "Terrain.xml").read_bytes())
     assigned = set()
     main_toc = (ROOT / "APR.toc").read_text(encoding="utf-8")
     used = {key: set(re.findall(rf"^## {tag}:\s*(\S+)", main_toc, re.M)) for key, tag in PLATFORMS.items()}
@@ -70,6 +76,39 @@ def catalogue():
     if not available:
         raise ValueError("No generated Retail maps to package")
     return layout["build"], available, projects
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT, encoding="utf-8").strip()
+
+
+def changed_packs(packs, release_tag):
+    if git("rev-parse", "--is-shallow-repository") == "true":
+        raise ValueError("Terrain release planning requires full tag history")
+    previous = git("describe", "--tags", "--match=v[0-9]*", f"--exclude={release_tag}",
+                   "--abbrev=0", "--always", "HEAD")
+    layout = (CONFIG / LAYOUT_FILE).relative_to(ROOT).as_posix()
+    if not previous.startswith("v") or not git("ls-tree", previous, "--", layout):
+        print("First Retail terrain release, building all packs.", file=sys.stderr)
+        return packs
+
+    source = SOURCE.relative_to(ROOT).as_posix()
+    prior = json.loads(git("show", f"{previous}:{layout}"))["packs"]
+    declared = declared_worlds(git("show", f"{previous}:{source}/Terrain.xml"))
+
+    # Tree IDs include every file in a world without downloading the terrain blobs.
+    def world_trees(ref):
+        rows = git("ls-tree", "-d", "--format=%(path) %(objectname)", f"{ref}:{source}")
+        return dict(row.split(" ", 1) for row in rows.splitlines())
+
+    before, after = world_trees(previous), world_trees("HEAD")
+    changed = {}
+    for addon, pack in packs.items():
+        old_worlds = [w for w in prior.get(addon, {}).get("worlds", []) if w in declared]
+        if old_worlds != pack["worlds"] or any(before[str(w)] != after[str(w)] for w in pack["worlds"]):
+            changed[addon] = pack
+    print(f"Retail terrain changes since {previous}: {len(changed)} of {len(packs)} packs.", file=sys.stderr)
+    return changed
 
 
 def matrix(packs, projects):
@@ -188,15 +227,18 @@ def archive(addon, pack, projects, build, stage, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("matrix")
+    plan = commands.add_parser("matrix")
+    plan.add_argument("--release-tag")
     pack = commands.add_parser("build")
     pack.add_argument("--addon")
     pack.add_argument("--output", type=Path, default=ROOT / "target/retail-terrain")
     args = parser.parse_args()
     build, packs, projects = catalogue()
     if args.command == "matrix":
+        if args.release_tag:
+            packs = changed_packs(packs, args.release_tag)
         jobs, publish = matrix(packs, projects)
-        print("jobs=" + json.dumps(jobs))
+        print("jobs=" + (json.dumps(jobs) if jobs["include"] else ""))
         print("publish=" + json.dumps(publish))
         print("configured=" + ("true" if publish["include"] else "false"))
         return

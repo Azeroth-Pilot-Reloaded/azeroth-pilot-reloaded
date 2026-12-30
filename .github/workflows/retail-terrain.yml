@@ -29,16 +29,25 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.sha }}
+          # Compare world trees with the previous release without checking out their files.
+          fetch-depth: ${{ inputs.tag && '0' || '1' }}
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /APR.toc
             /.github/packager/
             /APR-Core/libs/LibAPRNavigation-1.0/Data/retail/Terrain/Terrain.xml
+      # Use the current planner when manually repackaging a tag with an older packager.
+      - name: Load terrain planner from the workflow revision
+        if: github.event_name == 'workflow_dispatch' && inputs.tag != '' && hashFiles('.github/packager/terrain/layout.json') != ''
+        run: git restore --source="$GITHUB_WORKFLOW_SHA" --worktree -- .github/packager/terrain.py
+
       # A manually repackaged older APR tag may predate the optional addons.
       - id: plan
-        if: hashFiles('.github/packager/terrain/layout.json', '.github/packager/terrain/continents.json') != ''
-        run: python3 .github/packager/terrain.py matrix >> "$GITHUB_OUTPUT"
+        if: hashFiles('.github/packager/terrain/layout.json') != ''
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: python3 .github/packager/terrain.py matrix --release-tag "$RELEASE_TAG" >> "$GITHUB_OUTPUT"
 
   build:
     needs: plan
