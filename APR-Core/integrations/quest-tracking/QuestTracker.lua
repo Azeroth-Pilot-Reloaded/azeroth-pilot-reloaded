@@ -671,8 +671,14 @@ function Tracker:GetAppearanceProvider(scope)
         return choice
     end
 end--[[APR_DIAG]]; Tracker.GetAppearanceProvider = APRTrace("APR-Core/integrations/quest-tracking/QuestTracker.lua:646:Tracker:GetAppearanceProvider#30", Tracker.GetAppearanceProvider)--[[/APR_DIAG]]
+-- A single inaccessible channel makes the whole color unusable.
+local function readColor(r, g, b, a)
+    if not number(r) or not number(g) or not number(b) or not APR:CanAccessValue(a) then return end
+    return { r, g, b, a or 1 }
+end--[[APR_DIAG]]; readColor = APRTrace("APR-Core/integrations/quest-tracking/QuestTracker.lua:675:readColor#31", readColor)--[[/APR_DIAG]]
+
 local function rgba(color)
-    if color then return { color.r, color.g, color.b, color.a or 1 } end
+    if color then return readColor(color.r, color.g, color.b, color.a) end
 end--[[APR_DIAG]]; rgba = APRTrace("APR-Core/integrations/quest-tracking/QuestTracker.lua:674:rgba#31", rgba)--[[/APR_DIAG]]
 
 function Tracker:Style(scope)
@@ -684,6 +690,9 @@ function Tracker:Style(scope)
     local font, size, flags
     if fontString and fontString.GetFont then
         font, size, flags = fontString:GetFont()
+        if not APR:CanAccessValue(font) then font = nil end
+        if not number(size) then size = nil end
+        if not APR:CanAccessValue(flags) then flags = nil end
     end
     local headerFont, headerSize, headerFlags = font, size, flags
     if provider == "questie" then
@@ -694,10 +703,10 @@ function Tracker:Style(scope)
     elseif size then
         size = size - 1
     end -- Kaliel's header is one point larger than its objectives.
-    local color = bounds.GetBackdropColor and { bounds:GetBackdropColor() }
-    local border = bounds.GetBackdropBorderColor and { bounds:GetBackdropBorderColor() }
+    local color = bounds.GetBackdropColor and readColor(bounds:GetBackdropColor())
+    local border = bounds.GetBackdropBorderColor and readColor(bounds:GetBackdropBorderColor())
     local backdrop = bounds.GetBackdrop and bounds:GetBackdrop()
-    local accent = fontString and fontString.GetTextColor and { fontString:GetTextColor() }
+    local accent = fontString and fontString.GetTextColor and readColor(fontString:GetTextColor())
     local style = {
         font = font,
         size = size,
@@ -741,20 +750,28 @@ local function textureSnapshot(texture)
             break
         end
     end
-    local desaturated = texture.IsDesaturated and texture:IsDesaturated()
-    if not APR:CanAccessValue(desaturated) then desaturated = nil end
-    return {
+    local saved = {
         path = texture:GetTexture(),
         atlas = texture:GetAtlas(),
         coords = coords,
-        color = { texture:GetVertexColor() },
+        color = readColor(texture:GetVertexColor()),
         alpha = texture:GetAlpha(),
         height = texture:GetHeight(),
         width = texture.GetWidth and texture:GetWidth(),
         points = points(texture),
         shown = texture:IsShown(),
-        desaturated = desaturated,
+        desaturated = texture.IsDesaturated and texture:IsDesaturated(),
     }
+    -- A public nil clears the asset. A protected value leaves the destination alone.
+    if not APR:CanAccessValue(saved.atlas) or not APR:CanAccessValue(saved.path) then
+        saved.atlas, saved.path, saved.skipAsset = nil, nil, true
+    end
+    if not APR:CanAccessValue(saved.shown) then saved.shown = nil end
+    if not APR:CanAccessValue(saved.desaturated) then saved.desaturated = nil end
+    if not number(saved.alpha) then saved.alpha = nil end
+    if not number(saved.width) then saved.width = nil end
+    if not number(saved.height) then saved.height = nil end
+    return saved
 end--[[APR_DIAG]]; textureSnapshot = APRTrace("APR-Core/integrations/quest-tracking/QuestTracker.lua:733:textureSnapshot#33", textureSnapshot)--[[/APR_DIAG]]
 
 local function textureApply(texture, saved)
@@ -765,12 +782,12 @@ local function textureApply(texture, saved)
     end
     if saved.atlas then
         texture:SetAtlas(saved.atlas)
-    else
+    elseif not saved.skipAsset then
         texture:SetTexture(saved.path)
     end
     if #saved.coords > 0 then texture:SetTexCoord(unpack(saved.coords)) end
-    if #saved.color > 0 then texture:SetVertexColor(unpack(saved.color)) end
-    texture:SetAlpha(saved.alpha)
+    if saved.color then texture:SetVertexColor(unpack(saved.color)) end
+    if saved.alpha ~= nil then texture:SetAlpha(saved.alpha) end
     if saved.desaturated ~= nil then texture:SetDesaturated(saved.desaturated) end
     if saved.points then
         texture:ClearAllPoints()
@@ -779,8 +796,8 @@ local function textureApply(texture, saved)
         end
     end
     if saved.width then texture:SetWidth(saved.width) end
-    texture:SetHeight(saved.height)
-    texture:SetShown(saved.shown)
+    if saved.height ~= nil then texture:SetHeight(saved.height) end
+    if saved.shown ~= nil then texture:SetShown(saved.shown) end
 end--[[APR_DIAG]]; textureApply = APRTrace("APR-Core/integrations/quest-tracking/QuestTracker.lua:749:textureApply#34", textureApply)--[[/APR_DIAG]]
 
 local function skinButton(button, style, kind, collapsed)
@@ -945,8 +962,10 @@ function Tracker:RefreshWidths()
     local _, bounds, provider = self:Resolve(appearance == "kaliel" and "kaliel" or nil)
     local width
     if provider == "kaliel" and bounds then
-        local scale = bounds:GetEffectiveScale() / UIParent:GetEffectiveScale()
-        width = bounds:GetWidth() * scale - 2 * SURFACE_PADDING
+        local size, scale = bounds:GetWidth(), bounds:GetEffectiveScale()
+        if number(size) and number(scale) then
+            width = size * (scale / UIParent:GetEffectiveScale()) - 2 * SURFACE_PADDING
+        end
     end
     ResizePanel(self, _G.CurrentStepScreenPanel, "currentStep", APR.currentStep, provider, width)
     ResizePanel(self, _G.FillersScreenPanel, "fillers", APR.fillersFrame, provider, width)
@@ -973,7 +992,7 @@ function Tracker:ApplyPanel(frame, fallback)
             if not frame.aprTrackerBackdrop then
                 frame.aprTrackerBackdrop = {
                     value = frame:GetBackdrop(),
-                    border = frame.GetBackdropBorderColor and { frame:GetBackdropBorderColor() },
+                    border = frame.GetBackdropBorderColor and readColor(frame:GetBackdropBorderColor()),
                 }
             end
             frame:SetBackdrop(style.backdrop)
@@ -1043,6 +1062,7 @@ function Tracker:RefreshAppearance()
                 parts[#parts + 1] = tostring(style[key])
             end
             for _, key in ipairs({ "color", "border", "accent", "headerColor", "buttonColor" }) do
+                parts[#parts + 1] = key
                 for _, value in ipairs(style[key] or {}) do
                     parts[#parts + 1] = tostring(value)
                 end
@@ -1057,12 +1077,18 @@ function Tracker:RefreshAppearance()
             local background = textureSnapshot(style.headerBackground)
             if background then
                 parts[#parts + 1] = tostring(background.path)
+                parts[#parts + 1] = tostring(background.atlas)
+                parts[#parts + 1] = tostring(background.skipAsset)
+                parts[#parts + 1] = tostring(background.alpha)
+                parts[#parts + 1] = tostring(background.width)
+                parts[#parts + 1] = tostring(background.height)
                 parts[#parts + 1] = tostring(background.shown)
                 parts[#parts + 1] = tostring(background.desaturated)
                 for _, value in ipairs(background.coords) do
                     parts[#parts + 1] = tostring(value)
                 end
-                for _, value in ipairs(background.color) do
+                parts[#parts + 1] = "color"
+                for _, value in ipairs(background.color or {}) do
                     parts[#parts + 1] = tostring(value)
                 end
             end

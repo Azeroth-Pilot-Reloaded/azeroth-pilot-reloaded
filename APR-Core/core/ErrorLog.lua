@@ -6,10 +6,12 @@ local capturing = false
 local entriesByMessage = {}
 local messagesFromAPR = {}
 local connection
+local receivesScriptErrors = false
 local nativePrevious, nativePending
 
 local function Public(value)
-    return not issecretvalue or not issecretvalue(value)
+    if issecretvalue and issecretvalue(value) then return false end
+    return not canaccessvalue or canaccessvalue(value)
 end
 
 local function ReadableTable(value)
@@ -239,6 +241,12 @@ local function Connect(self)
         ImportBugs(self) -- Failure/nil leaves the import pending for an existing startup event.
         return
     end
+    -- The client already queues Lua failures with their original stack.
+    -- Installing our own handler as well would count the same failure twice.
+    if receivesScriptErrors then
+        self.provider = "SCRIPT_ERROR"
+        return
+    end
     if type(geterrorhandler) ~= "function" or type(seterrorhandler) ~= "function" then return end
     local current = geterrorhandler()
     if not self.handler then
@@ -278,10 +286,30 @@ events:RegisterEvent("ADDON_LOADED")
 events:RegisterEvent("PLAYER_LOGIN")
 events:RegisterEvent("ADDON_ACTION_BLOCKED")
 events:RegisterEvent("ADDON_ACTION_FORBIDDEN")
-local function OnEvent(event, addonName, addonFunc)
+-- Utils.lua is loaded later. Older clients may throw on unknown events.
+if C_ScriptErrors and type(C_ScriptErrors.Add) == "function"
+    and (not C_EventUtils or not C_EventUtils.IsEventValid or C_EventUtils.IsEventValid("SCRIPT_ERROR"))
+then
+    local ok, registered = pcall(events.RegisterEvent, events, "SCRIPT_ERROR")
+    receivesScriptErrors = ok and registered ~= false
+end
+
+local function OnEvent(event, first, second, stack)
+    if event == "SCRIPT_ERROR" then
+        if not receivesScriptErrors then return end
+        if connection then
+            if ReadableTable(BugGrabber) and connection.provider == BugGrabber then return end
+            Disconnect(Log)
+            Log.provider = "SCRIPT_ERROR"
+        end
+        -- The payload is errorType, message, stack, locals. Never forward locals.
+        if Public(second) and type(second) == "string" then Record(Log, second, stack) end
+        return
+    end
     if event == "ADDON_ACTION_BLOCKED" or event == "ADDON_ACTION_FORBIDDEN" then
+        local addonName, addonFunc = first, second
         if PublicString(addonName, 128) ~= "APR" then return end
-        local stack = debugstack and debugstack(2, 20, 20) or ""
+        stack = debugstack and debugstack(2, 20, 20) or ""
         Record(Log, event .. ": " .. PublicString(addonFunc, 512), stack, nil, nil, "APR")
         return
     end
@@ -289,8 +317,8 @@ local function OnEvent(event, addonName, addonFunc)
 end
 events:SetScript(
     "OnEvent",
-    function(_, event, addonName, addonFunc)
-        Guard(OnEvent, event, addonName, addonFunc)
+    function(_, event, first, second, stack)
+        Guard(OnEvent, event, first, second, stack)
     end
 )
 Log:Connect()

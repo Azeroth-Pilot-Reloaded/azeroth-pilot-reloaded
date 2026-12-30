@@ -181,6 +181,10 @@ function APR.event:RegisterEvents()
             container:SetScript("OnEvent", self.EventHandler)
         end
     end
+    if C_TrainingRoom and C_TrainingRoom.IsInTrainingRoom then
+        APR:RegisterSupportedEvent(self.framePool.zone, "ENTERED_TRAINING_ROOM")
+        APR:RegisterSupportedEvent(self.framePool.zone, "EXITED_TRAINING_ROOM")
+    end
     self:ObserveStartupQuestState()
     if self.routeValidationResume or self.routeMaintenanceResume then self:ResumeRouteValidation() end
 end--[[APR_DIAG]]
@@ -203,6 +207,14 @@ function APR.event.EventHandler(self, event, ...)
     local profile = APR:GetSettingsProfile()
     if not profile or not profile.enableAddon then
         if self.tag == "group" then CancelQuestShares() end
+        return
+    end
+    -- These transitions only affect visibility. Do not run zone routing or prompt for a dungeon preference.
+    if event == "ENTERED_TRAINING_ROOM" or event == "EXITED_TRAINING_ROOM" then
+        lastIsInstanceWithUI = APR:IsInstanceWithUI()
+        APR:RefreshInstanceUIVisibility()
+        if APR.Arrow and APR.Arrow.RefreshVisibility then APR.Arrow:RefreshVisibility() end
+        if APR.map and APR.map.RefreshGuidanceLines then APR.map:RefreshGuidanceLines() end
         return
     end
     local profileStart = APR:StartPerformanceSample()

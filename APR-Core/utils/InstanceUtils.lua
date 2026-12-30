@@ -18,6 +18,10 @@ local hiddenInstanceTypes = {
     arena = true,
 }
 
+local function InTrainingRoom()
+    return C_TrainingRoom and C_TrainingRoom.IsInTrainingRoom and C_TrainingRoom.IsInTrainingRoom()
+end--[[APR_DIAG]]; InTrainingRoom = APRTrace("APR-Core/utils/InstanceUtils.lua:21:InTrainingRoom#1", InTrainingRoom)--[[/APR_DIAG]]
+
 local function HasActiveRoute()
     return APR.ActiveRoute and APRData and APRData[APR.PlayerID] and APRData[APR.PlayerID][APR.ActiveRoute]
 end--[[APR_DIAG]]
@@ -42,7 +46,7 @@ APR.RefreshInstanceUIVisibility =
 function APR:MaybePromptInstanceUIPreference()
     local profile = self:GetSettingsProfile()
     local charDB = APR:GetCharacterSettings()
-    if not profile or not charDB or charDB.instanceUiPromptShown then
+    if not profile or not charDB or charDB.instanceUiPromptShown or InTrainingRoom() then
         return
     end
 
@@ -99,6 +103,7 @@ APR.MaybePromptInstanceUIPreference = APRTrace(
 )--[[/APR_DIAG]]
 
 function APR:IsInstanceWithUI()
+    if InTrainingRoom() then return false end
     local isInstance, instanceType = IsInInstance()
     if not isInstance then
         return true

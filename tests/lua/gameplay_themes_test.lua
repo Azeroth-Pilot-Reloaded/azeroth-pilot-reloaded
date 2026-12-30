@@ -1,5 +1,6 @@
 -- Native artwork, scoped provider selection, palette refresh and secure combat behavior.
 local env = dofile("tests/lua/route_ui_test_env.lua")
+APRSecret:Attach(APR)
 dofile("tests/lua/localization_test_env.lua")
 local methods, profile = env.methods, APR.settings.profile
 function methods:SetTexture(path) self.texture = path end

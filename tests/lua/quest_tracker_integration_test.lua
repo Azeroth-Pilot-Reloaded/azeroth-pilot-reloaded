@@ -159,7 +159,10 @@ local function texture(path)
         color = { 0.7, 0.8, 0.9, 1 },
         coords = { 0, 1, 0, 1 },
         GetTexture = function(self) return self.path end,
-        GetAtlas = function() end,
+        GetAtlas = function(self) return self.atlas end,
+        GetWidth = function(self) return self.width end,
+        SetAtlas = function(self, atlas) self.atlas = atlas end,
+        SetWidth = function(self, width) self.width = width end,
         GetTexCoord = function(self) return unpack(self.coords) end,
         IsDesaturated = function(self) return self.desaturated end,
         GetVertexColor = function(self) return unpack(self.color) end,
@@ -196,6 +199,52 @@ profile.currentStepMatchTrackerStyle = false
 tracker:RefreshHeaders()
 assert(header.Background.desaturated == false and header.Background.coords[1] == 0)
 assert(header.Background.path == "apr-header", "Native header returns when integration is disabled")
+
+-- Opaque properties must never reach signature formatting or the destination.
+profile.currentStepMatchTrackerStyle = true
+APR.currentStep.UpdateBackgroundColorAlpha = function() end
+if APR.questOrderList then APR.questOrderList.UpdateBackgroundColorAlpha = function() end end
+local target = header.Background
+local text = KT_ObjectiveTrackerFrame.Header.Text
+function text:GetTextColor() return 0.1, restricted, 0.3, 1 end
+function text:GetFont() return restricted, restricted, restricted end
+function kaliel.Background:GetBackdropColor() return restricted, 0.2, 0.3, 1 end
+function kaliel.Background:GetBackdropBorderColor() return 1, 1, 1, restricted end
+local filtered = tracker:Style("currentStep")
+assert(not filtered.color and not filtered.border and not filtered.accent)
+assert(not filtered.font and not filtered.size and not filtered.flags)
+source.path, source.color[2], source.shown = restricted, restricted, restricted
+source.alpha, source.width, source.height = restricted, restricted, restricted
+target.width = 48
+tracker:RefreshAppearance()
+assert(target.path == "apr-header" and target.color[2] == 0.8 and target.shown == true)
+assert(target.alpha == 1 and target.width == 48 and target.height == 24)
+assert(target.coords[1] == 0.25, "Independent public properties still apply")
+
+source.path, source.atlas = nil, restricted
+tracker:RefreshAppearance()
+assert(target.path == "apr-header" and target.atlas == nil)
+source.atlas = nil
+tracker:RefreshAppearance()
+assert(target.path == nil, "A readable nil clears the previous texture")
+source.atlas = "public-atlas"
+tracker:RefreshAppearance()
+assert(target.atlas == "public-atlas")
+source.width = 51
+tracker:RefreshAppearance()
+assert(target.width == 51)
+source.height = 32
+tracker:RefreshAppearance()
+assert(target.height == 32)
+source.alpha = 0
+tracker:RefreshAppearance()
+assert(target.alpha == 0)
+source.color[2], source.shown = 0.52, false
+tracker:RefreshAppearance()
+assert(target.color[2] == 0.52 and target.shown == false)
+source.shown, source.alpha = true, 0.7
+tracker:RefreshAppearance()
+assert(target.shown and target.alpha == 0.7)
 print(
     "Tracker integration: migration, full stack, stable above/below, combat, restoration, provider changes and appearance passed"
 )

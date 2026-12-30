@@ -118,3 +118,43 @@ old.callback()
 assert(log.changeTimer == current and updates == 1, "A retired notification cannot erase its replacement")
 current.callback()
 assert(updates == 2)
+
+-- A client with deferred script errors owns the error handler and the stack.
+local previous = handler
+BugGrabber, registered = nil, {}
+C_ScriptErrors = { Add = function() error("An observer must not queue errors") end }
+C_EventUtils = { IsEventValid = function(event) return event == "SCRIPT_ERROR" end }
+dofile("APR-Core/core/ErrorLog.lua")
+log, onEvent = APR.ErrorLog, observer.scripts.OnEvent
+assert(registered.SCRIPT_ERROR and handler == previous and log.provider == "SCRIPT_ERROR")
+local message, trace = "Synthetic failure", "Interface/AddOns/APR/Test.lua:45"
+local secret = setmetatable({ secret = true }, { __tostring = function() error("Restricted value") end })
+function debugstack() error("Use the original stack, not the event callback's stack") end
+onEvent(observer, "SCRIPT_ERROR", 1, message, trace, "private local values")
+onEvent(observer, "SCRIPT_ERROR", 1, message, trace, secret)
+assert(#log.entries == 1 and log.entries[1].count == 2 and log.entries[1].source == "Test.lua:45")
+assert(log.entries[1].message == message and log.entries[1].stack == trace and log.entries[1].locals == nil)
+onEvent(observer, "SCRIPT_ERROR", 1, "Unrelated", "another source", trace)
+onEvent(observer, "SCRIPT_ERROR", 1, secret, trace)
+onEvent(observer, "SCRIPT_ERROR", 1, message, secret)
+assert(#log.entries == 1 and log.entries[1].count == 2, "Only public APR attribution is eligible")
+onEvent(observer, "SCRIPT_ERROR", 1, trace, secret)
+assert(#log.entries == 2 and log.entries[2].stack == "", "Keep public messages without a protected stack")
+
+-- A connected collector takes precedence. Its retired callback must stay inert.
+local live
+BugGrabber = { RegisterCallback = function(_, _, cb) live = cb end }
+onEvent(observer, "ADDON_LOADED")
+live(nil, { message = message, stack = trace, counter = 3 })
+onEvent(observer, "SCRIPT_ERROR", 1, message, trace)
+assert(log.entries[1].count == 3 and handler == previous)
+BugGrabber = nil
+onEvent(observer, "SCRIPT_ERROR", 1, message, trace)
+live(nil, { message = message, stack = trace, counter = 99 })
+assert(log.provider == "SCRIPT_ERROR" and log.entries[1].count == 4)
+
+-- An unavailable event must fall back even if the namespace exists.
+registered = {}
+C_EventUtils.IsEventValid = function() return false end
+dofile("APR-Core/core/ErrorLog.lua")
+assert(not registered.SCRIPT_ERROR and APR.ErrorLog.provider == "native" and handler ~= previous)

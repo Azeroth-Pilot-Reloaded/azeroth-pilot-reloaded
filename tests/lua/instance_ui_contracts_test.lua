@@ -1,5 +1,7 @@
 -- Instance policy must reach the real guide panels and preference callbacks.
 -- All routes, objectives and character records here are invented.
+local inTrainingRoom = false
+C_TrainingRoom = { IsInTrainingRoom = function() return inTrainingRoom end }
 local env = dofile("tests/lua/addon_journey_quest_env.lua")
 local state = { inside = false, kind = "none", prompts = {}, dispatched = 0 }
 function IsInInstance() return state.inside, state.kind end
@@ -88,6 +90,36 @@ end
 local function enter(kind)
     state.inside, state.kind = kind ~= "none", kind
 end
+
+-- Training can temporarily look like a party instance. Only the visibility
+-- policy changes, even when no ordinary zone or group update accompanies it.
+selectStep(1)
+emit()
+refresh()
+panels(true, true, true)
+APR.settings.db.char.instanceUiPromptShown = false
+enter("party")
+inTrainingRoom = true
+H.emit("ENTERED_TRAINING_ROOM")
+drain()
+panels(false, false, false)
+emit()
+assert(#state.prompts == 0 and not APR.settings.db.char.instanceUiPromptShown)
+assert(not profile.forceHideUiInPartyRaid and APRData.player.contract == 1)
+selectStep(2)
+refresh()
+panels(false, false, false)
+inTrainingRoom = false
+enter("none")
+H.emit("EXITED_TRAINING_ROOM")
+drain()
+panels(true, true, true)
+assert(APR.ActiveRoute == "contract" and APRData.player.contract == 2)
+assert(#state.prompts == 0 and not APR.settings.db.char.instanceUiPromptShown)
+APR.settings.db.char.instanceUiPromptShown = true
+C_TrainingRoom = {}
+assert(APR:IsInstanceWithUI(), "A missing training-room query keeps the usual visibility policy")
+C_TrainingRoom = nil
 
 -- Expected outcomes are authored independently of IsInstanceWithUI. PvP wins
 -- even over an InstanceQuest override; that override wins over a raid preference.
