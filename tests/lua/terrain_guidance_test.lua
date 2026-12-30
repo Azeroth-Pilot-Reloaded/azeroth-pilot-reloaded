@@ -133,6 +133,13 @@ nav:Cancel("cleared")
 covered = false
 nav:Update()
 assert(nav.state == "ready", "An uncovered Retail route keeps its direct baseline with a generated provider")
+assert(request.walkingProvider == nil and not request.walkingSpeedCeiling,
+    "Installing a pack for another world must leave local planning unchanged")
+nav:Cancel("cleared")
+covered = true
+nav:Update()
+assert(request.walkingProvider == provider and nav.state == "planning",
+    "Returning to a covered world must restore terrain without a settings change")
 nav:Cancel("cleared")
 APR.NavigationData.profile = nil
 provider.HasWalkingCoverage = nil

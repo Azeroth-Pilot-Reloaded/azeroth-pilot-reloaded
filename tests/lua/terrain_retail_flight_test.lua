@@ -377,6 +377,19 @@ assert(roomState == "ready" and #room.segments == 2 and room.segments[1].path.fl
     "An indoor objective gets a ground corridor from the outdoor landing")
 
 dofile("APR-Core/features/navigation/NavigationPlanner.lua")
+local outside, dock = F.point(1, 1, 0), F.point(3, 1, 0)
+outside.instanceID, dock.instanceID = 990, 990
+assert(not provider:HasMap(outside.instanceID))
+local mixed = APR.NavigationPlanner:Create({
+    start = outside, goal = trigger, data = instance,
+    waypointLeg = { from = outside, to = dock },
+    engine = lib.Engine, walkingProvider = provider, walkSpeed = 7,
+    canWalk = function(a, b) return a.instanceID == b.instanceID end,
+})
+mixed:AdvanceWaypointLeg(64, 10)
+assert(mixed.result and #mixed.result.segments == 1 and not mixed.result.segments[1].path,
+    "A covered destination must not require terrain for a waypoint leg in a missing world")
+F.near(mixed.result.segments[1].seconds, 2 * F.cellSize / 7)
 local fixed = APR.NavigationPlanner:Create({
     waypointLeg = { from = start, to = trigger, destination = true },
     engine = lib.Engine, walkingProvider = provider, flight = model, walkSpeed = 60,

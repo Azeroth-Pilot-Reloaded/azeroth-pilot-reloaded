@@ -64,6 +64,14 @@ end--[[APR_DIAG]]; Planner.Create = APRTrace("APR-Core/features/navigation/Navig
 function Job:AdvanceWaypointLeg(maxOperations, remainingMilliseconds)
     local request, leg = self.request, self.waypointLeg or self.request.waypointLeg
     local provider = request.walkingProvider
+    -- A fixed leg can be outside the installed packs even when the final
+    -- destination has terrain. Preserve the access check and estimate only
+    -- absent worlds, never a failed path on a registered map.
+    if request.data and request.data.profile == "retail" and provider and provider.HasMap
+        and leg.from.instanceID == leg.to.instanceID
+        and provider:HasMap(leg.from.instanceID) == false then
+        provider = nil
+    end
     local status, result
     if not request.canWalk(leg.from, leg.to) then
         status = "no_path"

@@ -199,6 +199,13 @@ function nav:Update(context)
         serviceItinerary = nil
     end
     local walkingProvider = WalkingProvider()
+    -- Retail packs register independently. A pack for another world must
+    -- not switch a local trip to terrain planning. Keep the provider for
+    -- multi-world trips, where even an intermediate leg can be covered.
+    if APR.NavigationData.profile == "retail" and walkingProvider and start.instanceID == goal.instanceID
+        and walkingProvider.HasMap and walkingProvider:HasMap(start.instanceID) == false then
+        walkingProvider = nil
+    end
     local airborne = APR.NavigationData.profile == "retail" and self:IsAirborne()
     if airborne then
         self.walkingObservation = nil
