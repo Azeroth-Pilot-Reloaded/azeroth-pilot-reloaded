@@ -1,7 +1,7 @@
 -- Project endpoints into world coordinates and identify their access regions.
 -- A shared position alone does not permit walking through a required entrance.
 local Lib = LibStub("LibAPRNavigation-1.0")
-if not Lib:BeginModule("geography", 31) then return end
+if not Lib:BeginModule("geography", 32) then return end
 local Instance = Lib.Instance
 -- These defaults are read-only, including CheckRequirements' character input.
 -- Reuse them across walking checks and retries of unavailable map ancestry.
@@ -131,12 +131,15 @@ function Instance:GetRemappedMapID(mapID, instanceID, x, y, z, observedMapID)
     -- For a guide point, an observed sibling floor confirms the instance.
     -- Prefer the native floor where footprints overlap. Never project a
     -- point through an unrelated interior with coincident coordinates.
-    local known = not observedMapID or observedMapID == mapID
+    local parent = self:GetAccessMapID(mapID)
+    observedMapID = self:GetAccessMapID(observedMapID)
+    local known = not observedMapID or observedMapID == parent
     local candidate
-    for _, rect in ipairs((self.config.MapRemaps or EMPTY)[mapID] or EMPTY) do
+    for _, rect in ipairs((self.config.MapRemaps or EMPTY)[parent] or EMPTY) do
         if instanceID == rect.instanceID and observedMapID == rect.mapID then known = true end
         if
             instanceID == rect.instanceID
+            and (not rect.observedOnly or rect.mapID == observedMapID)
             and x >= rect.minX
             and x <= rect.maxX
             and y >= rect.minY

@@ -2,11 +2,16 @@
 -- The two halls overlap along this flat stretch. Its lower floor can only
 -- be followed from the independently identifiable foot of the stairs.
 local lowerGallery = {x1 = 1477, y1 = -4479, x2 = 1462.75, y2 = -4482, radius = 2.25}
--- Icecrown Citadel (UiMapGroup 394). The two lower maps overlap each
--- other, but neither overlaps the Frozen Throne after the teleport.
-local lowerAcherus = { instanceID = 2147, mapID = 1681, minX = -873.5, maxX = -480.5, minY = 1973.75, maxY = 2563.25 }
-local lowerCitadel = { instanceID = 2147, mapID = 1359, minX = -764.85, maxX = 138.81, minY = 1384.32, maxY = 2739.81 }
-local frozenThrone = { instanceID = 2147, mapID = 1360, minX = 410.29, maxX = 605.8, minY = -2271.56, maxY = -1978.28 }
+-- Icecrown Citadel (UiMapGroup 394). The upper Acherus floor lies entirely
+-- within the lower floor's footprint. The Frozen Throne is separate.
+local lowerAcherus = { instanceID = 2147, mapID = 1681,
+    minX = -873.5, maxX = -480.5, minY = 1973.75, maxY = 2563.25 }
+local upperAcherus = { instanceID = 2147, mapID = 1682, observedOnly = true,
+    minX = -863.5, maxX = -570.5, minY = 1988.75, maxY = 2428.25 }
+local lowerCitadel = { instanceID = 2147, mapID = 1359,
+    minX = -764.8400268554688, maxX = 138.8070068359375, minY = 1384.3297119140625, maxY = 2739.80029296875 }
+local frozenThrone = { instanceID = 2147, mapID = 1360,
+    minX = 410.2919921875, maxX = 605.7990112304688, minY = -2271.550048828125, maxY = -1978.2900390625 }
 local function PortalRoomFloor(x1, y1, x2, y2, z, continuation)
     return {areaID = 11386, instanceID = 1, indoors = true, useMinimap = true,
         minX = x1, minY = y1, maxX = x2, maxY = y2, z = z, continuation = continuation}
@@ -175,6 +180,8 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "geography", {
             [1742] = 1525,
             [1813] = 1533,
             [1814] = 1536,
+            -- Same area and world, but the standalone map uses its own projection.
+            [1643] = 1565, -- Ardenweald
             -- Dragon Isles
             [2127] = 2022, [2128] = 2024, [2129] = 2023, [2130] = 2025, [2134] = 2112,
             [2175] = 2133, -- Zaralek Cavern
@@ -197,22 +204,67 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "geography", {
         -- observed instance and its UiMapAssignment bounds identify the phase.
         MapRemaps = {
             [23] = {
-                { instanceID = 609, mapID = 124, minX = 979.16, maxX = 3087.5, minY = -7210.42, maxY = -4047.91 },
+                { instanceID = 609, mapID = 124,
+                    minX = 979.1666259765625, maxX = 3087.5, minY = -7210.41650390625, maxY = -4047.91650390625 },
+            },
+            -- Azshara scenario
+            [76] = {
+                { instanceID = 1515, mapID = 697,
+                    minX = 1704.1700439453125, maxX = 5381.25, minY = -8887.5, maxY = -3372.919921875 },
             },
             [114] = {
-                { instanceID = 1583, mapID = 736, minX = 3626.82, maxX = 4361.01, minY = 6656.60, maxY = 7757.90 },
+                { instanceID = 1583, mapID = 736,
+                    minX = 3626.820068359375, maxX = 4361.009765625, minY = 6656.60791015625, maxY = 7757.89208984375 },
             },
             [118] = {
-                lowerAcherus, lowerCitadel, frozenThrone,
-                { instanceID = 2297, mapID = 1602, minX = 410.29, maxX = 605.8, minY = -2271.56, maxY = -1978.28 },
+                lowerAcherus, upperAcherus, lowerCitadel, frozenThrone,
+                { instanceID = 2297, mapID = 1602,
+                    minX = 410.2919921875, maxX = 605.7990112304688, minY = -2271.55029296875, maxY = -1978.289794921875 },
+                { instanceID = 1480, mapID = 700,
+                    minX = 4002.40673828125, maxX = 4768.2333984375, minY = 2216.06005859375, maxY = 3364.800048828125 },
+            },
+            -- Helheim, Stormheim and Helmouth Shallows have distinct scenario worlds.
+            [634] = {
+                { instanceID = 1463, mapID = 649,
+                    minX = -66.66600036621094, maxX = 706.25, minY = -41.66600036621094, maxY = 1116.6700439453125 },
+                { instanceID = 1495, mapID = 696,
+                    minX = 4443.75, maxX = 5193.75, minY = -354.166015625, maxY = 770.8330078125 },
+                { instanceID = 1511, mapID = 694,
+                    minX = 1308.3299560546875, maxX = 5177.080078125, minY = -768.75, maxY = 5033.330078125 },
+            },
+            -- Vault of the Wardens floors overlap in the same world.
+            [672] = {
+                { instanceID = 1468, mapID = 677, observedOnly = true,
+                    minX = 3893.749755859375, maxX = 4575.00048828125, minY = -809.375, maxY = 212.50100708007812 },
+                { instanceID = 1468, mapID = 678, observedOnly = true,
+                    minX = 4094.989990234375, maxX = 4782.330078125, minY = -1000.3800048828125, maxY = 30.630399703979492 },
+                { instanceID = 1468, mapID = 679, observedOnly = true,
+                    minX = 4083.330078125, maxX = 4535, minY = -963.75244140625, maxY = -286.24755859375 },
+            },
+            -- The Broken Isles projection assigned to the artifact scenario.
+            [680] = {
+                { instanceID = 1498, mapID = 619,
+                    minX = -533.2999877929688, maxX = 2133.300048828125, minY = 3733.300048828125, maxY = 5866.7001953125 },
+            },
+            -- The outdoor Tol Dagor map covers both interior floors.
+            [895] = {
+                { instanceID = 2134, mapID = 1349,
+                    minX = -118.75, maxX = 364.5840148925781, minY = -3097.919921875, maxY = -2372.919921875 },
+                { instanceID = 2134, mapID = 1350, observedOnly = true,
+                    minX = 55, maxX = 225, minY = -2817.5, maxY = -2562.5 },
+                { instanceID = 2134, mapID = 1351, observedOnly = true,
+                    minX = 72.98938751220703, maxX = 247.7628173828125, minY = -2817.340087890625, maxY = -2555.179931640625 },
+            },
+            [1359] = { frozenThrone },
+            [1360] = { lowerAcherus, upperAcherus, lowerCitadel },
+            [1543] = {
+                { instanceID = 2364, mapID = 1648,
+                    minX = 2972.919921875, maxX = 5733.330078125, minY = 4527.080078125, maxY = 8666.669921875 },
+                { instanceID = 2456, mapID = 1960,
+                    minX = 2972.919921875, maxX = 5733.330078125, minY = 4527.080078125, maxY = 8666.669921875 },
             },
             [1681] = { frozenThrone },
-            [1359] = { frozenThrone },
-            [1360] = { lowerAcherus, lowerCitadel },
-            [1543] = {
-                { instanceID = 2364, mapID = 1648, minX = 2972.91, maxX = 5733.34, minY = 4527.08, maxY = 8666.67 },
-                { instanceID = 2456, mapID = 1960, minX = 2972.91, maxX = 5733.34, minY = 4527.08, maxY = 8666.67 },
-            },
+            [1682] = { frozenThrone },
         },
         ContinentMapOverrides = { [2509] = 13, [2537] = 13 },
         LocalRegions = {
@@ -486,4 +538,4 @@ LibStub("LibAPRNavigation-1.0"):RegisterData("retail", "geography", {
         skyridingThreshold = 10000,
         threshold = 2000,
     },
-}, 46)
+}, 47)

@@ -176,6 +176,107 @@ end--[[APR_DIAG]]
 APR.IsInDelveRouteContext =
     APRTrace("APR-Core/features/questing/DelveRoutes.lua:144:APR:IsInDelveRouteContext#13", APR.IsInDelveRouteContext)--[[/APR_DIAG]]
 
+local function LiveScenarioInfo()
+    local info = C_ScenarioInfo and C_ScenarioInfo.GetScenarioInfo and C_ScenarioInfo.GetScenarioInfo()
+    if type(info) ~= "table" or (APR.CanAccessTable and not APR:CanAccessTable(info)) then return end
+    if APR.CanAccessValue and not APR:CanAccessValue(info.scenarioID) then return end
+    return info
+end--[[APR_DIAG]]
+LiveScenarioInfo =
+    APRTrace("APR-Core/features/questing/DelveRoutes.lua:179:LiveScenarioInfo#1", LiveScenarioInfo)--[[/APR_DIAG]]
+
+local function ObservedInterior(self, data, parentMapID)
+    if not self.GetNavigationPlayerContext or not data.GetEntranceDefinitionForMap
+        or data:GetEntranceDefinitionForMap(parentMapID) then return end
+    local observed = self:GetNavigationPlayerContext()
+    if not observed or not observed.isInstance or not observed.uiMapID or not observed.instanceID
+        or observed.mapSource ~= "native" or observed.uiMapID == parentMapID then return end
+    local entrance = data:GetEntranceDefinitionForMap(observed.uiMapID)
+    if entrance and entrance.reviewStatus == "confirmed" and entrance.instanceID == observed.instanceID then
+        return observed.uiMapID, entrance
+    end
+end--[[APR_DIAG]]
+ObservedInterior =
+    APRTrace("APR-Core/features/questing/DelveRoutes.lua:188:ObservedInterior#1", ObservedInterior)--[[/APR_DIAG]]
+
+-- A temporary route may also contain steps from its parent guide. Cache
+-- only source indices and recheck identity after edits, never player state.
+local delveSlots = setmetatable({}, { __mode = "k" })
+function APR:GetObservedDelveMap(step, parentMapID)
+    local data, route = self.NavigationData, self.ActiveRoute
+    if not data or data.profile ~= "retail" or not self:IsDelveRoute(route)
+        or type(step) ~= "table" or step.EnterScenario or step.LeaveScenario or step.EnterInstance or step.LeaveInstance
+        or type(step.Coord) ~= "table" or (self.CanAccessTable and not self:CanAccessTable(step.Coord))
+        or step.Coord.mapID or step.Coord.instanceID then return end
+
+    local runtime = self.runtimeRouteStep
+    local source = runtime and runtime.route == route and runtime.step == step and runtime.source or step
+    local blocks = self:GetDelveScenarioBlocks(route)
+    if not blocks then return end
+    local slot = delveSlots[source]
+    local block = slot and blocks[slot.block]
+    if not block or block.steps[slot.index] ~= source then
+        block = nil
+        for i, candidate in ipairs(blocks) do
+            for j, entry in ipairs(candidate.steps) do
+                if entry == source then
+                    delveSlots[source] = { block = i, index = j }
+                    block = candidate
+                    break
+                end
+            end
+            if block then break end
+        end
+    end
+    if not block then return end
+
+    -- Retained delve context can bridge a loading screen. Only a live match
+    -- may replace the outdoor artwork, including on a different floor.
+    local scenario = LiveScenarioInfo()
+    if not scenario or not scenario.scenarioID or tonumber(block.scenarioID) ~= scenario.scenarioID then return end
+    local criterion = step.Scenario
+    if type(criterion) == "table" and criterion.scenarioID and criterion.scenarioID ~= scenario.scenarioID then return end
+    local map, entrance = ObservedInterior(self, data, parentMapID)
+    if not entrance or entrance.kind ~= "delve" then return end
+    local guide = self:GetRouteData(route)
+    local expected = guide and data:GetEntranceDefinitionForMap(guide.mapID)
+    if expected and expected.instanceID ~= entrance.instanceID then return end
+    return map
+end--[[APR_DIAG]]
+APR.GetObservedDelveMap =
+    APRTrace("APR-Core/features/questing/DelveRoutes.lua:191:APR:GetObservedDelveMap#1", APR.GetObservedDelveMap)--[[/APR_DIAG]]
+
+function APR:GetObservedScenarioMap(step, parentMapID)
+    local action = step and step.DoScenario
+    if not action then
+        if self:IsDelveRoute(self.ActiveRoute) then return self:GetObservedDelveMap(step, parentMapID) end
+        return
+    end
+    local data, coord = self.NavigationData, step.Coord
+    if type(action) ~= "table" or not action.mapID or not data or data.profile ~= "retail"
+        or not data.GetEntranceDefinitionForMap or not data.GetEntranceDefinitionsForMap
+        or step.EnterScenario or step.LeaveScenario
+        or step.EnterInstance or step.LeaveInstance or type(coord) ~= "table"
+        or (self.CanAccessTable and not self:CanAccessTable(coord)) or coord.mapID or coord.instanceID then return end
+    local target = data:GetEntranceDefinitionForMap(action.mapID)
+    if not target or target.reviewStatus ~= "confirmed" then return end
+    local map, entrance = ObservedInterior(self, data, parentMapID)
+    if not entrance or target.instanceID ~= entrance.instanceID then return end
+
+    -- Some campaign steps repeat the outside door on DoScenario. Compare
+    -- every verified entrance, not just the first one selected for travel.
+    for _, door in ipairs(data:GetEntranceDefinitionsForMap(action.mapID) or {}) do
+        if door.reviewStatus == "confirmed" and door.instanceID == entrance.instanceID then
+            local point = door.exterior
+            if point and point.space == "map" then point = data.ResolvePosition and data:ResolvePosition(point, {}) end
+            if not point or (coord.y == point.x and coord.x == point.y) then return end
+        end
+    end
+    return map
+end--[[APR_DIAG]]
+APR.GetObservedScenarioMap =
+    APRTrace("APR-Core/features/questing/DelveRoutes.lua:249:APR:GetObservedScenarioMap#1", APR.GetObservedScenarioMap)--[[/APR_DIAG]]
+
 function APR:GetScenarioZoneInfo(scenarioMapID)
     if not scenarioMapID or not self.ScenarioEntrances then
         return nil
@@ -423,7 +524,7 @@ function APR:GetCurrentDelveContext()
 
     local scenarioEntry = self:GetScenarioZoneInfo(currentMapID)
     local isDelveMap = scenarioEntry and scenarioEntry.type == "DELVE"
-    local scenarioInfo = C_ScenarioInfo and C_ScenarioInfo.GetScenarioInfo and C_ScenarioInfo.GetScenarioInfo() or nil
+    local scenarioInfo = LiveScenarioInfo()
     local stepInfo = C_ScenarioInfo and C_ScenarioInfo.GetScenarioStepInfo and C_ScenarioInfo.GetScenarioStepInfo()
         or nil
     local scenarioID = scenarioInfo and scenarioInfo.scenarioID or nil

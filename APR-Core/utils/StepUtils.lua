@@ -941,6 +941,16 @@ local function PublicCoordinateNumber(value)
         and type(value) == "number" and value == value and value > -math.huge and value < math.huge
 end--[[APR_DIAG]]; PublicCoordinateNumber = APRTrace("APR-Core/utils/StepUtils.lua:914:PublicCoordinateNumber#35", PublicCoordinateNumber)--[[/APR_DIAG]]
 
+-- Some outdoor hubs use dungeon or orphan artwork. Apply the same Retail
+-- classification as navigation, both leaving the hub and returning to it.
+local function CoordinateMapType(data, mapID)
+    local info = data:GetMapAncestryInfo(mapID)
+    if not info or not PublicCoordinateNumber(info.mapType) then return nil end
+    local overrides = data.profile == "retail" and data.config and data.config.MapTypeOverrides
+    local override = overrides and overrides[mapID]
+    return override and override.mapType or info.mapType, info.parentMapID
+end--[[APR_DIAG]]; CoordinateMapType = APRTrace("APR-Core/utils/StepUtils.lua:945:CoordinateMapType#51", CoordinateMapType)--[[/APR_DIAG]]
+
 -- A route's starting map is only a hint for unannotated world coordinates.
 -- Replace it only when its outdoor bounds exclude the point and the client
 -- identifies a local map containing it. Explicit zones/floors stay authoritative.
@@ -959,8 +969,8 @@ local function CoordinateMap(self, step, fallbackMapID)
         and cached.x == coord.x and cached.y == coord.y and cached.instanceID == coord.instanceID then
         return cached.map
     end
-    local info = data:GetMapAncestryInfo(fallbackMapID)
-    if not info or not PublicCoordinateNumber(info.mapType) or info.mapType > 3 then return nil end
+    local mapType = CoordinateMapType(data, fallbackMapID)
+    if not mapType or mapType > 3 then return nil end
     local instance = coord.instanceID or data:GetMapWorldInstanceID(fallbackMapID)
     if not PublicCoordinateNumber(instance) then return nil end
     local map, x, y = project(instance, coord.y, coord.x, fallbackMapID)
@@ -969,8 +979,25 @@ local function CoordinateMap(self, step, fallbackMapID)
         map, x, y = project(instance, coord.y, coord.x)
         if not PublicCoordinateNumber(map) or not PublicCoordinateNumber(x) or not PublicCoordinateNumber(y)
             or x < 0 or x > 1 or y < 0 or y > 1 then return nil end
-        info = data:GetMapAncestryInfo(map)
-        if not info or info.mapType ~= 3 or data:GetMapWorldInstanceID(map) ~= instance then return nil end
+        if data.profile == "retail" then
+            local canonical = data.GetAccessMapID and data:GetAccessMapID(map) or map
+            local kind, parent = CoordinateMapType(data, canonical)
+            if kind == 4 or kind == 5 then
+                -- A local projection can land on a cave or a floor. A
+                -- different instance must never imply its outdoor parent.
+                if not PublicCoordinateNumber(parent) or parent <= 0
+                    or data:GetMapWorldInstanceID(canonical) ~= instance then return nil end
+                canonical = data.GetAccessMapID and data:GetAccessMapID(parent) or parent
+            end
+            if canonical ~= map then
+                -- Alternate artwork can have different bounds. Confirm the
+                -- point on the requested map before using its access region.
+                map, x, y = project(instance, coord.y, coord.x, canonical)
+                if map ~= canonical or not PublicCoordinateNumber(x) or not PublicCoordinateNumber(y)
+                    or x < 0 or x > 1 or y < 0 or y > 1 then return nil end
+            end
+        end
+        if CoordinateMapType(data, map) ~= 3 or data:GetMapWorldInstanceID(map) ~= instance then return nil end
     end
     coordinateMaps[coord] = { data = data, positions = data.positions, revision = self.navigationGeometryRevision,
         fallback = fallbackMapID, x = coord.x, y = coord.y, instanceID = coord.instanceID, map = map }
@@ -989,16 +1016,20 @@ function APR:GetStepZoneList(step, fallbackMapID)
     local coord = step and step.Coord
     local data = self.NavigationData
     local parent = zones and zones[1] or fallbackMapID
-    local remaps = data and data.profile == "retail" and data.config and data.config.MapRemaps
-    if remaps and PublicCoordinateNumber(parent) and remaps[parent] and data.GetRemappedMapID and self.GetNavigationPlayerContext
+    if data and data.profile == "retail" and PublicCoordinateNumber(parent)
         and (not zones or #zones <= 1) and type(coord) == "table"
         and coord.mapID == nil and coord.instanceID == nil
         and PublicCoordinateNumber(coord.x) and PublicCoordinateNumber(coord.y) then
-        local context = self:GetNavigationPlayerContext()
-        if context and context.instanceID and context.uiMapID then
-            local map = data:GetRemappedMapID(parent, context.instanceID, coord.y, coord.x, nil, context.uiMapID)
-            if map ~= parent then zones = { map } end
+        local map = self.GetObservedScenarioMap and self:GetObservedScenarioMap(step, parent)
+        local remaps = data.config and data.config.MapRemaps
+        if not map and remaps and remaps[data.GetAccessMapID and data:GetAccessMapID(parent) or parent]
+            and data.GetRemappedMapID and self.GetNavigationPlayerContext then
+            local context = self:GetNavigationPlayerContext()
+            if context and context.instanceID and context.uiMapID then
+                map = data:GetRemappedMapID(parent, context.instanceID, coord.y, coord.x, nil, context.uiMapID)
+            end
         end
+        if map and map ~= parent then zones = { map } end
     end
     if not zones or #zones == 0 then
         zones = NormalizeZoneList(CoordinateMap(self, step, fallbackMapID) or fallbackMapID)
