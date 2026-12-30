@@ -1053,12 +1053,14 @@ APR.RouteQuestStepList["Forever-Alliance-Dungeons-Darkshore"] = {
         {
             Done = { 947 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 37.322, 43.64),
+            IsQuestReadyForTurnIn = 947,
             Zone = 1439,
             _index = 130,
         },
         {
             PickUp = { 948 },
             Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(1439, 37.322, 43.64),
+            IsQuestCompleted = 947,
             Zone = 1439,
             _index = 131,
         },
