@@ -1119,279 +1119,505 @@ APR.RouteQuestStepList["1-ValleyOfTrialsOrc"] = {
     }
 }
 
-APR.RouteQuestStepList["463-EchoIslesTrollWar"] = {
+APR.RouteQuestStepList["463-EchoIslesTroll"] = {
     label = L["Troll Start"],
     expansion = APR.EXPANSIONS.Vanilla,
     category = APR.CATEGORIES.Leveling,
     mapID = 463,
-    conditions = { Faction = "Horde", Race = APR.RACES.Troll, Class = APR.Classes.Warrior },
+    conditions = { Faction = "Horde", Race = APR.RACES.Troll },
     nextRoute = { "1-Durotar" },
     steps = {
+        -- The Rise of the Darkspear
         {
-            PickUp = { 25152 },
-            Coord = { x = -4251.2, y = -615.5 },
+            PickUp = { 24607 },
+            Coord = { x = -5263.8, y = -1168.5 },
+            Class = APR.Classes.Warrior,
             _index = 1
         },
         {
-            Done = { 25152 },
-            Coord = { x = -4247.8, y = -596.5 },
+            Done = { 24607 },
+            Coord = { x = -5440.8, y = -1170.9 },
+            Class = APR.Classes.Warrior,
             _index = 2
         },
         {
-            PickUp = { 25126 },
-            Coord = { x = -4247.8, y = -596.5 },
-            _index = 3
-        },
-        {
-            Qpart = { [25126] = { 1 } },
-            Coord = { x = -4281.8, y = -463.7 },
-            Range = 23.15,
-            _index = 4
-        },
-        {
-            Done = { 25126 },
-            Coord = { x = -4248.3, y = -597 },
-            _index = 5
-        },
-        {
-            PickUp = { 25172 },
-            Coord = { x = -4248.3, y = -597 },
-            _index = 6
-        },
-        {
-            PickUp = { 25136 },
-            Coord = { x = -4221.4, y = -562.2 },
-            _index = 7
-        },
-        {
-            Qpart = { [25172] = { 1 } },
-            Fillers = { [25136] = { 1 } },
-            Coord = { x = -4269.5, y = -711.3 },
-            Range = 38.02,
-            _index = 8
-        },
-        {
-            Done = { 25172 },
-            Fillers = { [25136] = { 1 } },
-            Coord = { x = -4247.4, y = -597.3 },
-            _index = 9
-        },
-        {
-            PickUp = { 25127 },
-            Coord = { x = -4248, y = -597.3 },
-            _index = 10
-        },
-        {
-            PickUp = { 37446 },
-            Coord = { x = -4264, y = -569.3 },
-            _index = 11
-        },
-        {
-            PickUp = { 25129 },
-            Fillers = { [25127] = { 1 }, [25136] = { 1 }, [37446] = { 1 } },
-            Coord = { x = -4109.3, y = -397.8 },
-            _index = 12
-        },
-        {
-            Qpart = { [25129] = { 1 } },
-            Fillers = { [25127] = { 1 }, [25136] = { 1 }, [37446] = { 1 } },
-            Coord = { x = -4097.9, y = -563.5 },
-            Range = 0.61,
-            Button = { ["37446-1"] = 16114 },
-            RaidIcon = { { npcID = 3281, questID = 25129, objectiveIndex = 1 } },
-            _index = 13
-        },
-        {
-            Done = { 25129 },
-            Fillers = { [25127] = { 1 }, [25136] = { 1 }, [37446] = { 1 } },
-            Coord = { x = -4108.4, y = -397.5 },
-            Button = { ["37446-1"] = 16114 },
-            _index = 14
-        },
-        {
-            PickUp = { 25130 },
-            Fillers = { [25127] = { 1 }, [25136] = { 1 }, [37446] = { 1 } },
-            Coord = { x = -4108.4, y = -397.5 },
-            Button = { ["37446-1"] = 16114 },
-            _index = 15
-        },
-        {
-            Qpart = { [25127] = { 1 }, [25136] = { 1 }, [37446] = { 1 } },
-            Coord = { x = -4095.2, y = -406.7 },
-            Range = 92.79,
-            Button = { ["37446-1"] = 16114 },
-            _index = 16
-        },
-        {
-            Done = { 37446 },
-            Coord = { x = -4264.9, y = -569.3 },
-            _index = 17
-        },
-        {
-            Done = { 25127, 25130 },
-            Coord = { x = -4248.3, y = -597 },
-            _index = 18
-        },
-        {
-            Done = { 25136 },
-            Coord = { x = -4221.4, y = -561.3 },
-            _index = 19
-        },
-        {
-            PickUp = { 25131 },
-            Coord = { x = -4259.8, y = -570.3 },
-            _index = 20
-        },
-        {
-            Qpart = { [25131] = { 1 } },
-            Coord = { x = -4332, y = -252.7 },
-            Range = 62.65,
-            _index = 21
-        },
-        {
-            Done = { 25131 },
-            Coord = { x = -4260.4, y = -569.8 },
-            _index = 22
-        },
-        {
-            PickUp = { 25132, 25135 },
-            Coord = { x = -4262.4, y = -570.5 },
-            _index = 23
-        },
-        {
-            Waypoint = 25135,
-            Coord = { x = -4358.9, y = -178.5 },
-            Range = 10.62,
-            _index = 24
-        },
-        {
-            Waypoint = 25135,
-            Coord = { x = -4365.8, y = -136.2 },
-            Range = 10.61,
-            _index = 25
-        },
-        {
-            Qpart = { [25135] = { 1 } },
-            Fillers = { [25132] = { 1 } },
-            Coord = { x = -4274.4, y = -87.4 },
-            Range = 0.69,
-            _index = 26
-        },
-        {
-            Waypoint = 25132,
-            Fillers = { [25132] = { 1 } },
-            Coord = { x = -4258.3, y = -149 },
-            Range = 14.73,
-            _index = 27
-        },
-        {
-            Qpart = { [25132] = { 2 } },
-            Fillers = { [25132] = { 1 } },
-            Coord = { x = -4205.7, y = -77.1 },
-            Range = 0.69,
-            RaidIcon = { { npcID = 3183, questID = 25132, objectiveIndex = 2 } },
-            _index = 28
-        },
-        {
-            Qpart = { [25132] = { 1 } },
-            Coord = { x = -4245.4, y = -146.9 },
-            Range = 71.22,
-            _index = 29
-        },
-        {
-            Waypoint = 25132,
-            Coord = { x = -4363.4, y = -143.7 },
-            Range = 10.95,
-            _index = 30
-        },
-        {
-            Done = { 25132, 25135 },
-            Coord = { x = -4261.8, y = -570.8 },
-            _index = 31
-        },
-        {
-            PickUp = { 25133 },
-            Coord = { x = -4261.2, y = -569.5 },
-            _index = 32
-        },
-        {
-            Waypoint = 25133,
-            Coord = { x = -4595.7, y = -603 },
-            Range = 17.6,
-            _index = 33
-        },
-        {
-            GetFP = 536,
-            Coord = { x = -4890.7, y = -775 },
-            Range = 0.69,
-            _index = 34
-        },
-        {
-            Done = { 25133 },
-            Coord = { x = -4920.4, y = -825 },
-            _index = 35
-        },
-        {
-            RouteCompleted = true,
-            _index = 36
-        }
-    }
-}
-
-APR.RouteQuestStepList["463-EchoIslesTrollHunter"] = {
-    label = L["Troll Start"],
-    expansion = APR.EXPANSIONS.Vanilla,
-    category = APR.CATEGORIES.Leveling,
-    mapID = 463,
-    conditions = { Faction = "Horde", Race = APR.RACES.Troll, Class = APR.Classes.Hunter },
-    nextRoute = { "1-Durotar" },
-    steps = {
-        {
             PickUp = { 24776 },
             Coord = { x = -5264.8, y = -1168.5 },
-            _index = 1
+            Class = APR.Classes.Hunter,
+            _index = 3
         },
         {
             Done = { 24776 },
             Coord = { x = -5509.8, y = -1127.4 },
-            _index = 2
+            Class = APR.Classes.Hunter,
+            _index = 4
+        },
+        {
+            PickUp = { 24770 },
+            Coord = { x = -5264.4, y = -1168.5 },
+            Class = APR.Classes.Rogue,
+            _index = 5
+        },
+        {
+            Done = { 24770 },
+            Coord = { x = -5446.8, y = -1125.6 },
+            Class = APR.Classes.Rogue,
+            _index = 6
+        },
+        {
+            PickUp = { 24782 },
+            Coord = { x = -5264.8, y = -1168.1 },
+            Class = APR.Classes.Priest,
+            _index = 7
+        },
+        {
+            Done = { 24782 },
+            Coord = { x = -5539.8, y = -1117.8 },
+            Class = APR.Classes.Priest,
+            _index = 8
+        },
+        {
+            PickUp = { 24758 },
+            Coord = { x = -5264.7, y = -1168.1 },
+            Class = APR.Classes.Shaman,
+            _index = 9
+        },
+        {
+            Done = { 24758 },
+            Coord = { x = -5396.3, y = -1159.4 },
+            Class = APR.Classes.Shaman,
+            _index = 10
+        },
+        {
+            PickUp = { 24750 },
+            Coord = { x = -5264.5, y = -1168.5 },
+            Class = APR.Classes.Mage,
+            _index = 11
+        },
+        {
+            Done = { 24750 },
+            Coord = { x = -5569.3, y = -1151.4 },
+            Class = APR.Classes.Mage,
+            _index = 12
+        },
+        {
+            PickUp = { 26272 },
+            Coord = { x = -5264.4, y = -1168.5 },
+            Class = APR.Classes.Warlock,
+            _index = 13
+        },
+        {
+            Done = { 26272 },
+            Coord = { x = -5395, y = -1125.9 },
+            Class = APR.Classes.Warlock,
+            _index = 14
+        },
+        {
+            PickUp = { 31159 },
+            Coord = { x = -5264.8, y = -1167.9 },
+            Class = APR.Classes.Monk,
+            _index = 15
+        },
+        {
+            Done = { 31159 },
+            Coord = { x = -5440.9, y = -1148.8 },
+            Class = APR.Classes.Monk,
+            _index = 16
+        },
+        {
+            PickUp = { 24764 },
+            Coord = { x = -5264.5, y = -1168.6 },
+            Class = APR.Classes.Druid,
+            _index = 17
+        },
+        {
+            Done = { 24764 },
+            Coord = { x = -5539.9, y = -1175 },
+            Class = APR.Classes.Druid,
+            _index = 18
+        },
+
+        -- The Basics: Hitting Things
+        {
+            PickUp = { 24639 },
+            Coord = { x = -5440.4, y = -1170.9 },
+            Class = APR.Classes.Warrior,
+            _index = 19
+        },
+        {
+            Qpart = { [24639] = { 1 } },
+            Coord = { x = -5450, y = -1172.3 },
+            Range = 18.39,
+            Class = APR.Classes.Warrior,
+            _index = 20
+        },
+        {
+            Done = { 24639 },
+            Coord = { x = -5440.4, y = -1171 },
+            Class = APR.Classes.Warrior,
+            _index = 21
         },
         {
             PickUp = { 24777 },
             Coord = { x = -5509.8, y = -1127.4 },
-            _index = 3
+            Class = APR.Classes.Hunter,
+            _index = 22
         },
         {
             Qpart = { [24777] = { 1 } },
             Coord = { x = -5506.7, y = -1126.5 },
             Range = 22.9,
-            _index = 4
+            Class = APR.Classes.Hunter,
+            _index = 23
         },
         {
             Done = { 24777 },
             Coord = { x = -5509.2, y = -1127.3 },
-            _index = 5
+            Class = APR.Classes.Hunter,
+            _index = 24
+        },
+        {
+            PickUp = { 24771 },
+            Coord = { x = -5446.8, y = -1125.6 },
+            Class = APR.Classes.Rogue,
+            _index = 25
+        },
+        {
+            Qpart = { [24771] = { 1 } },
+            Coord = { x = -5444.5, y = -1117 },
+            Range = 18,
+            Class = APR.Classes.Rogue,
+            _index = 26
+        },
+        {
+            Done = { 24771 },
+            Coord = { x = -5446, y = -1125.8 },
+            Class = APR.Classes.Rogue,
+            _index = 27
+        },
+        {
+            PickUp = { 24783 },
+            Coord = { x = -5539.8, y = -1117.8 },
+            Class = APR.Classes.Priest,
+            _index = 28
+        },
+        {
+            Qpart = { [24783] = { 1 } },
+            Coord = { x = -5549, y = -1103 },
+            Range = 18,
+            Class = APR.Classes.Priest,
+            _index = 29
+        },
+        {
+            Done = { 24783 },
+            Coord = { x = -5539.5, y = -1117.6 },
+            Class = APR.Classes.Priest,
+            _index = 30
+        },
+        {
+            PickUp = { 24759 },
+            Coord = { x = -5396.3, y = -1159.4 },
+            Class = APR.Classes.Shaman,
+            _index = 31
+        },
+        {
+            Qpart = { [24759] = { 1 } },
+            Coord = { x = -5405.9, y = -1162 },
+            Range = 11.14,
+            Class = APR.Classes.Shaman,
+            _index = 32
+        },
+        {
+            Done = { 24759 },
+            Coord = { x = -5395.8, y = -1160 },
+            Class = APR.Classes.Shaman,
+            _index = 33
+        },
+        {
+            PickUp = { 24751 },
+            Coord = { x = -5569.3, y = -1151.4 },
+            Class = APR.Classes.Mage,
+            _index = 34
+        },
+        {
+            Qpart = { [24751] = { 1 } },
+            Coord = { x = -5584, y = -1156.8 },
+            Range = 19.52,
+            Class = APR.Classes.Mage,
+            _index = 35
+        },
+        {
+            Done = { 24751 },
+            Coord = { x = -5569.7, y = -1151.4 },
+            Class = APR.Classes.Mage,
+            _index = 36
+        },
+        {
+            PickUp = { 26273 },
+            Coord = { x = -5395, y = -1125.9 },
+            Class = APR.Classes.Warlock,
+            _index = 37
+        },
+        {
+            Qpart = { [26273] = { 1 } },
+            Coord = { x = -5395, y = -1125.9 },
+            Range = 15.98,
+            Class = APR.Classes.Warlock,
+            _index = 38
+        },
+        {
+            Done = { 26273 },
+            Coord = { x = -5394.9, y = -1126.8 },
+            Class = APR.Classes.Warlock,
+            _index = 39
+        },
+        {
+            PickUp = { 31158 },
+            Coord = { x = -5440.3, y = -1148.6 },
+            Class = APR.Classes.Monk,
+            _index = 40
+        },
+        {
+            Qpart = { [31158] = { 1 } },
+            Coord = { x = -5440.4, y = -1127.8 },
+            Range = 13.56,
+            Class = APR.Classes.Monk,
+            _index = 41
+        },
+        {
+            Done = { 31158 },
+            Coord = { x = -5440.4, y = -1148 },
+            Class = APR.Classes.Monk,
+            _index = 42
+        },
+        {
+            PickUp = { 24765 },
+            Coord = { x = -5539.9, y = -1175 },
+            Class = APR.Classes.Druid,
+            _index = 43
+        },
+        {
+            Qpart = { [24765] = { 1 } },
+            Coord = { x = -5548.9, y = -1166.8 },
+            Range = 10.97,
+            Class = APR.Classes.Druid,
+            _index = 44
+        },
+        {
+            Done = { 24765 },
+            Coord = { x = -5540.3, y = -1174.8 },
+            Class = APR.Classes.Druid,
+            _index = 45
+        },
+
+        -- A Rough Start
+        {
+            PickUp = { 24641 },
+            Coord = { x = -5440.4, y = -1171 },
+            Class = APR.Classes.Warrior,
+            _index = 46
+        },
+        {
+            Qpart = { [24641] = { 1 } },
+            Coord = { x = -5340, y = -1145.4 },
+            Range = 28.64,
+            Class = APR.Classes.Warrior,
+            _index = 47
+        },
+        {
+            Done = { 24641 },
+            Coord = { x = -5441.3, y = -1170.5 },
+            Class = APR.Classes.Warrior,
+            _index = 48
         },
         {
             PickUp = { 24779 },
             Coord = { x = -5509.2, y = -1127.3 },
-            _index = 6
+            Class = APR.Classes.Hunter,
+            _index = 49
         },
         {
             Qpart = { [24779] = { 1 } },
             Coord = { x = -5633.8, y = -1098 },
             Range = 18.65,
-            _index = 7
+            Class = APR.Classes.Hunter,
+            _index = 50
         },
         {
             Done = { 24779 },
             Coord = { x = -5509.9, y = -1127.8 },
-            _index = 8
+            Class = APR.Classes.Hunter,
+            _index = 51
+        },
+        {
+            PickUp = { 24773 },
+            Coord = { x = -5446, y = -1125.8 },
+            Class = APR.Classes.Rogue,
+            _index = 52
+        },
+        {
+            Qpart = { [24773] = { 1 } },
+            Coord = { x = -5375.5, y = -1059.5 },
+            Range = 21.52,
+            Class = APR.Classes.Rogue,
+            _index = 53
+        },
+        {
+            Done = { 24773 },
+            Coord = { x = -5445.5, y = -1124.5 },
+            Class = APR.Classes.Rogue,
+            _index = 54
+        },
+        {
+            PickUp = { 24785 },
+            Coord = { x = -5539.5, y = -1117.6 },
+            Class = APR.Classes.Priest,
+            _index = 55
+        },
+        {
+            Qpart = { [24785] = { 1 } },
+            Coord = { x = -5624.3, y = -1075 },
+            Range = 30.7,
+            Class = APR.Classes.Priest,
+            _index = 56
+        },
+        {
+            Done = { 24785 },
+            Coord = { x = -5539.4, y = -1117.8 },
+            Class = APR.Classes.Priest,
+            _index = 57
+        },
+        {
+            PickUp = { 24761 },
+            Coord = { x = -5395.8, y = -1160 },
+            Class = APR.Classes.Shaman,
+            _index = 58
+        },
+        {
+            Qpart = { [24761] = { 1 } },
+            Coord = { x = -5333.4, y = -1144.5 },
+            Range = 19.97,
+            Class = APR.Classes.Shaman,
+            _index = 59
+        },
+        {
+            Done = { 24761 },
+            Coord = { x = -5396.4, y = -1160.6 },
+            Class = APR.Classes.Shaman,
+            _index = 60
+        },
+        {
+            PickUp = { 24753 },
+            Coord = { x = -5569.7, y = -1151.4 },
+            Class = APR.Classes.Mage,
+            _index = 61
+        },
+        {
+            Qpart = { [24753] = { 1 } },
+            Coord = { x = -5628.7, y = -1110.5 },
+            Range = 25,
+            Class = APR.Classes.Mage,
+            _index = 62
+        },
+        {
+            Done = { 24753 },
+            Coord = { x = -5569.3, y = -1151.5 },
+            Class = APR.Classes.Mage,
+            _index = 63
+        },
+        {
+            PickUp = { 26275 },
+            Coord = { x = -5394.9, y = -1126.8 },
+            Class = APR.Classes.Warlock,
+            _index = 64
+        },
+        {
+            Qpart = { [26275] = { 1 } },
+            Coord = { x = -5337.2, y = -1134.4 },
+            Range = 20.54,
+            Class = APR.Classes.Warlock,
+            _index = 65
+        },
+        {
+            Done = { 26275 },
+            Coord = { x = -5394.5, y = -1125.8 },
+            Class = APR.Classes.Warlock,
+            _index = 66
+        },
+        {
+            PickUp = { 31160 },
+            Coord = { x = -5440.4, y = -1148 },
+            Class = APR.Classes.Monk,
+            _index = 67
+        },
+        {
+            Qpart = { [31160] = { 1 } },
+            Coord = { x = -5368.9, y = -1046 },
+            Range = 19.96,
+            Class = APR.Classes.Monk,
+            _index = 68
+        },
+        {
+            Done = { 31160 },
+            Coord = { x = -5440.7, y = -1149 },
+            Class = APR.Classes.Monk,
+            _index = 69
+        },
+        {
+            PickUp = { 24767 },
+            Coord = { x = -5540.3, y = -1174.8 },
+            Class = APR.Classes.Druid,
+            _index = 70
+        },
+        {
+            Qpart = { [24767] = { 1 } },
+            Coord = { x = -5430.5, y = -1254.5 },
+            Range = 20.25,
+            Class = APR.Classes.Druid,
+            _index = 71
+        },
+        {
+            Done = { 24767 },
+            Coord = { x = -5539.9, y = -1175.1 },
+            Class = APR.Classes.Druid,
+            _index = 72
+        },
+
+        -- Proving Pit
+        {
+            PickUp = { 24642 },
+            Coord = { x = -5441.3, y = -1170.5 },
+            Class = APR.Classes.Warrior,
+            _index = 73
+        },
+        {
+            Qpart = { [24642] = { 1 } },
+            Coord = { x = -5429.8, y = -1143 },
+            Range = 0.61,
+            Gossip = 1,
+            RaidIcon = { { npcID = 39062, questID = 24642, objectiveIndex = 1 } },
+            Class = APR.Classes.Warrior,
+            _index = 74
+        },
+        {
+            Qpart = { [24642] = { 2 } },
+            Coord = { x = -5417.4, y = -1143.5 },
+            Range = 0.69,
+            RaidIcon = { { npcID = 38142, questID = 24642, objectiveIndex = 2 } },
+            Class = APR.Classes.Warrior,
+            _index = 75
+        },
+        {
+            Done = { 24642 },
+            Coord = { x = -5420.4, y = -1158 },
+            Class = APR.Classes.Warrior,
+            _index = 76
         },
         {
             PickUp = { 24780 },
             Coord = { x = -5509.9, y = -1127.8 },
-            _index = 9
+            Class = APR.Classes.Hunter,
+            _index = 77
         },
         {
             Qpart = { [24780] = { 1 } },
@@ -1399,265 +1625,28 @@ APR.RouteQuestStepList["463-EchoIslesTrollHunter"] = {
             Range = 0.61,
             Gossip = 1,
             RaidIcon = { { npcID = 39062, questID = 24780, objectiveIndex = 1 } },
-            _index = 10
+            Class = APR.Classes.Hunter,
+            _index = 78
         },
         {
             Qpart = { [24780] = { 2 } },
             Coord = { x = -5529.7, y = -1147.9 },
             Range = 0.61,
             RaidIcon = { { npcID = 38142, questID = 24780, objectiveIndex = 2 } },
-            _index = 11
+            Class = APR.Classes.Hunter,
+            _index = 79
         },
         {
             Done = { 24780 },
             Coord = { x = -5524.9, y = -1136.5 },
-            _index = 12
-        },
-        {
-            PickUp = { 24781 },
-            Coord = { x = -5524.9, y = -1136.5 },
-            _index = 13
-        },
-        {
-            Waypoint = 24781,
-            Coord = { x = -5569.3, y = -1289 },
-            Range = 5.92,
-            _index = 14
-        },
-        {
-            Done = { 24781 },
-            Coord = { x = -5602.9, y = -1317.6 },
-            _index = 15
-        },
-        {
-            PickUp = { 25064 },
-            Coord = { x = -5602.9, y = -1317.6 },
-            _index = 16
-        },
-        {
-            PickUp = { 25037 },
-            Coord = { x = -5583.7, y = -1281.5 },
-            _index = 17
-        },
-        {
-            Done = { 25064 },
-            Coord = { x = -5517.7, y = -1291.5 },
-            _index = 18
-        },
-        {
-            PickUp = { 24622 },
-            Coord = { x = -5517.7, y = -1291.5 },
-            _index = 19
-        },
-        {
-            Waypoint = 24622,
-            Coord = { x = -5397.7, y = -1331 },
-            Range = 13.41,
-            _index = 20
-        },
-        {
-            Done = { 24622 },
-            Coord = { x = -5314.5, y = -1550 },
-            _index = 21
-        },
-        {
-            PickUp = { 24623, 24624, 24625 },
-            Coord = { x = -5315, y = -1549.5 },
-            _index = 22
-        },
-        {
-            Qpart = { [24625] = { 1 } },
-            Fillers = { [24623] = { 1 }, [24624] = { 1 } },
-            Coord = { x = -5154.5, y = -1353.5 },
-            Range = 0.69,
-            Button = { ["24623-1"] = 52283 },
-            RaidIcon = { { npcID = 39072 } },
-            _index = 23
-        },
-        {
-            Qpart = { [24623] = { 1 }, [24624] = { 1 } },
-            Coord = { x = -5156.7, y = -1352.1 },
-            Range = 51.65,
-            Button = { ["24623-1"] = 52283 },
-            _index = 24
-        },
-        {
-            Done = { 24623, 24624, 24625 },
-            Coord = { x = -5316.8, y = -1548.3 },
-            _index = 25
-        },
-        {
-            PickUp = { 24626 },
-            Coord = { x = -5314.3, y = -1549.5 },
-            _index = 26
-        },
-        {
-            Qpart = { [24626] = { 1 } },
-            Fillers = { [25037] = { 1 } },
-            Coord = { x = -5314.3, y = -1549.5 },
-            Range = 77.86,
-            Button = { ["24626-1"] = 50053 },
-            RaidIcon = { { npcID = 38002 } },
-            _index = 27
-        },
-        {
-            Qpart = { [24626] = { 2 } },
-            Coord = { x = -5452.2, y = -1299 },
-            Range = 0.69,
-            _index = 28
-        },
-        {
-            Done = { 24626 },
-            Coord = { x = -5517.7, y = -1291.1 },
-            _index = 29
-        },
-        {
-            PickUp = { 25035 },
-            Coord = { x = -5556.4, y = -1329.6 },
-            _index = 30
-        },
-        {
-            Qpart = { [25037] = { 1 } },
-            Coord = { x = -5558.9, y = 1329.7 },
-            Range = 50.23,
-            _index = 31
-        },
-        {
-            Done = { 25037 },
-            Coord = { x = -5584.7, y = -1281.4 },
-            _index = 32
-        },
-        {
-            Waypoint = 25035,
-            ExtraLineText = "TALK_JORNUN",
-            Coord = { x = -5558.3, y = -1331.3 },
-            Range = 28.7,
-            RaidIcon = { { npcID = 38989 } },
-            _index = 33
-        },
-        {
-            Done = { 25035 },
-            Coord = { x = -5555.3, y = -803 },
-            _index = 34
-        },
-        {
-            PickUp = { 24812, 24813 },
-            Coord = { x = -5555.3, y = -803 },
-            _index = 35
-        },
-        {
-            Qpart = { [24812] = { 1 }, [24813] = { 1 } },
-            Coord = { x = -5599.4, y = -706.5 },
-            Range = 45.15,
-            Button = { ["24813-1"] = 52065 },
-            _index = 36
-        },
-        {
-            Done = { 24812, 24813 },
-            Coord = { x = -5555.7, y = -801.8 },
-            _index = 37
-        },
-        {
-            PickUp = { 24814 },
-            Coord = { x = -5555.7, y = -801.8 },
-            _index = 38
-        },
-        {
-            Waypoint = 24814,
-            Coord = { x = -5606.4, y = -814.7 },
-            Range = 14.91,
-            _index = 39
-        },
-        {
-            Qpart = { [24814] = { 1 } },
-            Coord = { x = -5614.9, y = -741.8 },
-            Range = 0.75,
-            Gossip = 1,
-            RaidIcon = { { npcID = 38225, questID = 24814, objectiveIndex = 1 } },
-            _index = 40
-        },
-        {
-            Qpart = { [24814] = { 2 } },
-            Coord = { x = -5582.4, y = -710.3 },
-            Range = 0.61,
-            RaidIcon = { { npcID = 38306, questID = 24814, objectiveIndex = 2 } },
-            _index = 41
-        },
-        {
-            UseHS = 24814,
-            Coord = { x = -5591, y = -722.5 },
-            _index = 42
-        },
-        {
-            Done = { 24814 },
-            Coord = { x = -5602.9, y = -1317.6 },
-            _index = 43
-        },
-        {
-            PickUp = { 25073 },
-            Coord = { x = -5602.9, y = -1317.6 },
-            _index = 44
-        },
-        {
-            Done = { 25073 },
-            Coord = { x = -4919.8, y = -825.5 },
-            _index = 45
-        },
-        {
-            RouteCompleted = true,
-            _index = 46
-        }
-    }
-}
-
-APR.RouteQuestStepList["463-EchoIslesTrollRogue"] = {
-    label = L["Troll Start"],
-    expansion = APR.EXPANSIONS.Vanilla,
-    category = APR.CATEGORIES.Leveling,
-    mapID = 463,
-    conditions = { Faction = "Horde", Race = APR.RACES.Troll, Class = APR.Classes.Rogue },
-    nextRoute = { "1-Durotar" },
-    steps = {
-        {
-            PickUp = { 24770 },
-            Coord = { x = -5264.4, y = -1168.5 },
-            _index = 1
-        },
-        {
-            Done = { 24770 },
-            Coord = { x = -5446.8, y = -1125.6 },
-            _index = 2
-        },
-        {
-            PickUp = { 24771 },
-            Coord = { x = -5446.8, y = -1125.6 },
-            _index = 3
-        },
-        {
-            Done = { 24771 },
-            Coord = { x = -5446, y = -1125.8 },
-            _index = 4
-        },
-        {
-            PickUp = { 24773 },
-            Coord = { x = -5446, y = -1125.8 },
-            _index = 5
-        },
-        {
-            Qpart = { [24773] = { 1 } },
-            Coord = { x = -5375.5, y = -1059.5 },
-            Range = 21.52,
-            _index = 6
-        },
-        {
-            Done = { 24773 },
-            Coord = { x = -5445.5, y = -1124.5 },
-            _index = 7
+            Class = APR.Classes.Hunter,
+            _index = 80
         },
         {
             PickUp = { 24774 },
             Coord = { x = -5446, y = -1125.3 },
-            _index = 8
+            Class = APR.Classes.Rogue,
+            _index = 81
         },
         {
             Qpart = { [24774] = { 1 } },
@@ -1665,347 +1654,28 @@ APR.RouteQuestStepList["463-EchoIslesTrollRogue"] = {
             Range = 0.69,
             Gossip = 1,
             RaidIcon = { { npcID = 39062, questID = 24774, objectiveIndex = 1 } },
-            _index = 9
+            Class = APR.Classes.Rogue,
+            _index = 82
         },
         {
             Qpart = { [24774] = { 2 } },
             Coord = { x = -5416.3, y = -1145 },
             Range = 0.69,
             RaidIcon = { { npcID = 38142, questID = 24774, objectiveIndex = 2 } },
-            _index = 10
+            Class = APR.Classes.Rogue,
+            _index = 83
         },
         {
             Done = { 24774 },
             Coord = { x = -5428.9, y = -1145.9 },
-            _index = 11
-        },
-        {
-            PickUp = { 24775 },
-            Coord = { x = -5428.9, y = -1145.9 },
-            _index = 12
-        },
-        {
-            Waypoint = 24775,
-            Coord = { x = -5568.5, y = -1287.8 },
-            Range = 8.7,
-            _index = 13
-        },
-        {
-            Done = { 24775 },
-            Coord = { x = -5602.9, y = -1317.4 },
-            _index = 14
-        },
-        {
-            PickUp = { 25064 },
-            Coord = { x = -5602.9, y = -1317.4 },
-            _index = 15
-        },
-        {
-            PickUp = { 25037 },
-            Coord = { x = -5583.7, y = -1281.5 },
-            _index = 16
-        },
-        {
-            Done = { 25064 },
-            Coord = { x = -5517.7, y = -1291.5 },
-            _index = 17
-        },
-        {
-            PickUp = { 24622 },
-            Coord = { x = -5517.7, y = -1291.5 },
-            _index = 18
-        },
-        {
-            Waypoint = 24622,
-            Coord = { x = -5397.7, y = -1331 },
-            Range = 13.41,
-            _index = 19
-        },
-        {
-            Done = { 24622 },
-            Coord = { x = -5314.5, y = -1550 },
-            _index = 20
-        },
-        {
-            PickUp = { 24623, 24624, 24625 },
-            Coord = { x = -5315, y = -1549.5 },
-            _index = 21
-        },
-        {
-            Qpart = { [24625] = { 1 } },
-            Fillers = { [24623] = { 1 }, [24624] = { 1 } },
-            Coord = { x = -5154.5, y = -1353.5 },
-            Range = 0.69,
-            Button = { ["24623-1"] = 52283 },
-            RaidIcon = { { npcID = 39072 } },
-            _index = 22
-        },
-        {
-            Qpart = { [24623] = { 1 }, [24624] = { 1 } },
-            Coord = { x = -5156.7, y = -1352.1 },
-            Range = 51.65,
-            Button = { ["24623-1"] = 52283 },
-            _index = 23
-        },
-        {
-            Done = { 24623, 24624, 24625 },
-            Coord = { x = -5316.8, y = -1548.3 },
-            _index = 24
-        },
-        {
-            PickUp = { 24626 },
-            Coord = { x = -5314.3, y = -1549.5 },
-            _index = 25
-        },
-        {
-            Qpart = { [24626] = { 1 } },
-            Fillers = { [25037] = { 1 } },
-            Coord = { x = -5314.3, y = -1549.5 },
-            Range = 77.86,
-            Button = { ["24626-1"] = 50053 },
-            RaidIcon = { { npcID = 38002 } },
-            _index = 26
-        },
-        {
-            Qpart = { [24626] = { 2 } },
-            Coord = { x = -5452.2, y = -1299 },
-            Range = 0.69,
-            _index = 27
-        },
-        {
-            Done = { 24626 },
-            Coord = { x = -5517.7, y = -1291.1 },
-            _index = 28
-        },
-        {
-            PickUp = { 25035 },
-            Coord = { x = -5556.4, y = -1329.6 },
-            _index = 29
-        },
-        {
-            Qpart = { [25037] = { 1 } },
-            Coord = { x = -5558.9, y = 1329.7 },
-            Range = 50.23,
-            _index = 30
-        },
-        {
-            Done = { 25037 },
-            Coord = { x = -5584.7, y = -1281.4 },
-            _index = 31
-        },
-        {
-            Waypoint = 25035,
-            ExtraLineText = "TALK_JORNUN",
-            Coord = { x = -5558.3, y = -1331.3 },
-            Range = 28.7,
-            RaidIcon = { { npcID = 38989 } },
-            _index = 32
-        },
-        {
-            Done = { 25035 },
-            Coord = { x = -5555.3, y = -803 },
-            _index = 33
-        },
-        {
-            PickUp = { 24812, 24813 },
-            Coord = { x = -5555.3, y = -803 },
-            _index = 34
-        },
-        {
-            Qpart = { [24812] = { 1 }, [24813] = { 1 } },
-            Coord = { x = -5599.4, y = -706.5 },
-            Range = 45.15,
-            Button = { ["24813-1"] = 52065 },
-            _index = 35
-        },
-        {
-            Done = { 24812, 24813 },
-            Coord = { x = -5555.7, y = -801.8 },
-            _index = 36
-        },
-        {
-            PickUp = { 24814 },
-            Coord = { x = -5555.7, y = -801.8 },
-            _index = 37
-        },
-        {
-            Waypoint = 24814,
-            Coord = { x = -5606.4, y = -814.7 },
-            Range = 14.91,
-            _index = 38
-        },
-        {
-            Qpart = { [24814] = { 1 } },
-            Coord = { x = -5614.9, y = -741.8 },
-            Range = 0.75,
-            Gossip = 1,
-            RaidIcon = { { npcID = 38225, questID = 24814, objectiveIndex = 1 } },
-            _index = 39
-        },
-        {
-            Qpart = { [24814] = { 2 } },
-            Coord = { x = -5582.4, y = -710.3 },
-            Range = 0.61,
-            RaidIcon = { { npcID = 38306, questID = 24814, objectiveIndex = 2 } },
-            _index = 40
-        },
-        {
-            UseHS = 24814,
-            Coord = { x = -5591, y = -722.5 },
-            _index = 41
-        },
-        {
-            Done = { 24814 },
-            Coord = { x = -5602.9, y = -1317.6 },
-            _index = 42
-        },
-        {
-            PickUp = { 25073 },
-            Coord = { x = -5602.9, y = -1317.6 },
-            _index = 43
-        },
-        {
-            Done = { 25073 },
-            Coord = { x = -4919.8, y = -825.5 },
-            _index = 44
-        },
-        {
-            RouteCompleted = true,
-            _index = 45
-        }
-    }
-}
-
-APR.RouteQuestStepList["463-EchoIslesTrollPriest"] = {
-    label = L["Troll Start"],
-    expansion = APR.EXPANSIONS.Vanilla,
-    category = APR.CATEGORIES.Leveling,
-    mapID = 463,
-    conditions = { Faction = "Horde", Race = APR.RACES.Troll, Class = APR.Classes.Priest },
-    nextRoute = { "1-Durotar" },
-    steps = {
-        {
-            PickUp = { 24770 },
-            Coord = { x = -5264.4, y = -1168.5 },
-            _index = 1
-        },
-        {
-            Done = { 24770 },
-            Coord = { x = -5446.8, y = -1125.6 },
-            _index = 2
-        },
-        {
-            PickUp = { 24771 },
-            Coord = { x = -5446.8, y = -1125.6 },
-            _index = 3
-        },
-        {
-            Done = { 24771 },
-            Coord = { x = -5446, y = -1125.8 },
-            _index = 4
-        },
-        {
-            PickUp = { 24773 },
-            Coord = { x = -5446, y = -1125.8 },
-            _index = 5
-        },
-        {
-            Qpart = { [24773] = { 1 } },
-            Coord = { x = -5375.5, y = -1059.5 },
-            Range = 21.52,
-            _index = 6
-        },
-        {
-            Done = { 24773 },
-            Coord = { x = -5445.5, y = -1124.5 },
-            _index = 7
-        },
-        {
-            PickUp = { 24774 },
-            Coord = { x = -5446, y = -1125.3 },
-            _index = 8
-        },
-        {
-            Qpart = { [24774] = { 1 } },
-            Coord = { x = -5430, y = -1142.5 },
-            Range = 0.69,
-            Gossip = 1,
-            RaidIcon = { { npcID = 39062, questID = 24774, objectiveIndex = 1 } },
-            _index = 9
-        },
-        {
-            Qpart = { [24774] = { 2 } },
-            Coord = { x = -5416.3, y = -1145 },
-            Range = 0.69,
-            RaidIcon = { { npcID = 38142, questID = 24774, objectiveIndex = 2 } },
-            _index = 10
-        },
-        {
-            Done = { 24774 },
-            Coord = { x = -5428.9, y = -1145.9 },
-            _index = 11
-        },
-        {
-            PickUp = { 24775 },
-            Coord = { x = -5428.9, y = -1145.9 },
-            _index = 12
-        },
-        {
-            Waypoint = 24775,
-            Coord = { x = -5568.5, y = -1287.8 },
-            Range = 8.7,
-            _index = 13
-        },
-        {
-            Done = { 24775 },
-            Coord = { x = -5602.9, y = -1317.4 },
-            _index = 14
-        },
-        {
-            PickUp = { 25064 },
-            Coord = { x = -5602.9, y = -1317.4 },
-            _index = 15
-        },
-        {
-            PickUp = { 24782 },
-            Coord = { x = -5264.8, y = -1168.1 },
-            _index = 16
-        },
-        {
-            Done = { 24782 },
-            Coord = { x = -5539.8, y = -1117.8 },
-            _index = 17
-        },
-        {
-            PickUp = { 24783 },
-            Coord = { x = -5539.8, y = -1117.8 },
-            _index = 18
-        },
-        {
-            Done = { 24783 },
-            Coord = { x = -5539.5, y = -1117.6 },
-            _index = 19
-        },
-        {
-            PickUp = { 24785 },
-            Coord = { x = -5539.5, y = -1117.6 },
-            _index = 20
-        },
-        {
-            Qpart = { [24785] = { 1 } },
-            Coord = { x = -5624.3, y = -1075 },
-            Range = 30.7,
-            _index = 21
-        },
-        {
-            Done = { 24785 },
-            Coord = { x = -5539.4, y = -1117.8 },
-            _index = 22
+            Class = APR.Classes.Rogue,
+            _index = 84
         },
         {
             PickUp = { 24786 },
             Coord = { x = -5539.4, y = -1117.8 },
-            _index = 23
+            Class = APR.Classes.Priest,
+            _index = 85
         },
         {
             Qpart = { [24786] = { 1 } },
@@ -2013,271 +1683,28 @@ APR.RouteQuestStepList["463-EchoIslesTrollPriest"] = {
             Range = 0.69,
             Gossip = 1,
             RaidIcon = { { npcID = 39062, questID = 24786, objectiveIndex = 1 } },
-            _index = 24
+            Class = APR.Classes.Priest,
+            _index = 86
         },
         {
             Qpart = { [24786] = { 2 } },
             Coord = { x = -5527.7, y = -1149 },
             Range = 0.61,
             RaidIcon = { { npcID = 38142, questID = 24786, objectiveIndex = 2 } },
-            _index = 25
+            Class = APR.Classes.Priest,
+            _index = 87
         },
         {
             Done = { 24786 },
             Coord = { x = -5527.8, y = -1137 },
-            _index = 26
-        },
-        {
-            PickUp = { 24787 },
-            Coord = { x = -5527.8, y = -1137 },
-            _index = 27
-        },
-        {
-            Waypoint = 24787,
-            Coord = { x = -5568.3, y = -1288.4 },
-            Range = 6.09,
-            _index = 28
-        },
-        {
-            Done = { 24787 },
-            Coord = { x = -5603.2, y = -1317.4 },
-            _index = 29
-        },
-        {
-            PickUp = { 25064 },
-            Coord = { x = -5603.2, y = -1317.4 },
-            _index = 30
-        },
-        {
-            PickUp = { 25037 },
-            Coord = { x = -5583.7, y = -1281.5 },
-            _index = 31
-        },
-        {
-            Done = { 25064 },
-            Coord = { x = -5517.7, y = -1291.5 },
-            _index = 32
-        },
-        {
-            PickUp = { 24622 },
-            Coord = { x = -5517.7, y = -1291.5 },
-            _index = 33
-        },
-        {
-            Waypoint = 24622,
-            Coord = { x = -5397.7, y = -1331 },
-            Range = 13.41,
-            _index = 34
-        },
-        {
-            Done = { 24622 },
-            Coord = { x = -5314.5, y = -1550 },
-            _index = 35
-        },
-        {
-            PickUp = { 24623, 24624, 24625 },
-            Coord = { x = -5315, y = -1549.5 },
-            _index = 36
-        },
-        {
-            Qpart = { [24625] = { 1 } },
-            Fillers = { [24623] = { 1 }, [24624] = { 1 } },
-            Coord = { x = -5154.5, y = -1353.5 },
-            Range = 0.69,
-            Button = { ["24623-1"] = 52283 },
-            RaidIcon = { { npcID = 39072 } },
-            _index = 37
-        },
-        {
-            Qpart = { [24623] = { 1 }, [24624] = { 1 } },
-            Coord = { x = -5156.7, y = -1352.1 },
-            Range = 51.65,
-            Button = { ["24623-1"] = 52283 },
-            _index = 38
-        },
-        {
-            Done = { 24623, 24624, 24625 },
-            Coord = { x = -5316.8, y = -1548.3 },
-            _index = 39
-        },
-        {
-            PickUp = { 24626 },
-            Coord = { x = -5314.3, y = -1549.5 },
-            _index = 40
-        },
-        {
-            Qpart = { [24626] = { 1 } },
-            Fillers = { [25037] = { 1 } },
-            Coord = { x = -5314.3, y = -1549.5 },
-            Range = 77.86,
-            Button = { ["24626-1"] = 50053 },
-            RaidIcon = { { npcID = 38002 } },
-            _index = 41
-        },
-        {
-            Qpart = { [24626] = { 2 } },
-            Coord = { x = -5452.2, y = -1299 },
-            Range = 0.69,
-            _index = 42
-        },
-        {
-            Done = { 24626 },
-            Coord = { x = -5517.7, y = -1291.1 },
-            _index = 43
-        },
-        {
-            PickUp = { 25035 },
-            Coord = { x = -5556.4, y = -1329.6 },
-            _index = 44
-        },
-        {
-            Qpart = { [25037] = { 1 } },
-            Coord = { x = -5558.9, y = 1329.7 },
-            Range = 50.23,
-            _index = 45
-        },
-        {
-            Done = { 25037 },
-            Coord = { x = -5584.7, y = -1281.4 },
-            _index = 46
-        },
-        {
-            Waypoint = 25035,
-            ExtraLineText = "TALK_JORNUN",
-            Coord = { x = -5558.3, y = -1331.3 },
-            Range = 28.7,
-            RaidIcon = { { npcID = 38989 } },
-            _index = 47
-        },
-        {
-            Done = { 25035 },
-            Coord = { x = -5555.3, y = -803 },
-            _index = 48
-        },
-        {
-            PickUp = { 24812, 24813 },
-            Coord = { x = -5555.3, y = -803 },
-            _index = 49
-        },
-        {
-            Qpart = { [24812] = { 1 }, [24813] = { 1 } },
-            Coord = { x = -5599.4, y = -706.5 },
-            Range = 45.15,
-            Button = { ["24813-1"] = 52065 },
-            _index = 50
-        },
-        {
-            Done = { 24812, 24813 },
-            Coord = { x = -5555.7, y = -801.8 },
-            _index = 51
-        },
-        {
-            PickUp = { 24814 },
-            Coord = { x = -5555.7, y = -801.8 },
-            _index = 52
-        },
-        {
-            Waypoint = 24814,
-            Coord = { x = -5606.4, y = -814.7 },
-            Range = 14.91,
-            _index = 53
-        },
-        {
-            Qpart = { [24814] = { 1 } },
-            Coord = { x = -5614.9, y = -741.8 },
-            Range = 0.75,
-            Gossip = 1,
-            RaidIcon = { { npcID = 38225, questID = 24814, objectiveIndex = 1 } },
-            _index = 54
-        },
-        {
-            Qpart = { [24814] = { 2 } },
-            Coord = { x = -5582.4, y = -710.3 },
-            Range = 0.61,
-            RaidIcon = { { npcID = 38306, questID = 24814, objectiveIndex = 2 } },
-            _index = 55
-        },
-        {
-            UseHS = 24814,
-            Coord = { x = -5591, y = -722.5 },
-            _index = 56
-        },
-        {
-            Done = { 24814 },
-            Coord = { x = -5602.9, y = -1317.6 },
-            _index = 57
-        },
-        {
-            PickUp = { 25073 },
-            Coord = { x = -5602.9, y = -1317.6 },
-            _index = 58
-        },
-        {
-            Done = { 25073 },
-            Coord = { x = -4919.8, y = -825.5 },
-            _index = 59
-        },
-        {
-            RouteCompleted = true,
-            _index = 60
-        }
-    }
-}
-
-APR.RouteQuestStepList["463-EchoIslesTrollShaman"] = {
-    label = L["Troll Start"],
-    expansion = APR.EXPANSIONS.Vanilla,
-    category = APR.CATEGORIES.Leveling,
-    mapID = 463,
-    conditions = { Faction = "Horde", Race = APR.RACES.Troll, Class = APR.Classes.Shaman },
-    nextRoute = { "1-Durotar" },
-    steps = {
-        {
-            PickUp = { 24758 },
-            Coord = { x = -5264.7, y = -1168.1 },
-            _index = 1
-        },
-        {
-            Done = { 24758 },
-            Coord = { x = -5396.3, y = -1159.4 },
-            _index = 2
-        },
-        {
-            PickUp = { 24759 },
-            Coord = { x = -5396.3, y = -1159.4 },
-            _index = 3
-        },
-        {
-            Qpart = { [24759] = { 1 } },
-            Coord = { x = -5405.9, y = -1162 },
-            Range = 11.14,
-            _index = 4
-        },
-        {
-            Done = { 24759 },
-            Coord = { x = -5395.8, y = -1160 },
-            _index = 5
-        },
-        {
-            PickUp = { 24761 },
-            Coord = { x = -5395.8, y = -1160 },
-            _index = 6
-        },
-        {
-            Qpart = { [24761] = { 1 } },
-            Coord = { x = -5333.4, y = -1144.5 },
-            Range = 19.97,
-            _index = 7
-        },
-        {
-            Done = { 24761 },
-            Coord = { x = -5396.4, y = -1160.6 },
-            _index = 8
+            Class = APR.Classes.Priest,
+            _index = 88
         },
         {
             PickUp = { 24762 },
             Coord = { x = -5396.4, y = -1160.6 },
-            _index = 9
+            Class = APR.Classes.Shaman,
+            _index = 89
         },
         {
             Qpart = { [24762] = { 1 } },
@@ -2285,271 +1712,28 @@ APR.RouteQuestStepList["463-EchoIslesTrollShaman"] = {
             Range = 0.69,
             Gossip = 1,
             RaidIcon = { { npcID = 39062, questID = 24762, objectiveIndex = 1 } },
-            _index = 10
+            Class = APR.Classes.Shaman,
+            _index = 90
         },
         {
             Qpart = { [24762] = { 2 } },
             Coord = { x = -5416.4, y = -1145 },
             Range = 0.69,
             RaidIcon = { { npcID = 38142, questID = 24762, objectiveIndex = 2 } },
-            _index = 11
+            Class = APR.Classes.Shaman,
+            _index = 91
         },
         {
             Done = { 24762 },
             Coord = { x = -5407.4, y = -1151.6 },
-            _index = 12
-        },
-        {
-            PickUp = { 24763 },
-            Coord = { x = -5407.4, y = -1151.6 },
-            _index = 13
-        },
-        {
-            Waypoint = 24763,
-            Coord = { x = -5569, y = -1288.4 },
-            Range = 7.77,
-            _index = 14
-        },
-        {
-            Done = { 24763 },
-            Coord = { x = -5603, y = -1317.1 },
-            _index = 15
-        },
-        {
-            PickUp = { 25064 },
-            Coord = { x = -5603, y = -1317.1 },
-            _index = 16
-        },
-        {
-            PickUp = { 25037 },
-            Coord = { x = -5583.7, y = -1281.5 },
-            _index = 17
-        },
-        {
-            Done = { 25064 },
-            Coord = { x = -5517.7, y = -1291.5 },
-            _index = 18
-        },
-        {
-            PickUp = { 24622 },
-            Coord = { x = -5517.7, y = -1291.5 },
-            _index = 19
-        },
-        {
-            Waypoint = 24622,
-            Coord = { x = -5397.7, y = -1331 },
-            Range = 13.41,
-            _index = 20
-        },
-        {
-            Done = { 24622 },
-            Coord = { x = -5314.5, y = -1550 },
-            _index = 21
-        },
-        {
-            PickUp = { 24623, 24624, 24625 },
-            Coord = { x = -5315, y = -1549.5 },
-            _index = 22
-        },
-        {
-            Qpart = { [24625] = { 1 } },
-            Fillers = { [24623] = { 1 }, [24624] = { 1 } },
-            Coord = { x = -5154.5, y = -1353.5 },
-            Range = 0.69,
-            Button = { ["24623-1"] = 52283 },
-            RaidIcon = { { npcID = 39072 } },
-            _index = 23
-        },
-        {
-            Qpart = { [24623] = { 1 }, [24624] = { 1 } },
-            Coord = { x = -5156.7, y = -1352.1 },
-            Range = 51.65,
-            Button = { ["24623-1"] = 52283 },
-            _index = 24
-        },
-        {
-            Done = { 24623, 24624, 24625 },
-            Coord = { x = -5316.8, y = -1548.3 },
-            _index = 25
-        },
-        {
-            PickUp = { 24626 },
-            Coord = { x = -5314.3, y = -1549.5 },
-            _index = 26
-        },
-        {
-            Qpart = { [24626] = { 1 } },
-            Fillers = { [25037] = { 1 } },
-            Coord = { x = -5314.3, y = -1549.5 },
-            Range = 77.86,
-            Button = { ["24626-1"] = 50053 },
-            RaidIcon = { { npcID = 38002 } },
-            _index = 27
-        },
-        {
-            Qpart = { [24626] = { 2 } },
-            Coord = { x = -5452.2, y = -1299 },
-            Range = 0.69,
-            _index = 28
-        },
-        {
-            Done = { 24626 },
-            Coord = { x = -5517.7, y = -1291.1 },
-            _index = 29
-        },
-        {
-            PickUp = { 25035 },
-            Coord = { x = -5556.4, y = -1329.6 },
-            _index = 30
-        },
-        {
-            Qpart = { [25037] = { 1 } },
-            Coord = { x = -5558.9, y = 1329.7 },
-            Range = 50.23,
-            _index = 31
-        },
-        {
-            Done = { 25037 },
-            Coord = { x = -5584.7, y = -1281.4 },
-            _index = 32
-        },
-        {
-            Waypoint = 25035,
-            ExtraLineText = "TALK_JORNUN",
-            Coord = { x = -5558.3, y = -1331.3 },
-            Range = 28.7,
-            RaidIcon = { { npcID = 38989 } },
-            _index = 33
-        },
-        {
-            Done = { 25035 },
-            Coord = { x = -5555.3, y = -803 },
-            _index = 34
-        },
-        {
-            PickUp = { 24812, 24813 },
-            Coord = { x = -5555.3, y = -803 },
-            _index = 35
-        },
-        {
-            Qpart = { [24812] = { 1 }, [24813] = { 1 } },
-            Coord = { x = -5599.4, y = -706.5 },
-            Range = 45.15,
-            Button = { ["24813-1"] = 52065 },
-            _index = 36
-        },
-        {
-            Done = { 24812, 24813 },
-            Coord = { x = -5555.7, y = -801.8 },
-            _index = 37
-        },
-        {
-            PickUp = { 24814 },
-            Coord = { x = -5555.7, y = -801.8 },
-            _index = 38
-        },
-        {
-            Waypoint = 24814,
-            Coord = { x = -5606.4, y = -814.7 },
-            Range = 14.91,
-            _index = 39
-        },
-        {
-            Qpart = { [24814] = { 1 } },
-            Coord = { x = -5614.9, y = -741.8 },
-            Range = 0.75,
-            Gossip = 1,
-            RaidIcon = { { npcID = 38225, questID = 24814, objectiveIndex = 1 } },
-            _index = 40
-        },
-        {
-            Qpart = { [24814] = { 2 } },
-            Coord = { x = -5582.4, y = -710.3 },
-            Range = 0.61,
-            RaidIcon = { { npcID = 38306, questID = 24814, objectiveIndex = 2 } },
-            _index = 41
-        },
-        {
-            UseHS = 24814,
-            Coord = { x = -5591, y = -722.5 },
-            _index = 42
-        },
-        {
-            Done = { 24814 },
-            Coord = { x = -5602.9, y = -1317.6 },
-            _index = 43
-        },
-        {
-            PickUp = { 25073 },
-            Coord = { x = -5602.9, y = -1317.6 },
-            _index = 44
-        },
-        {
-            Done = { 25073 },
-            Coord = { x = -4919.8, y = -825.5 },
-            _index = 45
-        },
-        {
-            RouteCompleted = true,
-            _index = 46
-        }
-    }
-}
-
-APR.RouteQuestStepList["463-EchoIslesTrollMage"] = {
-    label = L["Troll Start"],
-    expansion = APR.EXPANSIONS.Vanilla,
-    category = APR.CATEGORIES.Leveling,
-    mapID = 463,
-    conditions = { Faction = "Horde", Race = APR.RACES.Troll, Class = APR.Classes.Mage },
-    nextRoute = { "1-Durotar" },
-    steps = {
-        {
-            PickUp = { 24750 },
-            Coord = { x = -5264.5, y = -1168.5 },
-            _index = 1
-        },
-        {
-            Done = { 24750 },
-            Coord = { x = -5569.3, y = -1151.4 },
-            _index = 2
-        },
-        {
-            PickUp = { 24751 },
-            Coord = { x = -5569.3, y = -1151.4 },
-            _index = 3
-        },
-        {
-            Qpart = { [24751] = { 1 } },
-            Coord = { x = -5584, y = -1156.8 },
-            Range = 19.52,
-            _index = 4
-        },
-        {
-            Done = { 24751 },
-            Coord = { x = -5569.7, y = -1151.4 },
-            _index = 5
-        },
-        {
-            PickUp = { 24753 },
-            Coord = { x = -5569.7, y = -1151.4 },
-            _index = 6
-        },
-        {
-            Qpart = { [24753] = { 1 } },
-            Coord = { x = -5628.7, y = -1110.5 },
-            Range = 25,
-            _index = 7
-        },
-        {
-            Done = { 24753 },
-            Coord = { x = -5569.3, y = -1151.5 },
-            _index = 8
+            Class = APR.Classes.Shaman,
+            _index = 92
         },
         {
             PickUp = { 24754 },
             Coord = { x = -5569.3, y = -1151.5 },
-            _index = 9
+            Class = APR.Classes.Mage,
+            _index = 93
         },
         {
             Qpart = { [24754] = { 1 } },
@@ -2557,543 +1741,57 @@ APR.RouteQuestStepList["463-EchoIslesTrollMage"] = {
             Range = 0.69,
             GossipOptionIDs = { 37137 },
             RaidIcon = { { npcID = 39062, questID = 24754, objectiveIndex = 1 } },
-            _index = 10
+            Class = APR.Classes.Mage,
+            _index = 94
         },
         {
             Qpart = { [24754] = { 2 } },
             Coord = { x = -5527.7, y = -1149.5 },
             Range = 0.69,
             RaidIcon = { { npcID = 38142, questID = 24754, objectiveIndex = 2 } },
-            _index = 11
+            Class = APR.Classes.Mage,
+            _index = 95
         },
         {
             Done = { 24754 },
             Coord = { x = -5542.4, y = -1145.6 },
-            _index = 12
+            Class = APR.Classes.Mage,
+            _index = 96
         },
         {
-            PickUp = { 24755 },
-            Coord = { x = -5542.4, y = -1145.6 },
-            _index = 13
+            PickUp = { 26276 },
+            Coord = { x = -5394.5, y = -1125.8 },
+            Class = APR.Classes.Warlock,
+            _index = 97
         },
         {
-            Waypoint = 24755,
-            Coord = { x = -5569.8, y = -1288.5 },
-            Range = 5.29,
-            _index = 14
-        },
-        {
-            Done = { 24755 },
-            Coord = { x = -5602.9, y = -1317.5 },
-            _index = 15
-        },
-        {
-            PickUp = { 25064 },
-            Coord = { x = -5602.9, y = -1317.5 },
-            _index = 16
-        },
-        {
-            PickUp = { 25037 },
-            Coord = { x = -5583.7, y = -1281.5 },
-            _index = 17
-        },
-        {
-            Done = { 25064 },
-            Coord = { x = -5517.7, y = -1291.5 },
-            _index = 18
-        },
-        {
-            PickUp = { 24622 },
-            Coord = { x = -5517.7, y = -1291.5 },
-            _index = 19
-        },
-        {
-            Waypoint = 24622,
-            Coord = { x = -5397.7, y = -1331 },
-            Range = 13.41,
-            _index = 20
-        },
-        {
-            Done = { 24622 },
-            Coord = { x = -5314.5, y = -1550 },
-            _index = 21
-        },
-        {
-            PickUp = { 24623, 24624, 24625 },
-            Coord = { x = -5315, y = -1549.5 },
-            _index = 22
-        },
-        {
-            Qpart = { [24625] = { 1 } },
-            Fillers = { [24623] = { 1 }, [24624] = { 1 } },
-            Coord = { x = -5154.5, y = -1353.5 },
+            Qpart = { [26276] = { 1 } },
+            Coord = { x = -5429, y = -1142.8 },
             Range = 0.69,
-            Button = { ["24623-1"] = 52283 },
-            RaidIcon = { { npcID = 39072 } },
-            _index = 23
-        },
-        {
-            Qpart = { [24623] = { 1 }, [24624] = { 1 } },
-            Coord = { x = -5156.7, y = -1352.1 },
-            Range = 51.65,
-            Button = { ["24623-1"] = 52283 },
-            _index = 24
-        },
-        {
-            Done = { 24623, 24624, 24625 },
-            Coord = { x = -5316.8, y = -1548.3 },
-            _index = 25
-        },
-        {
-            PickUp = { 24626 },
-            Coord = { x = -5314.3, y = -1549.5 },
-            _index = 26
-        },
-        {
-            Qpart = { [24626] = { 1 } },
-            Fillers = { [25037] = { 1 } },
-            Coord = { x = -5314.3, y = -1549.5 },
-            Range = 77.86,
-            Button = { ["24626-1"] = 50053 },
-            RaidIcon = { { npcID = 38002 } },
-            _index = 27
-        },
-        {
-            Qpart = { [24626] = { 2 } },
-            Coord = { x = -5452.2, y = -1299 },
-            Range = 0.69,
-            _index = 28
-        },
-        {
-            Done = { 24626 },
-            Coord = { x = -5517.7, y = -1291.1 },
-            _index = 29
-        },
-        {
-            PickUp = { 25035 },
-            Coord = { x = -5556.4, y = -1329.6 },
-            _index = 30
-        },
-        {
-            Qpart = { [25037] = { 1 } },
-            Coord = { x = -5558.9, y = 1329.7 },
-            Range = 50.23,
-            _index = 31
-        },
-        {
-            Done = { 25037 },
-            Coord = { x = -5584.7, y = -1281.4 },
-            _index = 32
-        },
-        {
-            Waypoint = 25035,
-            ExtraLineText = "TALK_JORNUN",
-            Coord = { x = -5558.3, y = -1331.3 },
-            Range = 28.7,
-            RaidIcon = { { npcID = 38989 } },
-            _index = 33
-        },
-        {
-            Done = { 25035 },
-            Coord = { x = -5555.3, y = -803 },
-            _index = 34
-        },
-        {
-            PickUp = { 24812, 24813 },
-            Coord = { x = -5555.3, y = -803 },
-            _index = 35
-        },
-        {
-            Qpart = { [24812] = { 1 }, [24813] = { 1 } },
-            Coord = { x = -5599.4, y = -706.5 },
-            Range = 45.15,
-            Button = { ["24813-1"] = 52065 },
-            _index = 36
-        },
-        {
-            Done = { 24812, 24813 },
-            Coord = { x = -5555.7, y = -801.8 },
-            _index = 37
-        },
-        {
-            PickUp = { 24814 },
-            Coord = { x = -5555.7, y = -801.8 },
-            _index = 38
-        },
-        {
-            Waypoint = 24814,
-            Coord = { x = -5606.4, y = -814.7 },
-            Range = 14.91,
-            _index = 39
-        },
-        {
-            Qpart = { [24814] = { 1 } },
-            Coord = { x = -5614.9, y = -741.8 },
-            Range = 0.75,
             Gossip = 1,
-            RaidIcon = { { npcID = 38225, questID = 24814, objectiveIndex = 1 } },
-            _index = 40
+            RaidIcon = { { npcID = 39062, questID = 26276, objectiveIndex = 1 } },
+            Class = APR.Classes.Warlock,
+            _index = 98
         },
         {
-            Qpart = { [24814] = { 2 } },
-            Coord = { x = -5582.4, y = -710.3 },
+            Qpart = { [26276] = { 2 } },
+            Coord = { x = -5415.7, y = -1144.3 },
             Range = 0.61,
-            RaidIcon = { { npcID = 38306, questID = 24814, objectiveIndex = 2 } },
-            _index = 41
+            RaidIcon = { { npcID = 38142, questID = 26276, objectiveIndex = 2 } },
+            Class = APR.Classes.Warlock,
+            _index = 99
         },
         {
-            UseHS = 24814,
-            Coord = { x = -5591, y = -722.5 },
-            _index = 42
-        },
-        {
-            Done = { 24814 },
-            Coord = { x = -5602.9, y = -1317.6 },
-            _index = 43
-        },
-        {
-            PickUp = { 25073 },
-            Coord = { x = -5602.9, y = -1317.6 },
-            _index = 44
-        },
-        {
-            Done = { 25073 },
-            Coord = { x = -4919.8, y = -825.5 },
-            _index = 45
-        },
-        {
-            RouteCompleted = true,
-            _index = 46
-        }
-    }
-}
-
-APR.RouteQuestStepList["463-EchoIslesTrollWarlock"] = {
-    label = L["Troll Start"],
-    expansion = APR.EXPANSIONS.Vanilla,
-    category = APR.CATEGORIES.Leveling,
-    mapID = 463,
-    conditions = { Faction = "Horde", Race = APR.RACES.Troll, Class = APR.Classes.Warlock },
-    nextRoute = { "1-Durotar" },
-    steps = {
-        {
-            PickUp = { 24750 },
-            Coord = { x = -5264.5, y = -1168.5 },
-            _index = 1
-        },
-        {
-            Done = { 24750 },
-            Coord = { x = -5569.3, y = -1151.4 },
-            _index = 2
-        },
-        {
-            PickUp = { 24751 },
-            Coord = { x = -5569.3, y = -1151.4 },
-            _index = 3
-        },
-        {
-            Qpart = { [24751] = { 1 } },
-            Coord = { x = -5584, y = -1156.8 },
-            Range = 19.52,
-            _index = 4
-        },
-        {
-            Done = { 24751 },
-            Coord = { x = -5569.7, y = -1151.4 },
-            _index = 5
-        },
-        {
-            PickUp = { 24753 },
-            Coord = { x = -5569.7, y = -1151.4 },
-            _index = 6
-        },
-        {
-            Qpart = { [24753] = { 1 } },
-            Coord = { x = -5628.7, y = -1110.5 },
-            Range = 25,
-            _index = 7
-        },
-        {
-            Done = { 24753 },
-            Coord = { x = -5569.3, y = -1151.5 },
-            _index = 8
-        },
-        {
-            PickUp = { 24754 },
-            Coord = { x = -5569.3, y = -1151.5 },
-            _index = 9
-        },
-        {
-            Qpart = { [24754] = { 1 } },
-            Coord = { x = -5529.9, y = -1157.9 },
-            Range = 0.69,
-            GossipOptionIDs = { 37137 },
-            RaidIcon = { { npcID = 39062, questID = 24754, objectiveIndex = 1 } },
-            _index = 10
-        },
-        {
-            Qpart = { [24754] = { 2 } },
-            Coord = { x = -5527.7, y = -1149.5 },
-            Range = 0.69,
-            RaidIcon = { { npcID = 38142, questID = 24754, objectiveIndex = 2 } },
-            _index = 11
-        },
-        {
-            Done = { 24754 },
-            Coord = { x = -5542.4, y = -1145.6 },
-            _index = 12
-        },
-        {
-            PickUp = { 24755 },
-            Coord = { x = -5542.4, y = -1145.6 },
-            _index = 13
-        },
-        {
-            Waypoint = 24755,
-            Coord = { x = -5569.8, y = -1288.5 },
-            Range = 5.29,
-            _index = 14
-        },
-        {
-            Done = { 24755 },
-            Coord = { x = -5602.9, y = -1317.5 },
-            _index = 15
-        },
-        {
-            PickUp = { 25064 },
-            Coord = { x = -5602.9, y = -1317.5 },
-            _index = 16
-        },
-        {
-            PickUp = { 25037 },
-            Coord = { x = -5583.7, y = -1281.5 },
-            _index = 17
-        },
-        {
-            Done = { 25064 },
-            Coord = { x = -5517.7, y = -1291.5 },
-            _index = 18
-        },
-        {
-            PickUp = { 24622 },
-            Coord = { x = -5517.7, y = -1291.5 },
-            _index = 19
-        },
-        {
-            Waypoint = 24622,
-            Coord = { x = -5397.7, y = -1331 },
-            Range = 13.41,
-            _index = 20
-        },
-        {
-            Done = { 24622 },
-            Coord = { x = -5314.5, y = -1550 },
-            _index = 21
-        },
-        {
-            PickUp = { 24623, 24624, 24625 },
-            Coord = { x = -5315, y = -1549.5 },
-            _index = 22
-        },
-        {
-            Qpart = { [24625] = { 1 } },
-            Fillers = { [24623] = { 1 }, [24624] = { 1 } },
-            Coord = { x = -5154.5, y = -1353.5 },
-            Range = 0.69,
-            Button = { ["24623-1"] = 52283 },
-            RaidIcon = { { npcID = 39072 } },
-            _index = 23
-        },
-        {
-            Qpart = { [24623] = { 1 }, [24624] = { 1 } },
-            Coord = { x = -5156.7, y = -1352.1 },
-            Range = 51.65,
-            Button = { ["24623-1"] = 52283 },
-            _index = 24
-        },
-        {
-            Done = { 24623, 24624, 24625 },
-            Coord = { x = -5316.8, y = -1548.3 },
-            _index = 25
-        },
-        {
-            PickUp = { 24626 },
-            Coord = { x = -5314.3, y = -1549.5 },
-            _index = 26
-        },
-        {
-            Qpart = { [24626] = { 1 } },
-            Fillers = { [25037] = { 1 } },
-            Coord = { x = -5314.3, y = -1549.5 },
-            Range = 77.86,
-            Button = { ["24626-1"] = 50053 },
-            RaidIcon = { { npcID = 38002 } },
-            _index = 27
-        },
-        {
-            Qpart = { [24626] = { 2 } },
-            Coord = { x = -5452.2, y = -1299 },
-            Range = 0.69,
-            _index = 28
-        },
-        {
-            Done = { 24626 },
-            Coord = { x = -5517.7, y = -1291.1 },
-            _index = 29
-        },
-        {
-            PickUp = { 25035 },
-            Coord = { x = -5556.4, y = -1329.6 },
-            _index = 30
-        },
-        {
-            Qpart = { [25037] = { 1 } },
-            Coord = { x = -5558.9, y = 1329.7 },
-            Range = 50.23,
-            _index = 31
-        },
-        {
-            Done = { 25037 },
-            Coord = { x = -5584.7, y = -1281.4 },
-            _index = 32
-        },
-        {
-            Waypoint = 25035,
-            ExtraLineText = "TALK_JORNUN",
-            Coord = { x = -5558.3, y = -1331.3 },
-            Range = 28.7,
-            RaidIcon = { { npcID = 38989 } },
-            _index = 33
-        },
-        {
-            Done = { 25035 },
-            Coord = { x = -5555.3, y = -803 },
-            _index = 34
-        },
-        {
-            PickUp = { 24812, 24813 },
-            Coord = { x = -5555.3, y = -803 },
-            _index = 35
-        },
-        {
-            Qpart = { [24812] = { 1 }, [24813] = { 1 } },
-            Coord = { x = -5599.4, y = -706.5 },
-            Range = 45.15,
-            Button = { ["24813-1"] = 52065 },
-            _index = 36
-        },
-        {
-            Done = { 24812, 24813 },
-            Coord = { x = -5555.7, y = -801.8 },
-            _index = 37
-        },
-        {
-            PickUp = { 24814 },
-            Coord = { x = -5555.7, y = -801.8 },
-            _index = 38
-        },
-        {
-            Waypoint = 24814,
-            Coord = { x = -5606.4, y = -814.7 },
-            Range = 14.91,
-            _index = 39
-        },
-        {
-            Qpart = { [24814] = { 1 } },
-            Coord = { x = -5614.9, y = -741.8 },
-            Range = 0.75,
-            Gossip = 1,
-            RaidIcon = { { npcID = 38225, questID = 24814, objectiveIndex = 1 } },
-            _index = 40
-        },
-        {
-            Qpart = { [24814] = { 2 } },
-            Coord = { x = -5582.4, y = -710.3 },
-            Range = 0.61,
-            RaidIcon = { { npcID = 38306, questID = 24814, objectiveIndex = 2 } },
-            _index = 41
-        },
-        {
-            UseHS = 24814,
-            Coord = { x = -5591, y = -722.5 },
-            _index = 42
-        },
-        {
-            Done = { 24814 },
-            Coord = { x = -5602.9, y = -1317.6 },
-            _index = 43
-        },
-        {
-            PickUp = { 25073 },
-            Coord = { x = -5602.9, y = -1317.6 },
-            _index = 44
-        },
-        {
-            Done = { 25073 },
-            Coord = { x = -4919.8, y = -825.5 },
-            _index = 45
-        },
-        {
-            RouteCompleted = true,
-            _index = 46
-        }
-    }
-}
-
-APR.RouteQuestStepList["463-EchoIslesTrollMonk"] = {
-    label = L["Troll Start"],
-    expansion = APR.EXPANSIONS.Vanilla,
-    category = APR.CATEGORIES.Leveling,
-    mapID = 463,
-    conditions = { Faction = "Horde", Race = APR.RACES.Troll, Class = APR.Classes.Monk },
-    nextRoute = { "1-Durotar" },
-    steps = {
-        {
-            PickUp = { 31159 },
-            Coord = { x = -5264.8, y = -1167.9 },
-            _index = 1
-        },
-        {
-            Done = { 31159 },
-            Coord = { x = -5440.9, y = -1148.8 },
-            _index = 2
-        },
-        {
-            PickUp = { 31158 },
-            Coord = { x = -5440.3, y = -1148.6 },
-            _index = 3
-        },
-        {
-            Qpart = { [31158] = { 1 } },
-            Coord = { x = -5440.4, y = -1127.8 },
-            Range = 13.56,
-            _index = 4
-        },
-        {
-            Done = { 31158 },
-            Coord = { x = -5440.4, y = -1148 },
-            _index = 5
-        },
-        {
-            PickUp = { 31160 },
-            Coord = { x = -5440.4, y = -1148 },
-            _index = 6
-        },
-        {
-            Qpart = { [31160] = { 1 } },
-            Coord = { x = -5368.9, y = -1046 },
-            Range = 19.96,
-            _index = 7
-        },
-        {
-            Done = { 31160 },
-            Coord = { x = -5440.7, y = -1149 },
-            _index = 8
+            Done = { 26276 },
+            Coord = { x = -5407.9, y = -1149.1 },
+            Class = APR.Classes.Warlock,
+            _index = 100
         },
         {
             PickUp = { 31161 },
             Coord = { x = -5440.7, y = -1149 },
-            _index = 9
+            Class = APR.Classes.Monk,
+            _index = 101
         },
         {
             Qpart = { [31161] = { 1 } },
@@ -3101,271 +1799,28 @@ APR.RouteQuestStepList["463-EchoIslesTrollMonk"] = {
             Range = 0.69,
             Gossip = 1,
             RaidIcon = { { npcID = 39062, questID = 31161, objectiveIndex = 1 } },
-            _index = 10
+            Class = APR.Classes.Monk,
+            _index = 102
         },
         {
             Qpart = { [31161] = { 2 } },
             Coord = { x = -5415.4, y = -1144 },
             Range = 0.69,
             RaidIcon = { { npcID = 38142, questID = 31161, objectiveIndex = 2 } },
-            _index = 11
+            Class = APR.Classes.Monk,
+            _index = 103
         },
         {
             Done = { 31161 },
             Coord = { x = -5429, y = -1151 },
-            _index = 12
-        },
-        {
-            PickUp = { 31163 },
-            Coord = { x = -5429, y = -1151 },
-            _index = 13
-        },
-        {
-            Waypoint = 31163,
-            Coord = { x = -5569.2, y = -1288.3 },
-            Range = 6.36,
-            _index = 14
-        },
-        {
-            Done = { 31163 },
-            Coord = { x = -5602.9, y = -1317.4 },
-            _index = 15
-        },
-        {
-            PickUp = { 25064 },
-            Coord = { x = -5602.9, y = -1317.4 },
-            _index = 16
-        },
-        {
-            PickUp = { 25037 },
-            Coord = { x = -5583.7, y = -1281.5 },
-            _index = 17
-        },
-        {
-            Done = { 25064 },
-            Coord = { x = -5517.7, y = -1291.5 },
-            _index = 18
-        },
-        {
-            PickUp = { 24622 },
-            Coord = { x = -5517.7, y = -1291.5 },
-            _index = 19
-        },
-        {
-            Waypoint = 24622,
-            Coord = { x = -5397.7, y = -1331 },
-            Range = 13.41,
-            _index = 20
-        },
-        {
-            Done = { 24622 },
-            Coord = { x = -5314.5, y = -1550 },
-            _index = 21
-        },
-        {
-            PickUp = { 24623, 24624, 24625 },
-            Coord = { x = -5315, y = -1549.5 },
-            _index = 22
-        },
-        {
-            Qpart = { [24625] = { 1 } },
-            Fillers = { [24623] = { 1 }, [24624] = { 1 } },
-            Coord = { x = -5154.5, y = -1353.5 },
-            Range = 0.69,
-            Button = { ["24623-1"] = 52283 },
-            RaidIcon = { { npcID = 39072 } },
-            _index = 23
-        },
-        {
-            Qpart = { [24623] = { 1 }, [24624] = { 1 } },
-            Coord = { x = -5156.7, y = -1352.1 },
-            Range = 51.65,
-            Button = { ["24623-1"] = 52283 },
-            _index = 24
-        },
-        {
-            Done = { 24623, 24624, 24625 },
-            Coord = { x = -5316.8, y = -1548.3 },
-            _index = 25
-        },
-        {
-            PickUp = { 24626 },
-            Coord = { x = -5314.3, y = -1549.5 },
-            _index = 26
-        },
-        {
-            Qpart = { [24626] = { 1 } },
-            Fillers = { [25037] = { 1 } },
-            Coord = { x = -5314.3, y = -1549.5 },
-            Range = 77.86,
-            Button = { ["24626-1"] = 50053 },
-            RaidIcon = { { npcID = 38002 } },
-            _index = 27
-        },
-        {
-            Qpart = { [24626] = { 2 } },
-            Coord = { x = -5452.2, y = -1299 },
-            Range = 0.69,
-            _index = 28
-        },
-        {
-            Done = { 24626 },
-            Coord = { x = -5517.7, y = -1291.1 },
-            _index = 29
-        },
-        {
-            PickUp = { 25035 },
-            Coord = { x = -5556.4, y = -1329.6 },
-            _index = 30
-        },
-        {
-            Qpart = { [25037] = { 1 } },
-            Coord = { x = -5558.9, y = 1329.7 },
-            Range = 50.23,
-            _index = 31
-        },
-        {
-            Done = { 25037 },
-            Coord = { x = -5584.7, y = -1281.4 },
-            _index = 32
-        },
-        {
-            Waypoint = 25035,
-            ExtraLineText = "TALK_JORNUN",
-            Coord = { x = -5558.3, y = -1331.3 },
-            Range = 28.7,
-            RaidIcon = { { npcID = 38989 } },
-            _index = 33
-        },
-        {
-            Done = { 25035 },
-            Coord = { x = -5555.3, y = -803 },
-            _index = 34
-        },
-        {
-            PickUp = { 24812, 24813 },
-            Coord = { x = -5555.3, y = -803 },
-            _index = 35
-        },
-        {
-            Qpart = { [24812] = { 1 }, [24813] = { 1 } },
-            Coord = { x = -5599.4, y = -706.5 },
-            Range = 45.15,
-            Button = { ["24813-1"] = 52065 },
-            _index = 36
-        },
-        {
-            Done = { 24812, 24813 },
-            Coord = { x = -5555.7, y = -801.8 },
-            _index = 37
-        },
-        {
-            PickUp = { 24814 },
-            Coord = { x = -5555.7, y = -801.8 },
-            _index = 38
-        },
-        {
-            Waypoint = 24814,
-            Coord = { x = -5606.4, y = -814.7 },
-            Range = 14.91,
-            _index = 39
-        },
-        {
-            Qpart = { [24814] = { 1 } },
-            Coord = { x = -5614.9, y = -741.8 },
-            Range = 0.75,
-            Gossip = 1,
-            RaidIcon = { { npcID = 38225, questID = 24814, objectiveIndex = 1 } },
-            _index = 40
-        },
-        {
-            Qpart = { [24814] = { 2 } },
-            Coord = { x = -5582.4, y = -710.3 },
-            Range = 0.61,
-            RaidIcon = { { npcID = 38306, questID = 24814, objectiveIndex = 2 } },
-            _index = 41
-        },
-        {
-            UseHS = 24814,
-            Coord = { x = -5591, y = -722.5 },
-            _index = 42
-        },
-        {
-            Done = { 24814 },
-            Coord = { x = -5602.9, y = -1317.6 },
-            _index = 43
-        },
-        {
-            PickUp = { 25073 },
-            Coord = { x = -5602.9, y = -1317.6 },
-            _index = 44
-        },
-        {
-            Done = { 25073 },
-            Coord = { x = -4919.8, y = -825.5 },
-            _index = 45
-        },
-        {
-            RouteCompleted = true,
-            _index = 46
-        }
-    }
-}
-
-APR.RouteQuestStepList["463-EchoIslesTrollDruid"] = {
-    label = L["Troll Start"],
-    expansion = APR.EXPANSIONS.Vanilla,
-    category = APR.CATEGORIES.Leveling,
-    mapID = 463,
-    conditions = { Faction = "Horde", Race = APR.RACES.Troll, Class = APR.Classes.Druid },
-    nextRoute = { "1-Durotar" },
-    steps = {
-        {
-            PickUp = { 24764 },
-            Coord = { x = -5264.5, y = -1168.6 },
-            _index = 1
-        },
-        {
-            Done = { 24764 },
-            Coord = { x = -5539.9, y = -1175 },
-            _index = 2
-        },
-        {
-            PickUp = { 24765 },
-            Coord = { x = -5539.9, y = -1175 },
-            _index = 3
-        },
-        {
-            Qpart = { [24765] = { 1 } },
-            Coord = { x = -5548.9, y = -1166.8 },
-            Range = 10.97,
-            _index = 4
-        },
-        {
-            Done = { 24765 },
-            Coord = { x = -5540.3, y = -1174.8 },
-            _index = 5
-        },
-        {
-            PickUp = { 24767 },
-            Coord = { x = -5540.3, y = -1174.8 },
-            _index = 6
-        },
-        {
-            Qpart = { [24767] = { 1 } },
-            Coord = { x = -5430.5, y = -1254.5 },
-            Range = 20.25,
-            _index = 7
-        },
-        {
-            Done = { 24767 },
-            Coord = { x = -5539.9, y = -1175.1 },
-            _index = 8
+            Class = APR.Classes.Monk,
+            _index = 104
         },
         {
             PickUp = { 24768 },
             Coord = { x = -5539.9, y = -1175.1 },
-            _index = 9
+            Class = APR.Classes.Druid,
+            _index = 105
         },
         {
             Qpart = { [24768] = { 1 } },
@@ -3373,71 +1828,240 @@ APR.RouteQuestStepList["463-EchoIslesTrollDruid"] = {
             Range = 0.75,
             Gossip = 1,
             RaidIcon = { { npcID = 39062, questID = 24768, objectiveIndex = 1 } },
-            _index = 10
+            Class = APR.Classes.Druid,
+            _index = 106
         },
         {
             Qpart = { [24768] = { 2 } },
             Coord = { x = -5527.2, y = -1149.8 },
             Range = 0.61,
             RaidIcon = { { npcID = 38142, questID = 24768, objectiveIndex = 2 } },
-            _index = 11
+            Class = APR.Classes.Druid,
+            _index = 107
         },
         {
             Done = { 24768 },
             Coord = { x = -5532.7, y = -1157.9 },
-            _index = 12
+            Class = APR.Classes.Druid,
+            _index = 108
+        },
+
+        -- More Than Expected
+        {
+            PickUp = { 24643 },
+            Coord = { x = -5420.4, y = -1158 },
+            Class = APR.Classes.Warrior,
+            _index = 109
+        },
+        {
+            Waypoint = 24643,
+            Coord = { x = -5543, y = -1242.6 },
+            Range = 18.75,
+            Class = APR.Classes.Warrior,
+            _index = 110
+        },
+        {
+            Waypoint = 24643,
+            Coord = { x = -5569.3, y = -1288 },
+            Range = 7.75,
+            Class = APR.Classes.Warrior,
+            _index = 111
+        },
+        {
+            Done = { 24643 },
+            Coord = { x = -5603, y = -1317.5 },
+            Class = APR.Classes.Warrior,
+            _index = 112
+        },
+        {
+            PickUp = { 24781 },
+            Coord = { x = -5524.9, y = -1136.5 },
+            Class = APR.Classes.Hunter,
+            _index = 113
+        },
+        {
+            Waypoint = 24781,
+            Coord = { x = -5569.3, y = -1289 },
+            Range = 5.92,
+            Class = APR.Classes.Hunter,
+            _index = 114
+        },
+        {
+            Done = { 24781 },
+            Coord = { x = -5602.9, y = -1317.6 },
+            Class = APR.Classes.Hunter,
+            _index = 115
+        },
+        {
+            PickUp = { 24775 },
+            Coord = { x = -5428.9, y = -1145.9 },
+            Class = APR.Classes.Rogue,
+            _index = 116
+        },
+        {
+            Waypoint = 24775,
+            Coord = { x = -5568.5, y = -1287.8 },
+            Range = 8.7,
+            Class = APR.Classes.Rogue,
+            _index = 117
+        },
+        {
+            Done = { 24775 },
+            Coord = { x = -5602.9, y = -1317.4 },
+            Class = APR.Classes.Rogue,
+            _index = 118
+        },
+        {
+            PickUp = { 24787 },
+            Coord = { x = -5527.8, y = -1137 },
+            Class = APR.Classes.Priest,
+            _index = 119
+        },
+        {
+            Waypoint = 24787,
+            Coord = { x = -5568.3, y = -1288.4 },
+            Range = 6.09,
+            Class = APR.Classes.Priest,
+            _index = 120
+        },
+        {
+            Done = { 24787 },
+            Coord = { x = -5603.2, y = -1317.4 },
+            Class = APR.Classes.Priest,
+            _index = 121
+        },
+        {
+            PickUp = { 24763 },
+            Coord = { x = -5407.4, y = -1151.6 },
+            Class = APR.Classes.Shaman,
+            _index = 122
+        },
+        {
+            Waypoint = 24763,
+            Coord = { x = -5569, y = -1288.4 },
+            Range = 7.77,
+            Class = APR.Classes.Shaman,
+            _index = 123
+        },
+        {
+            Done = { 24763 },
+            Coord = { x = -5603, y = -1317.1 },
+            Class = APR.Classes.Shaman,
+            _index = 124
+        },
+        {
+            PickUp = { 24755 },
+            Coord = { x = -5542.4, y = -1145.6 },
+            Class = APR.Classes.Mage,
+            _index = 125
+        },
+        {
+            Waypoint = 24755,
+            Coord = { x = -5569.8, y = -1288.5 },
+            Range = 5.29,
+            Class = APR.Classes.Mage,
+            _index = 126
+        },
+        {
+            Done = { 24755 },
+            Coord = { x = -5602.9, y = -1317.5 },
+            Class = APR.Classes.Mage,
+            _index = 127
+        },
+        {
+            PickUp = { 26277 },
+            Coord = { x = -5407.9, y = -1149.1 },
+            Class = APR.Classes.Warlock,
+            _index = 128
+        },
+        {
+            Waypoint = 26277,
+            Coord = { x = -5567.8, y = -1287.6 },
+            Range = 5.91,
+            Class = APR.Classes.Warlock,
+            _index = 129
+        },
+        {
+            Done = { 26277 },
+            Coord = { x = -5602.9, y = -1317.5 },
+            Class = APR.Classes.Warlock,
+            _index = 130
+        },
+        {
+            PickUp = { 31163 },
+            Coord = { x = -5429, y = -1151 },
+            Class = APR.Classes.Monk,
+            _index = 131
+        },
+        {
+            Waypoint = 31163,
+            Coord = { x = -5569.2, y = -1288.3 },
+            Range = 6.36,
+            Class = APR.Classes.Monk,
+            _index = 132
+        },
+        {
+            Done = { 31163 },
+            Coord = { x = -5602.9, y = -1317.4 },
+            Class = APR.Classes.Monk,
+            _index = 133
         },
         {
             PickUp = { 24769 },
             Coord = { x = -5532.7, y = -1157.9 },
-            _index = 13
+            Class = APR.Classes.Druid,
+            _index = 134
         },
         {
             Waypoint = 24769,
             Coord = { x = -5569.2, y = -1288.3 },
             Range = 6.21,
-            _index = 14
+            Class = APR.Classes.Druid,
+            _index = 135
         },
         {
             Done = { 24769 },
             Coord = { x = -5602.9, y = -1317.8 },
-            _index = 15
+            Class = APR.Classes.Druid,
+            _index = 136
         },
+
+        -- All classes
         {
             PickUp = { 25064 },
-            Coord = { x = -5602.9, y = -1317.8 },
-            _index = 16
+            Coord = { x = -5602.9, y = -1317.5 },
+            _index = 137
         },
         {
             PickUp = { 25037 },
             Coord = { x = -5583.7, y = -1281.5 },
-            _index = 17
+            _index = 138
         },
         {
             Done = { 25064 },
             Coord = { x = -5517.7, y = -1291.5 },
-            _index = 18
+            _index = 139
         },
         {
             PickUp = { 24622 },
             Coord = { x = -5517.7, y = -1291.5 },
-            _index = 19
+            _index = 140
         },
         {
             Waypoint = 24622,
             Coord = { x = -5397.7, y = -1331 },
             Range = 13.41,
-            _index = 20
+            _index = 141
         },
         {
             Done = { 24622 },
             Coord = { x = -5314.5, y = -1550 },
-            _index = 21
+            _index = 142
         },
         {
             PickUp = { 24623, 24624, 24625 },
             Coord = { x = -5315, y = -1549.5 },
-            _index = 22
+            _index = 143
         },
         {
             Qpart = { [24625] = { 1 } },
@@ -3446,24 +2070,24 @@ APR.RouteQuestStepList["463-EchoIslesTrollDruid"] = {
             Range = 0.69,
             Button = { ["24623-1"] = 52283 },
             RaidIcon = { { npcID = 39072 } },
-            _index = 23
+            _index = 144
         },
         {
             Qpart = { [24623] = { 1 }, [24624] = { 1 } },
             Coord = { x = -5156.7, y = -1352.1 },
             Range = 51.65,
             Button = { ["24623-1"] = 52283 },
-            _index = 24
+            _index = 145
         },
         {
             Done = { 24623, 24624, 24625 },
             Coord = { x = -5316.8, y = -1548.3 },
-            _index = 25
+            _index = 146
         },
         {
             PickUp = { 24626 },
             Coord = { x = -5314.3, y = -1549.5 },
-            _index = 26
+            _index = 147
         },
         {
             Qpart = { [24626] = { 1 } },
@@ -3472,34 +2096,34 @@ APR.RouteQuestStepList["463-EchoIslesTrollDruid"] = {
             Range = 77.86,
             Button = { ["24626-1"] = 50053 },
             RaidIcon = { { npcID = 38002 } },
-            _index = 27
+            _index = 148
         },
         {
             Qpart = { [24626] = { 2 } },
             Coord = { x = -5452.2, y = -1299 },
             Range = 0.69,
-            _index = 28
+            _index = 149
         },
         {
             Done = { 24626 },
             Coord = { x = -5517.7, y = -1291.1 },
-            _index = 29
+            _index = 150
         },
         {
             PickUp = { 25035 },
             Coord = { x = -5556.4, y = -1329.6 },
-            _index = 30
+            _index = 151
         },
         {
             Qpart = { [25037] = { 1 } },
-            Coord = { x = -5558.9, y = 1329.7 },
+            Coord = { x = -5558.9, y = -1329.7 },
             Range = 50.23,
-            _index = 31
+            _index = 152
         },
         {
             Done = { 25037 },
             Coord = { x = -5584.7, y = -1281.4 },
-            _index = 32
+            _index = 153
         },
         {
             Waypoint = 25035,
@@ -3507,40 +2131,40 @@ APR.RouteQuestStepList["463-EchoIslesTrollDruid"] = {
             Coord = { x = -5558.3, y = -1331.3 },
             Range = 28.7,
             RaidIcon = { { npcID = 38989 } },
-            _index = 33
+            _index = 154
         },
         {
             Done = { 25035 },
             Coord = { x = -5555.3, y = -803 },
-            _index = 34
+            _index = 155
         },
         {
             PickUp = { 24812, 24813 },
             Coord = { x = -5555.3, y = -803 },
-            _index = 35
+            _index = 156
         },
         {
             Qpart = { [24812] = { 1 }, [24813] = { 1 } },
             Coord = { x = -5599.4, y = -706.5 },
             Range = 45.15,
             Button = { ["24813-1"] = 52065 },
-            _index = 36
+            _index = 157
         },
         {
             Done = { 24812, 24813 },
             Coord = { x = -5555.7, y = -801.8 },
-            _index = 37
+            _index = 158
         },
         {
             PickUp = { 24814 },
             Coord = { x = -5555.7, y = -801.8 },
-            _index = 38
+            _index = 159
         },
         {
             Waypoint = 24814,
             Coord = { x = -5606.4, y = -814.7 },
             Range = 14.91,
-            _index = 39
+            _index = 160
         },
         {
             Qpart = { [24814] = { 1 } },
@@ -3548,38 +2172,38 @@ APR.RouteQuestStepList["463-EchoIslesTrollDruid"] = {
             Range = 0.75,
             Gossip = 1,
             RaidIcon = { { npcID = 38225, questID = 24814, objectiveIndex = 1 } },
-            _index = 40
+            _index = 161
         },
         {
             Qpart = { [24814] = { 2 } },
             Coord = { x = -5582.4, y = -710.3 },
             Range = 0.61,
             RaidIcon = { { npcID = 38306, questID = 24814, objectiveIndex = 2 } },
-            _index = 41
+            _index = 162
         },
         {
             UseHS = 24814,
             Coord = { x = -5591, y = -722.5 },
-            _index = 42
+            _index = 163
         },
         {
             Done = { 24814 },
             Coord = { x = -5602.9, y = -1317.6 },
-            _index = 43
+            _index = 164
         },
         {
             PickUp = { 25073 },
             Coord = { x = -5602.9, y = -1317.6 },
-            _index = 44
+            _index = 165
         },
         {
             Done = { 25073 },
             Coord = { x = -4919.8, y = -825.5 },
-            _index = 45
+            _index = 166
         },
         {
             RouteCompleted = true,
-            _index = 46
+            _index = 167
         }
     }
 }
