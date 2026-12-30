@@ -89,7 +89,7 @@ APR.RouteQuestStepList["84-Intro-Legion"] = {
         },
         {
             Scenario = { criteriaID = 27653, criteriaIndex = 1, scenarioID = 786, stepID = 1522, questID = 42740 },
-            Coord = { x = 2077.9, y = 511.8 },
+            Coord = { x = 2077.9, y = 511.8, instanceID = 1460 },
             Range = 30,
             InstanceQuest = true,
             Zone = 619,
@@ -97,7 +97,7 @@ APR.RouteQuestStepList["84-Intro-Legion"] = {
         },
         {
             Scenario = { criteriaID = 29377, criteriaIndex = 2, scenarioID = 786, stepID = 1522, questID = 42740 },
-            Coord = { x = 2077.9, y = 511.8 },
+            Coord = { x = 2077.9, y = 511.8, instanceID = 1460 },
             Range = 30,
             InstanceQuest = true,
             Zone = 619,
@@ -105,7 +105,7 @@ APR.RouteQuestStepList["84-Intro-Legion"] = {
         },
         {
             Scenario = { criteriaID = 27619, criteriaIndex = 3, scenarioID = 786, stepID = 1522, questID = 42740 },
-            Coord = { x = 2077.9, y = 511.8 },
+            Coord = { x = 2077.9, y = 511.8, instanceID = 1460 },
             Range = 30,
             InstanceQuest = true,
             Zone = 619,
@@ -113,7 +113,7 @@ APR.RouteQuestStepList["84-Intro-Legion"] = {
         },
         {
             Scenario = { criteriaID = 30883, criteriaIndex = 1, scenarioID = 786, stepID = 2685, questID = 42740 },
-            Coord = { x = 2078.2, y = 508.1 },
+            Coord = { x = 2078.2, y = 508.1, instanceID = 1460 },
             Range = 5,
             InstanceQuest = true,
             Zone = 619,
@@ -121,7 +121,7 @@ APR.RouteQuestStepList["84-Intro-Legion"] = {
         },
         {
             Scenario = { criteriaID = 28017, criteriaIndex = 1, scenarioID = 786, stepID = 1589, questID = 42740 },
-            Coord = { x = 2477.1, y = 1121.7 },
+            Coord = { x = 2477.1, y = 1121.7, instanceID = 1460 },
             Range = 5,
             InstanceQuest = true,
             Zone = 619,
@@ -129,7 +129,7 @@ APR.RouteQuestStepList["84-Intro-Legion"] = {
         },
         {
             Scenario = { criteriaID = 27940, criteriaIndex = 1, scenarioID = 786, stepID = 1532, questID = 42740 },
-            Coord = { x = 2146.6, y = 1412.8 },
+            Coord = { x = 2146.6, y = 1412.8, instanceID = 1460 },
             Range = 100,
             InstanceQuest = true,
             Zone = 619,
@@ -137,7 +137,7 @@ APR.RouteQuestStepList["84-Intro-Legion"] = {
         },
         {
             Waypoint = 42740,
-            Coord = { x = 1806, y = 1496.1 },
+            Coord = { x = 1806, y = 1496.1, instanceID = 1460 },
             Range = 5,
             InstanceQuest = true,
             Zone = 619,
@@ -145,7 +145,7 @@ APR.RouteQuestStepList["84-Intro-Legion"] = {
         },
         {
             Scenario = { criteriaID = 29715, criteriaIndex = 1, scenarioID = 786, stepID = 1506, questID = 42740 },
-            Coord = { x = 1806, y = 1496.1 },
+            Coord = { x = 1806, y = 1496.1, instanceID = 1460 },
             Range = 5,
             InstanceQuest = true,
             Zone = 619,
@@ -153,7 +153,7 @@ APR.RouteQuestStepList["84-Intro-Legion"] = {
         },
         {
             Scenario = { criteriaID = 28055, criteriaIndex = 1, scenarioID = 786, stepID = 1761, questID = 42740 },
-            Coord = { x = 1806.2, y = 1495.5 },
+            Coord = { x = 1806.2, y = 1495.5, instanceID = 1460 },
             Range = 10,
             InstanceQuest = true,
             Zone = 619,
@@ -161,7 +161,7 @@ APR.RouteQuestStepList["84-Intro-Legion"] = {
         },
         {
             Scenario = { criteriaID = 29714, criteriaIndex = 1, scenarioID = 786, stepID = 2084, questID = 42740 },
-            Coord = { x = 1696.5, y = 1626.7 },
+            Coord = { x = 1696.5, y = 1626.7, instanceID = 1460 },
             Range = 30,
             InstanceQuest = true,
             Zone = 619,
@@ -1027,11 +1027,13 @@ APR.RouteQuestStepList["634-Stormheim - A"] = {
         {
             Done = { 38818 },
             Coord = { x = 358.8, y = 342.6 },
+            Zone = 649,
             _index = 125,
         },
         {
             PickUp = { 39837 },
             Coord = { x = 359.2, y = 342.6 },
+            Zone = 649,
             _index = 126,
         },
         {
@@ -1039,16 +1041,19 @@ APR.RouteQuestStepList["634-Stormheim - A"] = {
             Fillers = { [38343] = { 1 } },
             Coord = { x = 412.6, y = 365 },
             Range = 0.75,
+            Zone = 649,
             _index = 127,
         },
         {
             Done = { 39837 },
             Coord = { x = 370, y = 370.1 },
+            Zone = 649,
             _index = 128,
         },
         {
             PickUp = { 38339, 38324 },
             Coord = { x = 369.1, y = 371.3 },
+            Zone = 649,
             _index = 129,
         },
         {
@@ -1056,51 +1061,60 @@ APR.RouteQuestStepList["634-Stormheim - A"] = {
             Fillers = { [38343] = { 1 } },
             Coord = { x = 411.6, y = 445.7 },
             Range = 56.22,
+            Zone = 649,
             _index = 130,
         },
         {
             Done = { 38339, 38324 },
             Coord = { x = 368.8, y = 372.2 },
+            Zone = 649,
             _index = 131,
         },
         {
             Waypoint = 38347,
             Coord = { x = 480.1, y = 449.8 },
             Range = 15.08,
+            Zone = 649,
             _index = 132,
         },
         {
             Waypoint = 38347,
             Coord = { x = 523.7, y = 446 },
             Range = 11.65,
+            Zone = 649,
             _index = 133,
         },
         {
             Waypoint = 38347,
             Coord = { x = 565.1, y = 452.7 },
             Range = 11.12,
+            Zone = 649,
             _index = 134,
         },
         {
             Done = { 38347 },
             Coord = { x = 580.2, y = 456.5 },
+            Zone = 649,
             _index = 135,
         },
         {
             PickUp = { 39848 },
             Coord = { x = 580.2, y = 456.5 },
+            Zone = 649,
             _index = 136,
         },
         {
             Waypoint = 39848,
             Coord = { x = 695.9, y = 446.1 },
             Range = 14.1,
+            Zone = 649,
             _index = 137,
         },
         {
             Qpart = { [39848] = { 1 } },
             Coord = { x = 720, y = 487.8 },
             Range = 0.69,
+            Zone = 649,
             _index = 138,
         },
         {
@@ -1108,39 +1122,46 @@ APR.RouteQuestStepList["634-Stormheim - A"] = {
             Coord = { x = 721.7, y = 490.3 },
             Range = 0.69,
             Gossip = 1,
+            Zone = 649,
             _index = 139,
         },
         {
             Done = { 39848 },
             Coord = { x = 721.5, y = 490 },
+            Zone = 649,
             _index = 140,
         },
         {
             PickUp = { 39857 },
             Coord = { x = 721.5, y = 490 },
+            Zone = 649,
             _index = 141,
         },
         {
             Done = { 39857 },
             Fillers = { [38343] = { 1 } },
             Coord = { x = 574.7, y = 328.7 },
+            Zone = 649,
             _index = 142,
         },
         {
             PickUp = { 39849 },
             Coord = { x = 574.7, y = 328.7 },
+            Zone = 649,
             _index = 143,
         },
         {
             Waypoint = 39849,
             Coord = { x = 767, y = 338.5 },
             Range = 17.99,
+            Zone = 649,
             _index = 144,
         },
         {
             Waypoint = 39849,
             Coord = { x = 839.6, y = 278.6 },
             Range = 12.1,
+            Zone = 649,
             _index = 145,
         },
         {
@@ -1148,17 +1169,20 @@ APR.RouteQuestStepList["634-Stormheim - A"] = {
             Fillers = { [38343] = { 1 } },
             Coord = { x = 862.1, y = 230.6 },
             Range = 0.75,
+            Zone = 649,
             _index = 146,
         },
         {
             Done = { 39849 },
             Fillers = { [38343] = { 1 } },
             Coord = { x = 573.4, y = 328 },
+            Zone = 649,
             _index = 147,
         },
         {
             PickUp = { 39851, 39850 },
             Coord = { x = 575, y = 328.7 },
+            Zone = 649,
             _index = 148,
         },
         {
@@ -1166,12 +1190,14 @@ APR.RouteQuestStepList["634-Stormheim - A"] = {
             Fillers = { [38343] = { 1 }, [39851] = { 1 } },
             Coord = { x = 378.3, y = 231.9 },
             Range = 0.75,
+            Zone = 649,
             _index = 149,
         },
         {
             Waypoint = 39850,
             Coord = { x = 530.2, y = 138 },
             Range = 13.81,
+            Zone = 649,
             _index = 150,
         },
         {
@@ -1179,6 +1205,7 @@ APR.RouteQuestStepList["634-Stormheim - A"] = {
             Fillers = { [38343] = { 1 }, [39851] = { 1 } },
             Coord = { x = 451.3, y = 110.3 },
             Range = 0.75,
+            Zone = 649,
             _index = 151,
         },
         {
@@ -1186,6 +1213,7 @@ APR.RouteQuestStepList["634-Stormheim - A"] = {
             Fillers = { [38343] = { 1 }, [39851] = { 1 } },
             Coord = { x = 706.5, y = 118 },
             Range = 0.69,
+            Zone = 649,
             _index = 152,
         },
         {
@@ -1193,17 +1221,20 @@ APR.RouteQuestStepList["634-Stormheim - A"] = {
             Fillers = { [38343] = { 1 } },
             Coord = { x = 705.6, y = 118 },
             Range = 54.4,
+            Zone = 649,
             _index = 153,
         },
         {
             Done = { 39851, 39850 },
             Fillers = { [38343] = { 1 } },
             Coord = { x = 575.2, y = 328.2 },
+            Zone = 649,
             _index = 154,
         },
         {
             PickUp = { 39853 },
             Coord = { x = 575.2, y = 328.2 },
+            Zone = 649,
             _index = 155,
         },
         {
@@ -1211,22 +1242,26 @@ APR.RouteQuestStepList["634-Stormheim - A"] = {
             Fillers = { [38343] = { 1 } },
             Coord = { x = 586.4, y = 212.3 },
             Range = 0.75,
+            Zone = 649,
             _index = 156,
         },
         {
             Done = { 39853 },
             Coord = { x = 586.7, y = 227.8 },
+            Zone = 649,
             _index = 157,
         },
         {
             PickUp = { 39855 },
             Coord = { x = 586.7, y = 227.8 },
+            Zone = 649,
             _index = 158,
         },
         {
             Qpart = { [38343] = { 1 } },
             Coord = { x = 586.7, y = 227.8 },
             Range = 100.4,
+            Zone = 649,
             _index = 159,
         },
         {
@@ -1234,6 +1269,7 @@ APR.RouteQuestStepList["634-Stormheim - A"] = {
             Coord = { x = 720.2, y = 488.7 },
             Range = 0.69,
             Gossip = 1,
+            Zone = 649,
             _index = 160,
         },
         {

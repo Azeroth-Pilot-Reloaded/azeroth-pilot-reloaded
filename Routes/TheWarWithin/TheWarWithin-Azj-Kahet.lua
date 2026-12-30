@@ -916,7 +916,7 @@ APR.RouteQuestStepList["2255-TWW-Azj-Kahet"] = {
         },
         {
             Scenario = { criteriaID = 65266, criteriaIndex = 2, scenarioID = 2388, stepID = 6910, questID = 78244 },
-            Coord = { x = -1074.9, y = -2039.4 },
+            Coord = { x = -1074.9, y = -2039.4, instanceID = 2713 },
             Range = 5,
             InstanceQuest = true,
             Zone = 2274,
@@ -924,7 +924,7 @@ APR.RouteQuestStepList["2255-TWW-Azj-Kahet"] = {
         },
         {
             Scenario = { criteriaID = 65318, criteriaIndex = 3, scenarioID = 2388, stepID = 6910, questID = 78244 },
-            Coord = { x = -1109.3, y = -2004 },
+            Coord = { x = -1109.3, y = -2004, instanceID = 2713 },
             Range = 5,
             InstanceQuest = true,
             Zone = 2274,
@@ -932,7 +932,7 @@ APR.RouteQuestStepList["2255-TWW-Azj-Kahet"] = {
         },
         {
             Scenario = { criteriaID = 65267, criteriaIndex = 1, scenarioID = 2388, stepID = 6911, questID = 78244 },
-            Coord = { x = -1193.1, y = -1950.4 },
+            Coord = { x = -1193.1, y = -1950.4, instanceID = 2713 },
             Range = 20,
             InstanceQuest = true,
             Zone = 2274,
@@ -940,7 +940,7 @@ APR.RouteQuestStepList["2255-TWW-Azj-Kahet"] = {
         },
         {
             Scenario = { criteriaID = 65268, criteriaIndex = 1, scenarioID = 2388, stepID = 6912, questID = 78244 },
-            Coord = { x = -1294.9, y = -1828.2 },
+            Coord = { x = -1294.9, y = -1828.2, instanceID = 2713 },
             Range = 5,
             InstanceQuest = true,
             Zone = 2274,
@@ -948,7 +948,7 @@ APR.RouteQuestStepList["2255-TWW-Azj-Kahet"] = {
         },
         {
             Scenario = { criteriaID = 65269, criteriaIndex = 1, scenarioID = 2388, stepID = 6917, questID = 78244 },
-            Coord = { x = -1292.1, y = -1856.6 },
+            Coord = { x = -1292.1, y = -1856.6, instanceID = 2713 },
             Range = 10,
             InstanceQuest = true,
             Zone = 2274,
@@ -956,7 +956,7 @@ APR.RouteQuestStepList["2255-TWW-Azj-Kahet"] = {
         },
         {
             Scenario = { criteriaID = 65270, criteriaIndex = 1, scenarioID = 2388, stepID = 6918, questID = 78244 },
-            Coord = { x = -1295.4, y = -1815.2 },
+            Coord = { x = -1295.4, y = -1815.2, instanceID = 2713 },
             Range = 5,
             InstanceQuest = true,
             Zone = 2255,
@@ -1933,7 +1933,7 @@ APR.RouteQuestStepList["2255-TWW-Azj-Kahet-campaign-only"] = {
         },
         {
             Scenario = { criteriaID = 65266, criteriaIndex = 2, scenarioID = 2388, stepID = 6910, questID = 78244 },
-            Coord = { x = -1074.9, y = -2039.4 },
+            Coord = { x = -1074.9, y = -2039.4, instanceID = 2713 },
             Range = 5,
             InstanceQuest = true,
             Zone = 2274,
@@ -1941,7 +1941,7 @@ APR.RouteQuestStepList["2255-TWW-Azj-Kahet-campaign-only"] = {
         },
         {
             Scenario = { criteriaID = 65318, criteriaIndex = 3, scenarioID = 2388, stepID = 6910, questID = 78244 },
-            Coord = { x = -1109.3, y = -2004 },
+            Coord = { x = -1109.3, y = -2004, instanceID = 2713 },
             Range = 5,
             InstanceQuest = true,
             Zone = 2274,
@@ -1949,7 +1949,7 @@ APR.RouteQuestStepList["2255-TWW-Azj-Kahet-campaign-only"] = {
         },
         {
             Scenario = { criteriaID = 65267, criteriaIndex = 1, scenarioID = 2388, stepID = 6911, questID = 78244 },
-            Coord = { x = -1193.1, y = -1950.4 },
+            Coord = { x = -1193.1, y = -1950.4, instanceID = 2713 },
             Range = 20,
             InstanceQuest = true,
             Zone = 2274,
@@ -1957,7 +1957,7 @@ APR.RouteQuestStepList["2255-TWW-Azj-Kahet-campaign-only"] = {
         },
         {
             Scenario = { criteriaID = 65268, criteriaIndex = 1, scenarioID = 2388, stepID = 6912, questID = 78244 },
-            Coord = { x = -1294.9, y = -1828.2 },
+            Coord = { x = -1294.9, y = -1828.2, instanceID = 2713 },
             Range = 5,
             InstanceQuest = true,
             Zone = 2274,
@@ -1965,7 +1965,7 @@ APR.RouteQuestStepList["2255-TWW-Azj-Kahet-campaign-only"] = {
         },
         {
             Scenario = { criteriaID = 65269, criteriaIndex = 1, scenarioID = 2388, stepID = 6917, questID = 78244 },
-            Coord = { x = -1292.1, y = -1856.6 },
+            Coord = { x = -1292.1, y = -1856.6, instanceID = 2713 },
             Range = 10,
             InstanceQuest = true,
             Zone = 2274,
@@ -1973,7 +1973,7 @@ APR.RouteQuestStepList["2255-TWW-Azj-Kahet-campaign-only"] = {
         },
         {
             Scenario = { criteriaID = 65270, criteriaIndex = 1, scenarioID = 2388, stepID = 6918, questID = 78244 },
-            Coord = { x = -1295.4, y = -1815.2 },
+            Coord = { x = -1295.4, y = -1815.2, instanceID = 2713 },
             Range = 5,
             InstanceQuest = true,
             Zone = 2255,

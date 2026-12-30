@@ -235,6 +235,7 @@ APR.RouteQuestStepList["467-BloodElf-intro"] = {
         {
             Done = { 8350 },
             Coord = { x = -6858.2, y = 9477.1 },
+            Zone = 94,
             _index = 40,
         },
         {
